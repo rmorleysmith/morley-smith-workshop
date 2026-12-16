@@ -1,6 +1,7 @@
 import TauTrack.S51.ProductIntersection
 import TauTrack.S41.SymplecticOrthogonal
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+import TauCeti.LinearAlgebra.Matrix.Determinant.FinFour
 
 /-!
 # `NS(E_i × E_i)` as the Hermitian matrices over `ℤ[i]`

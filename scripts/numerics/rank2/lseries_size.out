@@ -1,0 +1,17 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536
+389a1: N = 389, r = 2, x = 0.31857014
+  S = sum a_n K_r(nx) = 2.3835143431339;  L^(r)(1) = 2xS = 1.51863300057685;  L^(r)(1)/r! = 0.759316500288427
+  first term K_r(x) = 4.247620438; sum of negative terms = -2.118110245; sum of positive terms n >= 2 = 0.2540041501
+  cut-off M with tail < |S|/10: 12 (|a_n| <= n^2), 7 (|a_n| <= d(n) sqrt n); nonzero a_n up to M (n^2 bound): 11
+5077a1: N = 5077, r = 3, x = 0.088181257
+  S = sum a_n K_r(nx) = 58.9189796189698;  L^(r)(1) = 2xS = 10.3910994007158;  L^(r)(1)/r! = 1.7318499001193
+  first term K_r(x) = 154.2335527; sum of negative terms = -125.7244486; sum of positive terms n >= 2 = 30.40987552
+  cut-off M with tail < |S|/10: 47 (|a_n| <= n^2), 22 (|a_n| <= d(n) sqrt n); nonzero a_n up to M (n^2 bound): 42
+19a1 x chi_-23: N = 10051, r = 2, x = 0.062672242
+  S = sum a_n K_r(nx) = 51.8722083301401;  L^(r)(1) = 2xS = 6.50189519741727;  L^(r)(1)/r! = 3.25094759870863
+  first term K_r(x) = 100.9721213; sum of negative terms = -57.81568576; sum of positive terms n >= 2 = 8.715772749
+  cut-off M with tail < |S|/10: 88 (|a_n| <= n^2), 35 (|a_n| <= d(n) sqrt n); nonzero a_n up to M (n^2 bound): 57
+11a1 x chi_-47: N = 24299, r = 2, x = 0.040307482
+  S = sum a_n K_r(nx) = 71.9175290671746;  L^(r)(1) = 2xS = 5.79762900508685;  L^(r)(1)/r! = 2.89881450254343
+  first term K_r(x) = 210.9457516; sum of negative terms = -208.3768642; sum of positive terms n >= 2 = 69.34864166
+  cut-off M with tail < |S|/10: 158 (|a_n| <= n^2), 60 (|a_n| <= d(n) sqrt n); nonzero a_n up to M (n^2 bound): 132

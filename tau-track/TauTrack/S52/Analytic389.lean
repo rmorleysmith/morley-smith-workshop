@@ -22,6 +22,11 @@ import TauCeti.NumberTheory.ModularForms.LFunction.Period
 The reverse inequality (order at most 2) needs `L″(E, 1) ≠ 0` and is not proved.
 
 S52 step 2(e) (`docs/S52-PROGRESS.md`).
+
+**Update (14 Dec 2026).** The named inputs of the 389a1 strand are theorems: `coeffs389 : Coeffs389`,
+`rel389`, `traces389` and the rank clause `analyticOrderNatAt_eq_finrank_389a1` with no hypothesis are in
+`BSDLadder/Coeffs389/Proof.lean` (Kronecker certificate to `q⁶⁵⁰`). The conditional statements of this file
+are kept as stated; they are the steps of that proof.
 -/
 
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup

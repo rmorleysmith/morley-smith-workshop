@@ -4941,6 +4941,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Named inputs.** `Modularity389` (S52, existing) and `Traces389 f` (new): `a_p(f)` is the Frobenius trace of
   `E mod p` for every prime `p`. True (Wiles; Breuil–Conrad–Diamond–Taylor; Cremona's tables); neither contains the
   conclusion. No witness yet: it needs a `Newform 389 2`, see the construction sheet.
+- **Update (14 Dec 2026).** No input remains: `coeffs389` (to `q⁶⁵⁰`), `traces389`, `coeff_eq_LFunction_389a1` and `analyticOrderNatAt_eq_two_389a1` are theorems (`BSDLadder/Coeffs389/Proof.lean`; entry 1.255).
 - **Classical link.** The rapidly convergent series for `L^{(r)}(1)` (Buhler–Gross–Zagier 1985; Cremona, *Algorithms*,
   §2.13); BSD's rank clause for 389a1 given modularity. Our links: the Fricke sign from TauCeti giving the
   functional equation of `ψ`, the second-derivative extension of 1.149's `L′` method, and the certified lower bound
@@ -5189,6 +5190,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `f`. No novelty is claimed.
 - **Open.** `Traces389` at all `p > 61` (Eichler–Shimura for `X₀(389)`, absent from the libraries); `|a_p| ≤ 2√p` for
   `f` (Deligne/Hasse), no longer needed for the rank.
+- **Update (14 Dec 2026).** No input remains: `coeffs389` (to `q⁶⁵⁰`), `traces389`, `coeff_eq_LFunction_389a1` and `analyticOrderNatAt_eq_two_389a1` are theorems (`BSDLadder/Coeffs389/Proof.lean`; entry 1.255).
 - **Could parallel.** Fibre: one quaternion order per prime level, its ideal classes as lattices, and Brandt matrices as
   the Hecke algebra: the rank-0 (11), rank-1 (37) and rank-2 (389) rungs now share one construction.
 
@@ -6368,6 +6370,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   lattices at 37 to fourteen of the 22 at 389; TauCeti's Tate algorithm, regulator and `eq_of_sturm_bound`. No novelty is
   claimed.
 - **Open.** `Coeffs389` in the kernel. The four 37a1 pieces now belong to S79 (`docs/S79-HEEGNER-PLAN.md`, G and K).
+- **Update (14 Dec 2026).** No input remains: `coeffs389` (to `q⁶⁵⁰`), `traces389`, `coeff_eq_LFunction_389a1` and `analyticOrderNatAt_eq_two_389a1` are theorems (`BSDLadder/Coeffs389/Proof.lean`; entry 1.255).
 - **Literature, 8 Dec 2026** (`docs/LITERATURE-MODULARITY-ROUTES.md`). Route 1 is a known variant: Honda (1968)
   Theorem 3 is the last step, and Nart (1993) §3 proves `L(E, s) = L(f, s)` from a formal-group map out of
   `J₀(N)^new` by the same functional-equation lemma; the corpus uses an explicit curve parametrized in `q` instead.
@@ -8530,6 +8533,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `TauTrack/Heegner/Level11HeegnerSystem.lean` (6,166 lines): 12-point fiber uniqueness for `f ≥ 13` (`|D_0| f² > 484`), discharging all five `RingClassHeegnerPoints` axioms `(S1)–(S5)` uniformly over `badPrimes11 = {2, 3, 5, 7, 11}` (`heegnerPoints_11a1_Kneg7`, `heegnerPoints_11a1_Kneg2`), yielding generic unconditional **`kolyvagin_11a1_Kneg7_unconditional`** / **`kolyvagin_11a1_Kneg2_unconditional`** and completely unconditional **`sha_11a1_three_eq_bot`**, **`sha_11a1_seven_eq_bot`**, **`sha_11a1_thirteen_eq_bot`**, **`sha_11a1_seventeen_eq_bot`**, and **`sha_11a1_nineteen_eq_bot`** (`rank 11a1(ℚ) = 0 ∧ Ш(11a1/ℚ)[p] = 0`).
   - No named inputs.
 - **Statement.** Constructs the genuine Heegner-point Euler system `(y_n ∈ 11a1(K[n]))` over ring class towers of `ℚ(√−7)` and `ℚ(√−2)` directly from our `Level11Identities` `J₁/J₂` map, Level-1 Complex Multiplication, and Level-11 smooth-coordinate Kronecker congruences, discharging H2 in `Kolyvagin/Main.lean` and proving unconditionally `Ш(11a1/ℚ)[p] = 0` for `p ∈ {3, 7, 13, 17, 19}` (combined with `p = 2` and `p = 5` already proved, `Ш(11a1/ℚ)[p] = 0` holds unconditionally for every prime `p ≤ 19` except `11`).
+- **Update (14 Dec 2026).** Superseded in scope by 1.256: `Ш(11a1/ℚ)[p] = 0` at every prime inert in `ℚ(√−7)` or `ℚ(√−2)` (`Index11/ShaInert.lean`), and the Heegner points are divisible by no `n ≥ 3` (`Index11/AllPrimes.lean`).
 - **Classical link.** M. Deuring / G. Shimura / D. A. Cox (*Primes of the Form x² + ny²*, §11) for Level-1 Complex Multiplication and Kronecker congruences; B. H. Gross (*Kolyvagin's work on modular elliptic curves*, 1991) and V. A. Kolyvagin (*Euler Systems*, 1990) for Heegner points and finiteness of `Ш(E/ℚ)`.
 - **Open.** Palomar promotion of `MainTheoremCM` and `Sha11a1Unconditional`; extending H2 to `37a1` (analytic rank 1); central-value bridge at level `N` (Tunnell / Gross–Kohnen–Zagier).
 
@@ -8583,7 +8587,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - No named inputs.
 - **Statement.** Proves Tunnell's (1983) / Waldspurger's (1981) central `L`-value theorem for `E₃₂ : y² = x³ − x` across all squarefree `n ≡ 3 (mod 8)` and Gross's (1987) definite central `L`-value formulas for `11a1` and `37b1` across all inert negative fundamental discriminants `D < 0`, unconditionally on standard Lean axioms.
 - **Classical link.** J. B. Tunnell, *A classical Diophantine problem and modular forms of weight 3/2*, Invent. Math. 72 (1983), 323–334; J.-L. Waldspurger, *J. Math. Pures Appl.* 60 (1981), 375–484; B. H. Gross, *Heights and special values of L-series*, CMS Conf. Proc. 7 (1987), Corollary 11.3.
-- **Open.** Even congruent numbers and `n ≡ 1, 5, 7 (mod 8)` companions for Tunnell's congruent-number criterion; Palomar promotion of `TunnellWaldspurger` and `GrossDefiniteFormula`; full Gross–Zagier derivative formula at `s = 1` for `37a1`.
+- **Open.** Even congruent numbers and `n ≡ 1, 5, 7 (mod 8)` companions for Tunnell's congruent-number criterion (Update 15 Dec 2026: every squarefree `n`, 1.285); Palomar promotion of `TunnellWaldspurger` and `GrossDefiniteFormula`; full Gross–Zagier derivative formula at `s = 1` for `37a1`.
 
 ### 1.245 Cauchy–Dirichlet unification: all-`m` quaternionic `BrandtSystem` (`N = 11, 32, 37`), Witt Rankin–Selberg, `S57(g)` square-class ray module, and Kohnen–Zagier for all non-fundamental discriminants `|D| m²`
 
@@ -8681,7 +8685,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - No named inputs on the unconditional theorems; `(congruentCurve n).BirchSwinnertonDyer` (or its rank clause) is the classical conditional hypothesis of Tunnell's reverse implication (`c_n = 0 → IsCongruentNumber n`).
 - **Statement.** Upgrades `BochererBridge`'s `D = -15, -23` witnesses to all `D < 0` via an explicit Klein-quadric `Λ²` signed-permutation isometry between `R₂` and `I₂₃`, and closes the elliptic-curve arithmetic (`congruentCurve n`, Fermat descent, Nagell–Lutz torsion, all-`m` `LFunction` match) turning S85/S87's level-`32` Tunnell–Waldspurger–Yoshida theorem into Tunnell's full 1983 congruent-number equivalence (`n ≡ 3 mod 8`) and the unconditional `E32Q` BSD rank clause.
 - **Classical link.** J. B. Tunnell, *A classical Diophantine problem and modular forms of weight 3/2*, Invent. Math. 72 (1983), 323–334; P. de Fermat (~1659); H. Yoshida, *Invent. Math.* 60 (1980); S. Böcherer, *Math. Z.* 189 (1985).
-- **Open.** Even congruent numbers `n ≡ 6 (mod 8)` (`η(8z)η(16z)θ(4z)` channel) and unconditional Coates–Wiles / Rubin CM descent discharging `c_n ≠ 0 → ¬ IsCongruentNumber n` without assuming BSD.
+- **Open.** Even congruent numbers `n ≡ 6 (mod 8)` (`η(8z)η(16z)θ(4z)` channel) and unconditional Coates–Wiles / Rubin CM descent discharging `c_n ≠ 0 → ¬ IsCongruentNumber n` without assuming BSD. (Update 15 Dec 2026: the even classes and `n ≡ 6 (mod 8)` are done in 1.285; the Coates–Wiles half is open.)
 
 ### 1.251 Level-11 official TauCeti BSD consolidation (9-prime `Ш(11a1/ℚ)[p] = 0`), native Siegel–Metaplectic–Böcherer BSD packages, and the formal Siegel–Metaplectic ↔ Tate BSD Equivalence Conjecture
 
@@ -8694,6 +8698,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     - Defines `SiegelMetaplecticBSDDatum E`, `MatchesTateBSD`, **`SiegelMetaplecticBSDRealizationConjecture`**, and **`SiegelMetaplecticTateEquivalenceConjecture : Prop`**, proving **`matchesTateBSD_iff_birchSwinnertonDyer_and_finite_sha`** (`d.MatchesTateBSD ↔ (E.BirchSwinnertonDyer ∧ Finite E.sha)` for every `E/ℚ`), **`siegelMetaplecticTateEquivalence_implies_tauCetiBSD`**, and **`siegelMetaplecticTateEquivalence_iff_of_realization`**.
     - Constructs unconditional **`datum11a1`**, **`datum32a2`** (proving positivity of `ModularForm.L two_pos eta32FormGamma0 1` along the positive imaginary axis via `TauTrack.eta_I_mul_re`), and **`datum37a1`**, and proves the channel bridge theorems **`tateBridge_11a1`** (including `eichler_count_11_allD`), **`tateBridge_32a2_and_tunnell`** & **`tateBridge_congruentCurve_three`** (including `datum32a2.r_aut = rank E32Q`, `¬ IsCongruentNumber 3`, and `analyticOrderAt_eq_finrank_congruentCurve_three`), and **`tateBridge_37a1`**.
 - **Statement.** Consolidates all unconditional `11a1` BSD ingredients (`2`-descent, `5`-isogeny Greenberg–Wiles duality, `D = -7, -8` Heegner–Kolyvagin across 9 primes), packages our native Siegel–Metaplectic–Böcherer BSD invariants across `11a1`, `32a2`, `37b1`, and `37a1`, and formalizes the equivalence conjecture and proved bridge theorems between our `Φ`-tower datum and Tate's `WeierstrassCurve.BirchSwinnertonDyer`.
+- **Update (14 Dec 2026).** Superseded in scope by 1.256: `Ш(11a1/ℚ)[p] = 0` at every prime inert in `ℚ(√−7)` or `ℚ(√−2)` (`Index11/ShaInert.lean`), and the Heegner points are divisible by no `n ≥ 3` (`Index11/AllPrimes.lean`).
 - **Classical link.** B. J. Birch & H. P. F. Swinnerton-Dyer, *J. Reine Angew. Math.* 218 (1965), 79–108; J. Tate, *Séminaire Bourbaki* 306 (1966); V. A. Kolyvagin (1988, 1990); B. H. Gross (1987); S. Böcherer (1985, 1986).
 - **Open.** Effective Silverman `|ĥ − h| ≤ C` canonical-height bound in Mathlib/TauCeti (required to bound the Heegner index across infinitely many primes `p` simultaneously) and paramodular `GSp₄` `Φ`-tower channels in analytic rank `≥ 2`.
 
@@ -8719,6 +8724,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Statement.** Deduplicates the quaternary Gram/Cholesky/Klein/Gross-height proof infrastructure across `Siegel/`, `SiegelNoether/`, `S52/`, `S73/`, and `GrossZagier/`, generalizes the Klein-quadric orbital Böcherer cancellation theorem beyond level 37, and completes the unconditional `32a2` datum and `n = 3` (`288a1`) congruent-number BSD rank bridge.
 - **Classical link.** G. L. Dirichlet (1850) & C. F. Gauss (1831, Seeber review) for three squares; M. Eichler (1955) for optimal embedding counts; P. de Fermat / complete 2-descent for `n = 3` non-congruence.
 - **Open.** Extending `KleinOrbitalBocherer` beyond `37a1` to higher odd-sign rank-`1` prime levels (`N = 43, 53, 61, …`).
+- **Update (14 Dec 2026).** Done at `N = 43, 53, 61` as dual families (`GrossZagier/PrimeLevelDuality/`, 1.253), and at 43 in the form of level 37 (`OrbitalBocherer43.lean`, 1.257).
 
 ### 1.253 Duality along the ideal classes of a maximal order of prime level (`DualFamily`), and the vanishing of class-weighted sums for every newform of sign `−1`
 
@@ -8731,6 +8737,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** `B(p)` is a permutation matrix acting on the eigenvector of a newform `f` of level `p` by `a_p(f)`, the sign of the functional equation (Eichler; Pizer 1980; Gross 1987, §§1–2). The vanishing for lifts with `L(f, 1) = 0` also follows from Böcherer–Schulze-Pillot (1992). The link made here: the vanishing is a consequence of Jacobi's theorem on complementary minors (the Hodge star on `Λ² ℤ⁴`), with no `L`-function. At `p = 37, 43, 53, 61` the anti-invariant vector is an eigenvector of `B(2)` with eigenvalue `a_2` of `37a1`, `43a1`, `53a1`, `61a1`.
 - **Could parallel.** Eichler orders of squarefree level (one involution for each prime); non-hereditary orders (level 32, where every lattice is its own rescaled dual).
 - **Open.** The statement about the dual for every `p` in Lean (needs ideals of maximal orders); the Brandt matrices of these families in Lean (so that "`e` is the eigenvector of `43a1`" is a theorem, not a script check); a quantity on the pair of exchanged lattices that sees `L′(f, 1)`.
+- **Update (14 Dec 2026).** At level 43 the anti-invariant vector is a newform in Lean (`newform43`, 1.257); at 53 and 61 it is still a script check.
 
 ### 1.254 `L(E, 1) = Ω/8` for `E : y² = x³ − x` (`32a2`), by the lemniscate substitution
 
@@ -8775,3 +8782,1831 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Kolyvagin (1988, 1990); Gross–Zagier (1986) for the index; Silverman (1990) for the difference between the canonical and the naive height. The link made here: no Mordell–Weil generator and no regulator are needed. Since `2T` is integral, integrality descends to `2R`; the height bound makes the search finite; the doubling formula and torsion-freeness finish. The explicit constants come from Bézout identities for the duplication forms, not from Silverman's general bounds.
 - **Could parallel.** The same four steps for the Heegner points of 37a1 and for any Heegner point with an integral multiple; the height comparison `DupBounds` is stated for every integral Weierstrass equation.
 - **Open.** The split primes (Mazur's control theorem, or a third imaginary quadratic field: each new field with a Kolyvagin theorem removes the primes inert in it); `p = 11` (Tate uniformisation).
+
+### 1.257 Level 43: the newform of 43a1 as a half-difference of theta series, modularity of 43a1, `L(43a1, 1) = 0`, and the orbital vanishing from the dual family
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only):
+  - `Siegel/EvenQuatGramCusp.lean`: **`EvenQuatGram.halfDiffCusp`**: for two even quaternary Gram matrices of prime level `N`, `(θ_c − θ_d)/2` is a cusp form of weight 2 on `Γ₀(N)`, with its `q`-expansion (`qExpansion_halfDiffCusp_coeff`).
+  - `BSDLadder/KroneckerTheta.lean`: `thetaZ`, `agree_thetaZ_of_boxPow`: the packed-histogram table of 1.255 for every `EvenQuatGram N`.
+  - `BSDLadder/Newform43.lean`: **`newform43 : Newform 43 2`** with underlying form `(θ_{2,2} − θ_{2,3})/2` in the notation of `PrimeLevelDuality/Level43.lean`; `frickeSign_newform43 = 1`, `odd_analyticRank_newform43`, **`L_newform43_one : L(f₄₃, 1) = 0`**.
+  - `BSDLadder/X0FortyThreeShells.lean`, `X0FortyThreeCurve.lean`: **`rel43`**, the weight-20 identity `4h² = φ²·F·(4G³ + 4G²F + F³)` in `ℤ⟦q⟧` (`x = G/F`, `y² + y = x³ + x²`), by a Kronecker certificate to `q⁷³` and Sturm's bound in `M₂₀(Γ₀(43))`.
+  - `BSDLadder/Curve43a1.lean`, `Traces43Honda.lean`: **`traces43`**, **`modularity_E43Q`** (`a_n(E) = a_n(f₄₃)` for all `n`), `LFunction_E43Q_eq_halfDiff`, `exists_isContinuationOn_univ_E43Q`.
+  - `BSDLadder/Analytic43.lean`: **`continuation_E43Q_one_eq_zero`**, `analyticOrder_odd_E43Q`: every continuation of `L(43a1, s)` vanishes at 1 to odd order.
+  - `GrossZagier/OrbitalBocherer43.lean`: **`orbitalBochererSum43a_eq_zero`** (the level-43 form of `orbitalBochererSum37a_eq_zero`), `orbitalSum_bilinear_eq_zero`.
+  - Generator: `scripts/numerics/level43_lean.py`. No named inputs.
+- **Statement.** The anti-invariant vector of the dual family at level 43 (1.253) is a newform: its theta combination is the eigenform of 43a1, the curve is parametrised by theta series of the same lattices, and the vanishing of the class-weighted orbital sums is a statement about that form.
+- **Classical link.** Eichler's basis problem at prime level; Honda (1968); Gross (1987) for the class-weighted sums. The link made here: the sign of the functional equation, the central zero and the orbital vanishing all come from the one permutation `w` of the classes.
+- **Could parallel.** Levels 53 and 61 (the dual families exist, 1.253); any prime level with a one-dimensional anti-invariant space.
+- **Open.** `rank 43a1(ℚ) = 1` and the order of vanishing exactly 1; the Siegel-form version of the orbital statement (at level 37 it uses lattices specific to that level).
+
+### 1.258 37b1: modularity by a theta parametrisation of `X₀(37) → 37b1`, `L(37b1, 1) > 0`, and the datum of the tower
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only):
+  - `BSDLadder/X0ThirtySevenBShells.lean`, `X0ThirtySevenBCurve.lean`: **`rel37b`**, the weight-20 identity `4h² = (θ_A − θ_B)²·F·(4G³ + 4G²F − 92GF² − 199F³)` in `ℤ⟦q⟧`, with `F`, `G` quadratic in the theta series of `gramA`, `gramB`, `gramC` and `x = G/F`; Kronecker certificate to `q⁶³`, Sturm in `M₂₀(Γ₀(37))`.
+  - `BSDLadder/EichlerShimura37b.lean`: `curve37b1 = [0, 1, 1, −23, −50]`, **`traces37b`** (every prime), **`modularity_37b1`**, `eq_L_cusp37b_one`, `exists_isContinuationOn_univ_E37bQ`.
+  - `BSDLadder/Rank37bValue.lean`: `frickeSign_newform37b = −1`; `f_b(it) > 0` for all `t > 0`; **`L_cusp37b_one_re_pos`**.
+  - `GrossZagier/SiegelMetaplecticBSD37b.lean`: **`datum37b1`**, `continuation_E37bQ_one`, **`analyticOrderAt_E37bQ`** (order 0 at `s = 1`), `matchesTateBSD_37b1_iff`.
+  - Generator: `scripts/numerics/x0_37b_lean.py`. No named inputs.
+- **Statement.** The second curve of conductor 37 is now attached to its newform inside the corpus, and the tower statement `siegelMetaplecticBSD_37b1` has a curve: the central value is real, positive, and equal to the value at 1 of every continuation of `L(37b1, s)`.
+- **Classical link.** Mazur–Swinnerton-Dyer (1974) for `X₀(37)` and its two quotients; Honda (1968). The link made here: `x·F` lies in the six-dimensional span of products of the three theta series although that span is a proper part of `M₄(Γ₀(37))`; positivity on the imaginary axis from the Fricke relation and `4π² > 37`.
+- **Could parallel.** Positivity of central values for other forms with Fricke sign `−1` and small level (the argument needs `4π² > N`).
+- **Open.** `rank 37b1(ℚ) = 0` by descent (the 3-isogeny), which would give the rank clause as for 11a1 and 37a1.
+
+### 1.259 Prime level in general: newform, parametrisation, Honda's route and modularity from two tables; levels 53 and 61
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only):
+  - `BSDLadder/PrimeLevelNewform.lean`: `PrimeLevel.TableEigen N` (a cusp form on `Γ₀(N)`, a coefficient table, the Hecke relations below a Sturm cutoff) gives **`TableEigen.newform : Newform N 2`**, its Fricke sign, root number, odd analytic rank and `L(f, 1) = 0` when `a_N = −1`.
+  - `BSDLadder/ThetaParam.lean`: `ThetaParam.Table`, **`ThetaParam.rel`**: the weight-20 identity `4h² = φ²·F·(4G³ + b₂G²F + 2b₄GF² + b₆F³)` for any prime `N` from two kernel checks.
+  - `BSDLadder/HondaParamGeneral.lean`: **`HondaParam.frobeniusTrace_eq_of_param_gen`**, `frobeniusTrace_eq_of_rel`: Honda's route for an arbitrary Weierstrass equation over `ℤ` (the earlier lemma needed `a₁ = 0`, `a₃ = 1`), by a change of variables over `ℤ_p`.
+  - `BSDLadder/PrimeLevelCurve.lean`: **`PrimeLevel.modularity_of_rel`**, `frobeniusTrace_eq_coeff`, the continuation statements.
+  - Level 53 (`Theta53`, `Newform53`, `X0FiftyThree`, `Modularity53`, `GrossZagier/OrbitalBocherer53`): **`newform53`**, **`rel53`**, **`modularity_E53Q`** for `53a1 = [1, −1, 1, 0, 0]`, `continuation_E53Q_one_eq_zero` with odd order, **`orbitalBochererSum53a_eq_zero`**.
+  - Level 61 (`Theta61`, `Newform61`, `X0SixtyOne`, `Modularity61`, `GrossZagier/OrbitalBocherer61`): the same for `61a1 = [1, 0, 0, −2, 1]`.
+  - Generator: `scripts/numerics/level53_61_lean.py`. No named inputs.
+- **Statement.** With 1.257, the anti-invariant vector of the dual family is a newform in Lean at each of 43, 53, 61, and its curve is parametrised by theta series of the same lattices. After the general files, a new prime level is data: Gram matrices, the combination `G`, the curve.
+- **Classical link.** Eichler's basis problem; Honda (1968); Mestre's method of graphs for the tables. The link made here: at 43, 53 and 61, `G = x·F` lies with integer coefficients in the span of the products `θ_iθ_j` of a single row of the family, although that span is a proper part of `M₄(Γ₀(N))` (9 of 12, 12 of 15, 12 of 17 dimensions).
+- **Could parallel.** Every prime level whose curve of sign `−1` has an anti-invariant vector of dimension one; composite squarefree level once Eichler orders are in the family (the paper's Question 4).
+- **Open.** Order of vanishing exactly 1 and the ranks at 43, 53, 61; why `x·F` lies in the theta-product span.
+
+### 1.260 Levels 17 and 19: the newform as a half-difference of two theta series, modularity of 17a1 and 19a1, `L(E, 1) > 0`
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only), `TauTrack/BSDLadder/`:
+  - General: `NewformHalfDiff.lean` (`HalfDiffData N`, its `newform`, Fricke sign, Hecke relations); `GenusOneTheta.lean` (`Rel gA gB P`, the weight-28 identity `4h² = φ²·F·(4G³ + b₂G²F + 2b₄GF² + b₆F³)` with `F = φ³`, by a Kronecker certificate and Sturm); `GenusOneHonda.lean` (`GenusOneCurve`: traces, modularity, continuation); `GenusOnePositive.lean` (`HalfDiffPositive`: `f(it) > 0`, `L(f, 1)` real and positive); `GenusOneRankZero.lean`.
+  - Level 19 (`Theta19`, `X0Nineteen`, `Curve19a1`): **`newform19`**, `frickeSign_newform19 = −1`, **`rel19`**, **`traces19`**, **`modularity19`** for `19a1 = [0, 1, 1, −9, −15]`, **`L_cusp19_one_pos`**, `analyticOrderAt_E19Q` (order 0), `analyticRank_newform19 = 0`.
+  - Level 17 (`Theta17`, `X0Seventeen`, `Curve17a1`): the same for `17a1 = [1, −1, 1, −1, −14]`.
+  - Generator: `scripts/numerics/genus_one_theta_lean.py`. No named inputs.
+- **Statement.** At the two prime levels of genus one with class number 2, the cusp form is `(θ_A − θ_B)/2` for the two classes of a maximal order, and the curve is `X₀(p)` parametrised by `x = G/φ³`, where `G` uses the Rankin–Cohen bracket `W = θ_A·ϑθ_B − θ_B·ϑθ_A` in addition to products of the two theta series.
+- **Classical link.** Eichler; Ligozat (1975) for `X₀(17)`, `X₀(19)` as elliptic curves; Honda (1968). The link made here: two theta series do not span enough in weight 6, and the one missing direction is their bracket.
+- **Could parallel.** The remaining genus-one prime level, 11, by the same files (it is in the corpus by Fricke's coordinates); levels of genus one and composite level once Eichler orders are in the family.
+- **Open.** `rank E(ℚ) = 0` for 17a1 and 19a1 by descent (rational torsion `ℤ/4`, `ℤ/3`), which gives their rank clauses; the degree of the parametrisation is cited, not proved. (Update 15 Dec 2026: rank 0 by descent, 1.286; strong BSD for both, 1.288.)
+
+### 1.261 Tunnell's classes `n ≡ 1 (mod 8)` and `n = 2m`, `m ≡ 1 (mod 4)`: the orders of level 32 when 2 ramifies, and the central values from one trace identity each
+
+- **Status.** Partly in Lean (14 Dec 2026; standard axioms only), `TauTrack/GrossZagier/`:
+  - `TunnellClassesOrders.lean`: the orders `S = ℤ[i] + 4𝒪_H` and `U = ℤ[i+j] + 4𝒪_H` of the Hurwitz quaternions (`ordS`, `ordU`), their class ideals and five `Gram32` structures; **`formS32_eq`** `(θ_S − θ_ab)/4 = η(4z)²η(8z)²`, **`formU32_eq`** `(θ_U − θ_J)/2 = η(4z)²η(8z)²`; the counts **`two_mul_coeff_tunnellSeries_one_eq_embS`** (`2a(n) = N₀₀ − N₁₁`) and **`two_mul_coeff_tunnellSeries_two_eq_embU`** (`2b(m) = N₀ − N₁`): Tunnell's ternary counts are differences of embedding numbers of one order by type at 2.
+  - `TunnellClassesCentral.lean`: **`tunnell_waldspurger_mod8_eq_1_of_traceHeight`** `√n·L(f₃₂, 1)·L(f₃₂ ⊗ χ_{−4n}, 1) = (π²/2)·⟨f₃₂, f₃₂⟩·a(n)²` and **`tunnell_waldspurger_even_of_traceHeight`** `√(2m)·L(f₃₂, 1)·L(f₃₂ ⊗ χ_{−8m}, 1) = π²·⟨f₃₂, f₃₂⟩·b(m)²`.
+  - **Named inputs, not proved:** `TraceHeightS n` and `TraceHeightU m`: the trace from `Γ₀(32|D|)` to `Γ₀(32)` of `Θ_K·E₁^{(32, D)}` equals an explicit combination of the theta series of the classes weighted by the embedding numbers. Each is an equality of two forms in `M₂(Γ₀(32))`; neither names an `L`-value or Tunnell's count. Checked in floating point at twelve discriminants (`scripts/numerics/tunnell_classes_trace.py`, deviation below `10⁻¹¹`); at `n = 1`, `m = 1` they are the cases `D = −4`, `−8`.
+  - Exact computations for all squarefree `n ≤ 520` (class sets, type numbers, Brandt eigenspaces, cycles): `scripts/numerics/tunnell_classes_*.py`. Account: `docs/TUNNELL-CLASSES-1-2.md`.
+- **Statement.** For `n ≡ 3 (mod 8)` Gross's method uses two orders exchanged by an involution. When 2 ramifies in `ℚ(√−n)` there is one order (type number 1), and Tunnell's count is the difference of its embedding numbers by local type at 2; the formula has the same shape, with the same constant for odd `n`.
+- **Classical link.** Tunnell (1983); Gross (1987); Waldspurger (1981); the factor `1/2` against Gross's formula is of the kind in Cai–Shu–Tian (2014) (recalled, not re-derived). The link made here: `petersson_trace_eq_central_L_product` has no coprimality hypothesis, and when `2 ∣ D` the Eisenstein factor is `32·Θ_K(32z)` with no Möbius term.
+- **Could parallel.** `f₆₄` over `ℚ(√−2n)` (the order `ℤ[√−m] + 4(1+i)𝒪_H` carries it with multiplicity 2).
+- **Update (14 Dec 2026, later).** `TunnellClassesWitness.lean`: the named inputs hold at `n = 1`, `m = 1` (`traceHeightS_one`, `traceHeightU_one`), and each is equivalent to nine coefficient identities (`traceHeightS_iff_coeff`, `traceHeightU_iff_coeff`). `TunnellClassesTwoPart.lean`: the 2-part of the trace for general level and discriminant, **`qExpansion_traceMF_thetaKE1Prod_coeff_mul`** (`tr_{N|D| → Nq₁}(Θ_K·E₁) = N·Θ_K(z)·Θ_K(ez)`), with the instances `qExpansion_traceTwo_S_coeff`, `qExpansion_traceTwo_U_coeff`. `TunnellClassesReduced.lean`: the named inputs are reduced to `TraceOddS n`, `TraceOddU m` (the trace from `Γ₀(32n₀)` to `Γ₀(32)` of the explicit form `32·Θ_K(z)·Θ_K(8z)`, resp. `32·Θ_K(z)·Θ_K(4z)`), and with the norm of 1.262 the formulas carry their constants: **`tunnell_central_value_mod8_eq_1_of_traceOdd`** `L(f₃₂ ⊗ χ_{−4n}, 1) = a(n)²·ϖ/(4√n)`, **`tunnell_central_value_even_of_traceOdd`** `L(f₃₂ ⊗ χ_{−8m}, 1) = b(m)²·ϖ/(2√(2m))`; `L_twist_eq_zero_iff_of_traceOddS`, `…U`.
+- **Open.** The odd part of the trace (the corpus's `localTraceSum` assumes the level prime to the modulus of `χ_D`; here they share the prime 2) and the coefficient side (the coefficients of the weighted theta combination as a genus sum); then the congruent-number criterion in these classes. For even `n` the curve `y² = x³ − 4m²x` has `2¹² ∣ Δ`, so its minimality at 2 needs a direct argument.
+
+### 1.262 The Petersson norm of `f₃₂` and Tunnell's formula with its constant: `L(E_n, 1) = a(n)²·ϖ/(4√n)` for squarefree `n ≡ 3 (mod 8)`
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; no named inputs), `TauTrack/CentralValue32/`:
+  - `ThetaTrace.lean`: **`qExpansion_traceMF_thetaKE1Prod_coeff`**: for a fundamental `D < 0` and `N = e·|D|` whose primes all divide `D`, with `[Γ₀(N) : Γ₀(N|D|)] = |D|`, the trace of `Θ_K·E₁^{(N, D)}` to level `N` is `N·Θ_K(z)·Θ_K(ez)` (coefficientwise).
+  - `PeterssonNorm.lean`: **`peterssonNorm_eta32`** `⟨f₃₂, f₃₂⟩ = ϖ²/(8π²)`.
+  - `TunnellConstant.lean`: **`tunnell_central_value_mod8_eq_3`** `L(f₃₂ ⊗ χ_{−n}, 1) = a(n)²·ϖ/(4√n)`; **`L_congruentCurve_one`**: the same for any continuation of the `L`-series of `E_n : y² = x³ − n²x`; the period forms (`Ω = 2ϖ`, `⟨f, f⟩ = Ω²/(32π²)`); `L_twist_eta32_div_L_eta32`; the values `L(E₃, 1) = ϖ/√3`, `L(E₁₁, 1) = ϖ/√11`, `L(E₁₉, 1) = ϖ/√19`.
+  - `TwistEight.lean`: **`L_twistChiD_neg_eight_eta32`** `L(f₃₂ ⊗ χ₋₈, 1) = ϖ/(2√2)`.
+  - Script: `scripts/numerics/petersson_norm_32.py` (exact tables; `mpmath` checks of the values).
+- **Statement.** Tunnell's formula for `n ≡ 3 (mod 8)` (1.250, 1.256) was an identity between `√n·L(f, 1)·L(f ⊗ χ_{−n}, 1)` and `⟨f, f⟩·a(n)²`; with `L(f, 1) = ϖ/4` and the norm it is the classical formula with Tunnell's constant `β = ϖ`. The norm comes from the corpus's own Rankin–Selberg theorem at `D = −4`: there `f ⊗ χ₋₄ = f`, the Eisenstein factor is `32·Θ(32z)`, the trace is `32·Θ(z)Θ(8z)`, and `32·Θ(z)Θ(8z) − 4f₃₂` is a `T₅`-eigenform of eigenvalue 6 (Sturm, nine coefficients), hence orthogonal to `f₃₂`.
+- **Classical link.** Tunnell (1983), by Shimura's correspondence and Waldspurger; the value of the norm is also `L(ψ², 2)/π²` (Rankin, Shimura) for the Hecke character `ψ` of `ℤ[i]`. The links made here: the proof of the formula is Gross's method on a definite quaternion order together with Rankin–Selberg, with no half-integral weight; and `petersson_trace_eq_central_L_product` applies at `D = −4` because it has no coprimality hypothesis, so the self-twist turns it into an equation for the norm.
+- **Could parallel.** The same self-twist at 27 (`D = −3`) and 36, 49 for the other CM newforms; the classes `n ≡ 1, 2 (mod 8)` (1.261), where `qExpansion_traceMF_thetaKE1Prod_coeff` gives the cases `n = 1`, `m = 1` of the named trace identities.
+- **Open.** The curve form at `D = −8` (`y² = x³ − 4x`); Tunnell's criterion as an equivalence with the rank under BSD is already 1.250.
+
+### 1.263 The Schottky form in every degree: `J⁽²⁾ = 0` by a power-sum identity, `J⁽ⁿ⁾ ≠ 0` for `n ≥ 4`; `L(Δ, n) > 0` at every critical integer
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; no `decide +kernel`):
+  - `Hub/SchottkyGenusTwo.lean`: in every degree `n`, with `theta2 Z α = Σ_{p ≡ α (2)} exp(πi·pᵀZp/2)` and `powerSum k X = Σ_{e, s} (Σ_α (−1)^{s·α} X_α X_{α+e})^k`: **`two_pow_mul_siegelTheta_e8`** `2ⁿ·Θ_{E₈} = powerSum 4`, **`two_pow_mul_siegelTheta_d16`** `2ⁿ·Θ_{D₁₆⁺} = powerSum 8`, **`four_pow_mul_schottkyForm`** `4ⁿ·J⁽ⁿ⁾ = (powerSum 4)² − 2ⁿ·powerSum 8`. In degree 2: `powerSum_four_sq_fin_two` (a polynomial identity in four variables, by `ring`), hence **`schottky_fin_two_eq_zero`**, `schottky_eq_zero_of_card_eq_two`, `thetaAgree_two`: the degree-2 theta series of `E₈ ⊕ E₈` and `D₁₆⁺` agree, with no hypothesis. Corollaries: `isCusp_schottky_three` (no hypothesis), and the statements of `S47/SchottkyCusp` with `NoCuspForms (Deg 1) 8` removed.
+  - `Hub/SchottkyAllDegrees.lean`: **`schottky_ne_zero_of_card`** `J⁽ⁿ⁾ ≠ 0` whenever `n ≥ 4`; `not_isCusp_schottky_deg` (`J⁽ⁿ⁾` is not a cusp form for `n ≥ 5`); `not_forall_noCuspForms`.
+  - `ShimuraKohnen/DeltaCriticalValuesPos.lean`: **`LΔ_pos`** `L(Δ, n)` is real and positive for every integer `1 ≤ n ≤ 11`; `ΛΔ_pos`, `LΔ_ne_zero`. The value at 3 comes from `⟨Δ, Δ⟩ = (225/2048)·Λ(Δ, 2)·Λ(Δ, 3)` and `Λ(Δ, 2) > 0`; the others from the period relations and the functional equation.
+  - Script: `scripts/numerics/schottky_genus2_enumerator.py`.
+- **Statement.** Both lattices are Construction A of one family of codes, `d_{2k}⁺`, and a character sum over `(ℤ/2)ⁿ` turns their theta series in every degree into power sums of the same quadratic expressions `Q_{e,s} = Σ_α (−1)^{s·α} X_α X_{α+e}` in the second-order theta constants. `J⁽ⁿ⁾` is then one explicit polynomial in those constants in every degree: identically zero as a polynomial for `n ≤ 2`, non-zero as a polynomial for `n = 3` (471 monomials, script), where it vanishes only on the thetanulls.
+- **Classical link.** Witt (1941); Igusa, Kneser (1967) for degree 3; Runge and Duke for the code side (citations from memory). The link made here: `E₈` is taken as `D₈⁺` (TauCeti's `typeE₈IsometryD8Plus`), so that no enumeration over pairs of codewords is needed; and `L(Δ, 3) > 0` from the Petersson norm rather than from a numerical bound.
+- **Could parallel.** `J⁽³⁾ = 0` from `four_pow_mul_schottkyForm` at `n = 3` and Riemann's quartic relation among the eight second-order constants; Niemeier pairs with equal theta series in low degree by the same power sums.
+- **Open.** None; `J⁽³⁾ = 0` and the addition formula are 1.268.
+
+### 1.264 Unramified cocycles at good reduction are coboundaries; Kolyvagin's argument without inertness; `Ш(11a1/ℚ)[p] = 0` for every prime `p ≠ 11`
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; no named inputs):
+  - `TauTrack/Unramified/`: `Approximation`, `FormalFiltration`, `GradedHilbert90`, `KernelOfReduction` (norm-zero points in the kernel of reduction under a cyclic group, by successive approximation along the formal-group filtration with additive Hilbert 90 on the graded pieces); `FiniteField`, `Lang` (**`exists_eq_frobenius_sub_of_cyclicNorm_eq_zero`**: on an elliptic curve over a finite field, a point of norm zero is `Φb − b`, from TauCeti's Lang isogeny); `GoodReduction` (**`exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_good`**); `Cohomology` (**`isCoboundary₁_of_unramified_of_good`**: a continuous cocycle of `G_L` in `E(L̄)` that vanishes on an open normal subgroup containing inertia is a coboundary, for `E` of good reduction over a local field `L` with `2 ≠ 0`, in any residue characteristic).
+  - `Kolyvagin/UnramifiedGood.lean`: **`DescentDatum.pointRes_classQ_eq_zero_of_unramified_good`**. `Kolyvagin/Main.lean`: the local condition above `p` is now the predicate `DescentClassesVanishAt W p w`; the chain is proved from it (`kolyvagin_selmer_eq_span_of_local`, `kolyvagin_over_rat_of_sign_neg_one_of_local`, `…_sign_one_of_local`), and the earlier inert statements are kept as corollaries (`descentClassesVanishAt_of_inert`). `Kolyvagin/MainGood.lean`: `descentClassesVanishAt_of_good`, the chain `…_of_good` with good reduction above `p` in place of inertness. `Kolyvagin/SelmerAwayClass.lean`.
+  - `Index11/ShaAllPrimes.lean`: **`torsionBy_sha_curve11a2_eq_bot`** `(hp : p.Prime) (hp11 : p ≠ 11) : Ш(11a1/ℚ)[p] = 0`; **`birchSwinnertonDyer_curve11a2_of_sha_eleven`**: BSD for 11a1 from `Ш[11] = 0` alone; `torsionBy_sha_curve11a2_eleven_eq_bot_of_local`: `Ш[11] = 0` from the local condition at the two places of `ℚ(√−7)` above 11.
+- **Statement.** Kolyvagin's classes over a ring class field `K[f]` are unramified at the places above `p` when `p ∤ f`. The inert case used that the local Galois group fixes `K[f]` outright; in general the restricted cocycle is inflated from an unramified cyclic extension and `H¹(Gal(L_n/L), E(L_n)) = 0` at good reduction. The one field `ℚ(√−7)` then serves every prime `p ≠ 2, 5, 11`; 2 and 5 were already theorems.
+- **Classical link.** Lang (1956) for `H¹(𝔽_q, E) = 0`; the vanishing of unramified classes at good reduction is standard (Mazur 1972; Milne, *Arithmetic Duality Theorems*, Chapter I §3; both recalled); Kolyvagin (1988), Gross (1991). The link made here: in the corpus's chain the inertness hypothesis was used in exactly one place, and the replacement is proved from TauCeti's Lang isogeny and formal-group filtration by a cyclic norm-zero statement `Na = 0 ⇒ a = Φb − b`, with no group-cohomology long exact sequences.
+- **Could parallel.** The same replacement in the 37a1 statements (`kolyvagin_over_rat_of_sign_one`); any curve and field once a Heegner system is given.
+- **Open.** None; `p = 11` is 1.266.
+
+### 1.265 11a1 over `ℚ(√−19)` and `ℚ(√−43)`: Heegner points, minus parts that are twice a generator, the four-field statement
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only): `Heegner/Level11Neg19.lean`, `Level11Neg43.lean` (the Heegner points of discriminants −19, −43 on `X₀(11)` in Fricke's coordinates), `Heegner/Level11HeegnerFields.lean` (generic `heegnerBaseOfForm`; `kolyvagin_11a1_Kneg19_unconditional`, `…_Kneg43_…`), `Index11/{FieldsNeg19Neg43, MinusPartFields, HeightBoundFields, IntegralPointsNeg19, IntegralPointsNeg43, IntegralPointsNeg172, AllPrimesNeg19, AllPrimesNeg43, ShaInertNeg19, ShaInertFields}.lean`: **`torsionBy_sha_curve11a2_eq_bot_of_inert_four`**, `birchSwinnertonDyer_curve11a2_of_sha_split_four'`. Scripts: `scripts/numerics/heegner_level11_fields.py`, `height_bound_11a1_fields.py`. One existing file changed: three declarations of `Heegner/Level11HeegnerSystem.lean` are no longer `private`.
+- **Statement.** The Heegner points are `(4ω − 9, 4ω + 35)` over `ℚ(√−19)` and `(8ω + 49, −88ω − 303)` over `ℚ(√−43)`. Their minus parts on the twists are not integral, `(1065/4, 33517/8)` and `(769209/16, 675794317/64)`, but each is `2G` with `G` an integral point (`(−171, −3971)` on `E^(−19)`; `(−2967, −20339)` on the model of `E^(−43)` with `D = −172`), and `G` is divisible by no `n ≥ 2` by a height bound on the minimal model and a sieve for integral points.
+- **Classical link.** Gross–Zagier and Kolyvagin; the index of the Heegner point is 2 for these two fields in the tables (recalled). After 1.264 the result at inert primes is a second proof; what stays of independent use is the index statement itself: the Heegner point over each of the four fields is divisible by no `n ≥ 3`.
+- **Could parallel.** `ℚ(√−35)`, `ℚ(√−39)`, … for the same curve; the index 2 as the product of the Manin constant and Tamagawa data in Gross–Zagier's formula.
+- **Open.** None for this entry.
+
+### 1.266 `Ш(11a1/ℚ)[11] = 0` at split multiplicative reduction; the Birch–Swinnerton-Dyer statement for 11a1 with no hypotheses
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; no named inputs):
+  - `Unramified/Node.lean`: **`exists_pow_eq_mul_of_prod_pow_eq_one`** (Hilbert 90 for `kˣ`, `k` finite, from cyclicity) and `exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_node`: on the non-singular points of a split nodal cubic over a finite field (Tau Ceti's `nodeAddEquiv` to `kˣ`), a point of norm zero is `πc − c`.
+  - `Unramified/SplitNode.lean`: the same for `E₀(L_n)`, the points of non-singular reduction over an unramified extension (the kernel of reduction as in 1.264, which never used good reduction), and `m·a = σb − b` for every norm-zero `a ∈ E(L_n)`, `m = [E(L_n) : E₀(L_n)] ≤ max(4, v(Δ_min))` (Tau Ceti's `index_nonsingularReduction_baseChange_le_of_isUnramified`).
+  - `Unramified/Cohomology.lean` (refactored): `isCoboundary₁_of_unramified_of_norm`: an unramified cocycle `c` with `p·c` a coboundary and `m·a = σb − b` for norm-zero `a`, `gcd(m, p) = 1`, is a coboundary; 1.264's theorem is the case `m = 1`. `Unramified/CohomologySplitNode.lean`: **`isCoboundary₁_of_unramified_of_splitNode`** for primes `p > max(4, v(Δ_min))`. `Kolyvagin/UnramifiedSplitNode.lean`: the bridge to descent data (`p·D.Q g = gP − P`).
+  - `Index11/ShaEleven.lean`: `descentClassesVanishAt_curve11a2_eleven` (over any quadratic field: `v_w(11⁵) ≤ 10 < 11`, the model is minimal at `w`, the reduction has the node `(5, 5)` with rational tangents `±5`); **`torsionBy_sha_curve11a2_eleven_eq_bot`**; **`torsionBy_sha_curve11a2_eq_bot_of_prime`** `Ш(11a1/ℚ)[p] = 0` for every prime `p`; **`birchSwinnertonDyer_curve11a2 : (curve11a2.baseChange ℚ).BirchSwinnertonDyer`**.
+- **Statement.** Tau Ceti's `BirchSwinnertonDyer` for a curve is: the order of vanishing at 1 equals the rank, and, when `Ш` is finite, the leading coefficient equals the BSD quotient. For 11a1 the rank is 0, `L(E, 1) = Ω/5`, and the second clause reduces to `#Ш = 1`, which follows from `Ш[p] = 0` at every prime. The ladder that led here: `Ш[2]` by the isogeny to 11a3, `Ш[5]` by 5-descent, the Heegner point over `ℚ(√−7)` and its index, surjectivity of `ρ̄_p` for `p ≠ 5`, Kolyvagin's descent, and the local conditions of 1.264 and this entry.
+- **Classical link.** Kolyvagin (1988); Gross–Zagier (1986); Rubin and Kolyvagin for the first examples of finite `Ш`; the local statement is `H¹_{unr}(K_w, E) ≅ H¹(𝔽, Φ)` with `Φ` the component group (recalled; Milne, *Arithmetic Duality Theorems*, I.3). The link made here: the component group enters only through the index bound `[E : E₀] ≤ max(4, v(Δ))`, and the argument is again a norm-zero statement on cyclic unramified layers, so the prime `p = 11` of bad reduction needs no Tate uniformisation and no height bound.
+- **Could parallel.** Every curve with a Heegner system and `p` larger than the Tamagawa numbers at multiplicative places; 37a1 once its Heegner system is in Lean.
+- **Open.** None; `Ш = 0` as a group is 1.267.
+
+### 1.267 `Ш(11a1/ℚ) = 0`: `H¹` of a compact group with discrete coefficients is torsion; the leading-coefficient clause with no finiteness hypothesis
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; no named inputs):
+  - `Unramified/H1Torsion.lean`: `index_nsmul_eq_d0_of_forall_mem_eq_zero` (a cocycle vanishing on a subgroup `U` of finite index has `[G : U]·c = d⁰(−Σ_{G/U} c)`); **`isAddTorsion_H1`**: for a compact topological group `G` and a discrete `G`-module `M`, the explicit `H¹(G, M)` is a torsion group (compactness alone suffices; the stabiliser of a locally constant cocycle under right translation is an open subgroup).
+  - `Index11/ShaTrivial.lean`: `eq_bot_of_torsionBy_prime_eq_bot` (a subgroup of a torsion group with no `p`-torsion for any prime is trivial); **`sha_curve11a2_eq_bot : (curve11a2.baseChange ℚ).sha = ⊥`**; `finite_sha_curve11a2` (an instance), `natCard_sha_curve11a2`; **`L_curve11a2_one_eq_bsdQuotient`**, **`leadingCoeff_curve11a2_eq_period_div_five`**: for every continuation `F` of the `L`-series, `F(1) = Ω/5 =` the BSD quotient, with no hypothesis on `Ш`.
+- **Statement.** With 1.264 and 1.266: for 11a1 the rank is 0, `Ш = 0`, and `L(E, 1) = Ω·c₁₁·#Ш/#E(ℚ)²_tors = Ω/5`. Both clauses of Tau Ceti's `BirchSwinnertonDyer` hold with nothing assumed.
+- **Classical link.** Kolyvagin (1988) with Gross–Zagier (1986) give finiteness of `Ш` in analytic rank 0 and 1; for 11a1 the full formula is in the literature through explicit descents at the remaining primes (recalled; no single reference checked here). The link made here: none beyond 1.264 and 1.266; this entry is the assembly.
+- **Could parallel.** 37a1 (rank 1) needs the Heegner system at level 37 and the height of the generator; 17a1, 19a1 need a Heegner point and its index.
+- **Open.** None.
+
+### 1.268 `J⁽³⁾ = 0`: the degree-16 relation among second-order theta constants of genus 3; Schottky's form in degree 4 is a non-zero cusp form
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; no named inputs; no kernel checks), `TauTrack/Hub/`:
+  - `SchottkyGenusThreeTheta.lean`: **`thetaChar_sq`**: in every degree, `θ[a; b](Z)² = Q_{a,b}(X(Z))` (the addition formula, by `(m, m′) ↦ (m + m′ + a, m − m′)`).
+  - `SchottkyGenusThreeRelation.lean`: **`riemann_three_term`** `r₁ = r₂ + r₃` in degree 3, each `r_i` a product of four thetanulls (`θ[000; 0**]`, `θ[000; 1**]`, `θ[100; 0**]`), proved as an identity of lattice sums over `ℤ^{4×3}` by two row permutations, one sign change and one Hadamard substitution `M ↦ (HM − 1 ⊗ e₁)/2`.
+  - `SchottkyGenusThreePoly.lean`: **`powerSum_schottky_fin_three`** `(ΣQ⁴)² − 8·ΣQ⁸ = −336·(A² + B² + C² − 2AB − 2AC − 2BC)` with `A = r₁²`, `B = r₂²`, `C = r₃²` as products of four `Q`; checked in nine variables `a_i, b_i, ω` with `ω² = Π(a_i² − b_i²)` (one `linear_combination`), never in the eight theta constants.
+  - `SchottkyGenusThree.lean`: **`schottky_fin_three_eq_zero`**, `thetaAgree_three`; **`exists_cusp_ne_zero_four : (schottky (Deg 3)).IsCusp ∧ schottky (Deg 3) ≠ 0`**; `schottky_fin_eq_zero_iff : schottky (Fin g) = 0 ↔ g ≤ 3`; `isCusp_and_ne_zero_schottky_deg_iff` (a non-zero cusp form exactly in degree 4); `not_noCuspForms_four`.
+  - Script `scripts/numerics/schottky_genus3_relation.py`; account `docs/SCHOTTKY-GENUS-THREE.md`.
+- **Statement.** With 1.263, `4ⁿ·J⁽ⁿ⁾` is the polynomial `(ΣQ⁴)² − 2ⁿ·ΣQ⁸` in second-order theta constants. In degree 3 it is `−336` times the rationalisation `Π(r₁ ± r₂ ± r₃)` of Riemann's relation, so it vanishes on `ℍ₃`. The theta series of `E₈ ⊕ E₈` and `D₁₆⁺` therefore agree in degrees 1, 2, 3 and differ from degree 4 on, and `J⁽⁴⁾` is a non-zero element of `ker Φ` in weight 8: Schottky's form. No statement about `S₈(Γ₂)` or `S₈(Γ₃)` is used.
+- **Classical link.** Witt (1941); Igusa, Kneser (1967) for degree 3; Igusa (1981) for `J⁽⁴⁾` as Schottky's relation (all recalled). The links made here: the 36 non-zero `Q` fall into nine quadruples, each the `(ℤ/2)²`-Hadamard transform of a vector `(a, b, c, ·)` with `c² = a² − b²`, which turns the degree-16 identity in eight variables into a short identity in nine; and the three-term relation is the degree-3 case of the lattice-sum identity behind Jacobi's `θ₃⁴ = θ₂⁴ + θ₄⁴` (triality of `D₄` on four rows).
+- **Could parallel.** The same three-term identity in every degree (Riemann's theta formula in general); other pairs of lattices in one genus from codes; degree 5 and beyond, where `J⁽ⁿ⁾` is no longer cuspidal.
+- **Open.** `J⁽⁴⁾` vanishes exactly on the Jacobian locus (Schottky, Igusa): not attempted.
+
+### 1.269 The trace over the odd part of the level when level and discriminant share the prime 2; Tunnell's classes `n ≡ 1, 2 (mod 8)` reduced to an identity of counts
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only), `TauTrack/GrossZagier/`:
+  - `TunnellClassesLocal.lean`, `TunnellClassesOddCoeff.lean`: the local sums and the coefficients of `Θ_K` slashed by `Γ₀(32)` when `D = D₂·D_o` with `D₂ ∈ {−4, −8}` and `D_o` odd (`OddSplit`).
+  - `TunnellClassesOddTrace.lean`: **`qExpansion_traceMF_odd_coeff`**: every coefficient of the trace from level `L·|D_o|` to level `L` of `Θ_K`-products, `L = e·|D₂|`, as `oddTraceRHS` (a class number term and genus sums twisted by `χ_{D₂}`). The corpus's earlier trace (`localTraceSum`) assumed level and discriminant coprime.
+  - `TunnellClassesGenus.lean`: `qExpansion_traceOddS_coeff`, `qExpansion_traceOddU_coeff` (the two classes); `traceOddS_iff_genusCountS`, `traceOddU_iff_genusCountU`; witnesses `genusCountS_one`, `genusCountU_one`; **`tunnell_central_value_mod8_eq_1_of_genusCountS`**, **`tunnell_central_value_even_of_genusCountU`** and the vanishing criteria `L_twist_eq_zero_iff_of_genusCountS/U`.
+  - Named inputs, one per class, replacing `TraceOddS/U` of 1.261: `GenusCountS n`, `GenusCountU m`: for `m < 9`, the Sturm polynomial in the embedding numbers by type at 2 equals `32·genusSum`. They name no modular form, no trace and no `L`-value. Checked in exact arithmetic for all squarefree `n ≡ 1 (mod 8)` and `m ≡ 1 (mod 4)` up to 520 (`scripts/numerics/tunnell_classes_interface.py`).
+  - Account: `docs/TUNNELL-CLASSES-1-2.md` §5.4, §8.1–§8.3.
+- **Statement.** For squarefree `n ≡ 1 (mod 8)`: `L(f₃₂ ⊗ χ_{−4n}, 1) = a(n)²·ϖ/(4√n)`, and for `n = 2m`, `m ≡ 1 (mod 4)`: `L(f₃₂ ⊗ χ_{−8m}, 1) = b(m)²·ϖ/(2√(2m))`, each from one identity between counts of embeddings of `ℤ[√−n]` into the orders `S`, `U` by type and class-number expressions. The trace side is complete; the boundary term is half of the coprime case, because in `Γ₀(32)` only upper-triangular classes modulo `D_o` carry a constant term.
+- **Classical link.** Gross (1987), Proposition 6.4 (recalled) for prime level coprime to `D`; Tunnell (1983) by Waldspurger. The link made here: the product relation for the local sums at 2 comes from the CRT factorisation at the identity matrix, with no Gauss sum evaluated.
+- **Could parallel.** Any level sharing a prime with the discriminant (level 64, the curves `y² = x³ − 4m²x`).
+- **Open.** `GenusCountS n`, `GenusCountU m` for all `n`, `m`: the count of triples `(α, β, b)` through the bimodule decomposition for the orders `S`, `U` (the inert analogue is `GrossHeightTunnell*.lean`); the `m = 0` identity is Gauss's three-squares theorem (`S73.LegendreThreeSquares.gauss`), the link not yet written.
+
+### 1.270 Theta series of degree `n` on `Γ₀⁽ⁿ⁾(N)`: Weil operators by intertwining, the character `χ_L(det D)`, Siegel modular forms with level, the Yoshida lifts at 11 and 37 as forms
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; no named inputs; no kernel checks), `TauTrack/SiegelLevel/` (eight files):
+  - `Tuples.lean`, `Weyl.lean`, `Covariance.lean`: Weyl operators `W(p, t)` on `ℂ[Aⁿ]`, `A = L^∨/L`, normalised with the phase `exp(−πi Σ⟪p_i, t_i⟫)`, so that the three generator operators intertwine them with no cocycle; **`exists_isWeilOperator`**: every `γ ∈ Sp(2n, ℤ)` has an invertible `R` with `R ∘ W(h) = W(γh) ∘ R` and `Θ_vec(γZ) = j(γ, Z)^k · R Θ_vec(Z)` (closure induction on `standardSubgroup_eq_top`).
+  - `Gamma0.lean`: `Gamma0 n N` (`C ≡ 0 mod N`); `exists_eval_zero_of_mem_Gamma0` (for `γ` in it, evaluation at 0 after `R` is a multiple of evaluation at 0); `thetaMultiplier : Gamma0 n N →* ℂ`; **`siegelTheta_smul_of_mem_Gamma0`**.
+  - `Generation.lean`: **`Gamma0_eq_genSubgroup`**: `Γ₀⁽ⁿ⁾(N)` is generated by `gT S`, `gU U`, `gL (N·S)` and the diagonal embeddings of `Γ₀(N)ⁿ`.
+  - `Character.lean`: `siegelTheta_dPoint` (`Θ(diag τ) = ∏ ϑ(τ_i)`); **`siegelTheta_smul_eq_nebentypus`**: `Θ_L(γZ) = χ_L(det D)·det(CZ + D)^k·Θ_L(Z)` for every even lattice of rank `2k` and level dividing `N`, in every degree.
+  - `Form.lean`: `SiegelLevelForm n k N χ` (holomorphic, `χ(det D)`-equivariant, bounded after every slash by `Sp(2n, ℤ)`), with addition, scalars, restriction of level; `slash_siegelTheta_eq` (every slash of `Θ_L` is a linear form in `Θ_vec`); `thetaLevelForm`.
+  - `Yoshida.lean`: `quatThetaForm`; **`yoshidaCusp11Form`**, **`yoshidaCusp37bForm`**, **`yoshidaDiag37aForm`** as elements of `SiegelLevelForm n 2 N 1` in every degree, and `yoshidaCusp11_smul` etc. on `Γ₀⁽²⁾(11)`, `Γ₀⁽²⁾(37)`.
+  - Script `scripts/numerics/siegel_level_gamma0.py`; account `docs/SIEGEL-LEVEL.md`.
+- **Statement.** The lifts of 1.248 and 1.250, until now functions on `ℍ_n`, are Siegel modular forms of weight 2, level 11 and 37, trivial character. Cuspidality (Φ at every cusp) is not part of this entry.
+- **Classical link.** Andrianov–Maloletkin (1975) for the transformation law of theta series of degree `n` with level; Yoshida (1980) for the lifts (both recalled). The links made here: on `Γ₀⁽ⁿ⁾(N)` the operators `W(Ap, Cp)` and `W(Ap, 0)` coincide exactly, so evaluation at 0 is an eigenvector by invariance under multiplication operators alone, with no Gauss sum of degree `n` and no Schur lemma; the character is found on generators, the only Gauss sum being the one in the degree-one Hecke–Schoeneberg law.
+- **Could parallel.** Odd rank on `Γ₀⁽ⁿ⁾(4N)` (the intertwining relations do not use the rank); theta series with pluriharmonic coefficients; Hecke operators with level.
+- **Open.** Φ at every cusp and cuspidality of the lifts; uniqueness of `R(γ)` (a homomorphism `Sp(2n, ℤ) → GL(ℂ[Aⁿ])`).
+
+### 1.271 Kohnen–Zagier beyond dimension one: the averaged formula in every dimension; weight 24, both eigenforms, at `D = 1` and `D = 5`; the fourth Fourier coefficient of the adjoint lift
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only), `TauTrack/ShimuraKohnen/`:
+  - `KohnenZagierAveraged.lean`: for `D > 0` fundamental and weight `4j` (`j ≥ 2`), the pairing form `peterssonInnerFd_shkCusp_poincarePos`, **`poincarePos_coeff_eq_sum_L`** (the `|D|`-th coefficient of the `D`-th Poincaré series of the plus space is an explicit constant times `Σ_f L(f ⊗ χ_D, 2j)/⟨f, f⟩` over the newforms of level one), and **`averaged_kohnenZagier_pos`** (`Σ_i |c_{g_i}(D)|²/⟨g_i, g_i⟩` equals the same sum for every orthogonal basis `(g_i)` of the plus space). `kohnenZagierPos_of_orthogonal_splitting`: the individual formula from an orthogonal splitting; the dimension-one theorem of the corpus is recovered from it.
+  - `KohnenZagierAveragedNeg.lean`: `pjPlusK_coeff_eq_sum_L`, the same for `D < 0`, weight `4m − 2` (`m ≥ 5`), on the Jacobi side.
+  - `AdjointFourierFour.lean`: **`adjointFourierFour`**: for a `T₂`-eigenform `f` of weight `4j` with eigenvalue `a`, the coefficient of `e(τ)` in `(Φ₁*f)` at frequency 4 is `(a − 2^{2j−1})·b(f)·e^{−2πv}`, by unfolding over the forms of discriminant 4; this replaces `T(4)` on the plus space, which the corpus does not have.
+  - `KohnenZagierWeight24.lean`, `KohnenZagierWeight24Five.lean`: `dim S⁺_{25/2} = 2`, Kohnen's isomorphism by a `2 × 2` determinant, the Kohnen forms `kohnenForm f`; **`kohnenForm_orthogonal`**; **`kohnenZagier_weight24_at_one`**, **`kohnenZagier_weight24_five`** (the individual formula for both eigenforms of weight 24 at `D = 1` and `D = 5`, no hypotheses); `L_weight24_central_value_pos`; **`a2_sq`**: `a(2)² = 1080·a(2) + 20468736`, so `a(2) = 540 ± 12√144169`, read off the Shimura lift; `kohnenZagier_weight24_of_relation` for every fundamental `D > 0` from Kohnen's relation `c(4D) + χ_D(2)·2¹¹·c(D) = a(2)·c(D)` at `D`.
+  - `PosPlusSpace.lean`: an appended section (multiplication by `E₆`, the two-coefficient criterion at `λ = 12`); nothing above it changed. `open private` is used in two new files to reach private lemmas of `AdjointPosAllD.lean` and `PosPlusSpace.lean`.
+  - Script `scripts/numerics/kohnen_zagier_weight24.py`; account `docs/KOHNEN-ZAGIER-DIMENSION-TWO.md`.
+- **Statement.** In the first level-one weight with two newforms, Waldspurger's formula holds individually for each, at `D = 1, 5`, with the orthogonality of the two half-integral weight forms proved from the frequency-4 coefficient of the adjoint and `a₁(2) ≠ a₂(2)`. The averaged formula holds in every dimension.
+- **Classical link.** Kohnen–Zagier (1981), Kohnen (1980, 1985) (recalled). The link made here: orthogonality in the plus space from two reproducing identities (frequencies 1 and 4) of the adjoint lift, with no Hecke operator on half-integral weight and no self-adjointness argument; the quadratic equation for `a(2)` from the lift, not the trace formula.
+- **Could parallel.** The frequency-`m²` coefficient of `Φ_D*` in general gives `T(m²)`-type relations in every dimension; weights 28, 32, 34, 38 (`D > 0`) by the same two-coefficient criterion.
+- **Open.** Kohnen's relation at every fundamental `D` (then the weight-24 formula holds for all `D`); weight 30 and the Jacobi side need a module structure on `PlusCuspForm`.
+
+### 1.272 Siegel's `Φ` at every cusp for theta series of prime level; the Yoshida lifts at 11 and 37 are non-zero cusp forms on `Γ₀⁽²⁾(11)`, `Γ₀⁽²⁾(37)`
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; no named inputs), `TauTrack/SiegelLevel/`:
+  - `Unique.lean`: `eq_smul_of_commute_weyl` (an operator commuting with all Weyl operators is a scalar); **`IsWeilOperator.unique`**.
+  - `Boundary.lean`: `tendsto_siegelThetaVec_pinch_pad` (the vector-valued theta series in the pinch limit); `BoundaryOp`, the relation `KRel` between elements of `Sp(2(n+1), ℤ)` fixing the last basis vector and elements of `Sp(2n, ℤ)`, and `KRel.boundaryOp`.
+  - `Klingen.lean`: **`exists_decomposition`**: for `N` prime, `Sp(2(n+1), ℤ) = Γ₀(N)·P ∪ Γ₀(N)·J·P`, `P` the stabiliser of the last basis vector. `Generation.lean` gains stabiliser subgroups and a Bézout vector lemma (statements of 1.270 unchanged).
+  - `Cusp.lean`: `tendsto_slash_siegelTheta_pinch_of_kRel(_gJ)`; `BoundaryPair` (the boundary value of `F|γ` is `χ(γ₀)` or `χ(γ₀)·κ` times a slash of `G` one degree down); `BoundaryPair.tendsto_zero`; `boundaryPair_quatThetaForm` (`κ = −1/N`); `SiegelLevelForm.IsCuspForm` (`Φ(F|γ) = 0` for every `γ ∈ Sp(2n, ℤ)`); **`yoshidaCusp11Form_isCuspForm`**, **`yoshidaCusp11Form_ne_zero`**, **`yoshidaCusp37bForm_isCuspForm`**, **`yoshidaCusp37bForm_ne_zero`** (also for the index type `Fin 2`); **`yoshidaDiag37aForm_not_isCuspForm`** with its boundary values at every cusp: `cusp37a|q'` and `−(1/37)·cusp37a|(Jq')`; level 32: `yoshidaCusp32Form` as a form, `Φ = 0` on the two double cosets `Γ₀·P`, `Γ₀·J·P`.
+  - `Fourier.lean`: `hasSum_yoshidaCusp11Form` etc.: the Fourier coefficients of the forms are the Gram counts `yoshidaCoeff11`, `yoshidaCoeff37b`, `yoshidaCoeff37a`, `yoshidaCoeff32` of 1.248 and 1.250.
+  - Script `scripts/numerics/siegel_level_cusps.py`; account `docs/SIEGEL-LEVEL.md` §7–§12.
+- **Statement.** At prime level the boundary value at any cusp of a combination of theta series of one level is the same combination one degree down, up to a constant depending only on the weight, `|L^∨/L|` and the multiplier. Hence the lifts at 11 and 37b, which vanish in degree 1, are cusp forms, and they are non-zero.
+- **Classical link.** Yoshida (1980), Böcherer–Schulze-Pillot (1991) for the Yoshida lifts as cusp forms (recalled). The link made here: two double cosets for prime level and the uniqueness of the Weil operator reduce every cusp to the standard one and its Fricke image, with no classification of `0`-dimensional cusps.
+- **Could parallel.** Composite level, where more orbits occur (four at `N = 4`).
+- **Open.** Level 32 at the remaining cusps (`gcd(c, 32) ∉ {1, 32}`), where the boundary value involves individual components of the vector-valued theta series; Fourier expansion of a general `SiegelLevelForm`; `γ ↦ R(γ)` packaged as a homomorphism.
+
+### 1.273 Heegner points at every prime level, through `(j(τ), j(Nτ))`: Shimura reciprocity for a class of functions on `X₀(N)`, the Hecke orbit as a Galois orbit, and the bridge structure
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only), `TauTrack/HeegnerBridge/`, `N` prime, `K` any imaginary quadratic field:
+  - `Trace.lean`, `Rationality.lean`: `IsGamma0Fn N R F` (holomorphic on `ℍ`, `Γ₀(N)`-invariant, meromorphic at both cusps with `q`-expansions over `R`); **`exists_aeval_j_eq_trace`** (the trace to level one is a polynomial in `j` over `R`); **`exists_rational_expression`** (every such `F` is a rational expression in `j` and a separating function `s` of the class, with denominator a square Vandermonde); `isGamma0Fn_j`, `isGamma0Fn_jN`.
+  - `CMValues.lean`: `RatExpr.psi_value`, **`RatExpr.artin_value`**: Shimura reciprocity for the whole class at CM points of the order of conductor `f`.
+  - `Roots.lean`: **`natCard_ker_mapPic`**: `#ker(Pic(O_{fp}) → Pic(O_f)) = p − χ_K(p)` for every prime `p ∤ f`; **`nodup_roots_modularPolyAt_jPic`**: the roots of `Φ_p(j(c), ·)` are simple and are the neighbours of `c` and the classes above it.
+  - `Heegner.lean`: `HeegnerPrime K N`, `IsHeegnerPoint` (`j(τ) = j(c)`, `j(Nτ) = j([𝔫]c)`); **`exists_heegnerTau`** for every class of every order of conductor prime to `N`; `injective_orbitVal_heegner`; `psi_heegnerValue`, `artin_heegnerValue`; **`hecke_orbit_isHeegnerPoint`**, **`sum_hecke_eq_sum_fibre`**: at an inert prime `q`, the Hecke orbit of a Heegner point is the Galois orbit `Pic(O_{fq}) → Pic(O_f)`; `cls_ne_cls'_mul`.
+  - `Bridge.lean`, `Points.lean`: **`ModularBridge N W`** (coordinates `x`, `y` in the class over `ℚ` satisfying the Weierstrass equation of `W`); `equation_heegner`, `artin_smul_point` (S1 with the Galois action over `K[f]`, of the type of the field `y` of `RingClassHeegnerPoints`), **`sum_pointC_fibre`** (S2 in `W(ℂ)` from the Eichler–Shimura relation of the parametrisation), `isHeegnerPoint_fricke`.
+  - Hypotheses of the theorems, each true and not containing the conclusion: a pair of ideals of norm `N`; `f ≠ 1` or `K ≠ ℚ(i), ℚ(√−3)`; non-degeneracy `[𝔫] ≠ [𝔫']` in `Pic(O_f)`; `q` inert; the Eichler–Shimura relation (only in `sum_pointC_fibre`).
+  - Script `scripts/numerics/heegner_bridge_nondegenerate.py`; account `docs/HEEGNER-BRIDGE.md`.
+- **Statement.** Heegner points of `X₀(N)`, their field of definition, the Galois action and the norm relation hold for every prime `N`, every `K` and every conductor prime to `N`, once the curve's parametrisation is given by coordinates in the class. No instance of `ModularBridge` exists yet, and `RingClassHeegnerPoints` itself is not yet constructed from it.
+- **Classical link.** Gross, *Heegner points on X₀(N)* (1984); Shimura reciprocity (both recalled). The link made here: counting the roots of `Φ_p(j(c), ·)` (degree `p + 1` against `p − χ_K(p)` classes above plus the neighbours) replaces the lattice classification, the fibre uniqueness and the Hecke–Picard bijection of the level-11 system (`Heegner/Level11HeegnerSystem.lean` §3.2, §3.3, §4.1, about 2 160 lines at class number one) by about 850 lines valid for all prime `N` and all `K`.
+- **Could parallel.** Composite `N` (the trace and the root count are prime-by-prime).
+- **Open.** (S2) transported from `W(ℂ)` to `W(K[fq])`; (S5); non-degeneracy as a lemma for `f²|D| > 4N²` and the degenerate conductor one (class numbers one and two); (S4); (S3) the Frobenius congruence; instances at 17, 19, 37 (task T005 for the instance data). First non-degenerate fields: `ℚ(√−47)` for 17a1 and 37a1, `ℚ(√−31)` for 19a1.
+
+### 1.274 Kohnen's `T(4)` on the plus space in the vector-valued model; `T₂ ∘ Φ_D = Φ_D ∘ T(4)`; Kohnen–Zagier at weight 24 for every fundamental `D > 0`
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; no named inputs), `TauTrack/ShimuraKohnen/`:
+  - `PlusHeckeFour.lean`: **`heckeFour`**: Kohnen's operator `T(4)` on `PosPlusCuspForm λ` for every even `λ`, defined by the coefficient formula `c(4N) + 2^{2λ−1}c(N/4)` (`N ≡ 0 mod 4`), `c(4N) + (−1)^{⌊N/4⌋}2^{λ−1}c(N)` (`N ≡ 1 mod 4`), and shown to preserve the space by the `S`-law of the two image components; `heckeFour_coeff_fundamental`.
+  - `ShimuraHeckeFour.lean`: **`heckeT_two_shkLinPos`**: `T₂(Φ_D H) = Φ_D(T(4)H)` for every fundamental `D > 0` and even `λ ≥ 2`; `heckeFour_eq_smul_of_lift`; **`kohnen_relation_of_eigen`** (Kohnen's relation at every fundamental `D > 0` for every `T(4)`-eigenform).
+  - `KohnenZagierWeight24All.lean`: `heckeFour_kohnenForm` (`T(4) g_f = a_f(2) g_f`, two derivations); `kohnen_relation`; **`kohnenZagier_weight24_fundamental`**: `|c_{g_f}(D)|²/⟨g_f, g_f⟩ = ((11)!/π¹²)·D^{23/2}·L(f ⊗ χ_D, 12)/⟨f, f⟩` for both eigenforms of weight 24 and every fundamental `D > 0`, no hypotheses; `L_weight24_twist_central_value_nonneg`, `…_eq_zero_iff` (`L(f ⊗ χ_D, 12) ≥ 0`, `= 0` iff `c_{g_f}(D) = 0`).
+  - Script `scripts/numerics/plus_hecke_four.py` (also `T(4)` on the spaces of weight 29/2 and 33/2, as script results); account `docs/KOHNEN-ZAGIER-DIMENSION-TWO.md` §5, §9 (private lemmas reached by `open private`).
+- **Statement.** Waldspurger's formula in Kohnen–Zagier's form holds individually for both newforms of weight 24 at every fundamental discriminant `D > 0`, and the twisted central values are non-negative.
+- **Classical link.** Kohnen (1980) for `T(4)` and the plus space; Kohnen–Zagier (1981) (recalled). The link made here: in the vector-valued model `(h₀, h₁)` of the plus space, the plus condition is built into the two components, so `T(4)` preserving the space follows from six modular images at `−1/τ` and `i² = −1`, with no projection operator and no `Γ₀(4)`. Hecke equivariance of the lift, not orthogonality, is what makes each lift diagonal.
+- **Could parallel.** Weights 28 and 32 (`λ = 14, 16`) given the two-coefficient criterion there; `T(p²)` for odd `p` by the same method; self-adjointness of `T(4)` (task T006).
+- **Open.** Self-adjointness of `T(4)`; the generic dimension-two statement; odd `λ` (weights 30, 34, 38) on the Jacobi side.
+
+### 1.275 The Heegner system over Kolyvagin conductors from a modular bridge: (S1), (S2), (S5) at every prime level
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only), `TauTrack/HeegnerBridge/{Transport, System}.lean`, `N` prime, any imaginary quadratic `K`:
+  - **`mapPointToC_injective`**, `mapPointToC_point`: points over `K[f]` embed into `W(ℂ)`, and the Heegner point goes to the value of the parametrisation at the Heegner point of `ℍ`; **`sum_pow_smul_point`**: the norm relation (S2) along a generator of `Gal(K[fq]/K[f])`.
+  - **`not_dvd_kolyvaginConductor`**: `N` never divides a Kolyvagin conductor (Kolyvagin primes are inert, `N` splits), with no assumption on the bad set; `cls_ne_cls'_of_one`.
+  - `systemPoint`, **`trace_systemPoint`**: exactly the field `trace` of `RingClassHeegnerPoints`, from the Eichler–Shimura relation of the parametrisation at each Kolyvagin prime; **`exists_basePointCoeff_eq_incl_sum`**, `exists_yK`, `heegnerYK`: (S5) by Galois descent.
+  - `ringClassHeegnerPointsOf` assembles `RingClassHeegnerPoints` but takes the fields `frob_cong`, `τ₀`, `τ₀_not_mem`, `σ'`, `t`, `isOfFinAddOrder_t`, `conj_y` as arguments: it is an interface for the remaining work and is not cited as a theorem.
+- **Statement.** For any curve with a `ModularBridge`, a non-degenerate field and the Eichler–Shimura relation, the Heegner system satisfies (S1), (S2) and (S5) over all Kolyvagin conductors; (S3) and (S4) remain.
+- **Classical link.** Gross, *Kolyvagin's work on modular elliptic curves* (1991) §3 (recalled).
+- **Open.** (S4) by the dihedral route (`docs/HEEGNER-BRIDGE.md` §9); (S3) level-free (task T007); non-degeneracy for `f²|D| > 4N²`; conductor one for class numbers one and two; instances (task T005). (Update 15 Dec 2026: (S3) level-free and the instances at 17 and 19, 1.279; non-degeneracy for `f²|D| > 4N²`, 1.276; conductor one over class-number-one fields, 1.287.)
+
+### 1.276 Complex conjugation on the Heegner system of a modular bridge (S4); non-degeneracy for `f²|D| > 4N²`
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only), `TauTrack/HeegnerBridge/{ConjJ, CMConj, SystemConj, NonDegenerate}.lean`:
+  - **`IsGamma0Fn.apply_J_smul`**: `F(−τ̄) = conj F(τ)` for every function of the class over `ℚ` (rational expansions high in `ℍ`, then the identity theorem), so for `j`, `j(N·)` and the coordinates of every bridge; `jN_J_smul`.
+  - **`conj_jPic_star`**, **`isHeegnerPoint_J_smul`**: `−τ̄` of a Heegner point for `𝔫` is a Heegner point for `𝔫'`, located by the dihedral relation `res_conjGal_ringClassFieldOf` alone (no root count, no non-degeneracy); `complexConj_not_mem_fixingSubgroup`.
+  - `mapPointCoeffToC_conjPoint`, `ModularBridge.pointC_J_smul`; **`ModularBridge.FrickeRelation B ε`** (`P ∘ w_N = ε·P + T₀`, `T₀` a rational torsion point; for an optimal parametrisation `ε = −w_N`, `T₀ = φ(0)`, by Manin–Drinfeld); **`conj_systemPoint`**: the field `conj_y` for `systemPoint`.
+  - `ringClassHeegnerPointsOfFricke`: `RingClassHeegnerPoints` for `systemPoint` from the bridge, the Heegner data, the Eichler–Shimura relation and the Fricke relation, with one argument taken from the structure's own fields: `hfrob` (= `frob_cong`, (S3), task T007).
+  - **`abs_discr_le_four_mul_im_sq`**: `|D_K| ≤ 4 (Im ι y)²` for every non-rational integer `y` of an imaginary quadratic `K`; **`cls_ne_cls'_of_lt`**: `[𝔫] ≠ [𝔫']` in `Pic(O_f)` whenever `𝔫 ≠ 𝔫'` and `f²|D| > 4N²`.
+- **Statement.** Of the five conditions of a Heegner system, (S1), (S2), (S4), (S5) hold at every prime level for every curve with a modular bridge and a Fricke relation, over every imaginary quadratic `K` with `[𝔫] ≠ [𝔫']` in `Cl(K)` (automatic for `|D| > 4N²`). (S3) is the one condition left.
+- **Classical link.** Gross, *Kolyvagin's work on modular elliptic curves* (1991) Prop. 5.3 (recalled).
+- **Open.** (S3) (T007); instances with their Fricke relation (T005); fields with `[𝔫] = [𝔫']` in `Cl(K)` (class numbers one and two, `|D| ≤ 4N²`). (Update 15 Dec 2026: (S3) and the instances, 1.279; the class-number-one fields, 1.287.)
+
+### 1.277 Tunnell's classes 1 and 2: the Hurwitz-order count, the boundary proved, the interior reduced to gluing and genus arithmetic
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; `decide +kernel` twice, light), `TauTrack/GrossZagier/TunnellClassesHurwitz*.lean` (thirteen files):
+  - Stage I: `hurwitzCount_S`, `hurwitzCount_U`: the count of triples `(α, β, b)` in the Hurwitz order with `α, β` pure of norm `N` and `32 | nrd(αb − bβ)` equals `18·sturmS`, `18·sturmU`; `genusCountS_of_hurwitzCountS`, `genusCountU_of_hurwitzCountU`; the reduction `hurwitzCount_eq_sum_fineCount`, `hurwitzCount_zero_eq` (Gauss's three-squares theorem).
+  - **`fineBoundary`**: the boundary count (`αb = bβ`) for every squarefree `N > 1`, `N ≡ 1, 2 mod 4`, no hypotheses; `tunnell_central_value_mod8_eq_1_of_fineInteriorS`, `tunnell_central_value_even_of_fineInteriorU`.
+  - The interior: vectors of norm `N` as optimal embeddings of `𝓞_K`, `K = ℚ(√−N)` (`TunnellClassesHurwitzPic`); **`ncard_homSet`**: intertwiners of a pair of embeddings of norm `k` number `2·ν([𝔦], k)`; `card_fiber_classOf` (each class has twelve vectors); **`pairCount_eq_genus`**: the intertwiner pair count as a genus-character sum; `genusChar_W_odd`.
+  - **`tunnell_central_value_mod8_eq_1_of_glue_arith`**, **`tunnell_central_value_even_of_glue_arith`**: Tunnell's formulas from two named inputs, both true (checked exactly by `scripts/numerics/tunnell_classes_hurwitz.py --pairs`) and neither containing the conclusion: `GlueCount` (the glued interior count is `2^{−|T'|}` times the intertwiner pair count) and `GenusArith` (finite genus-character and divisor-sum arithmetic).
+- **Statement.** For squarefree `n ≡ 1 mod 8` and `n = 2m`, `m ≡ 1 mod 4`, Tunnell's central-value formulas reduce to an equidistribution statement for gluing at odd primes and a finite identity of genus characters.
+- **Classical link.** Gross, *Heights and the special values of L-series* (1987) §1–3; Tunnell (1983) (recalled). The link made here: Tunnell's theta-series coefficients as counts of intertwining pairs in the Hurwitz order, so that Gross's optimal-embedding machinery (`S73`) computes them.
+- **Open.** `GenusArith` (routine, needs `primeDiscrsOf(−4n) = insert (−4) (primeDiscrsOf n)`); `GlueCount` (the sign-reversing map `Φ_p` of `docs/TUNNELL-CLASSES-1-2.md` §11.3 step 4(ii)); then Tunnell unconditional for these classes. (Update 15 Dec 2026: both proved and the formulas unconditional, 1.283.)
+
+### 1.278 Weak and strong BSD in formal-conjectures' formulation: the bridge to TauCeti, `Ш` as the same group over every number field, `StrongBSD` for 11a1
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; task T003, implemented by Gemini, reviewed here), `TauTrack/BSDBridge/`:
+  - `Statements.lean`: the definitions of `google-deepmind/formal-conjectures` at commit `1888ddd` (`HasMeromorphicContinuation`, the period, minimal discriminant, regulator, Tamagawa product, `tateShafarevich`, `WeakBSD`, `bsdQuotient`, `StrongBSD`), restated in namespace `FormalConjectures`; compared here definition by definition with the upstream files (differences are dot notation, the `⁄` notation for `baseChange`, and explicit universe annotations). Upstream's `sorry` instance `mordell_weil` is replaced by TauCeti's proved Mordell–Weil instance.
+  - `LocalApprox.lean`, `ShaBridge.lean`: **`tateShafarevichEquivSha`**: formal-conjectures' `Ш` (continuous cohomology, local conditions at all places) is isomorphic to TauCeti's `E.sha`, for every elliptic curve over every number field (local injectivity of the coefficient map, Milne, *Arithmetic Duality Theorems* I.3.10, by explicit approximation at real places and all finite places, `p = 2` included).
+  - `InvariantsBridge.lean`: `regulator_eq`, `period_eq_minimalRealPeriod`, `tamagawaProduct_eq` over `ℚ`.
+  - `LSeriesBridge.lean`, `Main.lean`: `abscissaOfAbsConv_LFunction_le` (`≤ 3/2`); **`strongBSD_iff_birchSwinnertonDyer_and_finite_sha`**, `weakBSD_iff_analyticOrderAt_eq_finrank` over `ℚ` given a continuation to `ℂ`; `bsdQuotient_eq`; **`weakBSD_curve11a1`**, **`strongBSD_curve11a1`** (with 1.264–1.267).
+  - `WeakBSDCurves.lean`, `AnalyticCurves.lean`: `WeakBSD` for 27a3, 32a2, 288a1, 37a1, 389a1; `tunnell_congruent_number_iff_of_weakBSD`.
+- **Statement.** The strong form of the Birch–Swinnerton-Dyer conjecture, in the formulation of formal-conjectures, holds for 11a1; the weak form holds for 11a1, 27a3, 32a2, 37a1, 288a1 and 389a1.
+- **Classical link.** Milne, *Arithmetic Duality Theorems* I.3.10 (recalled). The link made here: the two Lean definitions of `Ш` (Galois cohomology with continuous local conditions; TauCeti's) are the same group over every number field.
+- **Open.** `StrongBSD` for the other curves (needs `Ш` finite and the leading coefficient at each); `WeakBSD` from TauCeti's rank clause for every curve with a continuation (general, given modularity). (Update 15 Dec 2026: `StrongBSD` for 11a3 (1.280), Cremona's 11a2 (1.284), 17a1 and 19a1 (1.288).)
+
+### 1.279 The Frobenius congruence at every prime level, and the Heegner systems of 19a1 over ℚ(√−31) and 17a1 over ℚ(√−47)
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; tasks T005 and T007, implemented by Gemini, reviewed here), `TauTrack/HeegnerBridge/Congruence/` and `TauTrack/HeegnerBridge/Instances/`:
+  - `AwayInt.lean`, `BoundedDenom.lean`: coordinates of any `B : ModularBridge N W` have bounded denominators; `bridgeDenomInt B` and the localisation `ℤ[1/M]`.
+  - `CyclotomicDescent.lean`, `HeckeKronecker.lean`: cyclotomic descent at every prime (2 included); Kronecker's congruence `Φ_ℓ(X, Y) ≡ (X^ℓ − Y)(X − Y^ℓ) mod ℓ` carried to `q`-expansions, `kroneckerQuot`; integrality of cleared Heegner values.
+  - `LocalReduction.lean`, `FrobCong.lean`: **`frob_cong_systemPoint`**, the axiom (S3) of 1.275 at every prime level; **`ringClassHeegnerPointsOfBridge`**, the full Kolyvagin input `RingClassHeegnerPoints` from a modular bridge, a `FrickeRelation` and the Eichler–Shimura relation alone (with 1.273–1.276).
+  - `GenusOneFricke.lean`, `GenusOneBridge.lean`: for a curve with the genus-one data of `BSDLadder/GenusOneHonda` (theta difference of two quaternary forms) and an integral isometry `Pᵀ G P = A` of their Gram matrices, the modular bridge with coordinates in `ℤ[1/2]`, the Fricke relation with `ε = −1`, and the Eichler–Shimura relation at every good prime (from the Honda traces).
+  - `Bridge19.lean`, `Bridge17.lean`: `bridge19`, `fricke19` (`T₀ = (5, −10)`, order 3), `hecke19`; `bridge17`, `fricke17` (`T₀ = (7, −21)`, order 4), `hecke17`.
+  - `QuadraticSplit.lean`: 19 splits in ℚ(√−31) and 17 in ℚ(√−47), with `[𝔫] ≠ [𝔫']` in `Pic`.
+  - `HeegnerSystem19.lean`, `HeegnerSystem17.lean`: **`ringClassHeegnerPoints19`**, **`ringClassHeegnerPoints17`**, and `_of_field` versions over any Heegner field with `disc ≠ −3, −4` and non-degeneracy; excluded sets `{2, 19}` and `{2, 17}`.
+  - Scripts `heegner_bridge_19_17.py` (equations to `q^35`, torsion orders, `P(w_N τ) = −P(τ) + T₀`) and `kronecker_heegner_cong.py` (`Φ_3, Φ_5, Φ_7` mod ℓ, descent at level 19, Heegner congruences) pass.
+- **Statement.** For 19a1 and 17a1, the Heegner points on the ring class fields of ℚ(√−31) and ℚ(√−47) satisfy every axiom of a Kolyvagin system (norm relations, Frobenius congruence, Fricke action, Eichler–Shimura), with nothing assumed.
+- **Classical link.** Kronecker's congruence for the modular polynomial and the Eichler–Shimura relation (recalled); Gross, *Kolyvagin's work on modular elliptic curves* §3 (recalled). The link made here: the Frobenius congruence is proved once for every prime level from a bridge whose coordinates have bounded denominators, so each new curve costs only its bridge, its Fricke relation and its traces; for the genus-one levels these come from a Gram isometry of two quaternary forms.
+- **Open.** Kolyvagin's bound for 19a1 and 17a1 (large image, the unramified argument and `y_K ∉ pE(K)`, as in `Index11/ShaAllPrimes`), then `StrongBSD` through 1.278; bridges at levels where `X₀(N)` has genus above one. (Update 15 Dec 2026: the first two done over ℚ(√−2), 1.287, 1.288.)
+
+### 1.280 Strong BSD for 11a3, and weak and strong BSD along isogenies over ℚ
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; no named inputs; from the link-up scan `docs/LINKUPS-2026-12-14.md`), `TauTrack/Linkups/Isogeny11.lean`, `BSD11a3.lean`:
+  - **`weakBSD_iff_of_isogeny`**: for an isogeny `E₁ → E₂` over ℚ, formal-conjectures' `WeakBSD` holds for `E₁` if and only if it holds for `E₂` (equal `L`-functions, equal ranks).
+  - **`strongBSD_iff_of_isogeny`**: the same for `StrongBSD`, given that `L(E₂, s)` is entire and the two BSD quotients agree. The second input is Cassels' theorem, true and discharged below for 11a3.
+  - `sha_eq_bot_of_card_selmerGroup_eq_index`: over a number field, `Ш(E₁) = 0` follows from `#Sel_φ(E₁) = [E₂(K) : φE₁(K)]` and `Ш(E₂) = 0`. With it, **`sha_curve11a3_eq_bot`**, `tateShafarevich_curve11a3_eq_bot` and `weakBSD_curve11a3`.
+  - `tamagawaProduct_curve11a3 = 1`, `isGlobalMinimal_curve11a3`.
+  - The real place: `range_pointMapHom_phi11Real_eq_top` (the 2-division polynomial of 11a1 has one real root, so the 5-isogeny is onto on real points), `natCard_ker_phi11Real = 5`, **`minimalRealPeriod_curve11a3`**: `Ω(11a3) = 5·Ω(11a1)`.
+  - `bsdQuotient_curve11a3` (equal to that of 11a1), **`birchSwinnertonDyer_curve11a3`** (TauCeti's form), **`strongBSD_curve11a3`** (formal-conjectures' form).
+  - Labels: the corpus and TauCeti use LMFDB labels, so `curve11a2` is Cremona's 11a1 and `curve11a3` is Cremona's 11a3, `y² + y = x³ − x²`, the curve `X₁(11)`.
+- **Statement.** The Birch–Swinnerton-Dyer conjecture holds for 11a3 with no hypotheses, in both TauCeti's and formal-conjectures' strong form. Weak BSD is an isogeny invariant over ℚ. Strong BSD is one as well, given Cassels' equality of BSD quotients.
+- **Classical link.** Cassels, *Arithmetic on curves of genus 1* VIII (1965); Tate (1966): isogeny invariance of BSD (recalled); Vélu (1971) for the isogeny. The link made here: with 1.278, each new strong BSD result transfers along its isogeny class once the periods and the Tamagawa numbers are compared, and the real period is compared through the kernel and image of the isogeny on real points.
+- **Open.** Cremona's 11a2 (LMFDB 11.a1), which needs the other 5-isogeny; the isogeny classes of 19a1 and 17a1 once round 3 gives their strong BSD. (Update 15 Dec 2026: Cremona's 11a2 proved, 1.284.)
+
+### 1.281 Gross's constant is a Petersson norm: Gross's formula at every discriminant, Böcherer's identity in period form, one shape at 11, 37 and 32
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; no named inputs), `TauTrack/Linkups/GrossPeriods.lean`, `BochererPeriods.lean`, `CentralValues.lean`:
+  - `L_eq_of_coe_eq`, `L_twistForm_chiD_eq`: the Birch–Manin twist and the twist of the Rankin–Selberg files have the same `L`-function.
+  - **`two_pi_mul_peterssonInner_cusp37b`**: `2π⟨f_b, f_b⟩ = 3·L(f_b, 1)·Ω_b`; **`kappa_eq_peterssonInner`**: `κ = i·(4π²/3)·⟨f_b, f_b⟩`, the constant of 1.224.
+  - **`gross_formula_37b_of_isFundamentalDiscr`**: the modular-symbol formula of 1.224, previously checked at the 23 discriminants of the table, at every fundamental `D < 0` inert at 37.
+  - `sqrt_mul_L_twist_cusp37b`: `√|D|·L(f_b ⊗ χ_D, 1) = 2π·Ω_b·m(D)²`; `two_pi_mul_peterssonInner_eta11` and `sqrt_mul_L_twist_eta11`: `√|D|·L(f₁₁ ⊗ χ_D, 1) = π·Re w·m₁₁(D)²` for every fundamental `D < 0` inert at 11.
+  - **`bocherer_yoshidaCusp11Form`**, **`bocherer_yoshidaCusp37bForm`**: each Yoshida lift (1.248, 1.272) is a non-zero Siegel cusp form of degree 2, and `√|D|·L(f ⊗ χ_D, 1)` is a period times the square of its Fourier coefficient at `T_D`.
+  - `HasCentralValueFormula` and **`centralValueFormulas_three_levels`**: one predicate, with instances for 11a1, 37b1 and 32a2 (Tunnell's formula, 1.262).
+- **Statement.** The definite form (1.244) and the modular-symbol form (1.224) of Gross's formula are one statement, valid at every admissible discriminant. At levels 11, 37 and 32 each twisted central value times `√|D|` is a period of the newform times the square of an integer: Gross's `m(D)`, a Fourier coefficient of the Yoshida lift, or Tunnell's `a(n)`.
+- **Classical link.** Gross, *Heights and the special values of L-series* (1987) Prop. 11.2; Waldspurger (1981); Böcherer and Schulze-Pillot (1991); Tunnell (1983); the Riemann bilinear relation and Birch–Manin (recalled). The link made here: one comparison at `D = −8` (`m = 2`) identifies Gross's constant with the Petersson norm, which puts 1.224, 1.244, the Yoshida lifts and Tunnell's formula in one normalisation.
+- **Open.** The comparison of `π·Re w` and `Ω_b` with TauCeti's minimal periods; Böcherer's identity at level 32.
+
+### 1.282 Heegner systems of 19a1 and 17a1 over every Heegner field with `|D| > 4N²`
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only), `TauTrack/Linkups/HeegnerLargeDiscr.lean`: `discr_ne_of_lt`, **`ringClassHeegnerPoints19_of_lt`**, **`ringClassHeegnerPoints17_of_lt`**.
+- **Statement.** For every imaginary quadratic `K` in which `N = 19` (resp. 17) splits and `|disc K| > 4N²` (1444, resp. 1156), the Kolyvagin input `RingClassHeegnerPoints` exists. The non-degeneracy input of 1.279 and `D ≠ −3, −4` are discharged by `cls_ne_cls'_of_lt` (1.276).
+- **Classical link.** Gross, *Kolyvagin's work on modular elliptic curves* (1991) §3 (recalled).
+- **Open.** `y_K ∉ pE(K)` over such fields (class number at least 2); the class-number-one route is task T008. (Update 15 Dec 2026: T008 done, 1.287.)
+
+### 1.283 Tunnell's classes 1 and 2 unconditional: gluing equidistribution and genus arithmetic proved
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no named inputs; no kernel `decide`), `TauTrack/GrossZagier/TunnellClassesHurwitz{GenusArith, GlueLocal, GlueFlip, Glue}.lean`:
+  - **`genusArith_of_split`**: the input `GenusArith` of 1.277 for every splitting `D = E·D_o` with `E` an even prime discriminant and `D_o` odd. The ingredients are complement symmetry from the product formula for genus characters, `r_{S, {E} ∪ T}(2^j n) = χ_S(2^j)·r̃_{S,T}(n)`, and the pairing of `S` with `S ∪ {P}` at `p ∤ n₁`. Instances `genusArith_S`, `genusArith_U`.
+  - **`glueCount_general`**: for `2N = 2^e·D_o`, `D_o` odd and squarefree, `4^e ∣ N·k₊`, `4^e ∣ N·k₋` and `D_o ∣ k₊ + k₋`, `fineCount N k₊ k₋ · 2^{|T|} = intertwinerPairCount N k₊ k₋`, with `T` the primes of `D_o` not dividing `k₊`. The fine set is the set of glued intertwiner pairs (`ncard_fineSet`). Gluing is automatic at 2 (`hdvd_two_pow_of_nrd`) and at `p ∣ (D_o, k₊)` (`glue_dvd`, through isotropic vectors mod `p`); at `p ∤ k₊` exactly one sign glues (`glue_sign`). The signs are equidistributed by an involution `ι` on decorated quadruples, built from a generator `ḡ` of `𝒪α + 𝒪p` (the Hurwitz order has class number one): `exists_gen_Vp`, `iota_iota`, `ncard_sgn_flip`. `glueCount_of`, `glueCount_S`, `glueCount_U`.
+  - **`tunnell_central_value_mod8_eq_1`**: `L(f₃₂ ⊗ χ_{−4n}, 1) = a(n)²·ϖ/(4√n)` for squarefree `n ≡ 1 (mod 8)`, `n > 1`; **`tunnell_central_value_even`**: `L(f₃₂ ⊗ χ_{−8m}, 1) = b(m)²·ϖ/(2√(2m))` for squarefree odd `m ≡ 1 (mod 4)`. Here `a`, `b` are the coefficients of `tunnellSeries 1`, `tunnellSeries 2` and `ϖ` is the lemniscate constant.
+- **Statement.** With 1.262 (`n ≡ 3 (mod 8)`), Tunnell's central-value formula with its constant is proved for every squarefree `n` in the three classes where the root number of `E_n : y² = x³ − n²x` is `+1`: `n ≡ 1, 2, 3 (mod 8)`.
+- **Classical link.** Tunnell, *A classical Diophantine problem and modular forms of weight 3/2* (1983), by Shimura's correspondence and Waldspurger; Gross, *Heights and the special values of L-series* (1987) §1–3 (recalled). The link made here: the proof runs through Gross's definite quaternion method in the Hurwitz order and Rankin–Selberg, with no forms of half-integral weight. Tunnell's coefficients become counts of glued intertwiner pairs, and equidistribution of the gluing at an odd prime comes from an explicit involution, without local matrix algebras.
+- **Open.** The curve form `L(E_n, 1)` for these classes, as `L_congruentCurve_one` gives for `n ≡ 3 (mod 8)`; one statement for all squarefree `n` (the classes `n ≡ 5, 6, 7 (mod 8)` have root number `−1`); the relation with Tunnell's congruent-number criterion (1.250). (Update 15 Dec 2026: all three done, 1.285.)
+
+### 1.284 BSD for Cremona's 11a2: the whole isogeny class of `X₀(11)`
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no named inputs), `TauTrack/Linkups/Velu11a2.lean`, `Curve11a2.lean`, `Selmer11a2.lean`, `BSD11a2.lean`; account `docs/BSD-11A2.md`; exact checks `scripts/numerics/bsd_11a2.py`. Cremona's labels: `E₁ = 11a1 = X₀(11)` (TauCeti's `curve11a2`), `E₂ = 11a2 = y² + y = x³ − x² − 7820x − 263580` (TauCeti's `curve11a1`, LMFDB 11.a1), `E₃ = 11a3 = X₁(11)`.
+  - **`phi11a2`**: Vélu's 5-isogeny `φ : E₁ → E₂` with kernel `E₁(ℚ) = ⟨(5, 5)⟩`, `degree_phi11a2`, and **`pullbackDifferential_phi11a2`**: `φ^*ω₂ = ω₁`. The rational maps (denominator `(x − 5)(x − 16)`) are checked against the Vélu sums and the equation of `E₂`.
+  - `Curve11a2`: `torsion_cremona11a2_eq_bot` (Nagell–Lutz, with root exclusions mod 11 and mod 3), `finrank_point_cremona11a2 = 0` (pulled along `φ`), `tamagawaProduct_cremona11a2 = 1` (`I₁` at 11), `isGlobalMinimal_cremona11a2`, `weakBSD_cremona11a2`.
+  - The real place: `φ` is onto on real points (`range_pointMapHom_phi11a2Real_eq_top`; the real root of the 2-division polynomial of `E₂` is bounded to twelve decimals), the real kernel has order 5, `realKummerRatio_phi11a2 = 1/5`, **`minimalRealPeriod_cremona11a2`**: `Ω(11a2) = Ω(11a1)/5`.
+  - The descent: for the dual `ψ = φ̂ : E₂ → E₁`, `ker ψ ≅ μ₅` Galois-equivariantly (`weilDualEquiv`); `μ₅(ℚ₅) = 1` (`rootsOfUnity_five_placeFive`, since `(2ζ + 2ζ⁴ + 1)² = 5` has odd valuation); `ψ^*ω₁ = 5ω₂`, so Cassels' local formula gives `#H¹_ψ(ℚ₅) = 5`; `5^i·11^j` is a fifth power in `ℚ₅` only for `i = j = 0`, so restriction to `ℚ₅` embeds `Sel_ψ`; **`natCard_selmerGroup_dual_phi11a2`**: `#Sel_ψ = 5 = [E₁(ℚ) : ψE₂(ℚ)]`; **`sha_cremona11a2_eq_bot`** from `Ш(11a1) = 0` by 1.280's `sha_eq_bot_of_card_selmerGroup_eq_index`.
+  - **`bsdQuotient_cremona11a2`** (equal to that of 11a1, `Ω(11a1)/5`), **`birchSwinnertonDyer_cremona11a2`** (TauCeti's form), **`strongBSD_cremona11a2`** (formal-conjectures' form), and **`strongBSD_isogenyClass_X₀_11`**, `birchSwinnertonDyer_isogenyClass_X₀_11`: the three curves 11a1, 11a2, 11a3 together.
+- **Statement.** The Birch–Swinnerton-Dyer conjecture, in TauCeti's form and in the strong form of formal-conjectures, holds with no hypotheses for every elliptic curve over ℚ isogenous to `X₀(11)`. For 11a2 every invariant is computed: trivial torsion, rank 0, Tamagawa product 1, `Ω = Ω(X₀(11))/5`, `Ш = 0`.
+- **Classical link.** Vélu (1971) for `φ`, the quotient of `J₀(11)` by its cuspidal group (Ogg 1974, Mazur 1977); Cassels, *Arithmetic on curves of genus 1* VIII (1965): the local Kummer-ratio formula, used here at `ℝ` and at 5; the isogeny invariance of the BSD quotient (Cassels 1965; Tate 1966), here obtained for this pair from the explicit local data. The link made here: the `ψ`-descent needs only the prime 5, because `μ₅(ℚ₅) = 1` makes the local condition at 5 alone cut the Selmer group down to the image of `E₁(ℚ)`.
+- **Could parallel.** The isogeny classes with a `μ_p`-kernel dual: 19a, 17a and 37b through 1.280's `strongBSD_iff_of_isogeny`; the generic form of `μ_p(ℚ_p) = 1` and the `p`-th power test in `ℚ_p`.
+- **Open.** `Sel_ψ ≅ E₁(ℚ)` as groups (only the orders are compared); moving the Weil-dual and kernel lemmas into S56's generic section.
+
+### 1.285 Tunnell's theorem for every squarefree `n`: `L(E_n, 1) = c(n)²·ϖ/(κ(n)√n)`, and the root number `−1` of the classes 5, 6, 7 by Birch's twisting lemma at level `N`
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no named inputs on the formulas), `TauTrack/CentralValue32/CongruentCurveTwo.lean`, `CongruentCurveLFunction.lean`, `TwistFrickeLevel.lean`, `Eta32Fricke.lean`, `TunnellAllN.lean`; account `docs/TUNNELL-ALL-N.md`, outline in `docs/PROOF-OUTLINES.md`; script `scripts/numerics/tunnell_all_n.py`.
+  - **`L_congruentCurve_one_eq_tunnellCoeff`**: for every squarefree `n ≥ 1` and every continuation `F` of the `L`-series of `E_n : y² = x³ − n²x` to a set containing 1, `F 1 = c(n)²·ϖ/(κ(n)√n)`, where `c(n) = a(n) = (tunnellSeries 1).coeff n`, `κ = 4` for odd `n`, and `c(n) = b(n/2) = (tunnellSeries 2).coeff (n/2)`, `κ = 2` for even `n` (`tunnellCoeff`, `tunnellKappa`). `L(E_n, s)` is entire for every squarefree `n` (`exists_isContinuationOn_univ_congruentCurve_of_squarefree`).
+  - The curve form in the classes 1 and 2: `L_congruentCurve_one_mod8_eq_1`, `L_congruentCurve_two_mul_one`, from 1.283 through `congruentCurve_LFunction_eq_of_twist`: `a_k(E_n) = c(k)·a_k(E₁)` for every completely multiplicative `c` that agrees with `(−n/·)` at the primes `p ≡ 1 (mod 4)` and vanishes at the odd primes dividing `n` (since `a_p(E₁) = 0` for `p ≡ 3 (mod 4)`, the twist by `χ_{−n}`, `χ_n` or `χ_{−4n}` gives the same curve); at 2, `y² = x³ − 4m²x` is minimal (`isMinimal_congruentCurveInt_two_mul`, Tate's algorithm read modulo 8).
+  - **`FrickeLevel.normalizedFricke_twistForm`** (Birch's twisting lemma at level `N`, weight 2): if `f|W_N = c₀·f` and `ψ` is a primitive quadratic character of conductor `r` prime to `N`, then `f ⊗ ψ` is an eigenform of `W_{Nr²}` with eigenvalue `c₀ψ(−N)/N`; **`FrickeLevel.L_twistForm_one_eq_zero`**: the central value vanishes when the sign is `−1`.
+  - The classes 5 and 7: `f₃₂|W₃₂ = −f₃₂` (`eta32Form_frickeGL_smul`) and `χ_D(−32) = −1` for `D = n`, resp. `D = −n`. The class 6: `g = f₃₂ ⊗ χ₈`, built as a translate of `f₃₂` by `1/8`, lies on `Γ₀(64)` with `g|W₆₄ = −g` (`gForm`, `gForm_frickeGL_smul`, `qExpansion_gForm_coeff`), and `E_{2m} = g ⊗ χ_{−m}` with `χ_{−m}(−64) = −1`. Hence **`L_congruentCurve_one_eq_zero_of_mod8`**: `L(E_n, 1) = 0` for squarefree `n ≡ 5, 6, 7 (mod 8)`; on the coefficient side `c(n) = 0` there (`x² + 2y²` misses 5 and 7 mod 8, `x² + 4y²` misses 3 mod 4).
+  - **`L_congruentCurve_one_eq_zero_iff_tunnellCoeff`** (unconditional), **`tunnell_congruent_number_iff_of_rankClause_all`**: under the rank clause of BSD for `E_n`, `n` is congruent iff `c(n) = 0`; `isCongruentNumber_of_rankClause_of_mod8`; the ternary forms `tunnell_congruent_number_iff_ternary_odd`, `_even`.
+  - Values: `L(E₁, 1) = ϖ/4`, `L(E₂, 1) = ϖ/(2√2)`, `L(E₁₀, 1) = 2ϖ/√10`, `L(E₁₇, 1) = 4ϖ/√17`, `L(E₄₁, 1) = 0`, `L(E₅, 1) = L(E₆, 1) = L(E₇, 1) = 0`.
+- **Statement.** Tunnell's central-value formula with its constant holds for every squarefree `n`, with no hypotheses: `L(E_n, 1) = c(n)²·ϖ/(4√n)` for odd `n` and `c(n)²·ϖ/(2√n)` for even `n`. In particular `L(E_n, 1) = 0` if and only if Tunnell's ternary counts satisfy his equality, and, under the rank part of BSD, Tunnell's criterion decides every congruent number.
+- **Classical link.** Tunnell, *A classical Diophantine problem and modular forms of weight 3/2* (1983), both formulas with his constant `β = ϖ`; Birch's twisting lemma and the pseudo-eigenvalue of a twist, `w(f ⊗ ψ) = w(f)ψ(−N)` (Atkin–Li 1978); Tate's algorithm at 2; the root number `−1` of `E_n` for `n ≡ 5, 6, 7 (mod 8)`. The links made here: with 1.262 and 1.283, the whole of Tunnell's formula is reached by Gross's quaternion method and Rankin–Selberg, without half-integral weight; and the class 6 is brought to a level prime to the twisting character by moving to level 64 with `f₃₂ ⊗ χ₈`, which is a translate of `f₃₂` because its coefficients live on `n ≡ 1 (mod 4)`.
+- **Could parallel.** `L_twistForm_one_eq_zero` for every newform of known Fricke sign (the eta-quotient forms at 11, 37, 389 and their twists); the translate construction of `f ⊗ χ₈` for the other CM forms whose coefficients are supported on `n ≡ 1 (mod 4)`.
+- **Open.** The unconditional half `c(n) ≠ 0 → n` not congruent (Coates–Wiles for the CM curve `E_n`; construction sheet in `docs/TUNNELL-ALL-N.md` §10, with routes by elliptic units, Rubin's Euler system, Kolyvagin through S79, or a uniform 2-descent for primes `p ≡ 3 (mod 8)`); the sign `+1` in the classes 1, 2, 3 as a functional-equation statement; the twist at its exact Atkin–Li level rather than `Nr²`; rewiring `TunnellCongruentNumber.congruentCurve_LFunction_eq` through the general twist lemma. (Update 15 Dec 2026: the uniform 2-descent is done for Genocchi's four families, with `c(n) ≠ 0` and weak BSD on three of them, 1.295.)
+
+### 1.286 Rank 0, `Ш` at the small primes and `L(E, 1)/Ω` for 19a1 and 17a1, with the prime-level invariants in general form
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; task T009, implemented by Gemini, reviewed here), `TauTrack/GenusOneBSD/`:
+  - `Cubic76.lean`, `Selmer19a3.lean`, `Velu19.lean`: a 2-descent on 19a3 (`y² + y = x³ + x² + x`) over the cubic field of discriminant `−76` (class number one; the unit `1 + 2θ` excluded at 2), `#Sel₂(19a3) = 1`; Vélu's 3-isogeny `phi19 : 19a3 → 19a1` with kernel `{O, (0, 0), (0, −1)}`; **`finrank_point_E19Q`** (rank 0) and `sha_torsionBy_two_E19Q`.
+  - `Selmer17a1.lean`: a 2-descent over `ℚ × ℚ(i)` on the model `Y² = X³ + 30X² + 289X`; the local conditions at 17 and 2 leave `#Sel₂ = 2 = #E(ℚ)[2]`; **`finrank_point_E17Q`** and `sha_torsionBy_two_E17Q`. `WeakBSD.lean`: **`weakBSD_curve19a1`**, **`weakBSD_curve17a1`**.
+  - `ShaThree19Local.lean`, `ShaThree19Kummer.lean`, `ShaThree19Selmer.lean`, `ShaThree19.lean`: **`sha_torsionBy_three_E19Q`**, by the descent along `phi19` and its dual: Kummer ratios 3 at 19 and 1 at 3, `3` not a cube modulo 19 (`3⁶ ≡ 7`), and the Greenberg–Wiles formula give `#Sel₃(19a1) ≤ 3 = #E(ℚ)[3]`.
+  - `PrimeLevelInvariants.lean`, general for `W/ℤ` with `Δ = −N^k`, `N` prime: **`galRep_surjective_of_prime_power_disc`** (`ρ̄_p` onto `GL₂(𝔽_p)` for odd `p ∤ k` with `a₂ ≢ 3 (mod p)`); **`localCondition_of_split_Ik`** (Kolyvagin's local input (h3) over a quadratic field in which `N` splits, for `p ∤ k(N − 1)`, `p ≠ N`) and `localCondition_ne_N_of_prime_power_disc`; **`descentClassesVanishAt_of_splitNode`** (the local vanishing at `w ∣ N` behind `Ш[N] = 0`, from an integral split-node witness `(x₀, y₀, α)` when `2k < min(12, N)`); `tamagawaProduct_of_split_Ik`. Instances: `card_torsion_E19Q = 3`, `card_torsion_E17Q = 4`, `tamagawaProduct_E19Q = 3`, `tamagawaProduct_E17Q = 4`, and the split nodes `(5, 9, 4)` at 19, `(7, 13, 12)` at 17, `(5, 5, 5)` at 11.
+  - `CentralValuePeriod.lean`: **`exists_mul_L_one_eq_mul_minimalRealPeriod`**: for a genus-one curve with the data of 1.260 and 1.279 and Fricke sign `−1`, `m·L(f, 1) = k·Ω` with `k` prime to `m = ord(T₀)`, `T₀ = φ(0)`; the proof evaluates the parametrisation at the Fricke fixed point `i/√N`, with no Manin lattice. **`L_cusp_one_eq_minimalRealPeriod_div_of_lt`**: a crude bound fixes `k = 1`. `continuation_E19Q_one_eq_period_div_three` (`L(E, 1) = Ω/3`), `continuation_E17Q_one_eq_period_div_four` (`Ω/4`); `birchSwinnertonDyer_iff_of_rank_zero` (general), `bsdQuotient_E19Q`, `bsdQuotient_E17Q`.
+  - Script `bsd_quotient_19_17.py` passes: `Ω(19a1) = 1.35975973348831…`, `Ω(17a1) = 1.54707975355112…`, `L/Ω = 1/3`, `1/4`.
+- **Statement.** 19a1 and 17a1 have rank 0 and satisfy the weak BSD conjecture; `Ш[2] = 0` for both and `Ш[3] = 0` for 19a1; `L(E, 1) = Ω/3` and `Ω/4`; their BSD quotients are `Ω·#Ш/3` and `Ω·#Ш/4`.
+- **Classical link.** Mazur, *Modular curves and the Eisenstein ideal* (1977): for prime `N` the cuspidal class `(0) − (∞)` has order `n = num((N − 1)/12)` and is all of `J₀(N)(ℚ)_tors` (Ogg's conjecture), and the component group at `N` is cyclic of order `n` (with Rapoport); the Eisenstein congruence `a_ℓ ≡ 1 + ℓ (mod n)`. For `N = 11, 17, 19`, where `J₀(N)` is the curve, `v_N(Δ) = c_N = #E(ℚ)_tors = n = 5, 4, 3`, and with the Hasse bound at 2 the congruence forces `3 − a₂ = n`. Serre (1972) for large image of semistable curves (a transvection from the Tate curve at `N`); Cassels' Kummer ratios; the Greenberg–Wiles formula. The links made here: `L(E, 1)/Ω = 1/n` read from the order of `φ(0)` and the value of the parametrisation at the Fricke fixed point, once for the genus-one prime levels; the local inputs of Kolyvagin's argument and `Ш[N] = 0` stated once for `Δ = −N^k`.
+- **Could parallel.** A general `p`-isogeny descent (a Vélu isogeny `φ : E′ → E` of prime degree `p` with `c_N(E) = p`, `c_N(E′) = 1`, `c_p = 1`, `E′[φ] ≅ ℤ/p`, `p` not a `p`-th power modulo `N`; T009 report); the 2-descents at other prime levels.
+- **Open.** The two descents as general theorems. (Update 15 Dec 2026: both general, 1.293.)
+
+### 1.287 Class-number-one Heegner systems at every prime level; 19a1 and 17a1 over ℚ(√−2) with explicit `y_K`
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; task T008, implemented by Gemini, reviewed here), `TauTrack/HeegnerBridge/BaseOne/` and `TauTrack/HeegnerBridge/Instances/`:
+  - `HeckeOrbitOne.lean`, `FrobCongOne.lean`, `SystemOne.lean`: **`HeegnerBaseOne`**: for a prime `N`, a `ModularBridge N W` with a `FrickeRelation`, and an imaginary quadratic `K` of class number one in which `N` splits, the base point is data. The conductor-one Hecke orbit (`hecke_orbit_isHeegnerPoint_one`), automatic non-degeneracy for non-empty conductors, the Frobenius congruence (S3) including the degenerate conductor `{q}` (`frob_cong_singleton_of_away`), and **`ringClassHeegnerPointsOfBase`**, `ringClassHeegnerPointsOfBaseAway`: the full `RingClassHeegnerPoints` system from that data (the shared structures of 1.273–1.279 unchanged).
+  - `QuadTwist.lean`: `quadTwist W D` for every `W/ℤ` (`a₁ ≠ 0` allowed) with its anti-equivariant isomorphism over `K`; `y_K ∉ pE(K)` reduced to the minus part on the twist.
+  - `SplitNeg2.lean`, `BaseOneModularCert.lean`, `HeegnerBase19.lean`, `HeegnerBase17.lean`: Sturm identities on `Γ₀(19)` and `Γ₀(17)` certified by Kronecker substitution, the evaluation of `E₄`, `E₆` at `i√2` through `SL₂(ℤ)`, and Bézout elimination: **`yK19 = (−1 − √−2, −3 − 2√−2)`** at `τ = (−6 + √−2)/19`, **`yK17 = (−√−2, −1 − 2√−2)`** at `τ = (−7 + √−2)/17`; `ringClassHeegnerPoints19Base`, `ringClassHeegnerPoints17Base`.
+  - `Saturation19.lean`, `Saturation17.lean`: the minus parts on the twists by `−8`, `2·(9, 19)` on `Y² = X³ − 2X² − 36X + 118` and `(−3, 85)` on `Y² = X³ − 44X + 7120`; height bounds and a sieve over integral points; **`yK19_not_mem_nsmul`** (every odd prime, 3 included), **`yK17_not_mem_prime_nsmul`** (every prime, 2 included).
+  - Script `heegner_base_19_17.py` passes (identities exact; `mpmath` agreement to 30 digits printed, not asserted). The Heegner points, the twists and the minus parts agree with an independent PARI calculation made here before the task.
+- **Statement.** For 19a1 and 17a1 the Heegner point over ℚ(√−2) is explicit, the Kolyvagin system over the ring class fields of ℚ(√−2) holds with nothing assumed, and `y_K` is divisible in `E(K)` by no odd prime (by no prime at all for 17a1).
+- **Classical link.** Birch, *Heegner points of elliptic curves* (1975), and Gross, *Kolyvagin's work on modular elliptic curves* (1991), recalled. The links made here: the class-number-one system is built once for every prime level with the base point as data; the explicit `y_K`, reached by certified modular identities with no numerical input, makes its non-divisibility a finite check, so Kolyvagin's argument runs without the Gross–Zagier formula, as for 11a1 (1.264–1.267).
+- **Could parallel.** `heegnerBaseOne11` from the CM evaluations of `Level11.lean`, `Level11Neg8.lean` (T008 step 5, not attempted); the other class-number-one fields.
+- **Open.** As under Could parallel.
+
+### 1.288 Strong BSD at the genus-one prime levels: `X₀(11)`, `X₀(17)` and `X₀(19)` from one theorem
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; the joint target of round 3, implemented by Gemini, reviewed here), `TauTrack/BSDBridge/StrongBSDCurves.lean`:
+  - **`strongBSD_of_prime_level_heegner`**: let `W/ℤ` have `Δ = −N^m` with `N > 4` prime, `0 < m`, `2m < min(12, N)`, `c₄` prime to `Δ`, an integral split-node witness at `N`, `c_N = ∏ c_v = #E(ℚ)_tors = m`, `#E_ns(𝔽_N) = N − 1`, and for every prime `p ∤ 2m`: `a₂ ≢ 3 (mod p)` and `p ∤ N − 1`. Given an entire `L(E, s)` with `L(E, 1) = Ω/m`, `Ш[p] = 0` for `p ∣ 2m`, and a Heegner system over a quadratic field in which `N` splits with `y_K ∉ pE(K)` for `p ∤ 2m`: rank 0, `Ш = 0`, TauCeti's `BirchSwinnertonDyer`, and formal-conjectures' `StrongBSD`. Kolyvagin at `p = N`, through the split node, supplies the rank as well.
+  - `kolyvagin_19a1` (`p ∉ {2, 3, 19}`), `kolyvagin_19a1_at_19`, `kolyvagin_17a1` (`p ∉ {2, 17}`), `kolyvagin_17a1_at_17`.
+  - **`sha_E19Q_eq_bot`**, **`sha_E17Q_eq_bot`**, `tateShafarevich_curve19a1_eq_bot`, `tateShafarevich_curve17a1_eq_bot`, **`birchSwinnertonDyer_E19Q`**, **`birchSwinnertonDyer_E17Q`**, **`strongBSD_curve19a1`**, **`strongBSD_curve17a1`**, `strongBSD_curve11a1_of_prime_level` (a second proof of 1.278's), **`strongBSD_genusOne_prime_levels`**.
+  - Review: build under a 10 GB cap (30808 jobs, peak 5.8 GB); 28 declarations on the standard axioms; `Level19.curve19a1 = ⟨0, 1, 1, −9, −15⟩` and `Level17.curve17a1 = ⟨1, −1, 1, −1, −14⟩` by `rfl`; no existing Lean file changed.
+- **Statement.** The Birch–Swinnerton-Dyer conjecture holds, with no hypotheses and in the strong form of formal-conjectures, for the three curves `X₀(11)`, `X₀(17)`, `X₀(19)`: the prime levels at which `X₀(N)` has genus one. Each has rank 0 and `Ш = 0`, and `L(E, 1)/Ω = 1/n`, where `n = num((N − 1)/12) = 5, 4, 3` is also the torsion order and the Tamagawa number at `N`.
+- **Classical link.** Kolyvagin (1988–1990) with an explicit Heegner point; Mazur (1977) for `n` (1.286); for these three curves the full BSD formula was known (Kolyvagin's bound with descents at the small primes; Cremona's tables). The link made here: one theorem whose hypotheses are finite data at `N`, a Heegner system and descents at the primes dividing `2n`; the three instances differ only in that data.
+- **Could parallel.** The isogeny classes 19a (19a2, 19a3) and 17a (17a2–17a4) through 1.280's `strongBSD_iff_of_isogeny` and the Selmer criterion used for 11a2 (1.284); `phi19 : 19a3 → 19a1` is already in Lean. Curves of prime conductor that are not `X₀(N)` itself need a bridge from an `X₀(N)` of higher genus (37b1 through its 3-isogeny, the scan's proposal T-C).
+- **Open.** The isogeny classes of 19a1 and 17a1; the general `p`-isogeny descent of 1.286. The conditions `p ∤ N − 1`, `N` split in `K`, `2m < min(12, N)` and `Δ < 0` are removed in 1.289. (Update 15 Dec 2026: both done, 1.293.)
+
+### 1.289 Kolyvagin's local condition through the Tamagawa number; strong BSD at prime level without `p ∤ N − 1`
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; task S4 of `docs/SCALING-UP.md`), `TauTrack/LocalTamagawa/` and `TauTrack/BSDBridge/StrongBSDTamagawa.lean`:
+  - `SplitIndex.lean`: at split multiplicative reduction the index of the nonsingular reduction over an unramified extension is `v(Δ_min)` (`index_nonsingularReduction_baseChange_eq_of_isUnramified`), hence **`isCoboundary₁_of_unramified_of_splitMultiplicative`**: an unramified cocycle with `p·c` a coboundary is a coboundary when `p ∤ v(Δ_min)`. Nothing relates `p` to the residue characteristic.
+  - `DescentVanishing.lean`: **`descentClassesVanishAt_of_splitMultiplicative`**, `tamagawaNumberAt_eq_localMinimalDiscriminantValuation` (`c_w = v_w(Δ_min)`), **`descentClassesVanishAt_of_splitMultiplicative_of_tamagawa`** (`p ∤ c_w`), `descentClassesVanishAt_of_localTorsion`, `descentClassesVanishAt_of_good_or_torsion_or_vanishing`.
+  - `PrimePower.lean`, for `W/ℤ` with `|Δ| = N^k`: split multiplicative reduction at every `w ∣ N` from `c₄` prime to `Δ` and an integral node with a tangent slope in `𝔽_N`; `v_w(Δ_min) = k·v_w(N)` with `v_w(N) ∈ {1, 2}`; **`descentClassesVanishAt_forall_of_prime_power_disc`**, the local condition at every finite place of an imaginary quadratic field for every odd prime `p ∤ k`, `p = N` included and with no splitting condition on `N`; `rhoBarSurjective_of_natAbs_disc` (large image for either sign of `Δ`).
+  - `Kolyvagin.lean`: **`kolyvagin_selmer_eq_span_of_vanishing`**, `kolyvagin_rank_and_sha_over_K_of_vanishing`, **`kolyvagin_over_rat_of_sign_neg_one_of_vanishing`**, `kolyvagin_over_rat_of_sign_one_of_vanishing`, with `DescentClassesVanishAt` at every place in place of (h3) and the condition above `p`; `GoodOrVanishingAt` and the four `_of_good_or_vanishing` forms.
+  - `StrongBSDTamagawa.lean`: `kolyvagin_of_prime_power_disc`; **`strongBSD_of_prime_level_heegner_tamagawa`**, which is 1.288's theorem without `p ∤ N − 1`, without `N` split in `K`, without `2m < min(12, N)`, `#E_ns(𝔽_N) = N − 1`, `c_N = m` and `N ∤ 2α + a₁`, and with `|Δ| = N^m` in place of `Δ = −N^m`; `strongBSD_curve11a1_of_tamagawa`, `strongBSD_curve17a1_of_tamagawa`, `strongBSD_curve19a1_of_tamagawa`, `strongBSD_genusOne_prime_levels_of_tamagawa` through it.
+  - Review: build under a 10 GB cap (30818 jobs; the agent's builds peaked at 5.8 GB under 7 GB); 15 headlines on the standard axioms; no existing Lean file changed. The Selmer step reaches five private declarations of `Kolyvagin/Main.lean` by `open private` and repeats its proof with the local step replaced.
+- **Statement.** At a place of split multiplicative reduction the descent classes of Kolyvagin's argument vanish locally as soon as `p` does not divide the Tamagawa number `c_w = v_w(Δ_min)`, in every residue characteristic. For a curve over `ℤ` with `|Δ| = N^m` and split reduction at `N`, this holds at every place of every imaginary quadratic field for every odd `p ∤ m`. Strong BSD at prime level then needs the finite data at `N`, the central value, descents at the primes dividing `2m`, and a Heegner system.
+- **Classical link.** Kolyvagin (1990) and Gross, *Kolyvagin's work on modular elliptic curves* (1991), recalled: the condition `p ∤ c_ℓ` at the bad primes. Tate's curve gives the component group `ℤ/v(Δ)` at split reduction (TauCeti's `index_nonsingularReduction_eq_localMinimalDiscriminantValuation`). The link made here: the corpus's unramified-cohomology route at the split node (1.266, 1.286) meets the Tamagawa number exactly. It replaces `E(K_w)[p] = 0`, which needed `p ∤ N − 1`, and the bound `max(4, v(Δ))` on the index.
+- **Could parallel.** Non-split multiplicative places through the unramified quadratic extension (`c_w ∈ {1, 2}`); additive places with `c_w ≤ 4`. The six rank-0 curves of prime level 37–113 in `docs/SCALING-UP.md` §2 all have split reduction at `N` and `c₄` prime to `Δ`. Their integral nodes and tangent slopes, found by the agent and checked again by script here, are 37b1 `(8, 18)`, slopes 5 and 32; 67a1 `(54, 33)`, 30 and 37; 73a1 `(19, 27)`, 7 and 65; 89b1 `(21, 34)`, 20 and 68; 109a1 `(61, 24)`, 13 and 95; 113a1 `(29, 98)`, 31 and 81.
+- **Open.** For those six curves: a bridge beyond genus one, `L(E, 1)/Ω`, the Heegner points, and `Ш[p]` at `p ∣ 2m` (S1, S2, S3 of `docs/SCALING-UP.md`). Making `kolyvagin_selmer_eq_span_of_local` in `Main.lean` a corollary of `kolyvagin_selmer_eq_span_of_vanishing`, which removes the repeated proof and the `open private`. Non-split and additive places. (Update 15 Dec 2026: for 37b1 the bridge and `L(E, 1)/Ω`, 1.292; its Heegner points are task T011.)
+
+### 1.290 `L(E, 1)/Ω` from a period bridge at any level: the genus-one argument without genus one
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; task S2 of `docs/SCALING-UP.md`), `TauTrack/PeriodBridge/`:
+  - `EichlerFricke.lean`: **`eichler_smul`** (`𝓔_f(γτ) = 𝓔_f(τ) + 2πi·period f γ` for `γ ∈ Γ₀(N)`); `FrickeEigen`, `frickeEigen_neg_one_of_slash`; **`exists_eichler_fricke_sub_eq`** and its converse; **`L_one_eq_two_mul_eichler`** (`L(f, 1) = 2𝓔_f(i/√N)` for sign `−1`); `eichler_fricke_add_eq_L_one`; `L_one_eq_re`.
+  - `Basic.lean`: **`PeriodBridge N W`**, with fields `f`, `coeff_eq`, `param = exp_W ∘ 𝓔_f` and `Γ₀(N)`-invariance of `param`; no genus hypothesis and no coordinates on `ℍ`, so poles of `x, y` inside `ℍ` are allowed. Also `omegaLattice_le` (`2πi·Λ_f ⊆ Λ_W`); `ofLattice` (a bridge from that inclusion alone); `ofModularBridge` and `FrickeRelation.ofModularBridge` (the shared structures unchanged); **`FrickeRelation.frickeEigen`** (the Fricke sign of `f` follows from the relation on `W`, by discreteness of `Λ_W`); **`FrickeRelation.expCurve_L_one`** (`exp_W(L(f, 1)) = T₀`); `ofFrickeEigen`.
+  - `CentralValue.lean`, for a Fricke relation of sign `−1` with `m = ord T₀`: **`FrickeRelation.exists_int_mul_L_one_eq`** (`m·L(f, 1) = kω` with `k` prime to `m`, for the least positive real period `ω`); **`exists_mul_L_one_eq_mul_minimalRealPeriod`** (`Δ < 0`); **`exists_int_two_mul_mul_L_one_eq_mul_minimalRealPeriod`** (`Δ > 0`: `2m·L = kΩ`); **`L_one_eq_minimalRealPeriod_div_of_lt`**; **`mul_L_one_eq_of_bounds`** and **`two_mul_mul_L_one_eq_of_bounds`** (two-sided bounds fix any `k₀`, not only `k = 1`); `exists_isContinuationOn_univ`, `FrickeRelation.continuation_one_eq_of_lt`, `FrickeRelation.birchSwinnertonDyer_iff_of_rank_zero`.
+  - `GenusOne.lean`: `ofGenusOne`, `FrickeRelation.ofGenusOne`, `bridge19`, `fricke19`, `bridge17`, `fricke17`; 1.286's two theorems re-derived from the general ones; **`continuation_E19Q_one_eq_period_div_three'`**, **`continuation_E17Q_one_eq_period_div_four'`** from the same finite inputs.
+  - `Manin.lean`, with no bridge: `L_one_eq_cuspIntegral`; **`manin_L_one_mem_omegaLattice`** (`(1 + p − a_p)·L(f, 1) ∈ 2πi·Λ_f` for `p ∤ N`); **`exists_rat_L_one_eq_mul_of_isRealPeriod`** (`L(f, 1)/Ω_f ∈ ℚ` with denominator dividing `1 + p − a_p`). Through a bridge: `exists_isRealPeriod_omegaLattice` (`Ω_f = d·ω` with `d ≥ 1`), `isRealPeriod_omegaLattice_of_mem` (`d = 1` when `ω ∈ 2πi·Λ_f`), **`exists_eq_mul_minimalRealPeriod_of_isRealPeriod`** and `exists_two_mul_eq_mul_minimalRealPeriod_of_isRealPeriod` (`Ω = ω` for `Δ < 0`, `Ω = 2ω` for `Δ > 0`), **`FrickeRelation.addOrderOf_dvd_of_hecke`** (`ord T₀ ∣ 1 + p − a_p`).
+  - Review: build under a 10 GB cap (peak 5.9 GB; the agent's under 7 GB, peak 5.7 GB); the 152 declarations of `PeriodBridge/` and of 1.289's files all on the standard axioms (checked by a script over the modules' constants); no existing Lean file changed. PARI check of the 37b1 numbers below: `3L(E, 1) = 2ω` to 40 digits, `(8, 18)` of order 3.
+- **Statement.** Let the weight-2 newform `f` of level `N` have the coefficients of `L(W, s)`, let `exp_W ∘ 𝓔_f` be `Γ₀(N)`-invariant, and let `φ(w_N τ) = −φ(τ) + T₀` with `T₀ ∈ W(ℚ)` of order `m`. Then `m·L(W, 1) = kω` with `k` prime to `m`. For a global minimal model, `m·L(W, 1) = kΩ` (`Δ < 0`) or `2m·L(W, 1) = kΩ` (`Δ > 0`), and numerical bounds fix `k`. Without any bridge, `L(f, 1)/Ω_f` is rational with denominator dividing `1 + p − a_p`; through a bridge, `Ω_f = d·ω` and `ord(T₀) ∣ 1 + p − a_p`.
+- **Classical link.** Birch and Swinnerton-Dyer, *Notes on elliptic curves II* (1965), and Mazur–Swinnerton-Dyer (1974): `L(E, 1)/Ω` through the image of the cusp 0; Manin (1972) and Drinfeld (1973): rationality and cuspidal torsion (recalled). The links made here: 1.286's argument at the Fricke fixed point `i/√N` needs only the Eichler integral, the inclusion `2πi·Λ_f ⊆ Λ_W` and `T₀`; the Fricke sign of `f` follows from the relation on `W`; at genus one the general theorem returns `Ω/3` and `Ω/4` from the same finite inputs.
+- **Could parallel.** 37b1 (`[0, 1, 1, −23, −50]`, `Δ = 37³`): `cusp37b`, `modularity_37b1`, `slash_fricke_cusp37b`, `L_cusp37b_one_re_pos` and `rel37b` are in Lean, and `3L(E, 1) = 2ω`, so `k = 2` in the `ω` form and `L/Ω = 1/3`. The bridge `X₀(37) → 37b1` has degree 2 and is unramified at `∞`, so the fibre over `O` contains a non-cuspidal point and no `ModularBridge` exists there. `PeriodBridge.ofLattice` needs only `2πi·Λ_f ⊆ Λ_W`: from `x = G/F` on `{F ≠ 0, f ≠ 0}`, `rel37b`, and the uniqueness argument of `pointC_eq_expCurve`. `T₀ = exp_W(L)` then follows from Manin at `p = 2` (`1 + 2 − a₂ = 3`) and `E(ℝ)[3] = {O, ±(8, 18)}`. The same pattern serves 389a1 and the other `X0…Curve.lean` levels.
+- **Open.** `PeriodBridge 37 E37bQ` (S1 at 37); a Heegner system from a `PeriodBridge` (the Heegner construction 1.273–1.279 still reads the coordinates of a `ModularBridge`); the Manin constant `d = 1` for any curve; `Ω_f` when `L(f, 1) = 0`. (Update 15 Dec 2026: `PeriodBridge 37 E37bQ`, 1.292; the Heegner system from a bridge with a denominator is task T011.) (Update 15 Dec 2026: done in 1.297, T011: strong BSD for 37b1 with no hypotheses.)
+
+### 1.291 Eisenstein side and cusp side: `η` and the modular parametrisation as exponentials of Eichler integrals, meeting at the cusp `0`
+
+- **Status.** An organising link (15 Dec 2026, from the owner's question on `η` at the boundary and `ζ` in the interior); its pieces are in Lean in different places, and the joining theorem, Ogg's order of the cuspidal class, is not:
+  - Eisenstein side: `Δ = η²⁴` (Mathlib's `ModularForm.discriminant`) and `Δ = (E₄³ − E₆²)/1728`; `etaQuotient_ne_zero` (TauCeti: no zeros in `ℍ`); the graded monoid of eta quotients (`docs/ETA-MONOID.md`); Kronecker's first limit formula (TauCeti `tendsto_epsteinZeta_sub`; DICTIONARY §7). TauCeti's Tate curve over `ℤ⟦q⟧` with `c₄ = E₄`, `c₆ = −E₆` as `q`-series and `Δ` of order exactly 1 (`TateCurve/Basic.lean`, `order_tateCurve_Δ`).
+  - Cusp side: `PeriodBridge`, `φ = exp_W ∘ 𝓔_f` (1.290); `FrickeRelation.addOrderOf_dvd_of_hecke`, `ord T₀ ∣ 1 + p − a_p` (1.290); `c_w = v_w(Δ_min)` at split reduction (1.289).
+- **Statement.** Two exponentials of Eichler integrals. On the Eisenstein side, `d log η = (πi/12)·E₂ dτ`, and `E₂ = 1 − 24Σσ₁(n)qⁿ` has constant term fixed by `ζ(−1) = −1/12` (`−24 = 2/ζ(−1)`); exponentiating lands in the multiplicative group, and eta quotients are modular units, with no zeros or poles in `ℍ` and divisors at the cusps. On the cusp side, `φ = exp_W ∘ 𝓔_f` lands in the elliptic curve. They meet in three places:
+  1. **The cusp `0`.** `Δ(Nτ)/Δ(τ)` has divisor `(N − 1)((∞) − (0))` on `X₀(N)`, and its roots among eta quotients make `n·((0) − (∞))` principal with `n = num((N − 1)/12)` (Ogg). So `T₀ = φ(0)` has order dividing `n`, the input of `L(E, 1)/Ω = k/ord T₀` at the Fricke fixed point (1.286, 1.290). The `12` is `ζ(−1)`. The congruence `a_p ≡ 1 + p (mod ord T₀)`, `f` congruent to the Eisenstein series, is Mazur's Eisenstein ideal, the pattern `3 − a₂ = n` of round 3, and `addOrderOf_dvd_of_hecke`.
+  2. **The finite place `N`.** Near the cusp the curve is Tate's `𝔾_m/q^ℤ`, whose discriminant is the `q`-series `q∏(1 − qⁿ)²⁴`, the expansion of `η²⁴`. At split reduction `v_N(Δ_min) = v_N(q) = c_N`, so 1.289's Tamagawa number is the order of vanishing of that series at the `N`-adic cusp.
+  3. **The interior.** At a CM point `τ_K` the Eisenstein series is the Epstein zeta of the lattice, which for class number one is a multiple of `ζ_K = ζ·L(χ_D)`, with `log|η(τ_K)|` as Kronecker's constant (Chowla–Selberg). The Heegner points of the same `K` sit at those points, and `L(E/K, s) = L(E, s)L(E^D, s)` is the Rankin–Selberg product of `f` with the weight-one theta series of `K`, whose Dirichlet series is `ζ_K`. Rankin's method against `|f|²` gives `⟨f, f⟩` and the modular degree (1.156, 1.173, `docs/CS-FOUR-CURVES-BSD.md` item 2).
+- **Classical link.** Dedekind, Kronecker (limit formula), Ogg (1974, the cuspidal class), Mazur (1977, the Eisenstein ideal), Tate (the curve `𝔾_m/q^ℤ`), Gross–Zagier (1986), Rankin (1939), all recalled. The link made here: one picture in which the corpus's `T₀`, Tamagawa number and Heegner field are the meeting points of `η` (and `ζ`) with the parametrisation.
+- **Could parallel.** Higher genus: at 67, 89, 109, 113, Ogg's `n` is `11, 22, 9, 28`, while `ord T₀` on the rank-0 quotient is `1, 2, 1, 2`. The rest of the cuspidal group lies in the other factors of `J₀(N)`, which is the content of `ord T₀ ∣ 1 + p − a_p`.
+- **Open.** Ogg's theorem in Lean (the order of `(0) − (∞)` from eta quotients, through the graded monoid); `Δ = q∏(1 − qⁿ)²⁴` for TauCeti's Tate curve linked to Mathlib's `η²⁴`; the CM-point evaluation of the Eisenstein series as `ζ_K` at the Heegner fields `ℚ(√−2)`, `ℚ(√−7)`.
+
+### 1.292 The period bridge `X₀(37) → 37b1` beyond genus one: `L(37b1, 1) = Ω/3`, `T₀ = (8, 18)`, and strong BSD from `Ш[2]`, `Ш[3]` and a Heegner system
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; task S1 of `docs/SCALING-UP.md` at level 37), `TauTrack/Bridge37b/`:
+  - `Connected.lean`: `isPreconnected_upper_setOf_ne_zero` (the upper half-plane minus the zeros of a nonzero analytic function is connected), `eventually_ne_zero_atImInfty`.
+  - `Lattice.lean`: **`period_mem_periodLattice37b`** (`2πi·period f_b γ ∈ Λ_{37b1}` for `γ ∈ Γ₀(37)`), by an elliptic logarithm of `(G/F + 1/3, 2h/(F²f_b))` on `{F·f_b·h ≠ 0}` through `CurveLift.exists_lift` (1.173).
+  - `Bridge.lean`: **`bridge37b : PeriodBridge 37 E37bQ`** (by `PeriodBridge.ofLattice`, 1.290), `three_mul_L_one_mem` (Manin at `p = 2`, `1 + 2 − a₂ = 3`), **`fricke37b : bridge37b.FrickeRelation (−1)`**.
+  - `LBounds.lean`, `PeriodBounds.lean`: `1/2 < L(f_b, 1) < 41/50` (a 39-term tail bound by `decide +kernel` in exact rationals), `5/6 ≤ ω ≤ 3/2`.
+  - `CentralValue.lean`: `isGlobalMinimal_E37bQ`, `minimalRealPeriod_E37bQ_eq` (`Ω = 2ω`, `Δ = 37³ > 0`), **`addOrderOf_T₀37b`** (= 3), **`L_cusp37b_one_eq_period_div_three`**, **`continuation_E37bQ_one_eq_period_div_three`**, `exists_isContinuationOn_univ_E37bQ'`. The bounds fix `k = 2` in `3L = kω`.
+  - `FrickeSign.lean`: **`re_derivWeierstrassP_neg`** (`℘′ < 0` on `(0, ω/2)` for a lattice with real invariants whose real points are `ℤω`), **`T₀37b_eq_P8`** (`T₀ = (8, 18)`, not `(8, −19)`).
+  - `StrongBSD.lean`: `tamagawaProduct_E37bQ = 3` (`I₃` at 37, node `(8, 18)`, slope 5), `card_torsion_E37bQ = 3`, **`strongBSD_curve37b1_of_heegner`**: from `Ш[2] = Ш[3] = 0` and a Heegner system with `y_K ∉ pE(K)` for `p ∤ 6`, rank 0, `Ш = 0`, `BirchSwinnertonDyer` and `StrongBSD` for 37b1, through 1.289's theorem.
+  - Review: merged clean; build under a 10 GB cap (peak 5.9 GB; the agent's under 7 GB); `Lattice.lean` elaborated directly; the 287 declarations of `Bridge37b/`, `PeriodBridge/` and 1.289's files on the standard axioms (scan over the modules' constants); no existing Lean file changed.
+- **Statement.** The degree-2 map `X₀(37) → 37b1`, `τ ↦ exp_W(2πi∫f_b)`, is `Γ₀(37)`-invariant and satisfies `φ(w₃₇τ) = −φ(τ) + (8, 18)`, and `L(37b1, 1) = Ω/3`. Its coordinates have poles in `ℍ`, which the `PeriodBridge` of 1.290 allows. Strong BSD for 37b1 follows from `Ш[2] = Ш[3] = 0` and a Heegner system. This is the first curve beyond genus one in the chain.
+- **Classical link.** Mazur–Swinnerton-Dyer (1974): the two elliptic quotients of `X₀(37)`, the hyperelliptic involution and the rational points of `X₀(37)`; Manin (1972); Cremona's tables for `L/Ω = 1/3`, `c₃₇ = 3`, `#E(ℚ) = 3` (recalled). The link made here: the genus-one argument (1.286, 1.290) carried to level 37 through `PeriodBridge`, with `T₀` from Manin at `p = 2` and its sign from `℘′` on the real line.
+- **Could parallel.** 67a1, 73a1, 89b1, 109a1, 113a1 (`docs/SCALING-UP.md` §2), through a relation of the same kind and the same period bounds; `re_derivWeierstrassP_neg` fixes the sign of `T₀` wherever `L(E, 1)` is a known fraction of `ω`.
+- **Open.** The Heegner side. The pole `P` of `x` is the rational non-cuspidal point of `X₀(37)` with `j(P) = −7·137³·2083³` and `j(37P) = −7·11³` (the agent's numerics, 260 terms), not a CM value; `P = ι(0)` for the hyperelliptic involution `ι`, and the fibre of `φ` over `O` is `{∞, P}`, so no `ModularBridge` exists for 37b1. Over `ℚ(√−7)`, `τ_K = (−17 + √−7)/74` and `y_K = ((−27 − √−7)/8, (−31 + 3√−7)/16)`: on the curve, of infinite order, `y_K + ȳ_K = (8, 18) = T₀`, `rank E^{(−7)} = 1` (agent's numerics; checked again in PARI, `scripts/heegner_37b1_check.py`). The design of a bridge with denominator (`x = A/(j − j₀)²`, `y = C/(j − j₀)³`, `A, C` holomorphic on `ℍ`) and its cost are in `docs/SCALING-UP.md` S1. Also open: `Ш[2]`, `Ш[3]` for 37b1 (T010's descents), and the lattice equality `2πi·Λ_f = Λ_W`. (Update 15 Dec 2026: task T011, with `Ш[3]` through the descent of 1.293 along `37b3 → 37b1`.) (Update 15 Dec 2026: done in 1.297, T011: strong BSD for 37b1 with no hypotheses.)
+
+### 1.293 BSD along isogenies of prime degree over `ℚ`: rank-0 transfer, 2-isogeny descent, odd prime-degree descent; strong BSD for the ten curves of conductor 11, 17 and 19
+
+- **Status.** Proved in Lean (Gemini, task T010; merged 15 Dec 2026; standard axioms only), `TauTrack/IsogenyBSD/`, 7 modules, 7,658 lines:
+  - `Transfer.lean`: **`birchSwinnertonDyer_iff_of_isogeny_of_rank_zero`**, **`strongBSD_iff_of_isogeny_of_rank_zero`** (inputs: global minimality, rank 0 on one side, `Ш = 0` on both, `φ^*ω₂ = c·ω₁`, and the finite identity `|c|·r_ℝ(φ)·c(E₂)·#E₁(ℚ)_tors² = c(E₁)·#E₂(ℚ)_tors²`); the one-step forms `strongBSD_of_isogeny_of_selmer_le`, `strongBSD_target_of_isogeny_of_dual_selmer_le`, which take a sharp Selmer bound in place of `Ш = 0` on the new side; `tamagawaNumberAt_of_split_Ik_abs` (`Δ = ±N^k`, extending `PrimeLevelInvariants.tamagawaNumberAt_of_split_Ik`); `isGlobalMinimal_of_coprime_c4_Δ` (a wrapper of TauCeti's `isGlobalMinimal_baseChange_of_isCoprime`).
+  - `TwoIsogenyDescent.lean`: for `y² = x(x² + ax + b)`, **`mem_selmerGroup_twoIsogeny_iff`** (a class `d` lies in the Selmer group iff `N² = dM⁴ + aM²e² + (b/d)e⁴` is soluble in every `ℚ_v`), `dvd_b_of_mem_selmerGroup_twoIsogeny`, **`card_selmerGroup_twoIsogeny_le`**, transport along changes of variables, and local obstructions at `ℝ` and `ℚ₂`.
+  - `OddPrimeIsogenyDescent.lean`: for a degree-`p` isogeny `φ : E₁ → E₂` at prime level `N` with a rational kernel point, `p ∣ N − 1`, `p` not a `p`-th power modulo `N`, `|Δ_i| = N^{k_i}`, `k_i < 12`, `φ^*ω₂ = ω₁`: **`selmerGroup_dual_eq_bot_and_card_selmerGroup_le_of_odd_prime_isogeny`** (`c_N(E₁) = 1`, `c_N(E₂) = p` ⇒ `Sel_φ̂ = 0`, `#Sel_φ ≤ p`) and **`card_selmerGroup_dual_le_of_odd_prime_isogeny`** (`c_N(E₁) = p`, `c_N(E₂) = 1`, and `Sel_φ = 0`, which `selmerGroup_eq_bot_of_sha_eq_bot_of_card_point_eq_one` gives from `Ш(E₁) = 0` and `#E₂(ℚ) = 1`, ⇒ `#Sel_φ̂ ≤ p`). The proof uses the orthogonality bound at `S = {p, N}` with two independent cyclotomic characters, `μ_p(ℚ_p) = 1` and `H¹(G_ℝ, ker φ) = 0`; it does not need `N` to be a non-`p`-th power in `ℚ_p`, which fails at 19 for `p = 3`.
+  - `Curve19a3.lean`, `Class17a.lean`, `Class19a.lean`, `Conductor11_17_19.lean`: **`strongBSD_curve17a2`**, **`strongBSD_curve17a3`**, **`strongBSD_curve17a4`**, **`strongBSD_curve19a2`**, **`strongBSD_curve19a3`**, `strongBSD_isogenyClass_X₀_17`, `strongBSD_isogenyClass_X₀_19`, **`strongBSD_conductor_11_17_19`**, and 11a2 and 11a3 again through the general theorems (`strongBSD_cremona11a2_via_general`, `strongBSD_curve11a3_via_general`). TauCeti names the level-11 curves in LMFDB order: its `curve11a2` is `X₀(11)` (Cremona 11a1) and its `curve11a1` is Cremona 11a2.
+  - Review: merged clean (b535593); build under a 10 GB cap (30,850 jobs, peak 6.9 GB); `TwoIsogenyDescent.lean` and `OddPrimeIsogenyDescent.lean` elaborated directly (16 s and 28 s, peak 6.3 and 6.9 GB); all 340 declarations of the folder on the standard axioms (scan over the modules' constants); no `sorry`, `axiom`, `native_decide` or `decide +kernel`; no existing file changed; `scripts/numerics/isogeny_classes_17_19.py` passes. Independently in PARI: the ten models are minimal, of conductor 11, 17 or 19, rank 0, with the stated torsion and Tamagawa numbers, and they match the three isogeny classes curve for curve (3, 4 and 3 curves, by `j`).
+- **Statement.** Rank-0 BSD and strong BSD move along any isogeny over `ℚ` once one finite identity holds. The Selmer groups of a 2-isogeny are cut out by local solubility of quartics, and an odd prime-degree isogeny at prime level has Selmer groups bounded by `p` under the Tamagawa conditions above. Strong BSD holds for all ten curves of conductor 11, 17 and 19 in Cremona's tables. The Lean statement is a conjunction of the ten and does not claim that the list is complete.
+- **Classical link.** Cassels (1965): isogeny invariance of the BSD quotient; the 2-isogeny descent (Birch–Swinnerton-Dyer 1963; Silverman X.4, recalled); Selmer groups of isogenies through Poitou–Tate orthogonality (the bound proved in TauCeti); Cremona's tables for the curves. The links made here: the three descents as general theorems over `ℚ`, with `p`-isogeny Selmer bounds read off `c_N` and the residue of `p` modulo `N`, the Eisenstein data of 1.286.
+- **Could parallel.** Every rank-0 isogeny class at prime level whose edges have degree 2 or an odd prime with these data. At 37: `37b3 = [0, 1, 1, −3, 1]` (`Δ = 37`, `c₃₇ = 1`, torsion `⟨(1, 0)⟩`) maps to 37b1 (`c₃₇ = 3`) by a 3-isogeny; `3 ∣ 36` and `3¹² ≡ 10 (mod 37)`, so the first theorem gives `Sel_3(37b1) ≤ 3` and `Ш(37b1)[3] = 0` (T011, stage 5).
+- **Open.** A 2-descent without a rational 2-torsion point, over the cubic field (37b1, 19a1-style; 1.286 has one instance); composite level; the image equality through the Cassels–Tate pairing (`docs/SCALING-UP.md` S3).
+
+### 1.294 The twists by `−8` of 17a1 and 19a1: rank one, `Ш[p]`, `M19(ℚ) = ℤ·(9, 19)`, and `L(M, 1) = 0` by the twisting lemma
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; agent of the deep run, reviewed here), `TauTrack/TwistFamily/`, 7 modules, 1,356 lines; account `docs/TWIST-FAMILY.md`; script `scripts/numerics/twist_family_check.py` (56 exact checks). The models are `M17 = [0, 0, 0, −44, 7120]` (conductor `1088 = 2⁶·17`) and `M19 = [0, −2, 0, −36, 118]` (conductor `1216 = 2⁶·19`) of `Instances/Saturation17/19.lean`.
+  - `Descent.lean` (general): **`finrank_eq_one_and_sha_eq_bot_of_twist`**: for `K` imaginary quadratic, `E, E'` over `ℚ` isomorphic over `K`, an odd prime `p`, `rank E(K) = 1`, `E(K)[p] = 0` and `Ш(E/K)[p] = 0`, a point of infinite order on `E'(ℚ)` gives `rank E'(ℚ) = 1` and `Ш(E'/ℚ)[p] = 0`. The step is `card_selmerGroup_le_card_selmerGroup_baseChange` (`#Sel_p(E'/ℚ) ≤ #Sel_p(E'/K)` for odd `p`, restriction being injective and Selmer to Selmer). Also `zmultiples_eq_top_of_forall_prime_nsmul_ne`.
+  - `Twist17.lean`, `Twist19.lean`: Kolyvagin over `ℚ(√−2)` with the systems of 1.287 gives **`finrank_point_twist17_eq_one`**, **`sha_twist17_eq_bot`** (every odd `p`), **`finrank_point_twist19_eq_one`**, **`sha_twist19_eq_bot`** (every `p ≥ 5`; at 3 the image is not surjective, 19a1 having a rational point of order 3), **`zmultiples_G19_eq_top`** (`M19(ℚ) = ℤ·(9, 19)`, from `nsmul_ne_G19` and `2·S ≠ G19` by reduction mod 3), `finiteIndex_zmultiples_Pm17`; the same for `quadTwist curve17a1 (−2)`, `quadTwist curve19a1 (−2)`.
+  - `TwistSum.lean`: **`quadTwist_baseChange_eq_quadraticTwistOf`** (the corpus's `quadTwist` is Tau Ceti's `quadraticTwistOf`, with no change of variables); `finrank_K_E17Q_eq_add`, `finrank_K_E19Q_eq_add` (`rank E(K) = rank E(ℚ) + rank M(ℚ)`), hence the rank of the twist a second way and, conversely, `rank E(ℚ) = 0` from the twist descent.
+  - `TwistLFunction.lean` (general, any half-difference newform of prime level `N` from `GenusOneHonda`): `LFunction_eq_chi8_mul_of_traces` (`aₙ(M) = χ₋₈(n)aₙ(E)` from the traces at odd primes and the vanishing of the coefficients at powers of 2); `halfDiff_cusp_frickeGL_smul` (`f(−1/(Nz)) = −Nz²f(z)`); **`L_twistEight_one_eq_zero`** (sign `−1` when `χ₋₈(−N) = −1`, through Birch's twisting lemma at level `N` of 1.285); **`weakBSD_of_twist`**.
+  - `LFunction19.lean`: **`LFunction_M19`** (`aₙ(M19) = χ₋₈(n)aₙ(19a1)` for every `n`), modularity of `M19` by `f₁₉ ⊗ χ₋₈`, `exists_isContinuationOn_univ_M19`, **`continuation_M19_one_eq_zero`**, **`weakBSD_M19_of_deriv_ne_zero`**. `LFunction17.lean`: `frobeniusTrace_M17_zmod`, `L_twist17_one_eq_zero`, `weakBSD_M17_of_two_of_deriv_ne_zero`.
+  - Review: merged clean (0047c97); build under a 10 GB cap (seven modules compiled fresh, peak 5.9 GB, no warnings in the folder); all 95 declarations on the standard axioms (scan over the modules' constants); four light `decide +kernel` checks over `𝔽₃` in `Twist19.lean`; no existing file changed; the script passes, and an independent PARI check here agrees (`elltwist(E, −8) ≅ M`, conductors, rank 1, torsion `ℤ/2` and `0`, root numbers `−1`, `(9, 19)` and `(−3, 85)` on the curves).
+- **Statement.** The quadratic twists by `−8` of 17a1 and 19a1 have rank exactly one, with `Ш[p] = 0` for every odd `p` (17a1) and every `p ≥ 5` (19a1), and `M19(ℚ)` is generated by `(9, 19)`. Their `L`-functions are the twists of the newforms of 17a1 and 19a1 by `χ₋₈`, entire, with `L(M, 1) = 0`. Weak BSD for `M19` holds given `L′(f₁₉ ⊗ χ₋₈, 1) ≠ 0`, and for `M17` given that and `a_{2ᵏ}(M17) = 0`. No Gross–Zagier formula and no class number enter: the rank and `Ш[p]` come down from `K = ℚ(√−2)`, where Kolyvagin applies to `E`.
+- **Classical link.** Kolyvagin (1990) for `E/K`; the decomposition `E(K) ⊗ ℚ = E(ℚ) ⊗ ℚ ⊕ E^D(ℚ) ⊗ ℚ` and its Selmer analogue for odd `p` (recalled); the root number of a twist `w(f ⊗ ψ) = w(f)ψ(−N)` (Birch, Atkin–Li 1978). The links made here: the minus part of the Heegner point on `E` over `K`, used in 1.287 only to show `y_K ∉ pE(K)`, gives a subgroup of finite index in the twist's Mordell–Weil group: `2·(9, 19)` for 19a1, of index 2, and `(−3, 85)` for 17a1, a generator modulo torsion by PARI; and the descent of rank one and `Ш[p]` to the twist is one general theorem.
+- **Could parallel.** Every Heegner field `K = ℚ(√D)` of a curve in the corpus with a Kolyvagin system: the twist `E^D` then has rank 1 and `Ш[p] = 0` at the primes of the system, once a point of infinite order on `E^D(ℚ)` is given (it is the minus part of `y_K`). The general L-function file applies with `χ_D` in place of `χ₋₈`.
+- **Open.** `L′(f ⊗ χ₋₈, 1) ≠ 0` at levels 1088 and 1216 (numerically `2.5250…` and `1.7390…`; the certification of 37a1 in `Rank37Derivative.lean` is specific to level 37); `a_{2ᵏ}(M17) = 0`, which needs the minimality of `M17` at 2 (`v₂(Δ) = 18`, beyond Tau Ceti's criteria); `Ш[2]` of both twists and `Ш[3]` of `M19`; the exact generator of `M17(ℚ) = ℤ·(−3, 85) ⊕ ℤ/2`. (Update 15 Dec 2026: done in 1.296 except `Ш(M19)[2]` and `Ш(M19)[3]`.)
+
+### 1.295 Genocchi's families of non-congruent numbers by a general 2-isogeny descent, and weak BSD for three infinite families of congruent number curves
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; agent of the deep run, reviewed here), `TauTrack/CongruentDescent/`, 12 modules, 2,875 lines; account `docs/CONGRUENT-DESCENT.md`; script `scripts/numerics/congruent_descent_check.py`. Here `E_n : y² = x³ − n²x` is the corpus's `congruentCurve n` and `p, q` are primes.
+  - `KernelDescent.lean`, `RankBound.lean` (general): for `E_{a,b} : y² = x(x² + ax + b)` with `b` not a square, **`two_pow_finrank_mul_natCard_le`**: `2^{rank}·#E(ℚ)[2] ≤ #S₁·#S₂`, where `S₁`, `S₂` contain the squarefree `d` for which the quartics of the 2-isogeny and of its dual are soluble at every place (`natCard_range_kummerMap_dual_le` for any degree-2 isogeny killing `(0, 0)`). With 1.293 this completes the 2-isogeny descent over `ℚ`: from local solubility to the rank.
+  - `LocalObstructions.lean`, `CongruentRank.lean`: four local criteria for `N² = dM⁴ + (b/d)e⁴` (unit, ramified, 2-adic modulo 16, real) and **`finrank_congruentCurve_eq_zero_of_local`**.
+  - `RankFamilies.lean`, `RankFamiliesPQ.lean`: rank 0 and **`¬ IsCongruentNumber n`** for (F1) `n = p ≡ 3 (mod 8)`, (F2) `n = 2p`, `p ≡ 5`, (F3) `n = pq`, `p ≡ q ≡ 3`, (F4) `n = 2pq`, `p ≡ q ≡ 5 (mod 8)`, `p ≠ q` (F4 for both values of `(p/q)`, by quadratic reciprocity): `not_isCongruentNumber_of_prime_three_mod_eight`, `not_isCongruentNumber_two_mul_of_prime_five_mod_eight`, `not_isCongruentNumber_of_primes_three_mod_eight`, `not_isCongruentNumber_of_primes_five_mod_eight`.
+  - `TernaryCount.lean`, `TunnellFamilies.lean`, `TunnellPQ.lean`: Tunnell's coefficient by counting solutions under sign changes: `tunnellCoeff p ≡ 2 (mod 4)` (F1), `tunnellCoeff (2p) ≡ 2 (mod 4)` (F2), **`tunnellCoeff_mod_eight_of_primes_three_mod_eight`** (`≡ 4 (mod 8)`, F3, by the involution `(x, y, z) ↦ (x, 2z, y/2)` and the composition of `p = a² + 2b²`, `q = c² + 2d²`); existence of `x² + 2y² = p` by Thue's pigeonhole and uniqueness by Euler's identity.
+  - `WeakBSDFamilies.lean`, `WeakBSDFamiliesPQ.lean`: **`weakBSD_congruentCurve_of_tunnellCoeff_ne_zero`** (rank 0 and `c(n) ≠ 0` give `FormalConjectures.WeakBSD` for `E_n`, through 1.285), and **`weakBSD_congruentCurve_of_prime_three_mod_eight`**, **`weakBSD_congruentCurve_of_prime_five_mod_eight`** (for `E_{2p}`), **`weakBSD_congruentCurve_of_primes_three_mod_eight`**, with no hypotheses beyond the family.
+  - `TunnellPQFive.lean` (F4): `tunnellCoeff (2pq) ≡ 4 + 4P₈ (mod 8)` with `P₈ = #{x, y, z > 0 : x² + 4y² + 8z² = pq}`, and `weakBSD_congruentCurve_of_primes_five_mod_eight_of_even` given `P₈` even. That input is true numerically (253 pairs below 450, checked here) and does not contain the conclusion; it is not proved.
+  - Review: merged clean (478554e); build under a 10 GB cap (twelve modules compiled fresh, peak 6.0 GB, no warnings in the folder); all 123 declarations on the standard axioms; no `decide +kernel`; no existing file changed; the script passes (PARI: root number `+1` and `ellrank` upper bound 0 on samples of all four families).
+- **Statement.** Genocchi's four families of non-congruent numbers follow from one general 2-isogeny descent and four local criteria. For every prime `p ≡ 3 (mod 8)`, every `2p` with `p ≡ 5 (mod 8)` and every `pq` with `p ≡ q ≡ 3 (mod 8)`, the curve `E_n` has rank 0, `L(E_n, 1) ≠ 0`, and weak BSD holds, with no hypotheses. For `2pq`, `p ≡ q ≡ 5 (mod 8)`, rank 0 and non-congruence hold, and weak BSD follows from the parity of one count of representations.
+- **Classical link.** Genocchi (1855), recalled; the 2-isogeny descent (Cassels; Silverman X.4); Tunnell (1983); the 2-adic valuation of `L(E_n, 1)` (Zhao; Tian–Yuan–Zhang 2017), recalled. Classically, weak BSD on such families goes through Coates–Wiles (`L(E_n, 1) ≠ 0` ⇒ rank 0) once `L(E_n, 1) ≠ 0` is known. The link made here: no Coates–Wiles and no Euler system. The algebraic side is a general 2-isogeny descent; the analytic side is Tunnell's formula (reached through Gross's quaternion method, 1.285) and the residue of `c(n)` modulo 4 or 8, read off orbits of sign changes on ternary representations.
+- **Could parallel.** Other families of `n` with minimal 2-Selmer group (Monsky's matrices, recalled), where `c(n)/2^k` should be odd with `k` the number of odd prime factors; the twists `E_n` of other CM curves (`y² = x³ + n`, Mordell's curves) through the same descent where they have a rational 2-torsion point.
+- **Open.** The parity of `P₈` in F4 (two routes in `docs/CONGRUENT-DESCENT.md` §7: an involution on the embeddings of the order `U`, or `P₈ = ½ Σ_z r′(pq − 8z²)` over the ideals of `ℤ[i]`); `Ш[φ] = Ш[φ̂] = 0` on the families (true by hand: the Selmer sets equal the torsion images); the sign `+1` in the classes 1, 2, 3. (Update 15 Dec 2026: the parity, `Ш[φ] = Ш[φ̂] = Ш[2] = 0` and the sign `+1` are done in 1.298.)
+
+### 1.296 A certified `L′(f, 1) ≠ 0` for any weight-2 newform with root number `−1`, and weak BSD for the twists by `−8` of 17a1 and 19a1
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; agent of the deep run, reviewed here), nine new files in `TauTrack/TwistFamily/` (3,454 lines), account `docs/TWIST-FAMILY.md`, script `scripts/numerics/twist_family_check.py` (75 exact checks). `M17 = [0,0,0,−44,7120]` and `M19 = [0,−2,0,−36,118]` are the twists of 1.294.
+  - `JBounds.lean`, `DerivSeries.lean` (general): for `J(y) = ∫₁^∞ log t · e^{−yt} dt = E₁(y)/y`, rational lower bounds by dyadic chords of `log` and upper bounds by tangents. **`hasDerivAt_L_series`**: for any `F : CuspForm Γ 2` with `Γ` arithmetic, `1 ∈ Γ.strictPeriods`, `F(−1/(Nz)) = Nz²F(z)` (sign `−1`), real coefficients `c m` and `|c m| ≤ Cm²`, `L′(F, 1) = 2x Σ_m c m · J(mx)`, `x = 2π/√N`, and `Λ_N(1) = 0`. **`deriv_L_ne_zero_of_certificate`**: `L′(F, 1) ≠ 0` from a finite rational certificate (exact coefficients up to `K`, one lower bound for `J(x)`, upper bounds for `J(mx)` where `c m < 0`, a geometric tail).
+  - `TwistDeriv.lean`: **`twistEight_fricke`** (Birch's twisting lemma with `χ₋₈(−N) = −1`: the twist is fixed by `W_{64N}`), `abs_LFunction_le_sq` (`|aₙ| ≤ n²` for every curve over `ℚ`, from the corpus's Hasse bound), `deriv_L_twistEight_eq`.
+  - `Deriv19.lean`, `Deriv17.lean`: `a₁, …, a₂₅` from point counts over `𝔽_p`, `p ≤ 23` (one light `decide +kernel` per prime), the Hecke recursion and multiplicativity; certificates `J(x) ≥ 7.0175` (true value `7.2646`) at level 1216 and `≥ 6.4138` (true `6.6290`) at level 1088. **`deriv_L_twist19_ne_zero`**, `analyticOrderAt_L_twist19 = 1`, **`weakBSD_M19`**; the same four for 17, ending in **`weakBSD_M17`**, both `FormalConjectures.WeakBSD` with no hypotheses.
+  - `AdditiveMinimal.lean`, `Minimal17.lean`: `LFunction_baseChange_prime_pow_succ_of_isMinimal` (`a_{pᵏ} = 0` at an additive prime for any `v_p(Δ)`, given minimality), **`isMinimal_M17_two`** (Tate's step 11 and a congruence modulo 8, `v₂(Δ) = 18`), so `LFunction_M17 : a_n(M17) = χ₋₈(n)·a_n(17a1)` unconditionally.
+  - `Generator17.lean`: **`torsion_M17`** and `M17(ℚ) = ℤ·(−3, 85) ⊕ ℤ/2·(−20, 0)` (`zmultiples_Pm17_sup_zmultiples_T2_eq_top`, `…_inf_…_eq_bot`), through a general criterion `sup_torsion_eq_top_of_forall_prime_nsmul_ne`; `2Q = T` would need a tangent slope with `ℓ² ∈ {8, −128}`.
+  - `ShaTwo17.lean`: **`card_selmerGroup₂_modelM17_eq_four`**, **`sha_torsionBy_two_M17`**, and `sha_torsionBy_prime_M17 : ∀ p prime, Ш(M17)[p] = 0`, by the étale 2-descent template of `Selmer17a1.lean` transported along a field isomorphism (only the 17-adic condition is needed, `−2` being a square in `ℚ₁₇`).
+  - Review: merged clean (7e6458a); all sixteen TwistFamily modules build under a 10 GB cap (peak 6.1 GB, no warnings in the folder); all 449 declarations on the standard axioms; script passes. Independent PARI check: conductors 1088 and 1216, `M17` minimal, `M19` minimal up to `x ↦ x + 1`, `ellrank` bounds `[1, 1]` for both, `2x Σ aₘJ(mx)` = `lfun′` to 16 digits, `(−3, 85)` saturated.
+- **Statement.** For the twists `M` by `−8` of 17a1 and 19a1, the rank and the order of vanishing of `L(M, s)` at `1` are both one. For `M17`, in addition, `Ш[p] = 0` for every prime `p` and `M17(ℚ)` is known exactly. The certificate for `L′ ≠ 0` is general: any weight-2 cusp form of root number `−1` with real coefficients needs only its first coefficients and a handful of rational bounds.
+- **Classical link.** The series `L′(f, 1) = 2 Σ (aₙ/n) E₁(2πn/√N)` (Buhler–Gross–Zagier; Cremona's algorithms, recalled); Birch's twisting lemma; Tate's algorithm. Weak BSD in rank one classically goes through Gross–Zagier for the non-torsion Heegner point; here the point is explicit (1.294), so the analytic side needs only one certified inequality. The rank-one leading coefficient (strong BSD) still needs Gross–Zagier or an equivalent exact identity.
+- **Could parallel.** Rederive the 37a1 certificate of `BSDLadder/Rank37Derivative.lean` from `deriv_L_ne_zero_of_certificate`; other twists `E ⊗ χ_D` with `χ_D(−N) = −1` of the ten curves of 1.293; the same series with `G₂` for second derivatives (389a1).
+- **Open.** `Ш(M19)[2]` (two routes in `docs/TWIST-FAMILY.md` §4: a 19-adic 2-descent with the Cubic76 field, or through the 3-isogenous twist of 19a3 once `Ш` is shown functorial under isogenies) and `Ш(M19)[3]`; the regulator, the real period and the leading coefficient (PARI: the BSD quotient is `1` to 37 digits for both curves). (Update 15 Dec 2026: `Ш(M19)[2] = 0` and the 37a1 rederivation in 1.299; `Ш(M19)[3]` remains.)
+
+### 1.297 Heegner points through a pair of charts that the Fricke involution separates, and strong BSD for 37b1
+
+- **Status.** Proved in Lean (15 Dec 2026; task T011, Gemini; reviewed here; pull request 28), `TauTrack/HeegnerDenom/`, 13 modules, 8,593 lines; report `tasks/done/T011-heegner-beyond-genus-one-37b1.md`; script `scripts/numerics/heegner_denom_37b1.py`. `37b1 = [0, 1, 1, −23, −50]` (`E37bQ`).
+  - `Bridge.lean` (general): **`DenomBridge N W`**, a `PeriodBridge` whose coordinates are `x = A/d²`, `y = C/d³` with `A, C, d ∈ IsGamma0Fn N ℚ` and the weighted Weierstrass equation on `ℍ` (`ofModularBridge` with `d = 1`; `ofPolyJ` for `d = D(j)`). **`FrickeBezout`**: functions `u, v ∈ IsGamma0Fn N ℚ` and `m ≠ 0` with `u·d + v·(d ∘ w_N) = m`; constructors `ofEtaUnit` (`t·(t ∘ w_N) = c₀`, `d = t − a`, `u = t ∘ w_N`, `v = a`, `m = c₀ − a²`) and `ofPolyJLinear` (`d = j − j₀` with `Φ_N(j₀, j₀) ≠ 0`); `d_ne_zero_or_fricke`.
+  - `HeegnerValues.lean`, `FrobCongDenom.lean`, `SystemDenom.lean` (general): the point `FrickeBezout.point` at every CM point from whichever chart is defined; Shimura reciprocity (`artin_smul_point`); the Hecke relation for any `PeriodBridge` (`PeriodBridge.sum_param_primitiveReps_of_heckeT`); the Frobenius congruence in two charts (`valuation_eq_one_or_of_bezout`, `frob_cong_denom_nonempty`, `frob_cong_denom_singleton`); **`ringClassHeegnerPointsOfDenomBase`**, a Heegner system with the finite excluded set `denomBadPrimes` (`finite_denomBadPrimes`), discharging (S1)–(S5).
+  - `Cert37bShells.lean`, `Cert37b.lean`, `Instance37b.lean`: the 37b1 instance with `t = (η(τ)/η(37τ))²`, `t·(t ∘ w₃₇) = 37`, `d = t + 1` (`t(P) = −1` at the non-cuspidal pole `P`), `m = 36` (`frickeBezout37b`); Sturm certificates in weights 16, 22, 24 (bounds 50, 69, 76).
+  - `BasePoint37b.lean`, `Saturation37b.lean`, `System37b.lean`: `y_K = ((−13 − ω)/4, (−17 + 3ω)/8)` over `ℚ(√−7)`, `ω = (1 + √−7)/2` (the point of 1.292); **`yK37b_not_mem_nsmul`** for every odd prime, through the minimal twist `[0, −1, 1, −1143, 14790]` with generator `(16, −19)`, height doubling and four sieve blocks; `ringClassHeegnerPoints37b`.
+  - `ShaTwo37b.lean`, `ShaThree37b.lean`: `finrank_point_E37bQ` (rank 0) and **`sha_torsionBy_two_E37bQ`** by a 2-descent on `37b3` (`Cubic148`) transferred along the Vélu 3-isogeny `37b3 → 37b1`; **`sha_torsionBy_three_E37bQ`** by the odd-degree descent of 1.293 (`3¹² ≢ 1 (mod 37)`).
+  - `StrongBSD37b.lean`: **`strongBSD_curve37b1 : FormalConjectures.StrongBSD E37bQ.toAffine`**, `sha_E37bQ_eq_bot`, `birchSwinnertonDyer_E37bQ`, all with no hypotheses, by `Bridge37b.strongBSD_curve37b1_of_heegner` (1.292).
+  - Review: merged clean (9b35996); the thirteen modules build under a 10 GB cap (peak 6.7 GB, no warnings); all 657 declarations on the standard axioms; no existing Lean file changed; script passes. Independent PARI check: conductor 37, `c₃₇ = 3`, torsion `ℤ/3`, rank 0, BSD quotient 1; `y_K` on the curve, of infinite order, `y_K + ȳ_K = (8, 18)` of order 3; the twist by `−7` has minimal model `[0, −1, 1, −1143, 14790]`, conductor 1813, rank 1, `(16, −19)` saturated; the Vélu image of `37b3` by `⟨(1, 0)⟩` is `[0, 1, 1, −23, −50]`.
+- **Statement.** Strong BSD holds for 37b1, whose modular parametrisation `X₀(37) → 37b1` has a pole at a non-cuspidal point of `ℍ`. The Heegner construction needs no holomorphic model. Two charts cover every CM point modulo every prime outside a finite set, because the Fricke involution moves the pole off itself, and an identity `u·d + v·(d ∘ w_N) = m` makes that separation arithmetic.
+- **Classical link.** Heegner points and Kolyvagin's theorem for every modular curve (Gross–Zagier, Kolyvagin; Gross, *Kolyvagin's work*, recalled) read `φ(τ_c)` analytically, so the poles never arise. In coordinates, the finite excluded set comes from a Bézout identity between `d` and `d ∘ w_N`. This replaces the supersingular-density argument that the corpus's earlier design (`docs/SCALING-UP.md` S1, routes (a)–(c)) needed. The eta quotient `t = (η/η₃₇)²` is the Hauptmodul-type unit of `X₀(37)` (Ogg, recalled).
+- **Could parallel.** 73a1 (`w₇₃` moves the two poles to `φ⁻¹(T₀)`; `ofPolyJLinear` extended to a quadratic `D(j)` by a resultant, per Gemini's notes); the other curves of `docs/SCALING-UP.md` §2 where `w_N` moves the poles; a third chart (a Hecke or Atkin–Lehner operator other than `w_N`) for 67a1, where the pole `P₋₆₇` is fixed by `w₆₇`.
+- **Open.** 37a1's strong BSD (rank one: the leading coefficient needs Gross–Zagier or an exact height identity); 67a1; a general theorem over the curves of §2.
+
+### 1.298 The fourth Genocchi family by Rédei's criterion and Gauss's three-squares theorem; `Ш(E_n)[2] = 0` on the four families; the root number of `E_n`
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; agent of the deep run, second round, reviewed here), `TauTrack/CongruentDescent/`: five new modules (1,286 lines) and small additions to `CongruentRank`, `RankFamilies`, `RankFamiliesPQ` (statements and names kept); account `docs/CONGRUENT-DESCENT.md` §8–§11.
+  - `ClassNumberParity.lean`: **`card_classGroup_mod_eight_of_primes_five_mod_eight`**, `h(−8pq) ≡ 4 (mod 8)` for primes `p ≡ q ≡ 5 (mod 8)`, `p ≠ q`: `Cl[2] = {1, a, b, ab}` from the ramified primes over 2 and `p`, none a square by the genus characters (`χ₋₈(b) = (−2/p) = −1`, `χ_p(a) = −1`), then `card_mod_eight_eq_four_of_twoTorsion` (`|G[2]| = 4`, `G[2] ∩ G² = 1` ⇒ `|G| ≡ 4 (mod 8)`); built on `GrossGenus/` (`isSquare_iff_forall_genusChar_eq_one`). **`card_vec3_eq_twelve_mul_classNumber`**: `r₃(N) = 12h(−4N)` for `N ≡ 1, 2 (mod 4)` with `−4N` fundamental, from the corpus's Gauss theorem (`S73.LegendreThreeSquares`).
+  - `ParityFive.lean`: `card_vec3_two_mul_eq` (`r₃(2m) = 6·#{x² + 4y² + 8z² = m}` for `m ≡ 1 (mod 8)`, by three bijections), hence `#{x² + 4y² + 8z² = pq} = 2h(−8pq) = 8 + 8P₈`; **`even_ncard_eight_of_primes_five_mod_eight`**, `tunnellCoeff_two_mul_ne_zero_of_primes_five_mod_eight`, and **`weakBSD_congruentCurve_of_primes_five_mod_eight`** with no extra hypothesis.
+  - `ShaDescent.lean` (general): **`shafarevichTateGroupKer_twoIsogeny_eq_bot`**: for `E_{a,b}` with `b` not a square, `#S₁·#S₂ ≤ 2^{rank}·#E(ℚ)[2]` gives `Ш[φ] = Ш[φ̂] = 0`; `eq_zero_of_two_nsmul_of_shafarevichTateGroupKer` (`Ш[φ] = Ш[φ̂] = 0` ⇒ `Ш[2] = 0` for `φ` of degree 2).
+  - `ShaFamilies.lean`: `sha_congruentCurve_two_eq_zero_of_local` and `sha_two_congruentCurve_of_prime_three_mod_eight`, `…_of_prime_five_mod_eight`, `…_of_primes_three_mod_eight`, **`…_of_primes_five_mod_eight`**: `Ш(E_n)[2] = 0` on all four families.
+  - `RootNumber.lean`: **`exists_cuspForm_congruentCurve_functional_equation`**: for squarefree `n`, a cusp form of weight 2 on `Γ₁(M)`, `M = 32n²` (`n` odd) or `16n²` (`n` even), whose coefficients are those of `L(E_n, s)`, with completed `L`-function satisfying `Λ(2 − s) = ±Λ(s)`, sign `+1` exactly for `n ≡ 1, 2, 3 (mod 8)`; `_plus` for those classes. Birch's lemma on `f₃₂ ⊗ χ_D` and `(f₃₂ ⊗ χ₈) ⊗ χ_D`.
+  - Review: merged clean (a0e1105); the seventeen modules of the folder build under a 10 GB cap (peak 6.0 GB, no warnings); all 169 declarations on the standard axioms; no `decide +kernel`; the script passes. Independent check: `h(−8pq) ≡ 4 (mod 8)`, `r₃(2pq) = 12h` and `#{x² + 4y² + 8z² = pq} = 2h` on 91 pairs below 260 (PARI `qfbclassno`, direct counts); PARI root numbers and conductors of `E_n` for squarefree `n < 300` match the theorem.
+- **Statement.** For all four of Genocchi's families, `n` is not congruent, `L(E_n, 1) ≠ 0`, weak BSD holds and `Ш(E_n)[2] = 0`, with no hypotheses beyond the family. For every squarefree `n`, the root number of `E_n` is `+1` exactly when `n ≡ 1, 2, 3 (mod 8)`.
+- **Classical link.** Rédei's criterion for the 4-rank of the class group (1934, recalled), Gauss's theorem on sums of three squares (1801, recalled), and the genus characters of `GrossGenus/`. The link made here: the parity of a ternary count in Tunnell's coefficient is the 4-rank of `Cl(ℚ(√−2pq))`. Tian–Yuan–Zhang (recalled) relate the 2-adic valuation of `L(E_n, 1)` to the 4-rank of `Cl(ℚ(√−n))` in general; here `ℚ(√−n) = ℚ(√−2pq)` and the relation is reached by counting.
+- **Could parallel.** The general parity law for squarefree `m ≡ 1 (mod 8)` (computed on 1,209 values in `docs/CONGRUENT-DESCENT.md` §8: `P₈(m) ≡ #{x² + 64y² = m} + [m = pq, p ≡ q ≡ 3 or 5 (mod 8)]` modulo 2, Gauss's biquadratic criterion for primes); other families of `n` with minimal 2-Selmer group (Monsky's matrices, recalled).
+- **Open.** The finiteness of `Ш(E_n)` and its order (`Ш[p]` for odd `p`) on the families; the general parity law; strong BSD for a family of `E_n`.
+
+### 1.299 `Ш(M19)[2] = 0` by a 19-adic 2-descent, and 37a1's `L′(f, 1) ≠ 0` from the general certificate
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; agent of the deep run, third round, reviewed here), two new files in `TauTrack/TwistFamily/`: `ShaTwo19.lean` (1,388 lines) and `Deriv37.lean` (241 lines); account `docs/TWIST-FAMILY.md` §3–§4; script items 9–11 (108 exact checks).
+  - `ShaTwo19.lean`: **`card_selmerGroup₂_M19_eq_two`**, **`sha_torsionBy_two_M19`** (`Ш(M19)[2] = 0`), and `sha_torsionBy_prime_M19 (hp3 : p ≠ 3)`. The étale algebra is the field `Cubic76`, `θ = (4T² + 9T − 120)/19`, with `(19) = 𝔭²𝔮`, `𝔭 = (θ + 3)`, `𝔮 = (4θ + 3)`. On `M19(ℚ₁₉)` the value `x − e` (`e` the 19-adic root) has even valuation, and `additive_eq_of_two_primes` gives even valuations at `𝔭` and `𝔮`. So `Sel₂ ⊆ A(∅, 2)` (order 4), and the norm of `−1` cuts it to 2. No condition at 2 or at the real place is used.
+  - `Deriv37.lean`: **`deriv_L_newform37_ne_zero_cert`**, `analyticOrderAt_L_newform37_cert`, `analyticRank_newform37_cert`, `deriv_L_newform37_eq_cert`, of the same types as `Rank37.deriv_L_newform37_ne_zero` and its companions (checked by `rfl` on the types). The certificate of 1.296 at level 37 uses only `a₁ = 1`, `a₂ = −2`: `J(x) ≥ 0.18721` (true `0.2010`), `2J(2x) ≤ 0.0595` (true `0.0432`), tail `≤ 0.0657`, `x = 2π/√37`.
+  - Review: merged clean (b6b1fec); both modules build under a 10 GB cap (peak 5.9 GB, no warnings); 132 declarations on the standard axioms; script passes. Independent PARI check: the isogeny class of `M19` is `{[0,1,0,−37,81], [0,1,0,−3077,64681], [0,1,0,3,1]}` (degrees 3), all with trivial torsion and rank 1; the series `2x Σ aₘJ(mx)` equals `L′(37a1, 1) = 0.30599977…`.
+- **Statement.** For `M19`, the twist by `−8` of 19a1, `Ш[p] = 0` for every prime `p ≠ 3`. For 37a1 the analytic rank one follows from the general certificate of 1.296 in 241 lines, against 763 for the level-37 proof (`Rank37Derivative.lean`, `Rank37Integrals.lean`).
+- **Classical link.** 2-descent through the étale algebra `ℚ[T]/(f)` (Cassels; Schaefer–Stoll, recalled); the series for `L′(f, 1)` as in 1.296.
+- **Could parallel.** The old files are not retired. Most of their 79 declarations are general Mellin and `J`-integral lemmas used by the 389 chain (`Rank389Mellin`, `Rank389Factor`), by 37b (`Rank37bValue`), by `GenusOnePositive` and by the certificate of 1.296 itself; only the level-37 certificate would go. New levels use `deriv_L_ne_zero_of_certificate`.
+- **Open.** `Ш(M19)[3]`. Every curve in the class has a twisted 3-kernel (`ℤ/3 ⊗ χ₋₈` and `μ₃ ⊗ χ₋₈`), so the odd-degree descent of 1.293, which needs a rational kernel point and prime-power discriminant, does not apply. A construction sheet for a twisted Direction A (`H¹(ℚ, μ₃ ⊗ ψ)` inside `F*/F*³` for `F = ℚ(√−2)`, `ℚ(√6)`; the isogeny over `ℚ` from a Galois-stable kernel; local facts at 3 and 19) is in `docs/TWIST-FAMILY.md` §4.3, estimated at 2,000 lines. Also open: the general twist theorem over any `χ_D` (needs `TwistLFunction.lean` generalised from `χ₋₈`).
+
+### 1.300 Charts for Heegner points: the Fricke chart sees the functional equation, Hecke charts see the Euler product (proposed)
+
+- **Status.** Proposed, 15 Dec 2026 (owner's side chat, reviewed here); not proved. The identity it rests on is proved: `PeriodBridge.sum_param_primitiveReps_of_heckeT` (`HeegnerDenom/HeegnerValues.lean`, T011): for any `PeriodBridge N W` (poles allowed) and prime `ℓ ∤ N` with `T_ℓ f = a_ℓ f`, `Σ_{A ∈ primitiveReps ℓ} φ(A·τ) = a_ℓ·φ(τ)` as points of `W`. Task T014.
+- **Statement.** Let `φ : X₀(N) → E` have coordinates `x = A/d²`, `y = C/d³` with `d = D(j)` (or `D(t)` for an eta unit). The Heegner construction needs, at every CM point `c` and every prime `w` outside a finite set, a chart in which `φ(c)` reduces well modulo `w`.
+  - **Fricke chart** (1.297, T011, T012). `u·d + v·(d ∘ w_N) = m` holds iff `w_N` moves the zeros of `d` off themselves. For the poles this is `T₀ = φ(0) ≠ O`, i.e. `E` carries part of the cuspidal class `(0) − (∞)` of order `num((N − 1)/12)` (the Eisenstein side). This reaches 37b1, 73a1, 89b1 and 113a1, and not 67a1 or 109a1.
+  - **Hecke chart at `ℓ`.** The identity `U(j)·D(j) + V(j)·R(j) = m` holds in `ℚ[j]`, where `R(X) = Res_Y(Φ_ℓ(X, Y), D(Y)) = ∏_A D(j ∘ A)` up to a constant, iff no zero of `d` is `ℓ`-isogenous to a zero of `d`. Then at `c` either `d(c)` is a `w`-unit, or every `d(A·c)` is. In the second case `a_ℓ·φ(c) = Σ_A φ(A·c)` reduces well. The Frobenius congruence (S3) then holds after multiplication by `a_ℓ`, which is enough modulo `p` whenever `p ∤ a_ℓ`: `a_ℓ·δ = 0` and `p ∤ a_ℓ` give `δ ∈ pE(𝔽_w)`.
+  - **Expected reach.** For a CM zero `P`, `Φ_ℓ(j(P), j(P)) = 0` exactly when `ℓ` is a norm from the CM order. So some `ℓ` always separates, and two values of `ℓ` with coprime `a_ℓ` serve every `p`. The aim is one theorem: at prime level, every pole fibre is separated by `w_N` or by some `T_ℓ`, giving strong BSD for every rank-0 optimal curve of prime level from certified finite data.
+- **Checked (PARI, 15 Dec 2026).** `j(P₋₆₇) = −147197952000`, and `Φ_ℓ(j₋₆₇, j₋₆₇) = 0` for `ℓ = 17, 19, 23` (the primes `< 30` that `x² + xy + 17y²` represents) and `≠ 0` for `ℓ = 2, …, 13`. `a₂(67a1) = 2` is invertible modulo every odd `p`, and `a₂(109a1) = 1` modulo every `p`. Not yet checked: the other poles at 67 (a conjugate pair) and at 109.
+- **Classical link.** The Eichler–Shimura relation `T_ℓ ≡ Frob + Ver` and the compatibility of Hecke correspondences with reduction at primes not dividing `ℓN`; Gross–Zagier and Kolyvagin read `φ(τ_c)` analytically and never meet the poles (recalled). The new link is that the arithmetic obstruction (the denominator) is removed by whichever symmetry of `L(f, s)` moves the bad fibre: the functional equation (`w_N`) when `E` meets the Eisenstein ideal, and the Euler factor at `ℓ` (`T_ℓ`) otherwise.
+- **Could parallel.** Heegner systems on Shimura curves, where there are no cusps and every coordinate has poles; higher-weight Heegner cycles.
+- **Open.** Everything beyond the identity: the Hecke–Bézout constructor, the Frobenius congruence in a Hecke chart, and the instances 67a1 and 109a1. (S3) with a multiplier prime to `p` is not an obstacle (traced 15 Dec 2026): the only use of (S3) ends in `exists_nsmul_eq_of_quadFrob_combo` (`Kolyvagin/FiniteSingular.lean:479`), a statement in `C(𝔽_{w²})/p`. Applying it to `k•P` and inverting `k` modulo `p` absorbs the multiplier.
+
+### 1.301 One matrix for every congruent number: Monsky's matrix, and Iskra's family (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no named inputs). Task T015, built here by two agents and the reviewer (`tasks/done/T015-monsky-matrix-iskra.md`). All files are in `CongruentDescent/`:
+  - descent side: `MonskyMatrix`, `FullDescentLocal`, `FullDescent`, `MonskyRows`, `MonskyDescent`;
+  - matrix side: `MonskyBasic`, `MonskyIskra`, `MonskyGenocchi`, `RankParity`, `MonskyParity`;
+  - `Iskra`.
+
+  The main theorems:
+  - **`natCard_selmerGroup_le_pow`**: `#Sel₂(E_n) ≤ 2^{2 + 2k − rank M_n}` for every squarefree `n`, through the full 2-descent (Tau Ceti's `twoTorsionCharacter`, two characters of `E[2]`).
+  - **`monsky_criterion`**: `det M_n ≠ 0` gives rank `0`, `n` not congruent, and `Ш(E_n)[2] = 0`.
+  - **`iskra_criterion`**, for every `k`, and **`iskra_2451`**.
+  - Genocchi's F1–F4 as invertible matrices (`MonskyGenocchi`).
+  - **`monskyCorank_mod_two_eq_zero_iff`**: `2k − rank M_n` is even iff `n ≡ 1, 2, 3 (mod 8)`. Its proof uses the rank parity of symmetric matrices over `𝔽₂` and Tau Ceti's even rank of alternating forms.
+  - Not formalised: Monsky's equality (local solubility). Without it, the parity law is a statement about the matrix; with it, it becomes the 2-parity of `E_n`.
+- **Statement.** For squarefree `n` with odd part `p₁⋯p_k`, `dim Sel₂(E_n) = 2 + 2k − rank M_n`, where `M_n ∈ M_{2k}(𝔽₂)` is built from the additive Legendre symbols `[p_j/p_i]`, `[2/p_i]`, `[−1/p_i]` and `[−2/p_i]` (Monsky, appendix to Heath-Brown 1994, recalled; formula in T015). When `M_n` is invertible: rank `0`, `n` not congruent, `Ш(E_n)[2] = 0`.
+- **Checked (PARI, 15 Dec 2026).** `ell2cover` agrees for all 606 squarefree `n < 1000` (`scripts/monsky_matrix_check.py`). The parity of `2k − rank M_n` is even exactly for `n ≡ 1, 2, 3 (mod 8)`, with no exception below 2000; this is the sign of 1.298.
+- **What it changes.** Genocchi's four families (1.295) become four instances, and Iskra's family (any number of primes `≡ 3 (mod 8)` in a Legendre chain) is a fifth, infinite in the number of primes. A 2-isogeny descent cannot reach Iskra's family for odd `k ≥ 3`. For `n = 2451 = 3·19·43`, `Sel₂(E_n)` is minimal, but `Ш(E'_n)[2] ≅ (ℤ/2)²` on the isogenous curve `y² = x³ + 4n²x`. Only the full 2-descent sees the coupling between the two coordinates. This is the same pattern as 1.300: the rule appears once the right symmetry (here all of `E[2]`, not one kernel) is used.
+- **Classical link.** Heath-Brown's distribution of `Sel₂(E_n)` and Monsky's matrix; Iskra 1996; Tian–Yuan–Zhang read the same Legendre data as genus theory of `ℚ(√−n)` (recalled). The new link in the corpus: one `𝔽₂`-matrix governs 2-Selmer, rank zero and, with Theorem 10.1, the 2-parity of the whole family.
+- **Open.** Monsky's equality in Lean (Hensel's lemma at `p_i` and `2`), which turns the parity law into Selmer parity. The analytic side for invertible `M_n` (`c(n) ≠ 0`), done for F1–F4 through `c(n) mod 8` (1.295, 1.298). `n` with `Ш(E_n)[2] ≠ 0` (for example `41`) are beyond any 2-descent.
+
+### 1.302 Siegel degree, diagonal jets and the order of vanishing are three separate axes (15 Dec 2026)
+
+- **Status.** A structure, read from known theorems (recalled) and from the corpus. Details in `docs/RANK-AND-GENUS.md`.
+- **Statement.**
+  - Restrictions of Siegel forms to diagonals, and their jets in the off-diagonal variable, give special
+    **values** (Böcherer, Ichino, Garrett, recalled). These see the sign and whether `L(E, 1) = 0`, but not the rank: 37a1 (sign `−1`) and 389a1
+    (sign `+1`, rank 2) both have vanishing Böcherer sums.
+  - The Siegel degree `g` matches the **codimension** of special cycles (Kudla's programme).
+  - The **rank** `r` is the order of the `s`-jet, with `Reg` an `r × r` Gram determinant.
+  - Over function fields both parameters appear separately: Feng–Yun–Zhang's higher Siegel–Weil formula reads
+    the `r`-th derivative of the degree-`n` Eisenstein series as cycles on shtukas with `r` legs; Yun–Zhang
+    treat `GL₂` (recalled).
+- **In the corpus.**
+  - The Klein/`Λ²` Cauchy–Binet identity of `OrbitalBocherer37.lean` is, over `ℝ`, the rank-two regulator
+    `Reg = ĥ_{Λ²}(P₁ ∧ P₂)`.
+  - The level-37 orbital vanishing is the lattice form of the sign `−1`.
+  - The poles of T011–T014 are `X₀(N) ∩ ker(J₀(N) → E)`, governed by `T₀` (1.297, 1.300), not by `g₀`.
+- **Classical link.** Kudla's programme, Gross–Kudla–Schoen and Yuan–Zhang–Zhang, Yun–Zhang, Feng–Yun–Zhang,
+  and Darmon–Lauder–Rotger (the `p`-adic route to `Λ² E(ℚ)`), all recalled. The link named here: the corpus's
+  level-37 `Λ²` machinery is already the language of rank-two regulators.
+- **Open.**
+  - Experiment E1: does the vanishing at 389 have a lattice explanation? The prediction is no, since the sign is `+1`.
+  - Any construction over `ℚ` of the `r`-th derivative for `r ≥ 2`. No construction is known.
+- **Update (15 Dec 2026, experiment E3).** `RankLattice/` (four files):
+  - Cauchy–Binet for two and for `r` vectors over any commutative ring (`det_transpose_mul_mul_eq_sum_plucker`, `…_compound`), from Tau Ceti's `pairMinor_mul` and `compound_mul`. The corpus's integral identity of `OrbitalBocherer37` is the case `n = 4` (`det_gramMat2_eq_wedge2Gram_of_cauchyBinet`).
+  - `Reg = ĥ(b₀)ĥ(b₁) − ⟨b₀, b₁⟩² > 0` in rank two. In every rank, `Reg` is a value of the exterior power of the Néron–Tate form.
+  - `det Gram(Q) = [E(ℚ)/tors : ⟨Q⟩]²·Reg` for independent families of full size.
+  - For 389a1, `ĥ(P₁)ĥ(P₂) − ⟨P₁, P₂⟩² = [E(ℚ) : ⟨(0,0), (−1,1)⟩]²·Reg`, with the index finite. That the index is `1` (saturation) is not proved; it needs explicit height bounds.
+- **Update (15 Dec 2026, experiment E2).** Detail is in `RANK-AND-GENUS.md` §6. Script:
+  `scripts/numerics/triple_product_rho_forced_zero.py`.
+  - The forced zero `L(ψ_ρ³ ⊗ χ₋₄, 2) = 0` sits in a triple product of weight-2 forms:
+    `L(E′ × E′ × E′, s) = L(g, s)·L(E′, s − 1)³`, exactly, where `g` is the newform of weight 4 and level 144.
+  - The degree-3 object sees the same value and the same order (1) as degree 1. What the degree changes is the
+    variety: three weight-2 curves instead of a Kuga–Sato variety.
+  - Axis 2 is qualified. Degree equals codimension on the orthogonal Shimura variety, not on the variety that carries
+    the motive.
+  - A new link: the Koszul sign puts the piece outside `Λ³H¹(E′)`. On `X₀(432)³`, the oldform multiplicity 5 of `E_ρ`
+    gives 10 copies, so a Gross–Kudla–Schoen candidate needs no CM. This is a prediction.
+- **Update (15 Dec 2026, experiment E1).** See 1.304: the genus-2 sums factor through Gross's ternary lattices, so
+  the vanishing at 389 is inherited from Gross's ternary relation and has no isometry behind it. Axis 1 is sharpened.
+
+### 1.303 Strong BSD for the isogeny class 73a; Bézout charts from any polynomial in an eta unit; one eta lemma for every level (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; the curve theorems have no hypotheses). Task T012 (Gemini, pull request 29): `Level73/` (14 modules), `HeegnerDenom/EtaUnitPoly.lean`, `Check37bPoly.lean` and `Packaging.lean`; script `scripts/numerics/level73_check.py`.
+- **Statement.**
+  - **`strongBSD_curve73a1`**, **`strongBSD_curve73a2`** and **`strongBSD_isogenyClass_73a`**, with `Ш = 0` for both curves.
+  - For 73a1 `= [1, −1, 0, 4, −3]`:
+    - `X₀(73)` has genus 5, and the non-cuspidal poles of `φ` form a conjugate pair: `d = D(t)` with `D = t² + 15t + 64` (discriminant `−31`).
+    - `T₀ = (3/4, −3/8)` has order 2, and `L/Ω = 1/2`.
+    - `K = ℚ(√−2)`, with `y_K = ((1 + 3√−2)/2, (−2 + 3√−2)/4)`.
+    - `Ш[2] = 0` by 2-descent.
+  - 73a2 follows by the 2-isogeny transfer of 1.293.
+  - General results:
+    - **`FrickeBezout.ofEtaUnitPoly`**, for any `D ∈ ℚ[X]` with `IsCoprime D D*`.
+    - The eta unit `t_N = (η/η_N)^{2d}` for every `N > 1`, where `(N − 1)/12 = n/d`: its divisor is `n((0) − (∞))`, and `t_N·(t_N ∘ w_N) = N^d`.
+    - T011's constructor recovered (`frickeBezout37b_via_ofEtaUnitPoly`).
+    - **`strongBSD_of_prime_level_denom`**: at prime `N`, take `Δ = −N^m` with `m` prime, torsion = Tamagawa = `m`, and `T₀ ≠ 0`. Certified data then gives strong BSD: the Hecke relations, traces, a bound on `L(f, 1)`, `y_K` and its saturation, and `Ш[p]` for `p | 2m`.
+- **Checked (reviewer, PARI, 15 Dec 2026).**
+  - 73a1: conductor 73, `c₇₃ = 2`, torsion 2, rank 0, `L/Ω = 1/2`, modular degree 3.
+  - 73a2: `c = 1`, `Δ = 73`.
+  - `T₀` has order 2, and `y_K` has infinite order over `ℚ(√−2)`.
+  - The twist by `−8` has rank 1 and conductor 4672.
+  - The capped build of the 17 modules exits 0, with peak 9.6 GB in one module (a note for promotion).
+- **Classical link.** Gross–Zagier and Kolyvagin (recalled). As at 37b1, `y_K` is computed exactly, so Gross–Zagier is not used. The link named here: one Fricke–Bézout identity covers a conjugate pair of poles through a polynomial in the eta unit.
+- **Open.**
+  - 89b1 and 113a1, whose `T₀` has order 2, are within reach of the packaging theorem.
+  - 67a1 and 109a1 by Hecke charts (T014; T012's report gives the numbers).
+  - The packaging theorem's restriction to torsion = Tamagawa = `m` prime.
+
+### 1.304 Böcherer sums factor through Gross's ternary lattices: `Λ²(I_i⁻¹I_j) ⊂ S_i ⊕ S_j` (15 Dec 2026)
+
+- **Status.**
+  - Exact computation: the mechanism for every pair at 389, and the identity in range at 37, 43, 53, 61 and 389.
+  - *Update (15 Dec 2026):* proved in Lean for every `D` at 37, 43, 53 and 61, including the `ε` rule when `p² | D`. See 1.305.
+  - Experiment E1, `scripts/numerics/bocherer389/` (`docs/RANK-AND-GENUS.md` §6).
+- **Statement (observed).** Let `p` be a prime and `I_1, …, I_h` the left ideal classes of a maximal order of the
+  quaternion algebra ramified at `p` and `∞`. Let `S_i` be Gross's ternary lattice of the right order of `I_i`.
+  - The map `x ∧ y ↦ ((xȳ − yx̄)/n, (x̄y − ȳx)/n)` embeds `Λ²(I_i⁻¹I_j)` in `S_i ⊕ S_j` with cyclic quotient of
+    order `2p`.
+  - Under it the `Λ²` form is `W = (N + N′)/2`, and the Pfaffian is `(N − N′)/4p`.
+  - The orbital Böcherer sums then satisfy `S_ij(D) = ε·Σ_{g² | D} σ₁(g)·Q_ij(|D|/g²)`, with `ε = 1/2`, or `1`
+    when `p | D`.
+  - At fundamental `D` prime to `p`: `S_ij(D) = ½·R_i(|D|)·R_j(|D|)`, a product of ternary representation numbers.
+- **Geometric reading.**
+  - A quaternary quadratic space has `SO(4) = (SL₂ × SL₂)/±1`, so its `Λ²` splits into self-dual and anti-self-dual
+    halves. For `I_i⁻¹I_j` the halves are the trace-zero parts of the two orders it joins, the left order and the
+    right order. This is the Hodge-star splitting behind the Klein duality of 1.253, now at the level of lattices.
+  - A genus-2 sum is therefore a product of two weight-`3/2` sums. It vanishes when either factor does:
+    - **by symmetry when the sign is `−1`:** `S_i` depends only on the `w`-orbit, and `φ` is odd under `w`. This is the
+      Klein isometry of 1.253 at 37.
+    - **by arithmetic when `L(f, 1) = 0` with sign `+1`:** at 389a1, Gross's form `Σ (φ_i/w_i)·θ_{S_i}` vanishes as
+      a relation among 14 non-isometric ternary lattices.
+- **Classical links (recalled).**
+  - Böcherer–Schulze-Pillot: Fourier coefficients of Yoshida lifts as products of ternary representation numbers.
+  - Gross (1987): the weight-`3/2` form is non-zero iff `L(f, 1) ≠ 0`, and its `D`-th coefficient squared is
+    proportional to `L(f, 1)·L(f ⊗ χ_D, 1)`.
+  - Waldspurger.
+  - The links named here: the explicit index-`2p` embedding, and the reading of the two vanishing mechanisms as the
+    two causes of `g_f = 0`.
+- **Bearing on the paper's Question 3.** The genus-2 lattice sums see `L(f, 1)·L(f ⊗ χ_D, 1)` and no derivative. A
+  quantity proportional to `L′(f, 1)·L(f ⊗ χ_D, 1)` has to leave the lattice side: Gross–Zagier heights, or the
+  `p`-adic route of 1.302.
+- **Open.**
+  - A proof of the factorisation for every `D` and every prime level. It is explicit linear algebra on the embedding,
+    within reach in Lean.
+  - The `ε` rule when `p² | D`.
+  - With Sturm's bound, a Lean proof of Gross's ternary relation at 389 would give the vanishing of every genus-2 sum
+    there.
+
+### 1.305 The ternary split in Lean: one gluing mechanism behind five corpus theorems (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only).
+  - `TernarySplit/`, 11 files, 5,699 lines. It was built by an agent and reviewed: a clean capped rebuild exits 0,
+    with no warnings in the new files and a peak of 6.3 GB.
+  - No existing file was edited.
+  - Generators: `scripts/numerics/ternary_split/`. The level-37 gluing regenerates identically.
+- **Statement.**
+  - **The algebraic split** (`Algebra.lean`), in `ℍ[R, c₁, 0, c₃]` over any commutative ring:
+    - `nrd(xȳ − yx̄) = nrd(x̄y − ȳx) = 4(nrd x·nrd y − ⟨x, y⟩²)`;
+    - extended to `Λ²`, `N + N′ = 8·(Λ² Gram form)` and `N − N′ = 16c₁c₃·det·pf`;
+    - so `N = N′` exactly when `pf = 0`, in both directions.
+  - **Orbital sums as counts on the Klein quadric** (`FibreCount.lean`). The fibre of the Plücker map over a
+    primitive point of the quadric has `σ₁(gcd)` elements, by Hermite's count through Tau Ceti's
+    `FixedDetMatrices.ncard_reps`. So `S_G(−m) = Σ_{h² | m} h·#kleinShell(m/h²)`.
+  - **Gluings** (`Count.lean`, `Glue.lean`). A `TernaryGlue` is an injective `ι : ℤ⁶ → ℤ³ ⊕ ℤ³`. Its image is cut
+    out by one condition mod 2 and one mod `q`, so it has index `2q`, and the two forms are compatible. For any gluing:
+    - `orbitalSum_eq`: `S_G(−m) = Σ_{h² | m} h·ε_q(m/h²)·R_{S₁}(m/h²)·R_{S₂}(m/h²)` for every `m`, with
+      `ε = 1` if `q | m` and `1/2` otherwise;
+    - `sum_sum_orbitalSum_eq`: `Σ a_i b_j S_{ij} = Σ_h h·ε·(Σ a_i R_{1i})(Σ b_j R_{2j})`, the
+      Böcherer–Schulze-Pillot shape;
+    - the vanishing principle: if either ternary combination vanishes, so does the genus-2 sum.
+  - **Instances.**
+    - At 37: four gluings (`Glue37.lean`), identified with the quaternion maps (`Glue37Quat.lean`).
+    - At 43, 53 and 61: 8–10 gluings per level, with the corpus Gram matrices recomputed and checked.
+- **Re-proved corpus theorems** (same statements):
+  - `orbitalRepSum_gramC_eq_gramD` (37);
+  - `orbitalBochererSum37a_eq_zero`. The Yoshida combination is `Σ h·ε·(R_{S(R₂)} − R_{S(R₃)})²`, and the two
+    Gross lattices coincide;
+  - `PrimeLevelDuality` at 43, 53 and 61 (`orbitalSum_eq_2_3`, `orbitalSum_eq_1_2`).
+
+  The Klein isometry of 1.253 is the flip `(u, u′) ↦ (u, −u′)`. These proofs look alike because each lattice
+  `I_i⁻¹I_j` glues to the pair of Gross lattices of the orders it joins, and the orbital sums see only that pair.
+- **New theorems.**
+  - `orbitalBochererSum37b_eq`: the 37b orbital sum is `½ Σ h·ε·(R_{SA} − R_{SC})(R_{SA} + 2R_{SC})`. The
+    first factor is Gross's cusp-form combination and the second the Eisenstein (class-number) combination.
+  - `orbitalBochererSum37b_eq_classNumber`: at fundamental `D` inert at 37, the 37b orbital sum is
+    `ε·grossM(D)·h(ℚ(√D))`. This uses the corpus's `eichler_count_37_allD`.
+  - `orbitalBochererSum37b_eq_zero_iff_L`: it vanishes iff `L(f_{37b} ⊗ χ_D, 1) = 0`. This uses the corpus's
+    Gross formula `L_twist_cusp37b_one_eq_zero_iff`. It is the orbital form of Böcherer's conjecture for this
+    combination.
+- **Classical links (recalled).** Böcherer–Schulze-Pillot (Yoshida lifts), Gross 1987, Waldspurger, Eichler's
+  embedding count, Hermite's `σ₁` count, and the `so(4) = so(3) ⊕ so(3)` splitting (cf. `S73/GenusTwoSplit` for
+  `Sp(4) ≅ Spin(3,2)`). The link named here: the explicit gluing reduces the duality proofs at four levels to one
+  statement about pairs of ternary lattices.
+- **Open.**
+  - At 389, and at every prime: done on 15 Dec 2026, task T016 (1.306, 1.307).
+  - Tunnell's classes through the Hurwitz order are not an instance; see 1.307.
+  - Whether `S73/GenusTwoSplit` and `AllGeneraUnification` are instances of the same lemma.
+
+### 1.306 Gross's ternary relation for 389a1, and the vanishing of its genus-2 Böcherer sums (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no hypotheses). Task T016, goal 1 (an agent,
+  reviewed): `TernarySplit/Gross389*.lean` and `Level389*.lean`, 35 modules. A clean capped rebuild takes 6.5 minutes,
+  exits 0 with no warnings, and peaks at 6.1 GB. Generators are in `scripts/numerics/ternary_split/`.
+- **Statement.**
+  - **`grossRelation389`**: Gross's ternary relation for 389a1, as an identity of `q`-series. Seven ternary theta
+    series sum to seven others, among fourteen pairwise non-isometric lattices of determinant `4·389²`. In class form,
+    `grossRelation389_classes`: `Σ_{i<33} (φ_i/w_i)·R_{S_i}(n) = 0` for every `n`.
+  - **The route through weight 2** (`Gross389Weight2`, general in `S`):
+    - `θ_{S ⊕ 1} = θ_S·θ₁` (`thetaZ_eq_mul`), where `S ⊕ ⟨1⟩` is an even quaternary form of level 3112;
+    - `[SL₂(ℤ) : Γ₀(3112)] = 4680`, so Sturm's bound is 780;
+    - ternary certificates to `q⁷⁸⁰`, then division by `θ₁` in `ℤ⟦q⟧`.
+    No half-integral weight is needed.
+  - **The vanishing** (`Level389Row0`, `Level389Bilinear`). With 33 gluings in row 0 and 253 gluings over the support
+    of `φ`:
+    - **`bocherer389_row`**: for every class `s` in the support and every `D < 0`,
+      `Σ_t (φ_t/w_t)·S_{st}(D) = 0`;
+    - **`bocherer389_ideals`**: the same for row 0 over all 33 classes;
+    - **`bocherer389`**: the class-weighted sum of `f ⊗ f`, `Σ_{s,t} (φ_s/w_s)(φ_t/w_t)·S_{st}(D) = 0`.
+  - **General packages** (`Gross389Vanishing`, any level):
+    - `ternary_relation_of_sturm`;
+    - `orbitalSum_eq_zero_of_sturm`, and its row and bilinear forms. If coefficients vanish up to Sturm's bound,
+      every glued genus-2 sum vanishes.
+  - `TernaryGlue.ofCert` builds a gluing from small matrix identities, and `TernaryGlue.swap` gives the transposed
+    lattice.
+- **What it shows.** At 37, 43, 53 and 61 the sign is `−1`, and the vanishing is a symmetry: `φ ∘ w = −φ`, so terms
+  cancel in pairs. At 389 the sign is `+1` and the rank is 2. There `φ ∘ w = φ`, no terms cancel, and every genus-2
+  sum vanishes because one ternary factor is Gross's relation, which holds because `L(389a1, 1) = 0` (Gross,
+  recalled). Among the cases treated in the corpus, it is the first vanishing of this kind proved in Lean.
+- **Checked in Python only.** That the 33 matrices are the Gross lattices of the right orders at 389, that the pair
+  lattices are `I_i⁻¹I_j`, that the swap is conjugation, that `φ` spans the kernel of `B(2) + 2` (389a1), and the
+  weights `w_i`. Brandt matrices are not in Lean.
+  - **Update, 15 Dec 2026:** all of these are now proved in Lean (1.309).
+- **Reviewer's checks (PARI, independent of the agent's code).**
+  - The 33 determinants are `4·389²`.
+  - `Σ (φ_i/w_i)·R_{S_i}(n) = 0` for `n ≤ 2000`.
+  - There are 22 isometry classes, and 14 of them carry weight `±2`: seven `+2` and seven `−2`.
+- **Classical links (recalled).** Gross (1987), Böcherer–Schulze-Pillot, Sturm.
+- **Open.**
+  - The statement over all `33 × 33` classes (561 gluings, mechanical with the generator).
+  - Other prime conductors of rank 2.
+  - Brandt matrices in Lean, which would make `φ` an eigenvector by proof rather than by script.
+
+### 1.307 The ternary split at every prime, including 2 (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only). Task T016, goal 2 (an agent, reviewed):
+  `TernarySplit/General`, `GeneralCyclic`, `GeneralPlane`, `Pizer`, `PizerAux` and `Hurwitz`. A clean capped
+  rebuild exits 0 with no warnings and peaks at 5.9 GB.
+- **Statement.**
+  - **`orbitalSum_eq_of_prime`**: for every prime `p` there are an even quaternary form `L` of level `p` and a
+    ternary `S` with `det S = 4p²` such that `S_L(−m) = Σ_{h² | m} h·ε_p(m/h²)·R_S(m/h²)²` for every `m ≥ 1`. The
+    witnesses are explicit:
+    - Pizer's orders with `p` symbolic: `glue3` for `p ≡ 3 (mod 4)` and `glue5` for `p ≡ 5 (mod 8)`;
+    - for `p ≡ 1 (mod 4)`, an auxiliary-prime order (`glueAux`), with the auxiliary prime found by Dirichlet's
+      theorem and quadratic reciprocity from Mathlib (`exists_aux`);
+    - the Hurwitz order at 2 (`glueH`).
+  - **`QuatGlue`** reduces a gluing to quaternion identities (Gram, norms, the expansions of `uL` and `uR`, and
+    `det S_i = 4q²`). Injectivity, the index `2q`, `κ = ±4q` and the bounds then follow. The index comes from
+    `det_sq_of_form_sub` (`64·det(ι)²·det S₁·det S₂ = κ⁶`), without Sylvester–Franke.
+  - **`CyclicGlue`** allows `q = 2`. At 2 the cokernel is `ℤ/4`, not `ℤ/2 × ℤ/2`, and the reduction is mod 8.
+    `TernaryGlue.toCyclicGlue` makes every gluing at 37, 43, 53, 61 and 389 an instance.
+  - The rule for `ε` is the same at every prime, 2 included: `1` when `p | m`, `1/2` otherwise.
+- **Classical links (recalled).** Pizer (1980), Gross (1987), Böcherer–Schulze-Pillot, Eichler–Zagier, and
+  `so(4) = so(3) ⊕ so(3)`.
+- **Not an instance.**
+  - Tunnell's gluing count (1.283) splits the order itself into two planes. This split takes `Λ²` into two
+    3-spaces. What they share is the rule "one sign glues when `q ∤ m`, both when `q | m`".
+    `GeneralPlane.uL_mul_add` proves that the plane of `x ∧ y` lies in Tunnell's `Hom(−u, u′)`.
+  - `S73/GenusTwoSplit` decomposes the same Klein quadric as `ℤω ⊥ ω^⊥` (`sp(4) ≅ so(3,2)`). The only shared step is
+    the discriminant–index identity.
+- **Open.**
+  - Maximality of the orders is not formalised. Proved: each lattice contains 1, is closed under multiplication, and
+    has an even norm form of determinant `p²` and level `p`.
+  - Ideals joining different maximal orders at an arbitrary prime: `QuatGlue` accepts them once their bases are
+    given, but there is no uniform construction yet.
+  - The field `QuatGlue.odd` is checked per instance, not derived.
+
+### 1.308 Brandt traces and Ramanujan's `τ` read one vector of class numbers (15 Dec 2026)
+
+- **Status.** Numerical cross-check (Python and PARI, exact arithmetic). Nothing in this entry is in Lean beyond what
+  is cited. Script: `scripts/numerics/brandt_trace/brandt_trace_check.py`. It runs in 65 s under a 4 GB cap and makes
+  11,545 exact checks. Its last line is `ALL BRANDT TRACE CHECKS PASSED`.
+  - **Update, 16 Dec 2026:** the default levels now include 17, 73, 89 and 113 (`p ≡ 1 (mod 8)`, 1.312). There are
+    16,654 checks, and all pass.
+- **The vector.** For `m ≥ 1` and `t² ≤ 4m`, take the Hurwitz class numbers `H(4m − t²)`, and their refinement at a
+  prime `p`:
+  - `H_p(0) = (p − 1)/24`;
+  - `H_p(D) = ½ Σ_f h′(−D/f²)·(1 − {−D/f² / p})` for `D > 0`.
+
+  Here `h′ = 2h/w`, and the Eichler symbol `{d/p}` is `(d_K/p)` when `p` does not divide the conductor of `d`, and
+  `1` when it does. Both are summed against `P_k(t, m) = (ρ^{k−1} − ρ̄^{k−1})/(ρ − ρ̄)`, where `ρ + ρ̄ = t` and
+  `ρρ̄ = m`. `P_k(t, m)` is the character of `Sym^{k−2}` at an element of trace `t` and norm `m`.
+- **The checks.**
+  - **Level one, every `m < 60`:**
+    - `Σ_t H(4m − t²) = 2σ(m) − λ(m)` (Kronecker–Hurwitz);
+    - `Σ_t P₁₂(t, m)·H(4m − t²) = −2τ(m) − λ₁₁(m)` (Eichler–Selberg for `Δ`).
+
+    Here `λ_j(m) = Σ_{d | m} min(d, m/d)^j`, and `λ = λ₁`. The corpus proves the second for primes in Lean
+    (`Hub/TauTermByTerm`, `ramanujanTau_term_by_term`).
+  - **Level `p`, for `p ∈ {11, 19, 37, 43, 53, 61, 67, 109, 389}`, every `m ≤ 100` prime to `p`, and
+    `k ∈ {2, 4, 6, 8, 12}`.** Each trace is computed three ways:
+    1. from the lattice vectors of the `h` maximal orders `O_i` built by `scripts/numerics/bocherer389/qalg.py`:
+       `Σ_i Σ_{x ∈ O_i, nrd x = m} P_k(trd x, m)/|O_i^×|`;
+    2. from class numbers: `Σ_t P_k(t, m)·H_p(4m − t²)`;
+    3. from Hecke operators:
+       - for `k = 2`, `σ(m) + tr T_m | S₂(Γ₀(p))`. For `k = 2` the first way is also `tr B(m)`, the trace of the
+         Brandt matrix;
+       - for `k ≥ 4`, `tr T_m | S_k^new(Γ₀(p))` (Jacquet–Langlands; PARI's `mftraceform`).
+
+    All three agree.
+  - **Weight 12 at level `p`:** `tr T_m | S₁₂(Γ₀(p)) = Σ_t P₁₂(t, m)·H_p(4m − t²) + 2τ(m)`. The old part of
+    `S₁₂(Γ₀(p))` is spanned by `Δ(z)` and `Δ(pz)`.
+- **What it shows.**
+  - The weight-2 Brandt matrices behind 1.304–1.307, which also carry 389a1 at 389, and Ramanujan's `τ` are traces of
+    one construction on one vector of class numbers.
+  - The level is the local factor `1 − {d/p}`: whether `p` ramifies the order in the quaternion algebra, or not.
+  - The weight is the polynomial `P_k`, the representation `Sym^{k−2}`.
+  - In particular, `τ(m)` is half the gap between the full weight-12 trace at level `p` and its quaternionic part.
+- **Classical links (recalled).** Kronecker and Hurwitz; Eichler's trace formula for Brandt matrices (Eichler 1955,
+  1973) and its weight-`k` form (Hijikata; Pizer 1980, Gross 1987, Proposition 1.9); Eichler–Selberg; Jacquet and
+  Langlands.
+- **Open.**
+  - In Lean, the class-number side of `tr B(m)` needs Eichler's count of optimal embeddings, `h(d)·(1 − {d/p})`
+    summed over the classes, weighted by `1/|O_i^×|`. It is not in the corpus.
+  - The Brandt matrices themselves are being formalised at 389 (branch `deep/brandt389`). If they land,
+    `tr B(m) = Σ_t H_p(4m − t²)` at 389 is the weight-2 analogue of `ramanujanTau_term_by_term`, at a level where
+    one eigenvalue is 389a1's.
+
+### 1.309 The quaternion side of 389a1 in Lean: 33 maximal orders, Brandt matrices and Eichler's theta identity (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no hypotheses). An agent did the work, and it was
+  reviewed. There are 112 new modules in `TernarySplit/` (`Quat389*`, `Level389All*`, `Brandt389*`), and the
+  generator is `scripts/numerics/ternary_split/gen_quat389.py`; 105 of the modules are generated and regenerate byte
+  for byte. A clean rebuild of the 112 modules under a 12 GB cap exits 0 in 9 minutes, with no warnings and a peak of 6.7 GB; no module exceeds 6.7 GB on its own. This closes the items of 1.306 that were checked in Python only.
+- **Statement.** The algebra is `B389 = ℍ[ℚ, −2, 0, −389]`, ramified at 389 and `∞` (`389 = 8·48 + 5`).
+  - **Orders and ideals** (`Quat389Orders`).
+    - `order389 i : Subring B389` for `i < 33`.
+    - `O_0` is Pizer's order (`order389_zero_eq_pizer`).
+    - The ideals `I_i` have left order `O_0` and right order `O_i`.
+    - Gross's lattice of `O_i` is `S389_i`, and its norm form is `qnrd`.
+    - `det S389_i = 4·389²`.
+  - **All 561 pair lattices** (`Level389AllSpec`).
+    - `latAll389 i j` is `I_i⁻¹I_j` with the form `2 nrd/n`. Its left order is `O_i` and its right order is `O_j`.
+    - Its gluing `glueAll389 i j` is the `QuatGlue` of that lattice.
+    - The 22 × 22 and row-0 tables of 1.306 are restrictions of these tables.
+  - **Units and mass** (`Brandt389`).
+    - `#O_i^× = 2w_i`.
+    - `Σ_i 1/w_i = (389 − 1)/12`. This is the value of Eichler's mass formula, computed, not the formula.
+  - **Brandt matrices.** `B(m)_ij = r_ij(2m)/(2w_j)`, the corpus convention, and `B(1) = 1`.
+    - **`eichler389`**: for every class `i`, `Σ_j (φ_j/2w_j)·θ_{I_i⁻¹I_j} = φ_i·f` on `ℍ`, where `f = newform389` is
+      the corpus's TauCeti newform of 389a1. The proof is a 55-term cusp form on `Γ₀(389)` and Sturm's bound.
+    - **`brandt389_mulVec`**: `B(m)φ = a_m(f)·φ` for every `m`. In particular `B(2)φ = −2φ`, `B(3)φ = −2φ`,
+      `B(5)φ = −3φ` and `B(7)φ = −5φ`.
+    - **`brandt389_two_eigen`**: `B(2)v = −2v` if and only if `v ∈ ℚφ`. So 389a1 is the only form whose eigenvalue
+      under `B(2)` is `a₂ = −2`.
+  - **All 33 × 33 classes** (`Level389All`).
+    - `bocherer389All_row`: for every row `i`, including those with `φ_i = 0`, and every `D < 0`,
+      `Σ_j (φ_j/w_j)·S_ij(D) = 0`.
+    - `bocherer389All`: the full `33 × 33` sum weighted by `(φ_i/w_i)(φ_j/w_j)` vanishes.
+  - **Any prime level** (`Brandt389PrimeLevel`).
+    - Sturm's bound on `Γ₀(N)`, for `N` prime.
+    - `thetaRelationN`: a relation among theta series of level `N` with weights summing to 0, true below the bound,
+      holds for every coefficient.
+  - **Any algebra `ℍ[ℚ, c₁, 0, c₃]`** (`Quat389Basic`, `Quat389Lemmas`). These are generic despite the file names:
+    `QuatGlue.ofZ` (gluings from integer certificates), the conjugate gluing, the left and right orders of
+    `s·Ī·J`, and `#Oˣ` as a representation number.
+- **What it shows.**
+  - The vanishing of 1.306 is now the quaternion statement: Eichler's identity puts 389a1's newform on the 33 classes.
+  - Gross's ternary relation then follows from `L(389a1, 1) = 0` by the route of 1.306, and the genus-2 sums vanish
+    on all `33 × 33` classes.
+  - What remains specific to 389 is data: the orders, the bases, and the theta tables to `q⁶⁵`.
+- **Reviewer's checks (PARI, independent of the agent's code).** From the 561 bases `PM389_i_j` read out of the Lean
+  files:
+  - every normalised Gram matrix is even, of determinant `389²`;
+  - `r_ii(2) = 2w_i`, the mass is `97/3`, and `B(1) = 1`;
+  - row sums are `σ(m)` for `389 ∤ m`;
+  - `B(m)φ = a_m(389a1)·φ` for every `m ≤ 200`, beyond the proved range of the theta tables, with `a_m` from
+    `ellan`;
+  - `ker(B(2) + 2) = ℚφ`;
+  - `charpoly B(2) = (x − 3)·charpoly(T₂ | S₂(389))`;
+  - `B(2)`, `B(3)` and `B(5)` commute, and `B(4) = B(2)² − 2`.
+
+  The generator's 105 files regenerate byte for byte, after a fix to a duplicated header template (`f073c51`).
+- **Classical links (recalled).** Brandt (1943) and Eichler (1955) for Brandt matrices and the theta identity;
+  Pizer (1980); Gross (1987) for the eigenvector and the mass; Sturm (1987); Böcherer and Schulze-Pillot. The
+  traces of these matrices are those of 1.308.
+- **Open.**
+  - **Completeness of the 33 classes.** Three pieces are missing:
+    - Eichler's mass formula, which is not in Mathlib, TauCeti or the corpus;
+    - the maximality of `O_0`;
+    - the pairwise inequivalence of the classes, which is proved only in Brandt's form `B(1) = 1`.
+  - **Uniformity in `p`.** The generic modules already work at any prime. What remains tied to 389 is the generator's
+    names and the newform object.
+  - **A full `BrandtSystem (Fin 33) ℕ` at 389:** done (1.310). It was in progress on 15 Dec 2026. The agent recorded this as needing
+    Eisenstein and Hecke-algebra input. Review found each field reachable with tools already in hand:
+    - **Row sums:** each row's theta series equals the Eisenstein series of `Γ₀(389)` (TauCeti's `E₂(z) − pE₂(pz)` at
+      prime level), by Sturm, as `eis37_eq` does at 37.
+    - **Detailed balance:** `I_i⁻¹I_j` and `I_j⁻¹I_i` are conjugate.
+    - **Integer entries:** a unit of order 3 in `O₃₂` acts without fixed points.
+    - **Commutation for all `m`, `n`:** `[B(2), B(m)] = 0` for every `m` by Sturm, and `B(2)` has a cyclic vector, so
+      its commutant is commutative.
+
+    Checked in PARI: the characteristic polynomial of `B(2)` is squarefree, with factors of degrees 1, 1, 2, 3, 6
+    and 20; `e₃` is cyclic; 6 divides `r_{i,32}(2m)`; and `[B(2), B(m)] = 0` for `m ≤ 200`.
+
+### 1.310 Brandt systems from theta series at any prime level: 389 and 61 (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no hypotheses). An agent did the work, and it was
+  reviewed. There are nine new modules in `TernarySplit/`: `BrandtCyclic`, `BrandtTheta`, `BrandtQuatUnits`,
+  `BrandtTables`, `Brandt389System*` and `Brandt61System`. The generators are
+  `scripts/numerics/ternary_split/gen_brandt_system.py N` and `gen_brandt_parity.py N`, and both regenerate their
+  modules byte for byte. A clean rebuild under a 12 GB cap exits 0 in under 3 minutes, with no warnings after review fixes, and peaks at 6.1 GB.
+- **Statement.**
+  - **`ThetaBrandtData.toBrandtSystem`** (any prime `N`). The inputs are:
+    - lattices `L_ij` of level `N` and weights `w_j`;
+    - `r_ij = r_ji` and `2w_j ∣ r_ij(2m)`;
+    - three finite checks to Sturm's bound: every row of `Θ = (θ_{L_ij}/2w_j)` against `−(1/24)(E₂(z) − NE₂(Nz))`
+      (TauCeti's `correctedE2`); the symmetry of `B(m₀)·R(m)`, which is `[B(m₀), B(m)] = 0`; and a cyclic vector of
+      `B(m₀)`.
+
+    From these it builds a `CauchyDirichlet.BrandtSystem ι ℕ` for **every** `m`, with degree `σ₁⁽ᴺ⁾(m)`. It also
+    proves that every `B(m)` is a polynomial in `B(m₀)`, and that `Σ 1/w_i = (N − 1)/12` (the constant term of one
+    row).
+  - **`commute_of_commute_of_cyclic`** (`BrandtCyclic`, any field). If `v` is a cyclic vector of `A`, any two
+    matrices that commute with `A` commute with each other. It uses TauCeti's `exists_eq_sum_smul_of_commute`.
+  - **`QuatGlue.card_units_dvd_rep`** (`BrandtQuatUnits`). The unit group of the right order acts freely on each
+    shell, so its order divides `r(2m)` for `m ≠ 0`.
+  - **Level 389: `brandtTheta389 : BrandtSystem (Fin 33) ℕ`.**
+    - `brandtTheta389_B`: its matrices are `brandt389 m` (1.309) for `m ≠ 0`.
+    - `brandtTheta389_deg`: the degree is `σ₁⁽³⁸⁹⁾(m)`.
+    - `brandtTheta389_mass`: `Σ 1/w_i = 97/3`.
+    - `brandtTheta389_mem_span`: every `B(m)` is a polynomial in `B(2)`.
+    - Integer entries come from the six units of `O₃₂`. The cyclic vector is `e₃`, with its certificate taken mod 11.
+  - **Level 61: `brandtTheta61 : BrandtSystem (Fin 5) ℕ`.** It is built from the corpus Gram matrices of
+    `PrimeLevelDuality/Level61`. Since `61 ≡ 1 (mod 12)`, every `w_j = 1`, and integrality is the parity of the
+    shells. The cyclic vector is `e₁`, taken mod 3.
+- **What it shows.**
+  - Commutation for every `m` needs no Hecke algebra. Sturm's bound gives `[B(2), B(m)] = 0` for every `m` from a
+    finite check, and a cyclic vector makes the commutant of `B(2)` commutative.
+  - Row sums need only the Eisenstein series of prime level.
+  - So a Brandt system at a new prime level is data: theta tables, a cyclic vector and the units.
+  - The corpus now has Brandt systems at 11, 32, 37, 61 and 389.
+- **Reviewer's checks.**
+  - PARI, independent of the agent's code: at 389, the characteristic polynomial of `B(2)` is squarefree, `e₃` is
+    cyclic, `6 ∣ r_{i,32}(2m)`, and `[B(2), B(m)] = 0` for `m ≤ 200`. At 61, the matrix `brandtTheta61_B_two` has
+    characteristic polynomial `(x − 3)·charpoly(T₂ | S₂(61))`, the same as `B(2)` from `qalg.py`'s orders.
+  - The generators' five output modules regenerate byte for byte.
+  - Review fixes (`d35649b`):
+    - six lint warnings cleared;
+    - the docstrings now call `Σ 1/w_i = (N − 1)/12` the mass of the listed classes, not Eichler's mass formula. It is
+      the value of that formula, and the completeness of the list is not proved.
+- **Classical links (recalled).** Brandt (1943); Eichler (1955); Pizer (1980); Gross (1987, §1–§2); Sturm (1987).
+- **Open.**
+  - **A new level with some `w_j > 1`** (for example 43 or 53) needs the quaternion modules of 1.309 at that level.
+    `gen_quat389.py` is fixed to 389, though `qalg.py` handles every `p ≡ 3 (mod 4)` and `p ≡ 5 (mod 8)`.
+    Generalising it is the next step.
+  - **At 61**, the claim that the corpus matrices are the Gram matrices of `I_i⁻¹I_j` rests on a script. The Brandt
+    system does not depend on it.
+  - **The Hecke relations** `B(m)B(n) = Σ_{d ∣ (m, n), N ∤ d} d·B(mn/d²)` are not a field of `BrandtSystem`.
+    - For each fixed `m` the relation is the modular-form identity `B(m)·Θ = T_m Θ`, with TauCeti's Hecke operators.
+      It therefore follows from a finite check to Sturm's bound.
+    - For all `m` at once it is Eichler's commutation relation, which is not proved.
+  - **The completeness of the class list** (Eichler's mass formula proper).
+
+### 1.311 Strong BSD for 67a1 and 109a1 through Hecke charts; strong BSD at prime level from per-prime chart data (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no hypotheses). Task T014 was done by Gemini, pull
+  request 30, and reviewed. There are 70 new modules: `HeegnerDenom/` (16), `Level67/` (25) and `Level109/` (28).
+  The only change to an existing file adds 261 lines to `Kolyvagin/Main.lean` and removes nothing. Script:
+  `scripts/numerics/hecke_charts_67_109.py`. A full capped build of the merged library (12 GB cap) exits 0. It rebuilt 406 modules in 28 minutes with a peak of 8.9 GB, and T014's folders have no warnings.
+- **Statement.**
+  - **`strongBSD_curve67a1`** (`67a1 = [0, 1, 1, −12, −21]`) and **`strongBSD_curve109a1`**
+    (`109a1 = [1, −1, 0, −8, −7]`): `FormalConjectures.StrongBSD` with no hypotheses. The `_full` forms also give
+    rank 0, `Ш = 0` and `BirchSwinnertonDyer`.
+  - Each curve has `Δ = −N`, trivial torsion and `T₀ = O`, so no Fricke chart is available.
+  - The Hecke chart at `ℓ = 2` comes from `a₂ = 2` at 67 and `a₂ = 1` at 109. The pole polynomials are Hilbert class
+    polynomials: `D₁₀₉(j) = H₋₁₆(j)` and `D₆₇(j) = H₋₆₇(j)·H₋₂₈(j)`.
+  - Modularity (`modularity_E67Q`, `modularity_E109Q`, for every `n`) comes from quaternary theta lattices and a
+    Honda-type parametrisation relation (`HondaParam.frobeniusTrace_eq_of_rel`).
+  - **General results:**
+    - **`HeckeBezout.ofPolyJ`**: a Bézout certificate for `P(j)` against its Hecke resultant gives a chart at any
+      prime `ℓ ∤ N`. **`PhiTwo`** proves the explicit `Φ₂` once for all levels.
+    - **`(S3ₖ)`**: `RingClassHeegnerPointsMul`, Kolyvagin's axioms with a multiplier `k`, and `(k : 𝔽_p) ≠ 0` is
+      enough. `(S3)` is the case `k = 1` (`ofOne`), and every earlier statement in `Main.lean` is unchanged.
+    - **`SystemHecke`**: a Kolyvagin system in a Hecke chart at any prime level. Two charts whose `a_ℓ` are coprime
+      cover every `p` (`exists_ringClassHeegnerPointsMul_of_two_hecke`).
+    - **`BridgeOfA`**: when `T₀ = O`, the certificate `C` follows from `A` by Riemann's removable-singularity
+      theorem.
+    - **`HeckePackaging`**: `strongBSD_of_prime_level_chart_separation` gives strong BSD at a prime level from a
+      Fricke or Hecke chart per prime. Its specialisation `strongBSD_of_prime_level_hecke_trivial_torsion` covers
+      `Δ = −N` with trivial torsion.
+- **What it shows.** With T012 (1.303), strong BSD at a prime level comes down to per-curve data:
+  - modularity;
+  - a chart for each prime: Fricke when `T₀ ≠ O`, Hecke otherwise;
+  - the base Heegner point and its saturation;
+  - `Ш[p]` for `p ∣ 2m`.
+
+  Every general step is proved once. Task T017 applies this to the remaining prime conductors of rank 0 below 300.
+- **Reviewer's checks.**
+  - PARI, independent of Gemini's code. Both curves have conductor `N = |Δ|`, trivial torsion, Tamagawa number 1,
+    analytic rank 0, `L/Ω = 1` and root number `+1`; `a₂ = 2` at 67 and `a₂ = 1` at 109. `polclass` gives
+    `H₋₁₆ = x − 287496`, `H₋₆₇ = x + 147197952000` and `H₋₂₈ = x − 16581375`.
+  - Gemini's script reruns under a 4 GB cap and prints `ALL T014 STAGE 0 EXACT CHECKS PASSED`.
+  - Read in the diff: the change to `Main.lean` only adds lines, and `ofOne` gives back `(S3)`.
+- **Links.**
+  - Our Brandt systems (1.309, 1.310) are being generated at 67 and 109 (branch `deep/quat-any-prime`), next to
+    Gemini's theta lattices there.
+  - Heegner points reduce to supersingular points, so the chart data and the Brandt module meet through Gross's
+    formula. That link is classical and is not formalised.
+
+### 1.312 The Brandt module at any prime level, by generator: thirteen levels and their curves as eigenlines (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no hypotheses). An agent did the work, and it was
+  reviewed. There are 245 generated modules `TernarySplit/Q{p}*` at thirteen levels, plus three generic modules:
+  `BrandtEigenline`, `BrandtCurveTrace` and `BrandtThetaCompare`. The generators are in `scripts/numerics/ternary_split/`:
+  `gen_quat.py p`, `gen_brandt_system.py p --scheme q`, `gen_quat_eigen.py p` and `gen_quat_corpus.py p`. A new level
+  takes four script runs and one build. `qalg.maximal_order` now covers `p ≡ 1 (mod 8)` with Pizer's auxiliary prime,
+  matching `PizerAux.lean`. A clean rebuild of the 248 new modules under a 12 GB cap exits 0 in 9 minutes, with no warnings and a peak of 5.9 GB. All 198 headline theorems checked use only the standard axioms.
+- **The levels.** 11, 17, 19, 43, 53, 61, 67, 73, 89, 109, 113, 163 and 197. These cover Pizer's three cases
+  (`p ≡ 3 (mod 4)`, `p ≡ 5 (mod 8)` and `p ≡ 1 (mod 8)`) and both residues of `p` mod 3, so every case of the unit
+  groups (`w_j ∈ {1, 2, 3}`). No level is `≡ 7 (mod 8)`, which falls under the case `p ≡ 3 (mod 4)`.
+- **Statement at each level `p`.**
+  - The `h` maximal orders and ideals, with `O₀` equal to Pizer's order. At 17, 73, 89 and 113 that is the
+    auxiliary-prime order.
+  - Every lattice `I_i⁻¹I_j` is identified as a quaternion lattice, with its left and right orders.
+  - `#O_i^× = 2w_i` and `Σ 2/#O_i^× = (p − 1)/12`.
+  - `brandt{p} m` with `B(1) = 1`.
+  - `brandtTheta{p} : BrandtSystem (Fin h) ℕ` for every `m`, through `ThetaBrandtData.toBrandtSystem` (1.310). At 113
+    the cyclic vector is taken for `B(3)`, because `B(2)` has no cyclic basis vector there.
+- **Eigenlines.** For each elliptic curve `E` of conductor `p` at these levels, and `φ_E = (w_j ψ_j)`:
+  - `eigenline{p}_c`: `B(2)v = a₂(E)·v` if and only if `v ∈ ℚφ_E`. Here `a₂(E)` is defined by counting points mod 2
+    (`BrandtCurveTrace`).
+  - `B(m)φ_E = λ(m)·φ_E` for every `m`, from commutation. The theta series `Σ_j (φ_j/2w_j)θ_{L_ij} = φ_i·form` define
+    a cusp form on `Γ₀(p)` whose coefficients are the `λ(m)`. `λ(ℓ) = a_ℓ(E)` is proved for primes `ℓ` up to Sturm's
+    bound.
+  - **Where the corpus has the newform** (11, 17, 19, 43, 53, 61, 73, and 67 and 109 from T014):
+    - Eichler's identity `Σ_j (φ_j/2w_j)·θ_{L_ij} = φ_i·f`;
+    - `B(m)φ_E = L(E)_m·φ_E` for every `m`, where `L(E)_m` is the `m`-th coefficient of `E.LFunction`;
+    - `B(ℓ)φ_E = a_ℓ(E)·φ_E` for every prime `ℓ`.
+
+    At 67 and 109 these are T014's curves, so the curves with strong BSD (1.311) are proved to be eigenlines of the
+    Brandt module.
+  - The corpus and T014 quaternary lattices at 17, 19, 43, 53, 61, 67, 73 and 109 (38 lattices) have the same theta
+    series as the named `I_i⁻¹I_j`, by Sturm's bound (`BrandtThetaCompare`). PARI's `qfisom` finds them isometric,
+    but that is not in Lean.
+- **Uniform in `p`, proved once.**
+  - `BrandtTheta`: from certificates to a Brandt system.
+  - `BrandtEigenline`: a line certificate, commutation preserving the line, the eigenform, and Eichler's identity
+    from coefficients up to Sturm's bound.
+  - `BrandtCurveTrace`: `a_ℓ` by counting points.
+  - `BrandtThetaCompare`.
+  - `Pizer`, `PizerAux` and `General`.
+
+  Per level, only split `decide +kernel` certificates remain: ideal products, theta tables to about `p/6`, and the row,
+  commutation, cyclic and line checks. The number of pairs grows like `p²/288`. At 197 that is 153 pairs in 38 files.
+- **Reviewer's checks.**
+  - **PARI, independent of the agent's code**, reading the bases `PM{p}_i_j`, the weights and `ψ` out of the Lean files
+    at all thirteen levels:
+    - every normalised Gram matrix has determinant `p²`;
+    - `r_ii(2) = 2w_i`, the mass is `(p − 1)/12`, `B(1) = 1`, and the row sums are `σ(m)`;
+    - `charpoly B(2) = (x − 3)·charpoly(T₂ | S₂(p))`;
+    - the number of eigenlines equals the number of rational newforms of level `p` (from `mfsplit`), two at 89;
+    - `B(m)φ_E = a_m(E)·φ_E` for every `m ≤ 150`, with `a_m` from `ellan`;
+    - `ker(B(2) − a₂)` is a line.
+  - **The trace cross-check of 1.308**, rerun with the extended `qalg.py` at 17, 73, 89, 113, 163 and 197 (8,568
+    checks). Lattice counts, the class-number traces `H_p(4m − t²)` and Hecke traces agree for weights 2 to 12. This
+    supports the maximality and completeness of the new `p ≡ 1 (mod 8)` class lists, which Lean does not prove.
+  - **Scripts.** All four generators reproduce the 106 modules of levels 43, 67, 89, 113 and 197 byte for byte.
+    `e1_main.py` still prints `ALL E1 CHECKS PASSED`.
+  - **A correction to the agent's report.** It gave 266 generated files; there are 245.
+- **Classical links (recalled).** Brandt (1943), Eichler (1955), Pizer (1980), Gross (1987), Sturm (1987). The
+  eigenline is Gross's vector `e_E` of the supersingular module.
+- **Open.**
+  - **Completeness and distinctness of the classes in Lean** (Eichler's mass formula, and the maximality of `O_i` for
+    `i > 0`). The agent searched Mathlib, TauCeti, the corpus and `morley-smith-formal` and found none.
+  - **Eichler's identity at 89, 113, 163 and 197.** The corpus has no newform at these levels. T017 builds the
+    newforms at 89 and 113.
+  - **Lattices with the same theta series that are not isometric** (PARI): two pairs at each of 61, 73 and 109. The Lean
+    comparisons use only isometric pairs.
+
+### 1.313 Strong BSD for the rank-0 classes of prime conductor below 300; the Neumann–Setzer family in `k`; weight-12 charts (T017, 16 Dec 2026)
+
+- **Status.** Proved in Lean, by Gemini (T017, pull request 31), and reviewed. Standard axioms only; no hypotheses in
+  the curve theorems. There are 425 new modules in `Level89/`, `Level113/`, `Level139/`, `Level179/`, `Level233/`,
+  `NeumannSetzer/` and `HeegnerDenom/` (11 general modules), and a generator in `scripts/numerics/prime_level/`.
+- **Curve theorems.** `FormalConjectures.StrongBSD`, with no hypotheses, for:
+  - 89b1 `[1, 1, 0, 4, 5]` and 89b2 `[1, 1, 0, −1, 0]`;
+  - 113a1 `[1, 1, 1, 3, −4]` and 113a2 `[1, 1, 1, −2, −2]`;
+  - 233a1 `[1, 0, 1, 0, 11]` and 233a2 `[1, 0, 1, −5, 3]`;
+  - 139a1 `[1, 1, 0, −3, −4]` and 179a1 `[0, 0, 1, −1, −1]`.
+
+  Modularity is proved at all five levels (`modularity_E{N}Q`), and `Ш = 0` at 139 and 179. With T012 (73), T014 (67,
+  109), T011 (37b) and the earlier 11, 17 and 19, **every isogeny class of rank 0 and prime conductor below 300** now
+  has strong BSD in Lean with no hypotheses. That is twelve classes.
+- **The Neumann–Setzer family, symbolic in `k`.** `N = (4k + 1)² + 64`, with `nsCurve1 k = [1, k, 0, 4, 4k + 1]`
+  (`Δ = −N²`) and `nsCurve2 k = [1, k, 0, −1, 0]` (`Δ = N`).
+  - Proved uniformly in `k`: the 2-isogeny; the 2-descent (`Ш[2] = 0` on both curves); torsion of order 2; the
+    Tamagawa numbers `(2, 1)`; and the transfer `strongBSD_nsE2_of_nsE1`.
+  - `strongBSD_neumannSetzer_family` takes the per-curve analytic data as hypotheses: the modular bridge, a Fricke
+    chart, the Hecke and trace identities, and bounds on `L(f, 1)`.
+  - It is instantiated at 89, 113 and 233 (and fits 73).
+- **General modules.**
+  - Weight-12 Fricke and Hecke Bézout charts against `η(τ)¹²η(Nτ)¹²`. These remove the high-weight Sturm certificates
+    `M_A` and `M_C`.
+  - `PrimeLevelBridge`, `CmIdealFourteen`, `ScaledIntegralDescent` and `HondaUnit`.
+  - Zero-import kernels for theta enumeration (`FastThetaPure`) and truncated series arithmetic (`PolyTruncPure`). They
+    keep `N = 233`, with a 7541-bit Bézout integer, under the memory cap.
+- **Reviewer's checks.**
+  - **Build.** The full library builds under a 12 GB cap: exit 0 in 74 minutes, peak 7.3 GB, no errors, and no
+    warnings in the new folders. There is no `sorry`, `admit`, `axiom` or `native_decide`.
+  - **Axioms.** 51 headline theorems were checked: every curve theorem and its `_full` form, modularity at five
+    levels, the Ш theorems, the seven family theorems and the general chart constructors. All use exactly
+    `[propext, Classical.choice, Quot.sound]`.
+  - **PARI, independent of the generator.** All eight curves have conductor `N`, rank 0, root number +1 and analytic
+    Ш equal to 1. The isogeny pairs have equal coefficients up to 1000. The family models are isomorphic to 73a1,
+    89b1, 113a1 and 233a1 at `k = −1, 1, −2, 3`, and the discriminants are `−N²` and `N` symbolically.
+  - **Script.** `stage0_check.py --all` passes in 57 s under 4 GB.
+  - **Link to 1.312.** Gemini's newforms at 89 and 113 are signed sums of theta series whose signs are the Brandt
+    eigenvectors `ψ89_0` and `−ψ113_0` of 1.312. 89b2 and 113a2 are exactly the generator's eigenline models.
+- **Classical links (recalled).** Neumann (1971) and Setzer (1975) for the family. Kolyvagin; Gross–Zagier is not used.
+  The Bézout identities are the T012/T014 chart method.
+- **Next.** T018 (Gemini): one general theorem with decidable per-curve certificates, the sweep to 700, and 571a1,
+  whose Ш has order 4.
+
+### 1.314 Volumes: masses, class numbers, Tamagawa numbers and the BSD constants as one package; the Brandt self-pairing (16 Dec 2026)
+
+- **Status.** A proposed structure (`docs/VOLUMES-PACKAGE.md`), with one numerical check. Nothing new in Lean.
+- **Statement.** Five classical identities make these invariants one kind of object: a volume, or the constant term of
+  an Eisenstein series.
+  1. The quaternion mass is the constant term of the level-`p` Eisenstein series (Eichler; Siegel–Weil).
+  2. Masses of genera are Tamagawa numbers times local densities (Weil). `τ(SL₁(B)) = 1` and `τ(SO(n)) = 2`.
+  3. Hurwitz class numbers are the coefficients of Zagier's weight-3/2 Eisenstein series. Gauss's
+     `r₃ = 12H(4n) − 24H(n)` is the one-class case.
+  4. BSD is a Tamagawa-number statement (Bloch 1980; Bloch–Kato), and the `c_p` are its local volume factors.
+  5. **The Brandt self-pairing.** For prime `N` and an optimal curve `E` of conductor `N`, with primitive Brandt
+     eigenvector `ψ` and weights `w_j = #O_j^×/2`: `Σ_j w_j ψ_j² = deg(φ_E)·c_N(E)`. Together with Zagier's
+     `deg φ_E = 4π²‖f‖²/vol(E)` and Rankin–Selberg, this links the supersingular weights, the modular degree, a BSD
+     Tamagawa number, the Petersson norm and `L(Sym² f, 1)`.
+- **Checked.** Identity 5 holds at all 14 eigenlines of the 13 generated levels, 11 to 197
+  (`scripts/numerics/brandt_degree/brandt_degree_check.py`, integers only). `ψ` and `w` are read from the Lean modules,
+  `deg` and `c_N` come from PARI, and the eigenvalues in Lean are checked to be the `a_ℓ` of the named optimal curve.
+  For example, 11a1 gives `5 = 1·5`, 73a1 `6 = 3·2`, 89b1 `10 = 5·2` and 113a1 `12 = 6·2`.
+  Source: Mestre (Katata 1986, Theorem 3.3(5), stated there without proof), with `c_N = ord_N(Δ_min) = #E(ℚ)_tors`
+  for optimal curves of prime conductor (Mestre–Oesterlé 1989; Emerton 2003). Equivalently,
+  `Σ_j w_j ψ_j² = deg(φ_E)·#E(ℚ)_tors`.
+- **Interactions.**
+  - The mass-formula agent (V1) proves identity 1.
+  - Gross's formula at every prime level (V2) would give `L(E, 1)/Ω` from the Brandt module.
+  - Identity 5 gives `c_N` and `deg φ_E` from the quaternion side, and it touches Wiles's numerical criterion through
+    the congruence module `η` and `L(Ad f, 1)`.
+- **Added the same day.**
+  - Octonions, `G₂` and rank 16 (§4). The rank-16 mass is checked exactly:
+    `691/277667181515243520000 = 1/|Aut(E₈ ⊕ E₈)| + 1/|Aut(D₁₆⁺)|`
+    (`scripts/numerics/volumes/rank16_mass_check.py`).
+  - The derivative floor (§5): Kudla's arithmetic Siegel–Weil formula as the setting for rank one.
+  - Buildings and torsion (§6). The Brandt matrices are the adjacency operators of quotients of Bruhat–Tits trees, and
+    the mass is an orbifold Euler characteristic. The discriminant of the degree-0 supersingular lattice is the order
+    of the component group `num((p − 1)/12)` (Grothendieck, Mazur); this is checked at 13 levels
+    (`scripts/numerics/volumes/component_group_check.py`).
+- **Open.**
+  - Ramanujan's `Δ` as the weight-12 column of the BSD dictionary (§7). Its period polynomials, computed exactly,
+    reproduce the corpus's Lean relations `691 Λ(1) = 1620 Λ(3)` and `14 Λ(5) = 9 Λ(3)`, and give
+    `Λ(2) : Λ(4) : Λ(6) = 48 : 25 : 20` (`scripts/numerics/volumes/delta_period_check.py`).
+  - V1–V12 of `docs/VOLUMES-PACKAGE.md`.
+  - The literature check (16 Dec 2026) found that theta lifts over `ℚ` do not reach weight one beyond the dihedral
+    case. Langlands–Tunnell for octahedral images, and the modularity of semistable curves, are formalised in
+    `anthropics/fermats-last-theorem` (a different Lean and Mathlib version). See `docs/VOLUMES-PACKAGE.md` §2.
+
+### 1.315 Gross's formula at prime level: the Brandt eigenline gives `L(f, 1)·L(f ⊗ χ_D, 1)` (16 Dec 2026)
+
+- **Status.** In Lean: `tau-track/TauTrack/GrossPrime/`, 56 files and about 16,500 lines, with the generator
+  `scripts/numerics/gross_prime/gen_gross_prime.py`. Built from scratch under a 12 GB cap. The `#print axioms` of all
+  1,874 theorems in the folder are subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Statement.** Let `N` be prime, `f` a normalised weight-2 newform on `Γ₀(N)` with rational coefficients, and `ψ` its
+  Brandt eigenline (1.312) with weights `w_i`. Let `D < 0` be fundamental with `χ_D(N) = −1`, and let
+  `e_i(D) = #{y : yᵀS_i y = |D|}` count vectors of Gross's ternary forms `S_i`. Then (`gross_formula`)
+
+  `√|D|·L(f, 1)·L(f ⊗ χ_D, 1) = 2π²·⟨f, f⟩·(Σ_i ψ_i e_i(D))² / Σ_i w_i ψ_i²`,
+
+  where `⟨f, f⟩ = ∫_{Γ₀(N)∖ℍ} |f|² dx dy`. The constant `2π²` does not depend on `N`.
+  - **The generic theorem** takes Gross's Prop. 6.4 as a named hypothesis, `GrossProp64`: an identity of weight-2
+    forms, `tr(Θ_K·V_N Θ_K) = heightForm`.
+  - `grossProp64_of_sturm` reduces Prop. 6.4 to the coefficients below Sturm's bound.
+    `grossProp64_neg_three`, `grossProp64_neg_four` and `grossProp64_of_primeDCheck` evaluate those coefficients for
+    `D = −3`, `−4` and every prime discriminant `−q`, through genus theory and `B_{1,χ}` as a finite sum.
+  - The other ingredients are proved: the Hecke–theta relation `T_ℓ θ_ij = Σ_k B(ℓ)_jk θ_ik` from a finite table,
+    and the orthogonality of the height form to the Eisenstein line and to the other eigenlines.
+- **Instances.** At eight levels (11, 17, 19, 67, 73, 89, 109 and 113) the formula holds unconditionally at 78 pairs
+  `(N, D)`: `D = −3` and `−4` where small, and `D = −q` for `q ≡ 3 (mod 4)` up to 131 with `χ_D(N) = −1`.
+  - Where `Σψ_i e_i(D) ≠ 0`, `central_values_ne_zero_{N}_{D}` gives `L(f, 1) ≠ 0` and `L(f ⊗ χ_D, 1) ≠ 0`. This is
+    a second proof, from the quaternion side, of the `L(E, 1) ≠ 0` used by the rank-0 pipelines.
+  - Where the sum vanishes, `twist_central_value_eq_zero_{N}_{D}` proves `L(f ⊗ χ_D, 1) = 0` exactly. The pairs
+    are (11, −47), (11, −103), (19, −23), (19, −83), (67, −83), (67, −131), (109, −59) and (109, −67); PARI gives
+    analytic rank 2 for each of these twists.
+  - Agreement with the corpus's earlier formulas at 11 and 37b is proved in `Agree.lean`.
+- **Checked.**
+  - `gross_prime_check.py` makes 26,988 exact checks at 13 levels.
+  - An independent float comparison (`scripts/numerics/gross_prime/gross_float_check.gp`, looked at, not asserted)
+    uses PARI's `lfun` for both central values and `mfpetersson` for `⟨f, f⟩`. All 71 prime-discriminant instances
+    agree to about `10⁻³⁷`, and the 8 vanishing twists have `|L| < 10⁻¹²`.
+  - The two norms differ by a factor of the index: PARI's `mfpetersson` equals `⟨f, f⟩/(N + 1)`. This was
+    calibrated at 11 against `4π²⟨f, f⟩ = deg φ·vol(E)`.
+- **Interactions.**
+  - **The denominator is 1.314(5).** `Σ_i w_i ψ_i² = deg φ_E·#E(ℚ)_tors`; the denominators in Lean are 5, 4, 3, 5,
+    6, 10, 4 and 12. With `deg φ_E = 4π²⟨f, f⟩/vol(E)` (Zagier; Manin constant 1), the Petersson norm cancels:
+    `√|D|·L(E, 1)·L(E^D, 1) = vol(E)·(Σψ_i e_i(D))²/(2·#E(ℚ)_tors)`. This is the shape of Gross's Prop. 11.2.
+  - **V2 of `docs/VOLUMES-PACKAGE.md` is done** at these eight levels.
+  - **The exact vanishings feed the rank-two investigation** (`docs/RANK-TWO.md`, 16 Dec 2026). Weak BSD for such a
+    twist needs its sign, a lower bound for `L″`, and rank 2 by descent. The first target is `19a1 ⊗ χ₋₂₃`,
+    `[0, 1, 1, −4937, 140415]` of conductor 10051, with points `(15, 264)` and `(61, 264)`. Weak BSD for 389a1 is
+    already proved by another route (`BSDBridge.weakBSD_389a1`, from modular symbols).
+- **Open.**
+  - Prop. 6.4 uniformly in `N`. The eight level-dependent pieces are listed in the docstring of `HeightForm.lean`.
+  - Composite `D` (genus theory with two or more primes) and `D = −8`.
+  - Level 37, which has no TernarySplit data.
+  - The derivative analogue (Gross–Zagier) is the subject of V9.
+- **Credits.** Gross, *Heights and the special values of L-series* (1987), Props. 6.4, 8.3 and 11.2. Also Eichler,
+  Gross–Zagier, Waldspurger, Pizer, Sturm, Gauss's genus theory and Dirichlet's class number formula.
+
+### 1.316 Eichler's mass formula and complete class lists for `B_{p,∞}`, from a constant term (16 Dec 2026)
+
+- **Status.** In Lean: `tau-track/TauTrack/MassFormula/`, 61 modules and about 33,700 lines, with the generators
+  `MassFormula/gen_class_list.py` and `MassFormula/gen_complete.py`. Rebuilt from scratch by the reviewer, one capped
+  build per heavy module, with 0 warnings. The `#print axioms` of all 3,057 theorems in the folder are exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- **Statement.** Let `O` be the generated maximal order of `B_{p,∞}`. A left `O`-lattice is an `O`-stable lattice
+  commensurable with `O`; classes are taken up to right multiplication by `B^×`; `unitCount` is `#O_R(I)^×`. For
+  each `p ∈ {11, 17, 19, 43, 53, 61, 67, 73, 89, 109, 113, 163, 197}`, `complete{p}_unconditional` proves, with no
+  hypotheses:
+
+  `Nat.card (LeftClass O) = h  ∧  Σ_{[I]} 1/#O_R(I)^× = (p − 1)/24`.
+
+  The class numbers are `h = 2, 2, 2, 4, 5, 5, 6, 6, 8, 9, 10, 14, 17`, as Eichler's class number formula gives
+  (rechecked by the reviewer).
+- **How.**
+  - *The mass is a constant term* (`ConstantTerm.mass_eq_of_count`).
+    `Σ_k θ_{L_k}/e_k + (1/24)(E₂(z) − N·E₂(Nz))` has no positive coefficients, so it is 0. Its constant term is
+    `Σ 1/e_k − (N − 1)/24`. This is identity 1 of 1.314 in its simplest form.
+  - *Completeness by Minkowski* (`classOf_surjective_minkowski`). Every class contains an integral ideal of index at
+    most `8p/π²` (Mathlib's `exists_ne_zero_mem_lattice_of_measure_mul_two_pow_le_measure`). Below that bound, local
+    counts of over-modules show that the generated list exhausts the classes:
+    - no modules of odd exponent (`overModules_odd`);
+    - at most `ℓ + 1`, `ℓ² + ℓ + 1` and `ℓ³ + ℓ² + ℓ + 1` at `ℓ²`, `ℓ⁴` and `ℓ⁶`;
+    - multiplicativity across coprime indices.
+  - *Uniform in `p`* (`ClassList.complete_of_primePow`): the same conclusion for any generated class list at any
+    prime, given one named hypothesis. That hypothesis is the bound `σ(ℓ^a)` on the number of over-modules of index
+    `ℓ^{2a} ≤ 8p/π²`. It is a true classical count: left ideals of reduced norm `ℓ^a` in `M₂(ℤ_ℓ)`.
+- **Interactions.**
+  - **The Brandt modules of 1.312 are now provably the whole supersingular module** at these thirteen levels. So the
+    eigenlines of 1.312, Gross's formula (1.315) and the self-pairing 1.314(5) are statements about all of
+    `Pic(O)`, not about a list.
+  - This is V1 of `docs/VOLUMES-PACKAGE.md`.
+  - The curve-side analogue `ModularCurve.sum_inv_placeWidth_eq_eichlerMass_of_ssPlaces` in
+    `anthropics/fermats-last-theorem` is cited in a docstring and not used.
+- **Update (16 Dec 2026): the local count is proved, and the uniform theorem has no hypothesis.**
+  `ClassList.complete_unconditional` holds for every class list at every prime `p`. The class-list data includes
+  the row-sum identity `Σ_j r(L_{0j}, m)/(2w_j) = σ_p(m)`, a statement about the listed lattices only.
+  `Level{p}.complete{p}_uniform` re-derives the thirteen levels from it (`MassFormula/ResidueAlgebra.lean`,
+  `LocalCountUniform.lean`, `UniformComplete.lean`, `UniformLevels.lean`; 91 theorems, standard axioms).
+  - *Index `ℓ²`.* There are matrix units in `O/ℓO` for every `ℓ ≠ p`, including `ℓ = 2`:
+    - the Gram matrix gives a perfect trace pairing mod `ℓ`;
+    - Chevalley–Warning (`char_dvd_card_solutions`) gives an isotropic vector of the norm form mod `ℓ`;
+    - a Peirce decomposition then gives `e, u, v` with `uv ≡ e` and `vu ≡ 1 − e`.
+
+    Then `[K : L] = [L + eK : L]²`, and the over-modules of index `ℓ²` inject into the lines of a plane over
+    `𝔽_ℓ`. There are `ℓ + 1` of these (`Projectivization.card_of_finrank_two`).
+  - *Index `ℓ^{2a}`.* The descent `K ↦ O + ℓK` has steps of index `ℓ²` or `ℓ⁴`, so odd exponents do not occur. Each
+    vertex has at most `ℓ` children outside `ℓ⁻¹O`, so the count is at most `σ(ℓ^a)`. These are the lattices of the
+    Bruhat–Tits tree of `PGL₂(ℚ_ℓ)` (Serre, *Trees*).
+  - *The two halves of completeness.* The theta shells of the listed classes (`row_sum`) show that the listed
+    ideals of norm `m` already number `σ(m)`. The local count shows that no more exist. This is the
+    shells-and-classes pattern of `Hub/LiouvilleTwelve.lean`, applied to ideals.
+- **Open.**
+  - New levels need only their generated class list with its row-sum identity; the local count no longer limits
+    the level.
+  - Siegel–Weil and the Tamagawa number beyond the identity of constant terms.
+- **Credits.** Eichler (1938, 1955, 1958), Deuring (1950), Pizer (1980), Gross (1987, §1), Voight, *Quaternion
+  Algebras*, chapters 17, 25, 41 and 42; Minkowski.
+
+### 1.317 Weak BSD for `19a1 ⊗ χ₋₂₃`, a curve of rank two whose central zero comes from Gross's formula (16 Dec 2026)
+
+- **Status.** In Lean: `tau-track/TauTrack/RankTwoTwist/`, 14 modules and about 4,550 lines, with exact scripts in
+  `scripts/numerics/rank_two_twist/`. The reviewer rebuilt it from scratch, one capped build per module, with peak
+  6.1 GB and 0 warnings. The `#print axioms` of all 341 theorems are subsets of
+  `[propext, Classical.choice, Quot.sound]`. The scripts `descent_data.py` and `certificate.py` pass.
+- **Statement.** `weakBSD_ETQ : FormalConjectures.WeakBSD ETQ.toAffine` holds, with no hypotheses, for
+  `E : y² + y = x³ + x² − 4937x + 140415`. This is the quadratic twist of 19a1 by the character of `ℚ(√−23)`, of
+  conductor `10051 = 19·23²`. Every continuation of `L(E, s)` vanishes to order exactly 2 at `s = 1`, and
+  `E(ℚ) ≅ ℤ²`.
+- **The chain.**
+  1. *Coefficients.* `a_n(E) = χ₋₂₃(n)·a_n(19a1)` (`Twist.lean`). So `L(E, s) = L(f₁₉ ⊗ χ₋₂₃, s)`, and the
+     modularity of 19a1 carries over.
+  2. *The central zero from the quaternion side* (`Order.lean`): `L(E, 1) = 0` by
+     `twist_central_value_eq_zero_19_m23` (1.315). The quaternion sum `Σψ_i e_i(−23)` vanishes at level 19, and
+     `L(f₁₉, 1) ≠ 0`.
+  3. *The sign* (`Fricke.lean`): `Λ(2 − s) = Λ(s)`, from the Fricke involution of the twist with `χ₋₂₃(−19) = 1`. So
+     `L′(E, 1) = 0`.
+  4. *`L″(E, 1) ≠ 0`* (`KCert.lean`, `SecondDeriv.lean`, `Coeffs.lean`, `Analytic.lean`). This uses the rapidly
+     convergent series `L″(1) = 2x·Σ a_m K(mx)`, with `x = 2π/√10051`, and a certificate in exact rationals: 88
+     coefficients and a margin of about 17. PARI gives `L″(E, 1) ≈ 6.50`.
+  5. *Rank 2 by 2-descent* (`DescentModel`, `DescentPrimes`, `Descent19`, `Descent23`, `DescentRank`).
+     - The model is `Y² = X³ − 92X² − 76176X + 11485648`: ShaTwo19's model scaled by 46, with the same cubic field
+       (`Cubic76`).
+     - Selmer classes are unramified outside `{2, 19, 23}`.
+     - The local conditions are an even valuation at 19, and at 23 the three degree-one primes with a Hensel root
+       `θ ≡ 19`. The unit `θ + 1 ≡ 20`, a non-square mod 23, fails the condition at 23.
+     - These give `#Sel₂ ≤ 4`. The two points `(15, 264)` and `(61, 264)` give rank at least 2, so `#Sel₂ = 4`,
+       the rank is 2, and `Ш[2] = 0` on the descent model.
+  6. *Assembly* through `weakBSD_of_analyticOrderAt_eq_finrank`, as for 389a1.
+- **Links to classical results.**
+  - The classical proof that such a curve has analytic rank exactly 2 gets `L(E, 1) = 0` from the contrapositive of
+    Kolyvagin's rank-zero theorem, or from modular symbols, which is the corpus's route at 389a1 (S52).
+  - Here `L(E, 1) = 0` is Gross's formula read at a vanishing quaternion sum (Gross 1987). This is the known link
+    between the vanishing of `L(f ⊗ χ_D, 1)` and the vanishing of the theta lift to the ternary forms.
+  - The same chain applies to the other seven vanishing pairs of 1.315.
+- **Open.**
+  - ~~Transport `Ш[2] = 0` from the descent model to `ETQ`~~: done, `sha_torsionBy_two_ETQ` via `S56/ShaTransfer` (1.322).
+  - ~~A generator for the seven other pairs~~: done, all seven (1.322).
+  - Rank three, 5077a1, needs `L′ = 0` (`docs/RANK-TWO.md`, B1).
+- **Credits.** Gross (1987); Birch and Swinnerton-Dyer; Buhler–Gross–Zagier (1985) for the derivative series;
+  Cassels and Cremona for the descent. The corpus templates are `S51/Rank389*`, `BSDLadder/Rank389Mellin`,
+  `TwistFamily/ShaTwo19` and `GenusOneBSD/Cubic76`.
+
+### 1.318 The Eisenstein half and the cusp half: torsion as the congruence, Ш of twists from Gross's sums (16 Dec 2026)
+
+- **Status.** Numerical (`docs/VOLUMES-PACKAGE.md` §8). The checks in `eisenstein_congruence_check.py` are exact; the
+  table from `gross_sha_lookup.gp` rounds `Ш_an`.
+- **Statement.**
+  1. At each of the 14 Brandt eigenlines, `ψ` is congruent to the Eisenstein vector `(1/w_i)` exactly modulo
+     `#E(ℚ)_tors`. That modulus divides `num((p − 1)/12)`, and `a_ℓ ≡ 1 + ℓ` modulo it. This is Mazur's Eisenstein
+     ideal in the Brandt module.
+  2. `Σ_i e_i(D)/w_i = 2h(D)/u_D` at all 71 pairs, and `Σ_i ψ_i e_i(D) ≡ c·2h(D)/u_D (mod #E(ℚ)_tors)`.
+  3. `(s/2)² = Ш(E)c(E)·Ш(E^D)c(E^D)/(#E_tors·#E^D_tors²)` at all 63 pairs with `s ≠ 0`. It detects nine twists
+     with `Ш_an = 9` and one with `Ш_an = 4`.
+- **Interactions.**
+  - The same picture holds at weight 12: the numerator 691 of `ζ(−11)` is Ramanujan's congruence prime and the
+    numerator of the rank-16 mass (1.314).
+  - Statement 3 is the Waldspurger–Gross mechanism behind Tunnell's theorem (1.285).
+- **Open.**
+  - Statement 1 in Lean. The congruence `w_iψ_i ≡ c` is a finite check per level, and `a_ℓ ≡ 1 + ℓ` follows from
+    the rational torsion.
+  - Statement 3 in Lean at one pair with `Ш_an = 9`, for example (11, −67). This needs strong BSD for the twist,
+    which is of rank 0 with `Ш[3]` nontrivial.
+
+### 1.319 Partition congruences as inertness in `ℤ[ρ]` and `ℤ[i]` (16 Dec 2026)
+
+- **Status.** Numerical, with 21 exact checks (`docs/VOLUMES-PACKAGE.md` §9,
+  `scripts/numerics/volumes/partition_lattice_check.py`). The mathematics is classical: Jacobi, Ramanujan
+  (1919, 1921), Winquist (1969), Macdonald (1972), Serre (1985) and Ahlgren–Boylan (2003).
+- **Statement.**
+  - `Δ^{(ℓ²−1)/24} ≡ η(z)^{ℓ−1}η(ℓz)^{ℓ−1} (mod ℓ)`.
+  - For `ℓ` = 5, 7 and 11, `η^{ℓ−1}` is the theta series of `ℤ[√−3]`, `ℤ[i]` and `ℤ[i]`, weighted by harmonic
+    polynomials of degrees 1, 2 and 4 (36a1, `ψ²` of `E_i`, and Winquist/`B₂`).
+  - `ℓ` is inert in each case. So `p(ℓn + β) ≡ 0 (mod ℓ)` is the divisibility of a lattice vector of norm `≡ 0`
+    by `ℓ`.
+- **Interactions.**
+  - This is a second mechanism, beside the Eisenstein congruences of 1.318. The two overlap at 5 and 7, the
+    exceptional primes of `Δ`. At 11 only the lattice mechanism applies, through `Δ ≡ f_{11a1} (mod 11)`.
+  - `η(4z)⁶` is the cusp part of `L(H²(E_i×E_i))`, the central object.
+- **Open.** The three congruences for all `n` in Lean. The route is the identities of item 2 (Jacobi is in S54;
+  `η(4z)⁶` as a lattice sum is in S62), followed by inertness.
+
+### 1.320 One picture: Hecke matrices, sums of squares, colored partitions (16 Dec 2026)
+
+- **Status.** Numerical, mostly asserted (`docs/VOLUMES-PACKAGE.md` §10; scripts in `scripts/numerics/volumes/`:
+  `brandt_matrix_hecke_check.py`, `sums_of_squares_split.gp`, `colored_partition_search.py` and
+  `nonordinary_check.gp`). Classical throughout.
+- **Statement.**
+  1. The Brandt matrices recomputed from our Gram matrices satisfy the Hecke relations as matrix products at all 13
+     levels. Their constant-vector eigenvalue is `σ`, and `charpoly B(ℓ) = (x − ℓ − 1)·charpoly T_ℓ`.
+  2. `θ_{ℤ^k}` is a divisor-sum part plus a cusp part, congruent modulo `num((2^w − 1)B_w/w)` (`w = k/2` even)
+     or modulo the Euler number `E_{w−1}` (`w` odd), for `k ≤ 32`. The cusp part is `(8/5)Σα⁴q^{Nα}` at
+     `k = 10` and `16η(2z)¹²` at `k = 12`.
+  3. All 540 colored-partition congruences mod primes `ℓ ≤ 61` are `T_ℓη^s ≡ 0 (mod ℓ)`. That is exact
+     (CM by `ℤ[ρ]` or `ℤ[i]`, inert `ℓ`) in 537 cases, and only mod `ℓ` (non-ordinary, no CM) in three:
+     `η(2z)¹²` at 19, `η(4z)¹⁸` at 23 and `η(12z)²²` at 61.
+- **Interactions.**
+  - This joins 1.318 (Eisenstein half, torsion as the congruence) and 1.319 (inert primes). The partition
+    congruence mod 5 is the supersingular reduction of 36a1 at 5.
+  - `η(2z)¹²` and `α⁴` on `ℤ[i]` appear on both the sums-of-squares and the partition side.
+- **Open.**
+  - Item 3 for all `ℓ`: the CM part is a theorem. The sporadic part is the question of which non-CM `η^s` are
+    non-ordinary at `ℓ`.
+  - In Lean: item 1 at one level for all `m` (the Brandt system modules already prove commutation, see
+    `Q{p}SystemComm*`), and items 2 and 3 at one `k` and one `ℓ`.
+
+### 1.321 Non-ordinary primes: Leech minus `E₈³`, `M₂₄` cycle shapes, Hida's balance, the mirror (16 Dec 2026)
+
+- **Status.** Numerical, all asserted (`docs/VOLUMES-PACKAGE.md` §11; `nonordinary_leech_check.gp`,
+  `nonordinary_mirror_search.py`). Classical ingredients: Mason, Ogg, Hida, Jochnowitz, Swinnerton-Dyer, Venkov.
+- **Statement.**
+  1. `τ = (r_{E₈³} − r_Λ)/720`. So `Δ` is non-ordinary at `ℓ ≥ 7` exactly when the Leech and `E₈³` shells of
+     norm `2ℓ` agree mod `ℓ` (7 and 2411 for `ℓ ≤ 10⁵`). Equivalently `ℓ ∣ Σ_{E₈ shell 2ℓ}⟨r, x⟩⁸`.
+  2. The non-ordinary primes 2, 3, 5, 7 of `Δ` are the `M₂₄` primes whose cycle-shape form `η(z)^aη(ℓz)^a` has
+     weight `a ≥ 3`. The `M₂₄` primes 11 and 23 have weight 2 and 1 and are ordinary.
+  3. `Σ_{4≤k≤ℓ+1} dim S_k(SL₂(ℤ)) = (g₀(ℓ) + g₁(ℓ))/2` (primes `5 ≤ ℓ ≤ 3000`). With Hida's periodicity, each
+     non-ordinary level-one form of weight `≤ ℓ + 1` is one missing ordinary slot in weight 2 on `Γ₁(ℓ)`.
+  4. Non-ordinary weights are palindromic, `k ↔ ℓ + 3 − k` with equal multiplicity, at all 27 primes `ℓ ≤ 600`
+     that have any. Central gaps (`ℓ = 229, 257`) have multiplicity 2.
+  5. All supersingular `j` lie in `𝔽_p` exactly for the Monster primes (`p ≤ 400`).
+- **Interactions.**
+  - 1.320, where the partition congruences are `T_ℓ ≡ 0` on `η^s`; 1.318 (Eisenstein congruences); our Brandt class
+    numbers `h` (item 5).
+  - The Leech congruence in Lean (`S47/LatticeCongruence`).
+- **Open.**
+  - A rule for 2411. None is expected: the image of `ρ̄_{Δ,2411}` contains `SL₂(𝔽₂₄₁₁)`, and the count fits the
+    `1/ℓ` heuristic.
+  - The multiplicity 2 at the centre of the palindrome (`ℓ ≡ 1 mod 4`): is it always 2?
+
+### 1.322 Weak BSD and `Ш[2] = 0` for all eight rank-two twists of 1.315, from one rule (16 Dec 2026)
+
+- **Status.** In Lean: `tau-track/TauTrack/RankTwoTwist/`, now 109 modules and about 30,500 lines, with exact
+  scripts in `scripts/numerics/rank_two_twist/`.
+  - The reviewer rebuilt all 109 modules from scratch, one capped build per module (12 GB cap).
+  - The 24 headline theorems all depend on `[propext, Classical.choice, Quot.sound]` only.
+  - The branch has no `sorry`, `axiom` or `native_decide`. The finite grid and table checks use `decide +kernel`.
+  - The scripts `pair_data.py`, `level_numbers.py`, `descent_pairs.py`, `descent_data.py` and `certificate.py`
+    pass. Independently, PARI confirms each curve's conductor, the twist identity `a_ℓ(E) = χ_D(ℓ)a_ℓ(E₀)` for
+    `ℓ < 300`, `ellrank = [2, 2]`, analytic rank 2, trivial torsion and the regulator.
+- **The rule.** `Rule.weakBSD_of_grossTwistCertificate` proves weak BSD once for any `GrossTwistCertificate`. The
+  fields of a certificate are:
+  - a newform `f` of prime level `N` with Fricke sign `+1`;
+  - a fundamental `D` prime to `N` with `χ_D(−N) = 1`;
+  - Gross's two outputs, `L(f, 1) ≠ 0` and `L(f, 1)·L(f ⊗ χ_D, 1) = 0`;
+  - a curve `E` with `a_n(E) = χ_D(n)a_n(f)`;
+  - the series certificate `Σ a_m K(mx) > 0` for `L″`;
+  - `rank E(ℚ) = 2`.
+
+  Birch's lemma for `f ⊗ χ_D` (`twistChiD_fricke`) gives the sign. `TwistRule.lean` proves `a_n(E^D) = χ_D(n)a_n(E₀)`
+  for every `D = −q` with `q ≡ 3 (mod 4)` prime, given only local reduction data.
+- **The eight curves.** Each has root number `+1`, trivial torsion and `c_q = 4`. Each gets `weakBSD_EQ` with no
+  hypotheses, `Ш(E/ℚ)[2] = 0` on the curve itself (`sha_torsionBy_two_EQ`, carried from the descent model by
+  `S56/ShaTransfer`), and `#Sel₂ = 4` on the descent model.
+
+  | `(N, D)` | conductor | generators |
+  |---|---|---|
+  | (19, −23) | 10051 | (15, 264), (61, 264) |
+  | (11, −47) | 24299 | (63, 1104), (110, 1104) |
+  | (11, −103) | 116699 | (343, 5304), (3742, 228093) |
+  | (19, −83) | 130891 | (−194, 3444), (469/4, 6885/8) |
+  | (109, −59) | 379429 | (−44, 1762), (1726, 70497) |
+  | (67, −83) | 461563 | (304, 3444), (−28, −3445) |
+  | (109, −67) | 489301 | (218, 2135), (1024/9, 695/27) |
+  | (67, −131) | 1149787 | (−306, 8580), (741/4, 17157/8) |
+
+  The levels 11, 67 and 109 needed their own Gross data (`L11`, `L67`, `L109`, with `Tables/` extended to
+  `M = 420` and `1050`). Each pair's 2-descent runs over the cubic field of its curve, unramified outside
+  `{2, N, q}`.
+- **Links to classical results.**
+  - The vanishing `L(f ⊗ χ_D, 1) = 0` is Gross's formula at a vanishing quaternion sum (Gross 1987).
+  - The derivative series is that of Buhler–Gross–Zagier (1985).
+  - The descents are Cassels–Cremona.
+  - Classically these curves would get analytic rank exactly 2 from Kolyvagin's contrapositive or from modular
+    symbols. The rule replaces both by a quaternion sum, which is our Brandt matrix arithmetic (1.320).
+- **Open.**
+  - Strong BSD for the eight. Each has `#Ш_an = 1` to 38 digits (`docs/RANK-TWO.md` §2.1). This needs the
+    regulator of the two generators against `L″(1)/2`, with a saturation proof at every prime up to the index bound.
+  - Rank three (5077a1, B1).
+
+### 1.323 Rank three from Heegner points, and the rule `ord = [N split] + 2·[t_D = 0]` for twist families (16 Dec 2026)
+
+- **Status.** Numerical, asserted (`docs/RANK-THREE.md`; `scripts/numerics/rank_three/heegner_rank_three.gp`). The
+  Lean route is §4 of that document. It needs the Gross–Zagier formula, which is not in the corpus (V9).
+- **Statement.**
+  1. In the twist families of 11a1, 17a1, 19a1, 37b1, 67a1 and 109a1, at 843 Heegner discriminants, `E^D` has
+     analytic rank 3 exactly when the Heegner point `y_D = Σ φ(τ_Q)` is torsion. Otherwise the rank is 1.
+  2. There are four rank-three twists: `37b1 ⊗ χ₋₁₃₉` (conductor 714877), `11a1 ⊗ χ₋₈₂₄`, `11a1 ⊗ χ₋₁₀₀₇` and
+     `17a1 ⊗ χ₋₁₁₃₁`. Each has `ellrank = [3, 3]` and `#Ш_an = 1`.
+  3. 5077a1: `y_D = 0` at all 38 Heegner `D ≥ −250`, and `L(E^{−7}, 1) ≠ 0`.
+  4. Together with 1.315 and 1.322, for `f` of prime level, sign `+1` and `L(f, 1) ≠ 0`:
+     `ord L(f ⊗ χ_D, 1) = [N splits in ℚ(√D)] + 2·[t_D = 0]`. Here `t_D` is Gross's quaternion sum `c_D` when `N` is
+     inert, and `y_D` modulo torsion when `N` splits.
+- **Interactions.**
+  - 1.315 and 1.322 (the definite side).
+  - 1.296 (rank-one certificates).
+  - The Heegner systems of 11a1, 17a1 and 19a1, and T011 at 37b1.
+  - `docs/V9-REPORT.md` (the indefinite side needs Gross–Zagier).
+- **Links to classical results.** Waldspurger, Kohnen–Zagier and Gross 1987 on the definite side; Gross–Zagier 1986
+  and Gross–Kohnen–Zagier 1987 on the indefinite side; both in one harmonic Maass form of weight 1/2 by Bruinier–Ono
+  (Ann. of Math. 172 (2010)); Buhler–Gross–Zagier 1985 for 5077a1.
+- **Open.**
+  - The Gross–Zagier formula in Lean (T001, T002, and Néron local heights).
+  - The rank-three rule as a Lean theorem with `y_D` torsion as a certificate field: done, 1.325.
+  - Rank 4, which needs `L″ = 0` where `c_D = 0` (C3).
+
+### 1.324 The corners of the modular triangle decide the twists by `−3` and `−4`; integers as area plus corners (16 Dec 2026)
+
+- **Status.** Numerical, asserted (`docs/VOLUMES-PACKAGE.md` §12; `scripts/numerics/volumes/polyhedral_corners.py`).
+  Classical ingredients: Klein (1884), Gauss–Bonnet, Eichler's mass formula, Gross (1987), Gross–Zagier (1986).
+- **Statement.**
+  1. The regular maps `{3, N}` are `X(N)`: the tetrahedron, octahedron and icosahedron for `N = 3, 4, 5`, the flat
+     torus for 6, and Klein's quartic for 7. Euler's formula is the genus formula.
+  2. For prime `p`: `g(X₀(p)) = (p + 1)/12 − ε₂/4 − ε₃/3`, and `h = (p − 1)/12 + ½[p ≡ 3 (4)] + ⅔[p ≡ 2 (3)] = g + 1`.
+     In each case an integer is an area plus corner defects.
+  3. The hexagonal (`D = −3`) and square (`D = −4`) corners decide the twists `E ⊗ χ_D`.
+     - When `p` is inert, through the Brandt eigenvector at the class with `w = 3` or `w = 2`: `ψ_E(corner) = 0` iff
+       `L(E, 1)L(E^D, 1) = 0` (12 cases).
+     - When `p` splits, through the elliptic point of `X₀(p)`: `φ_E(corner)` is torsion iff
+       `ord L(E) + ord L(E^D) ≥ 3` (58 cases, including 5077a1).
+- **Interactions.**
+  - 1.323: these are the cases `D = −3, −4` of the rule `ord = [p split] + 2[t_D = 0]`.
+  - 1.319: the partition congruences are inertness in `ℤ[ρ]` and `ℤ[i]`; here splitting gives the corners.
+  - 1.316: the mass formula.
+  - 1.321: `E₈` and Leech.
+- **Open.**
+  - Inert side in Lean: Gross's formula at `D = −3` and `−4` is already proved (`GrossPrime/SmallD.grossProp64_neg_three`,
+    `grossProp64_neg_four`, and `TernarySplit/Q{p}GrossSmall` at 11, 17, 19, 67, 89, 113). Open: the vanishing
+    statements for the sign `−1` curves at 43, 53, 89, 163, 197.
+  - Split side in Lean: 1.211 computes the `D = −4` point at the elliptic point `e₂ = (−6 + i)/37` of `X₀(37)` exactly
+    (`Heegner/Level37.tendsto_XY37_e2`, giving `−2P`, of infinite order as predicted). Open: the torsion instances at
+    389 (`D = −4`), 433, 229, 277.
+  - The genus formula of `X₀(N)` as one Lean statement (TauCeti has Riemann–Hurwitz and the counts `ε₂`, `ε₃`), and
+    `h = mass + ½[p ≡ 3 (4)] + ⅔[p ≡ 2 (3)]` at the 13 `MassFormula` levels.
+- **Corrections (16 Dec).** The modular triangle `(2, 3, ∞)` has area `π/6`, and `SL₂(ℤ)∖ℍ` is two of them. The
+  orders 24, 48, 120 belong to two different families of groups. The 24 of Eichler's mass is `−2/ζ(−1)`. All three
+  are fixed in VOLUMES §12; no asserted integer changes.
+- **The four curves sit on the corners** (VOLUMES §12.7). `T(E_i × E_i) = ⟨2⟩²`, which is `ℤ[i]` with `2|z|²`, and
+  `T(E_ρ × E_ρ) = A₂`, which is `ℤ[ρ]` with `2|z|²` (Shioda–Mitani; NS determinants `−4`, `−3`, asserted). The map
+  of the corpus is `docs/CORNERS-MAP.md`.
+- **Addendum: `j`.** `j(ρ) = 0` and `j(i) = 1728`, and `j = θ_{E₈}³/Δ`. Folding `X₀(p)` by `w_p` gives
+  genus 0 exactly at the 15 primes dividing `|M|` (Ogg), a count of area plus corners in which the fixed points of
+  `w_p` are CM points of discriminant `−4p` and `−p`. Singular moduli factor over primes inert in both CM fields
+  (Gross–Zagier 1985). VOLUMES §12.6.
+
+### 1.325 The rank-three rule in Lean, with Gross–Zagier as a named hypothesis; `37b1 ⊗ χ₋₁₃₉` (16 Dec 2026)
+
+- **Status.** Lean, standard axioms only (`tau-track/TauTrack/RankThree/`; `docs/RANK-THREE.md` §5).
+  Gross–Zagier is a hypothesis (`GrossZagier B`), stated for a period bridge and true by Gross–Zagier 1986 and
+  Yuan–Zhang–Zhang 2013.
+- **Statement.**
+  - For a newform `f` of sign `−1`: `L(f, 1) = L″(f, 1) = 0` and `L‴(f, 1) = 2x·Σ aₘ K₃(m x)`, with
+    `K₃(y) = ∫₁^∞ log³t·e^{−yt} dt`. A positive certified series gives `ord = 3`.
+  - `weakBSD_of_heegnerTwistCertificate`: from `L(f, 1) ≠ 0`, a Heegner system whose trace has finite order, the
+    `K₃` certificate and `rank = 3`, with `GrossZagier`, weak BSD holds for `f ⊗ χ_D`.
+- **Instance.** `E = 37b1 ⊗ χ₋₁₃₉`, of conductor `714877`.
+  - Proved: the twist identity, `L‴ > 0` (certified bound `7422`), `rank ≥ 3`, the Heegner system of class number 3,
+    and `L(37b1, 1) ≠ 0`.
+  - Open: `rank ≤ 3` (2-descent over the cubic field of discriminant 148), the trace having finite order (exact
+    Heegner points over the cubic Hilbert class field), and `GrossZagier bridge37b`.
+- **Interactions.**
+  - 1.322: the rank-two rule, which has the same shape with Gross's formula in place of Gross–Zagier.
+  - 1.323: the numerics.
+  - 1.324: the corners `D = −3, −4`.
+  - T020, T002, T001: the Gross–Zagier programme.
+
+### 1.326 Strong BSD from a prime-level certificate; `353a1` and `353a2` (T018, 16 Dec 2026)
+
+- **Status.** Lean, standard axioms only (`tau-track/TauTrack/PrimeLevel/`, 22 modules; `TauTrack/Level353/`,
+  294 modules). Reviewed by a clean rebuild of all 316 modules (no failures or warnings, peak 6.6 GB), `#print axioms`
+  on the general theorem and all instances, and PARI.
+- **Statement.**
+  - `strongBSD_of_primeLevelCertificate`: for an elliptic curve `E` of odd prime conductor `N` with sign `+1`, a
+    `PrimeLevelCertificate` gives strong BSD. Its fields are all checkable data:
+    - a minimal integral model with `|Δ| = N^k`, its split node mod `N`, the Tamagawa product and torsion;
+    - the exact value `L(f, 1) = Ω·n·∏c/tors²` for a natural number `n`;
+    - modularity through a period bridge with denominator and the Fricke relation;
+    - a class-number-one Heegner field with the Kolyvagin pole-separation witnesses at every prime outside a finite
+      set;
+    - a descent specification for `Ш` at that finite set.
+
+    The theorem proves `#Ш = n`.
+  - Instances: `353a1 = [1, 1, 1, −2, 16]` directly, and `353a2 = [1, 1, 1, −7, 4]` across the 2-isogeny. `73a1`,
+    `109a1` and `113a1` are re-derived through the certificate.
+- **Open.**
+  - The other 12 rank-0 classes of prime conductor `300 < N < 700`. Eleven are registered in the generator and need
+    only generating and building.
+  - `557a1` needs the primitive determinant-4 Hecke chart.
+  - `571a1` (`#Ш = 4`) needs `Ш[4] = Ш[2]`, through the Cassels–Tate pairing or a second 2-descent.
+  - Report in `tasks/done/T018-prime-level-rule.md` §6.
+- **Interactions.**
+  - T017 (the twelve classes below 300).
+  - 1.293 (ten curves of conductor 11, 17, 19).
+  - 1.325 (the rank-three rule, which needs Gross–Zagier where this needs only Kolyvagin at rank 0).
+
+### 1.327 Equilibrium, fluctuations, shapes and torsion at prime level: the curves as modes of a partition function (16 Dec 2026)
+
+- **Status.** Numerical, exact and asserted (`docs/CORNERS-PROGRAMME.md`;
+  `scripts/numerics/corners/equilibrium/partition_function.py`). Classical: Eichler's mass and trace formulas,
+  Siegel–Weil, the Jacquet–Langlands correspondence, Mazur (1977), Gross (1987).
+- **Statement.** At prime level `p`, with the classes of maximal orders as configurations weighted by `1/w_i`:
+  1. **Equilibrium.** The weighted average of the theta series is the Eisenstein series:
+     `Σ θ_ij/(w_i w_j) = M²(1 + 24/(p − 1)·Σ σ_p(m)qᵐ)`, with `M = (p − 1)/12` (13 levels, to `q^120`).
+  2. **Fluctuations.** The cusp eigenvectors have mass-weighted mean 0, one mode per isogeny class.
+  3. **Shapes.** Eichler's trace formula: `tr B(m) = (p − 1)/12·[m = □] + ½ Σ_{s² < 4m} H_p(4m − s²)`. Here `H_p`
+     counts CM shapes weighted by `1/|Aut|`, with `½` and `⅓` at the corners, through orders of conductor prime to
+     `p`. Checked by 1527 identities from the Brandt data, and by 3013 identities `Σ_E a_m(E) = shapes − σ(m)` from
+     PARI for every `p < 400`.
+  4. **Torsion.**
+     - Mazur's Eisenstein congruences hold at every prime dividing `num((p − 1)/12)`, for all `p < 600`.
+     - `#E(ℚ)_tors | num((N − 1)/12)` for 87 curves of prime conductor.
+     - `ψ_E` is congruent to a constant vector modulo exactly `#E(ℚ)_tors` (13 curves).
+- **Interactions.**
+  - 1.318, now with "exactly".
+  - 1.324: the corners are the weights `½` and `⅓`.
+  - 1.251: §5 of the programme states in what sense the lattice side and Tate's BSD compute the same number.
+  - 1.316: the mass formula.
+- **Open (Lean).**
+  - Eichler's trace formula per level and `m`, from TauCeti's `hurwitzClassNumber` and `TernarySplit/`.
+  - The exact torsion congruence per curve.
+
+### 1.328 The configurations as Voronoi polytopes: equal volume, kissing number = symmetry, the mirror and the root number (16 Dec 2026)
+
+- **Status.** Numerical, exact and asserted at the 13 TernarySplit levels and at the Hurwitz order
+  (`docs/CORNERS-PROGRAMME.md` §8; `scripts/numerics/corners/equilibrium/voronoi_configurations.py`). Classical:
+  Voronoi (1908), Eichler, Deuring, Eichler–Shimura, Gross (1987), Ogg (1974).
+- **Statement.** For the maximal orders `O_i` at prime level `p`, with the trace form:
+  1. **Equal volume.** `det = p²` for every `i`.
+  2. **Kissing number.** `kiss(O_i) = |O_i^×| ∈ {2, 4, 6}`, and `Σ 1/kiss = (p − 1)/24`. The Hurwitz order is the
+     24-cell with `|Aut| = 1152`.
+  3. **Symmetry groups.** `|Aut(O_i)| ∈ {|O_i^×|², 2|O_i^×|²}`. The doubled cells number `ν/2`, the `𝔽_p`-rational
+     supersingular `j`, and `genus(X₀(p)⁺) = (h − #doubled)/2`.
+  4. **The mirror.** The undoubled cells pair off by isometry. The pairing commutes with the Brandt matrices, and `ψ_E`
+     has mirror parity equal to the root number of `E` (14 curves). The odd modes vanish on all doubled cells,
+     corners included.
+- **Interactions.**
+  - 1.324: the corner vanishing for sign `−1` is this parity; Ogg's primes are where every cell is doubled.
+  - 1.327: the ensemble and its modes.
+  - 1.322 and 1.325: the rank rule, with parity from the mirror.
+- **Open (Lean).** The isometry pairing and the parity statement per level, from the TernarySplit Gram matrices and
+  Brandt data. Also the general statement that the Frobenius involution on the Brandt module is `U_p`.
+
+### 1.329 The configurations at every place: the mirror is `B(p)`, and each `ℓ`-isogeny graph is Ramanujan (16 Dec 2026)
+
+- **Status.** Numerical, exact and asserted at the 13 TernarySplit levels
+  (`scripts/numerics/corners/equilibrium/voronoi_configurations.py`, parts 7 and 8; `docs/CORNERS-PROGRAMME.md` §9;
+  `docs/CORNERS-KEY-FACTS.md` K13 and K14).
+- **Classical.** Gross 1987, §2; Pizer 1990; Eichler–Shimura; Hasse; Kesten 1959; Serre, *Trees*.
+- **Statement.**
+  1. **The mirror is the Hecke operator at the ramified prime.**
+     - The Brandt matrix `B(p)` is the permutation matrix of the isometry pairing of 1.328.
+     - So the mirror parity of `ψ_E` is `a_p(E)`, which at prime level is the root number.
+  2. **Each other prime is a tree.** For each prime `ℓ ≠ p` with `ℓ ≤ 13`:
+     - `B(ℓ)` has non-negative integer entries, row sums `ℓ + 1`, and is self-adjoint for the weights `1/w`. It is the
+       `ℓ`-isogeny graph, a finite quotient of the `(ℓ + 1)`-regular tree.
+     - Every eigenvalue other than `ℓ + 1` satisfies `λ² ≤ 4ℓ`, proved exactly by Sturm sequences on the squarefree
+       characteristic polynomial and on its resultant with `y − x²`.
+- **Reading.** The owner's "tiling different levels of infinity" corresponds to the places of `ℚ`. Each place has a
+  space with its own boundary at infinity:
+  - `ℍ` and the cusps at `∞`;
+  - the tree and `P¹(ℚ_ℓ)` at each `ℓ ≠ p`;
+  - the mirror at `p`;
+  - the compact `ℍ_Hamilton` with the finite groups `O_i^×` at `∞` on `B`.
+
+  The configurations tile each of these. The corner weights `½` and `⅓` recur at every place. In the tower
+  `(2, 3, N)`, the corner lattices `ℤ[ρ]` and `ℤ[i]` are the flat tilings, `{3, 6}` and `{4, 4}`, between the
+  spherical (Platonic) and the hyperbolic ones.
+- **Interactions.**
+  - 1.328: the mirror.
+  - 1.327: the modes, whose eigenvalues are the vibrations of every tree at once.
+  - 1.324: the corners.
+  - Mazur and Ogg: the two cusps carry the torsion (CORNERS-PROGRAMME §9).
+- **Open (Lean).** Task T021: per level, `B(p)` = the mirror, the parity, and the Ramanujan property as a Sturm
+  certificate. In general, `B(p)` as the Frobenius involution.
+
+### 1.330 The four curves at the corners in Lean; Shioda–Mitani; self-products carry `Q²` (16 Dec 2026, lane `deep/corners-fourcurves`)
+
+- **Status.** Lean, 431 theorems, all printing only the standard axioms (checked by a meta-program over the modules
+  `TauTrack/Corners/FourCurves/*`). Clean rebuild of the 7 modules. Script
+  `scripts/numerics/corners/fourcurves/fourcurves.py` passes. Report: `docs/CORNERS-FOURCURVES.md`.
+- **Statement.**
+  1. **The lattice.**
+     - `H² = Λ²ℤ⁴` is even unimodular of signature `(3, 3)`, and `x·x = −2 Pf(x)` is the Klein quadric
+       (`H2_even_unimodular_signature`, `inter_kleinToLatticeEquiv`).
+  2. **The four curves at a principal CM point.**
+     - For `τ² + bτ + c = 0`, the classes `E × 0`, `0 × E`, `Δ` and `Γ_τ` span `NS(E_τ × E_τ)` over `ℤ`
+       (`integralHodgeConjectureFor_principal`). The Gram determinant is `b² − 4c`.
+     - The transcendental lattice has Gram `[[2, b], [b, 2c]]`.
+     - Gluing: `NS^∨/NS ≅ T^∨/T`, of order `|D|`.
+  3. **The corners** (`fourCurves_at_corners`).
+     - The determinants are `−4` and `−3`, with `T = ⟨2⟩² ≅ (ℤ[i], 2N)` and `T = A₂ ≅ (ℤ[ρ], 2N)`.
+     - The integral Hodge conjecture for `E_ρ × E_ρ` holds by explicit cycles (`integralHodgeConjectureFor_ERhoERho`,
+       new; S43 had `E_i × E_i`).
+  4. **What is special to the corners.**
+     - `Stab(z) ≅ Aut(E_z)` (`stabilizerEquivAut`).
+     - The fourth curve is the graph of an automorphism (degree 1) exactly when `D ∈ {−3, −4}`
+       (`exists_aut_graph_basis_iff`), that is, at the orbits of `i` and `ρ` (`orbit_corner_iff`).
+     - At every CM point the rank of `NS` is 4. What singles out the corners is the degree of the fourth curve.
+  5. **Shioda–Mitani (1974)** (`shiodaMitani`).
+     - For `E_τ × E_{aτ+b}` with `b² < 4ac`, `T` has Gram `2[a, b, c]` and glue index `|D|`.
+     - For self-products `E_τ × E_τ`, `T ≅ 2·Q²`, the Dirichlet composition square (`selfProduct`). This is
+       isometric to `2Q` exactly when `[Q]³ = 1`. The first failure is `D = −15`; the one formalised is
+       `D = −20` (`not_isometric_twenty`).
+- **Corrections carried into the corpus.**
+  - The automorphism `ρ` of `E_ρ` has order 3, and the order-6 generator is `1 + ρ = −ρ²`.
+  - "T = 2Q" holds for `E_τ × E_{aτ+b}`, not for self-products.
+- **Open.**
+  - The `Q²` law for every primitive `Q`.
+  - The discriminant quadratic forms `q_NS = −q_T`; only the groups are done.
+  - The NS signature `(1, 3)`.
+  - The classification half of Shioda–Mitani, and the Shioda–Inose K3.
+- **Interactions.** 1.324 and VOLUMES §12.7 (the corner lattices); S43; S67 (`Zeta12`); the four-curves key fact.
+
+### 1.331 Integers from the triangle in Lean: genus as area minus corners, class number as mass plus corners, Klein's Platonic levels (16 Dec 2026, lane `deep/corners-integers`)
+
+- **Status.** Lean, 219 theorems, all printing only the standard axioms (meta-program over
+  `TauTrack/Corners/Integers/*`). Clean rebuild of the 5 modules. Script
+  `scripts/numerics/corners/integers/corner_integers.py` passes. Report: `docs/CORNERS-INTEGERS.md`.
+- **Build note.** The modules import about 370 TauCeti modules that are not yet built in the shared package
+  directory: the closure of `CongruenceSubgroups.Genus`, plus `TriangleGroup.Polyhedral` and the `SL₂`/`PSL₂`
+  cardinality files. The review built them against a private copy of TauCeti, using `lake --packages`.
+- **Statement.**
+  1. **Gauss–Bonnet for every finite-index `H ≤ SL₂(ℤ)`.**
+     - The area of `X(H)` is `2d·π/6`.
+     - `12g + 3ε₂ + 4ε₃ + 6ε∞ = 12 + d` (`twelve_mul_genus_add_corners`). This is independent of TauCeti's
+       Riemann–Hurwitz route, and agrees with it.
+  2. **Prime level** (`genus_X0_prime`).
+     - `g(X₀(p)) = (p + 1)/12 − (1 + χ₄(p))/4 − (1 + (p/3))/3` for every prime `p`.
+     - Genus 0 exactly at `{2, 3, 5, 7, 13}` and genus 1 exactly at `{11, 17, 19}`.
+  3. **Class number = mass + corner defects, for every class list.**
+     - `h = (p − 1)/12 + Σ(1 − 1/w_i)` (`ClassList.card_leftClass_eq_mass_add_defect`).
+     - At the 13 levels (`corners11` … `corners197`): the corner counts, and `h = g + 1`.
+  4. **Klein.**
+     - `Δ(2, 3, N) ≃* PSL₂(ℤ/N)`, which is `A₄`, `S₄`, `A₅` for `N = 3, 4, 5`.
+     - The regular maps `(V, E, F, g)` for `N = 3, …, 7`, including the torus `{3, 6}` at `N = 6` and Klein's quartic
+       at 7.
+     - `PSL₂(𝔽₇)` is a quotient of `Δ(2, 3, 7)`.
+     - The 24 Hurwitz units are `≃* SL₂(𝔽₃)`, and modulo the centre `≃* A₄`.
+  5. **Valence.** `k = 4a + 6b + 12·ord_∞` (cites TauCeti's `valence_formula_weighted`).
+- **Correction carried into the corpus.** TauCeti has the assembled genus formula (`CongruenceSubgroups/Genus.lean`).
+  CORNERS-MAP F4 has been corrected.
+- **Open.**
+  - Uniform corner counts for every class list (`#{w = 2} = [p ≡ 3 (4)]`, `#{w = 3} = [p ≡ 2 (3)]`). These need
+    Eichler's embedding numbers over a general `ClassList`; the congruences mod 2 and mod 3 are proved.
+  - `dim S₂(Γ₀(p)) = g` beyond `p = 11`.
+  - The orbit form of `E` and `F`.
+  - `PSL₂(𝔽₇)` as the full automorphism group of `X(7)`.
+- **Interactions.** 1.324 (now Lean at its integer layer); VOLUMES §12; CORNERS-KEY-FACTS K1–K3.
+
+### 1.332 The corners decide the twists, in Lean: the inert corner rule, and weak BSD for `11a3 ⊗ χ₋₃` from the hexagonal corner of level 11 (16 Dec 2026, lane `deep/corners-twists`)
+
+- **Status.** Lean, 499 theorems, all printing only the standard axioms (meta-program over
+  `TauTrack/Corners/Twists/*`).
+  - Clean rebuild of the 27 modules, peaking at 6.0 GB.
+  - The three generators (`gen_inert.py`, `gen_brandt_vanishing.py`, `gen_vanishing_gross.py`) reproduce their files
+    byte for byte.
+  - Report: `docs/CORNERS-TWISTS.md`.
+- **Statement.**
+  1. **The inert corner rule, in general** (`Rule.corner_rule`).
+     - Setting: prime `N` inert in `ℚ(√D)` for `D ∈ {−3, −4}`; Sturm's bound; a real normalised weight-two Hecke
+       sequence `f`; a Brandt eigenvector `ψ` with Eichler's theta identity; and Hecke–theta relations at the
+       primes used.
+     - Conclusion: `ψ(corner) ≠ 0 ↔ L(f, 1)·L(f ⊗ χ_D, 1) ≠ 0`.
+     - The instances (`central_values_ne_zero_*`): 11 at `ρ` and at `i`, 17 at `ρ`, 19 at `i`, 67 at `i`, 89b at `ρ`,
+       and 113 at `ρ`.
+  2. **Weak BSD for `E₉₉ = 11a3 ⊗ χ₋₃`**, the curve `y² − 3y = x³ + 3x² − 9` of conductor 99
+     (`WeakBSD99.weakBSD_E99`), with no named hypotheses.
+     - The coefficients are `a_n(E₉₉) = χ₋₃(n)·a_n(f₁₁)`, via Vélu and Eichler–Shimura (`Twist99.hcoeff_curve99`). I
+       also checked the relation against PARI for `p < 60`.
+     - The corner `ρ` of level 11 has `ψ₁₁(c_ρ) = −1`, so `L(f₁₁ ⊗ χ₋₃, 1) ≠ 0`.
+     - A 2-descent by the cubic algebra gives rank 0. It uses the inertness of 3 in the cubic field of discriminant
+       `−44` and a 2-adic lemma (`Descent99.finrank_point_E99`).
+     - The general rule is `RankZero.weakBSD_of_analyticRankZeroTwist`.
+  3. **Rank-zero twists at `ρ` of 89b1 and 113a1** (conductors 801 and 1017): `WeakBSD ↔ rank 0`
+     (`weakBSD_E801_iff`, `weakBSD_E1017_iff`). The ranks themselves are open.
+  4. **The vanishing side.**
+     - Proved unconditionally at 43 (corner `i`) and 53 (corner `ρ`): `central_product_eq_zero_*`.
+     - At 89b, 163 and 197, Gross's Proposition 6.4 at the corner is proved unconditionally. The product
+       `L·L_D = 0` there assumes two named hypotheses:
+       - `IsWeightTwoHeckeSeq` for the normalised theta eigenform;
+       - at 163 and 197, also `HeckeThetaRel` at `ℓ = 2`.
+
+       Both are true classically (Eichler) and do not contain the conclusion.
+  5. **The split side** (`split_heegner.py`, numerical recognition).
+     - The Heegner point at the elliptic point of `X₀(p)` is `O` at 229 (`D = −4`), 277 (`D = −3`), 389 (`D = −4`),
+       and 433 (`D = −3` and `D = −4`).
+     - It has infinite order at 229 (`D = −3`), where it is `(−5/9, 4/27)`, and at 277 (`D = −4`), where it is
+       `(7/4, 9/8)`.
+     - This is exactly the Gross–Zagier pattern.
+- **Open.**
+  - The ranks of the other rank-0 corner twists (801, 1017, 153, 176, 304, 1072), each by a 2-descent over its own
+    cubic field.
+  - The `χ₋₄` twists. The corpus twist rule needs `q ≡ 3 (4)`, and there is no modularity for 17a1 or 19a1.
+  - `IsWeightTwoHeckeSeq` at 89, 163 and 197; the corpus has no `Newform` at these levels.
+  - Strong BSD for `E₉₉` with `#Ш` read from `ψ²`. This needs the Petersson norm against the periods, the
+    Tamagawa numbers and `Ω`.
+  - The split side in Lean, at 389 first. The parametrisation in `BSDLadder/X0ThreeEightyNineCurve` already forces
+    `φ(e₂) = 0`, and what remains is `F(e₂) ≠ 0`.
+- **Interactions.** 1.324 (the corner rule, numerical there and Lean here); `GrossPrime/SmallD`; 1.211; 1.322–1.325;
+  CORNERS-KEY-FACTS K15.

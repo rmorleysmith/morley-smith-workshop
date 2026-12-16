@@ -126,6 +126,7 @@ The modular curve `A₁ = SL(2, ℤ)\ℍ` has one cusp, the Tate curve's node (`
 - **Born in degree 4** `[script: schottky_birth.py]`. The representation numbers of `E₈ ⊕ E₈` and `D₁₆⁺` agree at every
   root Gram matrix of degree `≤ 3`. In degree 4 they differ: at `D₄` by `5160960 = 2¹⁰·7!`, and at `A₄`, `A₃ + A₁`,
   `A₂ + A₂`, `A₂ + A₁²`, `A₁⁴` by `−1, 2, 6, −12, 40` times that.
+  *Update (14 Dec 2026): `J⁽⁴⁾ ≠ 0` is a theorem in Lean with no input, `schottky_four_ne_zero` (`Hub/SchottkyCount.lean`); the `[script]` label here is historical.*
 - **Its zeros** (Igusa 1981, through van der Geer §15 `[source, P]`). In `A₄`, `J` vanishes exactly on the closure of the
   Jacobian locus.
 - **One lift from Δ.** `J` is the **Ikeda lift** of Ramanujan's `Δ` (van der Geer, Ex. 21.2 `[source, P]`; `Δ ∈ S₁₂`

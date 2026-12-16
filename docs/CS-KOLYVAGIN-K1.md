@@ -358,6 +358,7 @@ Three consequences follow.
 - (h3): `E(ℚ₁₁)[3] = 0` (`Kolyvagin/LocalTorsion11`). Here `K_v = ℚ₁₁` for `v ∣ 11`;
 - (h4): H2;
 - (h5): open.
+  *Update (14 Dec 2026): (h5) holds for 11a1 at every `n ≥ 3` over `ℚ(√−7)` and `ℚ(√−2)` (`Index11/AllPrimes.lean`, `heegnerPoint_not_mem_nsmul`); hypothesis (h1), `p` inert, is the subject of `docs/CS-UNRAMIFIED-AT-P.md`.*
   - Route 1: K3.
   - Route 2, a finite sufficient check: find a prime `𝔮` of `K` of good reduction with `red_𝔮(y_K) ∉ 3Ẽ(𝔽_𝔮)`. If
     `y_K = 3Q`, then `red(y_K) = 3·red(Q)`.

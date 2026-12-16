@@ -11,6 +11,9 @@ The corpus proves `a_p(E) = a_p(f)` from power series `A, B, h` over `ℤ_p` wit
 37a1 (Mazur–Swinnerton-Dyer's parametrization in theta series of the level-37 lattices), to 11a1 (Fricke's
 functions), and to 389a1 (theta series of 14 of the 22 quaternary lattices at level 389, given `Coeffs389`).
 
+*Update (14 Dec 2026): `Coeffs389` is proved (`BSDLadder/Coeffs389/Proof.lean`), so 389a1 is unconditional; the same route now covers 37b1 and 43a1 (`docs/STRUCTURES.md` 1.255, 1.257, 1.258).*
+
+
 - **The mechanism is classical.**
   - Honda, *Formal groups and zeta functions*, Osaka J. Math. 5 (1968) 199–213, doi:10.18910/8997 (*read*).
     Theorem 3: the formal group with logarithm `Σ aₙxⁿ/n` built from `(1 − a p^{−s} + p^{1−2s})^{−1}`, `p ∤ a`,

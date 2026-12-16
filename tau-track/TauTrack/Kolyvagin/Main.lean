@@ -1,6 +1,7 @@
 import TauTrack.Kolyvagin.RingClassDihedral
 import TauTrack.Kolyvagin.HeegnerSingular
 import TauTrack.Kolyvagin.HeegnerLocal
+import TauTrack.Kolyvagin.SelmerAwayClass
 import TauTrack.Kolyvagin.LocalTorsion11
 import TauTrack.LargeImage.TorsionCoeffBridge
 import TauTrack.Szpiro.ShaFive11
@@ -732,7 +733,7 @@ private theorem conjPoint_transfer {K : Type} [Field K] [NumberField K] [IsGaloi
 
 /-- For a fixed `s₀` of size `≤ 2`, lift `RingClassHeegnerPoints` to a genuine `HeegnerSystem`
 indexed by the subtype `{q // q ∈ s₀}`. -/
-private noncomputable def restrictedHeegnerSystem {K : Type} [Field K] [NumberField K]
+noncomputable def restrictedHeegnerSystem {K : Type} [Field K] [NumberField K]
     [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
     (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
     {σ₀ : K →ₐ[ℚ] SeparableClosure ℚ} {W : WeierstrassCurve ℚ} [W.IsElliptic]
@@ -816,7 +817,7 @@ private noncomputable def restrictedHeegnerSystem {K : Type} [Field K] [NumberFi
         exact hval herase _ _ }
 
 /-- Conjugation data `HeegnerConj` on `restrictedHeegnerSystem` for any `τ ∈ G_ℚ \ G_K`. -/
-private noncomputable def restrictedHeegnerConj {K : Type} [Field K] [NumberField K]
+noncomputable def restrictedHeegnerConj {K : Type} [Field K] [NumberField K]
     [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
     (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
     {σ₀ : K →ₐ[ℚ] SeparableClosure ℚ} {W : WeierstrassCurve ℚ} [W.IsElliptic]
@@ -868,7 +869,7 @@ private noncomputable def restrictedHeegnerConj {K : Type} [Field K] [NumberFiel
 
 /-- Two `restrictedHeegnerSystem`s at subsets `t₁`, `t₂` with the same image in
 `KolyvaginPlaceAway` produce the exact same Kolyvagin class `κ`. -/
-private theorem restrictedHeegnerSystem_kappa_eq {K : Type} [Field K] [NumberField K]
+theorem restrictedHeegnerSystem_kappa_eq {K : Type} [Field K] [NumberField K]
     [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
     (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
     {σ₀ : K →ₐ[ℚ] SeparableClosure ℚ} {W : WeierstrassCurve ℚ} [W.IsElliptic]
@@ -970,7 +971,7 @@ private theorem restrictedHeegnerSystem_kappa_eq {K : Type} [Field K] [NumberFie
 
 /-- Linearity lift of (S3) `pts.frob_cong` from `y s` to `partialDerivativePoint s q` and
 `derivativePoint (s \ q)`, matching `HeegnerSystem.locAt_not_mem_unramifiedAt`. -/
-private theorem restrictedHeegnerSystem_sing {K : Type} [Field K] [NumberField K]
+theorem restrictedHeegnerSystem_sing {K : Type} [Field K] [NumberField K]
     [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
     (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
     {σ₀ : K →ₐ[ℚ] SeparableClosure ℚ} {W : WeierstrassCurve ℚ} [W.IsElliptic]
@@ -1171,7 +1172,7 @@ private theorem restrictedHeegnerSystem_sing {K : Type} [Field K] [NumberField K
   exact Finset.sum_congr rfl fun r _ => hterm r
 
 /-- Helper: `H₀.derivativePoint ∅ = ∑ γ : Gal(K[1]/K), γ • y ∅` in `E(Kˢ)`. -/
-private theorem basePointCoeff_yK_eq_empty_derivative {K : Type} [Field K] [NumberField K]
+theorem basePointCoeff_yK_eq_empty_derivative {K : Type} [Field K] [NumberField K]
     [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
     (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
     {σ₀ : K →ₐ[ℚ] SeparableClosure ℚ} {W : WeierstrassCurve ℚ} [W.IsElliptic]
@@ -1228,24 +1229,80 @@ private theorem basePointCoeff_yK_eq_empty_derivative {K : Type} [Field K] [Numb
   rw [Finset.prod_empty]
   exact hcast (Finset.map_empty _) _
 
-/-- **Kolyvagin's Theorem K1 (Selmer bound over `K`)** over the genuine ring class tower
-`ringClassFieldOf K f` for arbitrary class number `h(K)`.
+/-- **The local condition at a place `w`**: for every conductor `f` prime to `w` and every
+descent datum `D` over the ring class field `K[f]`, the class of the cocycle `D.Q` restricts to
+zero in `H¹(K_w, E)`. -/
+def DescentClassesVanishAt {K : Type} [Field K] [NumberField K] (W : WeierstrassCurve ℚ) (p : ℕ)
+    (w : HeightOneSpectrum (𝓞 K)) : Prop :=
+  ∀ (f : ℕ) [NeZero f], ¬ w.asIdeal ∣ Ideal.span {(f : 𝓞 K)} →
+    ∀ {P : (W⁄K).PointCoeff} (D : DescentDatum (ringClassFieldOf K f).fixingSubgroup p P),
+      (W⁄K).pointRes (localization w) D.classQ = 0
 
-Under:
-* `K/ℚ` imaginary quadratic with `discr K ∉ {-4, -3}`,
-* `p` odd prime inert in `K` (h1),
-* `RhoBarSurjective W p` (h2),
-* at every finite place `w ∤ p` of `K`, either `W⁄K` has good reduction or `E(K_w)[p] = 0` (h3),
-* genuine Heegner points `RingClassHeegnerPoints` with `ε² = 1` (H2),
-* `y_K ∉ p E(K)` (h5),
+/-- **The local condition holds at an inert prime**: if `w = (ℓ)`, the local Galois group at `w`
+fixes every ring class field of conductor prime to `ℓ`, so the cocycle `D.Q` vanishes on it. -/
+theorem descentClassesVanishAt_of_inert {K : Type} [Field K] [NumberField K]
+    (hK : Module.finrank ℚ K = 2) (W : WeierstrassCurve ℚ) {p ℓ : ℕ}
+    {w : HeightOneSpectrum (𝓞 K)} (hw : w.asIdeal = Ideal.span {(ℓ : 𝓞 K)}) :
+    DescentClassesVanishAt W p w := by
+  intro f _ hf P D
+  refine D.pointRes_classQ_eq_zero (localization w) fun g => ?_
+  refine localGalois_le_fixingSubgroup_ringClassFieldOf_of_inert hK f (fun hdvd => hf ?_) hw
+    (localization w) g
+  rw [hw, Ideal.dvd_iff_le, Ideal.span_singleton_le_span_singleton]
+  exact_mod_cast Nat.cast_dvd_cast (α := 𝓞 K) hdvd
 
-we have **`Sel_p(E/K) = 𝔽_p · κ(y_K)`**. -/
-theorem kolyvagin_selmer_eq_span {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+/-- The rational prime below a place `w` of residue characteristic `p` is `p`. -/
+theorem primesEquiv_under_eq_of_residue_natCast_eq_zero {K : Type} [Field K] [NumberField K]
+    {p : ℕ} [Fact p.Prime] {w : HeightOneSpectrum (𝓞 K)}
+    (hp_zero : (p : 𝓀[w.adicCompletion K]) = 0) :
+    (Rat.HeightOneSpectrum.primesEquiv (w.under (𝓞 ℚ)) : ℕ) = p := by
+  let _ := w.finitePadicExtension
+  set q₀ := Rat.HeightOneSpectrum.primesEquiv (w.under (𝓞 ℚ))
+  have : Fact (q₀ : ℕ).Prime := ⟨q₀.2⟩
+  have hchar : CharP 𝓀[w.adicCompletion K] (q₀ : ℕ) :=
+    charP_residueField (w.adicCompletion K) (q₀ : ℕ)
+  have hdvd : (q₀ : ℕ) ∣ p := (CharP.cast_eq_zero_iff _ (q₀ : ℕ) p).mp hp_zero
+  exact (Nat.prime_dvd_prime_iff_eq q₀.2 Fact.out).mp hdvd
+
+/-- A place `w` of residue characteristic `p` contains `p`. -/
+theorem natCast_mem_asIdeal_of_residue_natCast_eq_zero {K : Type} [Field K] [NumberField K]
+    {p : ℕ} [Fact p.Prime] {w : HeightOneSpectrum (𝓞 K)}
+    (hp_zero : (p : 𝓀[w.adicCompletion K]) = 0) : (p : 𝓞 K) ∈ w.asIdeal := by
+  have hqp := primesEquiv_under_eq_of_residue_natCast_eq_zero hp_zero
+  set q₀ := Rat.HeightOneSpectrum.primesEquiv (w.under (𝓞 ℚ))
+  have hmem_v : ((q₀ : ℕ) : 𝓞 ℚ) ∈ (w.under (𝓞 ℚ)).asIdeal := by
+    have h : (w.under (𝓞 ℚ)).asIdeal = Ideal.span {((q₀ : ℕ) : 𝓞 ℚ)} := by
+      simpa [q₀] using Rat.HeightOneSpectrum.asIdeal_primesEquiv_symm (R := 𝓞 ℚ) q₀
+    rw [h]
+    exact Ideal.subset_span rfl
+  rw [← hqp]
+  have hover : (w.under (𝓞 ℚ)).asIdeal = Ideal.under (𝓞 ℚ) w.asIdeal := rfl
+  rw [hover, Ideal.under_def, Ideal.mem_comap, map_natCast] at hmem_v
+  exact hmem_v
+
+/-- If `p` is inert in `K`, the only place of residue characteristic `p` is `(p)`. -/
+theorem asIdeal_eq_span_natCast_of_isPrime {K : Type} [Field K] [NumberField K]
+    {p : ℕ} [Fact p.Prime] (h1 : (Ideal.span {(p : 𝓞 K)}).IsPrime)
+    {w : HeightOneSpectrum (𝓞 K)} (hp_zero : (p : 𝓀[w.adicCompletion K]) = 0) :
+    w.asIdeal = Ideal.span {(p : 𝓞 K)} := by
+  have hne : Ideal.span {(p : 𝓞 K)} ≠ ⊥ := by
+    rw [Ne, Ideal.span_singleton_eq_bot]
+    exact_mod_cast (Fact.out : p.Prime).ne_zero
+  exact ((h1.isMaximal hne).eq_of_le w.isPrime.ne_top
+    (Ideal.span_singleton_le_iff_mem _ |>.mpr
+      (natCast_mem_asIdeal_of_residue_natCast_eq_zero hp_zero))).symm
+
+/-- **Kolyvagin's Theorem K1 (Selmer bound over `K`), with the local condition above `p` as a
+hypothesis.** The statement of `kolyvagin_selmer_eq_span` with "`p` inert in `K`" (h1) replaced by
+`hloc`: at every place `w` of `K` of residue characteristic `p`, descent classes over ring class
+fields of conductor prime to `w` restrict to zero in `H¹(K_w, E)` (`DescentClassesVanishAt`). -/
+theorem kolyvagin_selmer_eq_span_of_local {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
     [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
     (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
     (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (W : WeierstrassCurve ℚ) [W.IsElliptic]
     {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
-    (h1 : (Ideal.span {(p : 𝓞 K)}).IsPrime)
+    (hloc : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) = 0 →
+      DescentClassesVanishAt W p w)
     (h2 : RhoBarSurjective W p)
     (h3 : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) ≠ 0 →
       (∃ (_ : IsIntegral 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))),
@@ -1277,102 +1334,56 @@ theorem kolyvagin_selmer_eq_span {K : Type} [Field K] [NumberField K] [IsGalois 
         ((restrictedHeegnerSystem hK hdiscr hp2 pts s₀ hs₀).kappa hA hpK Finset.univ) := by
     intro s₀ hs₀
     let H := restrictedHeegnerSystem hK hdiscr hp2 pts s₀ hs₀
-    refine H.isSelmerAway_kappa (W⁄K) hA hpK Finset.univ _
+    refine H.isSelmerAway_kappa_of_classQ (W⁄K) hA hpK Finset.univ _
       (fun w => Or.inl (IsTotallyComplex.isComplex w)) fun w hw => ?_
     have huniv_map : (Finset.univ : Finset {q // q ∈ s₀}).map
         ⟨Subtype.val, Subtype.val_injective⟩ = s₀ := by
       ext x
       simp only [Finset.mem_map, Finset.mem_univ, true_and, Function.Embedding.coeFn_mk]
       exact ⟨fun ⟨a, ha⟩ => ha ▸ a.2, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
-    by_cases hp_zero : (p : 𝓀[w.adicCompletion K]) = 0
-    · left
-      refine ⟨localization w, fun g => ?_⟩
-      change absoluteGaloisGroupMap (localization w) g ∈
-        (ringClassFieldOf K (kolyvaginConductor _)).fixingSubgroup
-      rw [huniv_map]
-      have hpw_mem : (p : 𝓞 K) ∈ w.asIdeal := by
-        let _ := w.finitePadicExtension
-        set q₀ := Rat.HeightOneSpectrum.primesEquiv (w.under (𝓞 ℚ))
-        have : Fact (q₀ : ℕ).Prime := ⟨q₀.2⟩
-        have hchar : CharP 𝓀[w.adicCompletion K] (q₀ : ℕ) :=
-          charP_residueField (w.adicCompletion K) (q₀ : ℕ)
-        have hdvd : (q₀ : ℕ) ∣ p := (CharP.cast_eq_zero_iff _ (q₀ : ℕ) p).mp hp_zero
-        have hqp : (q₀ : ℕ) = p := (Nat.prime_dvd_prime_iff_eq q₀.2 Fact.out).mp hdvd
-        have hmem_v : ((q₀ : ℕ) : 𝓞 ℚ) ∈ (w.under (𝓞 ℚ)).asIdeal := by
-          have h : (w.under (𝓞 ℚ)).asIdeal = Ideal.span {((q₀ : ℕ) : 𝓞 ℚ)} := by
-            simpa [q₀] using Rat.HeightOneSpectrum.asIdeal_primesEquiv_symm (R := 𝓞 ℚ) q₀
-          rw [h]
-          exact Ideal.subset_span rfl
-        rw [← hqp]
-        have hover : (w.under (𝓞 ℚ)).asIdeal = Ideal.under (𝓞 ℚ) w.asIdeal := rfl
-        rw [hover, Ideal.under_def, Ideal.mem_comap, map_natCast] at hmem_v
-        exact hmem_v
-      have hw_eq : w.asIdeal = Ideal.span {(p : 𝓞 K)} := by
-        have hne : Ideal.span {(p : 𝓞 K)} ≠ ⊥ := by
-          rw [Ne, Ideal.span_singleton_eq_bot]
-          exact_mod_cast (Fact.out : p.Prime).ne_zero
-        exact ((h1.isMaximal hne).eq_of_le w.isPrime.ne_top
-          (Ideal.span_singleton_le_iff_mem _ |>.mpr hpw_mem)).symm
-      have hp_ndvd : ¬ p ∣ kolyvaginConductor s₀ := by
-        have hpf : ∀ s : Finset (KolyvaginPlaceAway K W p B₁), ¬ p ∣ kolyvaginConductor s := by
+    have hw_ndvd : ¬ w.asIdeal ∣ Ideal.span {(kolyvaginConductor s₀ : 𝓞 K)} := by
+      intro hdvd
+      have hspan : Ideal.span {(kolyvaginConductor s₀ : 𝓞 K)} =
+          ∏ ℓ ∈ s₀, ℓ.1.w.asIdeal := by
+        rw [kolyvaginConductor, conductorOf, Nat.cast_prod, ← Ideal.prod_span_singleton]
+        exact Finset.prod_congr rfl fun ℓ _ => (kolyvaginPlace_asIdeal_eq hK ℓ).symm
+      rw [hspan] at hdvd
+      have hmem_s : ∃ ℓ ∈ s₀, w.asIdeal ∣ ℓ.1.w.asIdeal := by
+        have : ∀ s : Finset (KolyvaginPlaceAway K W p B₁),
+            w.asIdeal ∣ ∏ ℓ ∈ s, ℓ.1.w.asIdeal → ∃ ℓ ∈ s, w.asIdeal ∣ ℓ.1.w.asIdeal := by
           intro s
           induction s using Finset.induction_on with
           | empty =>
-            rw [kolyvaginConductor, conductorOf_empty]
-            exact (Fact.out : p.Prime).not_dvd_one
+            rw [Finset.prod_empty]
+            intro h1'
+            exact absurd (Ideal.isUnit_iff.mp (isUnit_of_dvd_one h1')) w.isPrime.ne_top
           | insert a t ha ih =>
-            rw [kolyvaginConductor, conductorOf, Finset.prod_insert ha]
-            intro hdvd
-            rcases (Fact.out : p.Prime).dvd_mul.mp hdvd with hpa | hpt
-            · have heq : p = kolyvaginPrime K W p B₁ a :=
-                (Nat.prime_dvd_prime_iff_eq Fact.out (kolyvaginPrime_prime a)).mp hpa
-              have hnd : ¬ (Rat.HeightOneSpectrum.primesEquiv (a.1.w.under (𝓞 ℚ)) : ℕ) ∣ p :=
-                a.1.isKolyvagin.not_dvd
-              have hu : a.1.w.under (𝓞 ℚ) = a.1.v :=
-                HeightOneSpectrum.under_eq_iff_liesOver.mpr a.1.liesOver
-              rw [hu] at hnd
-              change ¬ kolyvaginPrime K W p B₁ a ∣ p at hnd
-              rw [← heq] at hnd
-              exact hnd dvd_rfl
-            · exact ih hpt
-        exact hpf s₀
-      exact localGalois_le_fixingSubgroup_ringClassFieldOf_of_inert hK (kolyvaginConductor s₀)
-        hp_ndvd hw_eq (localization w) g
+            rw [Finset.prod_insert ha]
+            intro hmul
+            rcases w.prime.dvd_or_dvd hmul with hwa | hwt
+            · exact ⟨a, Finset.mem_insert_self a t, hwa⟩
+            · obtain ⟨ℓ, hℓ, hwℓ⟩ := ih hwt
+              exact ⟨ℓ, Finset.mem_insert_of_mem hℓ, hwℓ⟩
+        exact this s₀ hdvd
+      obtain ⟨ℓ, hℓ, hwℓ⟩ := hmem_s
+      have heqw : w = ℓ.1.w := HeightOneSpectrum.ext
+        (ℓ.1.w.isMaximal.eq_of_le w.isPrime.ne_top (Ideal.dvd_iff_le.mp hwℓ)).symm
+      exact hw (Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨ℓ, hℓ, heqw.symm⟩))
+    by_cases hp_zero : (p : 𝓀[w.adicCompletion K]) = 0
+    · left
+      refine ⟨localization w, hloc w hp_zero (kolyvaginConductor
+        ((Finset.univ : Finset {q // q ∈ s₀}).map ⟨Subtype.val, Subtype.val_injective⟩)) ?_
+        (H.descentDatum hA Finset.univ)⟩
+      rw [huniv_map]
+      exact hw_ndvd
     · rcases h3 w hp_zero with hgr | htors
       · right; left
         refine ⟨localization w, hp_zero, fun g hg => ?_, hgr⟩
         change absoluteGaloisGroupMap (localization w) g ∈
           (ringClassFieldOf K (kolyvaginConductor _)).fixingSubgroup
         rw [huniv_map]
-        refine inertia_le_fixingSubgroup_ringClassFieldOf hK (kolyvaginConductor s₀) ?_
+        exact inertia_le_fixingSubgroup_ringClassFieldOf hK (kolyvaginConductor s₀) hw_ndvd
           (localization w) hg
-        intro hdvd
-        have hspan : Ideal.span {(kolyvaginConductor s₀ : 𝓞 K)} =
-            ∏ ℓ ∈ s₀, ℓ.1.w.asIdeal := by
-          rw [kolyvaginConductor, conductorOf, Nat.cast_prod, ← Ideal.prod_span_singleton]
-          exact Finset.prod_congr rfl fun ℓ _ => (kolyvaginPlace_asIdeal_eq hK ℓ).symm
-        rw [hspan] at hdvd
-        have hmem_s : ∃ ℓ ∈ s₀, w.asIdeal ∣ ℓ.1.w.asIdeal := by
-          have : ∀ s : Finset (KolyvaginPlaceAway K W p B₁),
-              w.asIdeal ∣ ∏ ℓ ∈ s, ℓ.1.w.asIdeal → ∃ ℓ ∈ s, w.asIdeal ∣ ℓ.1.w.asIdeal := by
-            intro s
-            induction s using Finset.induction_on with
-            | empty =>
-              rw [Finset.prod_empty]
-              intro h1'
-              exact absurd (Ideal.isUnit_iff.mp (isUnit_of_dvd_one h1')) w.isPrime.ne_top
-            | insert a t ha ih =>
-              rw [Finset.prod_insert ha]
-              intro hmul
-              rcases w.prime.dvd_or_dvd hmul with hwa | hwt
-              · exact ⟨a, Finset.mem_insert_self a t, hwa⟩
-              · obtain ⟨ℓ, hℓ, hwℓ⟩ := ih hwt
-                exact ⟨ℓ, Finset.mem_insert_of_mem hℓ, hwℓ⟩
-          exact this s₀ hdvd
-        obtain ⟨ℓ, hℓ, hwℓ⟩ := hmem_s
-        have heqw : w = ℓ.1.w := HeightOneSpectrum.ext
-          (ℓ.1.w.isMaximal.eq_of_le w.isPrime.ne_top (Ideal.dvd_iff_le.mp hwℓ)).symm
-        exact hw (Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨ℓ, hℓ, heqw.symm⟩))
       · right; right
         exact ⟨hp_zero, htors⟩
   -- Define `κ₁`, `κ₂`, `κ₃` and assemble `IsKolyvaginFamily`.
@@ -1468,6 +1479,41 @@ theorem kolyvagin_selmer_eq_span {K : Type} [Field K] [NumberField K] [IsGalois 
         exact restrictedHeegnerSystem_sing hK hdiscr hp2 h2 pts {ℓ₁, ℓ₂}
           (by rw [Finset.card_pair hne_ℓ]) q₂ hne }
   exact selmerSpace_eq_span_of_isKolyvaginFamily σ₀ hK hp2 h2 hτ hτ2 hτne hB₁ hfam
+
+/-- **Kolyvagin's Theorem K1 (Selmer bound over `K`)** over the genuine ring class tower
+`ringClassFieldOf K f` for arbitrary class number `h(K)`.
+
+Under:
+* `K/ℚ` imaginary quadratic with `discr K ∉ {-4, -3}`,
+* `p` odd prime inert in `K` (h1),
+* `RhoBarSurjective W p` (h2),
+* at every finite place `w ∤ p` of `K`, either `W⁄K` has good reduction or `E(K_w)[p] = 0` (h3),
+* genuine Heegner points `RingClassHeegnerPoints` with `ε² = 1` (H2),
+* `y_K ∉ p E(K)` (h5),
+
+we have **`Sel_p(E/K) = 𝔽_p · κ(y_K)`**. -/
+theorem kolyvagin_selmer_eq_span {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+    [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
+    (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
+    (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (W : WeierstrassCurve ℚ) [W.IsElliptic]
+    {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
+    (h1 : (Ideal.span {(p : 𝓞 K)}).IsPrime)
+    (h2 : RhoBarSurjective W p)
+    (h3 : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) ≠ 0 →
+      (∃ (_ : IsIntegral 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))),
+          (integralModel 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))).IsElliptic) ∨
+      (∀ [DecidableEq (w.adicCompletion K)] (Q : ((W⁄K)⁄(w.adicCompletion K)).toAffine.Point),
+          p • Q = 0 → Q = 0))
+    {B₁ : Set (HeightOneSpectrum (𝓞 ℚ))} (hB₁ : B₁.Finite)
+    {hgood : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B₁ → HasGoodReductionAt W v}
+    {ε : ℤ} (hε : ε * ε = 1) {yK : (W⁄K).toAffine.Point}
+    (pts : RingClassHeegnerPoints hK hdiscr σ₀ W p B₁ hgood ε yK)
+    (h5 : ∀ Q : (W⁄K).toAffine.Point, p • Q ≠ yK) :
+    selmerSpace (W⁄K) p = Submodule.span (ZMod p)
+      {(W⁄K).kummerMap p (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero).isUnit yK} :=
+  kolyvagin_selmer_eq_span_of_local hK hdiscr σ₀ W hp2 (fun _ hw0 =>
+      descentClassesVanishAt_of_inert hK W (asIdeal_eq_span_natCast_of_isPrime h1 hw0))
+    h2 h3 hB₁ hε pts h5
 
 /-- The complex conjugation eigenvalue of `κ(y_K)` from `RingClassHeegnerPoints`:
 `τ κ(y_K) = ε • κ(y_K)` for every `τ ∈ G_ℚ \ G_K`. -/
@@ -1625,6 +1671,36 @@ theorem natCard_selmerGroup_eq_prime_of_selmerSpace_eq_span {F : Type} [Field F]
       (AddSubgroup.mem_toZModSubmodule p).symm)
   exact heq.trans hcard_span
 
+/-- **Kolyvagin's Theorem K1 over `K` (`rank = 1` and `Ш[p] = 0`), with the local condition above
+`p` as a hypothesis** (`DescentClassesVanishAt` in place of "`p` inert in `K`"). -/
+theorem kolyvagin_rank_and_sha_over_K_of_local {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+    [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
+    (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
+    (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (W : WeierstrassCurve ℚ) [W.IsElliptic]
+    {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
+    (hloc : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) = 0 →
+      DescentClassesVanishAt W p w)
+    (h2 : RhoBarSurjective W p)
+    (h3 : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) ≠ 0 →
+      (∃ (_ : IsIntegral 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))),
+          (integralModel 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))).IsElliptic) ∨
+      (∀ [DecidableEq (w.adicCompletion K)] (Q : ((W⁄K)⁄(w.adicCompletion K)).toAffine.Point),
+          p • Q = 0 → Q = 0))
+    {B₁ : Set (HeightOneSpectrum (𝓞 ℚ))} (hB₁ : B₁.Finite)
+    {hgood : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B₁ → HasGoodReductionAt W v}
+    {ε : ℤ} (hε : ε * ε = 1) {yK : (W⁄K).toAffine.Point}
+    (pts : RingClassHeegnerPoints hK hdiscr σ₀ W p B₁ hgood ε yK)
+    (h5 : ∀ Q : (W⁄K).toAffine.Point, p • Q ≠ yK) :
+    Module.finrank ℤ (W⁄K).toAffine.Point = 1 ∧ AddSubgroup.torsionBy (W⁄K).sha p = ⊥ := by
+  have hpK : IsUnit (p : K) := (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero).isUnit
+  have hsel := kolyvagin_selmer_eq_span_of_local hK hdiscr σ₀ W hp2 hloc h2 h3 hB₁ hε pts h5
+  have hκ : (W⁄K).kummerMap p hpK yK ≠ 0 := by
+    rw [Ne, WeierstrassCurve.kummerMap_eq_zero_iff hpK, not_exists]
+    exact h5
+  have hcard := natCard_selmerGroup_eq_prime_of_selmerSpace_eq_span (W⁄K) hκ hsel
+  exact rank_and_sha_of_card_selmerGroup_eq_prime (W⁄K)
+    (torsion_over_K_eq_zero hK hp2 h2) hcard ⟨yK, h5⟩
+
 /-- **Kolyvagin's Theorem K1 over `K` (`rank = 1` and `Ш[p] = 0`)** over the genuine ring class
 tower `ringClassFieldOf K f` for arbitrary class number `h(K)`. -/
 theorem kolyvagin_rank_and_sha_over_K {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
@@ -1644,15 +1720,10 @@ theorem kolyvagin_rank_and_sha_over_K {K : Type} [Field K] [NumberField K] [IsGa
     {ε : ℤ} (hε : ε * ε = 1) {yK : (W⁄K).toAffine.Point}
     (pts : RingClassHeegnerPoints hK hdiscr σ₀ W p B₁ hgood ε yK)
     (h5 : ∀ Q : (W⁄K).toAffine.Point, p • Q ≠ yK) :
-    Module.finrank ℤ (W⁄K).toAffine.Point = 1 ∧ AddSubgroup.torsionBy (W⁄K).sha p = ⊥ := by
-  have hpK : IsUnit (p : K) := (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero).isUnit
-  have hsel := kolyvagin_selmer_eq_span hK hdiscr σ₀ W hp2 h1 h2 h3 hB₁ hε pts h5
-  have hκ : (W⁄K).kummerMap p hpK yK ≠ 0 := by
-    rw [Ne, WeierstrassCurve.kummerMap_eq_zero_iff hpK, not_exists]
-    exact h5
-  have hcard := natCard_selmerGroup_eq_prime_of_selmerSpace_eq_span (W⁄K) hκ hsel
-  exact rank_and_sha_of_card_selmerGroup_eq_prime (W⁄K)
-    (torsion_over_K_eq_zero hK hp2 h2) hcard ⟨yK, h5⟩
+    Module.finrank ℤ (W⁄K).toAffine.Point = 1 ∧ AddSubgroup.torsionBy (W⁄K).sha p = ⊥ :=
+  kolyvagin_rank_and_sha_over_K_of_local hK hdiscr σ₀ W hp2 (fun _ hw0 =>
+      descentClassesVanishAt_of_inert hK W (asIdeal_eq_span_natCast_of_isPrime h1 hw0))
+    h2 h3 hB₁ hε pts h5
 
 end TheoremK1OverK
 
@@ -1887,14 +1958,15 @@ theorem galoisConj_kummerMap_eq_map {K : Type} [Field K] [NumberField K] [IsGalo
     h • conjPoint ℚ K σ₀ W τ R - conjPoint ℚ K σ₀ W τ R
   rw [coe_conjCoeff_torsionEquiv, coe_kummerCocycle, map_sub, conjPoint_smul]
 
-/-- **Descent to `ℚ` for sign `ε = -1`**: `Sel_p(E/ℚ) = 0`, hence **`rank E(ℚ) = 0`** and
-**`Ш(E/ℚ)[p] = 0`**. -/
-theorem kolyvagin_over_rat_of_sign_neg_one {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+/-- **Descent to `ℚ` for sign `ε = -1`, with the local condition above `p` as a hypothesis**
+(`DescentClassesVanishAt` in place of "`p` inert in `K`"): `rank E(ℚ) = 0` and `Ш(E/ℚ)[p] = 0`. -/
+theorem kolyvagin_over_rat_of_sign_neg_one_of_local {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
     [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
     (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
     (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (W : WeierstrassCurve ℚ) [W.IsElliptic]
     {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
-    (h1 : (Ideal.span {(p : 𝓞 K)}).IsPrime)
+    (hloc : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) = 0 →
+      DescentClassesVanishAt W p w)
     (h2 : RhoBarSurjective W p)
     (h3 : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) ≠ 0 →
       (∃ (_ : IsIntegral 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))),
@@ -1909,7 +1981,7 @@ theorem kolyvagin_over_rat_of_sign_neg_one {K : Type} [Field K] [NumberField K] 
     Module.finrank ℤ W.toAffine.Point = 0 ∧ AddSubgroup.torsionBy W.sha p = ⊥ := by
   have hpK : IsUnit (p : K) := (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero).isUnit
   obtain ⟨τ, -, hτ, -, -⟩ := exists_complexConj_of_isTotallyComplex σ₀ W p hp2
-  have hsel := kolyvagin_selmer_eq_span hK hdiscr σ₀ W hp2 h1 h2 h3 hB₁ (by norm_num) pts h5
+  have hsel := kolyvagin_selmer_eq_span_of_local hK hdiscr σ₀ W hp2 hloc h2 h3 hB₁ (by norm_num) pts h5
   have hconj := galoisConj_kummerMap_yK hK hdiscr σ₀ W hp2 h2 pts hτ
   have hres_inj := torsionRes_sepEquiv_injective hK σ₀ W hp2
   have h2ne : (2 : ZMod p) ≠ 0 := by
@@ -1941,15 +2013,39 @@ theorem kolyvagin_over_rat_of_sign_neg_one {K : Type} [Field K] [NumberField K] 
     exact hres_inj (hc0.trans (map_zero _).symm)
   exact rank_zero_and_sha_of_card_selmerGroup_eq_one W (by rw [hbot, AddSubgroup.card_bot])
 
-/-- **Descent to `ℚ` for sign `ε = +1`**: `y_K + τ(y_K)` descends to `y_ℚ ∈ E(ℚ)` with
-`res(κ(y_ℚ)) = 2 • κ(y_K) ≠ 0`, giving `#Sel_p(E/ℚ) = p`, **`rank E(ℚ) = 1`**, and
+/-- **Descent to `ℚ` for sign `ε = -1`**: `Sel_p(E/ℚ) = 0`, hence **`rank E(ℚ) = 0`** and
 **`Ш(E/ℚ)[p] = 0`**. -/
-theorem kolyvagin_over_rat_of_sign_one {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+theorem kolyvagin_over_rat_of_sign_neg_one {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
     [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
     (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
     (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (W : WeierstrassCurve ℚ) [W.IsElliptic]
     {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
     (h1 : (Ideal.span {(p : 𝓞 K)}).IsPrime)
+    (h2 : RhoBarSurjective W p)
+    (h3 : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) ≠ 0 →
+      (∃ (_ : IsIntegral 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))),
+          (integralModel 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))).IsElliptic) ∨
+      (∀ [DecidableEq (w.adicCompletion K)] (Q : ((W⁄K)⁄(w.adicCompletion K)).toAffine.Point),
+          p • Q = 0 → Q = 0))
+    {B₁ : Set (HeightOneSpectrum (𝓞 ℚ))} (hB₁ : B₁.Finite)
+    {hgood : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B₁ → HasGoodReductionAt W v}
+    {yK : (W⁄K).toAffine.Point}
+    (pts : RingClassHeegnerPoints hK hdiscr σ₀ W p B₁ hgood (-1) yK)
+    (h5 : ∀ Q : (W⁄K).toAffine.Point, p • Q ≠ yK) :
+    Module.finrank ℤ W.toAffine.Point = 0 ∧ AddSubgroup.torsionBy W.sha p = ⊥ :=
+  kolyvagin_over_rat_of_sign_neg_one_of_local hK hdiscr σ₀ W hp2 (fun _ hw0 =>
+      descentClassesVanishAt_of_inert hK W (asIdeal_eq_span_natCast_of_isPrime h1 hw0))
+    h2 h3 hB₁ pts h5
+
+/-- **Descent to `ℚ` for sign `ε = +1`, with the local condition above `p` as a hypothesis**
+(`DescentClassesVanishAt` in place of "`p` inert in `K`"): `rank E(ℚ) = 1` and `Ш(E/ℚ)[p] = 0`. -/
+theorem kolyvagin_over_rat_of_sign_one_of_local {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+    [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
+    (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
+    (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (W : WeierstrassCurve ℚ) [W.IsElliptic]
+    {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
+    (hloc : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) = 0 →
+      DescentClassesVanishAt W p w)
     (h2 : RhoBarSurjective W p)
     (h3 : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) ≠ 0 →
       (∃ (_ : IsIntegral 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))),
@@ -1967,7 +2063,7 @@ theorem kolyvagin_over_rat_of_sign_one {K : Type} [Field K] [NumberField K] [IsG
   have hpK : IsUnit (p : K) := (Nat.cast_ne_zero.mpr hp.ne_zero).isUnit
   have : NeZero p := ⟨hp.ne_zero⟩
   obtain ⟨τ, -, hτ, -, -⟩ := exists_complexConj_of_isTotallyComplex σ₀ W p hp2
-  have hsel := kolyvagin_selmer_eq_span hK hdiscr σ₀ W hp2 h1 h2 h3 hB₁ (by norm_num) pts h5
+  have hsel := kolyvagin_selmer_eq_span_of_local hK hdiscr σ₀ W hp2 hloc h2 h3 hB₁ (by norm_num) pts h5
   have hconj := galoisConj_kummerMap_yK hK hdiscr σ₀ W hp2 h2 pts hτ
   rw [one_zsmul] at hconj
   have hκ_ne : (W⁄K).kummerMap p hpK yK ≠ 0 := by
@@ -2062,6 +2158,31 @@ theorem kolyvagin_over_rat_of_sign_one {K : Type} [Field K] [NumberField K] [IsG
     exact torsion_over_K_eq_zero hK hp2 h2 _
       (by rw [← map_nsmul, ← map_nsmul, hQ, map_zero, map_zero])
   exact rank_and_sha_of_card_selmerGroup_eq_prime W htorsQ hcardQ ⟨yQ, hyQ_ndiv⟩
+
+/-- **Descent to `ℚ` for sign `ε = +1`**: `y_K + τ(y_K)` descends to `y_ℚ ∈ E(ℚ)` with
+`res(κ(y_ℚ)) = 2 • κ(y_K) ≠ 0`, giving `#Sel_p(E/ℚ) = p`, **`rank E(ℚ) = 1`**, and
+**`Ш(E/ℚ)[p] = 0`**. -/
+theorem kolyvagin_over_rat_of_sign_one {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+    [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
+    (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
+    (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (W : WeierstrassCurve ℚ) [W.IsElliptic]
+    {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
+    (h1 : (Ideal.span {(p : 𝓞 K)}).IsPrime)
+    (h2 : RhoBarSurjective W p)
+    (h3 : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) ≠ 0 →
+      (∃ (_ : IsIntegral 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))),
+          (integralModel 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))).IsElliptic) ∨
+      (∀ [DecidableEq (w.adicCompletion K)] (Q : ((W⁄K)⁄(w.adicCompletion K)).toAffine.Point),
+          p • Q = 0 → Q = 0))
+    {B₁ : Set (HeightOneSpectrum (𝓞 ℚ))} (hB₁ : B₁.Finite)
+    {hgood : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B₁ → HasGoodReductionAt W v}
+    {yK : (W⁄K).toAffine.Point}
+    (pts : RingClassHeegnerPoints hK hdiscr σ₀ W p B₁ hgood 1 yK)
+    (h5 : ∀ Q : (W⁄K).toAffine.Point, p • Q ≠ yK) :
+    Module.finrank ℤ W.toAffine.Point = 1 ∧ AddSubgroup.torsionBy W.sha p = ⊥ :=
+  kolyvagin_over_rat_of_sign_one_of_local hK hdiscr σ₀ W hp2 (fun _ hw0 =>
+      descentClassesVanishAt_of_inert hK W (asIdeal_eq_span_natCast_of_isPrime h1 hw0))
+    h2 h3 hB₁ pts h5
 
 end DescentToRat
 
@@ -2732,5 +2853,266 @@ theorem rank_and_sha_37a1_three_of_heegnerPoints (σ₀ : Kneg7 →ₐ[ℚ] Sepa
     (by rw [discr_Kneg7]; norm_num) hB₁ pts point37a1K_not_mem_three_nsmul
 
 end Concrete37a1
+
+/-! ### Section 7: Generalised Frobenius congruence `(S3ₖ)` with a multiplier `k` -/
+
+section MultiplierFrobCong
+
+open scoped Classical in
+/-- **Heegner-point axioms over the ring class tower with multiplier `k : ℤ` in `(S3ₖ)`**:
+identical to `RingClassHeegnerPoints`, except the Frobenius congruence holds after multiplication
+by `k`:
+`k • red(γ • y_s) = k • Fr(red(proj γ • y_{s \ q}))`.
+
+This arises directly from a Hecke chart at a prime `ℓ` (`a_ℓ • φ(c) = ∑_A φ(A • c)`), where
+`k = a_ℓ`. For `k = 1`, `RingClassHeegnerPointsMul.ofOne` recovers `RingClassHeegnerPoints`.
+For any `k` with `(k : ZMod p) ≠ 0`, scaling `y_s ↦ k • y_s` produces a genuine
+`RingClassHeegnerPoints` for `k • yK` (`toRingClassHeegnerPoints`), and Bézout `uk + vp = 1`
+transfers non-divisibility `(h5)` from `yK` to `k • yK` (`nsmul_ne_zsmul_of_zmod_ne_zero`). -/
+structure RingClassHeegnerPointsMul {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+    [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
+    (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
+    (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (W : WeierstrassCurve ℚ) [W.IsElliptic]
+    (p : ℕ) [Fact p.Prime] (B₁ : Set (HeightOneSpectrum (𝓞 ℚ)))
+    (hgood : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B₁ → HasGoodReductionAt W v)
+    (ε : ℤ) (k : ℤ) (yK : (W⁄K).toAffine.Point) where
+  /-- **(S1)** Heegner points `y_s ∈ E(K[s])` for `|s| ≤ 2`. -/
+  y : ∀ (s : Finset (KolyvaginPlaceAway K W p B₁)), s.card ≤ 2 →
+    ((W⁄K)⁄(ringClassFieldOf K (kolyvaginConductor s))).toAffine.Point
+  /-- **(S5)** `y_K = Tr_{K[1]/K}(y_∅)` inside `E(Kˢ)`. -/
+  trace_y_empty :
+    letI : Finite (AbelianGal K (ringClassFieldOf K
+      (kolyvaginConductor (∅ : Finset (KolyvaginPlaceAway K W p B₁))))) :=
+      Finite.of_injective AbelianGal.val (fun _ _ h => AbelianGal.ext h)
+    letI : Fintype (AbelianGal K (ringClassFieldOf K
+      (kolyvaginConductor (∅ : Finset (KolyvaginPlaceAway K W p B₁))))) := Fintype.ofFinite _
+    (W⁄K).basePointCoeff yK =
+      (abelianGaloisLevel (W⁄K) (ringClassFieldOf K
+        (kolyvaginConductor (∅ : Finset (KolyvaginPlaceAway K W p B₁))))).incl
+        (∑ γ : AbelianGal K (ringClassFieldOf K
+          (kolyvaginConductor (∅ : Finset (KolyvaginPlaceAway K W p B₁)))),
+          γ • y ∅ (by simp))
+  /-- **(S2)** Norm/trace relation `Tr_{K[s]/K[s \ q]}(y_s) = a_q • y_{s \ q}`. -/
+  trace : ∀ (s : Finset (KolyvaginPlaceAway K W p B₁)) (hs : s.card ≤ 2)
+    (q : KolyvaginPlaceAway K W p B₁), q ∈ s →
+    (abelianGaloisLevel (W⁄K) (ringClassFieldOf K (kolyvaginConductor s))).incl
+      (groupRingAct _ _
+        (liftedNorm ℤ
+          (ringClassGen hK hdiscr kolyvaginPrime_prime (kolyvaginPrime_injective hK)
+            (fun ℓ => ℓ.1.w) (kolyvaginPlace_asIdeal_eq hK) s q)
+          (kolyvaginPrime K W p B₁ q + 1))
+        (y s hs)) =
+      frobeniusTraceAt W q.1.v (hgood q.1.v q.2) •
+        (abelianGaloisLevel (W⁄K) (ringClassFieldOf K (kolyvaginConductor (s.erase q)))).incl
+          (y (s.erase q) ((Finset.card_erase_le).trans hs))
+  /-- **(S3ₖ)** Eichler–Shimura Frobenius congruence after multiplication by `k`:
+  `k • red(γ • y_s) = k • Fr(red(proj γ • y_{s \ q}))`. -/
+  frob_cong_mul : ∀ (s : Finset (KolyvaginPlaceAway K W p B₁)) (hs : s.card ≤ 2)
+    (q : KolyvaginPlaceAway K W p B₁), q ∈ s →
+    ∀ (γ : AbelianGal K (ringClassFieldOf K (kolyvaginConductor s))),
+    k • ringClassRedAt W q.1 (hgood q.1.v q.2) (kolyvaginConductor s) (γ • y s hs) =
+      k • ringClassFrobRedAt W q.1 (hgood q.1.v q.2) (kolyvaginConductor s)
+        (kolyvaginConductor (s.erase q)) (kolyvagin_localGalois_le_erase hK s q)
+        (abelianGalProj
+          (ringClassFieldOf_le hK (conductorOf_dvd_of_subset _ (Finset.erase_subset q s))) γ •
+            y (s.erase q) ((Finset.card_erase_le).trans hs))
+  /-- An element `τ₀ ∈ G_ℚ \ G_K` (any complex conjugation) for (S4). -/
+  τ₀ : AbsoluteGaloisGroup ℚ
+  τ₀_not_mem : τ₀ ∉ σ₀.fieldRange.fixingSubgroup
+  /-- The Galois translate `σ'_s ∈ Gal(K[s]/K)` of (S4). -/
+  σ' : ∀ (s : Finset (KolyvaginPlaceAway K W p B₁)), s.card ≤ 2 →
+    AbelianGal K (ringClassFieldOf K (kolyvaginConductor s))
+  /-- The torsion discrepancy `t_s ∈ E(K[s])_tors` of (S4). -/
+  t : ∀ (s : Finset (KolyvaginPlaceAway K W p B₁)), s.card ≤ 2 →
+    ((W⁄K)⁄(ringClassFieldOf K (kolyvaginConductor s))).toAffine.Point
+  isOfFinAddOrder_t : ∀ s hs, IsOfFinAddOrder (t s hs)
+  /-- **(S4)** Complex conjugation relation `τ₀ y_s = ε • (σ'_s • y_s) + t_s`. -/
+  conj_y : ∀ (s : Finset (KolyvaginPlaceAway K W p B₁)) (hs : s.card ≤ 2),
+    conjPoint ℚ K σ₀ W τ₀
+      ((abelianGaloisLevel (W⁄K) (ringClassFieldOf K (kolyvaginConductor s))).incl (y s hs)) =
+    (abelianGaloisLevel (W⁄K) (ringClassFieldOf K (kolyvaginConductor s))).incl
+      (ε • σ' s hs • y s hs + t s hs)
+
+open scoped Classical in
+/-- **Scaling `y_s ↦ k • y_s` turns `(S3ₖ)` into `(S3)`**:
+every `RingClassHeegnerPointsMul` with multiplier `k` for `yK` yields a genuine
+`RingClassHeegnerPoints` for `k • yK`. -/
+noncomputable def RingClassHeegnerPointsMul.toRingClassHeegnerPoints
+    {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K]
+    {hK : Module.finrank ℚ K = 2}
+    {hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3}
+    {σ₀ : K →ₐ[ℚ] SeparableClosure ℚ} {W : WeierstrassCurve ℚ} [W.IsElliptic]
+    {p : ℕ} [Fact p.Prime] {B₁ : Set (HeightOneSpectrum (𝓞 ℚ))}
+    {hgood : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B₁ → HasGoodReductionAt W v}
+    {ε k : ℤ} {yK : (W⁄K).toAffine.Point}
+    (pts : RingClassHeegnerPointsMul hK hdiscr σ₀ W p B₁ hgood ε k yK) :
+    RingClassHeegnerPoints hK hdiscr σ₀ W p B₁ hgood ε (k • yK) where
+  y s hs := k • pts.y s hs
+  trace_y_empty := by
+    have h1 := congrArg (fun x : (W⁄K).PointCoeff ↦ k • x) pts.trace_y_empty
+    rw [map_zsmul, h1, ← map_zsmul, Finset.smul_sum]
+    congr 1
+    refine Finset.sum_congr rfl fun γ _ ↦ ?_
+    rw [smul_comm k γ]
+  trace s hs q hq := by
+    have h1 := congrArg (fun x : (W⁄K).PointCoeff ↦ k • x) (pts.trace s hs q hq)
+    rw [map_zsmul, map_zsmul, h1, smul_comm k (frobeniusTraceAt W q.1.v (hgood q.1.v q.2)),
+      ← map_zsmul]
+  frob_cong s hs q hq γ := by
+    have h1 := pts.frob_cong_mul s hs q hq γ
+    rw [← map_zsmul, ← map_zsmul, smul_comm k γ, smul_comm k] at h1
+    exact h1
+  τ₀ := pts.τ₀
+  τ₀_not_mem := pts.τ₀_not_mem
+  σ' := pts.σ'
+  t s hs := k • pts.t s hs
+  isOfFinAddOrder_t s hs := by
+    obtain ⟨n, hn, hnt⟩ := isOfFinAddOrder_iff_nsmul_eq_zero.mp (pts.isOfFinAddOrder_t s hs)
+    refine isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨n, hn, ?_⟩
+    rw [smul_comm n k, hnt, zsmul_zero]
+  conj_y s hs := by
+    have h1 := congrArg (fun x : (W⁄K).PointCoeff ↦ k • x) (pts.conj_y s hs)
+    rw [map_zsmul, map_zsmul, h1, ← map_zsmul, smul_add, smul_comm k ε,
+      smul_comm k (pts.σ' s hs)]
+
+/-- **`(S3)` is the `k = 1` case of `(S3ₖ)`**: derives `RingClassHeegnerPoints` directly from
+`RingClassHeegnerPointsMul` at `k = 1`. -/
+noncomputable def RingClassHeegnerPointsMul.ofOne
+    {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K]
+    {hK : Module.finrank ℚ K = 2}
+    {hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3}
+    {σ₀ : K →ₐ[ℚ] SeparableClosure ℚ} {W : WeierstrassCurve ℚ} [W.IsElliptic]
+    {p : ℕ} [Fact p.Prime] {B₁ : Set (HeightOneSpectrum (𝓞 ℚ))}
+    {hgood : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B₁ → HasGoodReductionAt W v}
+    {ε : ℤ} {yK : (W⁄K).toAffine.Point}
+    (pts : RingClassHeegnerPointsMul hK hdiscr σ₀ W p B₁ hgood ε 1 yK) :
+    RingClassHeegnerPoints hK hdiscr σ₀ W p B₁ hgood ε yK := by
+  simpa only [one_zsmul] using pts.toRingClassHeegnerPoints
+
+/-- Embeds any `RingClassHeegnerPoints` as a `RingClassHeegnerPointsMul` with `k = 1`. -/
+noncomputable def RingClassHeegnerPoints.toMulOne
+    {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K]
+    {hK : Module.finrank ℚ K = 2}
+    {hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3}
+    {σ₀ : K →ₐ[ℚ] SeparableClosure ℚ} {W : WeierstrassCurve ℚ} [W.IsElliptic]
+    {p : ℕ} [Fact p.Prime] {B₁ : Set (HeightOneSpectrum (𝓞 ℚ))}
+    {hgood : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B₁ → HasGoodReductionAt W v}
+    {ε : ℤ} {yK : (W⁄K).toAffine.Point}
+    (pts : RingClassHeegnerPoints hK hdiscr σ₀ W p B₁ hgood ε yK) :
+    RingClassHeegnerPointsMul hK hdiscr σ₀ W p B₁ hgood ε 1 yK where
+  y := pts.y
+  trace_y_empty := pts.trace_y_empty
+  trace := pts.trace
+  frob_cong_mul s hs q hq γ := by simp only [one_zsmul]; exact pts.frob_cong s hs q hq γ
+  τ₀ := pts.τ₀
+  τ₀_not_mem := pts.τ₀_not_mem
+  σ' := pts.σ'
+  t := pts.t
+  isOfFinAddOrder_t := pts.isOfFinAddOrder_t
+  conj_y := pts.conj_y
+
+/-- **Bézout transfer of non-divisibility `(h5)` across a multiplier `k` prime to `p`**:
+if `(k : ZMod p) ≠ 0` and `yK ∉ p · A`, then `k • yK ∉ p · A`. -/
+theorem nsmul_ne_zsmul_of_zmod_ne_zero {A : Type*} [AddCommGroup A] {p : ℕ} [hp : Fact p.Prime]
+    {k : ℤ} (hk : (k : ZMod p) ≠ 0) {y : A} (hy : ∀ Q : A, p • Q ≠ y) :
+    ∀ Q : A, p • Q ≠ k • y := by
+  intro Q hQ
+  have hndvd : ¬ (p : ℤ) ∣ k := fun h ↦ hk ((ZMod.intCast_zmod_eq_zero_iff_dvd k p).mpr h)
+  have hndvd_nat : ¬ p ∣ k.natAbs := fun h ↦ hndvd (Int.ofNat_dvd_left.mpr h)
+  have hcop_nat : Nat.Coprime k.natAbs p :=
+    (hp.out.coprime_iff_not_dvd.mpr hndvd_nat).symm
+  have hcop : IsCoprime k (p : ℤ) :=
+    Int.isCoprime_iff_gcd_eq_one.mpr (by simpa [Int.gcd] using hcop_nat.gcd_eq_one)
+  obtain ⟨u, v, huv⟩ := hcop
+  apply hy (u • Q + v • y)
+  have h1 : (p : ℤ) • (u • Q + v • y) = y := by
+    calc (p : ℤ) • (u • Q + v • y)
+        = u • ((p : ℤ) • Q) + v • ((p : ℤ) • y) := by
+            rw [smul_add, smul_comm (p : ℤ) u, smul_comm (p : ℤ) v]
+      _ = u • (k • y) + v • ((p : ℤ) • y) := by rw [natCast_zsmul, hQ]
+      _ = (u * k + v * (p : ℤ)) • y := by rw [add_smul, mul_smul, mul_smul]
+      _ = (1 : ℤ) • y := by rw [huv]
+      _ = y := one_zsmul y
+  rwa [natCast_zsmul] at h1
+
+/-- **Kolyvagin's Selmer bound over `K` from `(S3ₖ)`** with `(k : ZMod p) ≠ 0`. -/
+theorem kolyvagin_selmer_eq_span_of_local_mul {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+    [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
+    (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
+    (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (W : WeierstrassCurve ℚ) [W.IsElliptic]
+    {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
+    (hloc : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) = 0 →
+      DescentClassesVanishAt W p w)
+    (h2 : RhoBarSurjective W p)
+    (h3 : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) ≠ 0 →
+      (∃ (_ : IsIntegral 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))),
+          (integralModel 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))).IsElliptic) ∨
+      (∀ [DecidableEq (w.adicCompletion K)] (Q : ((W⁄K)⁄(w.adicCompletion K)).toAffine.Point),
+          p • Q = 0 → Q = 0))
+    {B₁ : Set (HeightOneSpectrum (𝓞 ℚ))} (hB₁ : B₁.Finite)
+    {hgood : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B₁ → HasGoodReductionAt W v}
+    {ε k : ℤ} (hε : ε * ε = 1) (hk : (k : ZMod p) ≠ 0) {yK : (W⁄K).toAffine.Point}
+    (pts : RingClassHeegnerPointsMul hK hdiscr σ₀ W p B₁ hgood ε k yK)
+    (h5 : ∀ Q : (W⁄K).toAffine.Point, p • Q ≠ yK) :
+    selmerSpace (W⁄K) p = Submodule.span (ZMod p)
+      {(W⁄K).kummerMap p (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero).isUnit yK} := by
+  have hspan := kolyvagin_selmer_eq_span_of_local hK hdiscr σ₀ W hp2 hloc h2 h3 hB₁ hε
+    pts.toRingClassHeegnerPoints (nsmul_ne_zsmul_of_zmod_ne_zero hk h5)
+  rw [hspan]
+  have hpK : IsUnit (p : K) := (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero).isUnit
+  have hmap : (W⁄K).kummerMap p hpK (k • yK) = (k : ZMod p) • (W⁄K).kummerMap p hpK yK := by
+    rw [map_zsmul, Int.cast_smul_eq_zsmul]
+  rw [hmap]
+  exact Submodule.span_singleton_smul_eq (IsUnit.mk0 (k : ZMod p) hk) _
+
+/-- **Descent to `ℚ` for sign `ε = −1` from `(S3ₖ)`** with `(k : ZMod p) ≠ 0`:
+`rank E(ℚ) = 0` and `Ш(E/ℚ)[p] = 0`. -/
+theorem kolyvagin_over_rat_of_sign_neg_one_of_local_mul {K : Type} [Field K] [NumberField K]
+    [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
+    (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
+    (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (W : WeierstrassCurve ℚ) [W.IsElliptic]
+    {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
+    (hloc : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) = 0 →
+      DescentClassesVanishAt W p w)
+    (h2 : RhoBarSurjective W p)
+    (h3 : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) ≠ 0 →
+      (∃ (_ : IsIntegral 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))),
+          (integralModel 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))).IsElliptic) ∨
+      (∀ [DecidableEq (w.adicCompletion K)] (Q : ((W⁄K)⁄(w.adicCompletion K)).toAffine.Point),
+          p • Q = 0 → Q = 0))
+    {B₁ : Set (HeightOneSpectrum (𝓞 ℚ))} (hB₁ : B₁.Finite)
+    {hgood : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B₁ → HasGoodReductionAt W v}
+    {k : ℤ} (hk : (k : ZMod p) ≠ 0) {yK : (W⁄K).toAffine.Point}
+    (pts : RingClassHeegnerPointsMul hK hdiscr σ₀ W p B₁ hgood (-1) k yK)
+    (h5 : ∀ Q : (W⁄K).toAffine.Point, p • Q ≠ yK) :
+    Module.finrank ℤ W.toAffine.Point = 0 ∧ AddSubgroup.torsionBy W.sha p = ⊥ :=
+  kolyvagin_over_rat_of_sign_neg_one_of_local hK hdiscr σ₀ W hp2 hloc h2 h3 hB₁
+    pts.toRingClassHeegnerPoints (nsmul_ne_zsmul_of_zmod_ne_zero hk h5)
+
+/-- **Descent to `ℚ` for sign `ε = +1` from `(S3ₖ)`** with `(k : ZMod p) ≠ 0`:
+`rank E(ℚ) = 1` and `Ш(E/ℚ)[p] = 0`. -/
+theorem kolyvagin_over_rat_of_sign_one_of_local_mul {K : Type} [Field K] [NumberField K]
+    [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
+    (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
+    (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (W : WeierstrassCurve ℚ) [W.IsElliptic]
+    {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
+    (hloc : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) = 0 →
+      DescentClassesVanishAt W p w)
+    (h2 : RhoBarSurjective W p)
+    (h3 : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓀[w.adicCompletion K]) ≠ 0 →
+      (∃ (_ : IsIntegral 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))),
+          (integralModel 𝒪[w.adicCompletion K] ((W⁄K)⁄(w.adicCompletion K))).IsElliptic) ∨
+      (∀ [DecidableEq (w.adicCompletion K)] (Q : ((W⁄K)⁄(w.adicCompletion K)).toAffine.Point),
+          p • Q = 0 → Q = 0))
+    {B₁ : Set (HeightOneSpectrum (𝓞 ℚ))} (hB₁ : B₁.Finite)
+    {hgood : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B₁ → HasGoodReductionAt W v}
+    {k : ℤ} (hk : (k : ZMod p) ≠ 0) {yK : (W⁄K).toAffine.Point}
+    (pts : RingClassHeegnerPointsMul hK hdiscr σ₀ W p B₁ hgood 1 k yK)
+    (h5 : ∀ Q : (W⁄K).toAffine.Point, p • Q ≠ yK) :
+    Module.finrank ℤ W.toAffine.Point = 1 ∧ AddSubgroup.torsionBy W.sha p = ⊥ :=
+  kolyvagin_over_rat_of_sign_one_of_local hK hdiscr σ₀ W hp2 hloc h2 h3 hB₁
+    pts.toRingClassHeegnerPoints (nsmul_ne_zsmul_of_zmod_ne_zero hk h5)
+
+end MultiplierFrobCong
 
 end TauTrack.Kolyvagin

@@ -121,6 +121,12 @@ Readings:
   - Schoen's complex multiplication cycles (built from graphs of CM endomorphisms on Kuga fibre
     varieties) are the classical construction of this kind ([Schoen, TAMS 339 (1993)]). So are
     our own S47/S48 explicit cycles.
+  - *Update (15 Dec 2026, experiment E2; `RANK-AND-GENUS.md` §6).* "Has to use the CM" holds on `E′³`. There
+    `S₃` acts with the Koszul sign, and the `ψ³χ₋₄` piece sits outside `Λ³H¹`, so no symmetric cycle reaches it. On
+    `X₀(432)³` it does not hold. `E_ρ` occurs there 5 times as an oldform, and `Λ³H¹(X₀(432))` holds 10 copies of the
+    piece through `Λ²` of that multiplicity space. Hence a Gross–Kudla–Schoen cycle pushed to `E_ρ × E_ρ × E′` by
+    two different degeneracy maps is a candidate that uses no CM endomorphism (prediction). The `χ₋₄` and `χ₁₂` rows
+    give the same newform of level 144.
 - **`j = 5`: every row of both curves vanishes.** That predicts codimension-3 cycles on
   `E_i⁵` and `E_ρ⁵` over ℚ. Beyond that, `E_i` vanishes again at `j = 7, 13, 15` and `E_ρ`
   at `j = 9, 11, 17` (rows `1, χ₋₃`).

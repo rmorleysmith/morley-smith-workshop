@@ -25,6 +25,11 @@ Iterating: **if there are no non-zero cusp forms of weight 8 in degrees `2, …,
 
 So "up to 3 / at 4" for `J` is exactly "no cusp forms of weight 8 up to degree 3, one at degree 4": one direction is
 proved here, the other is the named input. S47 stage 9(a) (`docs/S47-PROGRESS.md`).
+
+**Update (14 Dec 2026).** `J⁽⁴⁾ ≠ 0` is a theorem (`Hub.SchottkyCount.schottky_four_ne_zero`, `Hub/SchottkyCount.lean`), and
+`J⁽²⁾ = 0`, `J⁽³⁾ = 0` are proved with no dimension fact and no named hypothesis (`Hub/SchottkyGenusTwo.lean`,
+`Hub/SchottkyGenusThree.lean`), so `J⁽⁴⁾` is a non-zero cusp form unconditionally
+(`Hub.SchottkyGenusThree.exists_cusp_ne_zero_four`). The conditional statements here are kept as stated.
 -/
 
 @[expose] public section

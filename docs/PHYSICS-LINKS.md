@@ -998,6 +998,79 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
 - **Later.** `SU(2)_k` for `k ≥ 2` as a non-abelian braiding (the first one in the corpus); Witten's instanton
   expansion in every genus; lens-space partition functions of the abelian theories (`Z(L(p, 1))` as a Gauss sum).
 
+## C. From the corners programme (16 Dec 2026; `docs/CORNERS-KEY-FACTS.md`)
+
+### C1. The ensemble average is the Eisenstein series
+
+- **Mathematics (`[script]`, 1.327; `[Lean]` row 0 in `ClassList.row_sum`).**
+  - Average the theta series of all the maximal orders at level `p`, each weighted by `1/|O_i^×|`. The result is
+    the weight-two Eisenstein series of `Γ₀(p)`.
+  - The deviations of a single configuration are cusp forms, one mode per elliptic curve of conductor `p`.
+  - This is Siegel–Weil, in Eichler's quaternionic form.
+- **Physics.**
+  - The same formula, for even unimodular lattices of signature `(n, n)`, is the ensemble average over Narain
+    moduli space. Maloney–Witten (2020) and Afkhami-Jeddi–Cohn–Hartman–Tajdini (2021) read it as a holographic
+    duality, in which a gravitational sum over geometries equals an average over a family of conformal field
+    theories `[memory]`.
+  - Here the ensemble is finite and definite. The weights `1/|Aut|` are the usual orbifold weights of a sum over
+    configurations.
+- **Check later.** Whether the cusp-form deviations have a reading as "non-averaged" corrections in that
+  literature.
+
+### C2. The Voronoi cell is the Wigner–Seitz cell; kissing number = symmetry
+
+- **Mathematics (`[script]`, 1.328).**
+  - Every configuration at level `p` has the same cell volume `p`.
+  - The kissing number of `O_i` equals `|O_i^×|`, which is 2, 4 or 6, and `Σ 1/kiss = (p − 1)/24`.
+  - At `p = 2` the cell is the 24-cell.
+- **Physics.**
+  - The Voronoi cell of a lattice is the crystallographer's Wigner–Seitz cell, and that of the dual lattice is the
+    first Brillouin zone.
+  - The configurations are crystals of equal density differing in shape. The corners are the most coordinated
+    crystals: four or six touching neighbours against two.
+
+### C3. The mirror and the root number: parity of a wave function
+
+- **Mathematics (`[script]`, 1.328, 1.329).**
+  - The isometry pairing of the configurations is the Hecke operator `B(p)`.
+  - Each curve's mode is even or odd under it, according to its root number.
+  - Odd modes vanish on the mirror-fixed configurations, the corners included.
+- **Physics.**
+  - Parity eigenstates. An odd wave function vanishes on the mirror plane, which is a nodal surface.
+  - The root number is the parity of the functional equation `s ↔ 2 − s`. An odd central value is forced to vanish,
+    as an odd wave function is forced to vanish at the origin.
+  - The chiral modes are the curves of odd analytic rank.
+
+### C4. Ramanujan graphs: a finite tiling vibrates only at frequencies the infinite tree allows
+
+- **Mathematics (`[script]`, 1.329; Pizer 1990).**
+  - At each prime `ℓ ≠ p` the configurations form the `ℓ`-isogeny graph, a quotient of the `(ℓ + 1)`-regular tree.
+  - Its nontrivial spectrum lies in `[−2√ℓ, 2√ℓ]`, the spectrum of the infinite tree (Kesten 1959).
+- **Physics.**
+  - A tight-binding Hamiltonian, or quantum walk, on the graph.
+  - The Ramanujan bound is the largest spectral gap a finite quotient can have: optimal expanders (Lubotzky–Phillips–
+    Sarnak 1988).
+  - The eigenvalues are the `a_ℓ(E)`, and the bound is the Hasse bound for the curves.
+- **How it joins.**
+  - B6 (the heat ladder): there the spectrum is of a Laplacian on a theta function; here it is of an adjacency
+    operator on a graph, at each prime separately.
+
+### C5. Places as levels of infinity
+
+- **Mathematics (`[script]` and `[classical]`; CORNERS-PROGRAMME §9).**
+  - Each place of `ℚ` has its own space with its own boundary at infinity: `ℍ` with the cusps, and the tree at `ℓ`
+    with ends `P¹(ℚ_ℓ)`.
+  - The difference of the two cusps of `X₀(p)` has order `num((p − 1)/12)` and carries the rational torsion (Ogg,
+    Mazur).
+  - In the tower `(2, 3, N)`, the tiling is spherical for `N ≤ 5`, flat for `N = 6` (the hexagonal lattice, a corner)
+    and hyperbolic for `N ≥ 7`.
+- **Physics.**
+  - The sign of the curvature: closed, flat and open universes.
+  - The boundary at infinity is a conformal boundary, as in anti-de Sitter space.
+  - The `p`-adic trees are the spaces of `p`-adic AdS/CFT (Gubser–Knaute–Parikh–Samberg–Witt 2017;
+    Heydeman–Marcolli–Saberi–Stoica 2018 `[memory]`).
+- **Check later.** The `p`-adic AdS/CFT literature, for whether the Brandt module has been used as a boundary theory.
+
 ## Where these go
 
 Nothing here is public. When the owner chooses, the L-function entries (B) fit the public `l-functions-and-physics`

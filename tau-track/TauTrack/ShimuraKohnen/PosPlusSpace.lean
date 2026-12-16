@@ -2619,4 +2619,117 @@ theorem finrank_posPlusCuspForm_ten : Module.finrank ℂ (PosPlusCuspForm 10) = 
   (finrank_eq_one_iff_of_ne_zero' hTenPos hTenPos_ne_zero).mpr fun F ↦
     ⟨F.coeff 1, (eq_smul_hTenPos F).symm⟩
 
+/-! ## Section 6: Multiplication by `E₆` and the two-coefficient criterion at `λ = 12`
+
+Added on 14 December 2026 for `KohnenZagierWeight24.lean`.  Nothing above this line is changed. -/
+
+/-- Multiplication by `E₆` raises the weight parameter `lam ↦ lam + 6` on `PosPlusCuspForm`. -/
+noncomputable def mulE6 {lam : ℕ} (F : PosPlusCuspForm lam) : PosPlusCuspForm (lam + 6) :=
+  posPlusOfHasSum (lam + 6)
+    (fun N ↦ if N % 4 = 0 then convC (fun i ↦ (e6Z i : ℂ)) (fun j ↦ F.coeff (4 * j)) (N / 4)
+      else if N % 4 = 1 then convC (fun i ↦ (e6Z i : ℂ)) (fun j ↦ F.coeff (4 * j + 1)) (N / 4)
+      else 0)
+    (by simp [convC, F.coeff_zero])
+    (fun N hN ↦ by
+      by_contra h
+      push Not at h
+      simp [h.1, h.2] at hN)
+    (fun μ τ ↦ e6C τ * F.comp μ τ)
+    (fun τ hτ ↦ by
+      have h := hasSum_convC (α := 0) (hasSum_e6C' hτ) (by simpa using F.hasSum_hMu0_complex hτ)
+      refine h.congr_fun fun m ↦ ?_
+      simp [Nat.mul_mod_right, Nat.mul_div_right _ four_pos])
+    (fun τ hτ ↦ by
+      have h := hasSum_convC (α := 1 / 4) (hasSum_e6C' hτ)
+        (by simpa only [ofReal_quarter] using F.hasSum_hMu1_complex hτ)
+      refine h.congr_fun fun m ↦ ?_
+      have hmod : (4 * m + 1) % 4 = 1 := by omega
+      have hdiv : (4 * m + 1) / 4 = m := by omega
+      simp only [hmod, show (1 : ℕ) ≠ 0 by decide, ↓reduceIte, hdiv, ofReal_quarter])
+    (fun τ hτ μ ↦ by
+      unfold PosPlusCuspForm.comp
+      rw [e6C_S hτ, F.sLaw τ hτ μ]
+      have hpow : τ ^ 6 * halfPow τ ^ (2 * lam + 1) = halfPow τ ^ (2 * (lam + 6) + 1) := by
+        rw [halfPow_pow_two_mul_add_one, halfPow_pow_two_mul_add_one, pow_add]; ring
+      rw [← hpow]
+      ring)
+
+theorem mulE6_comp {lam : ℕ} (F : PosPlusCuspForm lam) (μ : ZMod 2) {τ : ℂ} (hτ : 0 < τ.im) :
+    (mulE6 F).comp μ τ = e6C τ * F.comp μ τ :=
+  posPlusOfHasSum_comp μ hτ
+
+theorem mulE4_coeff_one {lam : ℕ} (F : PosPlusCuspForm lam) : (mulE4 F).coeff 1 = F.coeff 1 := by
+  change convC (fun i ↦ (e4Z i : ℂ)) (fun j ↦ F.coeff (4 * j + 1)) 0 = F.coeff 1
+  simp [convC, e4Z]
+
+theorem mulE4_coeff_four {lam : ℕ} (F : PosPlusCuspForm lam) : (mulE4 F).coeff 4 = F.coeff 4 := by
+  obtain ⟨b0, b1, -, -⟩ := e4Z_low
+  change convC (fun i ↦ (e4Z i : ℂ)) (fun j ↦ F.coeff (4 * j)) 1 = F.coeff 4
+  simp only [convC, Finset.sum_range_succ, Finset.sum_range_zero, Nat.sub_zero, Nat.sub_self,
+    zero_add, mul_zero, mul_one, b0, b1, F.coeff_zero]
+  norm_num
+
+theorem mulE6_coeff_one {lam : ℕ} (F : PosPlusCuspForm lam) : (mulE6 F).coeff 1 = F.coeff 1 := by
+  change convC (fun i ↦ (e6Z i : ℂ)) (fun j ↦ F.coeff (4 * j + 1)) 0 = F.coeff 1
+  simp [convC, e6Z]
+
+theorem mulE6_coeff_four {lam : ℕ} (F : PosPlusCuspForm lam) : (mulE6 F).coeff 4 = F.coeff 4 := by
+  obtain ⟨c0, c1, -, -⟩ := e6Z_low
+  change convC (fun i ↦ (e6Z i : ℂ)) (fun j ↦ F.coeff (4 * j)) 1 = F.coeff 4
+  simp only [convC, Finset.sum_range_succ, Finset.sum_range_zero, Nat.sub_zero, Nat.sub_self,
+    zero_add, mul_zero, mul_one, c0, c1, F.coeff_zero]
+  norm_num
+
+/-- **Sturm bound with two coefficients**: a level-one cusp form of weight `k < 36` whose first
+two Fourier coefficients vanish is zero. -/
+theorem cuspForm_eq_zero_of_coeff_one_two {k : ℤ} (hk : k.toNat / 12 ≤ 2) (f : CuspForm 𝒮ℒ k)
+    (h1 : (qExpansion 1 f).coeff 1 = 0) (h2 : (qExpansion 1 f).coeff 2 = 0) : f = 0 := by
+  refine CuspForm.toModularFormₗ_injective ?_
+  rw [_root_.map_zero]
+  refine ModularForm.sturm_bound_levelOne ?_
+  refine lt_of_le_of_lt (b := ((2 : ℕ) : ℕ∞)) (by exact_mod_cast hk) ?_
+  refine lt_of_lt_of_le (by norm_num) (PowerSeries.nat_le_order (n := 3) _ fun i hi ↦ ?_)
+  rw [show ⇑(CuspForm.toModularFormₗ f) = ⇑f from funext (CuspForm.toModularFormₗ_apply f)]
+  interval_cases i
+  · exact CuspFormClass.qExpansion_coeff_zero f one_pos one_mem_strictPeriods_SL
+  · exact h1
+  · exact h2
+
+private theorem pairCoeff_two {lam : ℕ} (F : PosPlusCuspForm lam) (G : CompData 1) :
+    pairCoeff F G 2 = F.coeff 4 * G.b 0 4 + F.coeff 1 * G.b 1 7 + F.coeff 5 * G.b 1 3 := by
+  have htn : (4 * (2 : ℤ)).toNat = 8 := rfl
+  unfold pairCoeff rawPairCoeff
+  rw [htn]
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.cast_one, one_mul,
+    zero_add]
+  have hG0 : G.b 0 0 = 0 := G.nonpos 0 0 le_rfl
+  have h1 : (ZMod.cast (1 : ZMod 2) : ℤ) = 1 := rfl
+  simp [posRes, hG0, h1]
+  ring
+
+/-- **The two-coefficient criterion at `λ = 12`**: a form of `S⁺_{25/2}` with `c(1) = c(4) = 0` is
+zero.  The pairing with `φ_{10,1}` lies in the line `S₂₂`, so it vanishes with `c(1)`; its second
+coefficient is then `c(5)`.  The pairing with `φ_{12,1}` lies in `S₂₄`, where two coefficients
+decide, and those are combinations of `c(1), c(4), c(5)`. -/
+theorem eq_zero_of_coeff_one_four_eq_zero (F : PosPlusCuspForm 12)
+    (h1 : F.coeff 1 = 0) (h4 : F.coeff 4 = 0) : F = 0 := by
+  have hu : pairDual F compTen 9 sLaw_compTen = 0 := by
+    refine cuspForm_eq_zero_of_dim_one_of_coeff_one deltaE4E6Form finrank_cuspForm_twentyTwo
+      coeff_deltaE4E6Form_one _ ?_
+    rw [qExpansion_coeff_pairDual, Nat.cast_one, pairCoeff_one, compTen_b_one_three, h1, zero_mul]
+  have h5 : F.coeff 5 = 0 := by
+    have h := qExpansion_coeff_pairDual F compTen 9 sLaw_compTen 2
+    rw [hu] at h
+    have h0 : (qExpansion 1 ⇑(0 : CuspForm 𝒮ℒ ((12 + 9 + 1 : ℕ) : ℤ))).coeff 2 = 0 := by
+      rw [show ⇑(0 : CuspForm 𝒮ℒ ((12 + 9 + 1 : ℕ) : ℤ)) = (0 : ℍ → ℂ) from rfl,
+        UpperHalfPlane.qExpansion_zero]
+      rfl
+    rw [h0, Nat.cast_ofNat, pairCoeff_two, compTen_b_one_three, h1, h4] at h
+    simpa using h.symm
+  refine eq_zero_of_pairings_eq_zero F hu ?_
+  refine cuspForm_eq_zero_of_coeff_one_two (by decide) _ ?_ ?_
+  · rw [qExpansion_coeff_pairDual, Nat.cast_one, pairCoeff_one, h1, zero_mul]
+  · rw [qExpansion_coeff_pairDual, Nat.cast_ofNat, pairCoeff_two, h1, h4, h5]
+    ring
+
 end TauTrack.ShimuraKohnen.PosPlusSpace

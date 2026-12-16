@@ -32,6 +32,12 @@ directly on `(TauCeti.WorkedExamples.curve11a2.baseChange ℚ)`:
      `p ∈ {2, 3, 5, 7, 13, 17, 19, 23, 37}`, unconditionally.
    * `birchSwinnertonDyer_curve11a2_of_sha_away`: full `BirchSwinnertonDyer` for `11a1` from
      `Ш[p] = 0` at primes `p ∉ {2, 3, 5, 7, 13, 17, 19, 23, 37}` alone (no `Finite Ш` input).
+
+**Update (14 Dec 2026).** `Ш(11a1/ℚ)[p] = 0` is proved for every prime `p`, and `Ш(11a1/ℚ) = 0`:
+`Index11/ShaAllPrimes.lean`, `Index11/ShaEleven.lean` (`birchSwinnertonDyer_curve11a2`, no hypothesis) and
+`Index11/ShaTrivial.lean` (`sha_curve11a2_eq_bot`, `leadingCoeff_curve11a2_eq_period_div_five`). The
+statements below that list particular primes or keep a hypothesis on the remaining ones are earlier stages of
+that result.
 -/
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti TauCeti.WorkedExamples

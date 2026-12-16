@@ -10957,3 +10957,338 @@ Gauss's `r₃(n) = 12(H(4n) − 2H(n))`.
     every squarefree `n ≢ 7 (mod 8)` is a sum of three squares, and 17 holds with no hypothesis.
 
 Done in Lean: 1–19. Gauss's formula holds for every `n` with no named inputs (`LegendreThreeSquares.gauss`).
+
+## Deep run (14 Dec 2026): at-a-glance outlines
+
+Entries of `STRUCTURES.md`: 1.257–1.265. Account: `DEEP-RUN-2026-12-14.md`; plan: `DEEP-RUN-PLAN-PART-2.md`.
+
+### `Ш(11a1/ℚ)[p] = 0` for every prime `p ≠ 11` (1.264)
+
+1. **The chain.** Kolyvagin's descent over `K = ℚ(√−7)` gives `Sel_p(E/K) = ⟨κ(y_K)⟩` from four inputs: the
+   Heegner system, surjectivity of `ρ̄_p` (`p ≠ 5`), no `p`-torsion in `E(K_w)` at bad `w` (`p ≠ 11`), and the
+   local condition of the classes at `w ∣ p`. The last was proved only for `p` inert in `K`.
+2. **The local condition as a predicate.** `DescentClassesVanishAt W p w`: for every conductor `f` prime to
+   `w` and every descent datum over `K[f]`, the class of `D.Q` restricts to zero in `H¹(K_w, E)`. The chain is
+   proved from it (`…_of_local`); the inert case is one instance.
+3. **Good reduction.** `K[f]/K` is unramified at `w ∤ f`, so the restricted cocycle vanishes on an open normal
+   subgroup containing inertia. Claim (U): such a cocycle is a coboundary when `E` has good reduction at `w`.
+4. **(U), reduction to norm zero.** With a Frobenius lift `φ` and `a = c(φ)`: `a ∈ E(M)` for an unramified `M` of
+   degree `f` divisible by the index, `c(φ^f) = 0` is `N_{M/L}(a) = 0`, and if `a = φb − b` then `c − ∂b`
+   vanishes on `φ` and on inertia, hence everywhere.
+5. **Norm zero on the reduced curve.** Over `𝔽_q`, `1 − π` is a non-zero isogeny, onto on `Ẽ(𝔽̄_q)` (Lang,
+   Tau Ceti): `ā = πc − c`, and `N(ā) = 0` puts `c` in `Ẽ(𝔽_{q^f})`.
+6. **Norm zero in the kernel of reduction.** `E₁(M) = Ê(𝔪)` with the filtration `Ê(𝔪^k)`; graded pieces are
+   `𝔪^k/𝔪^{k+1} ≅ 𝔽_{q^f}`, where trace zero is `σy − y` (additive Hilbert 90, proved by counting roots of
+   `X^q − X` and of the trace polynomial); successive approximation in the complete group.
+7. **Assembly.** Reduction is onto (Henselian) and Frobenius-equivariant, so 5 then 6 give 4. With 2–3, the
+   chain runs for every `p ≠ 2, 5, 11` over the one field; `Ш[2]` (Vélu to 11a3) and `Ш[5]` were theorems.
+
+8. **`p = 11`.** At `w ∣ 11` the model is minimal with a split node. On `E₀` (non-singular reduction) steps 5–6 run with
+   `𝔽^×` in place of `Ẽ` (Hilbert 90 for `𝔽_{q^f}^×`), so a norm-zero point of `E₀(M)` is `φb − b`. The index
+   `m = [E(M) : E₀(M)]` is at most `max(4, v(Δ)) = 10`, so `m·a = φb − b` for every norm-zero `a`; the descent
+   cocycle has `11·c` a coboundary; Bézout gives `c` a coboundary.
+9. **BSD.** `Ш[p] = 0` for every prime, rank 0 and `L(E, 1) = Ω/5` give Tau Ceti's `BirchSwinnertonDyer` for 11a1.
+
+10. **`Ш = 0`.** A continuous cocycle into a discrete module vanishes on an open subgroup `U`; then
+    `[G : U]·c = d⁰(−Σ_{G/U} c)`. So `H¹` is torsion, a torsion group with no `p`-torsion for any `p` is trivial,
+    and the leading-coefficient clause needs no finiteness hypothesis: `L(E, 1) = Ω/5`.
+
+Done in Lean: 1–10 (1.264, 1.266, 1.267).
+
+### Tunnell's formula with its constant, `n ≡ 3 (mod 8)` (1.262)
+
+1. **Before.** `√n·L(f, 1)·L(f ⊗ χ_{−n}, 1) = (π²/2)·⟨f, f⟩·a(n)²` (Gross's method on two orders of reduced
+   discriminant 32, 1.250/1.256), and `L(f, 1) = ϖ/4`.
+2. **Self-twist.** `f = f₃₂` has CM by `ℤ[i]`: `f ⊗ χ₋₄ = f`. The Rankin–Selberg theorem
+   `⟨f, tr(Θ_K·E₁)⟩ ∝ L(f, 1)·L(f ⊗ χ_D, 1)` has no coprimality hypothesis, so at `D = −4` its right side is
+   `L(f, 1)²`.
+3. **The trace.** When every prime of `N` divides `D`, `E₁^{(N, D)} = N·Θ_K(Nz)` and the trace over the cosets is
+   `N·Θ_K(z)·Θ_K(ez)`, `N = e|D|` (a sum of `Θ_K` over lower unipotent translates). Here `32·Θ(z)Θ(8z)`.
+4. **Projection.** `32·Θ(z)Θ(8z) − 4f` is a `T₅`-eigenform of eigenvalue `6` (nine coefficients, Sturm), and
+   `T₅f = −2f`, so it is orthogonal to `f`: `⟨f, 32ΘΘ(8·)⟩ = 4⟨f, f⟩`.
+5. **Norm.** 2–4 give `⟨f, f⟩ = ϖ²/(8π²)`; with 1, `L(E_n, 1) = a(n)²·ϖ/(4√n)`.
+
+Done in Lean: 1–5, and the same at `D = −8` (`L(f ⊗ χ₋₈, 1) = ϖ/(2√2)`).
+
+### The classes `n ≡ 1 (mod 8)` and `n = 2m`, `m ≡ 1 (mod 4)` (1.261)
+
+1. **Orders.** `S = ℤ[i] + 4𝒪_H`, `U = ℤ[i+j] + 4𝒪_H`: reduced discriminant 32, type number 1, class numbers 4
+   and 2; `(θ_S − θ_ab)/4 = (θ_U − θ_J)/2 = f₃₂`.
+2. **Counts.** Embeddings of `ℤ[√−n]` (resp. `ℤ[√−2m]`) are sorted by a type at 2; `2a(n) = N₀₀ − N₁₁`,
+   `2b(m) = N₀ − N₁`.
+3. **Analytic side.** As above, with the 2-part of the trace taken first: `tr_{32|D| → 32n₀} = 32·Θ_K(z)Θ_K(N′z)`,
+   `N′ = 8, 4`.
+4. **Named input.** The trace from `Γ₀(32n₀)` to `Γ₀(32)` of that product is the theta combination weighted by
+   the embedding numbers (`TraceOddS`, `TraceOddU`; true at `n = 1`, `m = 1`).
+5. **Conclusion from 4.** `L(f ⊗ χ_{−4n}, 1) = a(n)²·ϖ/(4√n)`, `L(f ⊗ χ_{−8m}, 1) = b(m)²·ϖ/(2√(2m))`.
+
+Done in Lean: 1–3, 5. Open: 4 (odd-part local trace with the level and the modulus sharing 2; the coefficients as
+a genus sum).
+
+### Tunnell's theorem for every squarefree `n` (15 Dec 2026, `docs/TUNNELL-ALL-N.md`)
+
+1. **Twist at the primes.** `a_p(f₃₂) = 0` for `p ≢ 1 (mod 4)`, and `a_p(E_n) = (−n/p)a_p(E₁)` at good `p`. So
+   any completely multiplicative `c` with `c(p) = (−n/p)` at `p ≡ 1 (mod 4)`, `c(p)² = 1` at good `p`, and
+   `c(p) = 0` at odd `p | n` gives `a_k(E_n) = c(k)a_k(E₁)`. At `2` both sides vanish: for `n = 2m`, Tate's
+   step 11 fails modulo 8, so `E_{2m}` is minimal and additive at `2`.
+2. **Characters.** `c = χ_D` with `D ∈ {−n, n, −4n}` fundamental. For `n = 2m`, `m ≡ 3 (mod 4)`, also
+   `c = χ_{−m}χ₈`. So `L(E_n, s) = L(f₃₂ ⊗ χ_D, s)`, which is entire.
+3. **Birch at level `N`.** For `f(−1/(Nz)) = c₀z²f(z)` and `ψ` primitive quadratic mod `r` prime to `N`, the
+   matrices `((Nuv+1)/r, u; Nv, r)` and the involution `u ↦ −(Nu)⁻¹` give
+   `W_{Nr²}(f ⊗ ψ) = (c₀ψ(−N)/N)(f ⊗ ψ)`. Hence `L(f ⊗ ψ, 1) = 0` when `c₀ψ(−N) = N`.
+4. **Classes 5, 7.** `c₀ = −32` for `f₃₂` and `χ_D(−2) = −1`, so `χ_D(−32) = −1`.
+5. **Class 6.** `g(z) = ζ₈⁻¹f₃₂(z + 1/8)` lies on `Γ₀(64)`, `g = f₃₂ ⊗ χ₈`, and `g(−1/(64z)) = −64z²g(z)` (from
+   `f₃₂(z + 1/4) = i f₃₂(z)`). Then `E_{2m} ↔ g ⊗ χ_{−m}` and `χ_{−m}(−64) = −1`.
+6. **Coefficients.** `x² + 2y²` misses `5, 7 (mod 8)` and `x² + 4y²` misses `3 (mod 4)`, so `c(n) = 0` in
+   classes 5, 6, 7.
+7. **Assembly.** With classes 1, 2 (1.283) and 3 (1.262), `L(E_n, 1) = c(n)²ϖ/(κ(n)√n)` for every squarefree
+   `n`. Under the rank clause, `n` is congruent iff `c(n) = 0`.
+
+Done in Lean: 1–7. Open: `c(n) ≠ 0 → n` not congruent without the rank clause (Coates–Wiles).
+
+### Modularity at prime level by theta series (1.257–1.260)
+
+1. **Newform.** Sign `−1` (37a, 43, 53, 61, 389): the anti-invariant vector `(θ_1 − θ_2)/2` of the dual family
+   of a maximal order; genus one (17, 19): `(θ_A − θ_B)/2` for the two classes. Hecke relations below the Sturm
+   bound make it a `Newform N 2`; the Fricke sign comes from the duality.
+2. **Functions.** `x = G/F` with `F` a power of `φ = 2f` and `G` in the products of the theta series (plus one
+   Rankin–Cohen bracket at 17, 19); `h = F·ϑG − G·ϑF`.
+3. **Identity.** `4h² = φ²·F·(4G³ + b₂G²F + 2b₄GF² + b₆F³)`: an identity of modular forms of one weight,
+   checked by a Kronecker certificate up to the Sturm bound.
+4. **Honda.** The identity says `q·dx/dq = f·(2y + a₁x + a₃)` on the curve; the formal logarithm is then
+   `Σ a_n qⁿ/n`, and its Hecke relations at `p` give `a_p(f) = a_p(E)` at every prime of good reduction.
+5. **Consequences.** `L(E, s) = L(f, s)`, continuation; odd order at 1 for sign `−1`, `L(E, 1) > 0` for sign `+1`
+   (a box bound on `f(it)`).
+
+Done in Lean: 1–5 at 17, 19, 37 (both curves), 43, 53, 61, 389.
+
+### The Schottky form by power sums (1.263)
+
+1. **One family of codes.** `E₈ = D₈⁺` and `D₁₆⁺` are Construction A of `d_{2k}⁺ = {(a₁, a₁+ε, …) : Σ aᵢ = 0}`,
+   `k = 4, 8`.
+2. **Theta series.** In degree `n`, `Θ_{D_{2k}⁺}(Z) = Σ_{c} Π_m X_{c_m}` over `k`-tuples in the code, `X_α` the
+   second-order theta constants.
+3. **Character sum.** Resolving `Σ aᵢ = 0` by characters of `(ℤ/2)ⁿ`: `2ⁿ·Θ = Σ_{e, s} Q_{e,s}^k`,
+   `Q_{e,s} = Σ_α (−1)^{s·α} X_α X_{α+e}`.
+4. **`J⁽ⁿ⁾`.** `4ⁿ·J⁽ⁿ⁾ = (Σ Q⁴)² − 2ⁿ·Σ Q⁸`. In degree 2 six of the sixteen `Q` vanish identically and the
+   right side is zero as a polynomial in four variables.
+5. **Degrees `≥ 4`.** `ΦJ⁽ⁿ⁺¹⁾ = J⁽ⁿ⁾` and `J⁽⁴⁾ ≠ 0` give `J⁽ⁿ⁾ ≠ 0`.
+
+6. **Degree 3: squares.** `θ[a; b]² = Q_{a,b}(X)` by `(m, m′) ↦ (m + m′ + a, m − m′)`.
+7. **Degree 3: three terms.** `r₁ = r₂ + r₃` for three products of four thetanulls: on the fourfold lattice sum,
+   two row permutations kill the terms of odd column sums, and a Hadamard substitution maps the odd coset to
+   the even one (`(HM)ᵀ(HM) = 4MᵀM`).
+8. **Degree 3: the polynomial.** `(ΣQ⁴)² − 8ΣQ⁸ = −336·Π(r₁ ± r₂ ± r₃)`, written through the squares
+   `A, B, C = r_i²`. The 36 non-zero `Q` are nine Hadamard quadruples; in the variables `a_i, b_i, ω` with
+   `ω² = Π(a_i² − b_i²)` the identity is short.
+9. **Degree 4.** `ΦJ⁽⁴⁾ = J⁽³⁾ = 0` and `J⁽⁴⁾ ≠ 0`: a non-zero cusp form of weight 8.
+
+Done in Lean: 1–9 (1.263, 1.268).
+
+### Theta series on `Γ₀⁽ⁿ⁾(N)` (1.270)
+
+1. **Weyl operators.** On `ℂ[Aⁿ]`, `A = L^∨/L`: `W(p, t)f(a) = e^{−πi Σ⟪p_i, t_i⟫}·e(b(p, a))·f(a − t)`.
+2. **Intertwining.** The operators of `T(S)`, `U`, `J` on the vector-valued theta series satisfy
+   `R ∘ W(h) = W(γh) ∘ R` exactly. By generation of `Sp(2n, ℤ)`, every `γ` has such an `R` with
+   `Θ_vec(γZ) = j^k·R Θ_vec(Z)`.
+3. **Level.** If `C ≡ 0 (mod N)` then `W(Ap, Cp) = W(Ap, 0)`: `N` kills `A` and `N⟪x, x⟫ ∈ 2ℤ`. So
+   `f ↦ (Rf)(0)` is invariant under all multiplication operators, hence a multiple `c(γ)` of evaluation at 0,
+   and `Θ_L(γZ) = c(γ)·j^k·Θ_L(Z)`.
+4. **Generators.** `Γ₀⁽ⁿ⁾(N) = ⟨T(S), U, ᵗT(N·S), Γ₀(N)ⁿ⟩` by the frozen-set induction.
+5. **Character.** `c` and `χ_L(det D)` are homomorphisms; they agree on generators: `T` trivially, `ᵗT(N·S)`
+   acts as the identity, `U` by `χ_L(±1)`, and `Γ₀(N)ⁿ` by `Θ(diag τ) = ∏ϑ(τ_i)` and the degree-one law.
+6. **Forms.** Every slash of `Θ_L` is a linear form in `Θ_vec`, hence bounded: `Θ_L` and the lifts at 11, 37
+   are Siegel modular forms with level.
+
+Done in Lean: 1–6. Open: Φ at every cusp, cuspidality of the lifts.
+
+### Heegner systems at every prime level (1.273–1.279, 1.282, 1.287)
+
+Kolyvagin's argument takes a `RingClassHeegnerPoints` system: points `y_f` over the ring class fields `K[f]`, one for
+each squarefree product `f` of Kolyvagin primes, satisfying five conditions. (S1): `y_f` is defined over `K[f]`.
+(S2): for a Kolyvagin prime `q`, the trace of `y_{fq}` from `K[fq]` to `K[f]` is `a_q·y_f`. (S3): modulo a prime above `q`,
+`y_{fq} ≡ Frob(y_f)`. (S4): complex conjugation sends `y_f` to `ε` times a Galois conjugate of `y_f`, up to a rational torsion point. (S5): the base point
+`y_K` exists. The corpus builds the system once for every prime `N` and every imaginary quadratic `K`.
+
+1. *The bridge.* A `ModularBridge N W` holds the coordinates `x, y` of the parametrisation `X₀(N) → E` as functions
+   in the class `IsGamma0Fn N ℚ`: holomorphic on `ℍ`, `Γ₀(N)`-invariant, with rational `q`-expansions at both cusps.
+   Each such function is a rational expression in `j(τ)` and `j(Nτ)` (`exists_rational_expression`). So the value at
+   a CM point is algebraic, and Shimura reciprocity (`RatExpr.artin_value`) gives the Galois action on it. This is
+   (S1).
+2. *The Hecke orbit.* The roots of `Φ_q(j(c), Y)` are the `q + 1` lattices `q`-isogenous to `c`. They are counted
+   against the `q − χ_K(q)` classes of `Pic(O_{fq})` above `c` and the neighbours of `c`. That count makes the Hecke
+   orbit of a Heegner point equal to its Galois orbit (`sum_hecke_eq_sum_fibre`). Then the Eichler–Shimura relation
+   `T_q = a_q` on the parametrisation gives the trace (S2) (`trace_systemPoint`).
+3. *Conjugation.* `F(−τ̄) = conj F(τ)` for every function of the class, and `−τ̄` of a Heegner point for `𝔫` is a
+   Heegner point for `𝔫'`. With the Fricke relation `P ∘ w_N = ε·P + T₀` this gives (S4) (`conj_systemPoint`).
+   Non-degeneracy `[𝔫] ≠ [𝔫']` in `Pic(O_f)` is automatic once `f²|D| > 4N²` (`cls_ne_cls'_of_lt`).
+4. *The Frobenius congruence.* The coordinates have bounded denominators, so they lie in the class over `ℤ[1/M]`.
+   Kronecker's congruence `Φ_ℓ(X, Y) ≡ (X^ℓ − Y)(X − Y^ℓ) (mod ℓ)`, carried to `q`-expansions, gives `F̄₁ = F̄₀^ℓ`
+   for every such `F`, hence (S3) (`frob_cong_systemPoint`). No reduction of elliptic curves enters.
+5. *The base point.* Over a field of class number one in which `N` splits, `y_K` is data. It is computed exactly by
+   certified modular identities: Sturm's bound, Kronecker substitution, `E₄`, `E₆` at a CM point, and Bézout
+   elimination. Then `y_K ∉ pE(K)` reduces to the minus part on the quadratic twist, a finite sieve over integral
+   points (`QuadTwist.lean`, `Saturation17/19.lean`).
+
+Output: `ringClassHeegnerPointsOfBridge` (1.279) and `ringClassHeegnerPointsOfBase` (1.287), from a bridge, a
+Fricke relation and the Eichler–Shimura relation. A curve enters by supplying these three, and at genus one they
+come from a Gram isometry of two quaternary forms (`GenusOneBridge.lean`). Beyond genus one the coordinates have
+poles in `ℍ` (37b1, 1.292); building the system there is task T011.
+
+### Strong BSD at the genus-one prime levels, `N = 11, 17, 19` (1.286–1.288)
+
+Write `n = num((N − 1)/12)`: 5, 4, 3. For these `N` the curve is `X₀(N)` and `v_N(Δ) = c_N = #E(ℚ)_tors = n`.
+
+1. **Heegner point.** Over `K = ℚ(√−2)` (class number one, `N` split) the base point `y_K` is computed exactly:
+   Sturm identities on `Γ₀(N)` certified by Kronecker substitution, `E₄`, `E₆` at `i√2` through `SL₂(ℤ)`,
+   Bézout elimination. The Kolyvagin system over the ring class fields follows from the level-free
+   `ringClassHeegnerPointsOfBase` (1.287).
+2. **`y_K ∉ pE(K)`.** The minus part of `y_K` is a point on the twist by `−8`; height bounds and a sieve over
+   integral points show it is not a `p`-th multiple for `p ∤ 2n`.
+3. **Kolyvagin's inputs.** Large image for odd `p ∤ n` from `Δ = −N^n` (a transvection at `N`) and
+   `a₂ ≢ 3 (mod p)`; the local input (h3) for `p ∤ n(N − 1)` from split `I_n` reduction; at `p = N` the
+   split node gives the local vanishing (1.286).
+4. **Kolyvagin at `p = N`.** Rank 0 and `Ш[N] = 0`. At every other `p ∤ 2n`: `Ш[p] = 0`.
+5. **Small primes.** `p ∣ 2n`: 2-descents (19a3 over the cubic field of discriminant −76, then `phi19`; 17a1 over
+   `ℚ × ℚ(i)`), and for 19a1 at 3 the descent along `phi19` with Greenberg–Wiles; for 11a1, 1.264–1.267.
+6. **`Ш = 0`.** `H¹` is torsion and has no `p`-torsion for any `p` (1.267).
+7. **The value.** `n·L(f, 1) = k·Ω` with `k` prime to `n` from the order of `φ(0)` and the parametrisation at the
+   Fricke fixed point `i/√N`; a crude bound gives `k = 1`.
+8. **Assembly.** `#Ш = 1`, rank 0, `c = #tors = n`, `L(E, 1) = Ω/n`: the BSD quotient matches, giving TauCeti's
+   `BirchSwinnertonDyer` and formal-conjectures' `StrongBSD`, all from `strongBSD_of_prime_level_heegner`.
+
+Done in Lean: 1–8 (1.286–1.288).
+
+### Kolyvagin's local condition through the Tamagawa number (1.289)
+
+1. **Split reduction over unramified extensions.** Split multiplicative reduction persists in an unramified extension
+   `M/K_w`, and `[E(M) : E₀(M)] = v(Δ_min)` there (Tate's curve, TauCeti's index theorem).
+2. **Unramified classes.** A descent class over a ring class field of conductor prime to `w` is unramified at `w`.
+   An unramified cocycle `c` with `p·c` a coboundary has `v(Δ_min)·c` a coboundary through `E₀(M)` (the split-node
+   cohomology of 1.266), so `p ∤ v(Δ_min)` gives `c` a coboundary. No condition ties `p` to the residue
+   characteristic.
+3. **`c_w = v_w(Δ_min)`** at split reduction, so the condition reads `p ∤ c_w`.
+4. **Prime-power discriminant.** For `W/ℤ` with `|Δ| = N^k`, `c₄` prime to `Δ` and a split node mod `N`:
+   `v_w(Δ_min) = k·v_w(N)` with `v_w(N) ∈ {1, 2}`, so every odd `p ∤ k` satisfies the condition at every place above
+   `N`, whatever the splitting of `N` in `K`; elsewhere the reduction is good.
+5. **Kolyvagin and assembly.** Kolyvagin's argument with the local condition at every place gives rank 0 and
+   `Ш[p] = 0` for odd `p ∤ m`, `p = N` included; 1.288's assembly then runs with `|Δ| = N^m`.
+
+Done in Lean: 1–5 (1.289).
+
+### `L(E, 1)/Ω` from a period bridge (1.290)
+
+1. **Eichler integral.** `𝓔_f(γτ) = 𝓔_f(τ) + 2πi·period(γ)` on `Γ₀(N)`; under `w_N` with sign `−1`,
+   `𝓔_f(w_N τ) + 𝓔_f(τ)` is constant and equals `L(f, 1)` (evaluate at `i/√N`, where `L(f, 1) = 2𝓔_f(i/√N)`).
+2. **The bridge.** `φ = exp_W ∘ 𝓔_f` is `Γ₀(N)`-invariant exactly when `2πi·Λ_f ⊆ Λ_W`; no coordinates on `ℍ`.
+3. **`T₀`.** A Fricke relation `φ(w_N τ) = −φ(τ) + T₀` gives `exp_W(L(f, 1)) = T₀`, and conversely the Fricke sign of
+   `f` follows from the relation, by discreteness of `Λ_W`.
+4. **Central value.** `L(f, 1)` is real and `exp_W(L) = T₀` of order `m`, so `m·L = kω` with `k` prime to `m`;
+   `Ω = ω` or `2ω` by the sign of `Δ`; two-sided bounds fix `k`.
+5. **Without a bridge.** Manin's relation at `p ∤ N`: `(1 + p − a_p)·L(f, 1) ∈ 2πi·Λ_f`, so `L(f, 1)/Ω_f ∈ ℚ`; through a
+   bridge, `Ω_f = d·ω` and `ord T₀ ∣ 1 + p − a_p`.
+
+Done in Lean: 1–5 (1.290); genus-one instances 19a1, 17a1 re-derived.
+
+### The period bridge `X₀(37) → 37b1` (1.292)
+
+1. **Coordinates with poles.** `x = G/F + 1/3`, `y`-type `2h/(F²f_b)` from the forms of `X0ThirtySevenBCurve.lean`
+   satisfy the Weierstrass equation (`rel37b`) and `q·dx/dq = f_b·(2y + a₁x + a₃)` on `U = {F·f_b·h ≠ 0}`.
+2. **Connectedness.** `ℍ` minus the zeros of a nonzero analytic function is connected, so `U` is.
+3. **Elliptic logarithm.** On `U`, `(x, y) = (℘, ℘′)(𝓔_f + c)` (`CurveLift.exists_lift`, as at level 11 in 1.173).
+4. **Lattice.** `Γ₀(37)`-invariance of `x, y` at one point, with `𝓔_f(γτ) = 𝓔_f(τ) + 2πi·period(γ)`, puts
+   `2πi·period(γ)` in `Λ_W`; `PeriodBridge.ofLattice` gives the bridge.
+5. **`T₀`.** Manin at `p = 2`: `3·exp_W(L) = O`, and `L` real in `(0, ω)`, so `T₀` is a real 3-torsion point,
+   `±(8, 18)`; `℘′ < 0` on `(0, ω/2)` fixes `(8, 18)`.
+6. **Central value.** `1/2 < L < 41/50`, `5/6 ≤ ω ≤ 3/2`, `Ω = 2ω` fix `3L = 2ω`, so `L = Ω/3`.
+7. **Assembly.** Torsion 3, `c₃₇ = 3`, `|Δ| = 37³`, the split node `(8, 18)`; 1.289's theorem gives strong BSD from
+   `Ш[2] = Ш[3] = 0` and a Heegner system.
+
+Done in Lean: 1–7 (1.292). Open: the Heegner system (a bridge with denominator), `Ш[2]`, `Ш[3]`.
+
+
+### BSD along isogenies of prime degree (1.293)
+
+1. **Transfer.** With rank 0 and `Ш = 0` on both sides, each BSD quotient is `Ω·∏c_v/#tors²`. Cassels' product
+   formula gives `Ω(E₂) = |c|·r_ℝ(φ)·Ω(E₁)`, so the two quotients agree exactly when the finite identity holds.
+2. **Sharp Selmer bound.** If `#Sel_φ(E₁) ≤ [E₂(ℚ) : φE₁(ℚ)]`, then `Ш(E₁)[φ] = 0`, and with `Ш(E₂) = 0` the exact
+   sequences give `Ш(E₁) = 0`; step 1 then moves BSD and strong BSD across the edge.
+3. **2-isogeny descent.** `E(ℚ)/φ̂E′(ℚ) ↪ ℚ^×/ℚ^{×2}` by `x ↦ x`; the image of the Selmer group is the set of `d ∣ b`
+   whose quartic `N² = dM⁴ + aM²e² + (b/d)e⁴` is everywhere locally soluble; real and 2-adic obstructions remove
+   the rest.
+4. **Odd prime-degree descent.** The kernel is `ℤ/p` on one side and `μ_p` on the other. The orthogonality bound at
+   `S = {p, N}` compares the relaxed and strict Selmer groups; two independent cyclotomic characters unramified
+   outside `{p, N}`, `μ_p(ℚ_p) = 1` and `H¹(G_ℝ, ker φ) = 0` make the local terms explicit, and `c_N` together with
+   `p` not being a `p`-th power modulo `N` fix the sizes to `≤ p`.
+5. **Curves.** Each of the seven non-optimal curves of conductor 11, 17 and 19 takes one edge: steps 2–4 for the
+   Selmer bound, then step 1.
+
+Done in Lean: 1–5 (1.293). Open: 2-descent without rational 2-torsion as a general theorem; composite level.
+
+### The twists by `−8` of 17a1 and 19a1 (1.294)
+
+1. Over `K = ℚ(√−2)` the curve `E` (17a1 or 19a1) has a Kolyvagin system (1.287), so `rank E(K) = 1` and
+   `Ш(E/K)[p] = 0` at every odd `p` with surjective mod-`p` image.
+2. The twist `M = E^{(−8)}` becomes isomorphic to `E` over `K`; transport gives `#Sel_p(M/K) = p`.
+3. For odd `p`, restriction `H¹(ℚ, M[p]) → H¹(K, M[p])` is injective (its kernel is killed by 2 and by `p`) and
+   sends Selmer classes to Selmer classes, so `#Sel_p(M/ℚ) ≤ p`.
+4. The minus part of the Heegner point is a point of infinite order on `M(ℚ)`. With `#Sel_p = p^r·#M(ℚ)[p]·#Ш[p]`
+   and `r ≥ 1`, this forces `r = 1` and `Ш(M/ℚ)[p] = 0`.
+5. On the analytic side, `aₙ(M) = χ₋₈(n)aₙ(E)` from the traces at odd primes, so `L(M, s) = L(f ⊗ χ₋₈, s)`. Birch's
+   twisting lemma at level `N` (1.285) gives the Fricke sign of `f ⊗ χ₋₈` as `−1` when `χ₋₈(−N) = −1`, which holds at
+   17 and 19. Hence `L(M, 1) = 0`, and the analytic order is 1 once `L′(M, 1) ≠ 0`.
+
+### Genocchi's families and weak BSD for `E_n` (1.295)
+
+1. `E_n : y² = x³ − n²x` is `y² = x(x² + ax + b)` with `a = 0`, `b = −n²`. The 2-isogeny to `y² = x³ + 4n²x` and its
+   dual give `2^{rank}·#E(ℚ)[2] ≤ #S₁·#S₂`, where `S₁`, `S₂` are the squarefree `d` whose quartics
+   `N² = dM⁴ − (n²/d)e⁴` and `N² = dM⁴ + (4n²/d)e⁴` are soluble at every place.
+2. Four local criteria (a unit or ramified obstruction at an odd prime of `n`, an obstruction modulo 16 at 2, and the
+   real place) leave exactly the torsion images: `S₁ = {±1, ±n}`, `S₂ = {1}`. With `#E(ℚ)[2] = 4`, the rank is 0, so
+   `n` is not congruent.
+3. Tunnell's formula (1.285) gives `L(E_n, 1) = c(n)²ϖ/(κ√n)`, and `c(n)` is a difference of counts of
+   representations by ternary forms. The sign changes `(x, y, z) ↦ (±x, ±y, ±z)` have orbits of size 8 off the
+   coordinate planes. The solutions on the planes are counted exactly: `x² + 2y² = p` has one positive solution
+   (Thue, Euler), and for `pq` the positive solutions are the two compositions of `p = a² + 2b²` and `q = c² + 2d²`.
+   In the corpus's normalisation this gives `c(n) ≡ 2 (mod 4)` in F1 and F2 and `c(n) ≡ 4 (mod 8)` in F3, so
+   `L(E_n, 1) ≠ 0`.
+4. Rank 0 and a nonzero central value: the analytic order and the rank are both 0, so weak BSD holds.
+
+### A certified `L′(f, 1) ≠ 0` and weak BSD for the twists (1.296)
+
+1. Let `F` have weight 2 and level `N`, real coefficients, and `F(−1/(Nz)) = Nz²F(z)`. Then `Λ(s) = N^{s/2}(2π)^{−s}Γ(s)L(F, s)`
+   is odd about `s = 1`, so `L(F, 1) = 0`. Splitting the Mellin integral at `t = 1/√N` and differentiating gives
+   `L′(F, 1) = 2x Σ_m c_m J(mx)`, with `x = 2π/√N` and `J(y) = ∫₁^∞ log t e^{−yt} dt`.
+2. `J` is positive and decreasing. Chords of `log` bound `J(x)` from below, and tangents bound `J(mx)` from above. The
+   tail `m > K` is bounded by `|c_m| ≤ Cm²` and a geometric series in `e^{−x}`.
+3. So `L′(F, 1) > 0` once `c₁J(x)` beats the negative terms with `m ≤ K` and the tail: a finite list of rational
+   inequalities.
+4. For the twist by `χ₋₈` of the newform of 17a1 or 19a1, Birch's lemma gives the Fricke relation at level `64N`.
+   The coefficients `a_m`, `m ≤ 25`, come from counting points over `𝔽_p` and the Hecke recursion, and the bound
+   `|a_m| ≤ m²` comes from Hasse. The certificate holds with room to spare.
+5. The analytic order is then `1`, the rank is `1` (1.294), and weak BSD holds.
+
+### Strong BSD for 37b1 through two charts (1.297)
+
+1. The parametrisation `φ : X₀(37) → 37b1` sends the cusp `∞` and one non-cuspidal point `P` to `O`, so `x ∘ φ` and
+   `y ∘ φ` have a pole at `P` in `ℍ`. Write `x = A/d²`, `y = C/d³` with `A`, `C`, `d` holomorphic and rational on `Γ₀(37)`,
+   and `d` vanishing at `P`: here `d = t + 1` with `t = (η(τ)/η(37τ))²`, since `t(P) = −1`.
+2. The Fricke involution sends `t` to `37/t`. So `(t ∘ w₃₇)·d − d ∘ w₃₇ = 36`, and no prime `ℓ ∤ 6` can divide both
+   `d(c)` and `d(w₃₇c)` at a CM point `c` (after clearing the finitely many denominators). At `c`, the first chart
+   reads `φ(c)` from `A, C, d`. At `w₃₇c`, the second reads it from the Fricke relation `φ(c) = ε·φ(w₃₇c) + T₀`.
+3. In either chart, Kronecker's congruence and Shimura reciprocity give the Frobenius congruence modulo `w | ℓ`, as at
+   genus one (1.275–1.279). The excluded set of primes is finite, so Kolyvagin's theorem applies as it stands.
+4. The base point over `ℚ(√−7)` is explicit. Its non-divisibility at odd primes comes from the twist by `−7` (rank 1,
+   generator `(16, −19)`) and the torsion part `y_K + ȳ_K = (8, 18)`.
+5. `Ш[2]` comes from a 2-descent on the 3-isogenous curve 37b3, and `Ш[3]` from the descent along `37b3 → 37b1` (1.293).
+   With `L(E, 1)/Ω = 1/3` (1.292), all of BSD follows.
+
+### The fourth Genocchi family: a parity read from the class group (1.298)
+
+1. For `n = 2pq` with `p ≡ q ≡ 5 (mod 8)`, the count of 1.295 gives `c(n) ≡ 4 + 4P₈ (mod 8)`, where
+   `P₈ = #{x, y, z > 0 : x² + 4y² + 8z² = pq}`. So it suffices that `P₈` is even.
+2. Counting the solutions with a zero coordinate gives `#{x² + 4y² + 8z² = pq} = 8 + 8P₈`. Three bijections give
+   `r₃(2pq) = 6·(8 + 8P₈)`. Gauss gives `r₃(2pq) = 12h(−8pq)`. So `P₈` is even iff `h(−8pq) ≡ 4 (mod 8)`.
+3. The 2-torsion of `Cl(ℚ(√−2pq))` has order 4, generated by the ramified primes over 2 and `p`. A genus character
+   takes the value `−1` on each of `a`, `b`, `ab`, so none of them is a square: the 4-rank is 0 (Rédei). In an abelian
+   group with `|G[2]| = 4` and `G[2] ∩ G² = 1`, `|G| ≡ 4 (mod 8)`.

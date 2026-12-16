@@ -52,6 +52,11 @@ Classical sources: J. Buhler, B. Gross, D. Zagier, Math. Comp. 44 (1985); J. Cre
 *Algorithms for modular elliptic curves*, §2.13; H. Hasse (1936) for `a_p² ≤ 4p`.
 
 Lane D of the 8 Dec 2026 push (round 2).
+
+**Update (14 Dec 2026).** The named inputs of the 389a1 strand are theorems: `coeffs389 : Coeffs389`,
+`rel389`, `traces389` and the rank clause `analyticOrderNatAt_eq_finrank_389a1` with no hypothesis are in
+`BSDLadder/Coeffs389/Proof.lean` (Kronecker certificate to `q⁶⁵⁰`). The conditional statements of this file
+are kept as stated; they are the steps of that proof.
 -/
 
 open UpperHalfPlane hiding I

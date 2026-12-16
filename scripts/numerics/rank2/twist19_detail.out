@@ -1,0 +1,19 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+isogeny class of 19a1 twisted by -23 (minimal models):
+  19a1 tors 3 -> twist [0, 1, 1, -4937, 140415] N 10051 tors 1 c_p 4
+  19a2 tors 1 -> twist [0, 1, 1, -406977, 99796080] N 10051 tors 1 c_p 4
+  19a3 tors 3 -> twist [0, 1, 1, 353, 230] N 10051 tors 1 c_p 4
+a_n(E^D) == kronecker(-23, n) a_n(19a1) for n <= 5000: True
+a_19(E^D) = -1  a_23(E^D) = 0  a_529 = 0  kronecker(-23,-19) = 1  root number 1
+P1, P2 on curve: 1 1  P1+P2 = [-77, -265]
+naive heights (PARI ellheight, BSD normalisation): 0.96440831279472612351461600507254080138 1.0056250084802039116542993047135150783
+19a3 twist model [0,1,1,353,230]: ellrank 2 2 0 points [[38, 264], [84, 793]] saturated: [[38, 264], [84, 793]] disc [-1, 1; 19, 1; 23, 6] tors 1
+ellrank: 2 2 0   #ell2cover = 2
+2-division cubic: 4*x^3 + 4*x^2 - 19748*x + 561661  polredabs: x^3 - 2*x - 2  disc: -76
+  class number 1  unit rank / units: [Mod(x^2 - x - 1, x^3 - 2*x - 2)]
+  primes above 2 : [(3, 1)] (e, f)
+  primes above 19 : [(2, 1), (1, 1)] (e, f)
+  primes above 23 : [(1, 1), (1, 1), (1, 1)] (e, f)
+Tamagawa product 4  L''(1)/2 = 3.2509475987086337902439572489862707950  Reg = 0.94442984883344241395105604338046846102  ellbsd = 3.4422330072733266719881060055783231022  Sha_an = 1.0000000000000000000000000000000000000
+isogeny matrix of E^D: [1, 3, 3; 3, 1, 9; 3, 9, 1]
+3-division poly factors: [x + 123, 3*x - 68, x^2 - 99*x + 2847]~
