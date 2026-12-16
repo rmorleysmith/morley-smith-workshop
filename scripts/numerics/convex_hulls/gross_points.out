@@ -1,0 +1,141 @@
+p = 11: h = 2, w = [2, 3], mirror [0, 1] (2 doubled, 2 orbits, hull dimension <= 1); 4178 inert fundamental D, |D| <= 30000; calibrated at 13 D
+   even newform orbits (a_p = +1), dimensions [1]: sum = number of orbits - 1
+   curve [0, -1, 1, -10, -20]: root number +1, psi = [2, -3]; t_D = 0 at 332 D: [-47, -103, -119, -159, -344, -455, -488, -599, -664, -683, -779, -815, -872, -1123, -1160] ...
+      zero counts (X', #t_D = 0, #D) for |D| <= X': [(1875, 26, 258), (3750, 52, 522), (7500, 96, 1044), (15000, 178, 2090), (30000, 332, 4178)]; observed growth ~ X'^0.91
+   pure points (one orbit): orbit (0,) (w = 2): 10 D, [-4, -91, -163, -232, -499], ..., -5107; orbit (1,) (w = 3): 4 D, [-3, -67, -235, -427]
+   orbits never carrying a whole Gross point (|D| <= 30000): []
+   hull of 396 distinct points: 2 vertices (certified), all pure; first D at each vertex: [-3, -4]
+   max |D| at a vertex: 4; e(D) exactly at the equilibrium: 332 D, [-47, -103, -119, -159, -344, -455, -488, -599, -664, -683, -779, -815, -872, -1123, -1160] ...
+   observed: |mu_D - mu_0| ~ |D|^-0.304 (least squares, |D| >= 50), RMS over dyadic windows ~ |D|^-0.287; displacement along psi([-10, -20]) ~ |D|^-0.304
+   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): 64: (8, 2.899, 3.838); 128: (17, 3.403, 5.253); 256: (37, 2.266, 6.099); 512: (70, 1.935, 4.908); 1024: (144, 2.308, 6.410); 2048: (285, 1.919, 4.879); 4096: (568, 2.194, 7.561); 8192: (1145, 1.882, 7.532); 16384: (1895, 2.027, 10.619)
+p = 17: h = 2, w = [3, 1], mirror [0, 1] (2 doubled, 2 orbits, hull dimension <= 1); 4305 inert fundamental D, |D| <= 30000; calibrated at 15 D
+   even newform orbits (a_p = +1), dimensions [1]: sum = number of orbits - 1
+   curve [1, -1, 1, -1, -14]: root number +1, psi = [3, -1]; t_D = 0 at 614 D: [-39, -56, -95, -164, -184, -231, -260, -295, -371, -420, -452, -456, -471, -483, -564] ...
+      zero counts (X', #t_D = 0, #D) for |D| <= X': [(1875, 51, 270), (3750, 91, 538), (7500, 163, 1072), (15000, 322, 2152), (30000, 614, 4305)]; observed growth ~ X'^0.90
+   pure points (one orbit): orbit (0,) (w = 3): 2 D, [-3, -643]; orbit (1,) (w = 1): 55 D, [-7, -11, -20, -40, -139], ..., -29755
+   orbits never carrying a whole Gross point (|D| <= 30000): []
+   hull of 451 distinct points: 2 vertices (certified), all pure; first D at each vertex: [-3, -7]
+   max |D| at a vertex: 7; e(D) exactly at the equilibrium: 614 D, [-39, -56, -95, -164, -184, -231, -260, -295, -371, -420, -452, -456, -471, -483, -564] ...
+   observed: |mu_D - mu_0| ~ |D|^-0.304 (least squares, |D| >= 50), RMS over dyadic windows ~ |D|^-0.236; displacement along psi([-1, -14]) ~ |D|^-0.304
+   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): 64: (7, 0.778, 1.544); 128: (19, 1.434, 1.958); 256: (36, 1.264, 2.283); 512: (71, 2.453, 7.553); 1024: (148, 1.627, 3.358); 2048: (295, 1.856, 6.527); 4096: (591, 1.724, 5.066); 8192: (1174, 1.715, 9.267); 16384: (1954, 1.654, 7.145)
+p = 19: h = 2, w = [2, 1], mirror [0, 1] (2 doubled, 2 orbits, hull dimension <= 1); 4338 inert fundamental D, |D| <= 30000; calibrated at 14 D
+   even newform orbits (a_p = +1), dimensions [1]: sum = number of orbits - 1
+   curve [0, 1, 1, -9, -15]: root number +1, psi = [2, -1]; t_D = 0 at 489 D: [-23, -83, -87, -104, -327, -339, -367, -419, -472, -491, -503, -519, -543, -628, -707] ...
+      zero counts (X', #t_D = 0, #D) for |D| <= X': [(1875, 37, 272), (3750, 74, 541), (7500, 148, 1079), (15000, 272, 2163), (30000, 489, 4338)]; observed growth ~ X'^0.93
+   pure points (one orbit): orbit (0,) (w = 2): 3 D, [-4, -163, -1051]; orbit (1,) (w = 1): 33 D, [-7, -11, -24, -43, -115], ..., -27955
+   orbits never carrying a whole Gross point (|D| <= 30000): []
+   hull of 494 distinct points: 2 vertices (certified), all pure; first D at each vertex: [-4, -7]
+   max |D| at a vertex: 7; e(D) exactly at the equilibrium: 489 D, [-23, -83, -87, -104, -327, -339, -367, -419, -472, -491, -503, -519, -543, -628, -707] ...
+   observed: |mu_D - mu_0| ~ |D|^-0.317 (least squares, |D| >= 50), RMS over dyadic windows ~ |D|^-0.271; displacement along psi([-9, -15]) ~ |D|^-0.317
+   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): 64: (9, 0.957, 1.923); 128: (16, 2.096, 4.126); 256: (36, 1.661, 3.099); 512: (75, 1.606, 4.012); 1024: (149, 1.814, 6.575); 2048: (295, 1.609, 4.557); 4096: (590, 1.549, 5.412); 8192: (1182, 1.587, 6.347); 16384: (1975, 1.567, 7.465)
+p = 43: h = 4, w = [2, 1, 1, 1], mirror [0, 1, 3, 2] (2 doubled, 3 orbits, hull dimension <= 2); 4455 inert fundamental D, |D| <= 30000; calibrated at 20 D
+   even newform orbits (a_p = +1), dimensions [2]: sum = number of orbits - 1
+   curve [0, 1, 1, 0, 0]: root number -1, psi = [0, 0, 1, -1]; t_D = 0 for every D (odd mode)
+   pure points (one orbit): orbit (0,) (w = 2): 1 D, [-4]; orbit (1,) (w = 1): 3 D, [-11, -67, -379]; orbit (2, 3) (w = 1): 21 D, [-15, -24, -35, -40, -228], ..., -3256
+   orbits never carrying a whole Gross point (|D| <= 30000): []
+   hull of 1456 distinct points: 3 vertices (certified), all pure; first D at each vertex: [-4, -11, -15]
+   max |D| at a vertex: 15; e(D) exactly at the equilibrium: 70 D, [-447, -487, -692, -703, -827, -1311, -1816, -1959, -1987, -2147, -2335, -3715, -3848, -3867, -4315] ...
+   observed: |mu_D - mu_0| ~ |D|^-0.285 (least squares, |D| >= 50), RMS over dyadic windows ~ |D|^-0.246; 
+   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): 64: (11, 1.124, 2.418); 128: (17, 1.475, 2.520); 256: (36, 1.843, 3.729); 512: (73, 2.555, 5.356); 1024: (155, 1.613, 3.827); 2048: (302, 1.819, 4.597); 4096: (612, 1.813, 5.295); 8192: (1212, 1.820, 6.572); 16384: (2025, 1.797, 6.034)
+p = 53: h = 5, w = [1, 1, 1, 1, 3], mirror [0, 2, 1, 3, 4] (3 doubled, 4 orbits, hull dimension <= 3); 4472 inert fundamental D, |D| <= 30000; calibrated at 19 D
+   even newform orbits (a_p = +1), dimensions [3]: sum = number of orbits - 1
+   curve [1, -1, 1, 0, 0]: root number -1, psi = [0, 1, -1, 0, 0]; t_D = 0 for every D (odd mode)
+   pure points (one orbit): orbit (0,) (w = 1): 3 D, [-8, -67, -708]; orbit (1, 2) (w = 1): 6 D, [-20, -35, -88, -427, -707], ..., -1763; orbit (3,) (w = 1): 3 D, [-19, -235, -267]; orbit (4,) (w = 3): 1 D, [-3]
+   orbits never carrying a whole Gross point (|D| <= 30000): []
+   hull of 2569 distinct points: 4 vertices (certified), all pure; first D at each vertex: [-3, -8, -19, -20]
+   max |D| at a vertex: 20; e(D) exactly at the equilibrium: 18 D, [-1735, -3736, -6319, -6676, -7743, -8535, -8743, -10207, -11416, -12715, -14279, -16639, -22771, -23359, -23524] ...
+   observed: |mu_D - mu_0| ~ |D|^-0.271 (least squares, |D| >= 50), RMS over dyadic windows ~ |D|^-0.255; 
+   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): 64: (12, 1.431, 2.509); 128: (16, 2.168, 3.434); 256: (36, 2.482, 3.930); 512: (75, 2.099, 4.524); 1024: (157, 2.278, 5.024); 2048: (301, 2.172, 5.667); 4096: (608, 2.204, 4.628); 8192: (1225, 2.187, 5.048); 16384: (2031, 2.162, 5.911)
+p = 61: h = 5, w = [1, 1, 1, 1, 1], mirror [0, 2, 1, 3, 4] (3 doubled, 4 orbits, hull dimension <= 3); 4480 inert fundamental D, |D| <= 30000; calibrated at 19 D
+   even newform orbits (a_p = +1), dimensions [3]: sum = number of orbits - 1
+   curve [1, 0, 0, -2, 1]: root number -1, psi = [0, 1, -1, 0, 0]; t_D = 0 for every D (odd mode)
+   pure points (one orbit): orbit (0,) (w = 1): 3 D, [-8, -43, -1227]; orbit (1, 2) (w = 1): 5 D, [-24, -51, -148, -795, -1411]; orbit (3,) (w = 1): 2 D, [-11, -267]; orbit (4,) (w = 1): 3 D, [-7, -67, -772]
+   orbits never carrying a whole Gross point (|D| <= 30000): []
+   hull of 2858 distinct points: 4 vertices (certified), all pure; first D at each vertex: [-7, -8, -11, -24]
+   max |D| at a vertex: 24; e(D) exactly at the equilibrium: 41 D, [-159, -664, -724, -776, -1739, -1819, -1923, -2407, -3007, -3103, -3320, -3667, -3704, -4227, -4371] ...
+   observed: |mu_D - mu_0| ~ |D|^-0.277 (least squares, |D| >= 50), RMS over dyadic windows ~ |D|^-0.223; 
+   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): 64: (12, 1.708, 2.559); 128: (16, 1.259, 1.910); 256: (34, 1.824, 3.616); 512: (78, 2.294, 4.715); 1024: (153, 1.976, 5.294); 2048: (303, 2.105, 5.332); 4096: (613, 2.007, 4.753); 8192: (1224, 1.960, 5.752); 16384: (2035, 1.963, 5.848)
+p = 67: h = 6, w = [2, 1, 1, 1, 1, 1], mirror [0, 1, 3, 2, 5, 4] (2 doubled, 4 orbits, hull dimension <= 3); 4491 inert fundamental D, |D| <= 30000; calibrated at 19 D
+   even newform orbits (a_p = +1), dimensions [1, 2]: sum = number of orbits - 1
+   curve [0, 1, 1, -12, -21]: root number +1, psi = [2, 1, 0, 0, -1, -1]; t_D = 0 at 595 D: [-24, -35, -83, -104, -123, -131, -167, -215, -248, -260, -291, -308, -371, -395, -403] ...
+      zero counts (X', #t_D = 0, #D) for |D| <= X': [(1875, 55, 279), (3750, 96, 560), (7500, 178, 1122), (15000, 324, 2249), (30000, 595, 4491)]; observed growth ~ X'^0.86
+   pure points (one orbit): orbit (0,) (w = 2): 1 D, [-4]; orbit (1,) (w = 1): 3 D, [-19, -163, -1411]; orbit (2, 3) (w = 1): 6 D, [-24, -35, -123, -403, -595], ..., -1227; orbit (4, 5) (w = 1): 7 D, [-15, -40, -88, -91, -408], ..., -1555
+   orbits never carrying a whole Gross point (|D| <= 30000): []
+   hull of 2576 distinct points: 4 vertices (certified), all pure; first D at each vertex: [-4, -15, -19, -24]
+   max |D| at a vertex: 24; e(D) exactly at the equilibrium: 26 D, [-167, -1655, -2648, -3032, -3203, -3347, -3587, -4328, -7023, -7027, -9336, -9403, -10007, -10047, -10383] ...
+   observed: |mu_D - mu_0| ~ |D|^-0.275 (least squares, |D| >= 50), RMS over dyadic windows ~ |D|^-0.242; displacement along psi([-12, -21]) ~ |D|^-0.314
+   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): 64: (12, 1.558, 1.879); 128: (17, 1.654, 3.232); 256: (37, 1.906, 3.040); 512: (76, 2.061, 4.964); 1024: (155, 2.145, 5.544); 2048: (298, 1.984, 3.560); 4096: (614, 1.804, 3.998); 8192: (1233, 1.966, 4.930); 16384: (2037, 1.990, 4.992)
+p = 73: h = 6, w = [1, 1, 1, 1, 1, 1], mirror [0, 1, 3, 2, 5, 4] (2 doubled, 4 orbits, hull dimension <= 3); 4500 inert fundamental D, |D| <= 30000; calibrated at 20 D
+   even newform orbits (a_p = +1), dimensions [1, 2]: sum = number of orbits - 1
+   curve [1, -1, 0, 4, -3]: root number +1, psi = [1, -1, -1, -1, 1, 1]; t_D = 0 at 695 D: [-39, -68, -88, -95, -120, -168, -299, -323, -408, -427, -451, -472, -532, -555, -564] ...
+      zero counts (X', #t_D = 0, #D) for |D| <= X': [(1875, 53, 278), (3750, 114, 560), (7500, 207, 1124), (15000, 370, 2249), (30000, 695, 4500)]; observed growth ~ X'^0.91
+   pure points (one orbit): orbit (0,) (w = 1): 2 D, [-7, -43]; orbit (1,) (w = 1): 2 D, [-11, -163]; orbit (2, 3) (w = 1): 5 D, [-20, -51, -115, -232, -708]; orbit (4, 5) (w = 1): 5 D, [-15, -40, -52, -372, -772]
+   orbits never carrying a whole Gross point (|D| <= 30000): []
+   hull of 2820 distinct points: 4 vertices (certified), all pure; first D at each vertex: [-7, -11, -15, -20]
+   max |D| at a vertex: 20; e(D) exactly at the equilibrium: 59 D, [-451, -472, -744, -1147, -1927, -2132, -2219, -2235, -2424, -2635, -3351, -3716, -4359, -4632, -4771] ...
+   observed: |mu_D - mu_0| ~ |D|^-0.273 (least squares, |D| >= 50), RMS over dyadic windows ~ |D|^-0.240; displacement along psi([4, -3]) ~ |D|^-0.296
+   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): 64: (12, 1.464, 1.891); 128: (17, 1.750, 3.262); 256: (36, 1.589, 2.624); 512: (76, 2.021, 3.043); 1024: (152, 1.918, 4.585); 2048: (302, 2.066, 3.757); 4096: (620, 1.867, 5.220); 8192: (1228, 1.896, 5.885); 16384: (2044, 1.854, 5.288)
+p = 89: h = 8, w = [3, 1, 1, 1, 1, 1, 1, 1], mirror [0, 1, 3, 2, 4, 5, 6, 7] (6 doubled, 7 orbits, hull dimension <= 6); 4503 inert fundamental D, |D| <= 30000; calibrated at 16 D
+   even newform orbits (a_p = +1), dimensions [1, 5]: sum = number of orbits - 1
+   curve [1, 1, 1, -1, 0]: root number -1, psi = [0, 0, 1, -1, 0, 0, 0, 0]; t_D = 0 for every D (odd mode)
+   curve [1, 1, 0, 4, 5]: root number +1, psi = [3, 1, -1, -1, -1, 1, 1, -1]; t_D = 0 at 555 D: [-24, -51, -95, -219, -260, -295, -328, -391, -408, -452, -527, -580, -660, -679, -760] ...
+      zero counts (X', #t_D = 0, #D) for |D| <= X': [(1875, 40, 276), (3750, 74, 557), (7500, 143, 1118), (15000, 278, 2244), (30000, 555, 4503)]; observed growth ~ X'^0.95
+   pure points (one orbit): orbit (0,) (w = 3): 1 D, [-3]; orbit (1,) (w = 1): 1 D, [-163]; orbit (2, 3) (w = 1): 3 D, [-52, -232, -1027]; orbit (4,) (w = 1): 1 D, [-19]; orbit (5,) (w = 1): 1 D, [-43]; orbit (7,) (w = 1): 2 D, [-7, -148]
+   orbits never carrying a whole Gross point (|D| <= 30000): [(6,)]
+   hull of 4183 distinct points: 15 vertices (certified), not all pure; first D at each vertex: [-3, -7, -15, -19, -43, -52, -163, -883, -1003, -1747, -1987, -2632, -3019, -4323, -6883]
+   max |D| at a vertex: 6883; e(D) exactly at the equilibrium: 4 D, [-1631, -17655, -21079, -28167]
+   observed: |mu_D - mu_0| ~ |D|^-0.258 (least squares, |D| >= 50), RMS over dyadic windows ~ |D|^-0.229; displacement along psi([4, 5]) ~ |D|^-0.290
+   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): 64: (9, 1.893, 1.975); 128: (19, 2.646, 3.321); 256: (35, 1.738, 2.857); 512: (74, 2.986, 4.366); 1024: (154, 2.953, 4.082); 2048: (307, 2.808, 4.224); 4096: (605, 2.820, 4.614); 8192: (1235, 2.714, 5.379); 16384: (2052, 2.824, 7.557)
+p = 109: h = 9, w = [1, 1, 1, 1, 1, 1, 1, 1, 1], mirror [0, 2, 1, 5, 4, 3, 8, 7, 6] (3 doubled, 6 orbits, hull dimension <= 5); 4518 inert fundamental D, |D| <= 30000; calibrated at 19 D
+   even newform orbits (a_p = +1), dimensions [1, 4]: sum = number of orbits - 1
+   curve [1, -1, 0, -8, -7]: root number +1, psi = [0, 0, 0, 1, -1, 1, 0, -1, 0]; t_D = 0 at 678 D: [-8, -51, -52, -59, -67, -123, -168, -212, -255, -259, -260, -287, -295, -403, -491] ...
+      zero counts (X', #t_D = 0, #D) for |D| <= X': [(1875, 54, 285), (3750, 94, 568), (7500, 190, 1119), (15000, 372, 2254), (30000, 678, 4518)]; observed growth ~ X'^0.93
+   pure points (one orbit): orbit (0,) (w = 1): 2 D, [-8, -67]; orbit (1, 2) (w = 1): 3 D, [-51, -403, -723]; orbit (3, 5) (w = 1): 3 D, [-24, -91, -148]; orbit (4,) (w = 1): 2 D, [-11, -163]; orbit (6, 8) (w = 1): 2 D, [-52, -123]; orbit (7,) (w = 1): 1 D, [-19]
+   orbits never carrying a whole Gross point (|D| <= 30000): []
+   hull of 4103 distinct points: 6 vertices (certified), all pure; first D at each vertex: [-8, -11, -19, -24, -51, -52]
+   max |D| at a vertex: 52; e(D) exactly at the equilibrium: 6 D, [-1687, -3688, -8152, -10523, -17512, -24787]
+   observed: |mu_D - mu_0| ~ |D|^-0.261 (least squares, |D| >= 50), RMS over dyadic windows ~ |D|^-0.243; displacement along psi([-8, -7]) ~ |D|^-0.301
+   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): 64: (13, 2.333, 2.697); 128: (20, 2.440, 3.369); 256: (31, 1.653, 2.794); 512: (76, 2.103, 3.357); 1024: (161, 2.185, 3.279); 2048: (305, 2.291, 4.311); 4096: (609, 2.148, 4.497); 8192: (1234, 2.202, 4.821); 16384: (2056, 2.182, 4.612)
+p = 113: h = 10, w = [3, 1, 1, 1, 1, 1, 1, 1, 1, 1], mirror [0, 1, 3, 2, 4, 6, 5, 7, 9, 8] (4 doubled, 7 orbits, hull dimension <= 6); 4517 inert fundamental D, |D| <= 30000; calibrated at 18 D
+   even newform orbits (a_p = +1), dimensions [1, 2, 3]: sum = number of orbits - 1
+   curve [1, 1, 1, 3, -4]: root number +1, psi = [3, -1, -1, -1, 1, 1, 1, 1, -1, -1]; t_D = 0 at 651 D: [-55, -68, -84, -123, -132, -136, -159, -168, -183, -203, -247, -255, -291, -292, -372] ...
+      zero counts (X', #t_D = 0, #D) for |D| <= X': [(1875, 53, 279), (3750, 99, 564), (7500, 168, 1127), (15000, 341, 2253), (30000, 651, 4517)]; observed growth ~ X'^0.90
+   pure points (one orbit): orbit (0,) (w = 3): 1 D, [-3]; orbit (1,) (w = 1): 1 D, [-43]; orbit (2, 3) (w = 1): 1 D, [-35]; orbit (4,) (w = 1): 1 D, [-19]; orbit (5, 6) (w = 1): 3 D, [-20, -187, -232]; orbit (7,) (w = 1): 1 D, [-67]; orbit (8, 9) (w = 1): 2 D, [-40, -148]
+   orbits never carrying a whole Gross point (|D| <= 30000): []
+   hull of 4224 distinct points: 7 vertices (certified), all pure; first D at each vertex: [-3, -19, -20, -35, -40, -43, -67]
+   max |D| at a vertex: 67; e(D) exactly at the equilibrium: 0 D, []
+   observed: |mu_D - mu_0| ~ |D|^-0.252 (least squares, |D| >= 50), RMS over dyadic windows ~ |D|^-0.224; displacement along psi([3, -4]) ~ |D|^-0.290
+   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): 64: (10, 2.016, 2.703); 128: (21, 2.044, 2.446); 256: (35, 1.647, 3.165); 512: (75, 2.361, 3.650); 1024: (155, 2.698, 4.074); 2048: (306, 2.342, 3.744); 4096: (613, 2.458, 4.450); 8192: (1236, 2.415, 5.094); 16384: (2054, 2.422, 5.193)
+p = 163: h = 14, w = [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], mirror [0, 1, 3, 2, 7, 6, 5, 4, 13, 12, 11, 10, 9, 8] (2 doubled, 8 orbits, hull dimension <= 7); 4528 inert fundamental D, |D| <= 30000; calibrated at 18 D
+   even newform orbits (a_p = +1), dimensions [7]: sum = number of orbits - 1
+   curve [0, 0, 1, -2, 1]: root number -1, psi = [0, 0, 1, -1, 0, 0, 0, 0, -1, -1, 0, 0, 1, 1]; t_D = 0 for every D (odd mode)
+   pure points (one orbit): orbit (0,) (w = 2): 1 D, [-4]; orbit (1,) (w = 1): 1 D, [-43]; orbit (2, 3) (w = 1): 2 D, [-51, -1555]; orbit (4, 7) (w = 1): 3 D, [-40, -115, -187]; orbit (5, 6) (w = 1): 2 D, [-35, -267]; orbit (8, 13) (w = 1): 2 D, [-91, -232]; orbit (9, 12) (w = 1): 3 D, [-24, -403, -955]; orbit (10, 11) (w = 1): 2 D, [-15, -88]
+   orbits never carrying a whole Gross point (|D| <= 30000): []
+   hull of 4391 distinct points: 8 vertices (certified), all pure; first D at each vertex: [-4, -15, -24, -35, -40, -43, -51, -91]
+   max |D| at a vertex: 91; e(D) exactly at the equilibrium: 0 D, []
+   observed: |mu_D - mu_0| ~ |D|^-0.259 (least squares, |D| >= 50), RMS over dyadic windows ~ |D|^-0.238; 
+   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): 64: (11, 1.846, 2.137); 128: (24, 1.984, 2.547); 256: (38, 2.054, 2.924); 512: (76, 2.236, 3.628); 1024: (151, 2.372, 4.098); 2048: (304, 2.416, 3.872); 4096: (623, 2.147, 3.398); 8192: (1232, 2.310, 4.002); 16384: (2058, 2.259, 4.684)
+p = 197: h = 17, w = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3], mirror [0, 2, 1, 6, 5, 4, 3, 12, 11, 10, 9, 8, 7, 13, 14, 15, 16] (5 doubled, 11 orbits, hull dimension <= 10); 4522 inert fundamental D, |D| <= 30000; calibrated at 17 D
+   even newform orbits (a_p = +1), dimensions [10]: sum = number of orbits - 1
+   curve [0, 0, 1, -5, 4]: root number -1, psi = [0, 0, 0, 1, -1, 1, -1, -1, -1, 1, -1, 1, 1, 0, 0, 0, 0]; t_D = 0 for every D (odd mode)
+   pure points (one orbit): orbit (0,) (w = 1): 1 D, [-8]; orbit (3, 6) (w = 1): 1 D, [-35]; orbit (4, 5) (w = 1): 1 D, [-20]; orbit (7, 12) (w = 1): 1 D, [-115]; orbit (8, 11) (w = 1): 1 D, [-52]; orbit (9, 10) (w = 1): 2 D, [-91, -235]; orbit (13,) (w = 1): 1 D, [-67]; orbit (15,) (w = 1): 1 D, [-11]; orbit (16,) (w = 3): 1 D, [-3]
+   orbits never carrying a whole Gross point (|D| <= 30000): [(1, 2), (14,)]
+   hull of 4485 distinct points: 34 vertices (certified), not all pure; first D at each vertex: [-3, -8, -11, -20, -35, -52, -67, -84, -91, -115, -123, -179, -232, -283, -292, -307, -408, -467, -483, -547, -571, -731, -955, -1195, -1227, -1563, -2347, -2563, -4587, -6307, -9683, -10843, -12467, -27883]
+   max |D| at a vertex: 27883; e(D) exactly at the equilibrium: 0 D, []
+   observed: |mu_D - mu_0| ~ |D|^-0.255 (least squares, |D| >= 50), RMS over dyadic windows ~ |D|^-0.231; 
+   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): 64: (14, 2.345, 2.772); 128: (19, 2.371, 2.594); 256: (42, 2.007, 2.518); 512: (74, 2.606, 3.757); 1024: (153, 2.711, 3.490); 2048: (307, 2.646, 4.292); 4096: (615, 2.725, 3.537); 8192: (1244, 2.603, 4.022); 16384: (2046, 2.673, 4.300)
+SUMMARY (p, h, sigma-orbits, #D, #hull vertices; fitted exponents of the distance: pointwise, windowed RMS):
+    (11, 2, 2, 4178, 2) -0.304 -0.287
+    (17, 2, 2, 4305, 2) -0.304 -0.236
+    (19, 2, 2, 4338, 2) -0.317 -0.271
+    (43, 4, 3, 4455, 3) -0.285 -0.246
+    (53, 5, 4, 4472, 4) -0.271 -0.255
+    (61, 5, 4, 4480, 4) -0.277 -0.223
+    (67, 6, 4, 4491, 4) -0.275 -0.242
+    (73, 6, 4, 4500, 4) -0.273 -0.240
+    (89, 8, 7, 4503, 15) -0.258 -0.229
+    (109, 9, 6, 4518, 6) -0.261 -0.243
+    (113, 10, 7, 4517, 7) -0.252 -0.224
+    (163, 14, 8, 4528, 8) -0.259 -0.238
+    (197, 17, 11, 4522, 34) -0.255 -0.231
+ALL GROSS-POINT CHECKS PASSED
