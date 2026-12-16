@@ -10289,3 +10289,29 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Strong BSD for the eight. Each has `#Ш_an = 1` to 38 digits (`docs/RANK-TWO.md` §2.1). This needs the
     regulator of the two generators against `L″(1)/2`, with a saturation proof at every prime up to the index bound.
   - Rank three (5077a1, B1).
+
+### 1.323 Rank three from Heegner points, and the rule `ord = [N split] + 2·[t_D = 0]` for twist families (16 Dec 2026)
+
+- **Status.** Numerical, asserted (`docs/RANK-THREE.md`; `scripts/numerics/rank_three/heegner_rank_three.gp`). The
+  Lean route is §4 of that document. It needs the Gross–Zagier formula, which is not in the corpus (V9).
+- **Statement.**
+  1. In the twist families of 11a1, 17a1, 19a1, 37b1, 67a1 and 109a1, at 843 Heegner discriminants, `E^D` has
+     analytic rank 3 exactly when the Heegner point `y_D = Σ φ(τ_Q)` is torsion. Otherwise the rank is 1.
+  2. There are four rank-three twists: `37b1 ⊗ χ₋₁₃₉` (conductor 714877), `11a1 ⊗ χ₋₈₂₄`, `11a1 ⊗ χ₋₁₀₀₇` and
+     `17a1 ⊗ χ₋₁₁₃₁`. Each has `ellrank = [3, 3]` and `#Ш_an = 1`.
+  3. 5077a1: `y_D = 0` at all 38 Heegner `D ≥ −250`, and `L(E^{−7}, 1) ≠ 0`.
+  4. Together with 1.315 and 1.322, for `f` of prime level, sign `+1` and `L(f, 1) ≠ 0`:
+     `ord L(f ⊗ χ_D, 1) = [N splits in ℚ(√D)] + 2·[t_D = 0]`. Here `t_D` is Gross's quaternion sum `c_D` when `N` is
+     inert, and `y_D` modulo torsion when `N` splits.
+- **Interactions.**
+  - 1.315 and 1.322 (the definite side).
+  - 1.296 (rank-one certificates).
+  - The Heegner systems of 11a1, 17a1 and 19a1, and T011 at 37b1.
+  - `docs/V9-REPORT.md` (the indefinite side needs Gross–Zagier).
+- **Links to classical results.** Waldspurger, Kohnen–Zagier and Gross 1987 on the definite side; Gross–Zagier 1986
+  and Gross–Kohnen–Zagier 1987 on the indefinite side; both in one harmonic Maass form of weight 1/2 by Bruinier–Ono
+  (Ann. of Math. 172 (2010)); Buhler–Gross–Zagier 1985 for 5077a1.
+- **Open.**
+  - The Gross–Zagier formula in Lean (T001, T002, and Néron local heights).
+  - The rank-three rule as a Lean theorem with `y_D` torsion as a certificate field.
+  - Rank 4, which needs `L″ = 0` where `c_D = 0` (C3).
