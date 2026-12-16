@@ -560,6 +560,205 @@ open {ns}
     return "".join(F), summary
 
 
+def is_prime(n):
+    return n > 1 and all(n % k for k in range(2, int(n ** 0.5) + 1))
+
+
+def euler_chi(q, n):
+    r = n % q
+    if r == 0:
+        return 0
+    return 1 if pow(r, q // 2, q) == 1 else -1
+
+
+def rk_int(chi, m):
+    return sum(chi(d) for d in range(1, m + 1) if m % d == 0)
+
+
+def prime_ds(p, qmax):
+    """The q = 3 mod 4 primes 7 <= q <= qmax with chi_{-q}(p) = -1."""
+    return [q for q in range(7, qmax + 1) if is_prime(q) and q % 4 == 3 and q != p and euler_chi(q, p) == -1]
+
+
+def prime_module(Lv, qmax):
+    p, h, c = Lv["p"], Lv["h"], Lv["c"]
+    ns, cusp, nf, coe, chi = NEWFORM[p]
+    psi, w = Lv["psi"], Lv["w"]
+    pp = sum(w[i] * psi[i] ** 2 for i in range(h))
+    St = sturmN(p)
+    Tab = lambda i, j: Lv["sh"][(min(i, j), max(i, j))]
+    blocks, summary = [], []
+    for q in prime_ds(p, qmax):
+        D = -q
+        ch = lambda d, q=q: euler_chi(q, d)
+        Bq = Fr(sum(ch(a) * a for a in range(q)), q)
+        T = -Bq / 2
+        boxes = [tern_count(Lv["S"][i], q) for i in range(h)]
+        e = [cnt for _, cnt in boxes]
+        cD = [Fr(e[i], 2 * w[i]) for i in range(h)]
+        for m in range(St):
+            lhs = sum(cD[i] * cD[j] * Tab(i, j)[m] for i in range(h) for j in range(h)) / 2
+            if m == 0:
+                rhs = 2 * T ** 2
+            else:
+                inter = 0
+                for n1 in range(1, m * q):
+                    if (m * q - n1) % p:
+                        continue
+                    n2 = (m * q - n1) // p
+                    inter += (1 + (1 if n1 % q == 0 else 0)) * rk_int(ch, n1) * rk_int(ch, n2)
+                rhs = 2 * T * rk_int(ch, m) + (2 * T * rk_int(ch, m // p) if m % p == 0 else 0) + inter
+            assert lhs == rhs, (p, D, m, lhs, rhs)
+        Ssum = sum(psi[i] * e[i] for i in range(h))
+        summary.append((D, e, Ssum, Fr(Ssum ** 2, pp), T))
+        tag = f"m{q}"
+        ev = ", ".join(str(x) for x in e)
+        TL = f"{T.numerator}" if T.denominator == 1 else f"{T.numerator} / {T.denominator}"
+        BL = f"{Bq.numerator}" if Bq.denominator == 1 else f"{Bq.numerator} / {Bq.denominator}"
+        B = [f"""
+/-! ### `D = {D}` -/
+
+instance instNeZero_{tag} : NeZero ({D} : ℤ).natAbs := ⟨by decide⟩
+
+theorem hDq_{tag} : ({D} : ℤ) = -(({q} : ℕ) : ℤ) := by norm_num
+
+theorem isPrimeDiscr_{tag} : TauCeti.Multiquadratic.IsPrimeDiscriminant ({D}) :=
+  isPrimeDiscriminant_neg_prime (q := {q}) (by norm_num) (by norm_num) hDq_{tag}
+
+theorem fund_{tag} : Int.IsFundamentalDiscr ({D}) := isPrimeDiscr_{tag}.isFundamentalDiscr
+
+theorem chiNat_{tag} (n : ℕ) : chiD fund_{tag} ((n : ℕ) : ZMod ({D} : ℤ).natAbs) = (eulerChi {q} n : ℂ) :=
+  chiD_natCast_of_neg_prime (q := {q}) (by norm_num) (by norm_num) hDq_{tag} fund_{tag} n
+
+/-- `χ_{{{D}}}({p}) = −1`. -/
+theorem chi{p}_{tag} : chiD fund_{tag} (({p} : ℕ) : ZMod ({D} : ℤ).natAbs) = -1 := by
+  rw [chiNat_{tag}, show eulerChi {q} {p} = -1 by decide]
+  push_cast
+  rfl
+
+/-- `T = −B_{{1,χ}}/2 = {TL}` (`B_{{1,χ}} = {BL}`). -/
+theorem T_{tag} : thetaKConstTerm fund_{tag} = (({TL} : ℚ) : ℂ) := by
+  rw [thetaKConstTerm, generalizedBernoulli_one_eq_sum (by norm_num) fund_{tag} chiNat_{tag}]
+  have hB : ((∑ a ∈ Finset.range ({D} : ℤ).natAbs, (eulerChi {q} a : ℚ) * a) /
+      ({D} : ℤ).natAbs : ℚ) = {BL} := by
+    decide +kernel
+  rw [hB]
+  push_cast
+  ring
+"""]
+        for i, (bs, cnt) in enumerate(boxes):
+            B.append(f"""
+/-- `e_{i}({D}) = {cnt}`: the box `|y| ≤ ({bs[0]}, {bs[1]}, {bs[2]})`. -/
+theorem emb{p}_{tag}_{i} : (ternSet (S{p} {i}) {q}).ncard = {cnt} := by
+  rw [ncard_ternSet_eq (S{p} {i}) {q} {bs[0]} {bs[1]} {bs[2]} (tf_box (S{p} {i}) {q} {bs[0]} {bs[1]} {bs[2]}
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+""")
+        B.append(f"""
+/-- **The embedding numbers at `D = {D}`**: `e({D}) = ({ev})`. -/
+theorem emb{p}_{tag} : emb{p} ({D}) = ![{ev}] := by
+  funext i
+  fin_cases i
+""" + "\n".join(f"  · rw [emb{p}, neg_neg]; exact emb{p}_{tag}_{i}" for i in range(h)) + f"""
+
+/-- The height form of `c_{{{D}}}` below Sturm's bound is Gross's trace (`PrimeDCheck`). -/
+theorem primeD{p}_{tag} :
+    PrimeDCheck shAll{p} (grossPoint w{p} ![{ev}]) ({TL}) (eulerChi {q}) {p} ({D} : ℤ).natAbs
+      (primeOfPrimeDiscr ({D})) (sturmN {p}) := by
+  decide +kernel
+
+/-- **Gross's Prop. 6.4 at level {p} for `D = {D}`.** -/
+theorem prop64_{p}_{tag} :
+    GrossProp64 {p} latAll{p} fund_{tag} (grossPoint w{p} (emb{p} ({D}))) := by
+  rw [emb{p}_{tag}]
+  exact grossProp64_of_primeDCheck (by norm_num) (by norm_num) fund_{tag} isPrimeDiscr_{tag} chi{p}_{tag}
+    T_{tag} (rK_of_neg_prime (q := {q}) (by norm_num) (by norm_num) hDq_{tag} fund_{tag}) latAll{p}
+    shAll{p} (fun i j _ hm ↦ rep_latAll{p} i j hm) (by decide) _ primeD{p}_{tag}
+
+/-- **Gross's formula at level {p} for `D = {D}`**, unconditionally:
+`√{q} · L(f, 1) · L(f ⊗ χ_{{{D}}}, 1) = 2π² ⟨f, f⟩ · ({Ssum})² / {pp}`. -/
+theorem gross_formula_{p}_{tag} :
+    (Real.sqrt (({D} : ℤ).natAbs : ℝ) : ℂ) * ModularForm.L two_pos {cusp} 1 *
+        ModularForm.L two_pos (twistChiD {p} fund_{tag} {cusp}) 1 =
+      2 * (Real.pi : ℂ) ^ 2 * peterssonInnerCosetsMF {cusp} (CuspForm.toModularFormₗ {cusp}) *
+        ((({Ssum} : ℚ) ^ 2 / {pp} : ℚ) : ℂ) := by
+  have h := gross_formula_{p} (D := {D}) (by norm_num) fund_{tag} chi{p}_{tag} prop64_{p}_{tag}
+  have hs : (∑ i, (psi{p}_{c} i : ℚ) * ((emb{p} ({D}) i : ℕ) : ℚ)) = {Ssum} := by
+    rw [emb{p}_{tag}]
+    decide +kernel
+  rw [hs] at h
+  exact h
+""")
+        if Ssum != 0:
+            B.append(f"""
+/-- **`L(f, 1) ≠ 0` and `L(f ⊗ χ_{{{D}}}, 1) ≠ 0`**: `Σ_i ψ_i e_i({D}) = {Ssum} ≠ 0`. -/
+theorem central_values_ne_zero_{p}_{tag} :
+    ModularForm.L two_pos {cusp} 1 ≠ 0 ∧
+      ModularForm.L two_pos (twistChiD {p} fund_{tag} {cusp}) 1 ≠ 0 :=
+  central_values_ne_zero (ne_zero_of_heckeSeq isWeightTwoHeckeSeq{p}) (by norm_num)
+    gross_formula_{p}_{tag}
+""")
+        else:
+            B.append(f"""
+/-- **`L(f, 1) · L(f ⊗ χ_{{{D}}}, 1) = 0`**: `Σ_i ψ_i e_i({D}) = 0`. -/
+theorem central_values_mul_eq_zero_{p}_{tag} :
+    ModularForm.L two_pos {cusp} 1 * ModularForm.L two_pos (twistChiD {p} fund_{tag} {cusp}) 1 = 0 := by
+  have h := gross_formula_{p}_{tag}
+  have h2 : (Real.sqrt (({D} : ℤ).natAbs : ℝ) : ℂ) ≠ 0 := by
+    rw [Complex.ofReal_ne_zero]
+    exact Real.sqrt_ne_zero'.mpr (by norm_num)
+  have h0 : (Real.sqrt (({D} : ℤ).natAbs : ℝ) : ℂ) * (ModularForm.L two_pos {cusp} 1 *
+      ModularForm.L two_pos (twistChiD {p} fund_{tag} {cusp}) 1) = 0 := by
+    rw [← mul_assoc, h]
+    push_cast
+    ring
+  exact (mul_eq_zero.mp h0).resolve_left h2
+""")
+        blocks.append("".join(B))
+    nz = [D for D, e, S, r, T in summary if S != 0]
+    for D, e, S, r, T in summary:
+        if S == 0 and nz:
+            q, q0 = -D, -nz[0]
+            blocks.append(f"""
+/-- **`L(f ⊗ χ_{{{D}}}, 1) = 0`**: `L(f, 1) ≠ 0` (`D = {nz[0]}`) and `L(f, 1) L(f ⊗ χ_{{{D}}}, 1) = 0`. -/
+theorem twist_central_value_eq_zero_{p}_m{q} :
+    ModularForm.L two_pos (twistChiD {p} fund_m{q} {cusp}) 1 = 0 :=
+  (mul_eq_zero.mp central_values_mul_eq_zero_{p}_m{q}).resolve_left
+    (central_values_ne_zero_{p}_m{q0}).1
+""")
+    if not blocks:
+        return None, summary
+    body = "\n".join(f"* `D = {D}` (`T = h/w = {T}`): `e = ({', '.join(map(str, e))})`, `Σ ψ_i e_i = {S}`, so "
+                     f"`√{abs(D)} L(f,1) L(f ⊗ χ_{{{D}}},1) = 2π²⟨f,f⟩·{r}`."
+                     for D, e, S, r, T in summary)
+    F = [header(p, f"Gross's formula at level {p} for prime discriminants, unconditionally",
+                f"""For the prime discriminants `D = −q` below (`q ≡ 3 (mod 4)`, `χ_D({p}) = −1`), Gross's
+Proposition 6.4 for the Gross point `c_D` is one kernel check below Sturm's bound `{St}`
+(`GrossPrime.PrimeD`): the trace's interior sum is genus theory with one prime, `χ_D` is Euler's
+criterion, and `T = −B_{{1,χ}}/2` is a finite sum.
+
+{body}
+
+Classical links (recalled): B. Gross (1987), Prop. 6.4 and Prop. 11.2; M. Eichler (1955);
+J. Sturm (1987). No novelty is claimed.
+""", [f"TauTrack.GrossPrime.Q{p}Gross", "TauTrack.GrossPrime.PrimeD"])]
+    F.append(f"""
+open Complex ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
+open HeckeRing.GL2
+open scoped MatrixGroups ComplexConjugate
+
+namespace TauTrack.GrossPrime.Q{p}
+
+open TauTrack.Siegel.LatticeCholesky TauTrack.TernarySplit.ThetaBrandt TauTrack.TernarySplit.Q{p}
+open TauTrack.GrossZagier TauTrack.GrossZagier.RankinSelbergOne TauTrack.GrossZagier.GrossTraceLocal
+open TauTrack.S75.TwistFricke (chiD)
+open {ns}
+""")
+    F.extend(blocks)
+    F.append(f"\nend TauTrack.GrossPrime.Q{p}\n")
+    return "".join(F), summary
+
+
 def main():
     args = sys.argv[1:]
     p = int(args[0])
@@ -595,6 +794,13 @@ def main():
             open(os.path.join(out, f"Q{p}GrossSmall.lean"), "w").write(txt)
         for D, e, S, r in summary:
             say(f"{p}: D = {D}, e = {e}, sum psi e = {S}, ratio {r}")
+        qmax = int(opt.get("--qmax", 0))
+        if qmax:
+            txt, summary = prime_module(Lv, qmax)
+            if txt:
+                open(os.path.join(out, f"Q{p}GrossPrimeD.lean"), "w").write(txt)
+            for D, e, S, r, T in summary:
+                say(f"{p}: D = {D}, T = {T}, e = {e}, sum psi e = {S}, ratio {r}")
     say("wrote", parts, f"Q{p}Hecke", f"Q{p}Gross" if p in NEWFORM else "")
 
 
