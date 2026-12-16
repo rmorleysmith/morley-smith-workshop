@@ -162,4 +162,71 @@ theorem tcert_etaSym {M N : ℕ} [NeZero N] {lp lpN : List ℤ}
         (mulT (M + 1) (powT (M + 1) lp 12) (powT (M + 1) lpN 12))) :=
   ((hp.pow 12).mul (hpN.pow 12)).X_pow_mul
 
+/-- **`heckeProdTwoZ A = heckeProdPrimeZ 2 A`**: unifies `tcert_heckeProd2` with
+`FrickeDualMF.heckeProdPrime` at `ℓ = 2`. -/
+theorem heckeProdTwoZ_eq (A : ℤ⟦X⟧) :
+    heckeProdTwoZ A = TauTrack.PrimeLevel.heckeProdPrimeZ 2 A := by
+  simp only [heckeProdTwoZ, TauTrack.PrimeLevel.heckeProdPrimeZ]
+  congr 1
+  rw [Matrix.det_fin_two]
+  simp only [TauTrack.PrimeLevel.twistedCirculant, Fin.val_zero, Fin.val_one, le_refl, ↓reduceDIte,
+    Nat.zero_le, show ¬ (1 : ℕ) ≤ 0 by decide]
+  have h0 : evenPart A = TauTrack.PrimeLevel.slicePart 2 ⟨0, by decide⟩ A := by
+    ext n; simp [evenPart, TauTrack.PrimeLevel.coeff_slicePart]
+  have h1 : oddPart A = TauTrack.PrimeLevel.slicePart 2 ⟨1, by decide⟩ A := by
+    ext n; simp [oddPart, TauTrack.PrimeLevel.coeff_slicePart]
+  rw [h0, h1]
+  ring
+
+/-- Weight cast on `FrickeDualMF N k` (`mcast h F` has `.form = ModularForm.mcast _ F.form`
+and `.dual = ModularForm.mcast _ F.dual` definitionally). -/
+noncomputable def _root_.TauTrack.HeegnerDenom.WeightTwelve.FrickeDualMF.mcast
+    {N k₁ k₂ : ℕ} [NeZero N] (h : k₁ = k₂)
+    (F : FrickeDualMF N k₁) : FrickeDualMF N k₂ where
+  form := ModularForm.mcast (congrArg Nat.cast h) F.form
+  dual := ModularForm.mcast (congrArg Nat.cast h) F.dual
+  mer := F.mer
+  qRat := F.qRat
+  merDual := F.merDual
+  qRatDual := F.qRatDual
+  fricke_eq τ := by
+    subst h
+    exact F.fricke_eq τ
+
+private noncomputable def quatThetaZ' {N : ℕ} (c : TauTrack.Siegel.EvenQuatGram N) : ℤ⟦X⟧ :=
+  PowerSeries.mk fun m ↦ (c.lattice.representationNumber (2 * m) : ℤ)
+
+private theorem map_quatThetaZ' {N : ℕ} [NeZero N] (c : TauTrack.Siegel.EvenQuatGram N) :
+    PowerSeries.map (Int.castRingHom ℂ) (quatThetaZ' c) =
+      UpperHalfPlane.qExpansion 1 c.thetaForm := by
+  ext m
+  rw [PowerSeries.coeff_map, quatThetaZ', PowerSeries.coeff_mk, c.qExpansion_thetaForm_coeff]
+  simp
+
+/-- `FrickeDualMF N 2` for an `EvenQuatGram N` whose Fricke dual is explicitly isometric to `g'`
+via unimodular `U` (`Uᵀ * g'.G * U = g.A`), giving `.dual = (−N) • g'.thetaForm` definitionally! -/
+noncomputable def _root_.TauTrack.HeegnerDenom.WeightTwelve.FrickeDualMF.ofThetaIsom
+    {N : ℕ} [NeZero N]
+    (g g' : TauTrack.Siegel.EvenQuatGram N)
+    (U : Matrix (Fin 4) (Fin 4) ℤ)
+    (hdet : U.det = 1 ∨ U.det = -1)
+    (hG : U.transpose * g'.G * U = g.A) : FrickeDualMF N 2 :=
+  FrickeDualMF.ofIntQExp g.thetaForm (((-(N : ℚ) : ℚ) : ℂ) • g'.thetaForm)
+    (quatThetaZ' g) (C (-(N : ℤ)) * quatThetaZ' g')
+    (map_quatThetaZ' g)
+    (by
+      have ha := ModularFormClass.analyticAt_cuspFunction_zero g'.thetaForm one_pos
+        (TauCeti.one_mem_strictPeriods_Gamma0_map N)
+      rw [map_mul, map_C, map_quatThetaZ' g']
+      change _ = UpperHalfPlane.qExpansion 1 (((-(N : ℚ) : ℚ) : ℂ) • ⇑g'.thetaForm)
+      rw [UpperHalfPlane.qExpansion_smul ha]
+      simp [PowerSeries.smul_eq_C_mul])
+    (fun τ ↦ by
+      have hdual : g'.thetaForm = g.dual.thetaForm :=
+        g'.thetaForm_eq_of_isometry g.dual U hdet hG
+      change g.thetaForm (TauTrack.HeegnerBridge.fricke N τ) =
+        (τ : ℂ) ^ 2 * (((-(N : ℚ) : ℚ) : ℂ) * g'.thetaForm τ)
+      rw [g.thetaForm_fricke τ, hdual]
+      push_cast; ring)
+
 end TauTrack.PrimeLevel.PolyTruncExtraBridge

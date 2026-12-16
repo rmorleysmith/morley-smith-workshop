@@ -327,4 +327,154 @@ theorem minimalRealPeriod_le_of_shift_bounds_pos (W : WeierstrassCurve ℚ) [W.I
       linarith)
   linarith
 
+/-! ## Piecewise-box real-period lower bound (handles near-double-root curves such as `659a1`) -/
+
+private theorem cubic_le_max_endpoints {g₂ g₃ a b X : ℝ}
+    (ha0 : 0 ≤ a) (haX : a ≤ X) (hXb : X ≤ b) :
+    4 * X ^ 3 - g₂ * X - g₃ ≤ max (4 * a ^ 3 - g₂ * a - g₃) (4 * b ^ 3 - g₂ * b - g₃) := by
+  rcases eq_or_lt_of_le (haX.trans hXb) with rfl | hab
+  · have hXa : X = a := le_antisymm hXb haX
+    rw [hXa]; exact le_max_left _ _
+  · set m := max (4 * a ^ 3 - g₂ * a - g₃) (4 * b ^ 3 - g₂ * b - g₃)
+    have hma : 4 * a ^ 3 - g₂ * a - g₃ ≤ m := le_max_left _ _
+    have hmb : 4 * b ^ 3 - g₂ * b - g₃ ≤ m := le_max_right _ _
+    have hba : 0 < b - a := sub_pos.mpr hab
+    have hconv : (b - a) * (4 * X ^ 3 - g₂ * X - g₃) ≤
+        (b - X) * (4 * a ^ 3 - g₂ * a - g₃) + (X - a) * (4 * b ^ 3 - g₂ * b - g₃) := by
+      have hid : ((b - X) * (4 * a ^ 3 - g₂ * a - g₃) + (X - a) * (4 * b ^ 3 - g₂ * b - g₃)) -
+          (b - a) * (4 * X ^ 3 - g₂ * X - g₃) =
+          4 * (b - a) * (b - X) * (X - a) * (X + a + b) := by ring
+      have hnn : 0 ≤ 4 * (b - a) * (b - X) * (X - a) * (X + a + b) := by
+        have h1 : 0 ≤ b - X := sub_nonneg.mpr hXb
+        have h2 : 0 ≤ X - a := sub_nonneg.mpr haX
+        have h3 : 0 ≤ X + a + b := by linarith
+        positivity
+      linarith
+    have hsec : (b - X) * (4 * a ^ 3 - g₂ * a - g₃) + (X - a) * (4 * b ^ 3 - g₂ * b - g₃) ≤
+        (b - a) * m := by
+      have h1 : 0 ≤ b - X := sub_nonneg.mpr hXb
+      have h2 : 0 ≤ X - a := sub_nonneg.mpr haX
+      nlinarith
+    nlinarith
+
+private theorem lintegral_Ioi_ge_of_boxes {g₂ g₃ : ℝ} :
+    ∀ (boxes : List (ℝ × ℝ × ℝ)) (e : ℝ),
+      (∀ t ∈ boxes, 0 ≤ t.1 ∧ e ≤ t.1 ∧ t.1 < t.2.1 ∧ 0 ≤ t.2.2 ∧
+        t.2.2 ^ 2 * max (4 * t.1 ^ 3 - g₂ * t.1 - g₃) (4 * t.2.1 ^ 3 - g₂ * t.2.1 - g₃) ≤
+          4 * (t.2.1 - t.1) ^ 2) →
+      boxes.Pairwise (fun t₁ t₂ ↦ t₁.2.1 ≤ t₂.1) →
+      (∀ X : ℝ, e < X → 0 < 4 * X ^ 3 - g₂ * X - g₃) →
+      ENNReal.ofReal ((boxes.map (fun t ↦ t.2.2)).sum / 2) ≤
+        ∫⁻ X in Ioi e, ENNReal.ofReal (√(4 * X ^ 3 - g₂ * X - g₃))⁻¹ := by
+  intro boxes
+  induction boxes with
+  | nil =>
+    intro e _ _ _
+    simp
+  | cons hd tl ih =>
+    intro e hall hpair hpos
+    rcases hd with ⟨a, b, r⟩
+    have hhd := hall (a, b, r) (by simp)
+    have htl_all : ∀ t ∈ tl, 0 ≤ t.1 ∧ b ≤ t.1 ∧ t.1 < t.2.1 ∧ 0 ≤ t.2.2 ∧
+        t.2.2 ^ 2 * max (4 * t.1 ^ 3 - g₂ * t.1 - g₃) (4 * t.2.1 ^ 3 - g₂ * t.2.1 - g₃) ≤
+          4 * (t.2.1 - t.1) ^ 2 := by
+      intro t ht
+      have h1 := hall t (List.mem_cons_of_mem _ ht)
+      have hle : b ≤ t.1 := (List.pairwise_cons.mp hpair).1 t ht
+      exact ⟨h1.1, hle, h1.2.2⟩
+    have htl_pair : tl.Pairwise (fun t₁ t₂ ↦ t₁.2.1 ≤ t₂.1) := (List.pairwise_cons.mp hpair).2
+    have hdisj : Disjoint (Ioo a b) (Ioi b) :=
+      Set.disjoint_left.mpr fun x hx1 hx2 ↦ by
+        rw [mem_Ioo] at hx1; rw [mem_Ioi] at hx2; linarith
+    have hsub : Ioo a b ∪ Ioi b ⊆ Ioi e :=
+      Set.union_subset (fun x hx ↦ lt_of_le_of_lt hhd.2.1 hx.1)
+        (fun x hx ↦ lt_of_le_of_lt (hhd.2.1.trans hhd.2.2.1.le) hx)
+    have hbox : ENNReal.ofReal (r / 2) ≤
+        ∫⁻ X in Ioo a b, ENNReal.ofReal (√(4 * X ^ 3 - g₂ * X - g₃))⁻¹ := by
+      set M := max (4 * a ^ 3 - g₂ * a - g₃) (4 * b ^ 3 - g₂ * b - g₃)
+      have hMpos : 0 < M :=
+        lt_of_lt_of_le (hpos b (lt_of_le_of_lt hhd.2.1 hhd.2.2.1)) (le_max_right _ _)
+      have hsqM : 0 < √M := Real.sqrt_pos.mpr hMpos
+      have hba : 0 < b - a := sub_pos.mpr hhd.2.2.1
+      have hr_le : r / 2 ≤ (b - a) / √M := by
+        rw [div_le_div_iff₀ (by norm_num) hsqM]
+        have h1 : (r * √M) ^ 2 ≤ (2 * (b - a)) ^ 2 := by
+          rw [mul_pow, Real.sq_sqrt hMpos.le]
+          linarith [hhd.2.2.2.2]
+        nlinarith [mul_nonneg hhd.2.2.2.1 hsqM.le]
+      have hconst : ∫⁻ _ in Ioo a b, ENNReal.ofReal (√M)⁻¹ = ENNReal.ofReal ((b - a) / √M) := by
+        rw [setLIntegral_const, Real.volume_Ioo, ← ENNReal.ofReal_mul (inv_nonneg.mpr hsqM.le),
+          inv_mul_eq_div]
+      calc ENNReal.ofReal (r / 2)
+          ≤ ENNReal.ofReal ((b - a) / √M) := ENNReal.ofReal_le_ofReal hr_le
+        _ = ∫⁻ _ in Ioo a b, ENNReal.ofReal (√M)⁻¹ := hconst.symm
+        _ ≤ ∫⁻ X in Ioo a b, ENNReal.ofReal (√(4 * X ^ 3 - g₂ * X - g₃))⁻¹ := by
+            refine setLIntegral_mono' measurableSet_Ioo fun X hX ↦ ENNReal.ofReal_le_ofReal ?_
+            exact inv_anti₀ (Real.sqrt_pos.mpr (hpos X (lt_of_le_of_lt hhd.2.1 hX.1)))
+              (Real.sqrt_le_sqrt (cubic_le_max_endpoints hhd.1 hX.1.le hX.2.le))
+    have htail : ENNReal.ofReal ((tl.map (fun t ↦ t.2.2)).sum / 2) ≤
+        ∫⁻ X in Ioi b, ENNReal.ofReal (√(4 * X ^ 3 - g₂ * X - g₃))⁻¹ :=
+      ih b htl_all htl_pair fun X hX ↦ hpos X (lt_of_le_of_lt (hhd.2.1.trans hhd.2.2.1.le) hX)
+    have htl_nn : 0 ≤ (tl.map (fun t ↦ t.2.2)).sum / 2 := by
+      have hs : 0 ≤ (tl.map (fun t ↦ t.2.2)).sum :=
+        List.sum_nonneg fun x hx ↦ by
+          obtain ⟨t, ht, rfl⟩ := List.mem_map.mp hx
+          exact (htl_all t ht).2.2.2.1
+      linarith
+    calc ENNReal.ofReal ((((a, b, r) :: tl).map (fun t ↦ t.2.2)).sum / 2)
+        = ENNReal.ofReal (r / 2 + (tl.map (fun t ↦ t.2.2)).sum / 2) := by
+            simp only [List.map_cons, List.sum_cons, add_div]
+      _ = ENNReal.ofReal (r / 2) + ENNReal.ofReal ((tl.map (fun t ↦ t.2.2)).sum / 2) :=
+            ENNReal.ofReal_add (by linarith [hhd.2.2.2.1]) htl_nn
+      _ ≤ (∫⁻ X in Ioo a b, ENNReal.ofReal (√(4 * X ^ 3 - g₂ * X - g₃))⁻¹) +
+          (∫⁻ X in Ioi b, ENNReal.ofReal (√(4 * X ^ 3 - g₂ * X - g₃))⁻¹) :=
+            add_le_add hbox htail
+      _ = ∫⁻ X in Ioo a b ∪ Ioi b, ENNReal.ofReal (√(4 * X ^ 3 - g₂ * X - g₃))⁻¹ :=
+            (lintegral_union measurableSet_Ioi hdisj).symm
+      _ ≤ ∫⁻ X in Ioi e, ENNReal.ofReal (√(4 * X ^ 3 - g₂ * X - g₃))⁻¹ :=
+            lintegral_mono_set hsub
+
+/-- **Piecewise-box real-period lower bound (`Δ < 0`, `Ω = ω`)**:
+for any sorted list of nonnegative boxes `(a, b, r)` above the root `e` (certified by
+`∀ X, e_hi ≤ X → 0 < C(X)`) with `r² · max(C(a), C(b)) ≤ 4(b − a)²`, proves
+`B ≤ W.minimalRealPeriod` with zero `Real.sqrt` obligations! -/
+theorem minimalRealPeriod_ge_of_boxes_neg (W : WeierstrassCurve ℚ) [W.IsElliptic]
+    (hmin : W.IsGlobalMinimal ℤ) (hΔ : W.Δ < 0)
+    {g₂ g₃ : ℝ} (hg₂ : (periodPair W).g₂ = (g₂ : ℂ)) (hg₃ : (periodPair W).g₃ = (g₃ : ℂ))
+    {e_hi B : ℝ} (boxes : List (ℝ × ℝ × ℝ))
+    (he_hi : ∀ X : ℝ, e_hi ≤ X → 0 < 4 * X ^ 3 - g₂ * X - g₃)
+    (hall : ∀ t ∈ boxes, 0 ≤ t.1 ∧ e_hi ≤ t.1 ∧ t.1 < t.2.1 ∧ 0 ≤ t.2.2 ∧
+      t.2.2 ^ 2 * max (4 * t.1 ^ 3 - g₂ * t.1 - g₃) (4 * t.2.1 ^ 3 - g₂ * t.2.1 - g₃) ≤
+        4 * (t.2.1 - t.1) ^ 2)
+    (hpair : boxes.Pairwise (fun t₁ t₂ ↦ t₁.2.1 ≤ t₂.1))
+    (hB : B ≤ (boxes.map (fun t ↦ t.2.2)).sum) :
+    B ≤ W.minimalRealPeriod := by
+  set ω : ℝ := (exists_isRealPeriod_periodLattice W).choose
+  have hω : S51.IsRealPeriod (W.baseChange ℂ).periodLattice.toAddSubgroup ω :=
+    (exists_isRealPeriod_periodLattice W).choose_spec
+  have hmin_eq : W.minimalRealPeriod = ω := by
+    rw [hmin.minimalRealPeriod_eq]
+    exact realPeriod_baseChange_eq W hΔ hω.1 hω.2.1 hω.2.2
+  rw [hmin_eq]
+  have hlat : (periodPair W).lattice = (W.baseChange ℂ).periodLattice :=
+    (exists_periodPair_baseChange W).choose_spec.1
+  have hreal : ∀ z ∈ (periodPair W).lattice, z.im = 0 → ∃ n : ℤ, z = n * ω := by
+    rw [hlat]; exact hω.2.2
+  have hmem : (ω : ℂ) ∈ (periodPair W).lattice := by rw [hlat]; exact hω.2.1
+  set e : ℝ := reP (periodPair W) (ω / 2)
+  have hroot : 4 * e ^ 3 - g₂ * e - g₃ = 0 := cubic_reP_half _ hω.1 hreal hmem hg₂ hg₃
+  have he_le : e ≤ e_hi := by
+    by_contra hgt
+    exact (he_hi e (not_le.mp hgt).le).ne' hroot
+  have hpos_e : ∀ X : ℝ, e < X → 0 < 4 * X ^ 3 - g₂ * X - g₃ :=
+    fun X hX ↦ cubic_pos_of_reP_half_lt _ hω.1 hreal hmem hg₂ hg₃ hX
+  have hint := setLIntegral_Ioi_inv_sqrt_cubic _ hω.1 hreal hmem hg₂ hg₃
+  change ∫⁻ X in Ioi e, ENNReal.ofReal (√(4 * X ^ 3 - g₂ * X - g₃))⁻¹ =
+    ENNReal.ofReal (ω / 2) at hint
+  have hsum := lintegral_Ioi_ge_of_boxes (g₂ := g₂) (g₃ := g₃) boxes e
+    (fun t ht ↦ let h := hall t ht; ⟨h.1, he_le.trans h.2.1, h.2.2⟩) hpair hpos_e
+  rw [hint] at hsum
+  have hle := (ENNReal.ofReal_le_ofReal_iff (by linarith [hω.1] : 0 ≤ ω / 2)).mp hsum
+  linarith
+
 end TauTrack.PrimeLevel
