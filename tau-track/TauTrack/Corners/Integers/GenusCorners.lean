@@ -308,7 +308,7 @@ theorem genus_X0_prime_eq_zero_iff (p : ℕ) [hp : Fact p.Prime] :
     rw [h0] at hb
     have hp13 : p ≤ 13 := by omega
     have hpp := hp.out
-    interval_cases p <;> first | (exfalso; norm_num at hpp; done) | (norm_num at h ⊢; try omega)
+    interval_cases p <;> first | (exfalso; norm_num at hpp; done) | omega
   · rintro (rfl | rfl | rfl | rfl | rfl) <;> norm_num at h <;> omega
 
 /-- **The genus-one primes.** `X₀(p)` has genus `1` exactly for `p = 11, 17, 19`, the levels of
@@ -323,7 +323,7 @@ theorem genus_X0_prime_eq_one_iff (p : ℕ) [hp : Fact p.Prime] :
     rw [h1] at hb
     have hp25 : p ≤ 25 := by omega
     have hpp := hp.out
-    interval_cases p <;> first | (exfalso; norm_num at hpp; done) | (norm_num at h ⊢; try omega)
+    interval_cases p <;> first | (exfalso; norm_num at hpp; done) | omega
   · rintro (rfl | rfl | rfl) <;> norm_num at h <;> omega
 
 /-- The genus of `X₀(37)` is `2`, of `X₀(389)` is `32`, and of `X₀(5077)` is `422`. -/
