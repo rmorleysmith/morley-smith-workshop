@@ -1,0 +1,4 @@
+11a1 [0, -1, 1, -10, -20] conductor 11 a2 -2 | 2-division cubic 4*x^3 - 4*x^2 - 40*x - 79 | polredabs x^3 - x^2 + x + 1 | field disc -44
+19a1 [0, 1, 1, -9, -15] conductor 19 a2 0 | 2-division cubic 4*x^3 + 4*x^2 - 36*x - 59 | polredabs x^3 - 2*x - 2 | field disc -76
+67a1 [0, 1, 1, -12, -21] conductor 67 a2 2 | 2-division cubic 4*x^3 + 4*x^2 - 48*x - 83 | polredabs x^3 - x^2 - 3*x + 5 | field disc -268
+109a1 [1, -1, 0, -8, -7] conductor 109 a2 1 | 2-division cubic 4*x^3 - 3*x^2 - 32*x - 28 | polredabs x^3 + x - 4 | field disc -436

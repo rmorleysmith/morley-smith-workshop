@@ -9998,3 +9998,54 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The literature check (16 Dec 2026) found that theta lifts over `ℚ` do not reach weight one beyond the dihedral
     case. Langlands–Tunnell for octahedral images, and the modularity of semistable curves, are formalised in
     `anthropics/fermats-last-theorem` (a different Lean and Mathlib version). See `docs/VOLUMES-PACKAGE.md` §2.
+
+### 1.315 Gross's formula at prime level: the Brandt eigenline gives `L(f, 1)·L(f ⊗ χ_D, 1)` (16 Dec 2026)
+
+- **Status.** In Lean: `tau-track/TauTrack/GrossPrime/`, 56 files and about 16,500 lines, with the generator
+  `scripts/numerics/gross_prime/gen_gross_prime.py`. Built from scratch under a 12 GB cap. The `#print axioms` of all
+  1,874 theorems in the folder are subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Statement.** Let `N` be prime, `f` a normalised weight-2 newform on `Γ₀(N)` with rational coefficients, and `ψ` its
+  Brandt eigenline (1.312) with weights `w_i`. Let `D < 0` be fundamental with `χ_D(N) = −1`, and let
+  `e_i(D) = #{y : yᵀS_i y = |D|}` count vectors of Gross's ternary forms `S_i`. Then (`gross_formula`)
+
+  `√|D|·L(f, 1)·L(f ⊗ χ_D, 1) = 2π²·⟨f, f⟩·(Σ_i ψ_i e_i(D))² / Σ_i w_i ψ_i²`,
+
+  where `⟨f, f⟩ = ∫_{Γ₀(N)∖ℍ} |f|² dx dy`. The constant `2π²` does not depend on `N`.
+  - **The generic theorem** takes Gross's Prop. 6.4 as a named hypothesis, `GrossProp64`: an identity of weight-2
+    forms, `tr(Θ_K·V_N Θ_K) = heightForm`.
+  - `grossProp64_of_sturm` reduces Prop. 6.4 to the coefficients below Sturm's bound.
+    `grossProp64_neg_three`, `grossProp64_neg_four` and `grossProp64_of_primeDCheck` evaluate those coefficients for
+    `D = −3`, `−4` and every prime discriminant `−q`, through genus theory and `B_{1,χ}` as a finite sum.
+  - The other ingredients are proved: the Hecke–theta relation `T_ℓ θ_ij = Σ_k B(ℓ)_jk θ_ik` from a finite table,
+    and the orthogonality of the height form to the Eisenstein line and to the other eigenlines.
+- **Instances.** At eight levels (11, 17, 19, 67, 73, 89, 109 and 113) the formula holds unconditionally at 78 pairs
+  `(N, D)`: `D = −3` and `−4` where small, and `D = −q` for `q ≡ 3 (mod 4)` up to 131 with `χ_D(N) = −1`.
+  - Where `Σψ_i e_i(D) ≠ 0`, `central_values_ne_zero_{N}_{D}` gives `L(f, 1) ≠ 0` and `L(f ⊗ χ_D, 1) ≠ 0`. This is
+    a second proof, from the quaternion side, of the `L(E, 1) ≠ 0` used by the rank-0 pipelines.
+  - Where the sum vanishes, `twist_central_value_eq_zero_{N}_{D}` proves `L(f ⊗ χ_D, 1) = 0` exactly. The pairs
+    are (11, −47), (11, −103), (19, −23), (19, −83), (67, −83), (67, −131), (109, −59) and (109, −67); PARI gives
+    analytic rank 2 for each of these twists.
+  - Agreement with the corpus's earlier formulas at 11 and 37b is proved in `Agree.lean`.
+- **Checked.**
+  - `gross_prime_check.py` makes 26,988 exact checks at 13 levels.
+  - An independent float comparison (`scripts/numerics/gross_prime/gross_float_check.gp`, looked at, not asserted)
+    uses PARI's `lfun` for both central values and `mfpetersson` for `⟨f, f⟩`. All 71 prime-discriminant instances
+    agree to about `10⁻³⁷`, and the 8 vanishing twists have `|L| < 10⁻¹²`.
+  - The two norms differ by a factor of the index: PARI's `mfpetersson` equals `⟨f, f⟩/(N + 1)`. This was
+    calibrated at 11 against `4π²⟨f, f⟩ = deg φ·vol(E)`.
+- **Interactions.**
+  - **The denominator is 1.314(5).** `Σ_i w_i ψ_i² = deg φ_E·#E(ℚ)_tors`; the denominators in Lean are 5, 4, 3, 5,
+    6, 10, 4 and 12. With `deg φ_E = 4π²⟨f, f⟩/vol(E)` (Zagier; Manin constant 1), the Petersson norm cancels:
+    `√|D|·L(E, 1)·L(E^D, 1) = vol(E)·(Σψ_i e_i(D))²/(2·#E(ℚ)_tors)`. This is the shape of Gross's Prop. 11.2.
+  - **V2 of `docs/VOLUMES-PACKAGE.md` is done** at these eight levels.
+  - **The exact vanishings feed the rank-two investigation** (`docs/RANK-TWO.md`, 16 Dec 2026). Weak BSD for such a
+    twist needs its sign, a lower bound for `L″`, and rank 2 by descent. The first target is `19a1 ⊗ χ₋₂₃`,
+    `[0, 1, 1, −4937, 140415]` of conductor 10051, with points `(15, 264)` and `(61, 264)`. Weak BSD for 389a1 is
+    already proved by another route (`BSDBridge.weakBSD_389a1`, from modular symbols).
+- **Open.**
+  - Prop. 6.4 uniformly in `N`. The eight level-dependent pieces are listed in the docstring of `HeightForm.lean`.
+  - Composite `D` (genus theory with two or more primes) and `D = −8`.
+  - Level 37, which has no TernarySplit data.
+  - The derivative analogue (Gross–Zagier) is the subject of V9.
+- **Credits.** Gross, *Heights and the special values of L-series* (1987), Props. 6.4, 8.3 and 11.2. Also Eichler,
+  Gross–Zagier, Waldspurger, Pizer, Sturm, Gauss's genus theory and Dirichlet's class number formula.

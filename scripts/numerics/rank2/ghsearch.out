@@ -1,0 +1,19 @@
+== gh search code gross_zagier --repo anthropics/fermats-last-theorem
+== gh search code gross_zagier --repo google-deepmind/formal-conjectures
+== gh search code GrossZagier --repo google-deepmind/formal-papers
+google-deepmind/formal-papers:scripts/canonical_l2_taxonomy.json: "EllipticCurve": ["ellipticcurve", "mordellweil", "tateshafarevich", "birchswinnertondyer", "grosszagier", "heegner", "nagell", "lutz", "merel", "kodaira"
+== gh search code Kato --repo google-deepmind/formal-papers
+google-deepmind/formal-papers:PaperLib/Analysis/ODE/KatoBlowUp.lean: autonomous dyadic-window multiplier inequality `ODE.kato_dyadic_multiplier_lt` on
+google-deepmind/formal-papers:PaperLib/Analysis/ODE/KatoBlowUp.lean: * `ODE.exists_kato_rammaha_witness`, `ODE.exists_global_kato_critical_counterexample`
+google-deepmind/formal-papers:PaperLib/Analysis/PDE/QuasilinearEvolution/KatoPillar.lean: # Kato's Quasilinear Evolution Theorem and Continuation Corollaries
+google-deepmind/formal-papers:PaperLib/Analysis/PDE/QuasilinearEvolution/KatoPillar.lean: This module proves T.~Kato's local well-posedness, maximal-lifespan blow-up alternative, and
+google-deepmind/formal-papers:PaperLib/Analysis/Semigroups/KatoHyperbolic.lean: # Kato's Hyperbolic Constant-Domain Evolution Family Theorem
+google-deepmind/formal-papers:PaperLib/Analysis/Semigroups/KatoHyperbolic.lean: 1. **Main existence theorem `LinearEvolution.kato_constantDomain_evolutionFamily`** (Kato 1970,
+== gh search code canonicalHeight --repo anthropics/fermats-last-theorem
+== gh search code Kolyvagin --repo google-deepmind/formal-papers
+google-deepmind/formal-papers:PaperLib/NumberTheory/ModularityLifting/EllipticModularityCorollaries.lean: - **Gross–Zagier–Kolyvagin megatheorem and corollaries (`WeierstrassCurve`)**:
+google-deepmind/formal-papers:PaperLib/NumberTheory/ModularityLifting/EllipticModularityCorollaries.lean: `WeierstrassCurve.gross_zagier_kolyvagin`,
+google-deepmind/formal-papers:PaperLib/NumberTheory/ModularityLifting/EllipticModularityCorollaries.lean: /-- **Gross–Zagier–Kolyvagin theorem** (Gross–Zagier 1986; Kolyvagin 1988, 1990; BCDT 2001): if
+google-deepmind/formal-papers:scripts/canonical_l2_taxonomy.json: "Iwasawa": ["iwasawa", "mainconjecture", "mazurwiles", "wiles", "kato", "eulersystem", "kolyvagin", "rubin", "selmer", "greenberg"],
+google-deepmind/formal-papers:annotations/PaperLib/NumberTheory/ModularityLifting/EllipticModularityCorollaries.jsonl: {"subject": [{"type": "generic", "uri": "https://doi.org/10.1007/bf01388809", "identifiers": {"openal
+google-deepmind/formal-papers:annotations/PaperLib/NumberTheory/ModularityLifting/EllipticModularityCorollaries.jsonl: {"subject": [{"type": "generic", "uri": "https://doi.org/10.2307/2118559", "identifiers": {"openalex"
