@@ -223,5 +223,6 @@ Mestre's identity (§1, item 5) is the `E`-isotypic part of the same statement: 
 - **V10.** In Lean, at the generated levels: the discriminant of `X` equals `num((p − 1)/12)`. This is immediate from
   `mass_units{p}` and the weights. The identification with the component group needs the geometry of the special
   fibre, and is not attempted.
-- **V11.** Compare OpenAI's "arithmetic tensor geometry" (the preprints of 14 Dec 2026 behind their Beal proof) with
-  this package, after a careful reading of what the preprints define.
+- **V11.** Find the source and definitions of "arithmetic tensor geometry", a term reported as OpenAI's. It is not yet
+  checked whether it comes from the preprints of 14–15 Dec 2026 behind their Lean proof of Beal's conjecture
+  (`openai/math`, family 385). Then compare it with this package.
