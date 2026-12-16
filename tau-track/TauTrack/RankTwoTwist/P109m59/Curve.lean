@@ -8,17 +8,17 @@ import TauTrack.RankTwoTwist.PairRule
 /-!
 # The twist `109a ⊗ χ₋59`: the curve, two points, no torsion, rank at least two
 
-`E : y² + xy + y = x³ − x² − 28501x + 1861954` (`curveE`, Cremona's minimal model), of discriminant
-`−109 · 59^6` and conductor `379429 = 109 · 59²`, is the quadratic twist of
-`curve109a1` by `χ₋59` (`Twist.lean`). Under `X = 4x + -60`, `Y = 8y + 4x + 4`
-it becomes `W : Y² = X³ + 177X² − 445568X + 92009792` (`curveW`), the twist by `−59` of the short model
+`E : y² + xy + y = x³ − x² − 28501x + 1861954` (`curveE`, Cremona's minimal model), of
+discriminant `−109 · 59^6` and conductor `379429 = 109 · 59²`, is the quadratic twist of
+`curve109a1` by `χ₋59` (`Twist.lean`). Under `X = 4x − 60`, `Y = 8y + 4x + 4` it becomes
+`W : Y² = X³ + 177X² − 445568X + 92009792` (`curveW`), the twist by `−59` of the short model
 `Y² = X³ − 3X² − 128X − 448` of `curve109a1`.
 
 * `torsion_WQ_eq_bot`: **`W(ℚ)` is torsion-free.** `#W(𝔽_3) = 4` and `#W(𝔽_11) = 13`,
   counted by the kernel.
 * `linearIndependent_pointsW`: **the points `P₁ = (-236, 13924)` and `P₂ = (6844, 570884)`
-  of `W`** (the points (-44, 1762), (1726, 70497) of `E`) **are linearly independent over `ℤ`**: two parity
-  functionals (`S51.even_sum_mul_of_sum_zsmul_eq_zero`) modulo 3 and 7.
+  of `W`** (the points (-44, 1762), (1726, 70497) of `E`) **are linearly independent over
+  `ℤ`**: two parity functionals (`S51.even_sum_mul_of_sum_zsmul_eq_zero`) modulo 3 and 7.
 * `two_le_finrank_point_WQ`: **`2 ≤ rank W(ℚ)`**.
 
 The template is `RankTwoTwist/P19m83/Curve.lean`; the certificates are recomputed by

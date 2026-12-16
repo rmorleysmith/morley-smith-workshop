@@ -127,7 +127,7 @@ def curve_file(key, R):
 
 `E : {Ecur}` (`curveE`, Cremona's minimal model), of discriminant
 `{'−' if R['dE'] < 0 else ''}{N}{'^' + str(R['aE']) if R['aE'] > 1 else ''} · {q}^{R['bE']}` and conductor `{N * q * q} = {N} · {q}²`, is the quadratic twist of
-`{L['curve']}` by `χ₋{q}` (`Twist.lean`). Under `X = 4x + {h}`, `Y = 8y + {4 * a1}x + {4 * a3}`
+`{L['curve']}` by `χ₋{q}` (`Twist.lean`). Under `X = 4x {'−' if h < 0 else '+'} {abs(h)}`, `Y = 8y{' + ' + str(4 * a1) + 'x' if a1 else ''} + {4 * a3}`
 it becomes `W : Y² = {wpoly}` (`curveW`), the twist by `−{q}` of the short model
 `Y² = {poly_str(list(R['f0']))}` of `{L['curve']}`.
 

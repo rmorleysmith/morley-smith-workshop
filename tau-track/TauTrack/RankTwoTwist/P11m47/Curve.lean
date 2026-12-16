@@ -10,7 +10,7 @@ import TauTrack.RankTwoTwist.PairRule
 
 `E : y² + y = x³ − x² − 22826x + 2411880` (`curveE`, Cremona's minimal model), of discriminant
 `−11^5 · 47^6` and conductor `24299 = 11 · 47²`, is the quadratic twist of
-`curve11a2` by `χ₋47` (`Twist.lean`). Under `X = 4x + -64`, `Y = 8y + 0x + 4`
+`curve11a2` by `χ₋47` (`Twist.lean`). Under `X = 4x − 64`, `Y = 8y + 4`
 it becomes `W : Y² = X³ + 188X² − 353440X + 131232272` (`curveW`), the twist by `−47` of the short model
 `Y² = X³ − 4X² − 160X − 1264` of `curve11a2`.
 

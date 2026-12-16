@@ -189,15 +189,15 @@ noncomputable def primeW (π : 𝓞 (AdjoinRoot (p : ℚ[X])))
     rw [h0, Algebra.norm_zero] at hπ
     exact absurd hπ (by norm_num)
 
-/-- The prime `(−3θ² + 4θ + 1)` above 47 (`θ ≡ 100`). -/
+/-- The prime `(−3θ² + 4θ + 1)` above 47 (`θ ≡ 22`), the place of `ev₄₇`. -/
 noncomputable def w₁ : HeightOneSpectrum (modelW.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) :=
   primeW p _ (natAbs_norm_π₁ (minpoly_thetaW p) (adjoin_thetaW p))
 
-/-- The prime `(2θ² − 4θ − 1)` above 47 (`θ ≡ 86`). -/
+/-- The prime `(2θ² − 4θ − 1)` above 47 (`θ ≡ 43`). -/
 noncomputable def w₂ : HeightOneSpectrum (modelW.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) :=
   primeW p _ (natAbs_norm_π₂ (minpoly_thetaW p) (adjoin_thetaW p))
 
-/-- The prime `(3θ² − 2θ − 1)` above 47 (`θ ≡ 77`), the place of `ev₁₃₁`. -/
+/-- The prime `(3θ² − 2θ − 1)` above 47 (`θ ≡ 31`). -/
 noncomputable def w₃ : HeightOneSpectrum (modelW.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) :=
   primeW p _ (natAbs_norm_π₃ (minpoly_thetaW p) (adjoin_thetaW p))
 
