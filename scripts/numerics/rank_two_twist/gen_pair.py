@@ -24,6 +24,16 @@ LEVEL = {  # the base curve in the corpus: Lean name, its namespace, Delta, modu
     19: dict(curve="curve19a1", EQ="E19Q", ns="TauTrack.BSDLadder.Level19", imp="TauTrack.BSDLadder.Curve19a1",
              Delta_thm="Δ_curve19a1", Delta=-6859, a=3, cusp="cusp19", mod="modularity19",
              gross="TauTrack.GrossPrime.Q19", gross_imp="TauTrack.GrossPrime.Q19GrossPrimeD"),
+    67: dict(curve="curve67a1", EQ="E67Q", ns="TauTrack.Level67", imp="TauTrack.Level67.Modularity67",
+             Delta_thm="Δ_curve67a1", Delta=-67, a=1, cusp="cusp67", mod="modularity_E67Q",
+             gross="TauTrack.GrossPrime.Q67", gross_imp="TauTrack.GrossPrime.Q67GrossPrimeD"),
+    109: dict(curve="curve109a1", EQ="E109Q", ns="TauTrack.Level109", imp="TauTrack.Level109.Modularity109",
+              Delta_thm="Δ_curve109a1", Delta=-109, a=1, cusp="cusp109", mod="modularity_E109Q",
+              gross="TauTrack.GrossPrime.Q109", gross_imp="TauTrack.GrossPrime.Q109GrossPrimeD"),
+    11: dict(curve="curve11a2", EQ="E11Q", ns="TauCeti.WorkedExamples",
+             imp="TauCeti.AlgebraicGeometry.EllipticCurve.WorkedExamples",
+             Delta_thm="Δ_curve11a2", Delta=-161051, a=5, cusp="eta11Form", mod="modularity11",
+             gross="TauTrack.GrossPrime.Q11", gross_imp="TauTrack.GrossPrime.Q11GrossPrimeD"),
 }
 W_MODEL = {  # the model W : Y^2 = X^3 + aX^2 + bX + c, X = 4x - 4r', Y = 8y + 4 (a1 = 0, a3 = 1)
     "19m83": dict(shift=28, cubic="X³ + 2X² + 4X + 2"),
@@ -330,9 +340,10 @@ if __name__ == "__main__":
     os.makedirs(os.path.join(gc.LEAN, "Tables"), exist_ok=True)
     with open(os.path.join(gc.LEAN, "Tables", f"Table{N}.lean"), "w") as fh:
         fh.write(table_file(key, R))
-    W, sh = W_data(key)
-    print("W =", W)
-    print("Delta(W) =", disc(W)[0])
+    if key in W_MODEL:
+        W, sh = W_data(key)
+        print("W =", W)
+        print("Delta(W) =", disc(W)[0])
     R["Np"] = R["Np"]
     data, checks, series = grid_files(key, R)
     outdir = os.path.join(gc.LEAN, f"P{key}")
