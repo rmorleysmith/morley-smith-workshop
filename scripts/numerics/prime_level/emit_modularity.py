@@ -1450,14 +1450,27 @@ def emit_x0(out_dir: Path, data: Dict, fg: Dict) -> List[Path]:
         "    smul_eq_C_mul, map_ofNat C]",
         "  ring",
         "",
+    ])
+
+    extra_i = []
+    if any(v < 0 for v in (b2, b4_2, b6)):
+        extra_i.append("map_neg")
+    if any(v == 0 for v in (b2, b4_2, b6)):
+        extra_i.append("map_zero")
+    extra_i_s = (", " + ", ".join(extra_i)) if extra_i else ""
+
+    xlines.extend([
         f"theorem qExpansion_i{N}MF :",
         f"    qExpansion 1 i{N}MF = PowerSeries.map (Int.castRingHom ℂ) inner{N} := by",
         f"  rw [qExpansion_eq_qExpansionAt, i{N}MF]",
         "  simp only [map_add, map_smul, ← qExpansion_eq_qExpansionAt,",
         "    ModularForm.qExpansion_mcast, qExpansion_mul', smul_eq_C_mul, map_ofNat C]",
-        f"  simp only [inner{N}, map_mul, map_add, map_pow, map_ofNat, map_F{N}, map_G{N}]",
+        f"  simp only [inner{N}, map_mul, map_add, map_pow{extra_i_s}, map_ofNat, map_F{N}, map_G{N}]",
         "  ring",
         "",
+    ])
+
+    xlines.extend([
         f"theorem qExpansion_rhs{tot_wt}_{N} :",
         f"    qExpansion 1 rhs{tot_wt}_{N} = PowerSeries.map (Int.castRingHom ℂ) (phi{N} ^ 2 * (F{N} * inner{N})) := by",
         f"  rw [rhs{tot_wt}_{N}, ModularForm.qExpansion_mcast, qExpansion_mul', qExpansion_mul',",
@@ -2272,12 +2285,9 @@ def emit_bridge(out_dir: Path, data: Dict, fg: Dict) -> Path:
         lines.append(f"    have hT := heckeT_cusp{N}_prime (ℓ := {mp2}) (by norm_num)")
         lines.append(f"    have ha : an{N}.getD {mp2} 0 = {ap2} := by decide")
         lines.append(f"    rw [qExpansion_cusp{N}_coeff_eq {mp2} (by norm_num), ha] at hT; exact_mod_cast hT)")
-        lines.append(f"  have hcomb := AddSubgroup.add_mem _ (AddSubgroup.zsmul_mem _ h1 ({u_m})) (AddSubgroup.zsmul_mem _ h2 ({v_m}))")
+        lines.append(f"  have hcomb := Submodule.add_mem _ (Submodule.smul_mem _ ({u_m} : ℤ) h1) (Submodule.smul_mem _ ({v_m} : ℤ) h2)")
         lines.append("  simp only [zsmul_eq_mul] at hcomb")
-        lines.append(f"  have heq : (({u_m} : ℤ) : ℂ) * ((((1 + ({mp1} : ℤ) - ({ap1}) : ℤ) : ℂ)) * ModularForm.L two_pos bridge{N}.f 1) +")
-        lines.append(f"      (({v_m} : ℤ) : ℂ) * ((((1 + ({mp2} : ℤ) - ({ap2}) : ℤ) : ℂ)) * ModularForm.L two_pos bridge{N}.f 1) =")
-        lines.append(f"      ({manin_target} : ℂ) * ModularForm.L two_pos bridge{N}.f 1 := by push_cast; ring")
-        lines.append("  rwa [heq] at hcomb")
+        lines.append("  convert hcomb using 1; push_cast; ring")
     else:
         lines.append("  simpa using h1")
     lines.append("")

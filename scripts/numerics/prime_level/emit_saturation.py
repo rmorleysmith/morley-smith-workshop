@@ -627,7 +627,7 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
             f"  ext <;> simp [{sqrt_sym}, pow_two] <;> norm_num",
             "",
             f"private theorem {gal_sqrt} : galConjKneg7 {sqrt_sym} = -{sqrt_sym} := by",
-            f"  ext <;> simp [galConjKneg7, {sqrt_sym}] <;> norm_num",
+            f"  simp [QuadraticAlgebra.ext_iff, galConjKneg7, {sqrt_sym}]; norm_num",
             "",
             f"private theorem {gal_ne} : galConjKneg7 ≠ 1 := by",
             "  intro h",
@@ -670,13 +670,13 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
             "    · simpa [map_div₀, map_neg, map_ofNat] using hx1",
             "    · simpa [map_div₀, map_neg, map_ofNat] using hy1",
             f"  have hxs : {gal_conj}.toAlgHom {_fmt_K(xK, K)} = {_fmt_K(xKc, K)} := by",
-            f"    ext",
+            "    ext",
             f"    · simp [{gal_conj}]{'' if (is_k2 or xK[1] == 0) else '; norm_num'}",
-            f"    · simp [{gal_conj}]{'' if xK[1] == 0 else '; norm_num'}",
+            f"    · simp [{gal_conj}]{'; norm_num' if xK[1].denominator > 1 else ''}",
             f"  have hys : {gal_conj}.toAlgHom {_fmt_K(yK, K)} = {_fmt_K(yKc, K)} := by",
-            f"    ext",
+            "    ext",
             f"    · simp [{gal_conj}]{'' if (is_k2 or yK[1] == 0) else '; norm_num'}",
-            f"    · simp [{gal_conj}]{'' if yK[1] == 0 else '; norm_num'}",
+            f"    · simp [{gal_conj}]{'; norm_num' if yK[1].denominator > 1 else ''}",
             f"  have hgal_neg : Affine.Point.map {gal_conj}.toAlgHom yK{N} = -yK{N} := by",
             f"    rw [yK{N}, Affine.Point.map_some, Affine.Point.neg_some]",
             "    refine some_eq_some ?_ ?_",
@@ -704,13 +704,13 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
             f"    ⟨_, (quadTwistEquiv_some curve{N} (D := {d_tw}) (by norm_num) {sqrt_sq}",
             f"      nonsingular_yK{N}).trans (some_eq_some hx1 hy1)⟩",
             f"  have hxs : {gal_conj}.toAlgHom {_fmt_K(xK, K)} = {_fmt_K(xKc, K)} := by",
-            f"    ext",
+            "    ext",
             f"    · simp [{gal_conj}]{'' if (is_k2 or xK[1] == 0) else '; norm_num'}",
-            f"    · simp [{gal_conj}]{'' if xK[1] == 0 else '; norm_num'}",
+            f"    · simp [{gal_conj}]{'; norm_num' if xK[1].denominator > 1 else ''}",
             f"  have hys : {gal_conj}.toAlgHom {_fmt_K(yK, K)} = {_fmt_K(yKc, K)} := by",
-            f"    ext",
+            "    ext",
             f"    · simp [{gal_conj}]{'' if (is_k2 or yK[1] == 0) else '; norm_num'}",
-            f"    · simp [{gal_conj}]{'' if yK[1] == 0 else '; norm_num'}",
+            f"    · simp [{gal_conj}]{'; norm_num' if yK[1].denominator > 1 else ''}",
             "  obtain ⟨hs, es⟩ : ∃ hs,",
             f"      Affine.Point.map {gal_conj}.toAlgHom yK{N} =",
             f"        Point.some (W' := (E{N}Q⁄{K}).toAffine) {_fmt_K(xKc, K)} {_fmt_K(yKc, K)} hs :=",
@@ -744,18 +744,26 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
             "  · intro h",
             "    have him := congrArg QuadraticAlgebra.im h",
             "    simp at him; norm_num at him",
-            "  · ext <;> simp [Affine.negY, WeierstrassCurve.baseChange] <;>",
+            "  · simp [QuadraticAlgebra.ext_iff, Affine.negY, WeierstrassCurve.baseChange];",
             "      norm_num [QuadraticAlgebra.norm_def]",
-            "  · ext <;> simp [Affine.addX, WeierstrassCurve.baseChange, WeierstrassCurve.b₂] <;>",
-            "      norm_num [QuadraticAlgebra.norm_def]",
-            "  · ext <;> simp [Affine.addY, Affine.negAddY, Affine.addX, Affine.negY,",
-            "      WeierstrassCurve.baseChange, WeierstrassCurve.b₂] <;>",
-            "      norm_num [QuadraticAlgebra.norm_def]",
+            "  · simp [QuadraticAlgebra.ext_iff, Affine.addX, WeierstrassCurve.baseChange,",
+            "      WeierstrassCurve.b₂]; norm_num",
+            "  · simp [QuadraticAlgebra.ext_iff, Affine.addY, Affine.negAddY, Affine.addX, Affine.negY,",
+            "      WeierstrassCurve.baseChange, WeierstrassCurve.b₂]; norm_num",
         ])
 
     # 4. Infinite order of G_min
     zmod_eq_xy = _fmt_zmod_eq(Emin, "x", "y")
     zmod_eq_pair = _fmt_zmod_eq(Emin, "xy.1", "xy.2")
+    zmod_simp = ["WeierstrassCurve.map"]
+    if any(v == 0 for v in Emin):
+        zmod_simp.append("map_zero")
+    if any(abs(v) == 1 for v in Emin):
+        zmod_simp.append("map_one")
+    if any(v < 0 for v in Emin):
+        zmod_simp.append("map_neg")
+    if any(abs(v) >= 2 for v in Emin):
+        zmod_simp.append("map_ofNat")
     lines.extend([
         "",
         f"/-! ## 4. Infinite order of `G{N}_min` -/",
@@ -764,7 +772,7 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
         f"    (Emin{N}.map (Int.castRingHom (ZMod p))).toAffine.Equation x y ↔",
         f"      {zmod_eq_xy} := by",
         "  rw [Affine.equation_iff]",
-        "  simp only [WeierstrassCurve.map, map_zero, map_one, map_neg, map_ofNat]",
+        f"  simp only [{', '.join(zmod_simp)}]",
         "  constructor <;> intro h <;> linear_combination h",
         "",
         f"private theorem card_point_Emin{N}_zmod (p : ℕ) [Fact p.Prime]",
@@ -1090,7 +1098,10 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
             f"  have hdiv := ratHeight_intCast_div ({twoG_min[0].numerator}) ({twoG_min[0].denominator}) (by norm_num)"
         )
         lines.append("  norm_num at hdiv")
-        lines.append("  exact hdiv")
+        if twoG_min[0].numerator < 0:
+            lines.append("  simpa only [neg_div] using hdiv")
+        else:
+            lines.append("  exact hdiv")
 
     def _emit_survivor_case(x_val: int, is_scaled: bool, ind: str) -> List[str]:
         out: List[str] = []
@@ -1125,15 +1136,23 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
             out.append(
                 f"{ind}have hx_eq : ({p_term}).xRep = (G{N}_min + T2_{N}).xRep := by rw [G{N}_add_T2]{hx_tail}"
             )
+            out.append(f"{ind}have h2add : (2 : ℤ) • (G{N}_min + T2_{N}) = (2 : ℤ) • G{N}_min := by rw [zsmul_add, h2T, add_zero]")
             out.append(f"{ind}rcases Point.eq_or_eq_neg_of_xRep_eq_xRep hx_eq with e | e")
             out.append(f"{ind}· rw [e] at hS'")
-            out.append(f"{ind}  have h2eq : (2 : ℤ) • ((n : ℤ) • (G{N}_min + T2_{N})) = (2 : ℤ) • G{N}_min := congrArg ((2 : ℤ) • ·) hS'")
-            out.append(f"{ind}  rw [zsmul_add, zsmul_add, ← mul_zsmul, mul_comm (2 : ℤ) (n : ℤ), mul_zsmul, h2T, zsmul_zero, add_zero, ← mul_zsmul] at h2eq")
+            out.append(f"{ind}  have h2eq : (2 * (n : ℤ)) • G{N}_min = (2 : ℤ) • G{N}_min := by")
+            out.append(f"{ind}    calc (2 * (n : ℤ)) • G{N}_min = (n : ℤ) • ((2 : ℤ) • G{N}_min) := by rw [mul_comm, mul_zsmul]")
+            out.append(f"{ind}      _ = (n : ℤ) • ((2 : ℤ) • (G{N}_min + T2_{N})) := by rw [h2add]")
+            out.append(f"{ind}      _ = (2 : ℤ) • ((n : ℤ) • (G{N}_min + T2_{N})) := by rw [← mul_zsmul, mul_comm, mul_zsmul]")
+            out.append(f"{ind}      _ = (2 : ℤ) • G{N}_min := by rw [hS']")
             out.append(f"{ind}  exact hfin (2 * (n : ℤ) - 2) (by omega) (by rw [sub_zsmul, h2eq, add_neg_cancel])")
             out.append(f"{ind}· rw [e, zsmul_neg] at hS'")
-            out.append(f"{ind}  have h2eq : (2 : ℤ) • (-((n : ℤ) • (G{N}_min + T2_{N}))) = (2 : ℤ) • G{N}_min := congrArg ((2 : ℤ) • ·) hS'")
-            out.append(f"{ind}  rw [zsmul_neg, zsmul_add, zsmul_add, ← mul_zsmul, mul_comm (2 : ℤ) (n : ℤ), mul_zsmul, h2T, zsmul_zero, add_zero, ← mul_zsmul] at h2eq")
-            out.append(f"{ind}  exact hfin (2 * (n : ℤ) + 2) (by omega) (by rw [add_zsmul, neg_eq_iff_eq_neg.mp h2eq, neg_add_cancel])")
+            out.append(f"{ind}  have h2eq : (2 * (n : ℤ)) • G{N}_min = -((2 : ℤ) • G{N}_min) := by")
+            out.append(f"{ind}    calc (2 * (n : ℤ)) • G{N}_min = (n : ℤ) • ((2 : ℤ) • G{N}_min) := by rw [mul_comm, mul_zsmul]")
+            out.append(f"{ind}      _ = (n : ℤ) • ((2 : ℤ) • (G{N}_min + T2_{N})) := by rw [h2add]")
+            out.append(f"{ind}      _ = (2 : ℤ) • ((n : ℤ) • (G{N}_min + T2_{N})) := by rw [← mul_zsmul, mul_comm, mul_zsmul]")
+            out.append(f"{ind}      _ = (2 : ℤ) • (-G{N}_min) := by rw [neg_eq_iff_eq_neg.mp hS']")
+            out.append(f"{ind}      _ = -((2 : ℤ) • G{N}_min) := zsmul_neg _ _")
+            out.append(f"{ind}  exact hfin (2 * (n : ℤ) + 2) (by omega) (by rw [add_zsmul, h2eq, neg_add_cancel])")
         else:
             raise AssertionError(
                 f"Unidentified sieve survivor x={x_rat} on {spec.label} (T2={T2}, G={G_min}, G+T2={G_add_T2})"

@@ -915,7 +915,7 @@ def emit_bezout(out_dir: Path, data: Dict, fg: Dict, bez: Dict) -> List[Path]:
             f"    let m := 2 * n + 1; {f_sh_expr} := by decide +kernel",
             "",
         ])
-        agree_rws = ", ".join(f"agree{N}_{btags[bi][1]} m (by omega)" for _, bi in f_nz)
+        agree_rws = ", ".join(f"agree{N}_{fg['basis_tags'][bi][1]} m (by omega)" for _, bi in f_nz)
         blines.extend([
             f"private theorem coeff_F{N}_eq_sh (m : ℕ) (hm : m ≤ {data['M_sturm']}) :",
             f"    coeff m F{N} = {f_sh_expr} := by",
@@ -929,9 +929,10 @@ def emit_bezout(out_dir: Path, data: Dict, fg: Dict, bez: Dict) -> List[Path]:
             "    rw [zT, fExpTab_" + str(N) + "_ok n hn]",
             "    by_cases h2 : 2 ∣ n",
             "    · obtain ⟨k, rfl⟩ := h2",
-            f"      rw [PowerSeries.coeff_expand_mul, if_pos (dvd_mul_right 2 k), Nat.mul_div_right _ (by norm_num),",
+            f"      rw [PowerSeries.coeff_expand_mul, Nat.mul_div_right _ (by norm_num),",
             f"        coeff_F{N}_eq_sh k (by omega)]",
-            "    · rw [PowerSeries.coeff_expand_of_not_dvd _ _ _ h2, if_neg h2]",
+            "      simp [dvd_mul_right]",
+            "    · rw [PowerSeries.coeff_expand_of_not_dvd _ _ _ h2]; simp [h2]",
             f"  have hEv : AgreeTo {M_bez} (evenPart F{N}) (zT fEvTab_{N}) := fun n hn ↦ by",
             f"    rw [evenPart, PowerSeries.coeff_mk, zT, fEvTab_{N}_ok n hn, coeff_F{N}_eq_sh (2 * n) (by omega)]",
             f"  have hOd : AgreeTo {M_bez} (oddPart F{N}) (zT fOdTab_{N}) := fun n hn ↦ by",
