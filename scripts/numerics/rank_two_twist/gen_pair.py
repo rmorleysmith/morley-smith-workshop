@@ -67,7 +67,7 @@ def table_file(key, R):
     N, M = d["N"], d["M"]
     L = LEVEL[N]
     b2, b4, b6 = gc.b_invariants(d["E0"])
-    cuts = list(range(2, M + 1, 225)) + [M + 1]
+    cuts = list(range(2, M + 1, 100)) + [M + 1]
     if cuts[-2] == cuts[-1]:
         cuts.pop()
     checks, cases = [], []

@@ -59,10 +59,13 @@ theorem LFunction_EQ (m : ℕ) :
     frobeniusTrace_two m
 
 /-- `aₙ(E)`, `n ≤ 1050`: the table of `curve67a1` twisted by `(·/83)`. -/
-def vE : List ℤ := Table.twistList 83 0 Tables.tbl67
+def vE : List ℤ := (Table.twistList 83 0 Tables.tbl67).take 1051
 
 /-- **`aₙ(E) = vE[n]` for `n ≤ 1050`.** -/
 theorem LFunction_EQ_eq_vE {m : ℕ} (hm : m ≤ 1050) : EQ.LFunction m = vE.getD m 0 := by
-  rw [LFunction_EQ, Tables.LFunction_E67Q_eq hm, vE, Table.getD_twistList, zero_add]
+  have hm' : m < 1051 := by omega
+  rw [LFunction_EQ, Tables.LFunction_E67Q_eq (hm.trans (by norm_num)), vE]
+  simp only [List.getD_eq_getElem?_getD, List.getElem?_take, hm', ↓reduceIte]
+  rw [← List.getD_eq_getElem?_getD, ← List.getD_eq_getElem?_getD, Table.getD_twistList, zero_add]
 
 end TauTrack.RankTwoTwist.P67m83

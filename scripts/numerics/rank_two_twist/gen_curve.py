@@ -267,6 +267,8 @@ private theorem two_nsmulW_T_{w} : 2 • Point.some {T[0]} {T[1]} nonsingularW_T
 
 """
     w1, w2 = WORDS[f1[0]], WORDS[f2[0]]
+    za = sorted({"zero_add" for f in (f1, f2) if f[3][0] == 0} | {"add_zero" for f in (f1, f2) if f[3][1] == 0})
+    zline = f"\n  simp only [{', '.join(za)}] at e1 e2" if za else ""
     s += f"""/-! ### Independence -/
 
 /-- In a relation `a₁P₁ + a₂P₂ = 0` both coefficients are even. -/
@@ -281,7 +283,7 @@ theorem even_of_sum_zsmul_pointsW_eq_zero (a : Fin 2 → ℤ) (ha : ∑ i, a i �
   have e2 := even_sum_mul_of_sum_zsmul_eq_zero _ _ {f2[1]} ![{f2[3][0]}, {f2[3][1]}] (Point.some_ne_zero _)
     two_nsmulW_T_{w2} certW_{w2} a h2
   simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Nat.cast_zero,
-    Nat.cast_one, mul_zero, mul_one, zero_add, add_zero] at e1 e2
+    Nat.cast_one, mul_zero, mul_one] at e1 e2{zline}
   rw [Int.even_iff] at e1 e2 ⊢
   fin_cases i
   · change a 0 % 2 = 0
@@ -363,11 +365,14 @@ theorem LFunction_EQ (m : ℕ) :
     frobeniusTrace_two m
 
 /-- `aₙ(E)`, `n ≤ {M}`: the table of `{L['curve']}` twisted by `(·/{q})`. -/
-def vE : List ℤ := Table.twistList {q} 0 Tables.tbl{N}
+def vE : List ℤ := (Table.twistList {q} 0 Tables.tbl{N}).take {M + 1}
 
 /-- **`aₙ(E) = vE[n]` for `n ≤ {M}`.** -/
 theorem LFunction_EQ_eq_vE {{m : ℕ}} (hm : m ≤ {M}) : EQ.LFunction m = vE.getD m 0 := by
-  rw [LFunction_EQ, Tables.LFunction_{L['EQ']}_eq hm, vE, Table.getD_twistList, zero_add]
+  have hm' : m < {M + 1} := by omega
+  rw [LFunction_EQ, Tables.LFunction_{L['EQ']}_eq (hm.trans (by norm_num)), vE]
+  simp only [List.getD_eq_getElem?_getD, List.getElem?_take, hm', ↓reduceIte]
+  rw [← List.getD_eq_getElem?_getD, ← List.getD_eq_getElem?_getD, Table.getD_twistList, zero_add]
 
 end {ns_}
 """

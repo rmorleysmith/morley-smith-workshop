@@ -196,7 +196,8 @@ theorem even_of_sum_zsmul_pointsW_eq_zero (a : Fin 2 → ℤ) (ha : ∑ i, a i �
   have e2 := even_sum_mul_of_sum_zsmul_eq_zero _ _ 8 ![0, 1] (Point.some_ne_zero _)
     two_nsmulW_T_eleven certW_eleven a h2
   simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Nat.cast_zero,
-    Nat.cast_one, mul_zero, mul_one, zero_add, add_zero] at e1 e2
+    Nat.cast_one, mul_zero, mul_one] at e1 e2
+  simp only [add_zero, zero_add] at e1 e2
   rw [Int.even_iff] at e1 e2 ⊢
   fin_cases i
   · change a 0 % 2 = 0
