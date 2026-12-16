@@ -148,6 +148,89 @@ def run(key):
     return dict(fW=fW, T=T, A=A, den=den, c1=c1, c2=c2, c3=c3)
 
 
+def descent_data(key):
+    """Every number of the files P<key>/Descent*.lean beyond `run`: the place N (root e of f, the
+    double root, f'(e)), the place q (chosen root of m with the unit eta non-good there), the primes
+    above q with their product relation and the non-membership combinations."""
+    import math
+    import cypari2
+    pari = cypari2.Pari()
+    N, q = int(key.split("m")[0]), int(key.split("m")[1])
+    L = LEVEL[N]
+    m = monic(L["m"])
+    X0 = L["X0"]
+    d = -q
+    fW = [d ** 3 * monic(L["f0"])[0], d * d * monic(L["f0"])[1], d * monic(L["f0"])[2], 1]
+    M = show(m, "y")
+    out = {}
+    # place N: theta_Q root at the unramified prime Q, e0 = X0(theta_Q), eW = d e0
+    tN = [x for x in range(N) if ev(m, x, N) == 0 and ev(L["Q"], x, N) == 0][0]
+    e0 = ev(X0, tN, N)
+    eW = (d * e0) % N
+    roots = [x for x in range(N) if ev(fW, x, N) == 0]
+    dbl = [x for x in roots if x != eW]
+    fp = (3 * eW * eW + 2 * fW[2] * eW + fW[1]) % N
+    assert len(dbl) == 1 and fp != 0
+    out["N"] = dict(thetaQ=tN, e0=e0, eW=eW, double_root=dbl[0], fprime_e=fp, eW_lincomb=d ** 3)
+    # place q: g(U) = f(qU)/q^3, u = -X0(theta_q) (e = q u), k = g'(u); eta = theta + 2
+    g = [fW[0] // q ** 3, fW[1] // q ** 2, fW[2] // q, 1]
+    assert [fW[0], fW[1], fW[2]] == [g[0] * q ** 3, g[1] * q ** 2, g[2] * q]
+    eta = L["eta"]
+    sq = {(x * x) % q for x in range(1, q)}
+    choices = []
+    for r in range(q):
+        if ev(m, r, q) != 0:
+            continue
+        mp = (3 * r * r + 2 * m[2] * r + m[1]) % q
+        u = (-ev(X0, r, q)) % q
+        k = (3 * u * u + 2 * g[2] * u + g[1]) % q
+        et = ev(eta, r, q)
+        good = et in sq or (et * pow(k, -1, q)) % q in sq if k else None
+        choices.append(dict(root=r, mprime=mp, u=u, k=k, eta=et, eta_good=good))
+    out["q"] = dict(g=g, roots=choices)
+    print(f"[{key}] place N:", out["N"])
+    print(f"[{key}] g = U^3 + {g[2]} U^2 + {g[1]} U + {g[0]}")
+    for c in choices:
+        print(f"[{key}] place q root:", c)
+    # primes above q
+    K = pari.nfinit(M)
+    dec = pari.idealprimedec(K, q)
+    bnf = pari.bnfinit(M, 1)
+    gens = []
+    for P in dec:
+        ok, gen = pari.bnfisprincipal(bnf, P, 1)
+        if any(int(x) for x in ok):
+            raise SystemExit("non-principal prime")
+        gp = pari.lift(pari.nfbasistoalg(K, gen))
+        gl = [int(gp.polcoef(i)) for i in range(3)]
+        # vanish root mod q
+        rt = [r for r in range(q) if ev(m, r, q) == 0 and ev(gl, r, q) == 0]
+        nrm = int(pari.norm(pari.Mod(gp, M)))
+        gens.append(dict(gen=gl, norm=nrm, root=rt))
+        print(f"[{key}] prime above q:", show(gl), "norm", nrm, "theta ≡", rt)
+    prod = pmul(pmul(gens[0]["gen"], gens[1]["gen"]), gens[2]["gen"])
+    v = pari(f"lift(Mod({show(prod, 'y')}, {M}) / {q})")
+    vl = [int(v.polcoef(i)) for i in range(3)]
+    quo, r = pdivmod(padd(prod, pscale(vl, -q)), m)
+    assert r == [0]
+    print(f"[{key}] product = {q} * ({show(vl)}),  product - {q} v = ({show([int(c) for c in quo])}) m")
+
+    def combo(a, pi, root):
+        n = ev(a, root, q)
+        n = n - q if n > q // 2 else n
+        x = pari(f"lift(Mod({show(a, 'y')} - ({n}), {M}) / Mod({show(pi, 'y')}, {M}))")
+        beta = [-int(x.polcoef(i)) for i in range(3)]
+        kk, rr = pdivmod(padd(padd(a, pmul(beta, pi)), [-n]), m)
+        assert rr == [0]
+        return n, show(beta), show([int(c) for c in kk])
+    for i, a in enumerate(gens):
+        for j, b in enumerate(gens):
+            if i != j:
+                print(f"[{key}] π{i+1} ∉ (π{j+1}): n, β, k =", combo(a["gen"], b["gen"], b["root"][0]))
+    return out
+
+
 if __name__ == "__main__":
     for key in sys.argv[1:]:
         run(key)
+        descent_data(key)
