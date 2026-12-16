@@ -7,7 +7,7 @@ This file is the fixed reference for the corners programme. For each fact it giv
 - the classical result it reaches.
 
 The argument is in `docs/CORNERS-PROGRAMME.md` and the survey of earlier material is in `docs/CORNERS-MAP.md`. The
-entries are STRUCTURES 1.324–1.331, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
+entries are STRUCTURES 1.324–1.332, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
 
 **Status tags**
 
@@ -156,7 +156,8 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   - `[Lean]` `grossProp64_neg_three` and `grossProp64_neg_four` (`GrossPrime/SmallD`), and the Heegner points on
     `X₀(37)` (1.211);
   - `[script]` 12 inert and 58 split cases (1.324);
-  - `[Lean, lane]` `deep/corners-twists` (running).
+  - `[Lean]` the inert corner rule in general, with seven instances, and weak BSD for `11a3 ⊗ χ₋₃` (conductor 99)
+    from the hexagonal corner of level 11, with no named hypotheses (1.332).
 - Classical: Gross (1987); Gross–Zagier (1986); Waldspurger (1981).
 
 **K16. Both sides are volumes.**

@@ -10558,3 +10558,55 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The orbit form of `E` and `F`.
   - `PSL₂(𝔽₇)` as the full automorphism group of `X(7)`.
 - **Interactions.** 1.324 (now Lean at its integer layer); VOLUMES §12; CORNERS-KEY-FACTS K1–K3.
+
+### 1.332 The corners decide the twists, in Lean: the inert corner rule, and weak BSD for `11a3 ⊗ χ₋₃` from the hexagonal corner of level 11 (16 Dec 2026, lane `deep/corners-twists`)
+
+- **Status.** Lean, 499 theorems, all printing only the standard axioms (meta-program over
+  `TauTrack/Corners/Twists/*`).
+  - Clean rebuild of the 27 modules, peaking at 6.0 GB.
+  - The three generators (`gen_inert.py`, `gen_brandt_vanishing.py`, `gen_vanishing_gross.py`) reproduce their files
+    byte for byte.
+  - Report: `docs/CORNERS-TWISTS.md`.
+- **Statement.**
+  1. **The inert corner rule, in general** (`Rule.corner_rule`).
+     - Setting: prime `N` inert in `ℚ(√D)` for `D ∈ {−3, −4}`; Sturm's bound; a real normalised weight-two Hecke
+       sequence `f`; a Brandt eigenvector `ψ` with Eichler's theta identity; and Hecke–theta relations at the
+       primes used.
+     - Conclusion: `ψ(corner) ≠ 0 ↔ L(f, 1)·L(f ⊗ χ_D, 1) ≠ 0`.
+     - The instances (`central_values_ne_zero_*`): 11 at `ρ` and at `i`, 17 at `ρ`, 19 at `i`, 67 at `i`, 89b at `ρ`,
+       and 113 at `ρ`.
+  2. **Weak BSD for `E₉₉ = 11a3 ⊗ χ₋₃`**, the curve `y² − 3y = x³ + 3x² − 9` of conductor 99
+     (`WeakBSD99.weakBSD_E99`), with no named hypotheses.
+     - The coefficients are `a_n(E₉₉) = χ₋₃(n)·a_n(f₁₁)`, via Vélu and Eichler–Shimura (`Twist99.hcoeff_curve99`). I
+       also checked the relation against PARI for `p < 60`.
+     - The corner `ρ` of level 11 has `ψ₁₁(c_ρ) = −1`, so `L(f₁₁ ⊗ χ₋₃, 1) ≠ 0`.
+     - A 2-descent by the cubic algebra gives rank 0. It uses the inertness of 3 in the cubic field of discriminant
+       `−44` and a 2-adic lemma (`Descent99.finrank_point_E99`).
+     - The general rule is `RankZero.weakBSD_of_analyticRankZeroTwist`.
+  3. **Rank-zero twists at `ρ` of 89b1 and 113a1** (conductors 801 and 1017): `WeakBSD ↔ rank 0`
+     (`weakBSD_E801_iff`, `weakBSD_E1017_iff`). The ranks themselves are open.
+  4. **The vanishing side.**
+     - Proved unconditionally at 43 (corner `i`) and 53 (corner `ρ`): `central_product_eq_zero_*`.
+     - At 89b, 163 and 197, Gross's Proposition 6.4 at the corner is proved unconditionally. The product
+       `L·L_D = 0` there assumes two named hypotheses:
+       - `IsWeightTwoHeckeSeq` for the normalised theta eigenform;
+       - at 163 and 197, also `HeckeThetaRel` at `ℓ = 2`.
+
+       Both are true classically (Eichler) and do not contain the conclusion.
+  5. **The split side** (`split_heegner.py`, numerical recognition).
+     - The Heegner point at the elliptic point of `X₀(p)` is `O` at 229 (`D = −4`), 277 (`D = −3`), 389 (`D = −4`),
+       and 433 (`D = −3` and `D = −4`).
+     - It has infinite order at 229 (`D = −3`), where it is `(−5/9, 4/27)`, and at 277 (`D = −4`), where it is
+       `(7/4, 9/8)`.
+     - This is exactly the Gross–Zagier pattern.
+- **Open.**
+  - The ranks of the other rank-0 corner twists (801, 1017, 153, 176, 304, 1072), each by a 2-descent over its own
+    cubic field.
+  - The `χ₋₄` twists. The corpus twist rule needs `q ≡ 3 (4)`, and there is no modularity for 17a1 or 19a1.
+  - `IsWeightTwoHeckeSeq` at 89, 163 and 197; the corpus has no `Newform` at these levels.
+  - Strong BSD for `E₉₉` with `#Ш` read from `ψ²`. This needs the Petersson norm against the periods, the
+    Tamagawa numbers and `Ω`.
+  - The split side in Lean, at 389 first. The parametrisation in `BSDLadder/X0ThreeEightyNineCurve` already forces
+    `φ(e₂) = 0`, and what remains is `F(e₂) ≠ 0`.
+- **Interactions.** 1.324 (the corner rule, numerical there and Lean here); `GrossPrime/SmallD`; 1.211; 1.322–1.325;
+  CORNERS-KEY-FACTS K15.
