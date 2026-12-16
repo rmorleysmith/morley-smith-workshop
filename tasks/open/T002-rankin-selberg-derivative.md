@@ -13,6 +13,13 @@ this gives the Gross–Zagier derivative formula; see `docs/DEEP-RUN-PLAN-PART-2
 
 ## Target statements
 
+**Start here (V9, 16 Dec 2026, `docs/V9-REPORT.md` §7).** The Rankin–Selberg identity on `Re s > 0` is already proved,
+as the local step `heq_U` inside `petersson_trace_eq_central_L_product` (`GrossZagier/RankinSelbergOne.lean`). Export
+it as a theorem, for example `rsLambda_eq_gammaL`: for `0 < re s`, `rsLambda hD_fund f (etaWeightND N hD_fund) s`
+equals `2·M^{2s}·(4π²)^{−s}·Γ(s)²·L(f, s)·L(f ⊗ χ_D, s)`, with the constants as in that proof. Then rewrite the old
+theorem to use it. Target 2 below then follows for `Re s > 0`, and target 3 follows by differentiating at `s = 1`
+(`hasDerivAt_rsLambda_one_of_L_eq_zero`).
+
 1. **Derivative as an integral.** `deriv (rsLambda hD_fund f φ) s = ∫ z in domainN (N·|D|), pairing 1 (thetaK
    hD_fund) f z · y⁻¹ · ∂_s completedTwist (scalePt (N·|D|) z) φ s` for all `s`, in particular `s = 1`: the
    derivative under the integral in `rsLambda_eq_integral`, with the needed bounds.

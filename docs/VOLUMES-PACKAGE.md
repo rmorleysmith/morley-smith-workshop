@@ -178,6 +178,16 @@ has a derivative form: "a height is the derivative of a constant term".
   Rankin–Selberg derivative), compare that route with the derivative of the level-`N` Siegel–Weil Eisenstein series.
   The comparison should use the corpus's genus-2 Siegel Eisenstein work (S65), the Brandt module (1.312) and the
   Gross–Keating counts, and decide which route reuses more of the corpus.
+  **Result (16 Dec 2026, `docs/V9-REPORT.md`): the classical route.** The Rankin–Selberg identity on `Re s > 0` is
+  already proved inside `petersson_trace_eq_central_L_product` (a local step, `heq_U`), so T002 starts by exporting
+  it. Heights are to be taken on `E`, not on `J₀(N)`: TauCeti has `canonicalHeight` on elliptic curves but no
+  Jacobians of curves and no Hecke correspondences. The first instances are `N = 11`, `D = −7`, `m = 3`, which is
+  purely archimedean, and then 37a1 over `ℚ(√−7)` at `m ∈ {3, 5}`. The three largest pieces are:
+  - the archimedean identity, comparing Gross–Zagier's Green function with Néron's function on `E(ℂ)`;
+  - holomorphic projection (T001) and the coefficient formula;
+  - Néron local heights on `E`.
+  Kudla's route needs all of the above and more, so it is kept as a pattern only. Gross's formula (1.315) covers the
+  definite case and special values, not derivatives, so it serves as a template and a cross-check.
 
 ## 6. Buildings and torsion (added 16 Dec 2026)
 

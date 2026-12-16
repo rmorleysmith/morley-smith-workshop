@@ -120,8 +120,8 @@ also adds the Neumann–Setzer family symbolic in `k`, weight-12 charts, and `sc
 - stretch: 571a1, whose Ш has order 4.
 
 Then T019 (`open/T019-kolyvagin-depth-n.md`): Kolyvagin at depth `n`, so that `Ш[p^∞]` is bounded by the Heegner index
-at every odd `p` with large image. T013 (`Ш(M19)[3]`) follows. T001 and T002 (the analytic half of Gross–Zagier) wait for the comparison V9 in
-`docs/VOLUMES-PACKAGE.md`.
+at every odd `p` with large image. T013 (`Ш(M19)[3]`) follows. T001 and T002 (the analytic half of Gross–Zagier) are ready: V9 (`docs/V9-REPORT.md`) recommends the
+classical route, and T002 starts from the identity already proved inside `petersson_trace_eq_central_L_product`.
 
 Queued after T014, then claimed and done here on 15 Dec 2026: `done/T016-gross-ternary-389.md` (1.306, 1.307). It proves Gross's ternary relation at 389 through weight 2 and
 Sturm's bound, and the ternary split at every prime (STRUCTURES 1.305).
