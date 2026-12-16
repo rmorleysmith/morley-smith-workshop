@@ -1,4 +1,4 @@
-import TauTrack.MassFormula.ClassList
+import TauTrack.MassFormula.Completeness
 import TauTrack.TernarySplit.Q53System
 
 /-!
@@ -10,7 +10,9 @@ The 5 left `O_0`-ideals `I_0 = O_0, …, I_4` of `Q53Orders.lean` form a
 * `natCard_idealsOfNorm53`: the number of integral left `O_0`-ideals of reduced norm `m` in the
   class of `I_j` is `B(m)_0j = r_0j(2m)/(2 w_j)`;
 * `eq_of_rmul_eq53`: the 5 classes are pairwise distinct;
-* `sum_natCard_idealsOfNorm53`: they contain `σ₁⁽53⁾(m)` integral ideals of norm `m` in all.
+* `sum_natCard_idealsOfNorm53`: they contain `σ₁⁽53⁾(m)` integral ideals of norm `m` in all;
+* `complete53`: under the local count (`Completeness.lean`), they are all the left ideal classes
+  of `O_0`: `#Cls_L O_0 = 5` and `∑ᶠ 1/#O_R(I)^× = (53 − 1)/24`.
 
 Classical (recalled): Eichler (1955), Pizer (1980), Gross (1987, §1). No novelty is claimed.
 
@@ -29,6 +31,41 @@ theorem toAddSubgroup_order53 (i : Fin 5) : (order53 i).toAddSubgroup = latt (or
 
 theorem idB53_zero_zero : idB53 0 0 = 1 := by
   ext <;> simp [idB53, qv, IM53, IM53_0, dI53]
+
+def leC53_0 : Fin 4 → Fin 4 → ℤ := ![![1, 0, 0, 0], ![0, 1, 0, 0], ![-1, 0, 1, 0], ![0, 0, 0, 1]]
+
+theorem leCert53_0 : LattLeCert (dO53 0) (OM53 0) (dI53 0) (IM53 0) leC53_0 := by
+  decide +kernel
+
+def leC53_1 : Fin 4 → Fin 4 → ℤ := ![![2, 0, 0, 0], ![-1, 1, 1, 0], ![0, 2, 0, 0], ![-1, 0, 0, 1]]
+
+theorem leCert53_1 : LattLeCert (dO53 0) (OM53 0) (dI53 1) (IM53 1) leC53_1 := by
+  decide +kernel
+
+def leC53_2 : Fin 4 → Fin 4 → ℤ := ![![2, 0, 0, 0], ![0, 1, 1, 0], ![0, 2, 0, 0], ![-1, -1, 0, 1]]
+
+theorem leCert53_2 : LattLeCert (dO53 0) (OM53 0) (dI53 2) (IM53 2) leC53_2 := by
+  decide +kernel
+
+def leC53_3 : Fin 4 → Fin 4 → ℤ := ![![1, -1, 1, 0], ![4, 0, 0, 0], ![1, -2, 0, 1], ![1, 3, 1, 0]]
+
+theorem leCert53_3 : LattLeCert (dO53 0) (OM53 0) (dI53 3) (IM53 3) leC53_3 := by
+  decide +kernel
+
+def leC53_4 : Fin 4 → Fin 4 → ℤ := ![![-3, -2, 0, 1], ![1, 3, 1, 0], ![5, -2, 0, 1], ![3, 0, -2, 1]]
+
+theorem leCert53_4 : LattLeCert (dO53 0) (OM53 0) (dI53 4) (IM53 4) leC53_4 := by
+  decide +kernel
+
+/-- **The listed ideals are integral**: `I_j ⊆ O_0`. -/
+theorem ideal53_le_order (j : Fin 5) : ideal53 j ≤ (order53 0).toAddSubgroup := by
+  rw [toAddSubgroup_order53]
+  fin_cases j
+  exacts [latt_le_ofZ (dO53_ne 0) (dI53_ne 0) leCert53_0,
+    latt_le_ofZ (dO53_ne 0) (dI53_ne 1) leCert53_1,
+    latt_le_ofZ (dO53_ne 0) (dI53_ne 2) leCert53_2,
+    latt_le_ofZ (dO53_ne 0) (dI53_ne 3) leCert53_3,
+    latt_le_ofZ (dO53_ne 0) (dI53_ne 4) leCert53_4]
 
 theorem n_qglueAll53_zero (j : Fin 5) : (qglueAll53 0 j).n = nI53 j := by
   fin_cases j <;> simp [qglueAll53, qglueUp53, qglueUp53Row_0, qglue53_0_0, qglue53_0_1, qglue53_0_2, qglue53_0_3, qglue53_0_4,
@@ -63,6 +100,7 @@ noncomputable def classList53 : ClassList 53 (-2) (-53) 5 where
   one_mem_zero := by
     have := basis_mem_latt (idB53 0) 0
     rwa [idB53_zero_zero] at this
+  integral := ideal53_le_order
   star_mem i _ hx := star_mem_order53 i hx
   left_mul i o ho y hy := by
     rw [← SetLike.mem_coe, ← leftOrder_ideal53 i] at ho
@@ -98,5 +136,14 @@ theorem eq_of_rmul_eq53 {i j : Fin 5} {α β : Q53.B53} (hα : α ≠ 0) (hβ : 
 theorem sum_natCard_idealsOfNorm53 {m : ℕ} (hm : 0 < m) :
     ∑ j, (Nat.card (classList53.idealsOfNorm j m) : ℚ) = sigmaN 53 m :=
   classList53.sum_natCard_idealsOfNorm hm
+
+/-- **Completeness at level 53 from the local count**: the 5 listed classes are all the left
+ideal classes of `O_0`, and Eichler's mass formula holds over all of them. -/
+theorem complete53
+    (hloc : ∀ T, 0 < T → (overModules (order53 0) T).encard ≤ localBound 53 T) :
+    Nat.card (LeftClass (order53 0)) = 5 ∧
+      ∑ᶠ c : LeftClass (order53 0), (1 : ℚ) / c.unitCount = ((53 : ℕ) - 1 : ℚ) / 24 := by
+  have hs := classList53.classOf_surjective hloc
+  exact ⟨classList53.natCard_leftClass hs, classList53.mass_all hs⟩
 
 end TauTrack.MassFormula.Level53

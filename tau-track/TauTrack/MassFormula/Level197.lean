@@ -1,4 +1,4 @@
-import TauTrack.MassFormula.ClassList
+import TauTrack.MassFormula.Completeness
 import TauTrack.TernarySplit.Q197System
 
 /-!
@@ -10,7 +10,9 @@ The 17 left `O_0`-ideals `I_0 = O_0, …, I_16` of `Q197Orders.lean` form a
 * `natCard_idealsOfNorm197`: the number of integral left `O_0`-ideals of reduced norm `m` in the
   class of `I_j` is `B(m)_0j = r_0j(2m)/(2 w_j)`;
 * `eq_of_rmul_eq197`: the 17 classes are pairwise distinct;
-* `sum_natCard_idealsOfNorm197`: they contain `σ₁⁽197⁾(m)` integral ideals of norm `m` in all.
+* `sum_natCard_idealsOfNorm197`: they contain `σ₁⁽197⁾(m)` integral ideals of norm `m` in all;
+* `complete197`: under the local count (`Completeness.lean`), they are all the left ideal classes
+  of `O_0`: `#Cls_L O_0 = 17` and `∑ᶠ 1/#O_R(I)^× = (197 − 1)/24`.
 
 Classical (recalled): Eichler (1955), Pizer (1980), Gross (1987, §1). No novelty is claimed.
 
@@ -29,6 +31,113 @@ theorem toAddSubgroup_order197 (i : Fin 17) : (order197 i).toAddSubgroup = latt 
 
 theorem idB197_zero_zero : idB197 0 0 = 1 := by
   ext <;> simp [idB197, qv, IM197, IM197_0, dI197]
+
+def leC197_0 : Fin 4 → Fin 4 → ℤ := ![![1, 0, 0, 0], ![0, 1, 0, 0], ![-1, 0, 1, 0], ![0, 0, 0, 1]]
+
+theorem leCert197_0 : LattLeCert (dO197 0) (OM197 0) (dI197 0) (IM197 0) leC197_0 := by
+  decide +kernel
+
+def leC197_1 : Fin 4 → Fin 4 → ℤ := ![![2, 0, 0, 0], ![0, 2, 0, 0], ![-1, 1, 1, 0], ![-1, 0, 0, 1]]
+
+theorem leCert197_1 : LattLeCert (dO197 0) (OM197 0) (dI197 1) (IM197 1) leC197_1 := by
+  decide +kernel
+
+def leC197_2 : Fin 4 → Fin 4 → ℤ := ![![2, 0, 0, 0], ![0, 2, 0, 0], ![0, 1, 1, 0], ![-1, -1, 0, 1]]
+
+theorem leCert197_2 : LattLeCert (dO197 0) (OM197 0) (dI197 2) (IM197 2) leC197_2 := by
+  decide +kernel
+
+def leC197_3 : Fin 4 → Fin 4 → ℤ := ![![4, 0, 0, 0], ![-1, -1, 1, 0], ![0, 4, 0, 0], ![1, 0, 0, 1]]
+
+theorem leCert197_3 : LattLeCert (dO197 0) (OM197 0) (dI197 3) (IM197 3) leC197_3 := by
+  decide +kernel
+
+def leC197_4 : Fin 4 → Fin 4 → ℤ := ![![4, 0, 0, 0], ![1, 1, 1, 0], ![0, 4, 0, 0], ![1, -2, 0, 1]]
+
+theorem leCert197_4 : LattLeCert (dO197 0) (OM197 0) (dI197 4) (IM197 4) leC197_4 := by
+  decide +kernel
+
+def leC197_5 : Fin 4 → Fin 4 → ℤ := ![![4, 0, 0, 0], ![-2, 1, 1, 0], ![0, 4, 0, 0], ![1, 1, 0, 1]]
+
+theorem leCert197_5 : LattLeCert (dO197 0) (OM197 0) (dI197 5) (IM197 5) leC197_5 := by
+  decide +kernel
+
+def leC197_6 : Fin 4 → Fin 4 → ℤ := ![![4, 0, 0, 0], ![0, -1, 1, 0], ![0, 4, 0, 0], ![1, -1, 0, 1]]
+
+theorem leCert197_6 : LattLeCert (dO197 0) (OM197 0) (dI197 6) (IM197 6) leC197_6 := by
+  decide +kernel
+
+def leC197_7 : Fin 4 → Fin 4 → ℤ := ![![-1, 3, 1, 0], ![-3, 0, 0, 1], ![8, 0, 0, 0], ![1, 5, -1, 0]]
+
+theorem leCert197_7 : LattLeCert (dO197 0) (OM197 0) (dI197 7) (IM197 7) leC197_7 := by
+  decide +kernel
+
+def leC197_8 : Fin 4 → Fin 4 → ℤ := ![![3, -1, 1, 0], ![5, 1, -1, 0], ![-3, -4, 0, 1], ![-3, 4, 0, 1]]
+
+theorem leCert197_8 : LattLeCert (dO197 0) (OM197 0) (dI197 8) (IM197 8) leC197_8 := by
+  decide +kernel
+
+def leC197_9 : Fin 4 → Fin 4 → ℤ := ![![1, -3, 1, 0], ![1, -2, 0, 1], ![8, 0, 0, 0], ![1, 5, 1, 0]]
+
+theorem leCert197_9 : LattLeCert (dO197 0) (OM197 0) (dI197 9) (IM197 9) leC197_9 := by
+  decide +kernel
+
+def leC197_10 : Fin 4 → Fin 4 → ℤ := ![![-2, -3, 1, 0], ![1, 1, 0, 1], ![8, 0, 0, 0], ![-2, 5, 1, 0]]
+
+theorem leCert197_10 : LattLeCert (dO197 0) (OM197 0) (dI197 10) (IM197 10) leC197_10 := by
+  decide +kernel
+
+def leC197_11 : Fin 4 → Fin 4 → ℤ := ![![-4, -1, 1, 0], ![4, -1, 1, 0], ![-3, 3, 0, 1], ![3, 5, 0, -1]]
+
+theorem leCert197_11 : LattLeCert (dO197 0) (OM197 0) (dI197 11) (IM197 11) leC197_11 := by
+  decide +kernel
+
+def leC197_12 : Fin 4 → Fin 4 → ℤ := ![![0, 3, 1, 0], ![-3, -1, 0, 1], ![8, 0, 0, 0], ![0, 5, -1, 0]]
+
+theorem leCert197_12 : LattLeCert (dO197 0) (OM197 0) (dI197 12) (IM197 12) leC197_12 := by
+  decide +kernel
+
+def leC197_13 : Fin 4 → Fin 4 → ℤ := ![![5, 0, 0, 1], ![-1, -5, 1, 0], ![11, 0, 0, -1], ![-2, 6, 2, 0]]
+
+theorem leCert197_13 : LattLeCert (dO197 0) (OM197 0) (dI197 13) (IM197 13) leC197_13 := by
+  decide +kernel
+
+def leC197_14 : Fin 4 → Fin 4 → ℤ := ![![-5, -1, 1, 0], ![-3, 4, 0, 1], ![11, -1, 1, 0], ![1, 7, 1, -2]]
+
+theorem leCert197_14 : LattLeCert (dO197 0) (OM197 0) (dI197 14) (IM197 14) leC197_14 := by
+  decide +kernel
+
+def leC197_15 : Fin 4 → Fin 4 → ℤ := ![![1, -3, 1, 0], ![-7, -2, 0, 1], ![9, -2, 0, 1], ![-5, 8, 2, 1]]
+
+theorem leCert197_15 : LattLeCert (dO197 0) (OM197 0) (dI197 15) (IM197 15) leC197_15 := by
+  decide +kernel
+
+def leC197_16 : Fin 4 → Fin 4 → ℤ := ![![-7, -5, 1, 2], ![9, 6, 2, -1], ![10, 0, 0, 2], ![6, -11, -1, 1]]
+
+theorem leCert197_16 : LattLeCert (dO197 0) (OM197 0) (dI197 16) (IM197 16) leC197_16 := by
+  decide +kernel
+
+/-- **The listed ideals are integral**: `I_j ⊆ O_0`. -/
+theorem ideal197_le_order (j : Fin 17) : ideal197 j ≤ (order197 0).toAddSubgroup := by
+  rw [toAddSubgroup_order197]
+  fin_cases j
+  exacts [latt_le_ofZ (dO197_ne 0) (dI197_ne 0) leCert197_0,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 1) leCert197_1,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 2) leCert197_2,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 3) leCert197_3,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 4) leCert197_4,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 5) leCert197_5,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 6) leCert197_6,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 7) leCert197_7,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 8) leCert197_8,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 9) leCert197_9,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 10) leCert197_10,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 11) leCert197_11,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 12) leCert197_12,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 13) leCert197_13,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 14) leCert197_14,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 15) leCert197_15,
+    latt_le_ofZ (dO197_ne 0) (dI197_ne 16) leCert197_16]
 
 theorem n_qglueAll197_zero (j : Fin 17) : (qglueAll197 0 j).n = nI197 j := by
   fin_cases j <;> simp [qglueAll197, qglueUp197, qglueUp197Row_0, qglue197_0_0, qglue197_0_1, qglue197_0_2, qglue197_0_3, qglue197_0_4, qglue197_0_5, qglue197_0_6, qglue197_0_7, qglue197_0_8, qglue197_0_9, qglue197_0_10, qglue197_0_11, qglue197_0_12, qglue197_0_13, qglue197_0_14, qglue197_0_15, qglue197_0_16,
@@ -63,6 +172,7 @@ noncomputable def classList197 : ClassList 197 (-2) (-197) 17 where
   one_mem_zero := by
     have := basis_mem_latt (idB197 0) 0
     rwa [idB197_zero_zero] at this
+  integral := ideal197_le_order
   star_mem i _ hx := star_mem_order197 i hx
   left_mul i o ho y hy := by
     rw [← SetLike.mem_coe, ← leftOrder_ideal197 i] at ho
@@ -98,5 +208,14 @@ theorem eq_of_rmul_eq197 {i j : Fin 17} {α β : Q197.B197} (hα : α ≠ 0) (h�
 theorem sum_natCard_idealsOfNorm197 {m : ℕ} (hm : 0 < m) :
     ∑ j, (Nat.card (classList197.idealsOfNorm j m) : ℚ) = sigmaN 197 m :=
   classList197.sum_natCard_idealsOfNorm hm
+
+/-- **Completeness at level 197 from the local count**: the 17 listed classes are all the left
+ideal classes of `O_0`, and Eichler's mass formula holds over all of them. -/
+theorem complete197
+    (hloc : ∀ T, 0 < T → (overModules (order197 0) T).encard ≤ localBound 197 T) :
+    Nat.card (LeftClass (order197 0)) = 17 ∧
+      ∑ᶠ c : LeftClass (order197 0), (1 : ℚ) / c.unitCount = ((197 : ℕ) - 1 : ℚ) / 24 := by
+  have hs := classList197.classOf_surjective hloc
+  exact ⟨classList197.natCard_leftClass hs, classList197.mass_all hs⟩
 
 end TauTrack.MassFormula.Level197

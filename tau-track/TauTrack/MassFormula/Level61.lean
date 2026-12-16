@@ -1,4 +1,4 @@
-import TauTrack.MassFormula.ClassList
+import TauTrack.MassFormula.Completeness
 import TauTrack.TernarySplit.Q61System
 
 /-!
@@ -10,7 +10,9 @@ The 5 left `O_0`-ideals `I_0 = O_0, …, I_4` of `Q61Orders.lean` form a
 * `natCard_idealsOfNorm61`: the number of integral left `O_0`-ideals of reduced norm `m` in the
   class of `I_j` is `B(m)_0j = r_0j(2m)/(2 w_j)`;
 * `eq_of_rmul_eq61`: the 5 classes are pairwise distinct;
-* `sum_natCard_idealsOfNorm61`: they contain `σ₁⁽61⁾(m)` integral ideals of norm `m` in all.
+* `sum_natCard_idealsOfNorm61`: they contain `σ₁⁽61⁾(m)` integral ideals of norm `m` in all;
+* `complete61`: under the local count (`Completeness.lean`), they are all the left ideal classes
+  of `O_0`: `#Cls_L O_0 = 5` and `∑ᶠ 1/#O_R(I)^× = (61 − 1)/24`.
 
 Classical (recalled): Eichler (1955), Pizer (1980), Gross (1987, §1). No novelty is claimed.
 
@@ -29,6 +31,41 @@ theorem toAddSubgroup_order61 (i : Fin 5) : (order61 i).toAddSubgroup = latt (or
 
 theorem idB61_zero_zero : idB61 0 0 = 1 := by
   ext <;> simp [idB61, qv, IM61, IM61_0, dI61]
+
+def leC61_0 : Fin 4 → Fin 4 → ℤ := ![![1, 0, 0, 0], ![0, 1, 0, 0], ![-1, 0, 1, 0], ![0, 0, 0, 1]]
+
+theorem leCert61_0 : LattLeCert (dO61 0) (OM61 0) (dI61 0) (IM61 0) leC61_0 := by
+  decide +kernel
+
+def leC61_1 : Fin 4 → Fin 4 → ℤ := ![![2, 0, 0, 0], ![-1, 0, 1, 0], ![0, 2, 0, 0], ![-1, 0, 0, 1]]
+
+theorem leCert61_1 : LattLeCert (dO61 0) (OM61 0) (dI61 1) (IM61 1) leC61_1 := by
+  decide +kernel
+
+def leC61_2 : Fin 4 → Fin 4 → ℤ := ![![2, 0, 0, 0], ![0, 0, 1, 0], ![0, 2, 0, 0], ![-1, -1, 0, 1]]
+
+theorem leCert61_2 : LattLeCert (dO61 0) (OM61 0) (dI61 2) (IM61 2) leC61_2 := by
+  decide +kernel
+
+def leC61_3 : Fin 4 → Fin 4 → ℤ := ![![4, 0, 0, 0], ![1, 2, 1, 0], ![-1, -2, 0, 1], ![-1, 2, -1, 0]]
+
+theorem leCert61_3 : LattLeCert (dO61 0) (OM61 0) (dI61 3) (IM61 3) leC61_3 := by
+  decide +kernel
+
+def leC61_4 : Fin 4 → Fin 4 → ℤ := ![![0, 0, 1, 1], ![3, 2, -1, 0], ![5, -2, 0, -1], ![2, 4, 1, -1]]
+
+theorem leCert61_4 : LattLeCert (dO61 0) (OM61 0) (dI61 4) (IM61 4) leC61_4 := by
+  decide +kernel
+
+/-- **The listed ideals are integral**: `I_j ⊆ O_0`. -/
+theorem ideal61_le_order (j : Fin 5) : ideal61 j ≤ (order61 0).toAddSubgroup := by
+  rw [toAddSubgroup_order61]
+  fin_cases j
+  exacts [latt_le_ofZ (dO61_ne 0) (dI61_ne 0) leCert61_0,
+    latt_le_ofZ (dO61_ne 0) (dI61_ne 1) leCert61_1,
+    latt_le_ofZ (dO61_ne 0) (dI61_ne 2) leCert61_2,
+    latt_le_ofZ (dO61_ne 0) (dI61_ne 3) leCert61_3,
+    latt_le_ofZ (dO61_ne 0) (dI61_ne 4) leCert61_4]
 
 theorem n_qglueAll61_zero (j : Fin 5) : (qglueAll61 0 j).n = nI61 j := by
   fin_cases j <;> simp [qglueAll61, qglueUp61, qglueUp61Row_0, qglue61_0_0, qglue61_0_1, qglue61_0_2, qglue61_0_3, qglue61_0_4,
@@ -63,6 +100,7 @@ noncomputable def classList61 : ClassList 61 (-2) (-61) 5 where
   one_mem_zero := by
     have := basis_mem_latt (idB61 0) 0
     rwa [idB61_zero_zero] at this
+  integral := ideal61_le_order
   star_mem i _ hx := star_mem_order61 i hx
   left_mul i o ho y hy := by
     rw [← SetLike.mem_coe, ← leftOrder_ideal61 i] at ho
@@ -98,5 +136,14 @@ theorem eq_of_rmul_eq61 {i j : Fin 5} {α β : Q61.B61} (hα : α ≠ 0) (hβ : 
 theorem sum_natCard_idealsOfNorm61 {m : ℕ} (hm : 0 < m) :
     ∑ j, (Nat.card (classList61.idealsOfNorm j m) : ℚ) = sigmaN 61 m :=
   classList61.sum_natCard_idealsOfNorm hm
+
+/-- **Completeness at level 61 from the local count**: the 5 listed classes are all the left
+ideal classes of `O_0`, and Eichler's mass formula holds over all of them. -/
+theorem complete61
+    (hloc : ∀ T, 0 < T → (overModules (order61 0) T).encard ≤ localBound 61 T) :
+    Nat.card (LeftClass (order61 0)) = 5 ∧
+      ∑ᶠ c : LeftClass (order61 0), (1 : ℚ) / c.unitCount = ((61 : ℕ) - 1 : ℚ) / 24 := by
+  have hs := classList61.classOf_surjective hloc
+  exact ⟨classList61.natCard_leftClass hs, classList61.mass_all hs⟩
 
 end TauTrack.MassFormula.Level61

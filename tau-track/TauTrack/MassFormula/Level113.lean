@@ -1,4 +1,4 @@
-import TauTrack.MassFormula.ClassList
+import TauTrack.MassFormula.Completeness
 import TauTrack.TernarySplit.Q113System
 
 /-!
@@ -10,7 +10,9 @@ The 10 left `O_0`-ideals `I_0 = O_0, …, I_9` of `Q113Orders.lean` form a
 * `natCard_idealsOfNorm113`: the number of integral left `O_0`-ideals of reduced norm `m` in the
   class of `I_j` is `B(m)_0j = r_0j(2m)/(2 w_j)`;
 * `eq_of_rmul_eq113`: the 10 classes are pairwise distinct;
-* `sum_natCard_idealsOfNorm113`: they contain `σ₁⁽113⁾(m)` integral ideals of norm `m` in all.
+* `sum_natCard_idealsOfNorm113`: they contain `σ₁⁽113⁾(m)` integral ideals of norm `m` in all;
+* `complete113`: under the local count (`Completeness.lean`), they are all the left ideal classes
+  of `O_0`: `#Cls_L O_0 = 10` and `∑ᶠ 1/#O_R(I)^× = (113 − 1)/24`.
 
 Classical (recalled): Eichler (1955), Pizer (1980), Gross (1987, §1). No novelty is claimed.
 
@@ -29,6 +31,71 @@ theorem toAddSubgroup_order113 (i : Fin 10) : (order113 i).toAddSubgroup = latt 
 
 theorem idB113_zero_zero : idB113 0 0 = 1 := by
   ext <;> simp [idB113, qv, IM113, IM113_0, dI113]
+
+def leC113_0 : Fin 4 → Fin 4 → ℤ := ![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, 1]]
+
+theorem leCert113_0 : LattLeCert (dO113 0) (OM113 0) (dI113 0) (IM113 0) leC113_0 := by
+  decide +kernel
+
+def leC113_1 : Fin 4 → Fin 4 → ℤ := ![![2, 0, 0, 0], ![2, -2, 0, 0], ![0, 0, 1, 0], ![-1, 1, 0, 1]]
+
+theorem leCert113_1 : LattLeCert (dO113 0) (OM113 0) (dI113 1) (IM113 1) leC113_1 := by
+  decide +kernel
+
+def leC113_2 : Fin 4 → Fin 4 → ℤ := ![![4, 0, 0, 0], ![4, -4, 0, 0], ![0, -2, 1, 0], ![1, -1, 0, 1]]
+
+theorem leCert113_2 : LattLeCert (dO113 0) (OM113 0) (dI113 2) (IM113 2) leC113_2 := by
+  decide +kernel
+
+def leC113_3 : Fin 4 → Fin 4 → ℤ := ![![4, 0, 0, 0], ![-4, 4, 0, 0], ![1, 1, 0, -1], ![2, 0, -1, 0]]
+
+theorem leCert113_3 : LattLeCert (dO113 0) (OM113 0) (dI113 3) (IM113 3) leC113_3 := by
+  decide +kernel
+
+def leC113_4 : Fin 4 → Fin 4 → ℤ := ![![-4, 2, 1, 0], ![-3, -1, 0, 1], ![4, -6, 1, 0], ![8, 0, 0, 0]]
+
+theorem leCert113_4 : LattLeCert (dO113 0) (OM113 0) (dI113 4) (IM113 4) leC113_4 := by
+  decide +kernel
+
+def leC113_5 : Fin 4 → Fin 4 → ℤ := ![![0, -2, 1, 0], ![-1, 1, 0, -1], ![0, -8, 0, 0], ![8, 0, 0, 0]]
+
+theorem leCert113_5 : LattLeCert (dO113 0) (OM113 0) (dI113 5) (IM113 5) leC113_5 := by
+  decide +kernel
+
+def leC113_6 : Fin 4 → Fin 4 → ℤ := ![![1, 1, 0, -1], ![2, 0, -1, 0], ![0, 8, 0, 0], ![8, 0, 0, 0]]
+
+theorem leCert113_6 : LattLeCert (dO113 0) (OM113 0) (dI113 6) (IM113 6) leC113_6 := by
+  decide +kernel
+
+def leC113_7 : Fin 4 → Fin 4 → ℤ := ![![3, 1, 0, -1], ![-4, 2, 1, 0], ![13, -1, 0, 1], ![-1, -13, 1, -1]]
+
+theorem leCert113_7 : LattLeCert (dO113 0) (OM113 0) (dI113 7) (IM113 7) leC113_7 := by
+  decide +kernel
+
+def leC113_8 : Fin 4 → Fin 4 → ℤ := ![![8, -2, 1, 0], ![1, 7, 0, 1], ![-1, 9, 0, -1], ![-9, 7, 1, -1]]
+
+theorem leCert113_8 : LattLeCert (dO113 0) (OM113 0) (dI113 8) (IM113 8) leC113_8 := by
+  decide +kernel
+
+def leC113_9 : Fin 4 → Fin 4 → ℤ := ![![9, -7, 0, -1], ![-2, 8, 1, 0], ![2, 8, -1, 0], ![-9, 1, 1, -1]]
+
+theorem leCert113_9 : LattLeCert (dO113 0) (OM113 0) (dI113 9) (IM113 9) leC113_9 := by
+  decide +kernel
+
+/-- **The listed ideals are integral**: `I_j ⊆ O_0`. -/
+theorem ideal113_le_order (j : Fin 10) : ideal113 j ≤ (order113 0).toAddSubgroup := by
+  rw [toAddSubgroup_order113]
+  fin_cases j
+  exacts [latt_le_ofZ (dO113_ne 0) (dI113_ne 0) leCert113_0,
+    latt_le_ofZ (dO113_ne 0) (dI113_ne 1) leCert113_1,
+    latt_le_ofZ (dO113_ne 0) (dI113_ne 2) leCert113_2,
+    latt_le_ofZ (dO113_ne 0) (dI113_ne 3) leCert113_3,
+    latt_le_ofZ (dO113_ne 0) (dI113_ne 4) leCert113_4,
+    latt_le_ofZ (dO113_ne 0) (dI113_ne 5) leCert113_5,
+    latt_le_ofZ (dO113_ne 0) (dI113_ne 6) leCert113_6,
+    latt_le_ofZ (dO113_ne 0) (dI113_ne 7) leCert113_7,
+    latt_le_ofZ (dO113_ne 0) (dI113_ne 8) leCert113_8,
+    latt_le_ofZ (dO113_ne 0) (dI113_ne 9) leCert113_9]
 
 theorem n_qglueAll113_zero (j : Fin 10) : (qglueAll113 0 j).n = nI113 j := by
   fin_cases j <;> simp [qglueAll113, qglueUp113, qglueUp113Row_0, qglue113_0_0, qglue113_0_1, qglue113_0_2, qglue113_0_3, qglue113_0_4, qglue113_0_5, qglue113_0_6, qglue113_0_7, qglue113_0_8, qglue113_0_9,
@@ -63,6 +130,7 @@ noncomputable def classList113 : ClassList 113 (-113) (-3) 10 where
   one_mem_zero := by
     have := basis_mem_latt (idB113 0) 0
     rwa [idB113_zero_zero] at this
+  integral := ideal113_le_order
   star_mem i _ hx := star_mem_order113 i hx
   left_mul i o ho y hy := by
     rw [← SetLike.mem_coe, ← leftOrder_ideal113 i] at ho
@@ -98,5 +166,14 @@ theorem eq_of_rmul_eq113 {i j : Fin 10} {α β : Q113.B113} (hα : α ≠ 0) (h�
 theorem sum_natCard_idealsOfNorm113 {m : ℕ} (hm : 0 < m) :
     ∑ j, (Nat.card (classList113.idealsOfNorm j m) : ℚ) = sigmaN 113 m :=
   classList113.sum_natCard_idealsOfNorm hm
+
+/-- **Completeness at level 113 from the local count**: the 10 listed classes are all the left
+ideal classes of `O_0`, and Eichler's mass formula holds over all of them. -/
+theorem complete113
+    (hloc : ∀ T, 0 < T → (overModules (order113 0) T).encard ≤ localBound 113 T) :
+    Nat.card (LeftClass (order113 0)) = 10 ∧
+      ∑ᶠ c : LeftClass (order113 0), (1 : ℚ) / c.unitCount = ((113 : ℕ) - 1 : ℚ) / 24 := by
+  have hs := classList113.classOf_surjective hloc
+  exact ⟨classList113.natCard_leftClass hs, classList113.mass_all hs⟩
 
 end TauTrack.MassFormula.Level113

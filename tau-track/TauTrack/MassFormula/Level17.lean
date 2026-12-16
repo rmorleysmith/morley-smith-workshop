@@ -1,4 +1,4 @@
-import TauTrack.MassFormula.ClassList
+import TauTrack.MassFormula.Completeness
 import TauTrack.TernarySplit.Q17System
 
 /-!
@@ -10,7 +10,9 @@ The 2 left `O_0`-ideals `I_0 = O_0, …, I_1` of `Q17Orders.lean` form a
 * `natCard_idealsOfNorm17`: the number of integral left `O_0`-ideals of reduced norm `m` in the
   class of `I_j` is `B(m)_0j = r_0j(2m)/(2 w_j)`;
 * `eq_of_rmul_eq17`: the 2 classes are pairwise distinct;
-* `sum_natCard_idealsOfNorm17`: they contain `σ₁⁽17⁾(m)` integral ideals of norm `m` in all.
+* `sum_natCard_idealsOfNorm17`: they contain `σ₁⁽17⁾(m)` integral ideals of norm `m` in all;
+* `complete17`: under the local count (`Completeness.lean`), they are all the left ideal classes
+  of `O_0`: `#Cls_L O_0 = 2` and `∑ᶠ 1/#O_R(I)^× = (17 − 1)/24`.
 
 Classical (recalled): Eichler (1955), Pizer (1980), Gross (1987, §1). No novelty is claimed.
 
@@ -29,6 +31,23 @@ theorem toAddSubgroup_order17 (i : Fin 2) : (order17 i).toAddSubgroup = latt (or
 
 theorem idB17_zero_zero : idB17 0 0 = 1 := by
   ext <;> simp [idB17, qv, IM17, IM17_0, dI17]
+
+def leC17_0 : Fin 4 → Fin 4 → ℤ := ![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, 1]]
+
+theorem leCert17_0 : LattLeCert (dO17 0) (OM17 0) (dI17 0) (IM17 0) leC17_0 := by
+  decide +kernel
+
+def leC17_1 : Fin 4 → Fin 4 → ℤ := ![![2, 0, 0, 0], ![2, -2, 0, 0], ![0, 0, 1, 0], ![-1, 1, 0, 1]]
+
+theorem leCert17_1 : LattLeCert (dO17 0) (OM17 0) (dI17 1) (IM17 1) leC17_1 := by
+  decide +kernel
+
+/-- **The listed ideals are integral**: `I_j ⊆ O_0`. -/
+theorem ideal17_le_order (j : Fin 2) : ideal17 j ≤ (order17 0).toAddSubgroup := by
+  rw [toAddSubgroup_order17]
+  fin_cases j
+  exacts [latt_le_ofZ (dO17_ne 0) (dI17_ne 0) leCert17_0,
+    latt_le_ofZ (dO17_ne 0) (dI17_ne 1) leCert17_1]
 
 theorem n_qglueAll17_zero (j : Fin 2) : (qglueAll17 0 j).n = nI17 j := by
   fin_cases j <;> simp [qglueAll17, qglueUp17, qglueUp17Row_0, qglue17_0_0, qglue17_0_1,
@@ -63,6 +82,7 @@ noncomputable def classList17 : ClassList 17 (-17) (-3) 2 where
   one_mem_zero := by
     have := basis_mem_latt (idB17 0) 0
     rwa [idB17_zero_zero] at this
+  integral := ideal17_le_order
   star_mem i _ hx := star_mem_order17 i hx
   left_mul i o ho y hy := by
     rw [← SetLike.mem_coe, ← leftOrder_ideal17 i] at ho
@@ -98,5 +118,14 @@ theorem eq_of_rmul_eq17 {i j : Fin 2} {α β : Q17.B17} (hα : α ≠ 0) (hβ : 
 theorem sum_natCard_idealsOfNorm17 {m : ℕ} (hm : 0 < m) :
     ∑ j, (Nat.card (classList17.idealsOfNorm j m) : ℚ) = sigmaN 17 m :=
   classList17.sum_natCard_idealsOfNorm hm
+
+/-- **Completeness at level 17 from the local count**: the 2 listed classes are all the left
+ideal classes of `O_0`, and Eichler's mass formula holds over all of them. -/
+theorem complete17
+    (hloc : ∀ T, 0 < T → (overModules (order17 0) T).encard ≤ localBound 17 T) :
+    Nat.card (LeftClass (order17 0)) = 2 ∧
+      ∑ᶠ c : LeftClass (order17 0), (1 : ℚ) / c.unitCount = ((17 : ℕ) - 1 : ℚ) / 24 := by
+  have hs := classList17.classOf_surjective hloc
+  exact ⟨classList17.natCard_leftClass hs, classList17.mass_all hs⟩
 
 end TauTrack.MassFormula.Level17

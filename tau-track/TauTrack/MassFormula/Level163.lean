@@ -1,4 +1,4 @@
-import TauTrack.MassFormula.ClassList
+import TauTrack.MassFormula.Completeness
 import TauTrack.TernarySplit.Q163System
 
 /-!
@@ -10,7 +10,9 @@ The 14 left `O_0`-ideals `I_0 = O_0, …, I_13` of `Q163Orders.lean` form a
 * `natCard_idealsOfNorm163`: the number of integral left `O_0`-ideals of reduced norm `m` in the
   class of `I_j` is `B(m)_0j = r_0j(2m)/(2 w_j)`;
 * `eq_of_rmul_eq163`: the 14 classes are pairwise distinct;
-* `sum_natCard_idealsOfNorm163`: they contain `σ₁⁽163⁾(m)` integral ideals of norm `m` in all.
+* `sum_natCard_idealsOfNorm163`: they contain `σ₁⁽163⁾(m)` integral ideals of norm `m` in all;
+* `complete163`: under the local count (`Completeness.lean`), they are all the left ideal classes
+  of `O_0`: `#Cls_L O_0 = 14` and `∑ᶠ 1/#O_R(I)^× = (163 − 1)/24`.
 
 Classical (recalled): Eichler (1955), Pizer (1980), Gross (1987, §1). No novelty is claimed.
 
@@ -29,6 +31,95 @@ theorem toAddSubgroup_order163 (i : Fin 14) : (order163 i).toAddSubgroup = latt 
 
 theorem idB163_zero_zero : idB163 0 0 = 1 := by
   ext <;> simp [idB163, qv, IM163, IM163_0, dI163]
+
+def leC163_0 : Fin 4 → Fin 4 → ℤ := ![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, 1]]
+
+theorem leCert163_0 : LattLeCert (dO163 0) (OM163 0) (dI163 0) (IM163 0) leC163_0 := by
+  decide +kernel
+
+def leC163_1 : Fin 4 → Fin 4 → ℤ := ![![2, 0, 0, 0], ![0, 2, 0, 0], ![0, 1, 1, 0], ![1, 0, 0, 1]]
+
+theorem leCert163_1 : LattLeCert (dO163 0) (OM163 0) (dI163 1) (IM163 1) leC163_1 := by
+  decide +kernel
+
+def leC163_2 : Fin 4 → Fin 4 → ℤ := ![![4, 0, 0, 0], ![0, 4, 0, 0], ![-2, 1, 1, 0], ![-1, -2, 0, 1]]
+
+theorem leCert163_2 : LattLeCert (dO163 0) (OM163 0) (dI163 2) (IM163 2) leC163_2 := by
+  decide +kernel
+
+def leC163_3 : Fin 4 → Fin 4 → ℤ := ![![4, 0, 0, 0], ![0, 4, 0, 0], ![-2, -1, 1, 0], ![1, -2, 0, 1]]
+
+theorem leCert163_3 : LattLeCert (dO163 0) (OM163 0) (dI163 3) (IM163 3) leC163_3 := by
+  decide +kernel
+
+def leC163_4 : Fin 4 → Fin 4 → ℤ := ![![2, 1, 1, 0], ![-1, 2, 0, 1], ![8, 0, 0, 0], ![0, 8, 0, 0]]
+
+theorem leCert163_4 : LattLeCert (dO163 0) (OM163 0) (dI163 4) (IM163 4) leC163_4 := by
+  decide +kernel
+
+def leC163_5 : Fin 4 → Fin 4 → ℤ := ![![2, -3, 1, 0], ![0, 8, 0, 0], ![3, 2, 0, 1], ![8, 0, 0, 0]]
+
+theorem leCert163_5 : LattLeCert (dO163 0) (OM163 0) (dI163 5) (IM163 5) leC163_5 := by
+  decide +kernel
+
+def leC163_6 : Fin 4 → Fin 4 → ℤ := ![![2, 3, 1, 0], ![0, 8, 0, 0], ![-3, 2, 0, 1], ![8, 0, 0, 0]]
+
+theorem leCert163_6 : LattLeCert (dO163 0) (OM163 0) (dI163 6) (IM163 6) leC163_6 := by
+  decide +kernel
+
+def leC163_7 : Fin 4 → Fin 4 → ℤ := ![![2, -1, 1, 0], ![1, 2, 0, 1], ![8, 0, 0, 0], ![0, 8, 0, 0]]
+
+theorem leCert163_7 : LattLeCert (dO163 0) (OM163 0) (dI163 7) (IM163 7) leC163_7 := by
+  decide +kernel
+
+def leC163_8 : Fin 4 → Fin 4 → ℤ := ![![2, 1, 1, 0], ![-1, 2, 0, 1], ![14, -1, -1, 0], ![1, 14, 0, -1]]
+
+theorem leCert163_8 : LattLeCert (dO163 0) (OM163 0) (dI163 8) (IM163 8) leC163_8 := by
+  decide +kernel
+
+def leC163_9 : Fin 4 → Fin 4 → ℤ := ![![-6, 5, 1, 0], ![-5, -6, 0, 1], ![5, -1, 1, 1], ![1, 5, -1, 1]]
+
+theorem leCert163_9 : LattLeCert (dO163 0) (OM163 0) (dI163 9) (IM163 9) leC163_9 := by
+  decide +kernel
+
+def leC163_10 : Fin 4 → Fin 4 → ℤ := ![![-6, -3, 1, 0], ![3, -6, 0, 1], ![7, 3, 1, -1], ![-3, 7, 1, 1]]
+
+theorem leCert163_10 : LattLeCert (dO163 0) (OM163 0) (dI163 10) (IM163 10) leC163_10 := by
+  decide +kernel
+
+def leC163_11 : Fin 4 → Fin 4 → ℤ := ![![-6, 3, 1, 0], ![-3, -6, 0, 1], ![7, -3, 1, 1], ![3, 7, -1, 1]]
+
+theorem leCert163_11 : LattLeCert (dO163 0) (OM163 0) (dI163 11) (IM163 11) leC163_11 := by
+  decide +kernel
+
+def leC163_12 : Fin 4 → Fin 4 → ℤ := ![![-6, -5, 1, 0], ![5, -6, 0, 1], ![5, 1, 1, -1], ![-1, 5, 1, 1]]
+
+theorem leCert163_12 : LattLeCert (dO163 0) (OM163 0) (dI163 12) (IM163 12) leC163_12 := by
+  decide +kernel
+
+def leC163_13 : Fin 4 → Fin 4 → ℤ := ![![2, -1, 1, 0], ![1, 2, 0, 1], ![14, 1, -1, 0], ![-1, 14, 0, -1]]
+
+theorem leCert163_13 : LattLeCert (dO163 0) (OM163 0) (dI163 13) (IM163 13) leC163_13 := by
+  decide +kernel
+
+/-- **The listed ideals are integral**: `I_j ⊆ O_0`. -/
+theorem ideal163_le_order (j : Fin 14) : ideal163 j ≤ (order163 0).toAddSubgroup := by
+  rw [toAddSubgroup_order163]
+  fin_cases j
+  exacts [latt_le_ofZ (dO163_ne 0) (dI163_ne 0) leCert163_0,
+    latt_le_ofZ (dO163_ne 0) (dI163_ne 1) leCert163_1,
+    latt_le_ofZ (dO163_ne 0) (dI163_ne 2) leCert163_2,
+    latt_le_ofZ (dO163_ne 0) (dI163_ne 3) leCert163_3,
+    latt_le_ofZ (dO163_ne 0) (dI163_ne 4) leCert163_4,
+    latt_le_ofZ (dO163_ne 0) (dI163_ne 5) leCert163_5,
+    latt_le_ofZ (dO163_ne 0) (dI163_ne 6) leCert163_6,
+    latt_le_ofZ (dO163_ne 0) (dI163_ne 7) leCert163_7,
+    latt_le_ofZ (dO163_ne 0) (dI163_ne 8) leCert163_8,
+    latt_le_ofZ (dO163_ne 0) (dI163_ne 9) leCert163_9,
+    latt_le_ofZ (dO163_ne 0) (dI163_ne 10) leCert163_10,
+    latt_le_ofZ (dO163_ne 0) (dI163_ne 11) leCert163_11,
+    latt_le_ofZ (dO163_ne 0) (dI163_ne 12) leCert163_12,
+    latt_le_ofZ (dO163_ne 0) (dI163_ne 13) leCert163_13]
 
 theorem n_qglueAll163_zero (j : Fin 14) : (qglueAll163 0 j).n = nI163 j := by
   fin_cases j <;> simp [qglueAll163, qglueUp163, qglueUp163Row_0, qglue163_0_0, qglue163_0_1, qglue163_0_2, qglue163_0_3, qglue163_0_4, qglue163_0_5, qglue163_0_6, qglue163_0_7, qglue163_0_8, qglue163_0_9, qglue163_0_10, qglue163_0_11, qglue163_0_12, qglue163_0_13,
@@ -63,6 +154,7 @@ noncomputable def classList163 : ClassList 163 (-1) (-163) 14 where
   one_mem_zero := by
     have := basis_mem_latt (idB163 0) 0
     rwa [idB163_zero_zero] at this
+  integral := ideal163_le_order
   star_mem i _ hx := star_mem_order163 i hx
   left_mul i o ho y hy := by
     rw [← SetLike.mem_coe, ← leftOrder_ideal163 i] at ho
@@ -98,5 +190,14 @@ theorem eq_of_rmul_eq163 {i j : Fin 14} {α β : Q163.B163} (hα : α ≠ 0) (h�
 theorem sum_natCard_idealsOfNorm163 {m : ℕ} (hm : 0 < m) :
     ∑ j, (Nat.card (classList163.idealsOfNorm j m) : ℚ) = sigmaN 163 m :=
   classList163.sum_natCard_idealsOfNorm hm
+
+/-- **Completeness at level 163 from the local count**: the 14 listed classes are all the left
+ideal classes of `O_0`, and Eichler's mass formula holds over all of them. -/
+theorem complete163
+    (hloc : ∀ T, 0 < T → (overModules (order163 0) T).encard ≤ localBound 163 T) :
+    Nat.card (LeftClass (order163 0)) = 14 ∧
+      ∑ᶠ c : LeftClass (order163 0), (1 : ℚ) / c.unitCount = ((163 : ℕ) - 1 : ℚ) / 24 := by
+  have hs := classList163.classOf_surjective hloc
+  exact ⟨classList163.natCard_leftClass hs, classList163.mass_all hs⟩
 
 end TauTrack.MassFormula.Level163

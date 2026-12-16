@@ -1,4 +1,4 @@
-import TauTrack.MassFormula.ClassList
+import TauTrack.MassFormula.Completeness
 import TauTrack.TernarySplit.Q109System
 
 /-!
@@ -10,7 +10,9 @@ The 9 left `O_0`-ideals `I_0 = O_0, …, I_8` of `Q109Orders.lean` form a
 * `natCard_idealsOfNorm109`: the number of integral left `O_0`-ideals of reduced norm `m` in the
   class of `I_j` is `B(m)_0j = r_0j(2m)/(2 w_j)`;
 * `eq_of_rmul_eq109`: the 9 classes are pairwise distinct;
-* `sum_natCard_idealsOfNorm109`: they contain `σ₁⁽109⁾(m)` integral ideals of norm `m` in all.
+* `sum_natCard_idealsOfNorm109`: they contain `σ₁⁽109⁾(m)` integral ideals of norm `m` in all;
+* `complete109`: under the local count (`Completeness.lean`), they are all the left ideal classes
+  of `O_0`: `#Cls_L O_0 = 9` and `∑ᶠ 1/#O_R(I)^× = (109 − 1)/24`.
 
 Classical (recalled): Eichler (1955), Pizer (1980), Gross (1987, §1). No novelty is claimed.
 
@@ -29,6 +31,65 @@ theorem toAddSubgroup_order109 (i : Fin 9) : (order109 i).toAddSubgroup = latt (
 
 theorem idB109_zero_zero : idB109 0 0 = 1 := by
   ext <;> simp [idB109, qv, IM109, IM109_0, dI109]
+
+def leC109_0 : Fin 4 → Fin 4 → ℤ := ![![1, 0, 0, 0], ![0, 1, 0, 0], ![-1, 0, 1, 0], ![0, 0, 0, 1]]
+
+theorem leCert109_0 : LattLeCert (dO109 0) (OM109 0) (dI109 0) (IM109 0) leC109_0 := by
+  decide +kernel
+
+def leC109_1 : Fin 4 → Fin 4 → ℤ := ![![2, 0, 0, 0], ![0, 2, 0, 0], ![-1, 0, 1, 0], ![-1, 0, 0, 1]]
+
+theorem leCert109_1 : LattLeCert (dO109 0) (OM109 0) (dI109 1) (IM109 1) leC109_1 := by
+  decide +kernel
+
+def leC109_2 : Fin 4 → Fin 4 → ℤ := ![![2, 0, 0, 0], ![0, 2, 0, 0], ![0, 0, 1, 0], ![-1, -1, 0, 1]]
+
+theorem leCert109_2 : LattLeCert (dO109 0) (OM109 0) (dI109 2) (IM109 2) leC109_2 := by
+  decide +kernel
+
+def leC109_3 : Fin 4 → Fin 4 → ℤ := ![![4, 0, 0, 0], ![-1, 2, 1, 0], ![1, 2, -1, 0], ![-1, 0, 0, 1]]
+
+theorem leCert109_3 : LattLeCert (dO109 0) (OM109 0) (dI109 3) (IM109 3) leC109_3 := by
+  decide +kernel
+
+def leC109_4 : Fin 4 → Fin 4 → ℤ := ![![4, 0, 0, 0], ![1, 0, 1, 0], ![0, 4, 0, 0], ![-1, -2, 0, 1]]
+
+theorem leCert109_4 : LattLeCert (dO109 0) (OM109 0) (dI109 4) (IM109 4) leC109_4 := by
+  decide +kernel
+
+def leC109_5 : Fin 4 → Fin 4 → ℤ := ![![4, 0, 0, 0], ![0, 2, 1, 0], ![0, 2, -1, 0], ![-1, -1, 0, 1]]
+
+theorem leCert109_5 : LattLeCert (dO109 0) (OM109 0) (dI109 5) (IM109 5) leC109_5 := by
+  decide +kernel
+
+def leC109_6 : Fin 4 → Fin 4 → ℤ := ![![-1, -2, 1, 0], ![3, 0, 0, 1], ![5, 0, 0, -1], ![-1, 6, 1, 0]]
+
+theorem leCert109_6 : LattLeCert (dO109 0) (OM109 0) (dI109 6) (IM109 6) leC109_6 := by
+  decide +kernel
+
+def leC109_7 : Fin 4 → Fin 4 → ℤ := ![![-1, 2, 0, 1], ![-2, 2, 1, -1], ![4, 2, -1, -1], ![8, 0, 0, 0]]
+
+theorem leCert109_7 : LattLeCert (dO109 0) (OM109 0) (dI109 7) (IM109 7) leC109_7 := by
+  decide +kernel
+
+def leC109_8 : Fin 4 → Fin 4 → ℤ := ![![0, -2, 1, 0], ![3, -1, 0, 1], ![5, 1, 0, -1], ![0, 6, 1, 0]]
+
+theorem leCert109_8 : LattLeCert (dO109 0) (OM109 0) (dI109 8) (IM109 8) leC109_8 := by
+  decide +kernel
+
+/-- **The listed ideals are integral**: `I_j ⊆ O_0`. -/
+theorem ideal109_le_order (j : Fin 9) : ideal109 j ≤ (order109 0).toAddSubgroup := by
+  rw [toAddSubgroup_order109]
+  fin_cases j
+  exacts [latt_le_ofZ (dO109_ne 0) (dI109_ne 0) leCert109_0,
+    latt_le_ofZ (dO109_ne 0) (dI109_ne 1) leCert109_1,
+    latt_le_ofZ (dO109_ne 0) (dI109_ne 2) leCert109_2,
+    latt_le_ofZ (dO109_ne 0) (dI109_ne 3) leCert109_3,
+    latt_le_ofZ (dO109_ne 0) (dI109_ne 4) leCert109_4,
+    latt_le_ofZ (dO109_ne 0) (dI109_ne 5) leCert109_5,
+    latt_le_ofZ (dO109_ne 0) (dI109_ne 6) leCert109_6,
+    latt_le_ofZ (dO109_ne 0) (dI109_ne 7) leCert109_7,
+    latt_le_ofZ (dO109_ne 0) (dI109_ne 8) leCert109_8]
 
 theorem n_qglueAll109_zero (j : Fin 9) : (qglueAll109 0 j).n = nI109 j := by
   fin_cases j <;> simp [qglueAll109, qglueUp109, qglueUp109Row_0, qglue109_0_0, qglue109_0_1, qglue109_0_2, qglue109_0_3, qglue109_0_4, qglue109_0_5, qglue109_0_6, qglue109_0_7, qglue109_0_8,
@@ -63,6 +124,7 @@ noncomputable def classList109 : ClassList 109 (-2) (-109) 9 where
   one_mem_zero := by
     have := basis_mem_latt (idB109 0) 0
     rwa [idB109_zero_zero] at this
+  integral := ideal109_le_order
   star_mem i _ hx := star_mem_order109 i hx
   left_mul i o ho y hy := by
     rw [← SetLike.mem_coe, ← leftOrder_ideal109 i] at ho
@@ -98,5 +160,14 @@ theorem eq_of_rmul_eq109 {i j : Fin 9} {α β : Q109.B109} (hα : α ≠ 0) (hβ
 theorem sum_natCard_idealsOfNorm109 {m : ℕ} (hm : 0 < m) :
     ∑ j, (Nat.card (classList109.idealsOfNorm j m) : ℚ) = sigmaN 109 m :=
   classList109.sum_natCard_idealsOfNorm hm
+
+/-- **Completeness at level 109 from the local count**: the 9 listed classes are all the left
+ideal classes of `O_0`, and Eichler's mass formula holds over all of them. -/
+theorem complete109
+    (hloc : ∀ T, 0 < T → (overModules (order109 0) T).encard ≤ localBound 109 T) :
+    Nat.card (LeftClass (order109 0)) = 9 ∧
+      ∑ᶠ c : LeftClass (order109 0), (1 : ℚ) / c.unitCount = ((109 : ℕ) - 1 : ℚ) / 24 := by
+  have hs := classList109.classOf_surjective hloc
+  exact ⟨classList109.natCard_leftClass hs, classList109.mass_all hs⟩
 
 end TauTrack.MassFormula.Level109

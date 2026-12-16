@@ -1,4 +1,4 @@
-import TauTrack.MassFormula.ClassList
+import TauTrack.MassFormula.Completeness
 import TauTrack.TernarySplit.Q11System
 
 /-!
@@ -10,7 +10,9 @@ The 2 left `O_0`-ideals `I_0 = O_0, …, I_1` of `Q11Orders.lean` form a
 * `natCard_idealsOfNorm11`: the number of integral left `O_0`-ideals of reduced norm `m` in the
   class of `I_j` is `B(m)_0j = r_0j(2m)/(2 w_j)`;
 * `eq_of_rmul_eq11`: the 2 classes are pairwise distinct;
-* `sum_natCard_idealsOfNorm11`: they contain `σ₁⁽11⁾(m)` integral ideals of norm `m` in all.
+* `sum_natCard_idealsOfNorm11`: they contain `σ₁⁽11⁾(m)` integral ideals of norm `m` in all;
+* `complete11`: under the local count (`Completeness.lean`), they are all the left ideal classes
+  of `O_0`: `#Cls_L O_0 = 2` and `∑ᶠ 1/#O_R(I)^× = (11 − 1)/24`.
 
 Classical (recalled): Eichler (1955), Pizer (1980), Gross (1987, §1). No novelty is claimed.
 
@@ -29,6 +31,23 @@ theorem toAddSubgroup_order11 (i : Fin 2) : (order11 i).toAddSubgroup = latt (or
 
 theorem idB11_zero_zero : idB11 0 0 = 1 := by
   ext <;> simp [idB11, qv, IM11, IM11_0, dI11]
+
+def leC11_0 : Fin 4 → Fin 4 → ℤ := ![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, 1]]
+
+theorem leCert11_0 : LattLeCert (dO11 0) (OM11 0) (dI11 0) (IM11 0) leC11_0 := by
+  decide +kernel
+
+def leC11_1 : Fin 4 → Fin 4 → ℤ := ![![2, 0, 0, 0], ![0, 1, 1, 0], ![0, 1, -1, 0], ![1, 0, 0, 1]]
+
+theorem leCert11_1 : LattLeCert (dO11 0) (OM11 0) (dI11 1) (IM11 1) leC11_1 := by
+  decide +kernel
+
+/-- **The listed ideals are integral**: `I_j ⊆ O_0`. -/
+theorem ideal11_le_order (j : Fin 2) : ideal11 j ≤ (order11 0).toAddSubgroup := by
+  rw [toAddSubgroup_order11]
+  fin_cases j
+  exacts [latt_le_ofZ (dO11_ne 0) (dI11_ne 0) leCert11_0,
+    latt_le_ofZ (dO11_ne 0) (dI11_ne 1) leCert11_1]
 
 theorem n_qglueAll11_zero (j : Fin 2) : (qglueAll11 0 j).n = nI11 j := by
   fin_cases j <;> simp [qglueAll11, qglueUp11, qglueUp11Row_0, qglue11_0_0, qglue11_0_1,
@@ -63,6 +82,7 @@ noncomputable def classList11 : ClassList 11 (-1) (-11) 2 where
   one_mem_zero := by
     have := basis_mem_latt (idB11 0) 0
     rwa [idB11_zero_zero] at this
+  integral := ideal11_le_order
   star_mem i _ hx := star_mem_order11 i hx
   left_mul i o ho y hy := by
     rw [← SetLike.mem_coe, ← leftOrder_ideal11 i] at ho
@@ -98,5 +118,14 @@ theorem eq_of_rmul_eq11 {i j : Fin 2} {α β : Q11.B11} (hα : α ≠ 0) (hβ : 
 theorem sum_natCard_idealsOfNorm11 {m : ℕ} (hm : 0 < m) :
     ∑ j, (Nat.card (classList11.idealsOfNorm j m) : ℚ) = sigmaN 11 m :=
   classList11.sum_natCard_idealsOfNorm hm
+
+/-- **Completeness at level 11 from the local count**: the 2 listed classes are all the left
+ideal classes of `O_0`, and Eichler's mass formula holds over all of them. -/
+theorem complete11
+    (hloc : ∀ T, 0 < T → (overModules (order11 0) T).encard ≤ localBound 11 T) :
+    Nat.card (LeftClass (order11 0)) = 2 ∧
+      ∑ᶠ c : LeftClass (order11 0), (1 : ℚ) / c.unitCount = ((11 : ℕ) - 1 : ℚ) / 24 := by
+  have hs := classList11.classOf_surjective hloc
+  exact ⟨classList11.natCard_leftClass hs, classList11.mass_all hs⟩
 
 end TauTrack.MassFormula.Level11

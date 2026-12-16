@@ -1,4 +1,4 @@
-import TauTrack.MassFormula.ClassList
+import TauTrack.MassFormula.Completeness
 import TauTrack.TernarySplit.Q43System
 
 /-!
@@ -10,7 +10,9 @@ The 4 left `O_0`-ideals `I_0 = O_0, …, I_3` of `Q43Orders.lean` form a
 * `natCard_idealsOfNorm43`: the number of integral left `O_0`-ideals of reduced norm `m` in the
   class of `I_j` is `B(m)_0j = r_0j(2m)/(2 w_j)`;
 * `eq_of_rmul_eq43`: the 4 classes are pairwise distinct;
-* `sum_natCard_idealsOfNorm43`: they contain `σ₁⁽43⁾(m)` integral ideals of norm `m` in all.
+* `sum_natCard_idealsOfNorm43`: they contain `σ₁⁽43⁾(m)` integral ideals of norm `m` in all;
+* `complete43`: under the local count (`Completeness.lean`), they are all the left ideal classes
+  of `O_0`: `#Cls_L O_0 = 4` and `∑ᶠ 1/#O_R(I)^× = (43 − 1)/24`.
 
 Classical (recalled): Eichler (1955), Pizer (1980), Gross (1987, §1). No novelty is claimed.
 
@@ -29,6 +31,35 @@ theorem toAddSubgroup_order43 (i : Fin 4) : (order43 i).toAddSubgroup = latt (or
 
 theorem idB43_zero_zero : idB43 0 0 = 1 := by
   ext <;> simp [idB43, qv, IM43, IM43_0, dI43]
+
+def leC43_0 : Fin 4 → Fin 4 → ℤ := ![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, 1]]
+
+theorem leCert43_0 : LattLeCert (dO43 0) (OM43 0) (dI43 0) (IM43 0) leC43_0 := by
+  decide +kernel
+
+def leC43_1 : Fin 4 → Fin 4 → ℤ := ![![2, 0, 0, 0], ![0, 2, 0, 0], ![0, 1, 1, 0], ![1, 0, 0, 1]]
+
+theorem leCert43_1 : LattLeCert (dO43 0) (OM43 0) (dI43 1) (IM43 1) leC43_1 := by
+  decide +kernel
+
+def leC43_2 : Fin 4 → Fin 4 → ℤ := ![![0, 1, 1, 0], ![-1, 0, 0, 1], ![0, 4, 0, 0], ![4, 0, 0, 0]]
+
+theorem leCert43_2 : LattLeCert (dO43 0) (OM43 0) (dI43 2) (IM43 2) leC43_2 := by
+  decide +kernel
+
+def leC43_3 : Fin 4 → Fin 4 → ℤ := ![![0, -1, 1, 0], ![1, 0, 0, 1], ![0, 4, 0, 0], ![4, 0, 0, 0]]
+
+theorem leCert43_3 : LattLeCert (dO43 0) (OM43 0) (dI43 3) (IM43 3) leC43_3 := by
+  decide +kernel
+
+/-- **The listed ideals are integral**: `I_j ⊆ O_0`. -/
+theorem ideal43_le_order (j : Fin 4) : ideal43 j ≤ (order43 0).toAddSubgroup := by
+  rw [toAddSubgroup_order43]
+  fin_cases j
+  exacts [latt_le_ofZ (dO43_ne 0) (dI43_ne 0) leCert43_0,
+    latt_le_ofZ (dO43_ne 0) (dI43_ne 1) leCert43_1,
+    latt_le_ofZ (dO43_ne 0) (dI43_ne 2) leCert43_2,
+    latt_le_ofZ (dO43_ne 0) (dI43_ne 3) leCert43_3]
 
 theorem n_qglueAll43_zero (j : Fin 4) : (qglueAll43 0 j).n = nI43 j := by
   fin_cases j <;> simp [qglueAll43, qglueUp43, qglueUp43Row_0, qglue43_0_0, qglue43_0_1, qglue43_0_2, qglue43_0_3,
@@ -63,6 +94,7 @@ noncomputable def classList43 : ClassList 43 (-1) (-43) 4 where
   one_mem_zero := by
     have := basis_mem_latt (idB43 0) 0
     rwa [idB43_zero_zero] at this
+  integral := ideal43_le_order
   star_mem i _ hx := star_mem_order43 i hx
   left_mul i o ho y hy := by
     rw [← SetLike.mem_coe, ← leftOrder_ideal43 i] at ho
@@ -98,5 +130,14 @@ theorem eq_of_rmul_eq43 {i j : Fin 4} {α β : Q43.B43} (hα : α ≠ 0) (hβ : 
 theorem sum_natCard_idealsOfNorm43 {m : ℕ} (hm : 0 < m) :
     ∑ j, (Nat.card (classList43.idealsOfNorm j m) : ℚ) = sigmaN 43 m :=
   classList43.sum_natCard_idealsOfNorm hm
+
+/-- **Completeness at level 43 from the local count**: the 4 listed classes are all the left
+ideal classes of `O_0`, and Eichler's mass formula holds over all of them. -/
+theorem complete43
+    (hloc : ∀ T, 0 < T → (overModules (order43 0) T).encard ≤ localBound 43 T) :
+    Nat.card (LeftClass (order43 0)) = 4 ∧
+      ∑ᶠ c : LeftClass (order43 0), (1 : ℚ) / c.unitCount = ((43 : ℕ) - 1 : ℚ) / 24 := by
+  have hs := classList43.classOf_surjective hloc
+  exact ⟨classList43.natCard_leftClass hs, classList43.mass_all hs⟩
 
 end TauTrack.MassFormula.Level43

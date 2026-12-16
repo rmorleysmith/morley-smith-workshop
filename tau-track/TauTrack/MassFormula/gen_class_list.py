@@ -8,11 +8,52 @@ generated corpus files, so the script only renames.
 """
 
 import re
+from fractions import Fraction
 import sys
 from pathlib import Path
 
 ROOT = Path("TauTrack/TernarySplit")
 OUT = Path("TauTrack/MassFormula")
+
+
+def parse_mat(txt, name):
+    m = re.search(rf"def {name} : Matrix \(Fin 4\) \(Fin 4\) ℤ := !!\[(.*?)\]", txt, re.S)
+    return [[int(x) for x in r.split(",")] for r in m.group(1).split(";")]
+
+
+def parse_vec(txt, name):
+    m = re.search(rf"def {name} : Fin \d+ → ℤ := !\[(.*?)\]", txt, re.S)
+    return [int(x) for x in m.group(1).split(",")]
+
+
+def inverse(M):
+    n = len(M)
+    A = [[Fraction(x) for x in r] + [Fraction(int(i == j)) for j in range(n)] for i, r in enumerate(M)]
+    for c in range(n):
+        piv = next(r for r in range(c, n) if A[r][c] != 0)
+        A[c], A[piv] = A[piv], A[c]
+        pv = A[c][c]
+        A[c] = [x / pv for x in A[c]]
+        for r in range(n):
+            if r != c and A[r][c] != 0:
+                f = A[r][c]
+                A[r] = [a - f * b for a, b in zip(A[r], A[c])]
+    return [r[n:] for r in A]
+
+
+def le_certs(p, h):
+    """`I_j ≤ O_0`: integer matrices `C_j` with `IM_j / dI_j = C_j · OM_0 / dO_0`."""
+    txt = (ROOT / f"Q{p}Orders.lean").read_text()
+    dO, dI = parse_vec(txt, f"dO{p}"), parse_vec(txt, f"dI{p}")
+    O0 = [[Fraction(x, dO[0]) for x in r] for r in parse_mat(txt, f"OM{p}_0")]
+    Oi = inverse(O0)
+    certs = []
+    for j in range(h):
+        Ij = [[Fraction(x, dI[j]) for x in r] for r in parse_mat(txt, f"IM{p}_{j}")]
+        C = [[sum(Ij[r][k] * Oi[k][s] for k in range(4)) for s in range(4)] for r in range(4)]
+        assert all(c.denominator == 1 for row in C for c in row), (p, j)
+        certs.append([[int(c) for c in row] for row in C])
+    return certs
 
 
 def level_data(p):
@@ -27,7 +68,7 @@ def level_data(p):
     return c1, c3, h, bound
 
 
-TEMPLATE = """import TauTrack.MassFormula.ClassList
+TEMPLATE = """import TauTrack.MassFormula.Completeness
 import TauTrack.TernarySplit.Q{p}System
 
 /-!
@@ -39,7 +80,9 @@ The {h} left `O_0`-ideals `I_0 = O_0, …, I_{hm1}` of `Q{p}Orders.lean` form a
 * `natCard_idealsOfNorm{p}`: the number of integral left `O_0`-ideals of reduced norm `m` in the
   class of `I_j` is `B(m)_0j = r_0j(2m)/(2 w_j)`;
 * `eq_of_rmul_eq{p}`: the {h} classes are pairwise distinct;
-* `sum_natCard_idealsOfNorm{p}`: they contain `σ₁⁽{p}⁾(m)` integral ideals of norm `m` in all.
+* `sum_natCard_idealsOfNorm{p}`: they contain `σ₁⁽{p}⁾(m)` integral ideals of norm `m` in all;
+* `complete{p}`: under the local count (`Completeness.lean`), they are all the left ideal classes
+  of `O_0`: `#Cls_L O_0 = {h}` and `∑ᶠ 1/#O_R(I)^× = ({p} − 1)/24`.
 
 Classical (recalled): Eichler (1955), Pizer (1980), Gross (1987, §1). No novelty is claimed.
 
@@ -58,6 +101,13 @@ theorem toAddSubgroup_order{p} (i : Fin {h}) : (order{p} i).toAddSubgroup = latt
 
 theorem idB{p}_zero_zero : idB{p} 0 0 = 1 := by
   ext <;> simp [idB{p}, qv, IM{p}, IM{p}_0, dI{p}]
+
+{cert_defs}
+/-- **The listed ideals are integral**: `I_j ⊆ O_0`. -/
+theorem ideal{p}_le_order (j : Fin {h}) : ideal{p} j ≤ (order{p} 0).toAddSubgroup := by
+  rw [toAddSubgroup_order{p}]
+  fin_cases j
+  exacts [{cert_uses}]
 
 theorem n_qglueAll{p}_zero (j : Fin {h}) : (qglueAll{p} 0 j).n = nI{p} j := by
   fin_cases j <;> simp [qglueAll{p}, qglueUp{p}, qglueUp{p}Row_0, {glues},
@@ -92,6 +142,7 @@ noncomputable def classList{p} : ClassList {p} ({c1}) ({c3}) {h} where
   one_mem_zero := by
     have := basis_mem_latt (idB{p} 0) 0
     rwa [idB{p}_zero_zero] at this
+  integral := ideal{p}_le_order
   star_mem i _ hx := star_mem_order{p} i hx
   left_mul i o ho y hy := by
     rw [← SetLike.mem_coe, ← leftOrder_ideal{p} i] at ho
@@ -128,6 +179,15 @@ theorem sum_natCard_idealsOfNorm{p} {{m : ℕ}} (hm : 0 < m) :
     ∑ j, (Nat.card (classList{p}.idealsOfNorm j m) : ℚ) = sigmaN {p} m :=
   classList{p}.sum_natCard_idealsOfNorm hm
 
+/-- **Completeness at level {p} from the local count**: the {h} listed classes are all the left
+ideal classes of `O_0`, and Eichler's mass formula holds over all of them. -/
+theorem complete{p}
+    (hloc : ∀ T, 0 < T → (overModules (order{p} 0) T).encard ≤ localBound {p} T) :
+    Nat.card (LeftClass (order{p} 0)) = {h} ∧
+      ∑ᶠ c : LeftClass (order{p} 0), (1 : ℚ) / c.unitCount = (({p} : ℕ) - 1 : ℚ) / 24 := by
+  have hs := classList{p}.classOf_surjective hloc
+  exact ⟨classList{p}.natCard_leftClass hs, classList{p}.mass_all hs⟩
+
 end TauTrack.MassFormula.Level{p}
 """
 
@@ -137,7 +197,17 @@ def main():
         p = int(arg)
         c1, c3, h, bound = level_data(p)
         glues = ", ".join(f"qglue{p}_0_{j}" for j in range(h))
-        text = TEMPLATE.format(p=p, h=h, hm1=h - 1, c1=c1, c3=c3, glues=glues)
+        certs = le_certs(p, h)
+        cert_defs = ""
+        for j, C in enumerate(certs):
+            rows = ", ".join("![" + ", ".join(str(x) for x in r) + "]" for r in C)
+            cert_defs += (f"def leC{p}_{j} : Fin 4 → Fin 4 → ℤ := ![{rows}]\n\n"
+                          f"theorem leCert{p}_{j} : LattLeCert (dO{p} 0) (OM{p} 0) (dI{p} {j}) "
+                          f"(IM{p} {j}) leC{p}_{j} := by\n  decide +kernel\n\n")
+        cert_uses = ",\n    ".join(
+            f"latt_le_ofZ (dO{p}_ne 0) (dI{p}_ne {j}) leCert{p}_{j}" for j in range(h))
+        text = TEMPLATE.format(p=p, h=h, hm1=h - 1, c1=c1, c3=c3, glues=glues,
+                               cert_defs=cert_defs.rstrip("\n") + "\n", cert_uses=cert_uses)
         (OUT / f"Level{p}.lean").write_text(text)
         print(f"Level{p}.lean: h = {h}, B = ({c1}, {c3}), Sturm bound {bound}")
 

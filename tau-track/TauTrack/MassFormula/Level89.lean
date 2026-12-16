@@ -1,4 +1,4 @@
-import TauTrack.MassFormula.ClassList
+import TauTrack.MassFormula.Completeness
 import TauTrack.TernarySplit.Q89System
 
 /-!
@@ -10,7 +10,9 @@ The 8 left `O_0`-ideals `I_0 = O_0, …, I_7` of `Q89Orders.lean` form a
 * `natCard_idealsOfNorm89`: the number of integral left `O_0`-ideals of reduced norm `m` in the
   class of `I_j` is `B(m)_0j = r_0j(2m)/(2 w_j)`;
 * `eq_of_rmul_eq89`: the 8 classes are pairwise distinct;
-* `sum_natCard_idealsOfNorm89`: they contain `σ₁⁽89⁾(m)` integral ideals of norm `m` in all.
+* `sum_natCard_idealsOfNorm89`: they contain `σ₁⁽89⁾(m)` integral ideals of norm `m` in all;
+* `complete89`: under the local count (`Completeness.lean`), they are all the left ideal classes
+  of `O_0`: `#Cls_L O_0 = 8` and `∑ᶠ 1/#O_R(I)^× = (89 − 1)/24`.
 
 Classical (recalled): Eichler (1955), Pizer (1980), Gross (1987, §1). No novelty is claimed.
 
@@ -29,6 +31,59 @@ theorem toAddSubgroup_order89 (i : Fin 8) : (order89 i).toAddSubgroup = latt (or
 
 theorem idB89_zero_zero : idB89 0 0 = 1 := by
   ext <;> simp [idB89, qv, IM89, IM89_0, dI89]
+
+def leC89_0 : Fin 4 → Fin 4 → ℤ := ![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, 1]]
+
+theorem leCert89_0 : LattLeCert (dO89 0) (OM89 0) (dI89 0) (IM89 0) leC89_0 := by
+  decide +kernel
+
+def leC89_1 : Fin 4 → Fin 4 → ℤ := ![![2, 0, 0, 0], ![2, -2, 0, 0], ![0, 0, 1, 0], ![-1, 1, 0, 1]]
+
+theorem leCert89_1 : LattLeCert (dO89 0) (OM89 0) (dI89 1) (IM89 1) leC89_1 := by
+  decide +kernel
+
+def leC89_2 : Fin 4 → Fin 4 → ℤ := ![![4, 0, 0, 0], ![4, -4, 0, 0], ![0, -2, 1, 0], ![1, -1, 0, 1]]
+
+theorem leCert89_2 : LattLeCert (dO89 0) (OM89 0) (dI89 2) (IM89 2) leC89_2 := by
+  decide +kernel
+
+def leC89_3 : Fin 4 → Fin 4 → ℤ := ![![4, 0, 0, 0], ![-4, 4, 0, 0], ![1, 1, 0, -1], ![2, 0, -1, 0]]
+
+theorem leCert89_3 : LattLeCert (dO89 0) (OM89 0) (dI89 3) (IM89 3) leC89_3 := by
+  decide +kernel
+
+def leC89_4 : Fin 4 → Fin 4 → ℤ := ![![-4, 2, 1, 0], ![-3, -1, 0, 1], ![4, -6, 1, 0], ![8, 0, 0, 0]]
+
+theorem leCert89_4 : LattLeCert (dO89 0) (OM89 0) (dI89 4) (IM89 4) leC89_4 := by
+  decide +kernel
+
+def leC89_5 : Fin 4 → Fin 4 → ℤ := ![![1, 1, 1, 1], ![-2, 4, -1, 2], ![-4, -6, 1, 0], ![5, -9, 0, 1]]
+
+theorem leCert89_5 : LattLeCert (dO89 0) (OM89 0) (dI89 5) (IM89 5) leC89_5 := by
+  decide +kernel
+
+def leC89_6 : Fin 4 → Fin 4 → ℤ := ![![1, 1, 1, 1], ![2, -4, 1, -2], ![-20, 10, 1, 0], ![-9, 19, 1, -1]]
+
+theorem leCert89_6 : LattLeCert (dO89 0) (OM89 0) (dI89 6) (IM89 6) leC89_6 := by
+  decide +kernel
+
+def leC89_7 : Fin 4 → Fin 4 → ℤ := ![![-20, 10, 1, 0], ![-11, -9, 0, 1], ![2, 2, 2, 2], ![4, -8, 2, -4]]
+
+theorem leCert89_7 : LattLeCert (dO89 0) (OM89 0) (dI89 7) (IM89 7) leC89_7 := by
+  decide +kernel
+
+/-- **The listed ideals are integral**: `I_j ⊆ O_0`. -/
+theorem ideal89_le_order (j : Fin 8) : ideal89 j ≤ (order89 0).toAddSubgroup := by
+  rw [toAddSubgroup_order89]
+  fin_cases j
+  exacts [latt_le_ofZ (dO89_ne 0) (dI89_ne 0) leCert89_0,
+    latt_le_ofZ (dO89_ne 0) (dI89_ne 1) leCert89_1,
+    latt_le_ofZ (dO89_ne 0) (dI89_ne 2) leCert89_2,
+    latt_le_ofZ (dO89_ne 0) (dI89_ne 3) leCert89_3,
+    latt_le_ofZ (dO89_ne 0) (dI89_ne 4) leCert89_4,
+    latt_le_ofZ (dO89_ne 0) (dI89_ne 5) leCert89_5,
+    latt_le_ofZ (dO89_ne 0) (dI89_ne 6) leCert89_6,
+    latt_le_ofZ (dO89_ne 0) (dI89_ne 7) leCert89_7]
 
 theorem n_qglueAll89_zero (j : Fin 8) : (qglueAll89 0 j).n = nI89 j := by
   fin_cases j <;> simp [qglueAll89, qglueUp89, qglueUp89Row_0, qglue89_0_0, qglue89_0_1, qglue89_0_2, qglue89_0_3, qglue89_0_4, qglue89_0_5, qglue89_0_6, qglue89_0_7,
@@ -63,6 +118,7 @@ noncomputable def classList89 : ClassList 89 (-89) (-3) 8 where
   one_mem_zero := by
     have := basis_mem_latt (idB89 0) 0
     rwa [idB89_zero_zero] at this
+  integral := ideal89_le_order
   star_mem i _ hx := star_mem_order89 i hx
   left_mul i o ho y hy := by
     rw [← SetLike.mem_coe, ← leftOrder_ideal89 i] at ho
@@ -98,5 +154,14 @@ theorem eq_of_rmul_eq89 {i j : Fin 8} {α β : Q89.B89} (hα : α ≠ 0) (hβ : 
 theorem sum_natCard_idealsOfNorm89 {m : ℕ} (hm : 0 < m) :
     ∑ j, (Nat.card (classList89.idealsOfNorm j m) : ℚ) = sigmaN 89 m :=
   classList89.sum_natCard_idealsOfNorm hm
+
+/-- **Completeness at level 89 from the local count**: the 8 listed classes are all the left
+ideal classes of `O_0`, and Eichler's mass formula holds over all of them. -/
+theorem complete89
+    (hloc : ∀ T, 0 < T → (overModules (order89 0) T).encard ≤ localBound 89 T) :
+    Nat.card (LeftClass (order89 0)) = 8 ∧
+      ∑ᶠ c : LeftClass (order89 0), (1 : ℚ) / c.unitCount = ((89 : ℕ) - 1 : ℚ) / 24 := by
+  have hs := classList89.classOf_surjective hloc
+  exact ⟨classList89.natCard_leftClass hs, classList89.mass_all hs⟩
 
 end TauTrack.MassFormula.Level89

@@ -97,6 +97,7 @@ structure ClassList (p : ℕ) (c₁ c₃ : ℚ) (h : ℕ) [NeZero h] where
   hc₃ : c₃ < 0
   s_mul : ∀ i, s i * nI i = 1
   one_mem_zero : (1 : ℍ[ℚ, c₁, 0, c₃]) ∈ I 0
+  integral : ∀ i, I i ≤ (O 0).toAddSubgroup
   star_mem : ∀ i, ∀ x ∈ O i, star x ∈ O i
   left_mul : ∀ i, ∀ o ∈ O 0, ∀ y ∈ I i, o * y ∈ I i
   right_order : ∀ i, (O i : Set ℍ[ℚ, c₁, 0, c₃]) = {x | ∀ y ∈ I i, y * x ∈ I i}
