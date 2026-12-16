@@ -3,7 +3,7 @@
 E = 37a1: y^2 + y = x^3 - x, E(Q) = Z P with P = (0, 0), trivial torsion, root number -1, Manin constant 1.
 For a fundamental D < 0 with 37 split in K = Q(sqrt D), fix beta with beta^2 = D mod 148. The Heegner forms
 [A, B, C] (37 | A, B = beta mod 74, B^2 - 4AC = D, primitive) modulo Gamma_0(37) are in bijection with Pic(O_D)
-(Gross-Kohnen-Zagier 1987, I.1), and y_D = sum over one form per class of phi(tau_Q), tau_Q = (-B + sqrt D)/(2A),
+(Gross-Kohnen-Zagier 1987), and y_D = sum over one form per class of phi(tau_Q), tau_Q = (-B + sqrt D)/(2A),
 where phi(tau) = sum_n a_n/n q^n is the modular parametrisation in C/Lambda_E. Since the root number is -1,
 y_D lies in E(Q) (up to torsion, which is trivial here).
 
@@ -22,7 +22,7 @@ Observed (floats): sqrt|D| L(37a1 x chi_D, 1)/c(|D|)^2 takes one value (Waldspur
 n_D^2 is proportional to sqrt|D| L(37a1 x chi_D, 1), as Gross-Zagier requires since L'(37a1, 1) != 0.
 
 Run from the workshop root:
-    ~/Math/.venv/bin/python -I scripts/numerics/convex_hulls/heegner_37a.py [Dmax]
+    python -I scripts/numerics/convex_hulls/heegner_37a.py [Dmax]
 """
 import math
 import sys

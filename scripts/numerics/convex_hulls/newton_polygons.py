@@ -20,7 +20,7 @@ The Newton polygon of x^2 - a x + q at a prime l (q a power of l) is the lower c
    x^2 - t x + p^2 is a single segment of slope 1 (that is 1/2 per power of p).
 
 Run from the workshop root:
-    ~/Math/.venv/bin/python -I scripts/numerics/convex_hulls/newton_polygons.py tau-track/TauTrack/TernarySplit
+    python -I scripts/numerics/convex_hulls/newton_polygons.py tau-track/TauTrack/TernarySplit
 """
 import glob
 import math

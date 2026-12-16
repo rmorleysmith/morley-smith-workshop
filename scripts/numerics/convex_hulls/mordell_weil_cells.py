@@ -20,7 +20,7 @@ truncated octahedron (14, 24), elongated dodecahedron (12, 18), rhombic dodecahe
 cuboid (6, 8). Its volume is sqrt(Reg).
 
 Run from the workshop root:
-    ~/Math/.venv/bin/python -I scripts/numerics/convex_hulls/mordell_weil_cells.py
+    python -I scripts/numerics/convex_hulls/mordell_weil_cells.py
 """
 import itertools
 import math

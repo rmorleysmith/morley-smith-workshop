@@ -20,7 +20,7 @@ form q = 2 nrd). The units of O_i are its vectors of norm 1, i.e. x^T S x = 2. C
    edge of the other).
 
 Run from the workshop root:
-    ~/Math/.venv/bin/python -I scripts/numerics/convex_hulls/unit_hulls.py tau-track/TauTrack/TernarySplit
+    python -I scripts/numerics/convex_hulls/unit_hulls.py tau-track/TauTrack/TernarySplit
 """
 import glob
 import itertools

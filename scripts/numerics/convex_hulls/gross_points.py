@@ -36,7 +36,7 @@ the squared distance is computed as an exact rational), its decay against |D|, a
 t_D/(2 h(D) |psi|) along each psi, |psi|^2 = sum_i psi(i)^2/w_i.
 
 Run from the workshop root:
-    ~/Math/.venv/bin/python -I scripts/numerics/convex_hulls/gross_points.py tau-track/TauTrack/TernarySplit [X]
+    python -I scripts/numerics/convex_hulls/gross_points.py tau-track/TauTrack/TernarySplit [X]
 X (default 5000) bounds |D|.
 """
 import glob
@@ -263,132 +263,137 @@ def fit(xs, ys):
     return a, b
 
 
-summary = []
-for p in LEVELS:
-    h, w, diag, forms = level_data(p)
-    sig = mirror(diag)
-    orbits = sorted({tuple(sorted({i, sig[i]})) for i in range(h)})
-    md = modes(p, h, w, forms)
-    # the sigma-invariant part has dimension 1 + (number of newforms of level p with a_p = +1, root number +1)
-    mf = pari.mfinit([p, 2], 0)
-    even_orbits = []
-    for F, K in zip(pari.mfeigenbasis(mf), pari.mffields(mf)):
-        ap = pari.lift(pari.mfcoef(F, p))
-        assert ap in (1, -1)
-        if ap == 1:
-            even_orbits.append(int(pari.poldegree(K)))
-    assert sum(even_orbits) == len(orbits) - 1, (p, even_orbits, orbits)
-    terns = [ternary(S) for S in diag]
-    reps = []
-    for G3, _ in terns:
-        r = [int(x) for x in pari.qfrep(gmat(G3), X, 1)]  # r[n - 1] = half the number of y with y^T G y = 2n
-        reps.append(r)
-    Ds = [D for D in range(-3, -X - 1, -1) if pari.isfundamental(D) and int(pari.kronecker(D, p)) == -1]
-    mu0 = [Fraction(1, wi) / sum(Fraction(1, wj) for wj in w) for wi in w]
-    rows = {}
-    ncal = 0
-    for D in Ds:
-        emb = [2 * reps[i][-D - 1] for i in range(h)]
-        if -D <= 103:
-            assert emb == [optimal_embeddings(S, D) for S in diag], (p, D)
-            ncal += 1
-        u = {-3: 3, -4: 2}.get(D, 1)
-        m = [Fraction(emb[i] * u, w[i]) for i in range(h)]
-        assert all(x.denominator == 1 for x in m), (p, D, m)
-        m = [int(x) for x in m]
-        hD = int(pari.qfbclassno(D))
-        assert sum(m) == 2 * hD, (p, D, m, hD)
-        assert all(m[sig[i]] == m[i] for i in range(h)), (p, D, m, sig)
-        mu = [Fraction(x, 2 * hD) for x in m]
-        dist2 = sum(w[i] * (mu[i] - mu0[i]) ** 2 for i in range(h))
-        ts = [sum(m[i] * psi[i] for i in range(h)) for (_, _, psi) in md]
-        rows[D] = (m, hD, mu, dist2, ts)
-    # amplitudes
-    for (ai, eps, psi), k in zip(md, range(len(md))):
-        if eps == -1:
-            assert all(rows[D][4][k] == 0 for D in Ds), (p, ai)
-    zeros = {}
-    for (ai, eps, psi), k in zip(md, range(len(md))):
-        if eps == 1:
-            zeros[str(ai)] = [D for D in Ds if rows[D][4][k] == 0]
-    for D in RANK_TWO.get(p, []):
-        assert any(D in z for z in zeros.values()), (p, D)
-    if len(orbits) == 2:  # one cusp direction: t_D = 0 exactly when e(D) is the equilibrium
-        assert [D for D in Ds if rows[D][3] == 0] == list(zeros.values())[0], p
-    # pure points: carried by one sigma-orbit
-    pure = {}
-    for D in Ds:
-        supp = {tuple(sorted({i, sig[i]})) for i in range(h) if rows[D][0][i]}
-        if len(supp) == 1:
-            pure.setdefault(supp.pop(), []).append(D)
-    # hull in orbit coordinates (drop the last orbit: affine chart)
-    loc = {}
-    for D in Ds:
-        mu = rows[D][2]
-        key = tuple(sum(mu[i] for i in o) for o in orbits)[:-1]
-        loc.setdefault(key, []).append(D)
-    keys = list(loc)
-    far = sorted(range(len(keys)), key=lambda k: -rows[loc[keys[k]][0]][3])
-    V = hull_vertices(keys, far)
-    vert_Ds = sorted((loc[keys[k]] for k in V), key=lambda L: -L[0])
-    # observed decay
-    big = [D for D in Ds if -D >= 50]
-    at_eq = [D for D in Ds if rows[D][3] == 0]  # e(D) exactly at the equilibrium
-    bigp = [D for D in big if rows[D][3] != 0]
-    a_dist, _ = fit([math.log(-D) for D in bigp], [0.5 * math.log(float(rows[D][3])) for D in bigp])
-    psi_fits = []
-    for (ai, eps, psi), k in zip(md, range(len(md))):
-        if eps != 1:
-            continue
-        npsi = math.sqrt(sum(psi[i] ** 2 / w[i] for i in range(h)))
-        pts = [(math.log(-D), math.log(abs(rows[D][4][k]) / (2 * rows[D][1] * npsi))) for D in big if rows[D][4][k]]
-        a_psi, _ = fit(*zip(*pts))
-        psi_fits.append((ai, a_psi))
-    # dyadic windows: mean of dist^2 sqrt|D| and max of dist |D|^(1/4)
-    windows = []
-    lo = 64
-    while lo < X:
-        W = [D for D in Ds if lo <= -D < 2 * lo]
-        if W:
-            windows.append((lo, len(W), sum(float(rows[D][3]) * math.sqrt(-D) for D in W) / len(W),
-                            max(math.sqrt(float(rows[D][3])) * (-D) ** 0.25 for D in W)))
-        lo *= 2
-    rms = [(math.log(1.5 * lo), 0.5 * math.log(a / math.sqrt(1.5 * lo))) for lo, n, a, b in windows if lo >= 128]
-    a_rms = fit(*zip(*rms))[0] if len(rms) >= 2 else float("nan")
-    doubled = [i for i in range(h) if sig[i] == i]
-    print(f"p = {p}: h = {h}, w = {w}, mirror {sig} ({len(doubled)} doubled, {len(orbits)} orbits, hull dimension "
-          f"<= {len(orbits) - 1}); {len(Ds)} inert fundamental D, |D| <= {X}; calibrated at {ncal} D")
-    print(f"   even newform orbits (a_p = +1), dimensions {even_orbits}: sum = number of orbits - 1")
-    for (ai, eps, psi), k in zip(md, range(len(md))):
-        line = f"   curve {ai}: root number {eps:+d}, psi = {psi}"
-        if eps == 1:
-            z = zeros[str(ai)]
-            line += f"; t_D = 0 at {len(z)} D: {z[:15]}{' ...' if len(z) > 15 else ''}"
-            cnt = [(X >> k, sum(1 for D in z if -D <= X >> k), sum(1 for D in Ds if -D <= X >> k)) for k in range(4, -1, -1)]
-            sl = fit([math.log(a) for a, b, c in cnt], [math.log(max(b, 1)) for a, b, c in cnt])[0]
-            line += (f"\n      zero counts (X', #t_D = 0, #D) for |D| <= X': {cnt}; observed growth ~ X'^{sl:.2f}")
-        else:
-            line += "; t_D = 0 for every D (odd mode)"
-        print(line)
-    print(f"   pure points (one orbit): " + "; ".join(f"orbit {o} (w = {w[o[0]]}): {len(L)} D, {L[:5]}"
-                                                       f"{', ..., ' + str(L[-1]) if len(L) > 5 else ''}"
-                                                       for o, L in sorted(pure.items())))
-    unreached = [o for o in orbits if o not in pure]
-    print(f"   orbits never carrying a whole Gross point (|D| <= {X}): {unreached}")
-    vlist = sorted((L[0] for L in vert_Ds), reverse=True)
-    pure_loc = all(len({tuple(sorted({i, sig[i]})) for i in range(h) if rows[L[0]][0][i]}) == 1 for L in vert_Ds)
-    print(f"   hull of {len(keys)} distinct points: {len(V)} vertices (certified), "
-          f"{'all pure' if pure_loc else 'not all pure'}; first D at each vertex: {vlist[:40]}"
-          f"{' ...' if len(vlist) > 40 else ''}")
-    print(f"   max |D| at a vertex: {max(-L[0] for L in vert_Ds)}; e(D) exactly at the equilibrium: {len(at_eq)} D, "
-          f"{at_eq[:15]}{' ...' if len(at_eq) > 15 else ''}")
-    print(f"   observed: |mu_D - mu_0| ~ |D|^{a_dist:.3f} (least squares, |D| >= 50), RMS over dyadic windows "
-          f"~ |D|^{a_rms:.3f}; "
-          + ", ".join(f"displacement along psi({ai[3:]}) ~ |D|^{a:.3f}" for ai, a in psi_fits))
-    print("   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): "
-          + "; ".join(f"{lo}: ({n}, {a:.3f}, {b:.3f})" for lo, n, a, b in windows))
-    summary.append((p, h, len(orbits), len(Ds), len(V), a_dist, a_rms))
-print("SUMMARY (p, h, sigma-orbits, #D, #hull vertices; fitted exponents of the distance: pointwise, windowed RMS):")
-for s in summary:
-    print("   ", s[:5], f"{s[5]:.3f} {s[6]:.3f}")
-print("ALL GROSS-POINT CHECKS PASSED")
+def main():
+    summary = []
+    for p in LEVELS:
+        h, w, diag, forms = level_data(p)
+        sig = mirror(diag)
+        orbits = sorted({tuple(sorted({i, sig[i]})) for i in range(h)})
+        md = modes(p, h, w, forms)
+        # the sigma-invariant part has dimension 1 + (number of newforms of level p with a_p = +1, root number +1)
+        mf = pari.mfinit([p, 2], 0)
+        even_orbits = []
+        for F, K in zip(pari.mfeigenbasis(mf), pari.mffields(mf)):
+            ap = pari.lift(pari.mfcoef(F, p))
+            assert ap in (1, -1)
+            if ap == 1:
+                even_orbits.append(int(pari.poldegree(K)))
+        assert sum(even_orbits) == len(orbits) - 1, (p, even_orbits, orbits)
+        terns = [ternary(S) for S in diag]
+        reps = []
+        for G3, _ in terns:
+            r = [int(x) for x in pari.qfrep(gmat(G3), X, 1)]  # r[n - 1] = half the number of y with y^T G y = 2n
+            reps.append(r)
+        Ds = [D for D in range(-3, -X - 1, -1) if pari.isfundamental(D) and int(pari.kronecker(D, p)) == -1]
+        mu0 = [Fraction(1, wi) / sum(Fraction(1, wj) for wj in w) for wi in w]
+        rows = {}
+        ncal = 0
+        for D in Ds:
+            emb = [2 * reps[i][-D - 1] for i in range(h)]
+            if -D <= 103:
+                assert emb == [optimal_embeddings(S, D) for S in diag], (p, D)
+                ncal += 1
+            u = {-3: 3, -4: 2}.get(D, 1)
+            m = [Fraction(emb[i] * u, w[i]) for i in range(h)]
+            assert all(x.denominator == 1 for x in m), (p, D, m)
+            m = [int(x) for x in m]
+            hD = int(pari.qfbclassno(D))
+            assert sum(m) == 2 * hD, (p, D, m, hD)
+            assert all(m[sig[i]] == m[i] for i in range(h)), (p, D, m, sig)
+            mu = [Fraction(x, 2 * hD) for x in m]
+            dist2 = sum(w[i] * (mu[i] - mu0[i]) ** 2 for i in range(h))
+            ts = [sum(m[i] * psi[i] for i in range(h)) for (_, _, psi) in md]
+            rows[D] = (m, hD, mu, dist2, ts)
+        # amplitudes
+        for (ai, eps, psi), k in zip(md, range(len(md))):
+            if eps == -1:
+                assert all(rows[D][4][k] == 0 for D in Ds), (p, ai)
+        zeros = {}
+        for (ai, eps, psi), k in zip(md, range(len(md))):
+            if eps == 1:
+                zeros[str(ai)] = [D for D in Ds if rows[D][4][k] == 0]
+        for D in RANK_TWO.get(p, []):
+            assert any(D in z for z in zeros.values()), (p, D)
+        if len(orbits) == 2:  # one cusp direction: t_D = 0 exactly when e(D) is the equilibrium
+            assert [D for D in Ds if rows[D][3] == 0] == list(zeros.values())[0], p
+        # pure points: carried by one sigma-orbit
+        pure = {}
+        for D in Ds:
+            supp = {tuple(sorted({i, sig[i]})) for i in range(h) if rows[D][0][i]}
+            if len(supp) == 1:
+                pure.setdefault(supp.pop(), []).append(D)
+        # hull in orbit coordinates (drop the last orbit: affine chart)
+        loc = {}
+        for D in Ds:
+            mu = rows[D][2]
+            key = tuple(sum(mu[i] for i in o) for o in orbits)[:-1]
+            loc.setdefault(key, []).append(D)
+        keys = list(loc)
+        far = sorted(range(len(keys)), key=lambda k: -rows[loc[keys[k]][0]][3])
+        V = hull_vertices(keys, far)
+        vert_Ds = sorted((loc[keys[k]] for k in V), key=lambda L: -L[0])
+        # observed decay
+        big = [D for D in Ds if -D >= 50]
+        at_eq = [D for D in Ds if rows[D][3] == 0]  # e(D) exactly at the equilibrium
+        bigp = [D for D in big if rows[D][3] != 0]
+        a_dist, _ = fit([math.log(-D) for D in bigp], [0.5 * math.log(float(rows[D][3])) for D in bigp])
+        psi_fits = []
+        for (ai, eps, psi), k in zip(md, range(len(md))):
+            if eps != 1:
+                continue
+            npsi = math.sqrt(sum(psi[i] ** 2 / w[i] for i in range(h)))
+            pts = [(math.log(-D), math.log(abs(rows[D][4][k]) / (2 * rows[D][1] * npsi))) for D in big if rows[D][4][k]]
+            a_psi, _ = fit(*zip(*pts))
+            psi_fits.append((ai, a_psi))
+        # dyadic windows: mean of dist^2 sqrt|D| and max of dist |D|^(1/4)
+        windows = []
+        lo = 64
+        while lo < X:
+            W = [D for D in Ds if lo <= -D < 2 * lo]
+            if W:
+                windows.append((lo, len(W), sum(float(rows[D][3]) * math.sqrt(-D) for D in W) / len(W),
+                                max(math.sqrt(float(rows[D][3])) * (-D) ** 0.25 for D in W)))
+            lo *= 2
+        rms = [(math.log(1.5 * lo), 0.5 * math.log(a / math.sqrt(1.5 * lo))) for lo, n, a, b in windows if lo >= 128]
+        a_rms = fit(*zip(*rms))[0] if len(rms) >= 2 else float("nan")
+        doubled = [i for i in range(h) if sig[i] == i]
+        print(f"p = {p}: h = {h}, w = {w}, mirror {sig} ({len(doubled)} doubled, {len(orbits)} orbits, hull dimension "
+              f"<= {len(orbits) - 1}); {len(Ds)} inert fundamental D, |D| <= {X}; calibrated at {ncal} D")
+        print(f"   even newform orbits (a_p = +1), dimensions {even_orbits}: sum = number of orbits - 1")
+        for (ai, eps, psi), k in zip(md, range(len(md))):
+            line = f"   curve {ai}: root number {eps:+d}, psi = {psi}"
+            if eps == 1:
+                z = zeros[str(ai)]
+                line += f"; t_D = 0 at {len(z)} D: {z[:15]}{' ...' if len(z) > 15 else ''}"
+                cnt = [(X >> k, sum(1 for D in z if -D <= X >> k), sum(1 for D in Ds if -D <= X >> k)) for k in range(4, -1, -1)]
+                sl = fit([math.log(a) for a, b, c in cnt], [math.log(max(b, 1)) for a, b, c in cnt])[0]
+                line += (f"\n      zero counts (X', #t_D = 0, #D) for |D| <= X': {cnt}; observed growth ~ X'^{sl:.2f}")
+            else:
+                line += "; t_D = 0 for every D (odd mode)"
+            print(line)
+        print(f"   pure points (one orbit): " + "; ".join(f"orbit {o} (w = {w[o[0]]}): {len(L)} D, {L[:5]}"
+                                                           f"{', ..., ' + str(L[-1]) if len(L) > 5 else ''}"
+                                                           for o, L in sorted(pure.items())))
+        unreached = [o for o in orbits if o not in pure]
+        print(f"   orbits never carrying a whole Gross point (|D| <= {X}): {unreached}")
+        vlist = sorted((L[0] for L in vert_Ds), reverse=True)
+        pure_loc = all(len({tuple(sorted({i, sig[i]})) for i in range(h) if rows[L[0]][0][i]}) == 1 for L in vert_Ds)
+        print(f"   hull of {len(keys)} distinct points: {len(V)} vertices (certified), "
+              f"{'all pure' if pure_loc else 'not all pure'}; first D at each vertex: {vlist[:40]}"
+              f"{' ...' if len(vlist) > 40 else ''}")
+        print(f"   max |D| at a vertex: {max(-L[0] for L in vert_Ds)}; e(D) exactly at the equilibrium: {len(at_eq)} D, "
+              f"{at_eq[:15]}{' ...' if len(at_eq) > 15 else ''}")
+        print(f"   observed: |mu_D - mu_0| ~ |D|^{a_dist:.3f} (least squares, |D| >= 50), RMS over dyadic windows "
+              f"~ |D|^{a_rms:.3f}; "
+              + ", ".join(f"displacement along psi({ai[3:]}) ~ |D|^{a:.3f}" for ai, a in psi_fits))
+        print("   observed windows [lo, 2lo): (count, mean dist^2 sqrt|D|, max dist |D|^(1/4)): "
+              + "; ".join(f"{lo}: ({n}, {a:.3f}, {b:.3f})" for lo, n, a, b in windows))
+        summary.append((p, h, len(orbits), len(Ds), len(V), a_dist, a_rms))
+    print("SUMMARY (p, h, sigma-orbits, #D, #hull vertices; fitted exponents of the distance: pointwise, windowed RMS):")
+    for s in summary:
+        print("   ", s[:5], f"{s[5]:.3f} {s[6]:.3f}")
+    print("ALL GROSS-POINT CHECKS PASSED")
+
+
+if __name__ == "__main__":
+    main()
