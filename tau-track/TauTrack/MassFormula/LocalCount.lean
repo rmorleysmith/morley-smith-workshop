@@ -13,8 +13,12 @@ Let `O` be an order of `B = ℍ[ℚ, c₁, 0, c₃]` containing `a, b` whose com
   there is `n ∈ B ∖ A` with `ℓ n ∈ A`, and `A ⊊ A + ℤ n ⊊ A + ℤ n + ℤ o n ⊆ B` has both steps of
   index divisible by `ℓ`.
 * `overModules_eq_empty`: hence there is no `O`-stable `K ⊇ O` of index `T` when `ℓ ∥ T`;
-  `overModules_one`: `K = O` at `T = 1`; `two_smul_mem_of_four`: at `T = 4` and `ℓ = 2`,
-  `2K ⊆ O`; `overModules_eight`: there is none at `T = 8`.
+  `overModules_one`: `K = O` at `T = 1`; `nsmul_mem_of_sq`: at `T = ℓ²`, `ℓK ⊆ O`;
+  `overModules_cube`: there is none at `T = ℓ³`.
+* `encard_overModules_sq`: at `T = ℓ²`, `K ↦ K/O ⊆ ℓ⁻¹O/O ≅ (ℤ/ℓ)⁴` is injective, and its image
+  consists of residue sets closed under `+` and left multiplication by the basis; given the
+  finite checks `ResidueData` (the left ideals of `O/ℓO ≅ M₂(𝔽_ℓ)` of dimension 2 are `ℓ + 1`
+  planes), there are at most `ℓ + 1` such `K`.
 
 At a maximal order of `B_{p,∞}` one may take `c` with `nrd c = p` (the commutators generate the
 two-sided ideal of norm `p`), so these hold for every `ℓ ≠ p`. This is the elementary shadow of
@@ -164,228 +168,226 @@ theorem overModules_one : overModules O 1 ⊆ {O.toAddSubgroup} := by
   rintro K ⟨hOK, -, hT⟩
   exact le_antisymm (AddSubgroup.relIndex_eq_one.mp hT) hOK
 
-/-- `O + 2K`. -/
-def addTwo (O : Subring ℍ[ℚ, c₁, 0, c₃]) (K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]) :
+/-- `O + ℓK`. -/
+def addL (O : Subring ℍ[ℚ, c₁, 0, c₃]) (ℓ : ℕ) (K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]) :
     AddSubgroup ℍ[ℚ, c₁, 0, c₃] :=
-  O.toAddSubgroup ⊔ rmul K 2
+  O.toAddSubgroup ⊔ rmul K (ℓ : ℍ[ℚ, c₁, 0, c₃])
 
-theorem mul_two_eq (x : ℍ[ℚ, c₁, 0, c₃]) : x * 2 = 2 • x := by
-  rw [mul_two, two_nsmul]
+theorem mul_natCast_eq (x : ℍ[ℚ, c₁, 0, c₃]) (ℓ : ℕ) : x * (ℓ : ℍ[ℚ, c₁, 0, c₃]) = ℓ • x := by
+  rw [nsmul_eq_mul, Nat.cast_comm]
 
-theorem isStable_addTwo {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} (hK : IsStable O K) :
-    IsStable O (addTwo O K) := by
+theorem isStable_addL {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} (hK : IsStable O K) (ℓ : ℕ) :
+    IsStable O (addL O ℓ K) := by
   intro o ho z hz
   obtain ⟨u, hu, v, hv, rfl⟩ := AddSubgroup.mem_sup.mp hz
   obtain ⟨k, hk, rfl⟩ := mem_rmul.mp hv
   rw [mul_add, ← mul_assoc]
   exact AddSubgroup.add_mem _ (AddSubgroup.mem_sup_left (O.mul_mem ho hu))
-    (AddSubgroup.mem_sup_right (mul_mem_rmul (hK o ho k hk) 2))
+    (AddSubgroup.mem_sup_right (mul_mem_rmul (hK o ho k hk) _))
 
-theorem addTwo_le {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} (hOK : O.toAddSubgroup ≤ K) :
-    addTwo O K ≤ K := by
+theorem addL_le {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} (hOK : O.toAddSubgroup ≤ K) (ℓ : ℕ) :
+    addL O ℓ K ≤ K := by
   refine sup_le hOK fun z hz ↦ ?_
   obtain ⟨k, hk, rfl⟩ := mem_rmul.mp hz
-  rw [mul_two_eq]
-  exact K.nsmul_mem hk 2
+  rw [mul_natCast_eq]
+  exact K.nsmul_mem hk ℓ
 
-/-- If `K ⊆ O + 2K` and `8K ⊆ O`, then `K ⊆ O`. -/
-theorem le_of_le_addTwo {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} (hle : K ≤ addTwo O K)
-    (h8 : ∀ x ∈ K, 8 • x ∈ O) : K ≤ O.toAddSubgroup := by
-  have step : ∀ j : ℕ, ∀ x ∈ K, ∃ u ∈ O, ∃ k ∈ K, x = u + 2 ^ j • k := by
-    intro j
-    induction j with
+/-- If `K ⊆ O + ℓK` and `ℓʲ K ⊆ O`, then `K ⊆ O`. -/
+theorem le_of_le_addL {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} {ℓ j : ℕ} (hle : K ≤ addL O ℓ K)
+    (hj : ∀ x ∈ K, ℓ ^ j • x ∈ O) : K ≤ O.toAddSubgroup := by
+  have step : ∀ i : ℕ, ∀ x ∈ K, ∃ u ∈ O, ∃ k ∈ K, x = u + ℓ ^ i • k := by
+    intro i
+    induction i with
     | zero => exact fun x hx ↦ ⟨0, O.zero_mem, x, hx, by simp⟩
-    | succ j ih =>
+    | succ i ih =>
       intro x hx
       obtain ⟨u, hu, k, hk, rfl⟩ := ih x hx
       obtain ⟨u', hu', v, hv, hkv⟩ := AddSubgroup.mem_sup.mp (hle hk)
       obtain ⟨k', hk', rfl⟩ := mem_rmul.mp hv
-      refine ⟨u + 2 ^ j • u', O.add_mem hu (O.toAddSubgroup.nsmul_mem hu' _), k', hk', ?_⟩
-      rw [← hkv, mul_two_eq, smul_add, smul_smul, ← pow_succ, add_assoc]
+      refine ⟨u + ℓ ^ i • u', O.add_mem hu (O.toAddSubgroup.nsmul_mem hu' _), k', hk', ?_⟩
+      rw [← hkv, mul_natCast_eq, smul_add, smul_smul, ← pow_succ, add_assoc]
   intro x hx
-  obtain ⟨u, hu, k, hk, rfl⟩ := step 3 x hx
-  exact O.add_mem hu (by simpa using h8 k hk)
+  obtain ⟨u, hu, k, hk, rfl⟩ := step j x hx
+  exact O.add_mem hu (hj k hk)
 
 theorem nsmul_mem_of_mem_overModules {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} {T : ℕ}
     (hK : K ∈ overModules O T) {x : ℍ[ℚ, c₁, 0, c₃]} (hx : x ∈ K) : T • x ∈ O := by
   have := AddSubgroup.nsmul_relIndex_mem O.toAddSubgroup hx
   rwa [hK.2.2] at this
 
-theorem relIndex_addTwo {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} {T : ℕ} (hK : K ∈ overModules O T) :
-    O.toAddSubgroup.relIndex (addTwo O K) * (addTwo O K).relIndex K = T := by
-  have h1 : O.toAddSubgroup ≤ addTwo O K := le_sup_left
-  exact (AddSubgroup.relIndex_mul_relIndex O.toAddSubgroup (addTwo O K) K h1
-    (addTwo_le hK.1)).trans hK.2.2
+theorem relIndex_addL {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} {T : ℕ} (hK : K ∈ overModules O T)
+    (ℓ : ℕ) : O.toAddSubgroup.relIndex (addL O ℓ K) * (addL O ℓ K).relIndex K = T := by
+  have h1 : O.toAddSubgroup ≤ addL O ℓ K := le_sup_left
+  exact (AddSubgroup.relIndex_mul_relIndex O.toAddSubgroup (addL O ℓ K) K h1
+    (addL_le hK.1 ℓ)).trans hK.2.2
 
-/-- **Index four, `ℓ = 2`**: `2K ⊆ O`. -/
-theorem two_smul_mem_of_four (c : Commutator O N) (hcop : IsCoprime N 2)
-    {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} (hK : K ∈ overModules O 4) :
-    ∀ x ∈ K, 2 • x ∈ O := by
-  have h4 := relIndex_addTwo hK
-  have hKD : (addTwo O K).relIndex K ≠ 1 := by
-    intro h1
-    have hle := le_of_le_addTwo (AddSubgroup.relIndex_eq_one.mp h1) fun x hx ↦ by
-      have := nsmul_mem_of_mem_overModules hK hx
-      have e : 8 • x = 2 • (4 • x) := by rw [smul_smul]; norm_num
-      rw [e]
-      exact O.toAddSubgroup.nsmul_mem this 2
-    have := hK.2.2
-    rw [AddSubgroup.relIndex_eq_one.mpr hle] at this
-    norm_num at this
-  have hDO : O.toAddSubgroup.relIndex (addTwo O K) = 1 := by
-    by_contra hne
-    have hdvd : (addTwo O K).relIndex K ∣ 4 := Dvd.intro_left _ h4
-    have hdvd' : O.toAddSubgroup.relIndex (addTwo O K) ∣ 4 := Dvd.intro _ h4
-    have hst := isStable_addTwo (isStable_of_mem_overModules hK)
-    -- both factors are `2`
-    have hK2 : (addTwo O K).relIndex K = 2 := by
-      have : (addTwo O K).relIndex K ∈ Nat.divisors 4 := Nat.mem_divisors.mpr ⟨hdvd, by norm_num⟩
-      have h' : O.toAddSubgroup.relIndex (addTwo O K) ∈ Nat.divisors 4 :=
-        Nat.mem_divisors.mpr ⟨hdvd', by norm_num⟩
-      rw [show Nat.divisors 4 = {1, 2, 4} by decide] at this h'
-      simp only [Finset.mem_insert, Finset.mem_singleton] at this h'
-      rcases this with h | h | h
-      · exact absurd h hKD
-      · exact h
-      · rw [h] at h4
-        rcases h' with h'' | h'' | h'' <;> rw [h''] at h4 hne <;> simp_all
-    have := sq_dvd_relIndex c (addTwo_le hK.1) hst (isStable_of_mem_overModules hK) Nat.prime_two
-      hcop (by rw [hK2]) (by rw [hK2]; norm_num)
-    rw [hK2] at this
-    norm_num at this
+theorem relIndex_addL_ne_one {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} {ℓ j : ℕ}
+    (hK : K ∈ overModules O (ℓ ^ j)) (h1 : ℓ ^ j ≠ 1) : (addL O ℓ K).relIndex K ≠ 1 := by
+  intro h
+  have hle := le_of_le_addL (AddSubgroup.relIndex_eq_one.mp h) fun x hx ↦
+    nsmul_mem_of_mem_overModules hK hx
+  have := hK.2.2
+  rw [AddSubgroup.relIndex_eq_one.mpr hle] at this
+  exact h1 this.symm
+
+/-- **No step of prime index `ℓ ∤ N`.** -/
+theorem relIndex_ne_prime (c : Commutator O N) {ℓ : ℕ} (hℓ : ℓ.Prime) (hcop : IsCoprime N ℓ)
+    {A B : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} (hAB : A ≤ B) (hA : IsStable O A) (hB : IsStable O B) :
+    A.relIndex B ≠ ℓ := fun h ↦ by
+  have := sq_dvd_relIndex c hAB hA hB hℓ hcop (by rw [h]) (by rw [h]; exact hℓ.ne_zero)
+  rw [h] at this
+  have h2 := Nat.le_of_dvd hℓ.pos this
+  have h3 := hℓ.two_le
+  nlinarith
+
+/-- **Index `ℓ²`**: `ℓK ⊆ O`. -/
+theorem nsmul_mem_of_sq (c : Commutator O N) {ℓ : ℕ} (hℓ : ℓ.Prime) (hcop : IsCoprime N ℓ)
+    {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} (hK : K ∈ overModules O (ℓ ^ 2)) :
+    ∀ x ∈ K, ℓ • x ∈ O := by
+  have h := relIndex_addL hK ℓ
+  have hKst := isStable_of_mem_overModules hK
+  have hl2 : ℓ ^ 2 ≠ 1 := by
+    have := hℓ.two_le
+    nlinarith
+  have hKD := relIndex_addL_ne_one hK hl2
+  have hDO : O.toAddSubgroup.relIndex (addL O ℓ K) = 1 := by
+    obtain ⟨i, hi, hbi⟩ := (Nat.dvd_prime_pow hℓ).mp (Dvd.intro_left _ h)
+    interval_cases i
+    · exact absurd (by simpa using hbi) hKD
+    · exact absurd (by simpa using hbi)
+        (relIndex_ne_prime c hℓ hcop (addL_le hK.1 ℓ) (isStable_addL hKst ℓ) hKst)
+    · rw [hbi] at h
+      exact (Nat.mul_eq_right (pow_ne_zero 2 hℓ.ne_zero)).mp h
   intro x hx
-  have hle := AddSubgroup.relIndex_eq_one.mp hDO
-  have := hle (AddSubgroup.mem_sup_right (mul_mem_rmul hx 2) : x * 2 ∈ addTwo O K)
-  rwa [mul_two_eq] at this
+  have := (AddSubgroup.relIndex_eq_one.mp hDO)
+    (AddSubgroup.mem_sup_right (mul_mem_rmul hx _) : x * (ℓ : ℍ[ℚ, c₁, 0, c₃]) ∈ addL O ℓ K)
+  rwa [mul_natCast_eq] at this
 
-/-! ## The half lattice `½ O` and index eight -/
+/-! ## The lattice `ℓ⁻¹ O` and index `ℓ³` -/
 
-/-- `½ ∈ B`. -/
-noncomputable abbrev halfQ : ℍ[ℚ, c₁, 0, c₃] := (((2 : ℚ)⁻¹ : ℚ) : ℍ[ℚ, c₁, 0, c₃])
+/-- `ℓ⁻¹ ∈ B`. -/
+noncomputable abbrev invQ (ℓ : ℕ) : ℍ[ℚ, c₁, 0, c₃] := (((ℓ : ℚ)⁻¹ : ℚ) : ℍ[ℚ, c₁, 0, c₃])
 
-theorem two_eq_coe : (2 : ℍ[ℚ, c₁, 0, c₃]) = (((2 : ℚ)) : ℍ[ℚ, c₁, 0, c₃]) := by
-  ext <;> simp
+theorem qnrd_natCast' (ℓ : ℕ) : qnrd (ℓ : ℍ[ℚ, c₁, 0, c₃]) = (ℓ : ℚ) ^ 2 := by
+  rw [← QuaternionAlgebra.coe_natCast, qnrd_natCast]
 
-theorem qnrd_two : qnrd (2 : ℍ[ℚ, c₁, 0, c₃]) = 4 := by
-  rw [two_eq_coe]
-  simp only [qnrd, QuaternionAlgebra.re_coe, QuaternionAlgebra.imI_coe, QuaternionAlgebra.imJ_coe,
-    QuaternionAlgebra.imK_coe]
-  norm_num
+theorem invQ_mul {ℓ : ℕ} (hℓ : ℓ ≠ 0) : (invQ ℓ : ℍ[ℚ, c₁, 0, c₃]) * (ℓ : ℍ[ℚ, c₁, 0, c₃]) = 1 := by
+  rw [← QuaternionAlgebra.coe_natCast, ← QuaternionAlgebra.coe_mul,
+    inv_mul_cancel₀ (by exact_mod_cast hℓ), QuaternionAlgebra.coe_one]
 
-theorem halfQ_mul_two : (halfQ : ℍ[ℚ, c₁, 0, c₃]) * 2 = 1 := by
-  rw [two_eq_coe, ← QuaternionAlgebra.coe_mul, inv_mul_cancel₀ two_ne_zero,
-    QuaternionAlgebra.coe_one]
+theorem nsmul_eq_smul (x : ℍ[ℚ, c₁, 0, c₃]) (ℓ : ℕ) : ℓ • x = (ℓ : ℚ) • x :=
+  (Nat.cast_smul_eq_nsmul ℚ ℓ x).symm
 
-theorem two_nsmul_eq (x : ℍ[ℚ, c₁, 0, c₃]) : 2 • x = (2 : ℚ) • x := by
-  rw [two_nsmul, two_smul]
-
-theorem mem_rmul_half {A : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} {x : ℍ[ℚ, c₁, 0, c₃]} :
-    x ∈ rmul A halfQ ↔ 2 • x ∈ A := by
+theorem mem_rmul_inv {ℓ : ℕ} (hℓ : ℓ ≠ 0) {A : AddSubgroup ℍ[ℚ, c₁, 0, c₃]}
+    {x : ℍ[ℚ, c₁, 0, c₃]} : x ∈ rmul A (invQ ℓ) ↔ ℓ • x ∈ A := by
+  have hq : (ℓ : ℚ) ≠ 0 := by exact_mod_cast hℓ
   constructor
   · intro hx
     obtain ⟨y, hy, rfl⟩ := mem_rmul.mp hx
-    rw [QuaternionAlgebra.mul_coe_eq_smul, two_nsmul_eq, smul_smul,
-      mul_inv_cancel₀ two_ne_zero, one_smul]
+    rw [QuaternionAlgebra.mul_coe_eq_smul, nsmul_eq_smul, smul_smul, mul_inv_cancel₀ hq, one_smul]
     exact hy
   · intro hx
-    refine mem_rmul.mpr ⟨2 • x, hx, ?_⟩
-    rw [QuaternionAlgebra.mul_coe_eq_smul, two_nsmul_eq, smul_smul,
-      inv_mul_cancel₀ two_ne_zero, one_smul]
+    refine mem_rmul.mpr ⟨ℓ • x, hx, ?_⟩
+    rw [QuaternionAlgebra.mul_coe_eq_smul, nsmul_eq_smul, smul_smul, inv_mul_cancel₀ hq, one_smul]
 
-/-- **`[½ O : O] = 16`.** -/
-theorem relIndex_half (hc₁ : c₁ < 0) (hc₃ : c₃ < 0) {q : ℕ} (Q : QuatGlue q c₁ c₃)
-    (hQ : latt Q.b = O.toAddSubgroup) :
-    O.toAddSubgroup.relIndex (rmul O.toAddSubgroup halfQ) = 16 := by
-  have h2 : qnrd (2 : ℍ[ℚ, c₁, 0, c₃]) ≠ 0 := by rw [qnrd_two]; norm_num
+/-- **`[ℓ⁻¹ O : O] = ℓ⁴`.** -/
+theorem relIndex_inv (hc₁ : c₁ < 0) (hc₃ : c₃ < 0) {q : ℕ} (Q : QuatGlue q c₁ c₃)
+    (hQ : latt Q.b = O.toAddSubgroup) {ℓ : ℕ} (hℓ : ℓ ≠ 0) :
+    O.toAddSubgroup.relIndex (rmul O.toAddSubgroup (invQ ℓ)) = ℓ ^ 4 := by
+  have h2 : qnrd (ℓ : ℍ[ℚ, c₁, 0, c₃]) ≠ 0 := by
+    rw [qnrd_natCast']
+    exact pow_ne_zero 2 (by exact_mod_cast hℓ)
   have hmap := AddSubgroup.relIndex_map_map_of_injective O.toAddSubgroup
-    (rmul O.toAddSubgroup halfQ) (mulRight_injective h2)
-  have e : (rmul O.toAddSubgroup halfQ).map (AddMonoidHom.mulRight 2) = O.toAddSubgroup := by
-    rw [← rmul, rmul_rmul, halfQ_mul_two, rmul_one]
+    (rmul O.toAddSubgroup (invQ ℓ)) (mulRight_injective h2)
+  have e : (rmul O.toAddSubgroup (invQ ℓ)).map (AddMonoidHom.mulRight (ℓ : ℍ[ℚ, c₁, 0, c₃])) =
+      O.toAddSubgroup := by
+    rw [← rmul, rmul_rmul, invQ_mul hℓ, rmul_one]
   rw [e] at hmap
-  have h20 : (2 : ℍ[ℚ, c₁, 0, c₃]) ≠ 0 := fun h ↦ h2 (by rw [h]; simp [qnrd])
-  have hidx := relIndex_rmul_glue hc₁ hc₃ Q Q (α := 2) h20 (by
+  have h20 : (ℓ : ℍ[ℚ, c₁, 0, c₃]) ≠ 0 := fun h ↦ h2 (by rw [h]; simp [qnrd])
+  have hidx := relIndex_rmul_glue hc₁ hc₃ Q Q h20 (by
     rw [hQ]
     intro z hz
     obtain ⟨x, hx, rfl⟩ := AddSubgroup.mem_map.mp hz
-    exact O.mul_mem hx (by rw [← one_add_one_eq_two]; exact O.add_mem O.one_mem O.one_mem))
-  rw [hQ, mul_div_assoc, div_self Q.n_pos.ne', mul_one, qnrd_two] at hidx
+    exact O.mul_mem hx (natCast_mem O ℓ))
+  rw [hQ, mul_div_assoc, div_self Q.n_pos.ne', mul_one, qnrd_natCast'] at hidx
   rw [← hmap]
-  have h16 : (((O.toAddSubgroup.map (AddMonoidHom.mulRight 2)).relIndex O.toAddSubgroup : ℕ) :
-      ℚ) = ((16 : ℕ) : ℚ) := by
-    rw [hidx]; norm_num
+  have h16 : (((O.toAddSubgroup.map (AddMonoidHom.mulRight (ℓ : ℍ[ℚ, c₁, 0, c₃]))).relIndex
+      O.toAddSubgroup : ℕ) : ℚ) = ((ℓ ^ 4 : ℕ) : ℚ) := by
+    rw [hidx]; push_cast; ring
   exact_mod_cast h16
 
-/-- **No `O`-stable over-lattice of index `8`** (`2 ∤ N`). -/
-theorem overModules_eight (c : Commutator O N) (hcop : IsCoprime N 2) (hc₁ : c₁ < 0)
-    (hc₃ : c₃ < 0) {q : ℕ} (Q : QuatGlue q c₁ c₃) (hQ : latt Q.b = O.toAddSubgroup) :
-    overModules O 8 = ∅ := by
+/-- **No `O`-stable over-lattice of index `ℓ³`** (`ℓ ∤ N`). -/
+theorem overModules_cube (c : Commutator O N) {ℓ : ℕ} (hℓ : ℓ.Prime) (hcop : IsCoprime N ℓ)
+    (hc₁ : c₁ < 0) (hc₃ : c₃ < 0) {q : ℕ} (Q : QuatGlue q c₁ c₃)
+    (hQ : latt Q.b = O.toAddSubgroup) : overModules O (ℓ ^ 3) = ∅ := by
   refine Set.eq_empty_iff_forall_notMem.mpr fun K hK ↦ ?_
-  have h8 := relIndex_addTwo hK
+  have h := relIndex_addL hK ℓ
   have hKst := isStable_of_mem_overModules hK
-  have hst := isStable_addTwo hKst
-  have no2 : ∀ {A B : AddSubgroup ℍ[ℚ, c₁, 0, c₃]}, A ≤ B → IsStable O A → IsStable O B →
-      A.relIndex B ≠ 2 := fun hAB hA hB h2 ↦ by
-    have := sq_dvd_relIndex c hAB hA hB Nat.prime_two (by exact_mod_cast hcop) (by rw [h2])
-      (by rw [h2]; norm_num)
-    rw [h2] at this
-    norm_num at this
-  have hKD : (addTwo O K).relIndex K ≠ 1 := by
-    intro h1
-    have hle := le_of_le_addTwo (AddSubgroup.relIndex_eq_one.mp h1) fun x hx ↦
-      nsmul_mem_of_mem_overModules hK hx
-    have := hK.2.2
-    rw [AddSubgroup.relIndex_eq_one.mpr hle] at this
-    norm_num at this
-  by_cases hDO : O.toAddSubgroup.relIndex (addTwo O K) = 1
-  · have hKH : K ≤ rmul O.toAddSubgroup halfQ := fun x hx ↦ mem_rmul_half.mpr (by
+  have hst := isStable_addL hKst ℓ
+  have hl3 : ℓ ^ 3 ≠ 1 := by
+    have := hℓ.two_le
+    have : ℓ ^ 3 ≥ 2 ^ 3 := Nat.pow_le_pow_left this 3
+    omega
+  have hKD := relIndex_addL_ne_one hK hl3
+  have no : ∀ {A B : AddSubgroup ℍ[ℚ, c₁, 0, c₃]}, A ≤ B → IsStable O A → IsStable O B →
+      A.relIndex B ≠ ℓ := fun hAB hA hB ↦ relIndex_ne_prime c hℓ hcop hAB hA hB
+  have hpos : ∀ i, 0 < ℓ ^ i := fun i ↦ pow_pos hℓ.pos i
+  by_cases hDO : O.toAddSubgroup.relIndex (addL O ℓ K) = 1
+  · have hKH : K ≤ rmul O.toAddSubgroup (invQ ℓ) := fun x hx ↦ (mem_rmul_inv hℓ.ne_zero).mpr (by
       have := (AddSubgroup.relIndex_eq_one.mp hDO)
-        (AddSubgroup.mem_sup_right (mul_mem_rmul hx 2) : x * 2 ∈ addTwo O K)
-      rwa [mul_two_eq] at this)
-    have h16 := relIndex_half hc₁ hc₃ Q hQ
-    have := AddSubgroup.relIndex_mul_relIndex O.toAddSubgroup K _ hK.1 hKH
-    rw [hK.2.2, h16] at this
-    exact no2 hKH hKst (rmul_left_mul (isStable_self O) halfQ) (by omega)
-  · have h1 : O.toAddSubgroup ≤ addTwo O K := le_sup_left
-    generalize ha : O.toAddSubgroup.relIndex (addTwo O K) = a at h8 hDO
-    generalize hb : (addTwo O K).relIndex K = b at h8 hKD
-    have : a = 2 ∨ b = 2 := by
-      have : a ≤ 8 := Nat.le_of_dvd (by norm_num) (Dvd.intro _ h8)
-      interval_cases a <;> omega
-    rcases this with h | h
-    · exact no2 h1 (isStable_self O) hst (ha.trans h)
-    · exact no2 (addTwo_le hK.1) hst hKst (hb.trans h)
+        (AddSubgroup.mem_sup_right (mul_mem_rmul hx _) : x * (ℓ : ℍ[ℚ, c₁, 0, c₃]) ∈ addL O ℓ K)
+      rwa [mul_natCast_eq] at this)
+    have h4 := AddSubgroup.relIndex_mul_relIndex O.toAddSubgroup K _ hK.1 hKH
+    rw [hK.2.2, relIndex_inv hc₁ hc₃ Q hQ hℓ.ne_zero] at h4
+    have : K.relIndex (rmul O.toAddSubgroup (invQ ℓ)) = ℓ :=
+      Nat.eq_of_mul_eq_mul_left (hpos 3) (by rw [h4]; ring)
+    exact no hKH hKst (rmul_left_mul (isStable_self O) _) this
+  · obtain ⟨i, hi, hbi⟩ := (Nat.dvd_prime_pow hℓ).mp (Dvd.intro_left _ h)
+    interval_cases i
+    · exact hKD (by simpa using hbi)
+    · exact no (addL_le hK.1 ℓ) hst hKst (by simpa using hbi)
+    · rw [hbi] at h
+      have : O.toAddSubgroup.relIndex (addL O ℓ K) = ℓ :=
+        Nat.eq_of_mul_eq_mul_right (hpos 2) (by rw [h]; ring)
+      exact no le_sup_left (isStable_self O) hst this
+    · rw [hbi] at h
+      exact hDO ((Nat.mul_eq_right (hpos 3).ne').mp h)
 
-/-! ## Index four: residues modulo 2 -/
+/-! ## Index `ℓ²`: residues modulo `ℓ` -/
 
-/-- `½ ∑ w_r b_r`. -/
-noncomputable def halfC (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) (w : Fin 4 → ℤ) : ℍ[ℚ, c₁, 0, c₃] :=
-  (2 : ℚ)⁻¹ • ofCoord b w
+variable {ℓ : ℕ} [NeZero ℓ]
 
-/-- **The residues of `K` modulo `O`**: `v ∈ (ℤ/2)⁴` with `½ ∑ v_r b_r ∈ K`. -/
-def predK (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) (K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]) :
-    Set (Fin 4 → ZMod 2) :=
-  {v | halfC b (fun r ↦ ((v r).val : ℤ)) ∈ K}
+/-- `ℓ⁻¹ ∑ w_r b_r`. -/
+noncomputable def fracC (ℓ : ℕ) (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) (w : Fin 4 → ℤ) :
+    ℍ[ℚ, c₁, 0, c₃] :=
+  (ℓ : ℚ)⁻¹ • ofCoord b w
 
-theorem halfC_sub_mem (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) {w w' : Fin 4 → ℤ}
-    (h : ∀ r, (w r : ZMod 2) = w' r) : halfC b w - halfC b w' ∈ latt b := by
-  have hk : ∀ r, ((w r : ℤ) : ℚ) - w' r = 2 * (((w r - w' r) / 2 : ℤ) : ℚ) := by
+/-- **The residues of `K` modulo `O`**: `v ∈ (ℤ/ℓ)⁴` with `ℓ⁻¹ ∑ v_r b_r ∈ K`. -/
+def predK (ℓ : ℕ) [NeZero ℓ] (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) (K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]) :
+    Set (Fin 4 → ZMod ℓ) :=
+  {v | fracC ℓ b (fun r ↦ ((v r).val : ℤ)) ∈ K}
+
+theorem natCast_ne : (ℓ : ℚ) ≠ 0 := by exact_mod_cast NeZero.ne ℓ
+
+theorem fracC_sub_mem (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) {w w' : Fin 4 → ℤ}
+    (h : ∀ r, (w r : ZMod ℓ) = w' r) : fracC ℓ b w - fracC ℓ b w' ∈ latt b := by
+  have hk : ∀ r, ((w r : ℤ) : ℚ) - w' r = ℓ * (((w r - w' r) / ℓ : ℤ) : ℚ) := by
     intro r
-    have hd : (2 : ℤ) ∣ w r - w' r := by
-      have := (ZMod.intCast_eq_intCast_iff_dvd_sub (w' r) (w r) 2).mp (h r).symm
-      exact_mod_cast this
-    rw [← Int.cast_sub, ← Int.cast_ofNat, ← Int.cast_mul, Int.mul_ediv_cancel' hd]
-  refine ⟨fun r ↦ (w r - w' r) / 2, ?_⟩
-  simp only [halfC, ofCoord, ← Finset.sum_sub_distrib, ← sub_smul, Finset.smul_sum, smul_smul]
+    have hd : (ℓ : ℤ) ∣ w r - w' r :=
+      (ZMod.intCast_eq_intCast_iff_dvd_sub (w' r) (w r) ℓ).mp (h r).symm
+    rw [← Int.cast_sub, ← Int.cast_natCast, ← Int.cast_mul, Int.mul_ediv_cancel' hd]
+  refine ⟨fun r ↦ (w r - w' r) / ℓ, ?_⟩
+  simp only [fracC, ofCoord, ← Finset.sum_sub_distrib, ← sub_smul, Finset.smul_sum, smul_smul]
   refine Finset.sum_congr rfl fun r _ ↦ ?_
   congr 1
-  rw [← mul_sub, hk r, ← mul_assoc, inv_mul_cancel₀ two_ne_zero, one_mul]
+  rw [← mul_sub, hk r, ← mul_assoc, inv_mul_cancel₀ natCast_ne, one_mul]
 
-theorem halfC_mem_iff (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]}
+theorem fracC_mem_iff (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]}
     (hOK : latt b ≤ K) (w : Fin 4 → ℤ) :
-    halfC b w ∈ K ↔ (fun r ↦ (w r : ZMod 2)) ∈ predK b K := by
-  have hd := hOK (halfC_sub_mem b (w := w) (w' := fun r ↦ ((w r : ZMod 2).val : ℤ))
+    fracC ℓ b w ∈ K ↔ (fun r ↦ (w r : ZMod ℓ)) ∈ predK ℓ b K := by
+  have hd := hOK (fracC_sub_mem (ℓ := ℓ) b (w := w) (w' := fun r ↦ ((w r : ZMod ℓ).val : ℤ))
     fun r ↦ by simp)
-  show _ ↔ halfC b _ ∈ K
+  show _ ↔ fracC ℓ b _ ∈ K
   constructor
   · intro hw
     have := K.sub_mem hw hd
@@ -395,32 +397,34 @@ theorem halfC_mem_iff (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) {K : AddSubgroup �
     rwa [sub_add_cancel] at this
 
 theorem zero_mem_predK (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) (K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]) :
-    (0 : Fin 4 → ZMod 2) ∈ predK b K := by
-  show halfC b _ ∈ K
-  simp [halfC, ofCoord]
+    (0 : Fin 4 → ZMod ℓ) ∈ predK ℓ b K := by
+  show fracC ℓ b _ ∈ K
+  simp [fracC, ofCoord]
 
 theorem add_mem_predK (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]}
-    (hOK : latt b ≤ K) {u v : Fin 4 → ZMod 2} (hu : u ∈ predK b K) (hv : v ∈ predK b K) :
-    u + v ∈ predK b K := by
+    (hOK : latt b ≤ K) {u v : Fin 4 → ZMod ℓ} (hu : u ∈ predK ℓ b K) (hv : v ∈ predK ℓ b K) :
+    u + v ∈ predK ℓ b K := by
   have h := K.add_mem hu hv
-  have e : halfC b (fun r ↦ ((u r).val : ℤ)) + halfC b (fun r ↦ ((v r).val : ℤ)) =
-      halfC b (fun r ↦ ((u r).val : ℤ) + (v r).val) := by
-    simp only [halfC, ← smul_add]
+  have e : fracC ℓ b (fun r ↦ ((u r).val : ℤ)) + fracC ℓ b (fun r ↦ ((v r).val : ℤ)) =
+      fracC ℓ b (fun r ↦ ((u r).val : ℤ) + (v r).val) := by
+    simp only [fracC, ← smul_add]
     rw [← ofCoord_add]
     rfl
-  rw [e, halfC_mem_iff b hOK] at h
+  rw [e, fracC_mem_iff b hOK] at h
   convert h using 1
   funext r
   simp
 
 /-- Left multiplication by `b_i` on residues, from the structure constants `m`. -/
-def mulV (m : Fin 4 → Fin 4 → Fin 4 → ℤ) (i : Fin 4) (v : Fin 4 → ZMod 2) : Fin 4 → ZMod 2 :=
-  fun s ↦ ∑ r, ((m i r s : ℤ) : ZMod 2) * v r
+def mulV (ℓ : ℕ) (m : Fin 4 → Fin 4 → Fin 4 → ℤ) (i : Fin 4) (v : Fin 4 → ZMod ℓ) :
+    Fin 4 → ZMod ℓ :=
+  fun s ↦ ∑ r, ((m i r s : ℤ) : ZMod ℓ) * v r
 
-theorem mul_halfC (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) (m : Fin 4 → Fin 4 → Fin 4 → ℤ)
+omit [NeZero ℓ] in
+theorem mul_fracC (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) (m : Fin 4 → Fin 4 → Fin 4 → ℤ)
     (hm : ∀ i r, b i * b r = ofCoord b (m i r)) (i : Fin 4) (w : Fin 4 → ℤ) :
-    b i * halfC b w = halfC b (fun s ↦ ∑ r, w r * m i r s) := by
-  simp only [halfC, ofCoord, mul_smul_comm, Finset.mul_sum, hm, Finset.smul_sum, smul_smul,
+    b i * fracC ℓ b w = fracC ℓ b (fun s ↦ ∑ r, w r * m i r s) := by
+  simp only [fracC, ofCoord, mul_smul_comm, Finset.mul_sum, hm, Finset.smul_sum, smul_smul,
     Int.cast_sum, Int.cast_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun s _ ↦ ?_
@@ -432,129 +436,180 @@ theorem mul_halfC (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) (m : Fin 4 → Fin 4 �
 theorem mulV_mem_predK (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) (m : Fin 4 → Fin 4 → Fin 4 → ℤ)
     (hm : ∀ i r, b i * b r = ofCoord b (m i r)) (hbO : ∀ i, b i ∈ O)
     {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} (hOK : latt b ≤ K) (hK : IsStable O K) (i : Fin 4)
-    {v : Fin 4 → ZMod 2} (hv : v ∈ predK b K) : mulV m i v ∈ predK b K := by
+    {v : Fin 4 → ZMod ℓ} (hv : v ∈ predK ℓ b K) : mulV ℓ m i v ∈ predK ℓ b K := by
   have h := hK (b i) (hbO i) _ hv
-  rw [mul_halfC b m hm, halfC_mem_iff b hOK] at h
+  rw [mul_fracC b m hm, fracC_mem_iff b hOK] at h
   convert h using 1
   funext s
   simp [mulV, mul_comm]
 
+theorem eq_fracC_of_nsmul (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) {x : ℍ[ℚ, c₁, 0, c₃]}
+    (hx : ℓ • x ∈ latt b) : ∃ w, x = fracC ℓ b w := by
+  obtain ⟨w, hw⟩ := hx
+  refine ⟨w, ?_⟩
+  rw [fracC, hw, nsmul_eq_smul, smul_smul, inv_mul_cancel₀ natCast_ne, one_smul]
+
 /-- `K` is determined by its residues. -/
 theorem eq_of_predK_eq (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) {K K' : AddSubgroup ℍ[ℚ, c₁, 0, c₃]}
-    (hOK : latt b ≤ K) (hOK' : latt b ≤ K') (hKH : ∀ x ∈ K, 2 • x ∈ latt b)
-    (hKH' : ∀ x ∈ K', 2 • x ∈ latt b) (h : predK b K = predK b K') : K = K' := by
-  have key : ∀ x, 2 • x ∈ latt b → ∃ w, x = halfC b w := by
-    rintro x ⟨w, hw⟩
-    refine ⟨w, ?_⟩
-    rw [halfC, hw, two_nsmul_eq, smul_smul, inv_mul_cancel₀ two_ne_zero, one_smul]
+    (hOK : latt b ≤ K) (hOK' : latt b ≤ K') (hKH : ∀ x ∈ K, ℓ • x ∈ latt b)
+    (hKH' : ∀ x ∈ K', ℓ • x ∈ latt b) (h : predK ℓ b K = predK ℓ b K') : K = K' := by
   ext x
   constructor
   · intro hx
-    obtain ⟨w, rfl⟩ := key x (hKH x hx)
-    rw [halfC_mem_iff b hOK] at hx
-    rw [halfC_mem_iff b hOK', ← h]
+    obtain ⟨w, rfl⟩ := eq_fracC_of_nsmul b (hKH x hx)
+    rw [fracC_mem_iff b hOK] at hx
+    rw [fracC_mem_iff b hOK', ← h]
     exact hx
   · intro hx
-    obtain ⟨w, rfl⟩ := key x (hKH' x hx)
-    rw [halfC_mem_iff b hOK'] at hx
-    rw [halfC_mem_iff b hOK, h]
+    obtain ⟨w, rfl⟩ := eq_fracC_of_nsmul b (hKH' x hx)
+    rw [fracC_mem_iff b hOK'] at hx
+    rw [fracC_mem_iff b hOK, h]
     exact hx
 
 theorem le_of_predK_eq_zero (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]}
-    (hOK : latt b ≤ K) (hKH : ∀ x ∈ K, 2 • x ∈ latt b) (h : predK b K = {0}) : K ≤ latt b := by
+    (hOK : latt b ≤ K) (hKH : ∀ x ∈ K, ℓ • x ∈ latt b) (h : predK ℓ b K = {0}) :
+    K ≤ latt b := by
   intro x hx
-  obtain ⟨w, hw⟩ := hKH x hx
-  have hx' : x = halfC b w := by
-    rw [halfC, hw, two_nsmul_eq, smul_smul, inv_mul_cancel₀ two_ne_zero, one_smul]
-  rw [hx'] at hx ⊢
-  rw [halfC_mem_iff b hOK, h, Set.mem_singleton_iff] at hx
-  have := halfC_sub_mem b (w := w) (w' := 0) fun r ↦ by simpa using congrFun hx r
-  simpa [halfC, ofCoord] using this
+  obtain ⟨w, rfl⟩ := eq_fracC_of_nsmul b (hKH x hx)
+  rw [fracC_mem_iff b hOK, h, Set.mem_singleton_iff] at hx
+  have := fracC_sub_mem (ℓ := ℓ) b (w := w) (w' := 0) fun r ↦ by simpa using congrFun hx r
+  simpa [fracC, ofCoord] using this
 
 theorem le_of_predK_eq_univ (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) {K : AddSubgroup ℍ[ℚ, c₁, 0, c₃]}
-    (hOK : latt b ≤ K) (h : predK b K = Set.univ) {x : ℍ[ℚ, c₁, 0, c₃]} (hx : 2 • x ∈ latt b) :
-    x ∈ K := by
-  obtain ⟨w, hw⟩ := hx
-  have hx' : x = halfC b w := by
-    rw [halfC, hw, two_nsmul_eq, smul_smul, inv_mul_cancel₀ two_ne_zero, one_smul]
-  rw [hx', halfC_mem_iff b hOK, h]
+    (hOK : latt b ≤ K) (h : predK ℓ b K = Set.univ) {x : ℍ[ℚ, c₁, 0, c₃]}
+    (hx : ℓ • x ∈ latt b) : x ∈ K := by
+  obtain ⟨w, rfl⟩ := eq_fracC_of_nsmul b hx
+  rw [fracC_mem_iff b hOK, h]
   trivial
 
 /-! ## The closed residue sets -/
 
 /-- `∑ e_i · b_i u` on residues. -/
-def esum (m : Fin 4 → Fin 4 → Fin 4 → ℤ) (e : Fin 4 → ZMod 2) (u : Fin 4 → ZMod 2) :
-    Fin 4 → ZMod 2 :=
-  e 0 • mulV m 0 u + e 1 • mulV m 1 u + e 2 • mulV m 2 u + e 3 • mulV m 3 u
+def esum (ℓ : ℕ) (m : Fin 4 → Fin 4 → Fin 4 → ℤ) (e0 e1 e2 e3 : ZMod ℓ) (u : Fin 4 → ZMod ℓ) :
+    Fin 4 → ZMod ℓ :=
+  e0 • mulV ℓ m 0 u + e1 • mulV ℓ m 1 u + e2 • mulV ℓ m 2 u + e3 • mulV ℓ m 3 u
 
-/-- **Residue data**: the residue sets closed under `+` and the `b_i` are `0`, three planes
-`W k`, and everything (the left ideals of `O/2O ≅ M₂(𝔽₂)`). Each field is a finite check. -/
-structure ResidueData (m : Fin 4 → Fin 4 → Fin 4 → ℤ) where
-  W : Fin 3 → Finset (Fin 4 → ZMod 2)
-  zero_mem : ∀ k, (0 : Fin 4 → ZMod 2) ∈ W k
-  gen : ∀ u : Fin 4 → ZMod 2, u ≠ 0 →
-    (∃ k, u ∈ W k ∧ ∀ w ∈ W k, ∃ e : Fin 4 → ZMod 2, w = esum m e u) ∨
-      ∀ w : Fin 4 → ZMod 2, ∃ e : Fin 4 → ZMod 2, w = esum m e u
-  span : ∀ k k', k ≠ k' → ∀ w : Fin 4 → ZMod 2, ∃ a ∈ W k, ∃ b ∈ W k', w = a + b
+/-- The standard basis of `(ℤ/ℓ)⁴`. -/
+def stdV (ℓ : ℕ) (r : Fin 4) : Fin 4 → ZMod ℓ := fun s ↦ if r = s then 1 else 0
 
-theorem classify {m : Fin 4 → Fin 4 → Fin 4 → ℤ} (D : ResidueData m)
-    {P : Set (Fin 4 → ZMod 2)} (h0 : 0 ∈ P) (hadd : ∀ u ∈ P, ∀ v ∈ P, u + v ∈ P)
-    (hmul : ∀ i, ∀ v ∈ P, mulV m i v ∈ P) :
-    P = {0} ∨ P = Set.univ ∨ ∃ k, P = (D.W k : Set (Fin 4 → ZMod 2)) := by
-  have hsmul : ∀ (e : ZMod 2) (v : Fin 4 → ZMod 2), v ∈ P → e • v ∈ P := by
+/-- The check `gen` at one residue `u = (u0, u1, u2, u3)`: the closure of `u ≠ 0` contains the
+plane `W k` through `u` (its generators), or the standard basis. -/
+abbrev GenAt (ℓ : ℕ) (m : Fin 4 → Fin 4 → Fin 4 → ℤ) {n : ℕ} (W : Fin n → Finset (Fin 4 → ZMod ℓ))
+    (g : Fin n → Fin 2 → Fin 4 → ZMod ℓ) (u0 u1 u2 u3 : ZMod ℓ) : Prop :=
+  ![u0, u1, u2, u3] ≠ 0 →
+    (∃ k, ![u0, u1, u2, u3] ∈ W k ∧
+      ∀ t, ∃ e0 e1 e2 e3 : ZMod ℓ, g k t = esum ℓ m e0 e1 e2 e3 ![u0, u1, u2, u3]) ∨
+    ∀ r, ∃ e0 e1 e2 e3 : ZMod ℓ, stdV ℓ r = esum ℓ m e0 e1 e2 e3 ![u0, u1, u2, u3]
+
+/-- **Residue data** for `O/ℓO`: the residue sets closed under `+` and the `b_i` are `0`,
+`ℓ + 1` planes `W k = ⟨g k 0, g k 1⟩`, and everything (the left ideals of `M₂(𝔽_ℓ)`). The
+fields are finite checks: `gen` says that the closure of `u ≠ 0` contains the plane through `u`,
+or the standard basis; `basis` says two distinct planes span. -/
+structure ResidueData (ℓ : ℕ) [NeZero ℓ] (m : Fin 4 → Fin 4 → Fin 4 → ℤ) where
+  W : Fin (ℓ + 1) → Finset (Fin 4 → ZMod ℓ)
+  g : Fin (ℓ + 1) → Fin 2 → Fin 4 → ZMod ℓ
+  zero_mem : ∀ k, (0 : Fin 4 → ZMod ℓ) ∈ W k
+  plane : ∀ k, ∀ w ∈ W k, ∃ x y : ZMod ℓ, w = x • g k 0 + y • g k 1
+  gen : ∀ u0 u1 u2 u3 : ZMod ℓ, GenAt ℓ m W g u0 u1 u2 u3
+  basis : ∀ k k', k < k' → ∀ r, ∃ x y z t : ZMod ℓ,
+    stdV ℓ r = x • g k 0 + y • g k 1 + (z • g k' 0 + t • g k' 1)
+
+omit [NeZero ℓ] in
+theorem eq_vec (u : Fin 4 → ZMod ℓ) : u = ![u 0, u 1, u 2, u 3] := by
+  funext s
+  fin_cases s <;> rfl
+
+theorem classify {m : Fin 4 → Fin 4 → Fin 4 → ℤ} (D : ResidueData ℓ m)
+    {P : Set (Fin 4 → ZMod ℓ)} (h0 : 0 ∈ P) (hadd : ∀ u ∈ P, ∀ v ∈ P, u + v ∈ P)
+    (hmul : ∀ i, ∀ v ∈ P, mulV ℓ m i v ∈ P) :
+    P = {0} ∨ P = Set.univ ∨ ∃ k, P = (D.W k : Set (Fin 4 → ZMod ℓ)) := by
+  have hnsmul : ∀ (n : ℕ) (v : Fin 4 → ZMod ℓ), v ∈ P → n • v ∈ P := by
+    intro n v hv
+    induction n with
+    | zero => simpa using h0
+    | succ n ih => rw [succ_nsmul]; exact hadd _ ih _ hv
+  have hsmul : ∀ (e : ZMod ℓ) (v : Fin 4 → ZMod ℓ), v ∈ P → e • v ∈ P := by
     intro e v hv
-    have he : e = 0 ∨ e = 1 := by revert e; decide
-    rcases he with rfl | rfl
-    · simpa using h0
-    · simpa using hv
-  have hesum : ∀ e u, u ∈ P → esum m e u ∈ P := fun e u hu ↦
+    rw [← ZMod.natCast_zmod_val e, Nat.cast_smul_eq_nsmul]
+    exact hnsmul _ _ hv
+  have hesum : ∀ e0 e1 e2 e3 u, u ∈ P → esum ℓ m e0 e1 e2 e3 u ∈ P := fun e0 e1 e2 e3 u hu ↦
     hadd _ (hadd _ (hadd _ (hsmul _ _ (hmul 0 u hu)) _ (hsmul _ _ (hmul 1 u hu))) _
       (hsmul _ _ (hmul 2 u hu))) _ (hsmul _ _ (hmul 3 u hu))
+  have hcomb : ∀ x y a b, a ∈ P → b ∈ P → x • a + y • b ∈ P := fun x y a b ha hb ↦
+    hadd _ (hsmul x a ha) _ (hsmul y b hb)
+  have hplane : ∀ k, D.g k 0 ∈ P → D.g k 1 ∈ P → (D.W k : Set (Fin 4 → ZMod ℓ)) ⊆ P := by
+    intro k h0' h1' w hw
+    obtain ⟨x, y, rfl⟩ := D.plane k w hw
+    exact hcomb x y _ _ h0' h1'
+  have hstd : (∀ r, stdV ℓ r ∈ P) → P = Set.univ := by
+    intro hr
+    refine Set.eq_univ_of_forall fun w ↦ ?_
+    have e : w = w 0 • stdV ℓ 0 + w 1 • stdV ℓ 1 + (w 2 • stdV ℓ 2 + w 3 • stdV ℓ 3) := by
+      funext s
+      fin_cases s <;> simp [stdV]
+    rw [e]
+    exact hadd _ (hcomb _ _ _ _ (hr 0) (hr 1)) _ (hcomb _ _ _ _ (hr 2) (hr 3))
+  have htwo : ∀ k k', k ≠ k' → (D.W k : Set (Fin 4 → ZMod ℓ)) ⊆ P →
+      (D.W k' : Set (Fin 4 → ZMod ℓ)) ⊆ P → D.g k 0 ∈ P → D.g k 1 ∈ P → D.g k' 0 ∈ P →
+      D.g k' 1 ∈ P → P = Set.univ := by
+    intro k k' hkk _ _ a0 a1 b0 b1
+    refine hstd fun r ↦ ?_
+    rcases lt_or_gt_of_ne hkk with hlt | hlt
+    · obtain ⟨x, y, z, t, e⟩ := D.basis k k' hlt r
+      rw [e]
+      exact hadd _ (hcomb _ _ _ _ a0 a1) _ (hcomb _ _ _ _ b0 b1)
+    · obtain ⟨x, y, z, t, e⟩ := D.basis k' k hlt r
+      rw [e]
+      exact hadd _ (hcomb _ _ _ _ b0 b1) _ (hcomb _ _ _ _ a0 a1)
   have hgen : ∀ u ∈ P, u ≠ 0 →
-      P = Set.univ ∨ ∃ k, u ∈ D.W k ∧ (D.W k : Set (Fin 4 → ZMod 2)) ⊆ P := by
+      P = Set.univ ∨ ∃ k, u ∈ D.W k ∧ D.g k 0 ∈ P ∧ D.g k 1 ∈ P := by
     intro u hu hu0
-    rcases D.gen u hu0 with ⟨k, huk, hk⟩ | hall
-    · refine Or.inr ⟨k, huk, fun w hw ↦ ?_⟩
-      obtain ⟨e, rfl⟩ := hk w hw
-      exact hesum e u hu
-    · refine Or.inl (Set.eq_univ_of_forall fun w ↦ ?_)
-      obtain ⟨e, rfl⟩ := hall w
-      exact hesum e u hu
+    rw [eq_vec u] at hu hu0 ⊢
+    rcases D.gen _ _ _ _ hu0 with ⟨k, huk, hk⟩ | hall
+    · refine Or.inr ⟨k, huk, ?_, ?_⟩
+      · obtain ⟨e0, e1, e2, e3, he⟩ := hk 0
+        rw [he]; exact hesum _ _ _ _ _ hu
+      · obtain ⟨e0, e1, e2, e3, he⟩ := hk 1
+        rw [he]; exact hesum _ _ _ _ _ hu
+    · refine Or.inl (hstd fun r ↦ ?_)
+      obtain ⟨e0, e1, e2, e3, he⟩ := hall r
+      rw [he]
+      exact hesum _ _ _ _ _ hu
   by_cases hP : P ⊆ {0}
   · exact Or.inl (Set.Subset.antisymm hP (Set.singleton_subset_iff.mpr h0))
   obtain ⟨u, hu, hu0⟩ := Set.not_subset.mp hP
-  rcases hgen u hu hu0 with hU | ⟨k, -, hWk⟩
+  rcases hgen u hu hu0 with hU | ⟨k, -, hk0, hk1⟩
   · exact Or.inr (Or.inl hU)
-  by_cases hPk : P ⊆ (D.W k : Set (Fin 4 → ZMod 2))
+  have hWk := hplane k hk0 hk1
+  by_cases hPk : P ⊆ (D.W k : Set (Fin 4 → ZMod ℓ))
   · exact Or.inr (Or.inr ⟨k, Set.Subset.antisymm hPk hWk⟩)
   obtain ⟨v, hv, hvk⟩ := Set.not_subset.mp hPk
   have hv0 : v ≠ 0 := by
     rintro rfl
     exact hvk (D.zero_mem k)
-  rcases hgen v hv hv0 with hU | ⟨k', hvk', hWk'⟩
+  rcases hgen v hv hv0 with hU | ⟨k', hvk', hk0', hk1'⟩
   · exact Or.inr (Or.inl hU)
   have hkk : k ≠ k' := by
     rintro rfl
     exact hvk hvk'
-  refine Or.inr (Or.inl (Set.eq_univ_of_forall fun w ↦ ?_))
-  obtain ⟨a, ha, b, hb, rfl⟩ := D.span k k' hkk w
-  exact hadd a (hWk ha) b (hWk' hb)
+  exact Or.inr (Or.inl (htwo k k' hkk hWk (hplane k' hk0' hk1') hk0 hk1 hk0' hk1'))
 
-/-- **At most three `O`-stable over-lattices of index `4`** (`2 ∤ N`, `O/2O` as in `D`). -/
-theorem encard_overModules_four (c : Commutator O N) (hcop : IsCoprime N 2) (hc₁ : c₁ < 0)
-    (hc₃ : c₃ < 0) {q : ℕ} (Q : QuatGlue q c₁ c₃) (hQ : latt Q.b = O.toAddSubgroup)
-    (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) (hb : latt b = O.toAddSubgroup)
-    (m : Fin 4 → Fin 4 → Fin 4 → ℤ) (hm : ∀ i r, b i * b r = ofCoord b (m i r))
-    (D : ResidueData m) : (overModules O 4).encard ≤ 3 := by
+/-- **At most `ℓ + 1` `O`-stable over-lattices of index `ℓ²`** (`ℓ ∤ N`, `O/ℓO` as in `D`). -/
+theorem encard_overModules_sq (c : Commutator O N) (hℓ : ℓ.Prime) (hcop : IsCoprime N ℓ)
+    (hc₁ : c₁ < 0) (hc₃ : c₃ < 0) {q : ℕ} (Q : QuatGlue q c₁ c₃)
+    (hQ : latt Q.b = O.toAddSubgroup) (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃])
+    (hb : latt b = O.toAddSubgroup) (m : Fin 4 → Fin 4 → Fin 4 → ℤ)
+    (hm : ∀ i r, b i * b r = ofCoord b (m i r)) (D : ResidueData ℓ m) :
+    (overModules O (ℓ ^ 2)).encard ≤ ℓ + 1 := by
   have hbO : ∀ i, b i ∈ O := fun i ↦ by
     have := basis_mem_latt b i
     rw [hb] at this
     exact this
-  have hOK : ∀ {K}, K ∈ overModules O 4 → latt b ≤ K := fun hK ↦ by rw [hb]; exact hK.1
-  have hKH : ∀ {K}, K ∈ overModules O 4 → ∀ x ∈ K, 2 • x ∈ latt b := fun hK x hx ↦ by
-    rw [hb]; exact two_smul_mem_of_four c hcop hK x hx
-  have hmaps : Set.MapsTo (predK b) (overModules O 4)
-      (Set.range fun k ↦ (D.W k : Set (Fin 4 → ZMod 2))) := by
+  have hOK : ∀ {K}, K ∈ overModules O (ℓ ^ 2) → latt b ≤ K := fun hK ↦ by rw [hb]; exact hK.1
+  have hKH : ∀ {K}, K ∈ overModules O (ℓ ^ 2) → ∀ x ∈ K, ℓ • x ∈ latt b := fun hK x hx ↦ by
+    rw [hb]; exact nsmul_mem_of_sq c hℓ hcop hK x hx
+  have hmaps : Set.MapsTo (predK ℓ b) (overModules O (ℓ ^ 2))
+      (Set.range fun k ↦ (D.W k : Set (Fin 4 → ZMod ℓ))) := by
     intro K hK
     rcases classify D (zero_mem_predK b K) (fun u hu v hv ↦ add_mem_predK b (hOK hK) hu hv)
       (fun i v hv ↦ mulV_mem_predK b m hm hbO (hOK hK) (isStable_of_mem_overModules hK) i hv)
@@ -564,20 +619,23 @@ theorem encard_overModules_four (c : Commutator O N) (hcop : IsCoprime N 2) (hc�
       rw [hb] at hle
       have := hK.2.2
       rw [AddSubgroup.relIndex_eq_one.mpr hle] at this
-      norm_num at this
+      have h2 := hℓ.two_le
+      nlinarith
     · exfalso
-      have hH : K = rmul O.toAddSubgroup halfQ := by
-        refine le_antisymm (fun x hx ↦ mem_rmul_half.mpr ?_) (fun x hx ↦ ?_)
+      have hH : K = rmul O.toAddSubgroup (invQ ℓ) := by
+        refine le_antisymm (fun x hx ↦ (mem_rmul_inv hℓ.ne_zero).mpr ?_) (fun x hx ↦ ?_)
         · have := hKH hK x hx
           rwa [hb] at this
         · refine le_of_predK_eq_univ b (hOK hK) h ?_
           rw [hb]
-          exact mem_rmul_half.mp hx
+          exact (mem_rmul_inv hℓ.ne_zero).mp hx
       have := hK.2.2
-      rw [hH, relIndex_half hc₁ hc₃ Q hQ] at this
-      norm_num at this
+      rw [hH, relIndex_inv hc₁ hc₃ Q hQ hℓ.ne_zero] at this
+      have h2 := hℓ.two_le
+      have : ℓ ^ 2 < ℓ ^ 4 := Nat.pow_lt_pow_right (by omega) (by norm_num)
+      omega
     · exact ⟨k, h.symm⟩
-  have hinj : Set.InjOn (predK b) (overModules O 4) := fun K hK K' hK' h ↦
+  have hinj : Set.InjOn (predK ℓ b) (overModules O (ℓ ^ 2)) := fun K hK K' hK' h ↦
     eq_of_predK_eq b (hOK hK) (hOK hK') (hKH hK) (hKH hK') h
   refine (Set.encard_le_encard_of_injOn hmaps hinj).trans ?_
   rw [← Set.image_univ]
