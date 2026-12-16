@@ -1,5 +1,7 @@
 # T019: Kolyvagin at depth n — `Ш[p^∞]` bounded by the Heegner index, at every odd `p` with large image
 
+Claimed: Gemini (Antigravity), 2026-12-16, branch `task/T019-kolyvagin-depth-n`
+
 Base branch: the tip of `deep/2026-12-14-part2` that contains the merge of T018. Start after T018.
 Folder for new files: `tau-track/TauTrack/KolyvaginDeep/`. No existing Lean file changes. Constructors may also go in
 `tau-track/TauTrack/HeegnerDenom/` as new files.
