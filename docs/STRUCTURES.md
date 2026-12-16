@@ -10430,3 +10430,24 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Open (Lean).**
   - Eichler's trace formula per level and `m`, from TauCeti's `hurwitzClassNumber` and `TernarySplit/`.
   - The exact torsion congruence per curve.
+
+### 1.328 The configurations as Voronoi polytopes: equal volume, kissing number = symmetry, the mirror and the root number (16 Dec 2026)
+
+- **Status.** Numerical, exact and asserted at the 13 TernarySplit levels and at the Hurwitz order
+  (`docs/CORNERS-PROGRAMME.md` §8; `scripts/numerics/corners/equilibrium/voronoi_configurations.py`). Classical:
+  Voronoi (1908), Eichler, Deuring, Eichler–Shimura, Gross (1987), Ogg (1974).
+- **Statement.** For the maximal orders `O_i` at prime level `p`, with the trace form:
+  1. **Equal volume.** `det = p²` for every `i`.
+  2. **Kissing number.** `kiss(O_i) = |O_i^×| ∈ {2, 4, 6}`, and `Σ 1/kiss = (p − 1)/24`. The Hurwitz order is the
+     24-cell with `|Aut| = 1152`.
+  3. **Symmetry groups.** `|Aut(O_i)| ∈ {|O_i^×|², 2|O_i^×|²}`. The doubled cells number `ν/2`, the `𝔽_p`-rational
+     supersingular `j`, and `genus(X₀(p)⁺) = (h − #doubled)/2`.
+  4. **The mirror.** The undoubled cells pair off by isometry. The pairing commutes with the Brandt matrices, and `ψ_E`
+     has mirror parity equal to the root number of `E` (14 curves). The odd modes vanish on all doubled cells,
+     corners included.
+- **Interactions.**
+  - 1.324: the corner vanishing for sign `−1` is this parity; Ogg's primes are where every cell is doubled.
+  - 1.327: the ensemble and its modes.
+  - 1.322 and 1.325: the rank rule, with parity from the mirror.
+- **Open (Lean).** The isometry pairing and the parity statement per level, from the TernarySplit Gram matrices and
+  Brandt data. Also the general statement that the Frobenius involution on the Brandt module is `U_p`.

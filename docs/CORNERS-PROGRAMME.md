@@ -154,3 +154,42 @@ theorem for `B`.
 **Next Lean target from §3.** Eichler's trace formula as a finite identity per level and per `m`, using TauCeti's
 `hurwitzClassNumber` and the Brandt data of `TernarySplit/`. This would make "the curves are fluctuations of a
 partition function of shapes" a theorem at our levels, with the corner weights `½` and `⅓` visible in the statement.
+
+## 8. The configurations as polytopes, and the mirror
+
+`scripts/numerics/corners/equilibrium/voronoi_configurations.py`, all asserted at the 13 levels. Each class `O_i`,
+with the trace form `trd(x ȳ) = 2 nrd(x)`, is a four-dimensional lattice. Its Voronoi cell is a 4-polytope.
+
+- **Equal volume.** Every `O_i` at level `p` has determinant `p²`, since they form one genus, so every cell has volume
+  `p`. This is the owner's "membrane of fixed volume": the configurations differ in shape, not in volume.
+- **Kissing number = symmetry.** The vectors of norm 1 are the units, so the kissing number of `O_i` is
+  `|O_i^×| = 2w_i`.
+  - It is 2 for a generic cell, 4 at the square corner and 6 at the hexagonal corner. The corners are the
+    configurations where the most neighbours touch.
+  - The volume is a total inverse kissing number: `Σ_i 1/kiss(O_i) = (p − 1)/24`.
+  - Calibration: the Hurwitz order (`p = 2`) is `D₄`, with kissing number 24 (`2T`), Voronoi cell the 24-cell
+    (24 facets), and symmetry group `W(F₄)` of order 1152.
+- **Facets.** The Voronoi-relevant vectors (Voronoi 1908) give 24 facets for every cell except the square corner,
+  which has 12.
+- **Doubled symmetry.** `|Aut(O_i)|` is either `|O_i^×|²` or `2|O_i^×|²`.
+  - The cells with the doubled symmetry number `ν/2`, where `ν = h(−4p) + [p ≡ 3 (4)]·h(−p)` counts the fixed points of
+    the Fricke involution. They are the classes whose supersingular `j` lies in `𝔽_p` (Deuring).
+  - So `genus(X₀(p)/w_p) = (h − #doubled)/2`.
+  - At Ogg's primes, which are the primes dividing the order of the Monster (VOLUMES §12.6), every cell carries the
+    doubled symmetry.
+- **The mirror.**
+  - The cells without doubled symmetry pair off by isometry: conjugate maximal orders, `j ↔ j^p`. The doubled cells
+    are isometric to no other cell.
+  - The pairing commutes with every Brandt matrix.
+  - Each curve's fluctuation mode `ψ_E` is **even** under the mirror when the root number of `E` is `+1`, and **odd**
+    when it is `−1`. An odd mode vanishes on every doubled cell, the corners included. Checked for 14 curves at the
+    13 levels.
+  - Classically the mirror is Frobenius on the supersingular points. It acts on the mode of `E` by `a_p(E) = ±1`,
+    which at prime level is the root number (Deuring; Eichler–Shimura; Gross 1987, §2–3).
+- **Reading.**
+  - The curves of odd analytic rank are the chiral fluctuations: they distinguish a configuration from its mirror
+    image, and they are exactly the curves with Heegner points of infinite order at rank one (Gross–Zagier,
+    Kolyvagin).
+  - The curves of even rank are achiral.
+  - The vanishing of `ψ_E` at the corners for sign `−1` (1.324, 3a) is this parity: the corners are mirror-symmetric
+    cells.
