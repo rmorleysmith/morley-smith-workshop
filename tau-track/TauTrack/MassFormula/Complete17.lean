@@ -169,11 +169,12 @@ theorem localBound17_one : localBound 17 1 = 1 := by
   decide +kernel
 
 /-- **The local counts at level 17, for `T ≤ 8·17/π²`.** -/
-theorem hloc17 (T : ℕ) (hT : 0 < T) (hTM : (T : ℝ) ≤ 8 * (17 : ℕ) / Real.pi ^ 2) :
+theorem hloc17 (T : ℕ) (hT : 0 < T)
+    (hTM : (T : ℝ) ≤ 8 * (17 : ℕ) / Real.pi ^ 2) :
     (overModules (order17 0) T).encard ≤ localBound 17 T := by
   have hT9 : T < 14 := by
-    have hπ : (3.14 : ℝ) < Real.pi := Real.pi_gt_d2
-    have hπ2 : (9.8596 : ℝ) < Real.pi ^ 2 := by nlinarith
+    have hπ : (3.141592 : ℝ) < Real.pi := Real.pi_gt_d6
+    have hπ2 : (9.869600294464 : ℝ) < Real.pi ^ 2 := by nlinarith
     have h : (T : ℝ) < 14 := by
       calc (T : ℝ) ≤ 8 * (17 : ℕ) / Real.pi ^ 2 := hTM
         _ < 14 := by
@@ -201,8 +202,10 @@ theorem hloc17 (T : ℕ) (hT : 0 < T) (hTM : (T : ℝ) ≤ 8 * (17 : ℕ) / Real
   · exact empty 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   · exact empty 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   · exact empty 7 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · rw [show (8 : ℕ) = 2 ^ 3 by norm_num, overModules_cube (ℓ := 2) commutator17 (by norm_num) (coprime17 2 (by norm_num)
-      (by norm_num)) (by norm_num) (by norm_num) (classList17.glue 0 0) hQ, Set.encard_empty]
+  · have h := overModules_cube (ℓ := 2) commutator17 (by norm_num)
+      (coprime17 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num) (classList17.glue 0 0) hQ
+    rw [show (2 : ℕ) ^ 3 = 8 by norm_num] at h
+    rw [h, Set.encard_empty]
     exact zero_le
   · refine (encard_overModules_sq (ℓ := 3) commutator17 (by norm_num) (coprime17 3 (by norm_num)
       (by norm_num)) (by norm_num) (by norm_num) (classList17.glue 0 0) hQ (ordB17 0)
@@ -215,13 +218,15 @@ theorem hloc17 (T : ℕ) (hT : 0 < T) (hTM : (T : ℝ) ≤ 8 * (17 : ℕ) / Real
   · exact empty 13 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- **The listed classes are all the left ideal classes of `O_0`.** -/
-theorem classOf_surjective17 : Function.Surjective classList17.classOf :=
-  classList17.classOf_surjective_minkowski hloc17
+theorem classOf_surjective17 :
+    Function.Surjective classList17.classOf :=
+  classList17.classOf_surjective_minkowski (hloc17)
 
 /-- **Eichler's mass formula and the class number at level 17, unconditionally**. -/
 theorem complete17_unconditional :
     Nat.card (LeftClass (order17 0)) = 2 ∧
       ∑ᶠ c : LeftClass (order17 0), (1 : ℚ) / c.unitCount = ((17 : ℕ) - 1 : ℚ) / 24 :=
-  ⟨classList17.natCard_leftClass classOf_surjective17, classList17.mass_all classOf_surjective17⟩
+  ⟨classList17.natCard_leftClass (classOf_surjective17),
+    classList17.mass_all (classOf_surjective17)⟩
 
 end TauTrack.MassFormula.Level17

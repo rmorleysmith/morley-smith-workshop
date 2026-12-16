@@ -42,6 +42,12 @@ index `m²` (shared lemma, `ClassList.natCard_idealsOfNorm`) and none of non-squ
 * `ClassList.mass_all`: **Eichler's mass formula over all classes**:
   `∑ᶠ [I] ∈ Cls_L O_0, 1/#O_R(I)^× = (p − 1)/24`.
 
+The hypothesis `hloc` is discharged in later files: `Minkowski.lean` proves the bound
+`M = 8p/π²` (`ClassList.classOf_surjective_minkowski`), `LocalCount.lean` proves the local count
+at every `T ≤ M` with a prime `ℓ ∥ T`, at `T = 1`, `ℓ³` and (with finite residue checks) `ℓ²`,
+and `Complete{p}.lean` assembles these: unconditional at `p = 11, 17, 19`, and at the other listed
+levels conditional on the local count at the finitely many `T ≤ 8p/π²` left over.
+
 Classical (recalled): M. Eichler, *Über die Idealklassenzahl total definiter
 Quaternionenalgebren*, Math. Z. 43 (1938), and *Zur Zahlentheorie der Quaternionen-Algebren*,
 J. reine angew. Math. 195 (1955); M. Deuring (1950); A. Pizer (1980); B. Gross, *Heights and the

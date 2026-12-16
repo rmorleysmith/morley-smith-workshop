@@ -169,11 +169,12 @@ theorem localBound19_one : localBound 19 1 = 1 := by
   decide +kernel
 
 /-- **The local counts at level 19, for `T ≤ 8·19/π²`.** -/
-theorem hloc19 (T : ℕ) (hT : 0 < T) (hTM : (T : ℝ) ≤ 8 * (19 : ℕ) / Real.pi ^ 2) :
+theorem hloc19 (T : ℕ) (hT : 0 < T)
+    (hTM : (T : ℝ) ≤ 8 * (19 : ℕ) / Real.pi ^ 2) :
     (overModules (order19 0) T).encard ≤ localBound 19 T := by
   have hT9 : T < 16 := by
-    have hπ : (3.14 : ℝ) < Real.pi := Real.pi_gt_d2
-    have hπ2 : (9.8596 : ℝ) < Real.pi ^ 2 := by nlinarith
+    have hπ : (3.141592 : ℝ) < Real.pi := Real.pi_gt_d6
+    have hπ2 : (9.869600294464 : ℝ) < Real.pi ^ 2 := by nlinarith
     have h : (T : ℝ) < 16 := by
       calc (T : ℝ) ≤ 8 * (19 : ℕ) / Real.pi ^ 2 := hTM
         _ < 16 := by
@@ -201,8 +202,10 @@ theorem hloc19 (T : ℕ) (hT : 0 < T) (hTM : (T : ℝ) ≤ 8 * (19 : ℕ) / Real
   · exact empty 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   · exact empty 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   · exact empty 7 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · rw [show (8 : ℕ) = 2 ^ 3 by norm_num, overModules_cube (ℓ := 2) commutator19 (by norm_num) (coprime19 2 (by norm_num)
-      (by norm_num)) (by norm_num) (by norm_num) (classList19.glue 0 0) hQ, Set.encard_empty]
+  · have h := overModules_cube (ℓ := 2) commutator19 (by norm_num)
+      (coprime19 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num) (classList19.glue 0 0) hQ
+    rw [show (2 : ℕ) ^ 3 = 8 by norm_num] at h
+    rw [h, Set.encard_empty]
     exact zero_le
   · refine (encard_overModules_sq (ℓ := 3) commutator19 (by norm_num) (coprime19 3 (by norm_num)
       (by norm_num)) (by norm_num) (by norm_num) (classList19.glue 0 0) hQ (ordB19 0)
@@ -217,13 +220,15 @@ theorem hloc19 (T : ℕ) (hT : 0 < T) (hTM : (T : ℝ) ≤ 8 * (19 : ℕ) / Real
   · exact empty 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- **The listed classes are all the left ideal classes of `O_0`.** -/
-theorem classOf_surjective19 : Function.Surjective classList19.classOf :=
-  classList19.classOf_surjective_minkowski hloc19
+theorem classOf_surjective19 :
+    Function.Surjective classList19.classOf :=
+  classList19.classOf_surjective_minkowski (hloc19)
 
 /-- **Eichler's mass formula and the class number at level 19, unconditionally**. -/
 theorem complete19_unconditional :
     Nat.card (LeftClass (order19 0)) = 2 ∧
       ∑ᶠ c : LeftClass (order19 0), (1 : ℚ) / c.unitCount = ((19 : ℕ) - 1 : ℚ) / 24 :=
-  ⟨classList19.natCard_leftClass classOf_surjective19, classList19.mass_all classOf_surjective19⟩
+  ⟨classList19.natCard_leftClass (classOf_surjective19),
+    classList19.mass_all (classOf_surjective19)⟩
 
 end TauTrack.MassFormula.Level19

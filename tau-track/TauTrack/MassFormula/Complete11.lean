@@ -116,11 +116,12 @@ theorem localBound11_one : localBound 11 1 = 1 := by
   decide +kernel
 
 /-- **The local counts at level 11, for `T ≤ 8·11/π²`.** -/
-theorem hloc11 (T : ℕ) (hT : 0 < T) (hTM : (T : ℝ) ≤ 8 * (11 : ℕ) / Real.pi ^ 2) :
+theorem hloc11 (T : ℕ) (hT : 0 < T)
+    (hTM : (T : ℝ) ≤ 8 * (11 : ℕ) / Real.pi ^ 2) :
     (overModules (order11 0) T).encard ≤ localBound 11 T := by
   have hT9 : T < 9 := by
-    have hπ : (3.14 : ℝ) < Real.pi := Real.pi_gt_d2
-    have hπ2 : (9.8596 : ℝ) < Real.pi ^ 2 := by nlinarith
+    have hπ : (3.141592 : ℝ) < Real.pi := Real.pi_gt_d6
+    have hπ2 : (9.869600294464 : ℝ) < Real.pi ^ 2 := by nlinarith
     have h : (T : ℝ) < 9 := by
       calc (T : ℝ) ≤ 8 * (11 : ℕ) / Real.pi ^ 2 := hTM
         _ < 9 := by
@@ -148,18 +149,22 @@ theorem hloc11 (T : ℕ) (hT : 0 < T) (hTM : (T : ℝ) ≤ 8 * (11 : ℕ) / Real
   · exact empty 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   · exact empty 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   · exact empty 7 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · rw [show (8 : ℕ) = 2 ^ 3 by norm_num, overModules_cube (ℓ := 2) commutator11 (by norm_num) (coprime11 2 (by norm_num)
-      (by norm_num)) (by norm_num) (by norm_num) (classList11.glue 0 0) hQ, Set.encard_empty]
+  · have h := overModules_cube (ℓ := 2) commutator11 (by norm_num)
+      (coprime11 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num) (classList11.glue 0 0) hQ
+    rw [show (2 : ℕ) ^ 3 = 8 by norm_num] at h
+    rw [h, Set.encard_empty]
     exact zero_le
 
 /-- **The listed classes are all the left ideal classes of `O_0`.** -/
-theorem classOf_surjective11 : Function.Surjective classList11.classOf :=
-  classList11.classOf_surjective_minkowski hloc11
+theorem classOf_surjective11 :
+    Function.Surjective classList11.classOf :=
+  classList11.classOf_surjective_minkowski (hloc11)
 
 /-- **Eichler's mass formula and the class number at level 11, unconditionally**. -/
 theorem complete11_unconditional :
     Nat.card (LeftClass (order11 0)) = 2 ∧
       ∑ᶠ c : LeftClass (order11 0), (1 : ℚ) / c.unitCount = ((11 : ℕ) - 1 : ℚ) / 24 :=
-  ⟨classList11.natCard_leftClass classOf_surjective11, classList11.mass_all classOf_surjective11⟩
+  ⟨classList11.natCard_leftClass (classOf_surjective11),
+    classList11.mass_all (classOf_surjective11)⟩
 
 end TauTrack.MassFormula.Level11

@@ -20,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path("TauTrack/TernarySplit")
 OUT = Path("TauTrack/MassFormula")
+LMAX = 3  # residue data mod ℓ only for ℓ ≤ LMAX (the checks grow like ℓ⁸)
 
 
 def parse_mat(txt, name):
@@ -79,7 +80,7 @@ def data(p):
     comm = next((i, r) for i in range(4) for r in range(4)
                 if nrd(tuple(a - b for a, b in zip(mul(B[i], B[r]), mul(B[r], B[i])))) == p)
     M = math.floor(8 * p / math.pi ** 2)
-    assert 8 * p / 9.8596 < M + 1, p
+    assert Fraction(8 * p) / Fraction('9.869600294464') < M + 1, p
     return c1, c3, m, comm, M
 
 
@@ -129,8 +130,28 @@ def vec(v):
 
 def lean(p):
     c1, c3, m, (ia, ib), M = data(p)
-    ells = [q for q in primes_upto(M) if q * q <= M]
-    cubes = [q for q in ells if q ** 3 <= M]
+    ells = [q for q in primes_upto(M) if q * q <= M and q <= LMAX]
+    cubes = [q for q in primes_upto(M) if q ** 3 <= M]
+
+    def method(T):
+        if T == 1:
+            return ("one",)
+        if any(T == q * q for q in ells):
+            return ("sq", next(q for q in ells if T == q * q))
+        if any(T == q ** 3 for q in cubes):
+            return ("cube", next(q for q in cubes if T == q ** 3))
+        qs = [q for q in primes_upto(T) if T % q == 0 and T % (q * q) != 0]
+        if qs:
+            return ("empty", qs[0])
+        return ("open",)
+
+    S = [T for T in range(1, M + 1) if method(T) == ("open",)]
+    cond = bool(S)
+    Sfin = "({" + ", ".join(map(str, S)) + "} : Finset ℕ)"
+    hS = (f" (hS : ∀ T ∈ {Sfin},\n    (overModules (order{p} 0) T).encard ≤ localBound {p} T)"
+          if cond else "")
+    hSarg = " hS" if cond else ""
+    suffix = "_of_local" if cond else ""
     out = []
     w = out.append
     hcls = int(re.search(rf"def classList{p} : ClassList {p} \(-?\d+\) \(-?\d+\) (\d+)",
@@ -139,7 +160,7 @@ def lean(p):
 import TauTrack.MassFormula.Level{p}
 
 /-!
-# Level {p}: completeness of the class list, unconditionally
+# Level {p}: completeness of the class list{"" if cond else ", unconditionally"}
 
 For the maximal order `O_0` of `B_{{{p},∞}} = ({c1}, {c3})_ℚ` (`Q{p}Orders.lean`):
 
@@ -152,8 +173,7 @@ For the maximal order `O_0` of `B_{{{p},∞}} = ({c1}, {c3})_ℚ` (`Q{p}Orders.l
   left multiplication (`residueData{p}_ℓ`, finite checks);
 * these are the local counts `σ₁⁽{p}⁾(√T)` used in `Completeness.lean`.
 
-Hence `complete{p}_unconditional`: `#Cls_L O_0 = {hcls}` and `∑ 1/#O_R(I)^× = ({p} − 1)/24`, with no
-hypothesis.
+{("Hence `complete" + str(p) + "_unconditional`: `#Cls_L O_0 = " + str(hcls) + "` and `∑ 1/#O_R(I)^× = (" + str(p) + " − 1)/24`, with no" + chr(10) + "hypothesis.") if not cond else ("Hence `complete" + str(p) + "_of_local`: `#Cls_L O_0 = " + str(hcls) + "` and `∑ 1/#O_R(I)^× = (" + str(p) + " − 1)/24`, given" + chr(10) + "the local counts at the indices `T ∈ " + Sfin + "` only: the `T ≤ 8·" + str(p) + "/π²` other than" + chr(10) + "`1`, `4`, `9` and prime cubes in which every prime divides `T` at least twice.")}
 
 Classical (recalled): Eichler (1955); Pizer (1980); Gross (1987, §1); Voight, *Quaternion
 Algebras*, ch. 17 and ch. 25. No novelty is claimed.
@@ -254,11 +274,12 @@ theorem localBound{p}_one : localBound {p} 1 = 1 := by
   decide +kernel
 
 /-- **The local counts at level {p}, for `T ≤ 8·{p}/π²`.** -/
-theorem hloc{p} (T : ℕ) (hT : 0 < T) (hTM : (T : ℝ) ≤ 8 * ({p} : ℕ) / Real.pi ^ 2) :
+theorem hloc{p}{hS.replace(chr(10), chr(10) + "   ") if cond else ""} (T : ℕ) (hT : 0 < T)
+    (hTM : (T : ℝ) ≤ 8 * ({p} : ℕ) / Real.pi ^ 2) :
     (overModules (order{p} 0) T).encard ≤ localBound {p} T := by
   have hT9 : T < {M + 1} := by
-    have hπ : (3.14 : ℝ) < Real.pi := Real.pi_gt_d2
-    have hπ2 : (9.8596 : ℝ) < Real.pi ^ 2 := by nlinarith
+    have hπ : (3.141592 : ℝ) < Real.pi := Real.pi_gt_d6
+    have hπ2 : (9.869600294464 : ℝ) < Real.pi ^ 2 := by nlinarith
     have h : (T : ℝ) < {M + 1} := by
       calc (T : ℝ) ≤ 8 * ({p} : ℕ) / Real.pi ^ 2 := hTM
         _ < {M + 1} := by
@@ -274,41 +295,49 @@ theorem hloc{p} (T : ℕ) (hT : 0 < T) (hTM : (T : ℝ) ≤ 8 * ({p} : ℕ) / Re
     exact zero_le
   interval_cases T""")
     for T in range(1, M + 1):
-        if T == 1:
+        meth = method(T)
+        if meth[0] == "one":
             w(f"""
   · refine (Set.encard_le_encard overModules_one).trans ?_
     rw [Set.encard_singleton, localBound{p}_one]
     rfl""")
-        elif any(T == q * q for q in ells):
-            q = next(q for q in ells if T == q * q)
+        elif meth[0] == "sq":
+            q = meth[1]
             w(f"""
   · refine (encard_overModules_sq (ℓ := {q}) commutator{p} (by norm_num) (coprime{p} {q} (by norm_num)
       (by norm_num)) (by norm_num) (by norm_num) (classList{p}.glue 0 0) hQ (ordB{p} 0)
       (toAddSubgroup_order{p} 0).symm m{p} mul_ordB{p} residueData{p}_{q}).trans ?_
     rw [localBound{p}_{q * q}]
     norm_num""")
-        elif any(T == q ** 3 for q in cubes):
-            q = next(q for q in cubes if T == q ** 3)
+        elif meth[0] == "cube":
+            q = meth[1]
             w(f"""
-  · rw [show ({T} : ℕ) = {q} ^ 3 by norm_num, overModules_cube (ℓ := {q}) commutator{p} (by norm_num) (coprime{p} {q} (by norm_num)
-      (by norm_num)) (by norm_num) (by norm_num) (classList{p}.glue 0 0) hQ, Set.encard_empty]
+  · have h := overModules_cube (ℓ := {q}) commutator{p} (by norm_num)
+      (coprime{p} {q} (by norm_num) (by norm_num)) (by norm_num) (by norm_num) (classList{p}.glue 0 0) hQ
+    rw [show ({q} : ℕ) ^ 3 = {T} by norm_num] at h
+    rw [h, Set.encard_empty]
     exact zero_le""")
-        else:
-            q = next(q for q in primes_upto(T) if T % q == 0 and T % (q * q) != 0)
+        elif meth[0] == "empty":
+            q = meth[1]
             assert q < p
             w(f"""
   · exact empty {q} (by norm_num) (by norm_num) (by norm_num) (by norm_num)""")
+        else:
+            w(f"""
+  · exact hS {T} (by decide)""")
     w(f"""
 
 /-- **The listed classes are all the left ideal classes of `O_0`.** -/
-theorem classOf_surjective{p} : Function.Surjective classList{p}.classOf :=
-  classList{p}.classOf_surjective_minkowski hloc{p}
+theorem classOf_surjective{p}{suffix}{hS} :
+    Function.Surjective classList{p}.classOf :=
+  classList{p}.classOf_surjective_minkowski (hloc{p}{hSarg})
 
-/-- **Eichler's mass formula and the class number at level {p}, unconditionally**. -/
-theorem complete{p}_unconditional :
+/-- **Eichler's mass formula and the class number at level {p}{"" if cond else ", unconditionally"}**. -/
+theorem complete{p}{suffix if cond else "_unconditional"}{hS} :
     Nat.card (LeftClass (order{p} 0)) = {hcls} ∧
       ∑ᶠ c : LeftClass (order{p} 0), (1 : ℚ) / c.unitCount = (({p} : ℕ) - 1 : ℚ) / 24 :=
-  ⟨classList{p}.natCard_leftClass classOf_surjective{p}, classList{p}.mass_all classOf_surjective{p}⟩
+  ⟨classList{p}.natCard_leftClass (classOf_surjective{p}{suffix}{hSarg}),
+    classList{p}.mass_all (classOf_surjective{p}{suffix}{hSarg})⟩
 
 end TauTrack.MassFormula.Level{p}
 """)
