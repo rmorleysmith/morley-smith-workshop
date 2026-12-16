@@ -318,3 +318,71 @@ This is Mazur's Eisenstein ideal in lattice form: `X^#/X` is the Eisenstein quot
   needs Mazur's identification of the cuspidal group with `J₀(p)(ℚ)_tors`, which is not formalised.
 - **For T018.** Per-curve torsion certificates are already cheap, so this is structure, not a shortcut. In Lean the
   statement is decidable at each level from the generated data.
+
+## 8. Divisor sums: the Eisenstein half of every count (added 16 Dec 2026)
+
+The owner asked where the divisor sums `σ_k` sit relative to the present work, given Ramanujan's congruences. In
+every count the corpus has made this week, a theta series of a lattice splits into an Eisenstein half and a cusp
+half:
+- The **Eisenstein half** has divisor sums as coefficients and a constant term that is a value of `ζ` at a negative
+  integer. It carries the masses, class numbers and local counts.
+- The **cusp half** carries the `L`-values, Ш and the heights.
+- The two halves are congruent modulo the numerator of the Eisenstein constant term.
+
+This is classical: Siegel–Weil for the split, and Ramanujan, Mazur, Ribet and Herbrand–Ribet for the congruences.
+The checks below show that our own numbers sit exactly on it.
+
+**Where `σ` enters.**
+
+| Our object | Its Eisenstein half | Lean or check |
+|---|---|---|
+| Brandt module at prime `p` | eigenvector `(1/w_i)`, with `B(m)`-eigenvalue `σ_p(m)` | `ClassList.row_sum` (1.316) |
+| Mass of `B_{p,∞}` | constant term `(p − 1)/24 = −ζ(−1)(p − 1)/2` | `complete_unconditional` (1.316) |
+| Ideals of norm `ℓ^a` | `σ(ℓ^a)`, the lattices of the Bruhat–Tits tree | `LocalCountUniform` (1.316) |
+| Gross's vector `e_i(D)` | `Σ_i e_i(D)/w_i = 2h(D)/u_D`, a coefficient of Zagier's weight-3/2 Eisenstein series | `eisenstein_congruence_check.py` |
+| `θ_{E₈}`, `θ_{E₈⊕E₈}`, `θ_{D₁₆⁺}` | `E₄ = 1 + 240Σσ₃(n)qⁿ`, and `E₈` in rank 16 | §4 |
+| Ramanujan's `Δ` | `τ(n) ≡ σ₁₁(n) (mod 691)` | §7; Ribet's class in `GaloisSelmer/` |
+
+**The congruence at weight 2** (`scripts/numerics/volumes/eisenstein_congruence_check.py`; 85 exact checks).
+- Let `m(ψ)` be the largest `m` with `w_iψ_i` constant mod `m`, that is, the largest `m` with
+  `ψ ≡ c·(1/w_i) (mod m)`. At all 14 eigenlines of the 13 generated levels, `m(ψ) = #E(ℚ)_tors`.
+- `m(ψ)` divides `num((p − 1)/12)`, and `a_ℓ(E) ≡ 1 + ℓ = σ₁(ℓ) (mod m(ψ))` for every prime `ℓ < 200`.
+  - Examples: 11 gives 5 (`ψ ≡ 2·(1/w)`), 17 gives 4, 19 gives 3, and 73, 89b and 113 give 2.
+  - Where the torsion is trivial (43, 53, 61, 67, 109, 163, 197), the prime factors of `num((p − 1)/12)` belong to
+    eigenforms that are not rational.
+- This is Mazur's Eisenstein ideal (Mazur 1977), the weight-2 form of Ramanujan's `τ ≡ σ₁₁ (mod 691)`. In both,
+  the modulus divides the numerator of the Eisenstein constant term: `(p − 1)/12` at level `p` and weight 2, and
+  `ζ(−11) = 691/32760` at level 1 and weight 12.
+  - The same 691 is the numerator of the rank-16 mass in §4:
+    `691/277667181515243520000 = 1/(2|W(E₈)|²) + 1/(2¹⁵·16!)`, because Siegel's mass is a product of Bernoulli
+    numbers and `B₁₂ = −691/2730`.
+  - So the volume (§4) and the congruence modulus (§7) are the same number at weight 12.
+
+**Gross's sums are the cusp half of a class number.**
+- At all 71 prime-discriminant pairs of 1.315, the Eisenstein half of Gross's vector is
+  `Σ_i e_i(D)/w_i = 2h(D)/u_D` (Eichler; Gross 1987, §1).
+- The cusp half `s = Σ_i ψ_i e_i(D)` is congruent to it: `s ≡ c·2h(D)/u_D (mod #E(ℚ)_tors)`.
+- The square of `s` gives the BSD numerators of the curve and its twist. At all 63 pairs with `s ≠ 0`
+  (`scripts/numerics/gross_prime/gross_sha_lookup.gp`; `Ш_an` rounded, so looked at rather than asserted):
+
+  `(s/2)² = Ш(E)·c(E)·Ш(E^D)·c(E^D) / (#E(ℚ)_tors·#E^D(ℚ)_tors²)`.
+
+  - Nine twists have `Ш_an(E^D) = 9`, all with `s = ±6`: (11, −67), (73, −31), (73, −59), (89, −23), (89, −83),
+    (89, −127), (113, −59), (113, −71) and (113, −107).
+  - One twist, (67, −103), has `Ш_an = 4`, with `s = 8`.
+  - So a count of vectors in ternary forms detects a Tate–Shafarevich group of order 9. This is Waldspurger's
+    theorem through Gross's formula, the mechanism of Tunnell's theorem for the congruent number curves.
+  - The identity follows from 1.315 together with 1.314(5), Zagier's degree formula and BSD for `E` and `E^D`.
+    Read the other way, it predicts `#Ш(E^D)` exactly from a lattice count.
+
+**What this says about the governing structure.**
+- The divisor-sum half is simple and explicit. Siegel–Weil makes it a genus average, and it gives every volume,
+  mass, class number and local count in the corpus.
+- It does not determine the cusp half. It fixes the cusp half modulo the congruence modulus, which is the
+  torsion at weight 2 and 691 at weight 12.
+- The BSD quantities live in the cusp half and are measured against the Eisenstein half:
+  - `L(E, 1)/Ω` is the cusp part of a modular-symbol count;
+  - `#Ш(E^D)` is `(s/2)²` up to local factors;
+  - the torsion is the congruence between the two halves.
+- So the arithmetic of lattices with divisor-sum representations is the frame, and BSD is a statement about the
+  deviation from it. The deviation is controlled by the frame only modulo the numerators of Bernoulli numbers.

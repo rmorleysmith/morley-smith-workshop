@@ -10155,3 +10155,24 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Credits.** Gross (1987); Birch and Swinnerton-Dyer; Buhler–Gross–Zagier (1985) for the derivative series;
   Cassels and Cremona for the descent. The corpus templates are `S51/Rank389*`, `BSDLadder/Rank389Mellin`,
   `TwistFamily/ShaTwo19` and `GenusOneBSD/Cubic76`.
+
+### 1.318 The Eisenstein half and the cusp half: torsion as the congruence, Ш of twists from Gross's sums (16 Dec 2026)
+
+- **Status.** Numerical (`docs/VOLUMES-PACKAGE.md` §8). The checks in `eisenstein_congruence_check.py` are exact; the
+  table from `gross_sha_lookup.gp` rounds `Ш_an`.
+- **Statement.**
+  1. At each of the 14 Brandt eigenlines, `ψ` is congruent to the Eisenstein vector `(1/w_i)` exactly modulo
+     `#E(ℚ)_tors`. That modulus divides `num((p − 1)/12)`, and `a_ℓ ≡ 1 + ℓ` modulo it. This is Mazur's Eisenstein
+     ideal in the Brandt module.
+  2. `Σ_i e_i(D)/w_i = 2h(D)/u_D` at all 71 pairs, and `Σ_i ψ_i e_i(D) ≡ c·2h(D)/u_D (mod #E(ℚ)_tors)`.
+  3. `(s/2)² = Ш(E)c(E)·Ш(E^D)c(E^D)/(#E_tors·#E^D_tors²)` at all 63 pairs with `s ≠ 0`. It detects nine twists
+     with `Ш_an = 9` and one with `Ш_an = 4`.
+- **Interactions.**
+  - The same picture holds at weight 12: the numerator 691 of `ζ(−11)` is Ramanujan's congruence prime and the
+    numerator of the rank-16 mass (1.314).
+  - Statement 3 is the Waldspurger–Gross mechanism behind Tunnell's theorem (1.285).
+- **Open.**
+  - Statement 1 in Lean. The congruence `w_iψ_i ≡ c` is a finite check per level, and `a_ℓ ≡ 1 + ℓ` follows from
+    the rational torsion.
+  - Statement 3 in Lean at one pair with `Ш_an = 9`, for example (11, −67). This needs strong BSD for the twist,
+    which is of rank 0 with `Ш[3]` nontrivial.
