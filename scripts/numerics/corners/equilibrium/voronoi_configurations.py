@@ -16,6 +16,12 @@ Each class O_i (lattice with the trace form trd(x y-bar) = 2 nrd) is a four-dime
 6. The mirror: the non-doubled cells pair off by isometry (conjugate orders, j <-> j^p, the Frobenius/Atkin-Lehner
    involution); the pairing commutes with every Brandt matrix, and the mode psi_E of each curve E is even under it when
    the root number of E is +1 and odd (zero on every doubled cell, corners included) when it is -1.
+7. The mirror is the Hecke operator at the ramified prime: B(p) is the permutation matrix of the pairing (Gross 1987,
+   §2: t_p is the Frobenius involution), so the mirror parity of psi_E is a_p(E), the root number at prime level.
+8. The other places: for each prime l != p, B(l) is the adjacency matrix of the l-isogeny graph on the configurations,
+   a finite quotient of the (l+1)-regular Bruhat-Tits tree of PGL_2(Q_l). It is (l+1)-regular, self-adjoint for the
+   weights 1/w, and Ramanujan: every other eigenvalue lambda has lambda^2 <= 4l (Pizer 1990; Eichler-Shimura and the
+   Hasse bound). Checked exactly by Sturm sequences.
 
 Run from the workshop root:
     ~/Math/.venv/bin/python -I scripts/numerics/corners/equilibrium/voronoi_configurations.py tau-track/TauTrack/TernarySplit
@@ -70,7 +76,7 @@ CURVES = {11: [[0, -1, 1, -10, -20]], 17: [[1, -1, 1, -1, -14]], 19: [[0, 1, 1, 
           43: [[0, 1, 1, 0, 0]], 53: [[1, -1, 1, 0, 0]], 61: [[1, 0, 0, -2, 1]], 67: [[0, 1, 1, -12, -21]],
           73: [[1, -1, 0, 4, -3]], 89: [[1, 1, 1, -1, 0], [1, 1, 0, 4, 5]], 109: [[1, -1, 0, -8, -7]],
           113: [[1, 1, 1, 3, -4]], 163: [[0, 0, 1, -2, 1]], 197: [[0, 0, 1, -5, 4]]}
-parity_lines = []
+parity_lines, tree_lines = [], []
 for p in LEVELS:
     src = "".join(open(f).read() for f in sorted(glob.glob(f"{TS}/Q{p}[A-Z]*.lean")))
     m = re.search(rf"def w{p} : Fin (\d+) → ℕ := !\[(.*?)\]", src)
@@ -92,6 +98,7 @@ for p in LEVELS:
         det, kiss, aut, facets = cell_data(G)
         assert det == p * p, (p, i, det)
         assert kiss == 2 * w[i], (p, i, kiss, w[i])
+        assert facets == (12 if w[i] == 2 else 24), (p, i, w[i], facets)  # observed at these 13 levels
         rows.append((w[i], kiss, aut, facets))
         grams.append(G)
     assert sum(Fraction(1, r[1]) for r in rows) == Fraction(p - 1, 24), p
@@ -129,8 +136,9 @@ for p in LEVELS:
                 S[a][b] += Fraction(int(coef), 2)
                 S[b][a] += Fraction(int(coef), 2)
         G4 = pari.matrix(4, 4, [int(2 * S[a][b]) for a in range(4) for b in range(4)])
-        reps = [int(x) for x in pari.qfrep(G4, 2 * 13, 1)]
-        forms[(int(i), int(j))] = {mm: 2 * reps[2 * mm - 1] for mm in range(1, 14)}
+        top = max(13, p)
+        reps = [int(x) for x in pari.qfrep(G4, 2 * top, 1)]
+        forms[(int(i), int(j))] = {mm: 2 * reps[2 * mm - 1] for mm in range(1, top + 1)}
     Rf = lambda i, j, mm: forms[(min(i, j), max(i, j))][mm]
     Bl = {l: [[Fraction(Rf(i, j, l), 2 * w[j]) for j in range(h)] for i in range(h)] for l in (2, 3, 5, 7, 11, 13) if l != p}
     for l in Bl:
@@ -150,6 +158,30 @@ for p in LEVELS:
                    for i in range(h)), (p, ai, eps, psi, sig)
         parity_lines.append(f"p = {p:3d} {str(ai):24s} root number {eps:+d}: mode {'even' if eps == 1 else 'odd'} "
                             f"under the mirror")
+    # 7. the mirror is the Hecke operator at the ramified prime: B(p) is the permutation matrix of s.
+    Bp = [[Fraction(Rf(i, j, p), 2 * w[j]) for j in range(h)] for i in range(h)]
+    assert all(Bp[i][j] == (1 if j == sig[i] else 0) for i in range(h) for j in range(h)), (p, Bp, sig)
+    # 8. each prime l != p is a tree: B(l) is the adjacency matrix of the l-isogeny graph on the configurations,
+    #    a finite quotient of the (l+1)-regular Bruhat-Tits tree. Integer entries, every row sum l + 1, self-adjoint
+    #    for the weights 1/w, and Ramanujan: every eigenvalue other than l + 1 satisfies lambda^2 <= 4l, exactly
+    #    (all roots real by Sturm; the squares of the roots lie in [0, 4l] by Sturm on the resultant).
+    x, y = pari("x"), pari("y")
+    for l in Bl:
+        B = Bl[l]
+        assert all(B[i][j].denominator == 1 and B[i][j] >= 0 for i in range(h) for j in range(h)), (p, l)
+        assert all(sum(B[i]) == l + 1 for i in range(h)), (p, l)
+        assert all(w[j] * B[i][j] == w[i] * B[j][i] for i in range(h) for j in range(h)), (p, l)
+        P = pari.charpoly(pari.matrix(h, h, [int(B[i][j]) for i in range(h) for j in range(h)]))
+        Q, r = pari.divrem(P, x - (l + 1))
+        assert r == 0 and pari.subst(Q, x, l + 1) != 0, (p, l)
+        if pari.poldegree(Q) > 0:
+            Qs = Q / pari.gcd(Q, pari.deriv(Q))
+            assert pari.polsturm(Qs) == pari.poldegree(Qs), (p, l)
+            R = pari.polresultant(pari.subst(Qs, x, y), x - y ** 2, y)
+            Rs = R / pari.gcd(R, pari.deriv(R))
+            assert pari.polsturm(Rs, [0, 4 * l]) == pari.poldegree(Rs), (p, l)
+    tree_lines.append(f"p = {p:3d}: B(p) = the mirror; l-isogeny graphs for l in {sorted(Bl)} are (l+1)-regular "
+                      f"and Ramanujan")
     corner = {2: "square", 3: "hexagonal"}
     desc = "; ".join(f"kiss {r[1]}, |Aut| {r[2]}, {r[3]} facets" + (f" ({corner[r[0]]} corner)" if r[0] > 1 else "")
                      for r in rows)
@@ -157,5 +189,8 @@ for p in LEVELS:
           f"genus X0(p)+ = {gplus}; {desc}")
 print("6. the mirror pairs isometric cells, fixes exactly the doubled ones, commutes with the Brandt matrices, and:")
 for line in parity_lines:
+    print("   " + line)
+print("7-8. the mirror is the Hecke operator at p; at each other prime the configurations form a Ramanujan graph:")
+for line in tree_lines:
     print("   " + line)
 print("ALL VORONOI CONFIGURATION CHECKS PASSED")

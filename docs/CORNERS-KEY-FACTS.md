@@ -1,0 +1,208 @@
+# The corners: key facts and links (16 Dec 2026)
+
+This file is the fixed reference for the corners programme. For each fact it gives:
+- the statement;
+- its status;
+- where it lives in the corpus;
+- the classical result it reaches.
+
+The argument is in `docs/CORNERS-PROGRAMME.md` and the survey of earlier material is in `docs/CORNERS-MAP.md`. The
+entries are STRUCTURES 1.324–1.329, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
+
+**Status tags**
+
+| Tag | Meaning |
+|---|---|
+| `[Lean]` | A theorem on this branch, printing only the standard axioms. |
+| `[Lean, lane]` | On a lane branch, awaiting review and merge. |
+| `[script]` | Exact and asserted. |
+| `[classical]` | A published theorem, recalled with its source. |
+| `[reading]` | An interpretation. |
+
+## The object
+
+Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p` and `∞`.
+
+- **Configurations.** The configurations are the `h` classes of maximal orders `O_1, …, O_h`.
+- **Each is a polytope.** Each `O_i`, with the trace form, is a four-dimensional lattice. Its Voronoi cell is a
+  4-polytope of volume `p`.
+- **Symmetry.** Each has the finite symmetry group `O_i^×`, of order `2w_i`, with `w_i ∈ {1, 2, 3}`.
+- **Deuring.** The configurations are the supersingular elliptic curves over `𝔽̄_p`, with `O_i = End(E_i)`.
+- **The corners.** These are the classes with `w = 2` and `w = 3`: the reductions of `E_i` (`j = 1728`) and `E_ρ`
+  (`j = 0`), which are the square and hexagonal corners of the modular triangle.
+- **The curves.** Every elliptic curve of conductor `p` is a vibration mode of this ensemble.
+- **The link to BSD.** Through Gross's formula and Tate's form of BSD, the mode's amplitudes at the corners are
+  central `L`-values.
+
+## Key facts
+
+### Part I: the triangle and its integers
+
+**K1. The modular triangle.**
+- `SL₂(ℤ)\ℍ` is two copies of the triangle with angles `π/2`, `π/3` and `0`, at `i`, `ρ` and `∞`. Each copy has area
+  `π/6`.
+- `X₀(p)` is tiled by `2(p + 1)` such triangles.
+- Status:
+  - `[Lean, lane]` `covolume_map_sl2zToPSL2R` and `gaussBonnet_map_sl2zToPSL2R` (`Corners/Integers/GenusCorners`);
+  - `[script]` VOLUMES §12.
+- Classical: Gauss–Bonnet; Klein.
+
+**K2. Integers are area plus corners.**
+- The genus is `g(X₀(p)) = (p + 1)/12 − ε₂/4 − ε₃/3`.
+- The class number is `h = (p − 1)/12 + ½[p ≡ 3 (4)] + ⅔[p ≡ 2 (3)] = g + 1`.
+- Status:
+  - `[Lean, lane]` `genus_X0_prime`;
+  - `[Lean, lane]` `ClassList.card_leftClass_eq_mass_add_defect`, which gives `h = mass + Σ(1 − 1/w_i)` at every prime;
+  - `[Lean, lane]` `corners11` … `corners197` at the 13 levels;
+  - `[script]` 1.324, `polyhedral_corners.py`.
+- Classical: Eichler's class-number formula; Deuring; Hurwitz.
+
+**K3. The Platonic levels.**
+- `(2, 3, N)` maps onto `PSL₂(ℤ/N)`, which is `A₄`, `S₄` and `A₅` for `N = 3, 4, 5`.
+- The 24 Hurwitz units are `SL₂(𝔽₃)`.
+- Status: `[Lean, lane]` `trianglePSLThree`/`Four`/`Five`, `hurwitzUnitsEquivSL3`, `platonic_maps`.
+- Classical: Klein (1878–1884).
+
+**K4. `j` and the Monster.**
+- `j = θ_{E₈}³/Δ`, with `j(i) = 1728` and `j(ρ) = 0`.
+- `196884 = 1 + 196883`.
+- Ogg's primes, where `X₀(p)/w_p` has genus 0, are the primes dividing the order of the Monster.
+- Status: `[script]` VOLUMES §12.6.
+- Classical: Ogg (1974); Conway–Norton (1979); Borcherds (1992).
+
+**K5. Four curves at the corners.**
+- `E × 0`, `0 × E`, `Δ` and `Γ` span `NS(E × E)` over `ℤ`.
+- The Gram determinants are `−4` and `−3`, and `T(E_i × E_i) = ⟨2⟩²`, `T(E_ρ × E_ρ) = A₂`.
+- The fourth curve is the graph of an automorphism exactly when `D ∈ {−3, −4}`.
+- Status: `[Lean, lane]` `fourCurves_at_corners`, `integralHodgeConjectureFor_ERhoERho`, `exists_aut_graph_basis_iff`
+  and `shiodaMitani` (`Corners/FourCurves/`).
+- Classical: Shioda–Mitani (1974); Nikulin.
+
+### Part II: the ensemble
+
+**K6. Equal volume, and kissing number = symmetry.**
+- `det O_i = p²` for every `i`.
+- `kiss(O_i) = |O_i^×| ∈ {2, 4, 6}`.
+- `Σ 1/kiss = (p − 1)/24`.
+- The Hurwitz order is the 24-cell, with `|Aut| = 1152`.
+- Status:
+  - `[script]` 1.328;
+  - `[Lean]` `ClassList.card_units` and the mass formula at the `MassFormula` levels.
+- Classical: Eichler's mass formula; Voronoi (1908).
+
+**K7. Equilibrium.**
+- The `1/w`-weighted average of all theta series `θ_ij` is the weight-two Eisenstein series.
+- Equivalently, the constant vector is an eigenvector of every Brandt matrix, with eigenvalue `σ_p(m)`.
+- Status:
+  - `[Lean]` `ClassList.row_sum` (row 0);
+  - `[script]` all rows, 13 levels, `q^120` (1.327).
+- Classical: Siegel–Weil; Eichler.
+
+**K8. Fluctuations.**
+- The curves of conductor `p` are the cusp eigenvectors `ψ_E`.
+- Each has mean zero: `Σ ψ_E(i)/w_i = 0`.
+- Status: `[script]` 1.327; `[Lean, lane]` `deep/corners-trace` (running).
+- Classical: Eichler's basis problem; Jacquet–Langlands.
+
+**K9. The partition function counts shapes.**
+- `tr B(m) = (p − 1)/12·[m = □] + ½ Σ_{s² < 4m} H_p(4m − s²)`.
+- `H_p` counts CM shapes weighted by `1/|Aut|`, which is `½` and `⅓` at the corners.
+- Status: `[script]` 4540 identities (1.327); `[Lean, lane]` `deep/corners-trace` (running).
+- Classical: Eichler (1955); Eichler–Selberg; Hurwitz.
+
+**K10. Torsion is the precision of a mode.**
+- `ψ_E` is congruent to a constant vector modulo exactly `#E(ℚ)_tors`.
+- `#E(ℚ)_tors` divides `num((p − 1)/12)`.
+- Status: `[script]` 13 curves and 87 classes (1.327; first seen in 1.318).
+- Classical: Mazur (1977), the Eisenstein ideal.
+
+**K11. The two points at infinity carry the torsion.**
+- `(0) − (∞)` on `X₀(p)` has order `num((p − 1)/12)` and generates `J₀(p)(ℚ)_tors`.
+- For an optimal `E`, `E(ℚ)_tors` embeds in it.
+- Status: `[classical]`. CORNERS-PROGRAMME §9.
+- Classical: Ogg (1974), conjectured; Mazur (1977), proved.
+
+### Part III: the polytopes and the mirror
+
+**K12. Doubled symmetry.**
+- `|Aut(O_i)|` is either `|O_i^×|²` or `2|O_i^×|²`.
+- The doubled cells number `ν/2`, the `𝔽_p`-rational supersingular `j`.
+- `genus(X₀(p)⁺) = (h − #doubled)/2`, and at Ogg's primes every cell is doubled.
+- Status: `[script]` 1.328.
+- Classical: Deuring; Fricke; Ogg.
+
+**K13. The mirror is the Hecke operator at `p`, and its parity is the root number.**
+- The undoubled cells pair off by isometry (`j ↔ j^p`).
+- `B(p)` is the permutation matrix of this pairing.
+- `ψ_E` is even under it when the root number is `+1` and odd when it is `−1`. Odd modes vanish on every doubled cell,
+  the corners included.
+- Status: `[script]` 13 levels, 14 curves (1.328, 1.329).
+- Classical: Gross (1987) §2; `a_p = −w_p = ε` at prime level.
+
+**K14. At every other prime, a Ramanujan graph.**
+- For `ℓ ≠ p`, `B(ℓ)` is the adjacency matrix of the `ℓ`-isogeny graph, a finite quotient of the `(ℓ + 1)`-regular
+  tree.
+- Its other eigenvalues `a_ℓ(E)` satisfy `a_ℓ² ≤ 4ℓ`.
+- Status: `[script]` exact Sturm checks, 13 levels, `ℓ ≤ 13` (1.329).
+- Classical: Pizer (1990); Eichler–Shimura; Hasse; Kesten (1959) for the tree's spectrum.
+
+### Part IV: the link to BSD
+
+**K15. The corners decide the twists by −3 and −4.**
+- Gross's formula: `L(E, 1)·L(E ⊗ χ_D, 1) = c_D·⟨ψ_E, e_D⟩²`.
+- At an inert corner, `e_D` is the corner class.
+- At a split corner, the elliptic point of `X₀(p)` is a Heegner point.
+- Status:
+  - `[Lean]` `grossProp64_neg_three` and `grossProp64_neg_four` (`GrossPrime/SmallD`), and the Heegner points on
+    `X₀(37)` (1.211);
+  - `[script]` 12 inert and 58 split cases (1.324);
+  - `[Lean, lane]` `deep/corners-twists` (running).
+- Classical: Gross (1987); Gross–Zagier (1986); Waldspurger (1981).
+
+**K16. Both sides are volumes.**
+- The lattice side is a Tamagawa number (Siegel; Weil).
+- The BSD side is a Tamagawa number (Bloch 1980; Bloch–Kato 1990).
+- The conjecture of 1.251 (`SiegelMetaplecticTateEquivalenceConjecture`) is equivalent to BSD as formalised, so the
+  content lies in the instances.
+- Status: `[Lean]` `GrossZagier/SiegelMetaplecticBSD`; `[reading]` the bridge is Waldspurger's theorem.
+
+## The chain from the configurations to BSD, link by link
+
+| Link | From | To | Status |
+|---|---|---|---|
+| 1 | the configurations at `p` | equilibrium plus modes, one mode per curve (K7, K8) | `[Lean]` row 0 of the equilibrium; the rest is `[script]`, with the Lean lane running |
+| 2 | a mode | the central value: amplitude at a corner, squared, equals `L(E, 1)·L(E^D, 1)/c_D` (K15) | `[Lean]` at the `SmallD` levels |
+| 3 | the central value | Tate's BSD at rank 0: `L(E^D, 1)/Ω = #Ш·∏c_v/#tors²` | `[Lean]` at the strong-BSD instances (1.297, 1.326); in general, the conjecture |
+| 4 | `#tors` | the precision of the mode against the equilibrium, and the difference of the two cusps (K10, K11) | `[script]`; `[classical]` |
+| 5 | parity | the mirror at `p` decides whether the central value is forced to vanish; odd modes vanish at the corners (K13) | `[script]`; `[classical]` |
+| 6 | rank `> 0` | at split corners, the Heegner point replaces the squared amplitude by a height (Gross–Zagier), with the rank rule of 1.325 | `[Lean]` with Gross–Zagier as a named hypothesis |
+
+## The places: one tiling at each level of infinity
+
+Each place of `ℚ` has its own space, with its own boundary at infinity (CORNERS-PROGRAMME §9). The same
+configurations tile each one:
+
+| Place | Space and its infinity | Tiling |
+|---|---|---|
+| `∞` | `ℍ`, with the cusps `ℚ ∪ {∞}` | `X₀(p)`, by triangles |
+| `ℓ ≠ p` | the tree, with ends `P¹(ℚ_ℓ)` | the Ramanujan isogeny graph |
+| `p` | the division algebra | the mirror |
+| `∞` on `B` | compact | the Voronoi cells and their finite symmetries |
+
+In the tower of levels `(2, 3, N)`:
+- `N = 3, 4, 5` tile the sphere (finite);
+- `N = 6` tiles the flat plane by the hexagonal lattice `ℤ[ρ]`, a corner;
+- `N ≥ 7` tile the hyperbolic plane;
+- `N = ∞` puts a vertex at infinity.
+
+## Open, in order of value for BSD
+
+1. **The trace formula and the torsion congruence as Lean theorems.** Lane `deep/corners-trace`.
+2. **Strong BSD for a corner twist,** with `#Ш` read off `ψ_E(corner)²`. Lane `deep/corners-twists`.
+3. **The mirror in Lean.** At each level: the isometry pairing, `B(p)` = the mirror permutation, and the parity of each
+   `ψ_E`. In general: the Frobenius involution on the Brandt module. Task T021.
+4. **The Ramanujan property in Lean** at the 13 levels, as a finite Sturm certificate. Task T021.
+5. **Uniform corner counts** for every class list (`#{w = 2} = [p ≡ 3 (4)]`, `#{w = 3} = [p ≡ 2 (3)]`). This needs
+   Eichler's embedding numbers over a general `ClassList` (lane `deep/corners-integers`, open item 1).
+6. **The cuspidal group in Lean.** The order of `(0) − (∞)` at the levels where `J₀(p)` is an elliptic curve (11, 17,
+   19), matched with the torsion already in the corpus.

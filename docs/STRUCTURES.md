@@ -10451,3 +10451,36 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - 1.322 and 1.325: the rank rule, with parity from the mirror.
 - **Open (Lean).** The isometry pairing and the parity statement per level, from the TernarySplit Gram matrices and
   Brandt data. Also the general statement that the Frobenius involution on the Brandt module is `U_p`.
+
+### 1.329 The configurations at every place: the mirror is `B(p)`, and each `ℓ`-isogeny graph is Ramanujan (16 Dec 2026)
+
+- **Status.** Numerical, exact and asserted at the 13 TernarySplit levels
+  (`scripts/numerics/corners/equilibrium/voronoi_configurations.py`, parts 7 and 8; `docs/CORNERS-PROGRAMME.md` §9;
+  `docs/CORNERS-KEY-FACTS.md` K13 and K14).
+- **Classical.** Gross 1987, §2; Pizer 1990; Eichler–Shimura; Hasse; Kesten 1959; Serre, *Trees*.
+- **Statement.**
+  1. **The mirror is the Hecke operator at the ramified prime.**
+     - The Brandt matrix `B(p)` is the permutation matrix of the isometry pairing of 1.328.
+     - So the mirror parity of `ψ_E` is `a_p(E)`, which at prime level is the root number.
+  2. **Each other prime is a tree.** For each prime `ℓ ≠ p` with `ℓ ≤ 13`:
+     - `B(ℓ)` has non-negative integer entries, row sums `ℓ + 1`, and is self-adjoint for the weights `1/w`. It is the
+       `ℓ`-isogeny graph, a finite quotient of the `(ℓ + 1)`-regular tree.
+     - Every eigenvalue other than `ℓ + 1` satisfies `λ² ≤ 4ℓ`, proved exactly by Sturm sequences on the squarefree
+       characteristic polynomial and on its resultant with `y − x²`.
+- **Reading.** The owner's "tiling different levels of infinity" corresponds to the places of `ℚ`. Each place has a
+  space with its own boundary at infinity:
+  - `ℍ` and the cusps at `∞`;
+  - the tree and `P¹(ℚ_ℓ)` at each `ℓ ≠ p`;
+  - the mirror at `p`;
+  - the compact `ℍ_Hamilton` with the finite groups `O_i^×` at `∞` on `B`.
+
+  The configurations tile each of these. The corner weights `½` and `⅓` recur at every place. In the tower
+  `(2, 3, N)`, the corner lattices `ℤ[ρ]` and `ℤ[i]` are the flat tilings, `{3, 6}` and `{4, 4}`, between the
+  spherical (Platonic) and the hyperbolic ones.
+- **Interactions.**
+  - 1.328: the mirror.
+  - 1.327: the modes, whose eigenvalues are the vibrations of every tree at once.
+  - 1.324: the corners.
+  - Mazur and Ogg: the two cusps carry the torsion (CORNERS-PROGRAMME §9).
+- **Open (Lean).** Task T021: per level, `B(p)` = the mirror, the parity, and the Ramanujan property as a Sturm
+  certificate. In general, `B(p)` as the Frobenius involution.

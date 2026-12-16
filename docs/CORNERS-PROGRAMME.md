@@ -169,8 +169,8 @@ with the trace form `trd(x ȳ) = 2 nrd(x)`, is a four-dimensional lattice. Its V
   - The volume is a total inverse kissing number: `Σ_i 1/kiss(O_i) = (p − 1)/24`.
   - Calibration: the Hurwitz order (`p = 2`) is `D₄`, with kissing number 24 (`2T`), Voronoi cell the 24-cell
     (24 facets), and symmetry group `W(F₄)` of order 1152.
-- **Facets.** The Voronoi-relevant vectors (Voronoi 1908) give 24 facets for every cell except the square corner,
-  which has 12.
+- **Facets.** At the 13 levels, the Voronoi-relevant vectors (Voronoi 1908) give 24 facets for every cell except
+  the square corner, which has 12. This is asserted at those levels; no general statement is claimed.
 - **Doubled symmetry.** `|Aut(O_i)|` is either `|O_i^×|²` or `2|O_i^×|²`.
   - The cells with the doubled symmetry number `ν/2`, where `ν = h(−4p) + [p ≡ 3 (4)]·h(−p)` counts the fixed points of
     the Fricke involution. They are the classes whose supersingular `j` lies in `𝔽_p` (Deuring).
@@ -184,12 +184,67 @@ with the trace form `trd(x ȳ) = 2 nrd(x)`, is a four-dimensional lattice. Its V
   - Each curve's fluctuation mode `ψ_E` is **even** under the mirror when the root number of `E` is `+1`, and **odd**
     when it is `−1`. An odd mode vanishes on every doubled cell, the corners included. Checked for 14 curves at the
     13 levels.
-  - Classically the mirror is Frobenius on the supersingular points. It acts on the mode of `E` by `a_p(E) = ±1`,
-    which at prime level is the root number (Deuring; Eichler–Shimura; Gross 1987, §2–3).
+  - The mirror is the Hecke operator at the ramified prime: the Brandt matrix `B(p)` is exactly the permutation
+    matrix of the pairing (asserted at the 13 levels). Classically it is Frobenius on the supersingular points,
+    `j ↦ j^p` (Gross 1987, §2). It acts on the mode of `E` by `a_p(E) = ±1`, and at prime level `a_p(E)` is the root
+    number (`a_p = −w_p`, `ε = −w_p` for the Fricke eigenvalue `w_p`).
 - **Reading.**
-  - The curves of odd analytic rank are the chiral fluctuations: they distinguish a configuration from its mirror
-    image, and they are exactly the curves with Heegner points of infinite order at rank one (Gross–Zagier,
-    Kolyvagin).
+  - The curves of root number `−1`, which are the curves of odd analytic rank, are the chiral fluctuations: they
+    distinguish a configuration from its mirror image. When the analytic rank is one, the Heegner point has infinite
+    order (Gross–Zagier) and the rank is one (Kolyvagin). When it is three or more, the Heegner point is torsion
+    (1.323, 1.325).
   - The curves of even rank are achiral.
   - The vanishing of `ψ_E` at the corners for sign `−1` (1.324, 3a) is this parity: the corners are mirror-symmetric
     cells.
+
+## 9. The places: the same configurations seen from each prime and from infinity
+
+The owner, 16 Dec 2026: the picture is "like tiling different levels of infinity". In standard terms, "levels of
+infinity" in set theory means cardinalities. Here the matching notion is the **places** of `ℚ`. There is one place
+at infinity and one at each prime, and each place has its own space with its own boundary at infinity. The
+configurations at level `p` tile each of these spaces in turn. `scripts/numerics/corners/equilibrium/voronoi_configurations.py`
+parts 7 and 8 assert the prime places at the 13 levels.
+
+| Place | Space | Its boundary at infinity | The configurations there | The corners there |
+|---|---|---|---|---|
+| `∞`, on `GL₂` | the hyperbolic plane `ℍ` | `P¹(ℝ)`; the cusps `ℚ ∪ {∞}` | `X₀(p)`, tiled by `2(p + 1)` triangles `(2, 3, ∞)` | elliptic points of orders 2 and 3 |
+| `ℓ ≠ p`, on `GL₂` | the `(ℓ + 1)`-regular Bruhat–Tits tree | `P¹(ℚ_ℓ)`, the ends of the tree | the `ℓ`-isogeny graph: `h` vertices, adjacency `B(ℓ)`, a finite quotient of the tree | vertices with stabiliser of order 2 and 3 |
+| `p`, on `B` | `B_p` is a division algebra; there is no tree | none | the mirror: `B(p)` is an involution | the doubled cells are its fixed points |
+| `∞`, on `B` | Hamilton's quaternions; compact | none | the Voronoi cells, with finite symmetry groups `O_i^×` | `|O_i^×| = 4, 6` |
+
+- **At each prime `ℓ ≠ p` (asserted).**
+  - `B(ℓ)` has non-negative integer entries and every row sums to `ℓ + 1`. It is self-adjoint for the weights `1/w`.
+  - Every eigenvalue other than `ℓ + 1` satisfies `λ² ≤ 4ℓ`, checked exactly by Sturm sequences, so the graph is
+    **Ramanujan**. Pizer (1990) proved this from Eichler–Shimura and the Hasse bound.
+  - The eigenvalues are the `a_ℓ(E)`.
+  - The finite graph has spectrum inside that of the infinite tree, `[−2√ℓ, 2√ℓ]` (Kesten 1959): the finite tiling
+    vibrates only at frequencies the infinite one allows.
+- **At `p` (asserted).** `B(p)` is the mirror permutation (§8).
+- **The same corner weights at every place.** The stabilisers of orders 2 and 3 are the corners of the triangle at
+  `∞` and the special vertices of the tree quotient at each `ℓ`. On the tree quotient the vertex `i` carries weight
+  `1/w_i`, and these weights sum to the mass `(p − 1)/12`. Serre's Euler characteristic of the quotient is a multiple
+  of it (`docs/CORNERS-MAP.md` F2, where the constant is still to be checked against Serre). On `X₀(p)` the same
+  weights `½` and `⅓` enter the genus as corner defects (1.324).
+- **All places at once.** The configurations are the double cosets `B^×\B̂^×/Ô^×`. Each curve of conductor `p` is one
+  automorphic form seen at every place (Jacquet–Langlands):
+  - its `a_ℓ` is a vibration of the tree at `ℓ`;
+  - its root number is its parity under the mirror at `p`;
+  - at `∞` it is a weight-two form on the triangles.
+- **The two points at infinity of `X₀(p)`.**
+  - `X₀(p)` has two cusps, `0` and `∞`.
+  - The divisor `(0) − (∞)` has order `n = num((p − 1)/12)` in `J₀(p)` and generates `J₀(p)(ℚ)_tors`. Ogg conjectured
+    this in 1974 and Mazur proved it in 1977.
+  - For an optimal curve `E` of conductor `p`, the dual of the parametrisation embeds `E(ℚ)_tors` into this group.
+  - So the torsion of §4 is carried by the difference of the two points at infinity. Cusp forms vanish at the cusps,
+    so of the whole ensemble only the equilibrium, the Eisenstein series, is visible from them.
+- **The tower of levels at the real place.** The other meaning of "level" is the level `N` of the triangle group
+  `(2, 3, N)`. Here `1/2 + 1/3 + 1/N` is compared with 1:
+  - `N = 3, 4, 5`: the tiling is spherical and finite (tetrahedron, octahedron, icosahedron).
+  - `N = 6`: it is flat. `{3, 6}` is the hexagonal tiling, whose lattice is `ℤ[ρ]`, the hexagonal corner. `X(6)` is
+    a torus, and the order-3 stabiliser over `ρ` fixes a point, so its `j` is 0.
+  - `N ≥ 7`: it is hyperbolic (Klein's quartic at 7).
+  - `N = ∞`: one vertex goes to infinity, giving the cusp of the modular triangle.
+
+  The corner lattices are exactly the flat tilings between the finite and the infinite ones: `{3, 6}` for `ℤ[ρ]`, and
+  `{4, 4}` for `ℤ[i]`. Lean (lane `deep/corners-integers`): `platonic_maps`, `euler_regularMap_Gamma` for
+  `N = 3, …, 7`.
