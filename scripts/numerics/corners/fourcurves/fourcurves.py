@@ -13,7 +13,8 @@ tau-track/TauTrack/Corners/FourCurves/:
 * The corners: i (D = -4; T = <2>^2, Z/2 x Z/2) and rho (D = -3; T = A_2, Z/3).
 * Shioda-Mitani (1974): E_tau x E_{a tau + b} has T ~ 2[a, b, c] for every a > 0, b^2 < 4ac.
 * Self-products E_tau x E_tau with tau a root of a primitive [a, b, c] have T ~ 2 Q^2 (class-group
-  square); at D = -20, Q = [2, 2, 3] gives T ~ 2[1, 0, 5], not 2Q.
+  square); in the united shape (a, B, aC), gcd(a, B) = 1, T = 2(a^2, B, C) exactly; at D = -20,
+  Q = [2, 2, 3] gives T ~ 2[1, 0, 5], not 2Q.
 * Stabilisers: S, ST, (ST)^2 fix i, rho, rho; u = cz + d is an automorphism; Delta.Gamma = 2 - tr.
 * Contrast: an automorphism outside Z exists only at D = -3, -4.
 Every check is an exact assertion over Z or Q.
@@ -259,6 +260,23 @@ for D in range(-3, -401, -1):
         assert gl2_class(*form_of(T)) == gl2_class(int(q2[0]), int(q2[1]), int(q2[2])), (D, a, b, c)
         count += 1
 print(f"self-products: T(E_tau x E_tau) ~ 2 Q^2 for {count} primitive reduced forms, |D| <= 400: ok")
+
+# the united shape of SelfProduct.lean: f = (a, B, aC), gcd(a, B) = 1, T = 2(a^2, B, C) on the nose
+count = 0
+for a in range(1, 9):
+    for B in range(-10, 11):
+        for C in range(1, 12):
+            if B * B - 4 * a * a * C >= 0 or int(pari.gcd(a, B)) != 1:
+                continue
+            NS = ns_basis(a, B, a * C, QT(a, B, a * C, 0, 1))
+            v2 = [0, 0, a, -B, 0, -a]
+            v1 = [1, 0, 0, -C, 0, 0]
+            assert same_lattice([v2, v1], perp(NS))
+            assert gram([v2, v1]) == [[2 * a * a, B], [B, 2 * C]]
+            q2 = pari.qfbred(pari.Qfb(a, B, a * C) ** 2)
+            assert gl2_class(a * a, B, C) == gl2_class(int(q2[0]), int(q2[1]), int(q2[2]))
+            count += 1
+print(f"united self-products: T = 2(a^2, B, C) = 2 (f o f) for {count} forms (a, B, aC): ok")
 
 # the D = -20 example of ShiodaMitani.lean
 tp = QT(2, 2, 3, 0, 1)
