@@ -7,7 +7,7 @@ This file is the fixed reference for the corners programme. For each fact it giv
 - the classical result it reaches.
 
 The argument is in `docs/CORNERS-PROGRAMME.md` and the survey of earlier material is in `docs/CORNERS-MAP.md`. The
-entries are STRUCTURES 1.324–1.329, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
+entries are STRUCTURES 1.324–1.330, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
 
 **Status tags**
 
@@ -74,8 +74,8 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - `E × 0`, `0 × E`, `Δ` and `Γ` span `NS(E × E)` over `ℤ`.
 - The Gram determinants are `−4` and `−3`, and `T(E_i × E_i) = ⟨2⟩²`, `T(E_ρ × E_ρ) = A₂`.
 - The fourth curve is the graph of an automorphism exactly when `D ∈ {−3, −4}`.
-- Status: `[Lean, lane]` `fourCurves_at_corners`, `integralHodgeConjectureFor_ERhoERho`, `exists_aut_graph_basis_iff`
-  and `shiodaMitani` (`Corners/FourCurves/`).
+- Status: `[Lean]` `fourCurves_at_corners`, `integralHodgeConjectureFor_ERhoERho`, `exists_aut_graph_basis_iff`
+  and `shiodaMitani` (`Corners/FourCurves/`; merged, 1.330). Self-products carry `Q²`, not `Q`.
 - Classical: Shioda–Mitani (1974); Nikulin.
 
 ### Part II: the ensemble

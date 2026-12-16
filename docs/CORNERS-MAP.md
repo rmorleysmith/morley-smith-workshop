@@ -571,8 +571,13 @@ items 1, 5 and 6 and the lattice `T(E_i × E_i) = ⟨2⟩²` were checked and ap
   - Riemann–Hurwitz (B5).
   - `TC/.../EisensteinSeries/WeightTwo/Prime.lean` `finrank_weight_two_Gamma0_prime`: `dim M₂ = dim S₂ + 1`.
 - **(c) Items.** 3.
-- **(d) Status.** Every ingredient is explicit in TauCeti. The assembled formula
-  `g = 1 + μ/12 − ε₂/4 − ε₃/3 − ε∞/2` is missing, and so is `dim S₂(Γ₀(N)) = g`.
+- **(d) Status.** Every ingredient is explicit in TauCeti, and so is the assembled formula
+  `g = 1 + μ/12 − ε₂/4 − ε₃/3 − ε∞/2`: `twelve_mul_genus_compactifiedQuotient_Gamma0_add`, with the `Γ₁` and `Γ(N)`
+  versions, in `TC/Analysis/Complex/ModularForms/CongruenceSubgroups/Genus.lean`.
+  - Correction, 16 Dec 2026, from lane `deep/corners-integers`: the first listing covered only
+    `NumberTheory/ModularForms`.
+  - The lane derives the prime-level formula independently from Gauss–Bonnet (`genus_X0_prime`).
+  - Still missing in general: `dim S₂(Γ₀(N)) = g`. It is proved only at `N = 11`.
 - **(e) Classical.** Shimura, *Arithmetic theory*, Prop. 1.40; Diamond–Shurman Thm 3.1.1.
 
 ### F5. Euler characteristics and masses as one principle
@@ -760,8 +765,10 @@ proof. The exposition should say: the mass formula at `p = 2` identifies `|2T|` 
    - 1.211 is a split-corner instance at 37.
    - GrossPrime/SmallD and the six `Q*GrossSmall` files are inert-corner instances.
    - Narrow 1.324's Open "u = 1" line accordingly.
-3. **The assembled genus formula for `Γ₀(N)` in Lean.** Every TauCeti ingredient exists (F4). It turns item 3 from
-   numerical to proved and gives `dim S₂ = g` with `finrank_weight_two_Gamma0_prime`.
+3. **The genus formula for `Γ₀(N)` in Lean.**
+   - Done: TauCeti has the assembled formula (F4, corrected), and lane `deep/corners-integers` adds the corner form at
+     prime level, `genus_X0_prime`.
+   - Open: `dim S₂ = g` in general, by way of `finrank_weight_two_Gamma0_prime`.
 4. **`h = mass + ½[p ≡ 3 (4)] + ⅔[p ≡ 2 (3)]` in Lean at the 13 MassFormula levels.**
    - A corollary of `complete{p}_unconditional` plus the unit counts.
    - A uniform version follows from the embedding numbers `Σe_i(D)/w_i = 2h(D)/u_D` (VOLUMES:339–342) at

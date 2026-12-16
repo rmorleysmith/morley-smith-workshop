@@ -10484,3 +10484,41 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Mazur and Ogg: the two cusps carry the torsion (CORNERS-PROGRAMME §9).
 - **Open (Lean).** Task T021: per level, `B(p)` = the mirror, the parity, and the Ramanujan property as a Sturm
   certificate. In general, `B(p)` as the Frobenius involution.
+
+### 1.330 The four curves at the corners in Lean; Shioda–Mitani; self-products carry `Q²` (16 Dec 2026, lane `deep/corners-fourcurves`)
+
+- **Status.** Lean, 431 theorems, all printing only the standard axioms (checked by a meta-program over the modules
+  `TauTrack/Corners/FourCurves/*`). Clean rebuild of the 7 modules. Script
+  `scripts/numerics/corners/fourcurves/fourcurves.py` passes. Report: `docs/CORNERS-FOURCURVES.md`.
+- **Statement.**
+  1. **The lattice.**
+     - `H² = Λ²ℤ⁴` is even unimodular of signature `(3, 3)`, and `x·x = −2 Pf(x)` is the Klein quadric
+       (`H2_even_unimodular_signature`, `inter_kleinToLatticeEquiv`).
+  2. **The four curves at a principal CM point.**
+     - For `τ² + bτ + c = 0`, the classes `E × 0`, `0 × E`, `Δ` and `Γ_τ` span `NS(E_τ × E_τ)` over `ℤ`
+       (`integralHodgeConjectureFor_principal`). The Gram determinant is `b² − 4c`.
+     - The transcendental lattice has Gram `[[2, b], [b, 2c]]`.
+     - Gluing: `NS^∨/NS ≅ T^∨/T`, of order `|D|`.
+  3. **The corners** (`fourCurves_at_corners`).
+     - The determinants are `−4` and `−3`, with `T = ⟨2⟩² ≅ (ℤ[i], 2N)` and `T = A₂ ≅ (ℤ[ρ], 2N)`.
+     - The integral Hodge conjecture for `E_ρ × E_ρ` holds by explicit cycles (`integralHodgeConjectureFor_ERhoERho`,
+       new; S43 had `E_i × E_i`).
+  4. **What is special to the corners.**
+     - `Stab(z) ≅ Aut(E_z)` (`stabilizerEquivAut`).
+     - The fourth curve is the graph of an automorphism (degree 1) exactly when `D ∈ {−3, −4}`
+       (`exists_aut_graph_basis_iff`), that is, at the orbits of `i` and `ρ` (`orbit_corner_iff`).
+     - At every CM point the rank of `NS` is 4. What singles out the corners is the degree of the fourth curve.
+  5. **Shioda–Mitani (1974)** (`shiodaMitani`).
+     - For `E_τ × E_{aτ+b}` with `b² < 4ac`, `T` has Gram `2[a, b, c]` and glue index `|D|`.
+     - For self-products `E_τ × E_τ`, `T ≅ 2·Q²`, the Dirichlet composition square (`selfProduct`). This is
+       isometric to `2Q` exactly when `[Q]³ = 1`. The first failure is `D = −15`; the one formalised is
+       `D = −20` (`not_isometric_twenty`).
+- **Corrections carried into the corpus.**
+  - The automorphism `ρ` of `E_ρ` has order 3, and the order-6 generator is `1 + ρ = −ρ²`.
+  - "T = 2Q" holds for `E_τ × E_{aτ+b}`, not for self-products.
+- **Open.**
+  - The `Q²` law for every primitive `Q`.
+  - The discriminant quadratic forms `q_NS = −q_T`; only the groups are done.
+  - The NS signature `(1, 3)`.
+  - The classification half of Shioda–Mitani, and the Shioda–Inose K3.
+- **Interactions.** 1.324 and VOLUMES §12.7 (the corner lattices); S43; S67 (`Zeta12`); the four-curves key fact.
