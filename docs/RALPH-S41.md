@@ -55,8 +55,15 @@ Do not go beyond stage 7. Kudla–Millson stays a statement in the progress file
   math-proof/<name>/proof.md exists, read it and use it: bring the argument into Lean or the notes and
   mark the lemma resolved.
 - Add a one-line outline to docs/PROOF-OUTLINES.md for each theorem proved.
+- If a lemma resists two iterations, write docs/hard-lemmas/<name>.md: the full
+  statement, definitions it needs, and what was tried, self-contained (no
+  references to other files). List it in S41-PROGRESS.md as "parked for
+  /math-proof:solo". If DIR=math-proof/<name>/proof.md exists, read it and use
+  it: import the argument into Lean or the notes, and mark the lemma resolved.
 
 ## Done
 When stages 1–5 are verified and stages 6–7 are done or parked as hard lemmas, add row S41 to
 docs/ROADMAP.md (summary and a pointer to the progress file), commit, and output exactly:
 <promise>S41 MACHINERY COMPLETE</promise>
+
+

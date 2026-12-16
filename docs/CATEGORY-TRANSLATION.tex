@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz-cd}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\newcommand{\Vect}{\mathbf{Vect}}
+\newcommand{\HS}{\mathbf{HS}}
+\newcommand{\Rep}{\mathbf{Rep}}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\Mot}{\mathbf{Mot}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\Lef}{\mathrm{Lef}}
+\newcommand{\B}{\mathbf{B}}
+\newcommand{\one}{\mathbb{1}}
+\newcommand{\grade}[1]{\textsf{[#1]}}
+
+\theoremstyle{definition}
+\newtheorem*{dictionary}{Dictionary}
+
+\title{A categorical translation of the S43--S48 programme\\[2pt]
+\large Hodge classes, the Siegel operator, and BSD, read in the language of \emph{Basic Category Theory}}
+\author{Formal workshop notes}
+\date{26 November 2026}
+
+\begin{document}
+\maketitle
+
+\noindent Grades: \grade{Lean} proved in \texttt{tau-track}; \grade{script} checked by an asserting script;
+\grade{source} a theorem in the literature; \grade{conj} a conjecture. Chapter numbers refer to Leinster,
+\emph{Basic Category Theory} (arXiv:1612.09375).
+
+\section{The one idea}
+
+Every statement below has the same shape: \emph{an interesting class is a morphism out of the unit object}
+$\one$, and a famous conjecture says that some functor is \emph{full} on those morphisms. The three great
+conjectures we touch are three instances.
+\[
+\begin{array}{lll}
+\text{Hodge:} & \Hom_{\Mot}(\one, h) \twoheadrightarrow \Hom_{\HS}(\one, H_B(h)) & \text{(algebraic cycles fill the Hodge classes)}\\[2pt]
+\text{Tate:}  & \Hom_{\Mot}(\one, h)\otimes\mathbb{Q}_\ell \twoheadrightarrow \Hom_{\mathrm{Gal}}(\one, H_\ell(h)) & \text{(the $\ell$-adic sibling)}\\[2pt]
+\text{BSD:}   & \operatorname{rank} E(\mathbb{Q}) = \operatorname{ord}_{s=1} L(E,s) & \text{($E(\mathbb{Q})\otimes\mathbb{Q} = \operatorname{Ext}^1_{\Mot}(\one, h^1E(1))$)}
+\end{array}
+\]
+\grade{conj} for all three. The BSD line is the Beilinson--Bloch reading: points are \emph{extensions} of $\one$
+rather than maps out of it, which is one categorical step up. \grade{source}: Deligne--Milne, \emph{Tannakian
+categories}; Jannsen, \emph{Mixed motives}.
+
+\section{Hodge structures are functors (Leinster ch.~1)}
+
+A group $G$ is a one-object category $\B G$. A functor $\B G\to\Vect$ is a representation. For the Deligne circle
+$\theta\mapsto h(\theta)=\cos\theta+\sin\theta\, J$:
+\[
+\begin{tikzcd}[column sep=large]
+\B U(1) \arrow[r, "{(V,J)}"] & \Vect_{\mathbb R}
+\end{tikzcd}
+\qquad
+\star\mapsto V,\quad \theta\mapsto h(\theta) \quad(\texttt{deligneCircle J $\theta$}).
+\]
+A real Hodge structure is the same for the Deligne torus $\mathbb S=\operatorname{Res}_{\mathbb C/\mathbb R}\mathbb G_m$:
+$\HS_{\mathbb R}=[\B\mathbb S,\Vect_{\mathbb R}]$. A morphism of Hodge structures is a natural transformation; for a
+one-object category, naturality is a single square, which is exactly the hypothesis of
+\texttt{map\_subtorusClass} \grade{Lean}:
+\[
+\begin{tikzcd}
+V \arrow[r, "f"] \arrow[d, "J_A"'] & W \arrow[d, "J_B"] \\
+V \arrow[r, "f"'] & W
+\end{tikzcd}
+\qquad\text{i.e. } f\circ J_A=J_B\circ f .
+\]
+
+\section{Hodge classes are a limit, and a right adjoint (ch.~2, 5, 6)}
+
+The limit of a functor $F:\B G\to\Vect$ is its space of invariants. The invariants functor is right adjoint to
+``give a space the trivial action'':
+\[
+\begin{tikzcd}[column sep=huge]
+\Vect \arrow[r, bend left=20, "\mathrm{triv}"{name=T}] &
+\Rep(G) \arrow[l, bend left=20, "(-)^G"{name=I}]
+\arrow[phantom, from=T, to=I, "\dashv" rotate=-90]
+\end{tikzcd}
+\qquad
+\Hom_{\Rep}(\mathrm{triv}\,W, M)\;\cong\;\Hom_{\Vect}(W, M^G).
+\]
+Put $W=\mathbb R=\one$: \fbox{$\text{Hodge classes in }H=\Hom_{\HS}(\one, H)$}. In Lean this is
+\texttt{hodgeSubalgebra J}, the elements of $\Lambda^\bullet V$ fixed by every $\Lambda(h(\theta))$ \grade{Lean}.
+
+\paragraph{Why it is a subalgebra for free.} The exterior algebra is a \emph{left} adjoint (free graded-commutative
+algebra; $\iota$ is the unit), so $\Lambda$ is a functor and each $\Lambda(h(\theta))$ is an algebra map. The
+invariants functor is a \emph{right} adjoint and is lax monoidal, so it sends algebras to algebras:
+\[
+\begin{tikzcd}
+\Lambda V\otimes\Lambda V \arrow[r, "\wedge"] \arrow[d, "h\otimes h"'] & \Lambda V \arrow[d, "h"] \\
+\Lambda V\otimes\Lambda V \arrow[r, "\wedge"'] & \Lambda V
+\end{tikzcd}
+\quad\Longrightarrow\quad
+(\Lambda V)^{U(1)}\otimes(\Lambda V)^{U(1)}\xrightarrow{\ \wedge\ }(\Lambda V)^{U(1)} .
+\]
+That square is the whole proof of \texttt{mul\_mem'} (\texttt{rw [map\_mul, ha $\theta$, hb $\theta$]}).
+
+\paragraph{Degree 2.} \texttt{isRiemannType\_iff\_circle} \grade{Lean}: in $\Lambda^2$, being a cone point of the
+circle diagram is the same as being fixed by the single arrow $\theta=\pi/2$, i.e.\ $E(Jx,Jy)=E(x,y)$. The limit
+over $\B U(1)$ is computed by one generator: the Lefschetz $(1,1)$ condition.
+
+\section{Cycles: a natural transformation, and the conjecture as fullness}
+
+Abelian varieties and homomorphisms form a category $\Ab$; homology $H_1:\Ab\to\HS$ and $\Lambda^\bullet$ are
+functors. Sending a subtorus to its class commutes with pushforward (\texttt{map\_subtorusClass} \grade{Lean}),
+which is the naturality square of
+\[
+\begin{tikzcd}[column sep=large]
+\mathcal Z(A) \arrow[r, "\mathrm{cl}_A"] \arrow[d, "f_*"'] & \Hom_{\HS}(\one,\Lambda^\bullet H_1A) \arrow[d, "\Lambda f"] \\
+\mathcal Z(B) \arrow[r, "\mathrm{cl}_B"'] & \Hom_{\HS}(\one,\Lambda^\bullet H_1B)
+\end{tikzcd}
+\]
+with $\mathcal Z(A)$ the algebra generated by subtorus classes (\texttt{abCycles}). The arrow lands in the Hodge
+classes: \texttt{abCycles\_le\_hodge} \grade{Lean}. \textbf{Hodge conjecture for $A$:} $\mathrm{cl}_A\otimes\mathbb Q$
+is surjective (onto the rational classes) \grade{conj}. For $E_i^g$ it is \texttt{fourCurves\_mem}, \texttt{esymmClass\_mem}
+plus the source theorem that the Hodge ring of a product of elliptic curves is generated by divisors
+\grade{source}: Imai (1976), Murasaki, Tankeev.
+
+\paragraph{Where the four curves sit.} On $E_i\times E_i$, $\Hom_{\HS}(\one,\Lambda^2H_1)$ is 4-dimensional and the
+classes of $E\times0$, $0\times E$, $\Delta$, $\Gamma_i$ are a basis. In categorical terms:
+$\Lambda^2 H_1(E\times E)\supset H_1E\otimes H_1E\cong\operatorname{End}(H_1E)$ (up to a Tate twist), so Hodge
+classes in the cross term are \emph{endomorphisms}: $1$ and $i$ give $\Delta$ and $\Gamma_i$. This is ``the
+split'': diagonal blocks are self-pairings (theta), the cross block is $\Hom$ (Hodge).
+
+\section{Tannakian reconstruction: Lefschetz vs Hodge (beyond ch.~4)}
+
+Let $\langle H\rangle^{\otimes}$ be the smallest full subcategory of $\HS_{\mathbb Q}$ containing $H=H_1(A)$ and closed
+under $\otimes$, duals, subquotients. Its forgetful functor $\omega$ has a group of tensor automorphisms; Yoneda's
+idea (an object is determined by what maps into it) becomes
+\[
+\MT(A)=\Aut^{\otimes}(\omega),\qquad \langle H\rangle^{\otimes}\;\simeq\;\Rep(\MT(A)) \qquad\grade{source}.
+\]
+The Hodge classes in every tensor power are the invariants of $\MT$. The Lefschetz group $\Lef(A)$ is the
+centraliser of $\operatorname{End}^0(A)$ in $\mathrm{Sp}(H,E)$: what you see using only divisors and
+endomorphisms. Bigger group, fewer invariants:
+\[
+\begin{tikzcd}
+\MT(A) \arrow[r, hook] & \Lef(A) \arrow[r, hook] & \mathrm{Sp}(H)
+\end{tikzcd}
+\qquad\leadsto\qquad
+\begin{tikzcd}
+(\Lambda^\bullet H)^{\mathrm{Sp}} \arrow[r, hook] & \underbrace{(\Lambda^\bullet H)^{\Lef}}_{\text{divisor algebra}} \arrow[r, hook] & \underbrace{(\Lambda^\bullet H)^{\MT}}_{\text{Hodge classes}}
+\end{tikzcd}
+\]
+(restriction of representations reverses the inclusions: Leinster's contravariance of $\Rep$). S47 stage 5(a)
+measures the second inclusion. Equality in all our test-beds except the Weil fourfold (degree 4: $3$ vs $1$)
+and sixfold (degree 6) \grade{script, in progress}. These \emph{Weil classes} are where the divisor functor stops
+being full. Markman proved them algebraic for abelian fourfolds of Weil type \grade{source}.
+
+\section{The Siegel operator \texorpdfstring{$\Phi$}{Phi}: a cone over a tower}
+
+$(\Phi F)(Z')=\lim_{t\to\infty}F\!\begin{pmatrix}Z'&0\\0&it\end{pmatrix}$. Geometrically, sending the last period to
+$i\infty$ pinches one elliptic factor to a cusp: the ppav $A_{Z}$ degenerates to $A_{Z'}$ times a
+multiplicative group. $\Phi$ is a graded ring map $M^{(g)}_\bullet\to M^{(g-1)}_\bullet$ \grade{Lean, $g=2$;
+general $g$ in \texttt{SiegelPhiNForm.lean}} with kernel the cusp forms (\texttt{ker\_siegelPhi\textsubscript{l}} \grade{Lean}).
+
+\paragraph{The cone.} Lattices with $\oplus$ form a commutative monoid; each theta map is a monoid morphism
+(\texttt{siegelTheta\_orthSum} \grade{Lean}), and $\Phi\Theta^{(g)}_L=\Theta^{(g-1)}_L$
+(\texttt{siegelPhi\_thetaModularForm} \grade{Lean, $g=2$}). So the theta maps form a cone over the tower and factor
+through its limit (ch.~5):
+\[
+\begin{tikzcd}[column sep=small, row sep=large]
+& & (\mathrm{Lat},\oplus) \arrow[dll, "\Theta^{(g)}"'] \arrow[dl, "\Theta^{(g-1)}" description] \arrow[d, "\Theta^{(2)}" description] \arrow[dr, "\Theta^{(1)}" description] \arrow[drr, "\Theta^{(0)}"] \arrow[r, dashed, "\exists!"] & \varprojlim_g M^{(g)}_\bullet \\
+M^{(g)}_\bullet \arrow[r, "\Phi"'] & M^{(g-1)}_\bullet \arrow[r, "\Phi"'] & \cdots \arrow[r, "\Phi"'] & M^{(1)}_\bullet \arrow[r, "\Phi"'] & M^{(0)}_\bullet=\mathbb C
+\end{tikzcd}
+\]
+
+\paragraph{The exact sequence and the Schottky form.}
+\[
+\begin{tikzcd}
+0 \arrow[r] & S^{(g)}_k \arrow[r] & M^{(g)}_k \arrow[r, "\Phi"] & M^{(g-1)}_k
+\end{tikzcd}
+\]
+Two lattices with equal theta series up to degree $g-1$ differ in degree $g$ by an element of $\ker\Phi$. For
+$E_8\oplus E_8$ and $D_{16}^+$ the first difference is $J\in S^{(4)}_8$ (the Schottky form; S44)
+\grade{source + Lean pieces}. ``Genus of birth'' = the first level of the tower where the two cone legs separate.
+
+\paragraph{$\Phi$ and the split are adjoint directions.} Gluing a block (\texttt{Split.lean}) goes
+$\mathbb H_{g-1}\times\mathbb H_1\to\mathbb H_g$; $\Phi$ goes to the boundary of $\overline{\mathcal A}_g$. The
+restriction $F\mapsto F|_{\mathbb H_{g-1}\times\mathbb H_1}$ followed by ``take $q\to0$ in the second factor'' is $\Phi$:
+\[
+\begin{tikzcd}[column sep=large]
+M^{(g)}_k \arrow[r, "\text{restrict}"] \arrow[dr, "\Phi"'] & M^{(g-1)}_k\otimes M^{(1)}_k \arrow[d, "1\otimes\Phi_1"] \\
+& M^{(g-1)}_k\otimes\mathbb C
+\end{tikzcd}
+\qquad\grade{source; Lean for theta series via \texttt{siegelTheta\_fromBlocks}}
+\]
+
+\paragraph{Hecke equivariance.} $\Phi$ intertwines Hecke algebras (Zharkovskaya) \grade{source}:
+\[
+\begin{tikzcd}
+M^{(g)}_k \arrow[r, "\Phi"] \arrow[d, "T^{(g)}"'] & M^{(g-1)}_k \arrow[d, "\Psi(T)^{(g-1)}"] \\
+M^{(g)}_k \arrow[r, "\Phi"'] & M^{(g-1)}_k
+\end{tikzcd}
+\]
+So $\Phi$ is a morphism in the category of Hecke modules, and the eigenforms with Euler products split into
+Eisenstein (seen by $\Phi$) and cuspidal (killed by $\Phi$).
+
+\section{Linking \texorpdfstring{$\Phi$}{Phi} to BSD and to Ramanujan's 691}
+
+\paragraph{The boundary is where reduction lives.} At $g=1$, $\Phi$ is ``evaluate at $q=0$''. The Tate curve
+$\mathbb G_m/q^{\mathbb Z}$ sits over the punctured $q$-disc; at $q=0$ it becomes a nodal cubic. Arithmetically,
+the same picture is \emph{multiplicative reduction} at a prime $p$: $E/\mathbb Q_p\cong\mathbb G_m/q_E^{\mathbb Z}$
+with $|q_E|_p<1$, and the Tamagawa number is $c_p=\operatorname{ord}_p(q_E)$ (split case). So
+\[
+\text{analytic boundary } (\Phi,\ q\to0)\quad\longleftrightarrow\quad\text{arithmetic boundary } (\text{bad reduction},\ c_p)
+\qquad\grade{source: Tate; TauCeti has the Tate-curve torsion}.
+\]
+For 11a1: split multiplicative at 11, $c_{11}=5$, and $L(E,1)/\Omega=1/5$ \grade{script}; the 5 is a boundary
+contribution.
+
+\paragraph{The modularity functor.} BSD is about $L(E,s)$, and $L(E,s)=L(f_E,s)$ with $f_E\in S_2(\Gamma_0(N))=\ker\Phi$
+(at every cusp). Elliptic curves land \emph{inside the kernel} of the boundary map:
+\[
+\begin{tikzcd}[column sep=large]
+\{E/\mathbb Q\}/\text{isog} \arrow[r, "\text{modularity}", "\sim"'] \arrow[dr, "L"'] & \{\text{rational newforms in } \ker\Phi\} \arrow[d, "L"] \\
+& \{\text{Euler products}\}
+\end{tikzcd}
+\qquad\grade{source: Wiles, BCDT}
+\]
+
+\paragraph{691 is a non-split extension.} At level 1, weight 12:
+\[
+\begin{tikzcd}
+0 \arrow[r] & S_{12}=\mathbb C\Delta \arrow[r] & M_{12} \arrow[r, "\Phi"] & \mathbb C \arrow[r] \arrow[l, bend left=35, "E_{12}"] & 0
+\end{tikzcd}
+\]
+Over $\mathbb C$ the Eisenstein series splits the sequence. Over $\mathbb Z_{(691)}$ it does not: $E_{12}=1+\tfrac{65520}{691}\sum\sigma_{11}(n)q^n$ has
+$691$ in every denominator, and $\tau(n)\equiv\sigma_{11}(n)\pmod{691}$ says $\Delta$ and the
+Eisenstein series become congruent. \emph{A congruence between cusp and Eisenstein forms is the failure of
+$\Phi$'s exact sequence to split integrally.} Ribet turned exactly this into a non-split extension of Galois
+representations $0\to\mathbb F_{691}(\chi^{11})\to\bar\rho_\Delta\to\mathbb F_{691}\to0$ (Herbrand--Ribet, and
+Mazur--Wiles) \grade{source}. That extension is an $\operatorname{Ext}^1(\one,-)$, the same shape as the BSD line
+of \S1: Ramanujan's congruence and BSD are both statements about extensions of the unit.
+
+\section{The overall picture}
+
+\[
+\begin{tikzcd}[row sep=large, column sep=large]
+& \Mot(\text{abelian}) \arrow[dl, "H_B"'] \arrow[d, "H_\ell"] \arrow[dr, "L"] & \\
+\HS_{\mathbb Q} \arrow[d, "{\Hom(\one,-)}"'] & \Rep(\mathrm{Gal}_{\mathbb Q}) \arrow[d, "{\Hom(\one,-),\ \operatorname{Ext}^1(\one,-)}"] & \{L\text{-functions}\} \arrow[d, "\text{order at } s=1"] \\
+\text{Hodge classes} & \text{Tate classes, Selmer} & \text{analytic rank}
+\end{tikzcd}
+\]
+The top row is \emph{realisation functors}. Our Lean work lives in the left column (the Deligne circle, the
+cone $\Hom(\one,-)$, cycle classes) and, through theta series and $\Phi$, at the modular side feeding the right
+column.
+
+\section{Results within reach of the present framework}
+
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Invariants as an adjunction in Lean.} Restate \texttt{hodgeSubalgebra} as the fixed points of a
+  \texttt{MulAction} of the circle by algebra maps, and prove the universal property
+  $\Hom(\mathrm{triv}\,W, M)\cong\Hom(W,M^G)$ for linear maps. Small, clarifying, reusable.
+\item \textbf{The cone over the $\Phi$ tower in every degree} (S46 stage 4): $\Phi\circ\Theta^{(g)}=\Theta^{(g-1)}$ for
+  all $g$, hence a map into $\varprojlim_g$. Most pieces are in \texttt{SiegelPhiNForm.lean}.
+\item \textbf{Genus of birth.} The least $g$ with $\Theta^{(g)}_A\neq\Theta^{(g)}_B$; show the difference lies in
+  $\ker\Phi$. Worked example $(E_8^2, D_{16}^+)$ at $g=4$.
+\item \textbf{Lefschetz $\subseteq$ Hodge, exactly, on the test-beds} (stage 5(a)), and the Weil classes as
+  Hodge on the whole family (stage 5(b)): the first place the divisor functor is not full.
+\item \textbf{The divisor algebra equals the Hodge ring on $E_i^g$} in low degree, via the four-curves basis and
+  \texttt{esymmClass}: fullness of $\mathrm{cl}$ for a CM product, matching Imai--Murasaki.
+\item \textbf{Eisenstein/cusp split over $\mathbb Z_{(p)}$.} State the $\Phi$ sequence over $\mathbb Z_{(691)}$
+  and prove it does not split, from $\tau(n)\equiv\sigma_{11}(n)$ (a finite check plus Sturm's bound). This is the
+  categorical form of Ramanujan's congruence and the doorway to Ribet's argument.
+\item \textbf{Boundary $=$ reduction for one curve.} For 11a1: Tate parametrisation at 11, $c_{11}=5$, and the
+  ratio $L(E,1)/\Omega=1/5$ as a BSD instance with every factor named (S48).
+\end{enumerate}
+
+
+\appendix
+\section{Key}
+\subsection*{Arrows}
+\begin{tabular}{@{}p{2.6cm}p{13cm}@{}}
+$A\to B$ & a morphism (a map that respects the structure of the category).\\
+$A\hookrightarrow B$ & injective (mono): $A$ sits inside $B$.\\
+$A\twoheadrightarrow B$ & surjective (epi): everything in $B$ is hit.\\
+$A\xrightarrow{\sim}B$, $\simeq$ & isomorphism / equivalence of categories.\\
+dashed, $\exists!$ & a morphism that exists and is unique, forced by a universal property.\\
+$F\dashv G$ & $F$ is left adjoint to $G$: $\Hom(FX,Y)\cong\Hom(X,GY)$ naturally.\\
+$\leadsto$ & informal ``leads to''; not a morphism.\\
+commuting square & both routes round the square give the same map.
+\end{tabular}
+\subsection*{Categories and objects}
+\begin{tabular}{@{}p{2.6cm}p{13cm}@{}}
+$\Vect_K$ & vector spaces over $K$, linear maps.\\
+$\B G$ & the group $G$ as a category with one object; arrows are elements of $G$.\\
+$\Rep(G)$ & representations of $G$ $=$ functors $\B G\to\Vect$; arrows are $G$-equivariant linear maps.\\
+$\HS_{\mathbb Q}$ & (pure, polarisable) rational Hodge structures: a $\mathbb Q$-space $H$ with a Deligne-torus action on $H\otimes\mathbb R$; arrows commute with it.\\
+$\Ab$ & complex abelian varieties (or tori), homomorphisms.\\
+$\Mot$ & (pure, homological) motives: objects are varieties cut by idempotent correspondences; $\Hom_{\Mot}(\one,h(X))$ is algebraic cycles on $X$ modulo homological equivalence, tensored with $\mathbb Q$.\\
+$\one$ & the unit object for $\otimes$: $\mathbb Q$ with trivial structure (the motive of a point).\\
+$\Hom_{\mathcal C}(X,Y)$ & the set (here: vector space) of morphisms $X\to Y$ in $\mathcal C$.\\
+$\operatorname{Ext}^1(\one,M)$ & extensions $0\to M\to E\to\one\to0$ up to equivalence; zero iff every such sequence splits.\\
+$H_B,\ H_\ell$ & Betti and $\ell$-adic realisation functors (singular cohomology with its Hodge structure; \'etale cohomology with its Galois action).\\
+$\MT,\ \Lef$ & Mumford--Tate group (all Hodge symmetry), Lefschetz group (symmetry seen by divisors and endomorphisms).\\
+$\Aut^{\otimes}(\omega)$ & automorphisms of the forgetful functor $\omega$ that respect $\otimes$.\\
+$M^{(g)}_k,\ S^{(g)}_k$ & Siegel modular forms, cusp forms, degree $g$, weight $k$; $M_\bullet$ all weights, a graded ring.\\
+$\Phi$ & Siegel operator, $F\mapsto\lim_{t\to\infty}F(\mathrm{diag}(Z',it))$.\\
+$(\mathrm{Lat},\oplus)$ & even unimodular lattices under orthogonal sum, a commutative monoid.\\
+$\Theta^{(g)}$ & $L\mapsto$ the degree-$g$ theta series of $L$.\\
+$\varprojlim$ & inverse limit: compatible sequences $(F_g)$ with $\Phi F_g=F_{g-1}$.\\
+$T,\ \Psi(T)$ & a Hecke operator, and its image under the Zharkovskaya map.\\
+$\mathcal Z(A),\ \mathrm{cl}_A$ & algebra of subtorus classes on $A$; the cycle class map.
+\end{tabular}
+
+\end{document}
