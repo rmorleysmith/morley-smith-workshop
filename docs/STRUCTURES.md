@@ -10404,3 +10404,29 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - T017 (the twelve classes below 300).
   - 1.293 (ten curves of conductor 11, 17, 19).
   - 1.325 (the rank-three rule, which needs Gross–Zagier where this needs only Kolyvagin at rank 0).
+
+### 1.327 Equilibrium, fluctuations, shapes and torsion at prime level: the curves as modes of a partition function (16 Dec 2026)
+
+- **Status.** Numerical, exact and asserted (`docs/CORNERS-PROGRAMME.md`;
+  `scripts/numerics/corners/equilibrium/partition_function.py`). Classical: Eichler's mass and trace formulas,
+  Siegel–Weil, the Jacquet–Langlands correspondence, Mazur (1977), Gross (1987).
+- **Statement.** At prime level `p`, with the classes of maximal orders as configurations weighted by `1/w_i`:
+  1. **Equilibrium.** The weighted average of the theta series is the Eisenstein series:
+     `Σ θ_ij/(w_i w_j) = M²(1 + 24/(p − 1)·Σ σ_p(m)qᵐ)`, with `M = (p − 1)/12` (13 levels, to `q^120`).
+  2. **Fluctuations.** The cusp eigenvectors have mass-weighted mean 0, one mode per isogeny class.
+  3. **Shapes.** Eichler's trace formula: `tr B(m) = (p − 1)/12·[m = □] + ½ Σ_{s² < 4m} H_p(4m − s²)`. Here `H_p`
+     counts CM shapes weighted by `1/|Aut|`, with `½` and `⅓` at the corners, through orders of conductor prime to
+     `p`. Checked by 1527 identities from the Brandt data, and by 3013 identities `Σ_E a_m(E) = shapes − σ(m)` from
+     PARI for every `p < 400`.
+  4. **Torsion.**
+     - Mazur's Eisenstein congruences hold at every prime dividing `num((p − 1)/12)`, for all `p < 600`.
+     - `#E(ℚ)_tors | num((N − 1)/12)` for 87 curves of prime conductor.
+     - `ψ_E` is congruent to a constant vector modulo exactly `#E(ℚ)_tors` (13 curves).
+- **Interactions.**
+  - 1.318, now with "exactly".
+  - 1.324: the corners are the weights `½` and `⅓`.
+  - 1.251: §5 of the programme states in what sense the lattice side and Tate's BSD compute the same number.
+  - 1.316: the mass formula.
+- **Open (Lean).**
+  - Eichler's trace formula per level and `m`, from TauCeti's `hurwitzClassNumber` and `TernarySplit/`.
+  - The exact torsion congruence per curve.
