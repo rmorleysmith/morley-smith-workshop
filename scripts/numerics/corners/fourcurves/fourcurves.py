@@ -244,6 +244,7 @@ print(f"Shioda-Mitani: T(E_tau x E_(a tau + b)) = 2[a, b, c] for {count} forms (
 
 # ---------- 5. Self-products carry Q^2 ----------
 count = 0
+first_bad = -10**9
 for D in range(-3, -401, -1):
     if D % 4 not in (0, 1):
         continue
@@ -258,8 +259,17 @@ for D in range(-3, -401, -1):
         T = perp(NS)
         q2 = pari.qfbred(pari.Qfb(a, b, c) ** 2)
         assert gl2_class(*form_of(T)) == gl2_class(int(q2[0]), int(q2[1]), int(q2[2])), (D, a, b, c)
+        # T = 2Q as lattices iff [Q]^3 = 1 (Q^2 = Q or Q^2 = Q^-1)
+        cube_trivial = int(pari.qfbred(pari.Qfb(a, b, c) ** 3)[0]) == 1
+        if (gl2_class(*form_of(T)) == gl2_class(a, b, c)) != cube_trivial:
+            raise AssertionError((D, a, b, c))
+        if not cube_trivial:
+            first_bad = max(first_bad, D)
         count += 1
-print(f"self-products: T(E_tau x E_tau) ~ 2 Q^2 for {count} primitive reduced forms, |D| <= 400: ok")
+assert int(pari.qfbred(pari.Qfb(2, 1, 3) ** 3)[0]) == 1 and int(pari.qfbclassno(-23)) == 3
+assert first_bad == -15, "the smallest |D| with T(E_tau x E_tau) not 2Q is 15, Q = [2, 1, 2]"
+print(f"self-products: T(E_tau x E_tau) ~ 2 Q^2 for {count} primitive reduced forms, |D| <= 400;")
+print("  isometric to 2Q iff [Q]^3 = 1 (e.g. [2, 1, 3] at D = -23); first failure D = -15: ok")
 
 # the united shape of SelfProduct.lean: f = (a, B, aC), gcd(a, B) = 1, T = 2(a^2, B, C) on the nose
 count = 0
