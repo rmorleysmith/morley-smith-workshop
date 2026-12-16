@@ -10049,3 +10049,47 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The derivative analogue (Gross–Zagier) is the subject of V9.
 - **Credits.** Gross, *Heights and the special values of L-series* (1987), Props. 6.4, 8.3 and 11.2. Also Eichler,
   Gross–Zagier, Waldspurger, Pizer, Sturm, Gauss's genus theory and Dirichlet's class number formula.
+
+### 1.316 Eichler's mass formula and complete class lists for `B_{p,∞}`, from a constant term (16 Dec 2026)
+
+- **Status.** In Lean: `tau-track/TauTrack/MassFormula/`, 61 modules and about 33,700 lines, with the generators
+  `MassFormula/gen_class_list.py` and `MassFormula/gen_complete.py`. Rebuilt from scratch by the reviewer, one capped
+  build per heavy module, with 0 warnings. The `#print axioms` of all 3,057 theorems in the folder are exactly
+  `[propext, Classical.choice, Quot.sound]`.
+- **Statement.** Let `O` be the generated maximal order of `B_{p,∞}`. A left `O`-lattice is an `O`-stable lattice
+  commensurable with `O`; classes are taken up to right multiplication by `B^×`; `unitCount` is `#O_R(I)^×`. For
+  each `p ∈ {11, 17, 19, 43, 53, 61, 67, 73, 89, 109, 113, 163, 197}`, `complete{p}_unconditional` proves, with no
+  hypotheses:
+
+  `Nat.card (LeftClass O) = h  ∧  Σ_{[I]} 1/#O_R(I)^× = (p − 1)/24`.
+
+  The class numbers are `h = 2, 2, 2, 4, 5, 5, 6, 6, 8, 9, 10, 14, 17`, as Eichler's class number formula gives
+  (rechecked by the reviewer).
+- **How.**
+  - *The mass is a constant term* (`ConstantTerm.mass_eq_of_count`).
+    `Σ_k θ_{L_k}/e_k + (1/24)(E₂(z) − N·E₂(Nz))` has no positive coefficients, so it is 0. Its constant term is
+    `Σ 1/e_k − (N − 1)/24`. This is identity 1 of 1.314 in its simplest form.
+  - *Completeness by Minkowski* (`classOf_surjective_minkowski`). Every class contains an integral ideal of index at
+    most `8p/π²` (Mathlib's `exists_ne_zero_mem_lattice_of_measure_mul_two_pow_le_measure`). Below that bound, local
+    counts of over-modules show that the generated list exhausts the classes:
+    - no modules of odd exponent (`overModules_odd`);
+    - at most `ℓ + 1`, `ℓ² + ℓ + 1` and `ℓ³ + ℓ² + ℓ + 1` at `ℓ²`, `ℓ⁴` and `ℓ⁶`;
+    - multiplicativity across coprime indices.
+  - *Uniform in `p`* (`ClassList.complete_of_primePow`): the same conclusion for any generated class list at any
+    prime, given one named hypothesis. That hypothesis is the bound `σ(ℓ^a)` on the number of over-modules of index
+    `ℓ^{2a} ≤ 8p/π²`. It is a true classical count: left ideals of reduced norm `ℓ^a` in `M₂(ℤ_ℓ)`.
+- **Interactions.**
+  - **The Brandt modules of 1.312 are now provably the whole supersingular module** at these thirteen levels. So the
+    eigenlines of 1.312, Gross's formula (1.315) and the self-pairing 1.314(5) are statements about all of
+    `Pic(O)`, not about a list.
+  - This is V1 of `docs/VOLUMES-PACKAGE.md`.
+  - The curve-side analogue `ModularCurve.sum_inv_placeWidth_eq_eichlerMass_of_ssPlaces` in
+    `anthropics/fermats-last-theorem` is cited in a docstring and not used.
+- **Open.**
+  - The local count without per-level data. This needs `O/ℓO ≅ M₂(𝔽_ℓ)` for `ℓ ≠ p`, so that the left ideals of
+    index `ℓ²` are the `ℓ + 1` lines of `𝔽_ℓ²`, and an induction on `a`. Mathlib has Wedderburn–Artin and Wedderburn's
+    little theorem.
+  - Levels above 316, where index `2⁸` first falls below the Minkowski bound.
+  - Siegel–Weil and the Tamagawa number beyond the identity of constant terms.
+- **Credits.** Eichler (1938, 1955, 1958), Deuring (1950), Pizer (1980), Gross (1987, §1), Voight, *Quaternion
+  Algebras*, chapters 17, 25, 41 and 42; Minkowski.

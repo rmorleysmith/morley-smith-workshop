@@ -106,9 +106,11 @@ uniformly in `p`:
 
 ## 3. Tests, in order
 
-- **V1.** Eichler's mass formula, uniform in `p`, and completeness at the generated levels (agent, in progress).
+- **V1.** Eichler's mass formula, uniform in `p`, and completeness at the generated levels. **Done at thirteen levels**
+  (STRUCTURES 1.316): unconditional there, and uniform in `p` given the local over-module counts.
 - **V2.** Gross's formula at every prime level, from the generated quaternion data plus a general height-pairing
   step. It would replace the per-curve period bridges for `L(E, 1)/Ω` in G1.
+  **Done at eight levels** (STRUCTURES 1.315), with Prop. 6.4 checked below Sturm's bound.
 - **V3.** Identity 5 numerically at every prime `N < 700`. Then decide what a Lean statement can carry: `c_N` is in
   Lean through Tate's algorithm, and `deg φ_E` needs the parametrisation.
 - **V4.** Gauss's three-squares theorem as Siegel–Weil, as the first case of identity 3 in Lean.
