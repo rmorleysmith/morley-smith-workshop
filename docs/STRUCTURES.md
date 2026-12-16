@@ -10336,10 +10336,20 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - 1.316: the mass formula.
   - 1.321: `E₈` and Leech.
 - **Open.**
-  - In Lean, the `D = −3, −4` cases of the rank-two rule need Gross's formula with `u_D = 3, 2`. The corpus states it
-    for `u = 1`.
-  - The Heegner point at an elliptic point is a single CM value, so its torsion is a small exact computation: the
-    natural first instance of the split side.
+  - Inert side in Lean: Gross's formula at `D = −3` and `−4` is already proved (`GrossPrime/SmallD.grossProp64_neg_three`,
+    `grossProp64_neg_four`, and `TernarySplit/Q{p}GrossSmall` at 11, 17, 19, 67, 89, 113). Open: the vanishing
+    statements for the sign `−1` curves at 43, 53, 89, 163, 197.
+  - Split side in Lean: 1.211 computes the `D = −4` point at the elliptic point `e₂ = (−6 + i)/37` of `X₀(37)` exactly
+    (`Heegner/Level37.tendsto_XY37_e2`, giving `−2P`, of infinite order as predicted). Open: the torsion instances at
+    389 (`D = −4`), 433, 229, 277.
+  - The genus formula of `X₀(N)` as one Lean statement (TauCeti has Riemann–Hurwitz and the counts `ε₂`, `ε₃`), and
+    `h = mass + ½[p ≡ 3 (4)] + ⅔[p ≡ 2 (3)]` at the 13 `MassFormula` levels.
+- **Corrections (16 Dec).** The modular triangle `(2, 3, ∞)` has area `π/6`, and `SL₂(ℤ)∖ℍ` is two of them. The
+  orders 24, 48, 120 belong to two different families of groups. The 24 of Eichler's mass is `−2/ζ(−1)`. All three
+  are fixed in VOLUMES §12; no asserted integer changes.
+- **The four curves sit on the corners** (VOLUMES §12.7). `T(E_i × E_i) = ⟨2⟩²`, which is `ℤ[i]` with `2|z|²`, and
+  `T(E_ρ × E_ρ) = A₂`, which is `ℤ[ρ]` with `2|z|²` (Shioda–Mitani; NS determinants `−4`, `−3`, asserted). The map
+  of the corpus is `docs/CORNERS-MAP.md`.
 - **Addendum: `j`.** `j(ρ) = 0` and `j(i) = 1728`, and `j = θ_{E₈}³/Δ`. Folding `X₀(p)` by `w_p` gives
   genus 0 exactly at the 15 primes dividing `|M|` (Ogg), a count of area plus corners in which the fixed points of
   `w_p` are CM points of discriminant `−4p` and `−p`. Singular moduli factor over primes inert in both CM fields

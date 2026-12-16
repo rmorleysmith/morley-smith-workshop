@@ -4,8 +4,8 @@
    F = mu/3 triangles, E = mu/2 edges and V = mu/N vertices, so V - E + F = 2 - 2 genus(X(N)). For N = 3, 4, 5 these
    are the tetrahedron, octahedron and icosahedron, and 2 mu_N = 8pq/(4 - (p - 2)(q - 2)) with {p, q} = {3, N}.
    N = 6 is the flat torus {3, 6} (X(6) has genus 1), and N >= 7 is hyperbolic (X(7) is Klein's quartic).
-2. X_0(p) is triangulated by mu = p + 1 copies of the modular triangle (angles pi/2, pi/3, 0); its hyperbolic area is
-   (pi/3)(p + 1). Euler / Gauss-Bonnet gives genus = (p + 1)/12 - e2/4 - e3/3 (e2, e3 = elliptic points). The number
+2. X_0(p) is tiled by mu = p + 1 copies of the fundamental domain of SL_2(Z) (area pi/3), i.e. 2(p + 1) copies of
+   the modular triangle (angles pi/2, pi/3, 0, area pi/6); its hyperbolic area is (pi/3)(p + 1). Euler / Gauss-Bonnet gives genus = (p + 1)/12 - e2/4 - e3/3 (e2, e3 = elliptic points). The number
    of supersingular classes is h = (p - 1)/12 + (1 - (-4/p))/4 + (1 - (-3/p))/3 = genus + 1.
 3. The corners. The modular triangle has two corners with extra symmetry: rho (hexagonal lattice, Z[rho], D = -3)
    and i (square lattice, Z[i], D = -4).
@@ -18,6 +18,8 @@
    has the predicted higher order.
 4. j: j(rho) = 0, j(i) = 1728, j = theta_E8^3/Delta; Ogg's genus-zero primes for X_0(p)/w_p are the primes dividing
    the order of the Monster; the singular modulus at -163 factors over primes inert in both CM fields.
+5. The four curves E x 0, 0 x E, Delta, Gamma on E x E at the corners: NS determinant -4 (E_i) and -3 (E_rho), so the
+   transcendental lattice is the even binary lattice of determinant 4 or 3: <2>^2 = Z[i] or A_2 = Z[rho] (form 2|z|^2).
 Exact where it says so; floats (torsion to 1e-25, analytic ranks) are looked at, as in rank_three/.
 
 Run from the workshop root:
@@ -197,4 +199,17 @@ for q in [int(x) for x in pari.factor(J)[0] if int(x) > 3]:
 print("4. j(i) = 1728, j(rho) = 0; theta_E8^3/Delta = 1/q + 744 + 196884 q + 21493760 q^2 + ...; "
       f"genus X_0(p)/w_p = 0 for p < 200 exactly at {ogg} (the primes dividing |M|, Ogg 1974); "
       "j((1+sqrt-163)/2) = -640320^3 = -(2^6.3.5.23.29)^3, every prime > 3 inert in Q(sqrt-3) and Q(sqrt-163)")
+
+# ---------------------------------------------------------------- 5. the four curves at the corners
+for name, d, Tform in (("E_i x E_i", 2, [2, 0, 0, 2]), ("E_rho x E_rho", 3, [2, 1, 1, 2])):
+    NS = pari.matrix(4, 4, [0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, d, 1, 1, d, 0])  # Delta.Gamma = deg(1 - automorphism)
+    det = int(pari.matdet(NS))
+    assert det == {2: -4, 3: -3}[d] and list(pari.qfsign(NS)) == [1, 3], (name, det)
+    # even positive definite binary forms [2a, b; b, 2c] of determinant |det|, up to equivalence: exactly one
+    reduced = {(a, b, c) for a in range(1, 4) for c in range(a, 4) for b in range(0, a + 1)
+               if 4 * a * c - b * b == -det}
+    assert len(reduced) == 1, reduced
+    a, b, c = reduced.pop()
+    assert [2 * a, b, b, 2 * c] == Tform, (name, a, b, c)
+    print(f"5. {name}: NS determinant {det}; T = [[{2*a}, {b}], [{b}, {2*c}]]")
 print("ALL POLYHEDRAL CORNER CHECKS PASSED")

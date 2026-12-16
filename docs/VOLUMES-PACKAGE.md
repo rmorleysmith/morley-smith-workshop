@@ -589,10 +589,12 @@ membrane of volume 1 that changes volume when it is twisted or stretched. Checks
 Heegner routine of `scripts/numerics/rank_three/heegner_rank_three.gp`.
 
 **1. The Platonic solids are modular curves** (Klein, *Lectures on the icosahedron*, 1884).
-- The upper half-plane is tiled by the modular triangle, with angles `π/2`, `π/3` and `0`.
+- The upper half-plane is tiled by the modular triangle, with angles `π/2`, `π/3` and `0` at `i`, `ρ` and the cusp
+  (the `(2, 3, ∞)` triangle, of area `π − π/2 − π/3 = π/6`). Two of them make the fundamental domain of `SL₂(ℤ)`.
 - Folding it up by `Γ(N)` gives the regular map `{3, N}` on `X(N)`: `F = μ/3` triangles, `E = μ/2` edges and
   `V = μ/N` vertices (the cusps), where `μ = |PSL₂(ℤ/N)|`.
-- Euler's formula `V − E + F = 2 − 2g` is the genus formula of `X(N)`.
+- Euler's formula `V − E + F = 2 − 2g` is the genus formula of `X(N)`. Each face of `{3, N}` is centred at an image of
+  `ρ` and made of six modular triangles (for `N = 5`, `20 × 6 = 120 = 2μ`).
 
 | `N` | `μ` | `F, E, V` | genus | shape |
 |---|---|---|---|---|
@@ -605,27 +607,31 @@ Heegner routine of `scripts/numerics/rank_three/heegner_rank_three.gp`.
 | 11 | 660 | 220, 330, 60 | 26 | `X(11)`, above `X₀(11) = 11a1` |
 
 The group orders `24, 48, 120` of the owner's table are `2μ` for `N = 3, 4, 5`: the full symmetry groups, with
-reflections. The flat tilings `{3, 6}`, `{6, 3}` and `{4, 4}` are the two lattices with extra symmetry, `ℤ[ρ]` and
+reflections (`S₄`, `S₄ × C₂`, `A₅ × C₂`). The binary groups of §12.4 have the same orders and are different groups. The flat tilings `{3, 6}`, `{6, 3}` and `{4, 4}` are the two lattices with extra symmetry, `ℤ[ρ]` and
 `ℤ[i]` (the CM curves with `j = 0` and `1728`). Beyond them every `{3, N}` is hyperbolic. Each of our curves `X₀(N)`
-is a quotient of `X(N)`, triangulated by `μ₀(N)` copies of the modular triangle (`p + 1` of them for prime `p`).
+is a quotient of `X(N)`, tiled by `μ₀(N)` copies of the fundamental domain, that is `2μ₀(N)` modular triangles
+(`2(p + 1)` of them for prime `p`).
 Every curve over a number field has such a triangulation (Belyi, 1979; Grothendieck's *dessins d'enfants*).
 
 **2. Volume 1, and the integers as volume plus corners.**
-- Lattices of area 1 in the plane, up to rotation, form exactly the modular triangle `SL₂(ℤ)∖ℍ`. Its hyperbolic area
-  is `π/3`; in Siegel's normalisation the volume of `SL₂(ℝ)/SL₂(ℤ)` is `ζ(2)`.
+- Lattices of area 1 in the plane, up to rotation and reflection, form exactly the modular triangle (area `π/6`).
+  Up to rotation alone they form `SL₂(ℤ)∖ℍ`, two triangles glued along their edges, of area `π/3`. In Siegel's
+  normalisation the volume of `SL₂(ℝ)/SL₂(ℤ)` is `ζ(2)`.
 - Twisting and stretching a lattice moves it inside the triangle. Its corners `ρ` and `i` are the hexagonal and
   square lattices, the only ones with extra rotations. The third corner, the cusp, is the infinitely stretched
   lattice.
-- Adding level `N` covers the triangle `μ₀(N)` times, so the area grows by an integer factor.
+- Adding level `N` covers `SL₂(ℤ)∖ℍ` `μ₀(N)` times, so the area grows by an integer factor.
 
 The integers then come out of Gauss–Bonnet, as an area plus corrections at the corners. For prime `p`:
 - **genus.** `g(X₀(p)) = (p + 1)/12 − ε₂/4 − ε₃/3`. Here `(p + 1)/12` is the area in units of `4π`, and
   `ε₂ = 1 + (−4/p)` and `ε₃ = 1 + (−3/p)` count the corners.
-- **class number.** For the definite quaternion algebra the volume is Eichler's mass `Σ 1/w_i = (p − 1)/12`, which is
-  not an integer. The integer `h` is the mass plus the corner defects:
+- **class number.** For the definite quaternion algebra the volume is Eichler's mass `Σ 1/w_i = (p − 1)/12`, with
+  `w_i = |O_i^×|/2` (equivalently `Σ 1/|O_i^×| = (p − 1)/24`, the normalisation of `MassFormula`). It is not an
+  integer. The integer `h` is the mass plus the corner defects:
   `h = (p − 1)/12 + ½·[p ≡ 3 (mod 4)] + ⅔·[p ≡ 2 (mod 3)]`.
 
-  The class with `w = 2` is the square corner and the class with `w = 3` the hexagonal corner. Moreover `h = g + 1`
+  The defects `½` and `⅔` are `1 − 1/w` for `w = 2, 3`. The class with `w = 2` is the square corner and the class
+  with `w = 3` the hexagonal corner. Moreover `h = g + 1`
   (checked for every prime `5 ≤ p ≤ 400`).
 
 **3. The corners decide the twists by `−3` and `−4`.** A corner is a CM point of discriminant `D = −3` (hexagonal) or
@@ -635,8 +641,8 @@ The integers then come out of Gauss–Bonnet, as an area plus corrections at the
   exactly when `L(E, 1)·L(E^D, 1) = 0`.
   - At every curve of sign `−1` (43, 53, 89, 163, 197) the eigenvector vanishes at the corner.
   - At every curve of rank 0 it does not.
-- **`p` split.** The corner is an elliptic point of `X₀(p)`: a vertex of the triangulation where 3 triangles
-  (`D = −3`) or 2 half-triangles (`D = −4`) meet. It is a Heegner point of discriminant `D`. Checked at 58 cases over
+- **`p` split.** The corner is an elliptic point of `X₀(p)`: a vertex of the triangulation where the cone angle is
+  `2π/3` (`D = −3`) or `π` (`D = −4`) instead of `2π`, so two modular triangles meet there instead of six or four. It is a Heegner point of discriminant `D`. Checked at 58 cases over
   59 isogeny classes of prime conductor up to 1000, plus 5077a1: the image `φ_E(corner)` is **torsion** exactly when
   `ord L(E) + ord L(E^D) ≥ 3`, which is Gross–Zagier. The torsion cases are:
   - rank-1 curves whose `−3` or `−4` twist has rank 2: 229, 277, 797 and 811;
@@ -649,14 +655,19 @@ zero, or a point of finite order, decides the rank of the twist by `−3` or `�
 
 **4. The binary polyhedral groups.**
 - The finite unit groups of maximal orders in definite quaternion algebras are cyclic, dicyclic, or the binary
-  polyhedral groups `2T` (24), `2O` (48) and `2I` (120). These orders, 24, 48, 120, are the group orders of the
-  owner's table.
+  polyhedral groups `2T ≅ SL₂(𝔽₃)` (24), `2O` (48) and `2I ≅ SL₂(𝔽₅)` (120). These are the central double covers
+  of the rotation groups `A₄`, `S₄`, `A₅`. The owner's table has the same orders for a different reason: the full
+  symmetry groups are the split extensions of the rotation groups by a reflection. The two families agree as numbers
+  only.
 - Over `ℚ` only `2T` occurs: it is the unit group of the Hurwitz order (`p = 2`), and its 24 elements are the
   vertices of the 24-cell and the roots of `D₄`.
 - `2O` needs `ℚ(√2)`, and `2I`, the icosians, needs `ℚ(√5)`. With a twisted trace form the icosians are the `E₈`
   lattice, whose 240 roots are `2·120`.
 - By the McKay correspondence `2T, 2O, 2I ↔ E₆, E₇, E₈`.
-- The "24" of Eichler's mass `(p − 1)/24 = Σ 1/|O_i^×|` is the order of `2T`.
+- The "24" of Eichler's mass `(p − 1)/24 = Σ 1/|O_i^×|` is `−2/ζ(−1)`, the constant term of `E₂`. At `p = 2` the mass
+  is `1/24 = 1/|2T|`, the single Hurwitz class; in general the 24 is `−2/ζ(−1)`, not a group order. It is the same
+  constant as the 24 of `Δ = η²⁴`, of `744 = 3·240 + 24` and of `SL₂(ℤ)^ab = ℤ/12` (doubled). The order of `S₄` is
+  equal to it as a number only.
 
 **5. The most stable configuration.** The precise form of "most stable" is minimal energy, not maximal entropy.
 - In dimension 2 the hexagonal lattice minimises the theta function among lattices of area 1 (Montgomery, 1988).
@@ -702,3 +713,18 @@ asserted.
 So `j` connects the corners, `E₈` and the Leech lattice, the Monster, and the Gross–Zagier formula. The Monster
 enters our curves only through the genus count and the coefficients of `j`. The singular moduli enter through the
 same supersingular classes as the Brandt eigenvectors of §12.3.
+
+**7. The four curves sit on the corners.** The four curves `E×0`, `0×E`, `Δ` and `Γ_i` span `NS(E_i × E_i)` (S43). Their
+intersection matrix is `[[0,1,1,1],[1,0,1,1],[1,1,0,2],[1,1,2,0]]`, where `Δ·Γ_i = deg(1 − i) = 2`. Its determinant
+is `−4`.
+- The transcendental lattice `T`, the orthogonal complement of `NS` in the even unimodular lattice `H²(ℤ)`, is then
+  an even positive definite binary lattice of determinant 4. The only one is `⟨2⟩²`: `ℤ[i]` with the form `2|z|²`,
+  the square lattice.
+- For `E_ρ × E_ρ` the fourth curve `Γ_ρ` has `Δ·Γ_ρ = deg(1 − ρ) = 3` and determinant `−3`. Its `T` is `A₂`, which
+  is `ℤ[ρ]` with `2|z|²`, the hexagonal lattice.
+- So at each corner the surface `E × E` built from the four curves carries the corner's own lattice as its
+  transcendental part (Shioda–Mitani, 1974). This is where the exposition starts.
+- What is special to the corners is that the fourth curve is the graph of an *automorphism* (degree 1, the stabiliser
+  of the corner in `SL₂(ℤ)`). Every CM point gives `NS` rank 4.
+
+Checked in part 5 of `polyhedral_corners.py`.
