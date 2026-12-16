@@ -41,7 +41,6 @@ open TauTrack.GrossZagier.RankinSelbergOne TauTrack.GrossZagier.GrossTraceLocal
 open TauTrack.S75.TwistFricke (chiD)
 open TauTrack.Level89
 
-
 theorem lamList89_0_corpus : ∀ m ≤ 15, an89.getD m 0 = lamList89_0.getD m 0 := by
   decide
 

@@ -40,7 +40,11 @@ NEWFORM = {
 }
 # Levels whose Eigen file does not identify the Brandt form with the corpus newform: the Gross
 # module proves `form_eq` and Eichler's identity itself, importing the newform's file.
-NEWFORM_IMPORT = {89: "TauTrack.Level89.Newform89", 113: "TauTrack.Level113.Newform113"}
+NEWFORM_IMPORT = {89: "TauTrack.Level89.Newform89", 113: "TauTrack.Level113.Newform113",
+                  11: "TauTrack.GrossZagier.GrossProjections"}
+# Levels whose form is not given as a TauCeti `Newform`: the Hecke-sequence lemma of the corpus.
+NEWFORM[11] = ("TauTrack", "eta11Form", None, None, None)
+HECKE = {11: "TauTrack.GrossZagier.GrossProjections.isWeightTwoHeckeSeq_eta11Form"}
 
 
 def say(*a):
@@ -272,6 +276,8 @@ end TauTrack.GrossPrime.Q{p}
 def gross_module(Lv, ell):
     p, h, c = Lv["p"], Lv["h"], Lv["c"]
     St = sturmN(p)
+    ns_, cusp_, nf_, coe_, chi_ = NEWFORM[p]
+    hecke = HECKE.get(p) or f"isWeightTwoHeckeSeq_of_newform {nf_} {cusp_} {coe_} {chi_}"
     eq_block = ""
     if not Lv["has_eq"]:
         an = NEWFORM[p][1].replace("cusp", "an")
@@ -335,14 +341,13 @@ open TauTrack.Siegel.LatticeCholesky TauTrack.TernarySplit.ThetaBrandt TauTrack.
 open TauTrack.GrossZagier.RankinSelbergOne TauTrack.GrossZagier.GrossTraceLocal
 open TauTrack.S75.TwistFricke (chiD)
 open {ns}
-
 {eq_block}
 /-- `e_i(D) = #{{y : yᵀ S_i y = |D|}}`, the embeddings of `O_D` into `O_i`, on Gross's lattice. -/
 noncomputable def emb{p} (D : ℤ) (i : Fin {h}) : ℕ := (ternSet (S{p} i) (-D)).ncard
 
 /-- `f` is a normalised eigenform. -/
 theorem isWeightTwoHeckeSeq{p} : IsWeightTwoHeckeSeq {p} (fun m ↦ (qExpansion 1 {cusp}).coeff m) :=
-  isWeightTwoHeckeSeq_of_newform {nf} {cusp} {coe} {chi}
+  {hecke}
 
 /-- The coefficients of `f` are the Brandt eigenvalues `λ_m ∈ ℚ`. -/
 theorem coeff{p}_rat (m : ℕ) : (qExpansion 1 {cusp}).coeff m = ((lam{p}_{c} m : ℚ) : ℂ) := by
