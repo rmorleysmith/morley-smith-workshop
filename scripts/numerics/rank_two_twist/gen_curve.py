@@ -98,6 +98,39 @@ def run(key):
         return (4 * x + h, 8 * y + 4 * a1 * x + 4 * a3)
 
     PW = [toW(P) for P in gens]
+    if not all(c.denominator == 1 for P in PW for c in P):
+        # some generator is not integral on W: take two independent integral points
+        # a P1 + b P2 (|a|, |b| <= 3), preferring a basis (determinant +-1)
+        Ep = pari.ellinit(list(E))
+        G = [pari(f"[{P[0]}, {P[1]}]") for P in rk[3]]
+        cands = []
+        for a in range(-3, 4):
+            for b in range(-3, 4):
+                if (a, b) <= (0, 0) and (a, b) != (0, 0) and (-a, -b) > (0, 0):
+                    continue
+                if (a, b) == (0, 0):
+                    continue
+                Q = pari.elladd(Ep, pari.ellmul(Ep, G[0], a), pari.ellmul(Ep, G[1], b))
+                if len(Q) < 2:
+                    continue
+                PQ = (Fr(str(Q[0])), Fr(str(Q[1])))
+                QW = toW(PQ)
+                if all(c.denominator == 1 for c in QW):
+                    cands.append(((a, b), PQ, QW))
+        best = None
+        for i in range(len(cands)):
+            for j in range(i + 1, len(cands)):
+                (a, b), (c, e) = cands[i][0], cands[j][0]
+                det = a * e - b * c
+                if det == 0:
+                    continue
+                score = (abs(det), max(abs(cands[i][2][0]), abs(cands[j][2][0])))
+                if best is None or score < best[0]:
+                    best = (score, cands[i], cands[j])
+        assert best is not None, cands
+        print(f"[{key}] integral points on W: {best[1][0]}, {best[2][0]} (determinant {best[0][0]})")
+        gens = [best[1][1], best[2][1]]
+        PW = [best[1][2], best[2][2]]
     assert all(c.denominator == 1 for P in PW for c in P), PW
     PW = [(int(P[0]), int(P[1])) for P in PW]
     for (X, Y) in PW:

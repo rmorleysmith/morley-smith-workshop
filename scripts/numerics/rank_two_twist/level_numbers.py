@@ -277,29 +277,33 @@ def descent_data(key):
 
 
 def two_adic_data(key):
-    """The numbers of P<key>/Descent2.lean (level 11, (2) = (θ)³): in the base change of A to a
-    2-adic field, β = q(T) satisfies β³ − 2β² + 2 = 0, T = Tβ(β), T² in the basis 1, β, β², and the
-    inverse relations den·β, den·β² in the basis 1, T, T²; the point system of η = 1 − β reads
-    A₁ = −t1, A₂ = −t2 with Tβ = t1 β + t2 β²."""
+    """The numbers of P<key>/Descent2.lean.  In the base change of A = Q[T]/(f) to a 2-adic field,
+    β = A(T)/den (the generator θ) satisfies m(β) = 0 and T = Tβ(β) = t0 + t1 β + t2 β²; this prints
+    T² in the basis 1, β, β², the inverse relations D·β, D·β² in the basis 1, T, T² with their
+    determinant, the quotients of the identities den³ m(A/den) = Q f and
+    den² T − (t0 den² + t1 den A + t2 A²) = Q2 f, and the residues of the point systems:
+    x − T has β- and β²-coordinates (−t1, −t2), and at a root x of f the corrected representative
+    x − T + fCofactor(x) has coordinates computed here as polynomials in x.
+    For level 11, (2) = (θ)³ and η = 1 − β is treated modulo 4 (Index11.Descent); for level 109,
+    the classes π = θ² + θ + 2 and πη = θ² + 3θ − 6 are checked modulo 8 for every system."""
     import math
+    import itertools
     N, q = int(key.split("m")[0]), int(key.split("m")[1])
-    assert N == 11
     L = LEVEL[N]
     m = monic(L["m"])
     d = -q
-    fW = [d ** 3 * monic(L["f0"])[0], d * d * monic(L["f0"])[1], d * monic(L["f0"])[2], 1]
+    f0 = monic(L["f0"])
+    fW = [d ** 3 * f0[0], d * d * f0[1], d * f0[2], 1]
+    a2, a4 = fW[2], fW[1]
     R = run(key)
     A, den = R["A"], R["den"]
     Tb = pscale(L["X0"], d)          # T as a polynomial in β
-    # T^2 reduced modulo m(β)
+    Tb = Tb + [0] * (3 - len(Tb))
     kq, T2 = pdivmod(pmul(Tb, Tb), m)
     T2 = [int(x) for x in T2] + [0] * (3 - len(T2))
     print(f"[{key}] Tβ = {show(Tb, 'β')};  T² = {show(T2, 'β')} + ({show([int(x) for x in kq], 'β')}) m(β)")
-    # den·β = A(T) (given); β² in terms of 1, T, T²: solve x0 + x1 T + x2 T² = β² over Q
     from fractions import Fraction as F
-    cols = [[F(1), F(0), F(0)], [F(Tb[0]), F(Tb[1]), F(Tb[2]) if len(Tb) > 2 else F(0)],
-            [F(T2[0]), F(T2[1]), F(T2[2])]]
-    # matrix M with columns = β-coordinates of 1, T, T^2; solve M x = e2 (β²)
+    cols = [[F(1), F(0), F(0)], [F(Tb[0]), F(Tb[1]), F(Tb[2])], [F(T2[0]), F(T2[1]), F(T2[2])]]
     Mx = [[cols[j][i] for j in range(3)] + [F(1 if i == 2 else 0)] for i in range(3)]
     for c in range(3):
         pr = next(r_ for r_ in range(c, 3) if Mx[r_][c] != 0)
@@ -318,25 +322,70 @@ def two_adic_data(key):
     a = [D // den * c for c in A]
     b = [D // den2 * c for c in B]
     print(f"[{key}] common: {D}·β = {show(a, 'T')};  {D}·β² = {show(b, 'T')}")
-    # coordinates: D (c0 + c1 β + c2 β²) = D c0 + c1 a(T) + c2 b(T)
     print(f"[{key}] T-coords: const = {D} c0 + {a[0]} c1 + {b[0]} c2; T: {a[1]} c1 + {b[1]} c2;"
           f" T²: {a[2]} c1 + {b[2]} c2")
     det = a[1] * b[2] - a[2] * b[1]
     print(f"[{key}] det = {det}")
-    print(f"[{key}] point system of η: A₁ = {-Tb[1]}, A₂ = {-Tb[2]}  (mod 4: {(-Tb[1]) % 4}, {(-Tb[2]) % 4})")
-    # the identities with c = 1/den in A: P³ − 2 den P² + 2 den³ = Q f and
-    # t2 P² + t1 den P + den² T = Q2 f, where P = A(T) and Tβ = t1 β + t2 β² (so T = t1 c P + t2 c² P²)
+    print(f"[{key}] point system: coordinates of x − T at β, β²: {-Tb[1]}, {-Tb[2]}"
+          f"  (mod 8: {(-Tb[1]) % 8}, {(-Tb[2]) % 8})")
     P = A
-    lhs = padd(padd(pmul(pmul(P, P), P), pscale(pmul(P, P), -2 * den)), [2 * den ** 3])
+    m0, m1, m2 = m[0], m[1], m[2]
+    lhs = padd(padd(padd(pmul(pmul(P, P), P), pscale(pmul(P, P), m2 * den)),
+                    pscale(P, m1 * den * den)), [m0 * den ** 3])
     Q, r = pdivmod(lhs, fW)
     assert r == [0]
-    print(f"[{key}] P³ − 2·{den}·P² + 2·{den}³ = ({show([int(x) for x in Q], 'T')}) f")
-    t1, t2 = Tb[1], Tb[2]
-    lhs2 = padd(padd(pscale(pmul(P, P), -t2), pscale(P, -t1 * den)), [0, den * den])
+    print(f"[{key}] P³ + {m2}·{den}·P² + {m1}·{den}²·P + {m0}·{den}³ = ({show([int(x) for x in Q], 'T')}) f")
+    t0, t1, t2 = Tb
+    lhs2 = padd(padd(padd(pscale(pmul(P, P), -t2), pscale(P, -t1 * den)), [0, den * den]),
+                [-t0 * den * den])
     Q2, r2 = pdivmod(lhs2, fW)
     assert r2 == [0]
-    print(f"[{key}] {-t2}·P² − {t1}·{den}·P + {den}²·T = ({show([int(x) for x in Q2], 'T')}) f")
+    print(f"[{key}] {den}²·T − ({t0}·{den}² + {t1}·{den}·P + {t2}·P²) = ({show([int(x) for x in Q2], 'T')}) f")
+    # x − T + fCofactor(x) = x − T + T² + (x + a2) T + (x² + a2 x + a4), coordinates in x
+    tor = [[-Tb[0] + T2[0] + a2 * Tb[0] + a4, 1 + Tb[0] + a2, 1],
+           [-Tb[1] + T2[1] + a2 * Tb[1], Tb[1], 0],
+           [-Tb[2] + T2[2] + a2 * Tb[2], Tb[2], 0]]
+    print(f"[{key}] x − T + fCofactor x = ({show(tor[0], 'x')}) + ({show(tor[1], 'x')}) β"
+          f" + ({show(tor[2], 'x')}) β²")
+    if N != 109:
+        return
+    roots8 = [r_ for r_ in range(8) if ev(fW, r_, 8) == 0]
+    print(f"[{key}] roots of f modulo 8: {roots8}")
+    systems = [("point", (-Tb[1] % 8, -Tb[2] % 8))] + \
+        [(f"root x ≡ {r_}", (ev(tor[1], r_, 8), ev(tor[2], r_, 8))) for r_ in roots8]
 
+    def forms(alpha):
+        # alpha * (U + V β + W β²)², coefficient of U^i V^j W^k at each power of β
+        out = [{}, {}, {}]
+        mon = {(2, 0, 0): [1], (0, 2, 0): [0, 0, 1], (0, 0, 2): [0, 0, 0, 0, 1],
+               (1, 1, 0): [0, 2], (1, 0, 1): [0, 0, 2], (0, 1, 1): [0, 0, 0, 2]}
+        for e, poly in mon.items():
+            rem = pdivmod(pmul(alpha, poly), m)[1]
+            rem = [int(x) for x in rem] + [0] * (3 - len(rem))
+            for i in range(3):
+                out[i][e] = rem[i]
+        return out
+
+    def ev_form(g, a_, b_, c_):
+        return sum(cf * a_ ** e[0] * b_ ** e[1] * c_ ** e[2] for e, cf in g.items()) % 8
+
+    classes = {"pi": L["pi"], "pieta": [int(x) for x in pdivmod(pmul(L["pi"], L["eta"]), m)[1]]}
+    for name, alpha in classes.items():
+        g = forms(alpha)
+        print(f"[{key}] {name} = {show(alpha, 'θ')}: forms {g}")
+        trip = list(itertools.product(range(8), repeat=3))
+        one_odd = not any(ev_form(g[0], *t) == 1 and ev_form(g[1], *t) == 0 and ev_form(g[2], *t) == 0
+                          for t in trip)
+        one_even = all(all(c_ % 2 == 0 for c_ in t) for t in trip
+                       if ev_form(g[0], *t) in (0, 4) and ev_form(g[1], *t) == 0 and ev_form(g[2], *t) == 0)
+        print(f"     one: odd {one_odd}, even {one_even}")
+        assert one_odd and one_even
+        for sname, (R1, R2) in systems:
+            odd = not any(ev_form(g[1], *t) == R1 and ev_form(g[2], *t) == R2 for t in trip)
+            even = all(all(c_ % 2 == 0 for c_ in t) for t in trip
+                       if (ev_form(g[1], *t), ev_form(g[2], *t)) in ((0, 0), ((4 * R1) % 8, (4 * R2) % 8)))
+            print(f"     {sname}: (R1, R2) = ({R1}, {R2}), odd {odd}, even {even}")
+            assert odd and even
 
 if __name__ == "__main__":
     for key in sys.argv[1:]:
