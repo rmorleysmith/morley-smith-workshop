@@ -592,7 +592,8 @@ private theorem isElliptic_integralModel_valExt_pow {L M : Type*} [Field L] [Val
   rw [h]; infer_instance
 
 omit [IsGalois k K] in
-private theorem KolyvaginPlacePow.smul_torsionCoeff_eq_self {N : ℕ}
+/-- At a level-`p^N` Kolyvagin place, all of `G_{K_w}` acts trivially on `((W⁄k_v)⁄K_w)[p^N]`. -/
+theorem KolyvaginPlacePow.smul_torsionCoeff_eq_self {N : ℕ}
     (ℓ : KolyvaginPlacePow K W p N)
     (T : ((W⁄(ℓ.v.adicCompletion k))⁄(ℓ.w.adicCompletion K)).TorsionCoeff (p ^ N))
     (g : AbsoluteGaloisGroup (ℓ.w.adicCompletion K)) : g • T = T := by
@@ -627,6 +628,20 @@ private theorem KolyvaginPlacePow.smul_torsionCoeff_eq_self {N : ℕ}
   change g ∈ S
   rw [htop]
   trivial
+
+omit [IsGalois k K] in
+/-- At a level-`p^N` Kolyvagin place, all of `G_{K_w}` acts trivially on `((W⁄K)⁄K_w)[p^N]`. -/
+theorem KolyvaginPlacePow.smul_torsionCoeff_base_eq_self {N : ℕ}
+    (ℓ : KolyvaginPlacePow K W p N)
+    (T : ((W⁄K)⁄(ℓ.w.adicCompletion K)).TorsionCoeff (p ^ N))
+    (g : AbsoluteGaloisGroup (ℓ.w.adicCompletion K)) : g • T = T := by
+  have heq := (baseChange_square (k := ℓ.v.adicCompletion k) (F₀ := K)
+    (F := ℓ.w.adicCompletion K) W).symm
+  let e := AddEquiv.cast (M := fun V : WeierstrassCurve (ℓ.w.adicCompletion K) ↦ V.TorsionCoeff (p ^ N)) heq
+  apply e.injective
+  dsimp only [e]
+  rw [cast_torsionCoeff_smul]
+  exact ℓ.smul_torsionCoeff_eq_self (e T) g
 
 /-- Finite-field core of automatic `p^N`-divisibility: if `#C(F₂)[p^N] ≥ p^{2N}` and `Fr` is
 neither `+1` nor `−1` on `C(F₂)[p]`, then `p^N ∣ #F + 1` and `p^N ∣ a_q`. -/
