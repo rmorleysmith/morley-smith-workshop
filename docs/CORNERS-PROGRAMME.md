@@ -149,7 +149,7 @@ theorem for `B`.
 | Four curves on the corners | `deep/corners-fourcurves` | `T(E_i × E_i) = ⟨2⟩²`, `T(E_ρ × E_ρ) = A₂` in Lean; Shioda–Mitani beyond the corners | merged (1.330) |
 | Corners decide the twists | `deep/corners-twists` | the inert corner rule from `SmallD`; weak and strong BSD for corner twists of rank 0; the vanishing cases; a split torsion instance | merged (1.332): weak BSD at conductor 99 |
 | Equilibrium, shapes, torsion | this branch | §2–§4, numerics asserted | done here |
-| Trace formula and torsion in Lean | `deep/corners-trace` | §3 and §4 as theorems at the TernarySplit levels; equilibrium and mean-zero modes in general | agent, running |
+| Trace formula and torsion in Lean | `deep/corners-trace` | §3 and §4 as theorems at the TernarySplit levels; equilibrium and mean-zero modes in general | merged (1.334) |
 
 **Next Lean target from §3.** Eichler's trace formula as a finite identity per level and per `m`, using TauCeti's
 `hurwitzClassNumber` and the Brandt data of `TernarySplit/`. This would make "the curves are fluctuations of a

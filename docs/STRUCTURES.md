@@ -10649,3 +10649,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Matching the upper bound with `#Ш = 9` would give the exact structure `(ℤ/3)²` for the twist.
 - **Interactions.** 1.297 (`37b1`); 1.325 (the rank-three rule); 1.211 (Heegner points on `X₀(37)`); T018 (1.326);
   the Gross–Zagier programme (T002, T020, T001).
+
+### 1.334 Eichler's trace formula as a count of shapes, in Lean at 13 levels; equilibrium and torsion precision (16 Dec 2026, lane `deep/corners-trace`)
+
+- **Status.** Lean, merged into `main`.
+  - Review: 37 modules (and 91 certificate files) rebuilt from clean under a 10 GB cap, peaking at 6.3 GB.
+  - Axioms: all 1941 theorems print only the standard axioms (meta-program over `TauTrack/Corners/Trace/*`).
+  - Generators: `gen_theta_diag.py` (1,419,812 box points against PARI's `qfrep`) and `gen_trace.py` (1527 trace
+    identities) pass, and regenerate all 117 generated files byte for byte.
+  - Report: `docs/CORNERS-TRACE.md`.
+- **Statement.**
+  1. **Eichler's trace formula** (`trace_brandt{p}`): at `p = 11, 17, 19, 43, 53, 61, 67, 73, 89, 109, 113, 163, 197`
+     and every `1 ≤ m ≤ 120` prime to `p`,
+     `tr B(m) = (p − 1)/12·[m = □] + ½ Σ_{s² < 4m} H_p(4m − s²)`.
+     - `shapeSide_eq` displays the corner weights `½` and `⅓`.
+     - `H_p` is linked to TauCeti's `hurwitzClassNumber`: `H_p(N) = (1 − (−N/p))·H(N)` when `p² ∤ N`, and
+       `H_p(N) = H_p(N/p²)` otherwise.
+     - `classNo n = #Pic(O_{−n})`.
+  2. **Curves as shape counts.**
+     - At 11, 17 and 19, `a_m(E) = shapes − σ(m)` (`coeff{p}_eq_shapes`).
+     - At all 13 levels, the trace on the fluctuation hyperplane `Σ v_i/w_i = 0` equals `shapes − σ(m)`
+       (`hyperTrace{p}_eq`, from the general `trace_eq_add_cuspTrace`).
+  3. **Equilibrium.**
+     - With detailed balance and constant row sums, every eigenvector for another eigenvalue has mean zero, over any
+       field (`sum_div_eq_zero_of_eigen`).
+     - The weighted theta average is `2σ_p(m)(p − 1)/12` at the 13 levels (`weightedTheta{p}`).
+     - For every class list, `Σ 1/r_ii(2) = (p − 1)/24`, since the units are the norm-one vectors
+       (`ClassList.sum_inv_r2_one`): the volume as a total inverse kissing number.
+  4. **Torsion is the precision of the mode** (`torsion_precision{p}`, `card_torsion{p}_dvd_num`).
+     - At 11, 17, 19, 73, 89 and 113, the Brandt eigenvector is constant mod `t` exactly when `t | #E(ℚ)_tors`.
+     - In each case `#E(ℚ)_tors | num((p − 1)/12)`.
+     - These link to the corpus torsion theorems. At 113 the result is new: `#E(ℚ)_tors = 2` for `[1, 1, 1, −2, −2]`,
+       which is isogenous to `[1, 1, 1, 3, −4]`; both have torsion 2.
+- **Open (searches in `docs/CORNERS-TRACE.md` §2).**
+  - The general trace formula. It needs Eichler's optimal-embedding theorem
+    `Σ_i m(O_d, O_i)/|O_i^×| = h(d)/|O_d^×|·(1 − (d/p))`, which is in none of Mathlib, TauCeti or TauTrack.
+  - The hyperplane trace as `Σ_f a_m(f)` when there are several newforms (Eichler 1973; Jacquet–Langlands).
+  - Torsion precision in general (Mazur's Eisenstein ideal).
+  - Larger `M`, and `p | m`.
+- **Interactions.** 1.327 (numerical there, Lean here); 1.331 (the mass); 1.318; CORNERS-KEY-FACTS K6–K10.

@@ -7,7 +7,7 @@ This file is the fixed reference for the corners programme. For each fact it giv
 - the classical result it reaches.
 
 The argument is in `docs/CORNERS-PROGRAMME.md` and the survey of earlier material is in `docs/CORNERS-MAP.md`. The
-entries are STRUCTURES 1.324–1.332, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
+entries are STRUCTURES 1.324–1.334, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
 
 **Status tags**
 
@@ -101,19 +101,22 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 **K8. Fluctuations.**
 - The curves of conductor `p` are the cusp eigenvectors `ψ_E`.
 - Each has mean zero: `Σ ψ_E(i)/w_i = 0`.
-- Status: `[script]` 1.327; `[Lean, lane]` `deep/corners-trace` (running).
+- Status: `[script]` 1.327; `[Lean]` mean zero for every non-equilibrium eigenvector, in general
+  (`sum_div_eq_zero_of_eigen`), and the fluctuation-hyperplane trace at 13 levels (1.334).
 - Classical: Eichler's basis problem; Jacquet–Langlands.
 
 **K9. The partition function counts shapes.**
 - `tr B(m) = (p − 1)/12·[m = □] + ½ Σ_{s² < 4m} H_p(4m − s²)`.
 - `H_p` counts CM shapes weighted by `1/|Aut|`, which is `½` and `⅓` at the corners.
-- Status: `[script]` 4540 identities (1.327); `[Lean, lane]` `deep/corners-trace` (running).
+- Status: `[script]` 4540 identities (1.327); `[Lean]` at 13 levels for every `m ≤ 120` prime to `p`
+  (`trace_brandt{p}`, 1.334).
 - Classical: Eichler (1955); Eichler–Selberg; Hurwitz.
 
 **K10. Torsion is the precision of a mode.**
 - `ψ_E` is congruent to a constant vector modulo exactly `#E(ℚ)_tors`.
 - `#E(ℚ)_tors` divides `num((p − 1)/12)`.
-- Status: `[script]` 13 curves and 87 classes (1.327; first seen in 1.318).
+- Status: `[script]` 13 curves and 87 classes (1.327; first seen in 1.318); `[Lean]` at 11, 17, 19, 73, 89 and 113
+  (`torsion_precision{p}`, 1.334).
 - Classical: Mazur (1977), the Eisenstein ideal.
 
 **K11. The two points at infinity carry the torsion.**
@@ -198,7 +201,8 @@ In the tower of levels `(2, 3, N)`:
 
 ## Open, in order of value for BSD
 
-1. **The trace formula and the torsion congruence as Lean theorems.** Lane `deep/corners-trace`.
+1. **The trace formula in general.** Done at 13 levels (1.334). The general case needs Eichler's optimal-embedding
+   theorem.
 2. **Strong BSD for a corner twist,** with `#Ш` read off `ψ_E(corner)²`. Lane `deep/corners-twists`.
 3. **The mirror in Lean.** At each level: the isometry pairing, `B(p)` = the mirror permutation, and the parity of each
    `ψ_E`. In general: the Frobenius involution on the Brandt module. Task T021.
