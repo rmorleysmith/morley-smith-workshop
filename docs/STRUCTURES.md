@@ -10093,3 +10093,49 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Siegel–Weil and the Tamagawa number beyond the identity of constant terms.
 - **Credits.** Eichler (1938, 1955, 1958), Deuring (1950), Pizer (1980), Gross (1987, §1), Voight, *Quaternion
   Algebras*, chapters 17, 25, 41 and 42; Minkowski.
+
+### 1.317 Weak BSD for `19a1 ⊗ χ₋₂₃`, a curve of rank two whose central zero comes from Gross's formula (16 Dec 2026)
+
+- **Status.** In Lean: `tau-track/TauTrack/RankTwoTwist/`, 14 modules and about 4,550 lines, with exact scripts in
+  `scripts/numerics/rank_two_twist/`. The reviewer rebuilt it from scratch, one capped build per module, with peak
+  6.1 GB and 0 warnings. The `#print axioms` of all 341 theorems are subsets of
+  `[propext, Classical.choice, Quot.sound]`. The scripts `descent_data.py` and `certificate.py` pass.
+- **Statement.** `weakBSD_ETQ : FormalConjectures.WeakBSD ETQ.toAffine` holds, with no hypotheses, for
+  `E : y² + y = x³ + x² − 4937x + 140415`. This is the quadratic twist of 19a1 by the character of `ℚ(√−23)`, of
+  conductor `10051 = 19·23²`. Every continuation of `L(E, s)` vanishes to order exactly 2 at `s = 1`, and
+  `E(ℚ) ≅ ℤ²`.
+- **The chain.**
+  1. *Coefficients.* `a_n(E) = χ₋₂₃(n)·a_n(19a1)` (`Twist.lean`). So `L(E, s) = L(f₁₉ ⊗ χ₋₂₃, s)`, and the
+     modularity of 19a1 carries over.
+  2. *The central zero from the quaternion side* (`Order.lean`): `L(E, 1) = 0` by
+     `twist_central_value_eq_zero_19_m23` (1.315). The quaternion sum `Σψ_i e_i(−23)` vanishes at level 19, and
+     `L(f₁₉, 1) ≠ 0`.
+  3. *The sign* (`Fricke.lean`): `Λ(2 − s) = Λ(s)`, from the Fricke involution of the twist with `χ₋₂₃(−19) = 1`. So
+     `L′(E, 1) = 0`.
+  4. *`L″(E, 1) ≠ 0`* (`KCert.lean`, `SecondDeriv.lean`, `Coeffs.lean`, `Analytic.lean`). This uses the rapidly
+     convergent series `L″(1) = 2x·Σ a_m K(mx)`, with `x = 2π/√10051`, and a certificate in exact rationals: 88
+     coefficients and a margin of about 17. PARI gives `L″(E, 1) ≈ 6.50`.
+  5. *Rank 2 by 2-descent* (`DescentModel`, `DescentPrimes`, `Descent19`, `Descent23`, `DescentRank`).
+     - The model is `Y² = X³ − 92X² − 76176X + 11485648`: ShaTwo19's model scaled by 46, with the same cubic field
+       (`Cubic76`).
+     - Selmer classes are unramified outside `{2, 19, 23}`.
+     - The local conditions are an even valuation at 19, and at 23 the three degree-one primes with a Hensel root
+       `θ ≡ 19`. The unit `θ + 1 ≡ 20`, a non-square mod 23, fails the condition at 23.
+     - These give `#Sel₂ ≤ 4`. The two points `(15, 264)` and `(61, 264)` give rank at least 2, so `#Sel₂ = 4`,
+       the rank is 2, and `Ш[2] = 0` on the descent model.
+  6. *Assembly* through `weakBSD_of_analyticOrderAt_eq_finrank`, as for 389a1.
+- **Links to classical results.**
+  - The classical proof that such a curve has analytic rank exactly 2 gets `L(E, 1) = 0` from the contrapositive of
+    Kolyvagin's rank-zero theorem, or from modular symbols, which is the corpus's route at 389a1 (S52).
+  - Here `L(E, 1) = 0` is Gross's formula read at a vanishing quaternion sum (Gross 1987). This is the known link
+    between the vanishing of `L(f ⊗ χ_D, 1)` and the vanishing of the theta lift to the ternary forms.
+  - The same chain applies to the other seven vanishing pairs of 1.315.
+- **Open.**
+  - Transport `Ш[2] = 0` from the descent model to `ETQ`. This needs a lemma that Ш is invariant under a change of
+    variables.
+  - A generator for the seven other pairs: (11, −47), (11, −103), (19, −83), (67, −83), (67, −131), (109, −59) and
+    (109, −67).
+  - Rank three, 5077a1, needs `L′ = 0` (`docs/RANK-TWO.md`, B1).
+- **Credits.** Gross (1987); Birch and Swinnerton-Dyer; Buhler–Gross–Zagier (1985) for the derivative series;
+  Cassels and Cremona for the descent. The corpus templates are `S51/Rank389*`, `BSDLadder/Rank389Mellin`,
+  `TwistFamily/ShaTwo19` and `GenusOneBSD/Cubic76`.

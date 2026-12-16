@@ -15,6 +15,8 @@ Tags used throughout:
 Corpus paths are relative to the workshop root (branch `deep/2026-12-14-part2`, head `e13d759`) unless stated.
 The Gross-formula work was then on branch `deep/gross-prime` (head `0e8a617`); it is merged since (STRUCTURES 1.315).
 
+**Update (16 Dec 2026).** Target A1 is done: `TauTrack.RankTwoTwist.weakBSD_ETQ`, weak BSD for `19a1 ⊗ χ₋₂₃` with no hypotheses (STRUCTURES 1.317).
+
 ---
 
 ## 0. The point of departure: rank two is already open in the corpus
