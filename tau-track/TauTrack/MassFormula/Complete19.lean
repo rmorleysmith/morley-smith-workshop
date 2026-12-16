@@ -1,4 +1,4 @@
-import TauTrack.MassFormula.LocalCount
+import TauTrack.MassFormula.LocalCountWit
 import TauTrack.MassFormula.Level19
 
 /-!
@@ -168,6 +168,92 @@ theorem localBound19_9 : localBound 19 9 = 4 := by
 theorem localBound19_one : localBound 19 1 = 1 := by
   decide +kernel
 
+theorem hQ19 : latt (classList19.glue 0 0).b = (order19 0).toAddSubgroup :=
+  classList19.latt_glue_diag 0
+
+/-! ### The local counts `#{K ⊇ O_0 : [K : O_0] = T} ≤ σ₁⁽19⁾(√T)`, index by index -/
+
+theorem loc19_1 : (overModules (order19 0) 1).encard ≤ localBound 19 1 := by
+  refine (Set.encard_le_encard overModules_one).trans ?_
+  rw [Set.encard_singleton, localBound19_one]
+  rfl
+
+theorem loc19_2 : (overModules (order19 0) 2).encard ≤ localBound 19 2 := by
+  rw [overModules_eq_empty (ℓ := 2) (T := 2) commutator19 (by norm_num)
+    (coprime19 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc19_3 : (overModules (order19 0) 3).encard ≤ localBound 19 3 := by
+  rw [overModules_eq_empty (ℓ := 3) (T := 3) commutator19 (by norm_num)
+    (coprime19 3 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc19_4 : (overModules (order19 0) 4).encard ≤ localBound 19 4 := by
+  refine (encard_overModules_sq (ℓ := 2) commutator19 (by norm_num) (coprime19 2 (by norm_num)
+    (by norm_num)) (by norm_num) (by norm_num) (classList19.glue 0 0) hQ19 (ordB19 0)
+    (toAddSubgroup_order19 0).symm m19 mul_ordB19 residueData19_2).trans ?_
+  rw [localBound19_4]
+  norm_num
+
+theorem loc19_5 : (overModules (order19 0) 5).encard ≤ localBound 19 5 := by
+  rw [overModules_eq_empty (ℓ := 5) (T := 5) commutator19 (by norm_num)
+    (coprime19 5 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc19_6 : (overModules (order19 0) 6).encard ≤ localBound 19 6 := by
+  rw [overModules_eq_empty (ℓ := 2) (T := 6) commutator19 (by norm_num)
+    (coprime19 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc19_7 : (overModules (order19 0) 7).encard ≤ localBound 19 7 := by
+  rw [overModules_eq_empty (ℓ := 7) (T := 7) commutator19 (by norm_num)
+    (coprime19 7 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc19_8 : (overModules (order19 0) 8).encard ≤ localBound 19 8 := by
+  have h := overModules_cube (ℓ := 2) commutator19 (by norm_num)
+    (coprime19 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num) (classList19.glue 0 0) hQ19
+  rw [show (2 : ℕ) ^ 3 = 8 by norm_num] at h
+  rw [h, Set.encard_empty]
+  exact zero_le
+
+theorem loc19_9 : (overModules (order19 0) 9).encard ≤ localBound 19 9 := by
+  refine (encard_overModules_sq (ℓ := 3) commutator19 (by norm_num) (coprime19 3 (by norm_num)
+    (by norm_num)) (by norm_num) (by norm_num) (classList19.glue 0 0) hQ19 (ordB19 0)
+    (toAddSubgroup_order19 0).symm m19 mul_ordB19 residueData19_3).trans ?_
+  rw [localBound19_9]
+  norm_num
+
+theorem loc19_10 : (overModules (order19 0) 10).encard ≤ localBound 19 10 := by
+  rw [overModules_eq_empty (ℓ := 2) (T := 10) commutator19 (by norm_num)
+    (coprime19 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc19_11 : (overModules (order19 0) 11).encard ≤ localBound 19 11 := by
+  rw [overModules_eq_empty (ℓ := 11) (T := 11) commutator19 (by norm_num)
+    (coprime19 11 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc19_12 : (overModules (order19 0) 12).encard ≤ localBound 19 12 := by
+  rw [overModules_eq_empty (ℓ := 3) (T := 12) commutator19 (by norm_num)
+    (coprime19 3 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc19_13 : (overModules (order19 0) 13).encard ≤ localBound 19 13 := by
+  rw [overModules_eq_empty (ℓ := 13) (T := 13) commutator19 (by norm_num)
+    (coprime19 13 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc19_14 : (overModules (order19 0) 14).encard ≤ localBound 19 14 := by
+  rw [overModules_eq_empty (ℓ := 2) (T := 14) commutator19 (by norm_num)
+    (coprime19 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc19_15 : (overModules (order19 0) 15).encard ≤ localBound 19 15 := by
+  rw [overModules_eq_empty (ℓ := 3) (T := 15) commutator19 (by norm_num)
+    (coprime19 3 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
 /-- **The local counts at level 19, for `T ≤ 8·19/π²`.** -/
 theorem hloc19 (T : ℕ) (hT : 0 < T)
     (hTM : (T : ℝ) ≤ 8 * (19 : ℕ) / Real.pi ^ 2) :
@@ -182,42 +268,22 @@ theorem hloc19 (T : ℕ) (hT : 0 < T)
           push_cast
           nlinarith
     exact_mod_cast h
-  have hQ : latt (classList19.glue 0 0).b = (order19 0).toAddSubgroup :=
-    classList19.latt_glue_diag 0
-  have empty : ∀ ℓ, ℓ.Prime → ℓ < 19 → ℓ ∣ T → ¬ ℓ ^ 2 ∣ T →
-      (overModules (order19 0) T).encard ≤ localBound 19 T := fun ℓ hp hlt hd hnd ↦ by
-    rw [overModules_eq_empty commutator19 hp (coprime19 ℓ hp hlt) hd hnd, Set.encard_empty]
-    exact zero_le
   interval_cases T
-  · refine (Set.encard_le_encard overModules_one).trans ?_
-    rw [Set.encard_singleton, localBound19_one]
-    rfl
-  · exact empty 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · refine (encard_overModules_sq (ℓ := 2) commutator19 (by norm_num) (coprime19 2 (by norm_num)
-      (by norm_num)) (by norm_num) (by norm_num) (classList19.glue 0 0) hQ (ordB19 0)
-      (toAddSubgroup_order19 0).symm m19 mul_ordB19 residueData19_2).trans ?_
-    rw [localBound19_4]
-    norm_num
-  · exact empty 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 7 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · have h := overModules_cube (ℓ := 2) commutator19 (by norm_num)
-      (coprime19 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num) (classList19.glue 0 0) hQ
-    rw [show (2 : ℕ) ^ 3 = 8 by norm_num] at h
-    rw [h, Set.encard_empty]
-    exact zero_le
-  · refine (encard_overModules_sq (ℓ := 3) commutator19 (by norm_num) (coprime19 3 (by norm_num)
-      (by norm_num)) (by norm_num) (by norm_num) (classList19.glue 0 0) hQ (ordB19 0)
-      (toAddSubgroup_order19 0).symm m19 mul_ordB19 residueData19_3).trans ?_
-    rw [localBound19_9]
-    norm_num
-  · exact empty 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 11 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 13 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  · exact loc19_1
+  · exact loc19_2
+  · exact loc19_3
+  · exact loc19_4
+  · exact loc19_5
+  · exact loc19_6
+  · exact loc19_7
+  · exact loc19_8
+  · exact loc19_9
+  · exact loc19_10
+  · exact loc19_11
+  · exact loc19_12
+  · exact loc19_13
+  · exact loc19_14
+  · exact loc19_15
 
 /-- **The listed classes are all the left ideal classes of `O_0`.** -/
 theorem classOf_surjective19 :

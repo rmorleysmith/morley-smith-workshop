@@ -1,4 +1,4 @@
-import TauTrack.MassFormula.LocalCount
+import TauTrack.MassFormula.LocalCountWit
 import TauTrack.MassFormula.Level17
 
 /-!
@@ -168,6 +168,82 @@ theorem localBound17_9 : localBound 17 9 = 4 := by
 theorem localBound17_one : localBound 17 1 = 1 := by
   decide +kernel
 
+theorem hQ17 : latt (classList17.glue 0 0).b = (order17 0).toAddSubgroup :=
+  classList17.latt_glue_diag 0
+
+/-! ### The local counts `#{K ⊇ O_0 : [K : O_0] = T} ≤ σ₁⁽17⁾(√T)`, index by index -/
+
+theorem loc17_1 : (overModules (order17 0) 1).encard ≤ localBound 17 1 := by
+  refine (Set.encard_le_encard overModules_one).trans ?_
+  rw [Set.encard_singleton, localBound17_one]
+  rfl
+
+theorem loc17_2 : (overModules (order17 0) 2).encard ≤ localBound 17 2 := by
+  rw [overModules_eq_empty (ℓ := 2) (T := 2) commutator17 (by norm_num)
+    (coprime17 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc17_3 : (overModules (order17 0) 3).encard ≤ localBound 17 3 := by
+  rw [overModules_eq_empty (ℓ := 3) (T := 3) commutator17 (by norm_num)
+    (coprime17 3 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc17_4 : (overModules (order17 0) 4).encard ≤ localBound 17 4 := by
+  refine (encard_overModules_sq (ℓ := 2) commutator17 (by norm_num) (coprime17 2 (by norm_num)
+    (by norm_num)) (by norm_num) (by norm_num) (classList17.glue 0 0) hQ17 (ordB17 0)
+    (toAddSubgroup_order17 0).symm m17 mul_ordB17 residueData17_2).trans ?_
+  rw [localBound17_4]
+  norm_num
+
+theorem loc17_5 : (overModules (order17 0) 5).encard ≤ localBound 17 5 := by
+  rw [overModules_eq_empty (ℓ := 5) (T := 5) commutator17 (by norm_num)
+    (coprime17 5 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc17_6 : (overModules (order17 0) 6).encard ≤ localBound 17 6 := by
+  rw [overModules_eq_empty (ℓ := 2) (T := 6) commutator17 (by norm_num)
+    (coprime17 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc17_7 : (overModules (order17 0) 7).encard ≤ localBound 17 7 := by
+  rw [overModules_eq_empty (ℓ := 7) (T := 7) commutator17 (by norm_num)
+    (coprime17 7 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc17_8 : (overModules (order17 0) 8).encard ≤ localBound 17 8 := by
+  have h := overModules_cube (ℓ := 2) commutator17 (by norm_num)
+    (coprime17 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num) (classList17.glue 0 0) hQ17
+  rw [show (2 : ℕ) ^ 3 = 8 by norm_num] at h
+  rw [h, Set.encard_empty]
+  exact zero_le
+
+theorem loc17_9 : (overModules (order17 0) 9).encard ≤ localBound 17 9 := by
+  refine (encard_overModules_sq (ℓ := 3) commutator17 (by norm_num) (coprime17 3 (by norm_num)
+    (by norm_num)) (by norm_num) (by norm_num) (classList17.glue 0 0) hQ17 (ordB17 0)
+    (toAddSubgroup_order17 0).symm m17 mul_ordB17 residueData17_3).trans ?_
+  rw [localBound17_9]
+  norm_num
+
+theorem loc17_10 : (overModules (order17 0) 10).encard ≤ localBound 17 10 := by
+  rw [overModules_eq_empty (ℓ := 2) (T := 10) commutator17 (by norm_num)
+    (coprime17 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc17_11 : (overModules (order17 0) 11).encard ≤ localBound 17 11 := by
+  rw [overModules_eq_empty (ℓ := 11) (T := 11) commutator17 (by norm_num)
+    (coprime17 11 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc17_12 : (overModules (order17 0) 12).encard ≤ localBound 17 12 := by
+  rw [overModules_eq_empty (ℓ := 3) (T := 12) commutator17 (by norm_num)
+    (coprime17 3 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc17_13 : (overModules (order17 0) 13).encard ≤ localBound 17 13 := by
+  rw [overModules_eq_empty (ℓ := 13) (T := 13) commutator17 (by norm_num)
+    (coprime17 13 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
 /-- **The local counts at level 17, for `T ≤ 8·17/π²`.** -/
 theorem hloc17 (T : ℕ) (hT : 0 < T)
     (hTM : (T : ℝ) ≤ 8 * (17 : ℕ) / Real.pi ^ 2) :
@@ -182,40 +258,20 @@ theorem hloc17 (T : ℕ) (hT : 0 < T)
           push_cast
           nlinarith
     exact_mod_cast h
-  have hQ : latt (classList17.glue 0 0).b = (order17 0).toAddSubgroup :=
-    classList17.latt_glue_diag 0
-  have empty : ∀ ℓ, ℓ.Prime → ℓ < 17 → ℓ ∣ T → ¬ ℓ ^ 2 ∣ T →
-      (overModules (order17 0) T).encard ≤ localBound 17 T := fun ℓ hp hlt hd hnd ↦ by
-    rw [overModules_eq_empty commutator17 hp (coprime17 ℓ hp hlt) hd hnd, Set.encard_empty]
-    exact zero_le
   interval_cases T
-  · refine (Set.encard_le_encard overModules_one).trans ?_
-    rw [Set.encard_singleton, localBound17_one]
-    rfl
-  · exact empty 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · refine (encard_overModules_sq (ℓ := 2) commutator17 (by norm_num) (coprime17 2 (by norm_num)
-      (by norm_num)) (by norm_num) (by norm_num) (classList17.glue 0 0) hQ (ordB17 0)
-      (toAddSubgroup_order17 0).symm m17 mul_ordB17 residueData17_2).trans ?_
-    rw [localBound17_4]
-    norm_num
-  · exact empty 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 7 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · have h := overModules_cube (ℓ := 2) commutator17 (by norm_num)
-      (coprime17 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num) (classList17.glue 0 0) hQ
-    rw [show (2 : ℕ) ^ 3 = 8 by norm_num] at h
-    rw [h, Set.encard_empty]
-    exact zero_le
-  · refine (encard_overModules_sq (ℓ := 3) commutator17 (by norm_num) (coprime17 3 (by norm_num)
-      (by norm_num)) (by norm_num) (by norm_num) (classList17.glue 0 0) hQ (ordB17 0)
-      (toAddSubgroup_order17 0).symm m17 mul_ordB17 residueData17_3).trans ?_
-    rw [localBound17_9]
-    norm_num
-  · exact empty 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 11 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 13 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  · exact loc17_1
+  · exact loc17_2
+  · exact loc17_3
+  · exact loc17_4
+  · exact loc17_5
+  · exact loc17_6
+  · exact loc17_7
+  · exact loc17_8
+  · exact loc17_9
+  · exact loc17_10
+  · exact loc17_11
+  · exact loc17_12
+  · exact loc17_13
 
 /-- **The listed classes are all the left ideal classes of `O_0`.** -/
 theorem classOf_surjective17 :

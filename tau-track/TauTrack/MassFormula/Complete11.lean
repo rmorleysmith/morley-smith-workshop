@@ -1,4 +1,4 @@
-import TauTrack.MassFormula.LocalCount
+import TauTrack.MassFormula.LocalCountWit
 import TauTrack.MassFormula.Level11
 
 /-!
@@ -115,6 +115,55 @@ theorem localBound11_4 : localBound 11 4 = 3 := by
 theorem localBound11_one : localBound 11 1 = 1 := by
   decide +kernel
 
+theorem hQ11 : latt (classList11.glue 0 0).b = (order11 0).toAddSubgroup :=
+  classList11.latt_glue_diag 0
+
+/-! ### The local counts `#{K ⊇ O_0 : [K : O_0] = T} ≤ σ₁⁽11⁾(√T)`, index by index -/
+
+theorem loc11_1 : (overModules (order11 0) 1).encard ≤ localBound 11 1 := by
+  refine (Set.encard_le_encard overModules_one).trans ?_
+  rw [Set.encard_singleton, localBound11_one]
+  rfl
+
+theorem loc11_2 : (overModules (order11 0) 2).encard ≤ localBound 11 2 := by
+  rw [overModules_eq_empty (ℓ := 2) (T := 2) commutator11 (by norm_num)
+    (coprime11 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc11_3 : (overModules (order11 0) 3).encard ≤ localBound 11 3 := by
+  rw [overModules_eq_empty (ℓ := 3) (T := 3) commutator11 (by norm_num)
+    (coprime11 3 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc11_4 : (overModules (order11 0) 4).encard ≤ localBound 11 4 := by
+  refine (encard_overModules_sq (ℓ := 2) commutator11 (by norm_num) (coprime11 2 (by norm_num)
+    (by norm_num)) (by norm_num) (by norm_num) (classList11.glue 0 0) hQ11 (ordB11 0)
+    (toAddSubgroup_order11 0).symm m11 mul_ordB11 residueData11_2).trans ?_
+  rw [localBound11_4]
+  norm_num
+
+theorem loc11_5 : (overModules (order11 0) 5).encard ≤ localBound 11 5 := by
+  rw [overModules_eq_empty (ℓ := 5) (T := 5) commutator11 (by norm_num)
+    (coprime11 5 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc11_6 : (overModules (order11 0) 6).encard ≤ localBound 11 6 := by
+  rw [overModules_eq_empty (ℓ := 2) (T := 6) commutator11 (by norm_num)
+    (coprime11 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc11_7 : (overModules (order11 0) 7).encard ≤ localBound 11 7 := by
+  rw [overModules_eq_empty (ℓ := 7) (T := 7) commutator11 (by norm_num)
+    (coprime11 7 (by norm_num) (by norm_num)) (by norm_num) (by norm_num), Set.encard_empty]
+  exact zero_le
+
+theorem loc11_8 : (overModules (order11 0) 8).encard ≤ localBound 11 8 := by
+  have h := overModules_cube (ℓ := 2) commutator11 (by norm_num)
+    (coprime11 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num) (classList11.glue 0 0) hQ11
+  rw [show (2 : ℕ) ^ 3 = 8 by norm_num] at h
+  rw [h, Set.encard_empty]
+  exact zero_le
+
 /-- **The local counts at level 11, for `T ≤ 8·11/π²`.** -/
 theorem hloc11 (T : ℕ) (hT : 0 < T)
     (hTM : (T : ℝ) ≤ 8 * (11 : ℕ) / Real.pi ^ 2) :
@@ -129,31 +178,15 @@ theorem hloc11 (T : ℕ) (hT : 0 < T)
           push_cast
           nlinarith
     exact_mod_cast h
-  have hQ : latt (classList11.glue 0 0).b = (order11 0).toAddSubgroup :=
-    classList11.latt_glue_diag 0
-  have empty : ∀ ℓ, ℓ.Prime → ℓ < 11 → ℓ ∣ T → ¬ ℓ ^ 2 ∣ T →
-      (overModules (order11 0) T).encard ≤ localBound 11 T := fun ℓ hp hlt hd hnd ↦ by
-    rw [overModules_eq_empty commutator11 hp (coprime11 ℓ hp hlt) hd hnd, Set.encard_empty]
-    exact zero_le
   interval_cases T
-  · refine (Set.encard_le_encard overModules_one).trans ?_
-    rw [Set.encard_singleton, localBound11_one]
-    rfl
-  · exact empty 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · refine (encard_overModules_sq (ℓ := 2) commutator11 (by norm_num) (coprime11 2 (by norm_num)
-      (by norm_num)) (by norm_num) (by norm_num) (classList11.glue 0 0) hQ (ordB11 0)
-      (toAddSubgroup_order11 0).symm m11 mul_ordB11 residueData11_2).trans ?_
-    rw [localBound11_4]
-    norm_num
-  · exact empty 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · exact empty 7 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · have h := overModules_cube (ℓ := 2) commutator11 (by norm_num)
-      (coprime11 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num) (classList11.glue 0 0) hQ
-    rw [show (2 : ℕ) ^ 3 = 8 by norm_num] at h
-    rw [h, Set.encard_empty]
-    exact zero_le
+  · exact loc11_1
+  · exact loc11_2
+  · exact loc11_3
+  · exact loc11_4
+  · exact loc11_5
+  · exact loc11_6
+  · exact loc11_7
+  · exact loc11_8
 
 /-- **The listed classes are all the left ideal classes of `O_0`.** -/
 theorem classOf_surjective11 :
