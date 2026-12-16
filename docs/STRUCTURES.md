@@ -10176,3 +10176,21 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     the rational torsion.
   - Statement 3 in Lean at one pair with `Ш_an = 9`, for example (11, −67). This needs strong BSD for the twist,
     which is of rank 0 with `Ш[3]` nontrivial.
+
+### 1.319 Partition congruences as inertness in `ℤ[ρ]` and `ℤ[i]` (16 Dec 2026)
+
+- **Status.** Numerical, with 21 exact checks (`docs/VOLUMES-PACKAGE.md` §9,
+  `scripts/numerics/volumes/partition_lattice_check.py`). The mathematics is classical: Jacobi, Ramanujan
+  (1919, 1921), Winquist (1969), Macdonald (1972), Serre (1985) and Ahlgren–Boylan (2003).
+- **Statement.**
+  - `Δ^{(ℓ²−1)/24} ≡ η(z)^{ℓ−1}η(ℓz)^{ℓ−1} (mod ℓ)`.
+  - For `ℓ` = 5, 7 and 11, `η^{ℓ−1}` is the theta series of `ℤ[√−3]`, `ℤ[i]` and `ℤ[i]`, weighted by harmonic
+    polynomials of degrees 1, 2 and 4 (36a1, `ψ²` of `E_i`, and Winquist/`B₂`).
+  - `ℓ` is inert in each case. So `p(ℓn + β) ≡ 0 (mod ℓ)` is the divisibility of a lattice vector of norm `≡ 0`
+    by `ℓ`.
+- **Interactions.**
+  - This is a second mechanism, beside the Eisenstein congruences of 1.318. The two overlap at 5 and 7, the
+    exceptional primes of `Δ`. At 11 only the lattice mechanism applies, through `Δ ≡ f_{11a1} (mod 11)`.
+  - `η(4z)⁶` is the cusp part of `L(H²(E_i×E_i))`, the central object.
+- **Open.** The three congruences for all `n` in Lean. The route is the identities of item 2 (Jacobi is in S54;
+  `η(4z)⁶` as a lattice sum is in S62), followed by inertness.

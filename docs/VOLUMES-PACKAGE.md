@@ -386,3 +386,49 @@ The checks below show that our own numbers sit exactly on it.
   - the torsion is the congruence between the two halves.
 - So the arithmetic of lattices with divisor-sum representations is the frame, and BSD is a statement about the
   deviation from it. The deviation is controlled by the frame only modulo the numerators of Bernoulli numbers.
+
+## 9. Ramanujan's partition congruences from binary lattices (added 16 Dec 2026)
+
+Ramanujan's congruences `p(5n + 4) ≡ 0 (mod 5)`, `p(7n + 5) ≡ 0 (mod 7)` and `p(11n + 6) ≡ 0 (mod 11)` (Ramanujan
+1919, and 1921 posthumously for 11) are of a different kind from `τ ≡ σ₁₁ (mod 691)` (§8). They are not congruences
+between a cusp form and an Eisenstein series of the same weight. They come from theta series of the two lattices
+`ℤ[ρ]` and `ℤ[i]`, and from the prime being inert in them. All of the following is classical: Jacobi's triple
+product, Winquist (1969), Macdonald (1972) and Serre (1985) on lacunary powers of `η`. The checks are in
+`scripts/numerics/volumes/partition_lattice_check.py` (21 exact checks).
+
+1. **Reduction to `η^{ℓ−1}`.** Write `δ = (ℓ² − 1)/24`, which is 1, 2 and 5 for `ℓ` = 5, 7 and 11. Since
+   `(1 − qⁿ)^ℓ ≡ 1 − q^{ℓn} (mod ℓ)`, the power `Δ^δ = q^δ∏(1 − qⁿ)^{ℓ²−1}` is congruent mod `ℓ` to two things:
+   - `q^δ∏(1 − q^{ℓ²n})·Σ p(m)q^m`;
+   - `η(z)^{ℓ−1}η(ℓz)^{ℓ−1}`.
+
+   So the partition congruence at `ℓ` says that the coefficients of `η^{ℓ−1}` on one residue class mod `ℓ`
+   vanish mod `ℓ`.
+2. **`η^{ℓ−1}` is a binary theta series with a harmonic polynomial.** Each identity below is checked to `q^7000`.
+
+   | `ℓ` | Series | Lattice | Harmonic | Newform |
+   |---|---|---|---|---|
+   | 5 | `η(6z)⁴ = Σ_{a≡1 (3), a≢b (2)} a·q^{a²+3b²}` | `ℤ[√−3] ⊂ ℤ[ρ]` | degree 1 | 36a1, `y² = x³ + 1` |
+   | 7 | `η(4z)⁶ = ½Σ_{a odd, b even} (a² − b²)q^{a²+b²}` | `ℤ[i]` | degree 2 | `ψ²` of `E_i`, the cusp part of `L(H²(E_i×E_i))` |
+   | 11 | `η(12z)¹⁰ = −⅙Σ_{a≡1 (6), b≡2 (6)} ab(a² − b²)q^{a²+b²}` | `ℤ[i]` | degree 4 | Winquist; Macdonald for `B₂` |
+
+   The degree-4 polynomial `ab(a² − b²)` is the product of the positive roots of `B₂`, and `dim B₂ = 10`. In
+   Macdonald's identities `η^{dim 𝔤}` is a theta series of the root lattice of `𝔤` weighted by Weyl's dimension
+   polynomial; rank 2 gives the binary cases.
+3. **Inertness.** The prime 5 is inert in `ℚ(√−3)`, and 7 and 11 are inert in `ℚ(i)`. A lattice vector whose norm is
+   divisible by `ℓ` is then divisible by `ℓ`, so the harmonic polynomial is divisible by `ℓ^{deg}`. The coefficient
+   is exactly 0 when `ℓ ∥ n` and 0 mod `ℓ^{deg}` when `ℓ² ∣ n`. This is the whole proof once item 2 is known.
+4. **Why exactly 5, 7 and 11.** The prime `ℓ` needs `η^{ℓ−1}` to be a binary theta series. By Serre's theorem the
+   even powers `η^r` of that kind are `r ∈ {2, 4, 6, 8, 10, 14, 26}`, and `ℓ − 1 = r` with `ℓ ≥ 5` prime leaves
+   `ℓ ∈ {5, 7, 11}`. At 13 the congruence fails at once: `p(6) = 11`. Ahlgren and Boylan (2003) proved that no
+   other prime has a congruence `p(ℓn + β) ≡ 0 (mod ℓ)`.
+5. **The divisor-sum route exists only at 5 and 7.**
+   - `τ(n) ≡ nσ₁(n) (mod 5)`, `τ(n) ≡ nσ₃(n) (mod 7)` and `Δ² ≡ θ(E₄Δ − E₄/2) (mod 7)` put `Δ` and `Δ²` in the
+     image of `θ = q d/dq`, which `U_ℓ` kills mod `ℓ`.
+   - These are Eisenstein congruences at the exceptional primes of `Δ` (Swinnerton-Dyer: 2, 3, 5, 7, 23 and 691).
+   - At 11 there is none: `τ(p) ≡ p^a + p^{11−a} (mod 11)` fails for every `a`. Instead `Δ ≡ η(z)²η(11z)² (mod 11)`,
+     the newform of 11a1.
+
+Our objects in this picture:
+- The mod-7 congruence lives on `η(4z)⁶ = ½Σα²q^{Nα}`, the form of the central object (`trace_H2_eq_eta`, S62).
+- The mod-5 congruence lives on 36a1, the sextic twist family of `E_ρ`.
+- The mod-11 congruence passes through `Δ ≡ f_{11a1}`, our first level.
