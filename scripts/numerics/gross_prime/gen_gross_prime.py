@@ -35,7 +35,12 @@ NEWFORM = {
     67: ("TauTrack.Level67", "cusp67", "newform67", "coe_newform67", "newform67_χ"),
     73: ("TauTrack.Level73", "cusp73", "newform73", "coe_newform73", "newform73_χ"),
     109: ("TauTrack.Level109", "cusp109", "newform109", "coe_newform109", "newform109_χ"),
+    89: ("TauTrack.Level89", "cusp89", "newform89", "coe_newform89", "newform89_χ"),
+    113: ("TauTrack.Level113", "cusp113", "newform113", "coe_newform113", "newform113_χ"),
 }
+# Levels whose Eigen file does not identify the Brandt form with the corpus newform: the Gross
+# module proves `form_eq` and Eichler's identity itself, importing the newform's file.
+NEWFORM_IMPORT = {89: "TauTrack.Level89.Newform89", 113: "TauTrack.Level113.Newform113"}
 
 
 def say(*a):
@@ -75,7 +80,8 @@ def load(p, c=0):
     m = re.search(rf"theorem kerCert{p}_{c} : LineCert kerN{p}_{c} kerC{p}_{c} (\d+) psi{p}_{c} (\d+)", src)
     d, a0 = int(m.group(1)), int(m.group(2))
     lam = [int(x) for x in re.search(rf"def lamList{p}_{c} : List ℤ := \[(.*?)\]", src).group(1).split(",")]
-    return dict(p=p, c=c, h=h, w=w, S=S, G=G, A=A, sh=sh, psi=psi, ells=ells, aps=aps, d=d, a0=a0, lam=lam)
+    has_eq = re.search(rf"theorem form{p}_{c}_eq\b", src) is not None
+    return dict(has_eq=has_eq, p=p, c=c, h=h, w=w, S=S, G=G, A=A, sh=sh, psi=psi, ells=ells, aps=aps, d=d, a0=a0, lam=lam)
 
 
 def box_counts(G, A, p, M):
@@ -265,6 +271,32 @@ end TauTrack.GrossPrime.Q{p}
 
 def gross_module(Lv, ell):
     p, h, c = Lv["p"], Lv["h"], Lv["c"]
+    St = sturmN(p)
+    eq_block = ""
+    if not Lv["has_eq"]:
+        an = NEWFORM[p][1].replace("cusp", "an")
+        eq_block = f"""
+theorem lamList{p}_{c}_corpus : ∀ m ≤ {St - 1}, {an}.getD m 0 = lamList{p}_{c}.getD m 0 := by
+  decide
+
+/-- **Eichler's identity at level {p}**: the Brandt form `form{p}_{c}` is the corpus newform
+`{NEWFORM[p][1]}` (Sturm's bound {St}). -/
+theorem form{p}_{c}_eq : form{p}_{c} = {NEWFORM[p][1]} :=
+  thetaData{p}.eigenForm_eq_of_coeff (by norm_num) psi{p}_{c}_ne sum_psi{p}_{c} heig{p}_{c} hline{p}_{c}
+    hcomm{p}_{c} _ fun m hm ↦ by
+      have hm' : m ≤ {St - 1} := by simp only [sturmN] at hm; omega
+      rw [qExpansion_{NEWFORM[p][1]}_coeff_eq m (by omega),
+        show thetaData{p}.lam psi{p}_{c} {Lv['a0']} m = lam{p}_{c} m from rfl, lam{p}_{c}_eq m hm',
+        ← lamList{p}_{c}_corpus m hm']
+      norm_cast
+
+/-- **Eichler's theta identity**: `Σ_j (φ_j/2w_j) θ_{{L_ij}} = φ_i f` on `ℍ`, every row `i`. -/
+theorem eichler{p}_{c} (i : Fin {h}) (τ : ℍ) :
+    ∑ j, ((phi{p}_{c} j : ℂ) / (2 * w{p} j)) * (latAll{p} i j).thetaForm τ =
+      (phi{p}_{c} i : ℂ) * {NEWFORM[p][1]} τ := by
+  rw [← form{p}_{c}_eq]
+  exact theta_form{p}_{c} i τ
+"""
     ns, cusp, nf, coe, chi = NEWFORM[p]
     psi, w = Lv["psi"], Lv["w"]
     pp = sum(w[i] * psi[i] ** 2 for i in range(h))
@@ -291,7 +323,7 @@ Classical links (recalled): B. Gross, *Heights and the special values of L-serie
 Prop. 6.4 and Prop. 11.2; M. Eichler (1955); B. Gross and D. Zagier (1986); J.-L. Waldspurger (1981);
 A. Pizer (1980). No novelty is claimed.
 """, [f"TauTrack.GrossPrime.Q{p}Hecke", "TauTrack.GrossPrime.Formula",
-      f"TauTrack.TernarySplit.Q{p}Eigen"])]
+      f"TauTrack.TernarySplit.Q{p}Eigen"] + ([NEWFORM_IMPORT[p]] if p in NEWFORM_IMPORT else []))]
     F.append(f"""
 open Complex ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
 open HeckeRing.GL2
@@ -304,6 +336,7 @@ open TauTrack.GrossZagier.RankinSelbergOne TauTrack.GrossZagier.GrossTraceLocal
 open TauTrack.S75.TwistFricke (chiD)
 open {ns}
 
+{eq_block}
 /-- `e_i(D) = #{{y : yᵀ S_i y = |D|}}`, the embeddings of `O_D` into `O_i`, on Gross's lattice. -/
 noncomputable def emb{p} (D : ℤ) (i : Fin {h}) : ℕ := (ternSet (S{p} i) (-D)).ncard
 
