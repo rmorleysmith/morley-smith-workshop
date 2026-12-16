@@ -432,3 +432,72 @@ Our objects in this picture:
 - The mod-7 congruence lives on `η(4z)⁶ = ½Σα²q^{Nα}`, the form of the central object (`trace_H2_eq_eta`, S62).
 - The mod-5 congruence lives on 36a1, the sextic twist family of `E_ρ`.
 - The mod-11 congruence passes through `Δ ≡ f_{11a1}`, our first level.
+
+## 10. Matrices, sums of squares and colored partitions: one picture (added 16 Dec 2026)
+
+The owner asked for more checks on how §8 and §9 extend: partitions on one side, representations as sums of squares
+on the other. He also asked whether the BSD tests are matrix multiplication. Everything below is classical
+(Eichler, Jacobi, Liouville, Glaisher, Ramanujan, Siegel, Kiming–Olsson, Boylan). The checks show where our objects
+sit in it.
+
+**1. The Hecke algebra is matrix multiplication** (`brandt_matrix_hecke_check.py`; exact, at all 13 generated levels).
+- The Brandt matrices are `B(m)_{ij} = #{x ∈ I_i⁻¹I_j : nrd(x) = m}/#O_j^×`. Here they are recomputed by PARI's
+  `qfrep` from the Gram matrices in `TernarySplit/Q{p}Theta*.lean`, to `m = 120`.
+- They satisfy the Hecke relations as matrix products: `B(m)B(n) = Σ_{d∣(m,n), p∤d} d·B(mn/d²)`. That is 363
+  relations at each level.
+- Their row sums are `σ(m)` with the `p`-part removed (the Eisenstein eigenvalue), and `w_jB_{ij} = w_iB_{ji}`.
+- `charpoly B(ℓ) = (x − ℓ − 1)·charpoly(T_ℓ on S₂(Γ₀(p)))` for every prime `ℓ < 30`.
+- In Lean the eigenlines are matrix–vector statements, `bQ ℓ *ᵥ ψ = a_ℓ • ψ` (`TernarySplit/Q{p}Eigen`), with
+  `LineCert` kernel certificates. The regulator is a determinant of a height matrix, and 2-descent is linear
+  algebra over `𝔽₂`.
+- The divisor sums are the eigenvalues of these matrices on one vector. Everything about `E` is in their other
+  eigenvectors.
+
+**2. Sums of `k` squares: `θ^k` = divisor-sum part + cusp part** (`sums_of_squares_split.gp`; asserted for
+`k = 2, 4, …, 32`).
+- For `k ≤ 8` there is no cusp part. These are Jacobi's formulas, pure divisor sums.
+- From `k = 10` on there is a cusp part. The two parts are congruent modulo the denominator of the divisor-sum part,
+  and that denominator is exactly the numerator of the Eisenstein constant term:
+  - for `w = k/2` even, the numerator of `(2^w − 1)B_w/w`: 17, 31, **691**, 43·127 and 257·**3617** at
+    `k = 16, 20, 24, 28, 32` (1 at `k = 12`);
+  - for `w` odd, the Euler number `|E_{w−1}|`, which is `2L(1 − w, χ₋₄)` up to sign: 5, 61, 1385, 50521,
+    2702765 and 199360981 at `k = 10, 14, …, 30`.
+- `k = 24` is Ramanujan's formula for `r₂₄` with its 691, the same prime as `τ ≡ σ₁₁`.
+- The first two cusp parts are our objects:
+  - `k = 10`: the cusp part is `(8/5)Σ_{α∈ℤ[i]} α⁴q^{Nα}` (Liouville), the Hecke character `α⁴` of `ℤ[i]`.
+  - `k = 12`: the cusp part is `16η(2z)¹²`, the weight-6 newform of level 4.
+
+**3. Colored partitions: every congruence `p_r(ℓn + β) ≡ 0 (mod ℓ)` for `ℓ ≤ 61`** (`colored_partition_search.py`,
+`nonordinary_check.gp`).
+- Here `Σp_r(n)qⁿ = ∏(1 − qⁿ)^{−r}`. Modulo `ℓ`, the congruence for `p_r` is the vanishing of the coefficients
+  of `η^s`, `s ≡ −r (mod ℓ)`, on one residue class. So the search covers all `r` at once.
+- **It finds 540 congruences** (`n ≤ 4000`). 537 are predicted by the lattice rule, and no prediction fails:
+  - `s = 1` (Euler) and `s = 3` (Jacobi): theta series of the rank-one lattice `ℤ`, on non-residue classes;
+  - `s = 4, 8, 14`: theta series of `ℤ[ρ]` (`η⁸` is Macdonald's identity for `A₂`, `η¹⁴` for `G₂`), at
+    `ℓ ≡ 2 (mod 3)`;
+  - `s = 6, 10`: theta series of `ℤ[i]`, at `ℓ ≡ 3 (mod 4)`;
+  - `s = 26`: at `ℓ ≡ 11 (mod 12)`, inert in both fields.
+- On the binary classes the coefficients are exactly 0 at `ℓ ∥ n` (47 pairs `(ℓ, s)` checked).
+- **The three leftovers** are where `η^s` has no CM but is non-ordinary at `ℓ`:
+  - `η(2z)¹²` at 19: `a(19) = 836 = 44·19`, so `p₇(19n + 9) ≡ 0 (mod 19)`;
+  - `η(4z)¹⁸` at 23: `1242 = 54·23`;
+  - `η(12z)²²` at 61.
+- **The rule behind all of them.** The class `24β + s ≡ 0 (mod ℓ)` is a congruence exactly when `T_ℓ η^s ≡ 0
+  (mod ℓ)`, that is, when `η^s` is non-ordinary at `ℓ` (`U_ℓ ≡ T_ℓ` mod `ℓ` in weight ≥ 2).
+  - At the CM cases `T_ℓ η^s = 0` exactly. The CM form is supersingular at the inert prime.
+  - At the three sporadic cases `T_ℓ η^s` vanishes only mod `ℓ`. `charpoly T_ℓ` has `x^m` mod `ℓ`, and the form
+    lies in that part.
+- Ramanujan's congruence mod 5 is thus the supersingular reduction of `y² = x³ + 1` (36a1) at 5, the same notion as
+  the supersingular points that make up our Brandt modules.
+
+**4. The two sides meet at the same forms.**
+- `η(2z)¹²` is both the cusp part of `r₁₂` and the form behind the sporadic congruence at 19.
+- The Hecke character `α⁴` of `ℤ[i]` is the cusp part of `r₁₀`. Its theta series with a congruence condition mod 6,
+  `η(12z)¹⁰ = −⅙Σ ab(a² − b²)q^{a²+b²}`, gives Ramanujan's congruence mod 11.
+
+So there are three pieces of the picture:
+- The divisor-sum (Eisenstein) part is the average over a genus. It is the eigenvalue of the Hecke matrices on the
+  constant vector, and it is congruent to the cusp part modulo Bernoulli and Euler numerators: 691 for `r₂₄` and
+  `τ`, torsion for `E`.
+- The partition congruences sit on the other eigenvalues: they hold exactly where `T_ℓ` is 0 mod `ℓ`.
+- The lattices `ℤ[ρ]` and `ℤ[i]` supply the forms whose `T_ℓ` vanishes at a whole half of the primes.

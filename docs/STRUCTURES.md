@@ -10194,3 +10194,27 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `η(4z)⁶` is the cusp part of `L(H²(E_i×E_i))`, the central object.
 - **Open.** The three congruences for all `n` in Lean. The route is the identities of item 2 (Jacobi is in S54;
   `η(4z)⁶` as a lattice sum is in S62), followed by inertness.
+
+### 1.320 One picture: Hecke matrices, sums of squares, colored partitions (16 Dec 2026)
+
+- **Status.** Numerical, mostly asserted (`docs/VOLUMES-PACKAGE.md` §10; scripts in `scripts/numerics/volumes/`:
+  `brandt_matrix_hecke_check.py`, `sums_of_squares_split.gp`, `colored_partition_search.py` and
+  `nonordinary_check.gp`). Classical throughout.
+- **Statement.**
+  1. The Brandt matrices recomputed from our Gram matrices satisfy the Hecke relations as matrix products at all 13
+     levels. Their constant-vector eigenvalue is `σ`, and `charpoly B(ℓ) = (x − ℓ − 1)·charpoly T_ℓ`.
+  2. `θ_{ℤ^k}` is a divisor-sum part plus a cusp part, congruent modulo `num((2^w − 1)B_w/w)` (`w = k/2` even)
+     or modulo the Euler number `E_{w−1}` (`w` odd), for `k ≤ 32`. The cusp part is `(8/5)Σα⁴q^{Nα}` at
+     `k = 10` and `16η(2z)¹²` at `k = 12`.
+  3. All 540 colored-partition congruences mod primes `ℓ ≤ 61` are `T_ℓη^s ≡ 0 (mod ℓ)`. That is exact
+     (CM by `ℤ[ρ]` or `ℤ[i]`, inert `ℓ`) in 537 cases, and only mod `ℓ` (non-ordinary, no CM) in three:
+     `η(2z)¹²` at 19, `η(4z)¹⁸` at 23 and `η(12z)²²` at 61.
+- **Interactions.**
+  - This joins 1.318 (Eisenstein half, torsion as the congruence) and 1.319 (inert primes). The partition
+    congruence mod 5 is the supersingular reduction of 36a1 at 5.
+  - `η(2z)¹²` and `α⁴` on `ℤ[i]` appear on both the sums-of-squares and the partition side.
+- **Open.**
+  - Item 3 for all `ℓ`: the CM part is a theorem. The sporadic part is the question of which non-CM `η^s` are
+    non-ordinary at `ℓ`.
+  - In Lean: item 1 at one level for all `m` (the Brandt system modules already prove commutation, see
+    `Q{p}SystemComm*`), and items 2 and 3 at one `k` and one `ℓ`.
