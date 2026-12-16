@@ -10104,7 +10104,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     ideals of norm `m` already number `σ(m)`. The local count shows that no more exist. This is the
     shells-and-classes pattern of `Hub/LiouvilleTwelve.lean`, applied to ideals.
 - **Open.**
-  - Levels above 316, where index `2⁸` first falls below the Minkowski bound.
+  - New levels need only their generated class list with its row-sum identity; the local count no longer limits
+    the level.
   - Siegel–Weil and the Tamagawa number beyond the identity of constant terms.
 - **Credits.** Eichler (1938, 1955, 1958), Deuring (1950), Pizer (1980), Gross (1987, §1), Voight, *Quaternion
   Algebras*, chapters 17, 25, 41 and 42; Minkowski.
