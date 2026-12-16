@@ -10147,10 +10147,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     between the vanishing of `L(f ⊗ χ_D, 1)` and the vanishing of the theta lift to the ternary forms.
   - The same chain applies to the other seven vanishing pairs of 1.315.
 - **Open.**
-  - Transport `Ш[2] = 0` from the descent model to `ETQ`. This needs a lemma that Ш is invariant under a change of
-    variables.
-  - A generator for the seven other pairs: (11, −47), (11, −103), (19, −83), (67, −83), (67, −131), (109, −59) and
-    (109, −67).
+  - ~~Transport `Ш[2] = 0` from the descent model to `ETQ`~~: done, `sha_torsionBy_two_ETQ` via `S56/ShaTransfer` (1.322).
+  - ~~A generator for the seven other pairs~~: done, all seven (1.322).
   - Rank three, 5077a1, needs `L′ = 0` (`docs/RANK-TWO.md`, B1).
 - **Credits.** Gross (1987); Birch and Swinnerton-Dyer; Buhler–Gross–Zagier (1985) for the derivative series;
   Cassels and Cremona for the descent. The corpus templates are `S51/Rank389*`, `BSDLadder/Rank389Mellin`,
@@ -10241,3 +10239,53 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - A rule for 2411. None is expected: the image of `ρ̄_{Δ,2411}` contains `SL₂(𝔽₂₄₁₁)`, and the count fits the
     `1/ℓ` heuristic.
   - The multiplicity 2 at the centre of the palindrome (`ℓ ≡ 1 mod 4`): is it always 2?
+
+### 1.322 Weak BSD and `Ш[2] = 0` for all eight rank-two twists of 1.315, from one rule (16 Dec 2026)
+
+- **Status.** In Lean: `tau-track/TauTrack/RankTwoTwist/`, now 109 modules and about 30,500 lines, with exact
+  scripts in `scripts/numerics/rank_two_twist/`.
+  - The reviewer rebuilt all 109 modules from scratch, one capped build per module (12 GB cap).
+  - The 24 headline theorems all depend on `[propext, Classical.choice, Quot.sound]` only.
+  - The branch has no `sorry`, `axiom` or `native_decide`. The finite grid and table checks use `decide +kernel`.
+  - The scripts `pair_data.py`, `level_numbers.py`, `descent_pairs.py`, `descent_data.py` and `certificate.py`
+    pass. Independently, PARI confirms each curve's conductor, the twist identity `a_ℓ(E) = χ_D(ℓ)a_ℓ(E₀)` for
+    `ℓ < 300`, `ellrank = [2, 2]`, analytic rank 2, trivial torsion and the regulator.
+- **The rule.** `Rule.weakBSD_of_grossTwistCertificate` proves weak BSD once for any `GrossTwistCertificate`. The
+  fields of a certificate are:
+  - a newform `f` of prime level `N` with Fricke sign `+1`;
+  - a fundamental `D` prime to `N` with `χ_D(−N) = 1`;
+  - Gross's two outputs, `L(f, 1) ≠ 0` and `L(f, 1)·L(f ⊗ χ_D, 1) = 0`;
+  - a curve `E` with `a_n(E) = χ_D(n)a_n(f)`;
+  - the series certificate `Σ a_m K(mx) > 0` for `L″`;
+  - `rank E(ℚ) = 2`.
+
+  Birch's lemma for `f ⊗ χ_D` (`twistChiD_fricke`) gives the sign. `TwistRule.lean` proves `a_n(E^D) = χ_D(n)a_n(E₀)`
+  for every `D = −q` with `q ≡ 3 (mod 4)` prime, given only local reduction data.
+- **The eight curves.** Each has root number `+1`, trivial torsion and `c_q = 4`. Each gets `weakBSD_EQ` with no
+  hypotheses, `Ш(E/ℚ)[2] = 0` on the curve itself (`sha_torsionBy_two_EQ`, carried from the descent model by
+  `S56/ShaTransfer`), and `#Sel₂ = 4` on the descent model.
+
+  | `(N, D)` | conductor | generators |
+  |---|---|---|
+  | (19, −23) | 10051 | (15, 264), (61, 264) |
+  | (11, −47) | 24299 | (63, 1104), (110, 1104) |
+  | (11, −103) | 116699 | (343, 5304), (3742, 228093) |
+  | (19, −83) | 130891 | (−194, 3444), (469/4, 6885/8) |
+  | (109, −59) | 379429 | (−44, 1762), (1726, 70497) |
+  | (67, −83) | 461563 | (304, 3444), (−28, −3445) |
+  | (109, −67) | 489301 | (218, 2135), (1024/9, 695/27) |
+  | (67, −131) | 1149787 | (−306, 8580), (741/4, 17157/8) |
+
+  The levels 11, 67 and 109 needed their own Gross data (`L11`, `L67`, `L109`, with `Tables/` extended to
+  `M = 420` and `1050`). Each pair's 2-descent runs over the cubic field of its curve, unramified outside
+  `{2, N, q}`.
+- **Links to classical results.**
+  - The vanishing `L(f ⊗ χ_D, 1) = 0` is Gross's formula at a vanishing quaternion sum (Gross 1987).
+  - The derivative series is that of Buhler–Gross–Zagier (1985).
+  - The descents are Cassels–Cremona.
+  - Classically these curves would get analytic rank exactly 2 from Kolyvagin's contrapositive or from modular
+    symbols. The rule replaces both by a quaternion sum, which is our Brandt matrix arithmetic (1.320).
+- **Open.**
+  - Strong BSD for the eight. Each has `#Ш_an = 1` to 38 digits (`docs/RANK-TWO.md` §2.1). This needs the
+    regulator of the two generators against `L″(1)/2`, with a saturation proof at every prime up to the index bound.
+  - Rank three (5077a1, B1).
