@@ -117,11 +117,12 @@ def checkPS (P : ℕ) (zl zh R : ℕ) (vs : List ℤ) (n : ℕ) (B : Box) (b : B
   decide (B.lo b s ≤ hornerDn P s b zl vs 1 n) && decide (hornerUp P s b zh vs 1 n + R ≤ B.hi b s)
 
 /-- **The check at the grid point `j`.** `wl, wh` enclose `e^{−x/D}`, `A` bounds the coefficients,
-`inv ≥ 1/(1 − z)`, `n` is the number of exact terms, `vs` the coefficients `a₁, a₂, …`. -/
+`inv ≥ 1/(1 − z)`, `n` is the number of exact terms, `vs` the coefficients `a₁, a₂, …`; the
+geometric remainder is added only when `n < M`. -/
 def checkPoint (P D M : ℕ) (wl wh A inv : ℕ) (vs : List ℤ) (n : ℕ) (B : Box) (j : ℕ) : Bool :=
   let zl := powDn P wl 64 (gexp D j)
   let zh := powUp P wh 64 (gexp D j)
-  let R := mulUp P (mulUp P (A * 2 ^ P) (powUp P zh 64 (n + 1))) inv
+  let R := if n = M then 0 else mulUp P (mulUp P (A * 2 ^ P) (powUp P zh 64 (n + 1))) inv
   decide (n ≤ M) && decide (zh < 2 ^ P) && decide (2 ^ (2 * P) ≤ (2 ^ P - zh) * inv) &&
     checkPS P zl zh R vs n B true 1 && checkPS P zl zh R vs n B true 2 &&
     checkPS P zl zh R vs n B true 3 && checkPS P zl zh R vs n B false 1 &&
@@ -172,8 +173,8 @@ theorem box_sound {P D M wl wh A inv : ℕ} {vs : List ℤ} {n : ℕ} {B : Box} 
     have := rpart_nonneg b (c m)
     simp only [hf]
     positivity
-  have hpick : checkPS P zl zh (mulUp P (mulUp P (A * 2 ^ P) (powUp P zh 64 (n + 1))) inv) vs n
-      B b s = true := by
+  have hpick : checkPS P zl zh (if n = M then 0 else
+      mulUp P (mulUp P (A * 2 ^ P) (powUp P zh 64 (n + 1))) inv) vs n B b s = true := by
     rcases hs with rfl | rfl | rfl <;> cases b <;> assumption
   simp only [checkPS, Bool.and_eq_true, decide_eq_true_eq] at hpick
   obtain ⟨hlo, hhi⟩ := hpick
@@ -186,15 +187,25 @@ theorem box_sound {P D M wl wh A inv : ℕ} {vs : List ℤ} {n : ℕ} {B : Box} 
   · -- from above: the first `n` terms and the geometric rest
     refine le_trans ?_ (val_le_val hhi)
     rw [val_add, hH]
+    have hup : ∑ m ∈ Icc 1 n, f m * z ^ m ≤ val P (hornerUp P s b zh vs 1 n) := by
+      rw [hfirst]
+      exact le_val_hornerUp P s b hz0 hzh' c vs 1 n le_rfl hn hvs'
+    by_cases hnm : n = M
+    · have hR : (if n = M then 0 else
+          mulUp P (mulUp P (A * 2 ^ P) (powUp P zh 64 (n + 1))) inv) = 0 := by simp [hnm]
+      rw [hR, ← hnm]
+      simp only [val, Nat.cast_zero, zero_div, add_zero]
+      exact hup
+    have hR : (if n = M then 0 else mulUp P (mulUp P (A * 2 ^ P) (powUp P zh 64 (n + 1))) inv) =
+        mulUp P (mulUp P (A * 2 ^ P) (powUp P zh 64 (n + 1))) inv := by simp [hnm]
+    rw [hR]
     have hA0 : (0 : ℝ) ≤ A := Nat.cast_nonneg A
     refine (sum_Icc_le_add_geom f hz0 hz1 hA0 hnM fun m hm ↦ ⟨hfnn m, ?_⟩).trans
-      (add_le_add ?_ ?_)
+      (add_le_add hup ?_)
     · have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast (mem_Icc.1 hm).1
       calc f m ≤ rpart b (c m) := div_le_self (rpart_nonneg _ _) (one_le_pow₀ hm1)
         _ ≤ |c m| := rpart_le_abs _ _
         _ ≤ A := hA m hm
-    · rw [hfirst]
-      exact le_val_hornerUp P s b hz0 hzh' c vs 1 n le_rfl hn hvs'
     · -- the rest
       have hzp : z ^ (n + 1) ≤ val P (powUp P zh 64 (n + 1)) :=
         (pow_le_pow_left₀ hz0 hzh' _).trans (le_val_powUp P zh hzh1.le 64 _)
