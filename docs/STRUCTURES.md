@@ -10688,3 +10688,30 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Torsion precision in general (Mazur's Eisenstein ideal).
   - Larger `M`, and `p | m`.
 - **Interactions.** 1.327 (numerical there, Lean here); 1.331 (the mass); 1.318; CORNERS-KEY-FACTS K6–K10.
+
+### 1.335 Eichler's optimal-embedding identity at 13 levels; `#Ш(11a1 ⊗ χ₋₆₇) = 9` as the square of the hexagonal corner's symmetry; the rank ladder (16 Dec 2026)
+
+- **Status.**
+  - `[script]` `scripts/numerics/corners/embeddings/optimal_embeddings.py`: 651 pairs `(p, d)`, 13 levels,
+    `−103 ≤ d ≤ −3`.
+  - `[Lean]` the two Gross formulas cited below.
+  - Gemini task T022 turns the identity into a theorem.
+  - The rank picture is in `docs/RANK-LADDER.md`.
+- **Statement.**
+  1. **Eichler's identity.** At each level, `Σ_i #Emb(O_d, O_i)/|O_i^×| = (1 − (d/p))·h(d)/|O_d^×|`, and
+     equivalently `Σ_i m_i(d) = (1 − (d/p))·h(d)` for the orbits under the units. Every count is zero when `p`
+     splits. This is the input that the general trace formula (1.334) and Gross's Prop. 6.4 for every `D` both need.
+  2. **The hexagonal corner at 11.**
+     - Gross's point of `D = −3` and of `D = −67` is `2e_c` in orbits, on the class `c` with `w_c = 3`.
+     - In embeddings it is `2e_c` and `6e_c`, since `|O_D^×|/2 = 3` and `1`.
+     - The corpus has Gross's formula at both, with amplitudes `−2` and `−6` (`gross_formula_11_neg_three`,
+       `gross_formula_11_m67`).
+     - `#Ш(11a1 ⊗ χ₋₃) = 1` and `#Ш(11a1 ⊗ χ₋₆₇) = 9` (PARI, analytic), with `∏c = 1` and trivial torsion.
+     - So `9 = w_c²`: the order of `Ш` is the square of the corner symmetry that the CM points of discriminant `−67`
+       do not share.
+  3. **The rank ladder** (`docs/RANK-LADDER.md` §1–§2). The rule `ord = π_D + 2·[t_D = 0]` of 1.323 has rungs 0–3,
+     with Lean status recorded there. Additive rungs `π + 2k`, detected at Kolyvagin depth `k`, are a reading, to be
+     checked.
+- **Interactions.** 1.315, 1.322, 1.323, 1.325, 1.332, 1.333, 1.334; CORNERS-KEY-FACTS K15 and K17.
+- **Links to classical results.** Eichler (1955); Gross (1987) §1 and Prop. 6.4; Waldspurger (1981); Cassels (`#Ш`
+  is a square when finite).

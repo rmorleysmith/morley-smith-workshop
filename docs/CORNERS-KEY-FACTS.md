@@ -170,6 +170,25 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   content lies in the instances.
 - Status: `[Lean]` `GrossZagier/SiegelMetaplecticBSD`; `[reading]` the bridge is Waldspurger's theorem.
 
+**K17. `Ш` is a squared amplitude, and corners carry their symmetry into it.**
+- Through Gross's formula, `#Ш(E^D)·∏c/#tors²` is, for inert `D`, a fixed multiple of `t_D²/√|D|·Ω(E^D)^{−1}`.
+- At 11, `D = −3` and `D = −67` both land on the hexagonal class. The amplitudes are `−2` and `−6`, and the orders of
+  `Ш` are `1` and `9 = w_c²` (1.335).
+- Status: `[Lean]` both Gross formulas; `[script]` the embeddings and `Ш`; general form: lane `lane/amplitude-sha`.
+
+**K18. The rank ladder.**
+- `ord L(f ⊗ χ_D, 1) = π_D + 2·[t_D = 0]`, where the parity bit `π_D` is the mirror read at the twist, and the
+  amplitude is a lattice sum (inert) or a Heegner point (split).
+- Status: `[Lean]` rungs 0–2; `[Lean, named hypothesis]` rung 3; `[reading]` rungs beyond 3 by depth
+  (`docs/RANK-LADDER.md`).
+
+**K19. Convex hulls.**
+- The units' hull is the corner polygon (segment, square, hexagon; the 24-cell at `p = 2`).
+- The Newton polygon has no break exactly at the supersingular points.
+- `e(D)` moves inside a simplex toward the equilibrium (Duke).
+- The Mordell–Weil lattice's Voronoi cell has dimension `r` and volume `√Reg`.
+- Status: `docs/RANK-LADDER.md` §5.
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |
@@ -202,8 +221,9 @@ In the tower of levels `(2, 3, N)`:
 ## Open, in order of value for BSD
 
 1. **The trace formula in general.** Done at 13 levels (1.334). The general case needs Eichler's optimal-embedding
-   theorem.
-2. **Strong BSD for a corner twist,** with `#Ш` read off `ψ_E(corner)²`. Lane `deep/corners-twists`.
+   theorem: Gemini task T022, with the identity checked at 651 pairs (1.335).
+2. **Strong BSD for a corner twist,** with `#Ш` read off `ψ_E(corner)²`. Lane `lane/bsd99` (conductor 99), and
+   `lane/amplitude-sha` for the family.
 3. **The mirror in Lean.** At each level: the isometry pairing, `B(p)` = the mirror permutation, and the parity of each
    `ψ_E`. In general: the Frobenius involution on the Brandt module. Task T021.
 4. **The Ramanujan property in Lean** at the 13 levels, as a finite Sturm certificate. Task T021.
