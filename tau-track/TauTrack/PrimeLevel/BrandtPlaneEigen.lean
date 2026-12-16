@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import TauTrack.PrimeLevel.HeckeEigenCut
 import TauTrack.TernarySplit.BrandtEigenline
+import TauTrack.PrimeLevel.PolyTruncExtraPure
 
 /-!
 # Eichler isotropic-plane Hecke eigenforms at any prime level
@@ -262,5 +263,38 @@ theorem cusp_eq_eigenForm (D : ThetaBrandtData N (Fin B.r)) (a₀ : Fin B.r)
   rfl
 
 end BrandtPlaneEigen
+
+/-! ## Bridge from pure `checkCombFastP` to `Newform389.checkComb` -/
+
+private theorem countMod256P_eq_count_map_planeK (k : ℕ) (pl : List ℕ) :
+    TauTrack.PrimeLevel.PolyTruncExtraPure.countMod256P k pl = (pl.map planeK).count k := by
+  induction pl with
+  | nil => rfl
+  | cons x xs ih =>
+    rw [TauTrack.PrimeLevel.PolyTruncExtraPure.countMod256P, List.map_cons, List.count_cons, ih]
+    simp only [planeK, byte, pow_zero, Nat.div_one]
+    split_ifs <;> omega
+
+private theorem sumRangeInt_eq_finset_sum (f : ℕ → ℤ) :
+    ∀ n : ℕ, TauTrack.HeegnerDenom.PolyTruncPure.sumRangeInt f n = ∑ i ∈ Finset.range n, f i
+  | 0 => rfl
+  | n + 1 => by
+    rw [TauTrack.HeegnerDenom.PolyTruncPure.sumRangeInt, Finset.sum_range_succ,
+      sumRangeInt_eq_finset_sum f n]
+
+/-- **Fast Brandt eigenvector bridge**: lifts `checkCombFastP r v lam P = true` (checked in pure
+`Init` without `Finset.sum` or 256-loop overhead) directly to `Newform389.checkComb`. -/
+theorem checkComb_of_checkCombFastP (r : ℕ) (v : List ℤ) (lam : ℤ) (P : ℕ → List ℕ)
+    (h : TauTrack.PrimeLevel.PolyTruncExtraPure.checkCombFastP r v lam P = true) :
+    checkComb r (fun j ↦ if j < r then v.getD j 0 else 0) lam P = true := by
+  rw [checkComb, List.all_eq_true]
+  intro k _
+  rw [beq_iff_eq]
+  have hs := TauTrack.PrimeLevel.PolyTruncExtraPure.checkCombFastP_sound r v lam P h k
+  rw [sumRangeInt_eq_finset_sum] at hs
+  rw [← hs]
+  refine Finset.sum_congr rfl fun i hi ↦ ?_
+  have hir : i < r := Finset.mem_range.mp hi
+  simp only [hir, ↓reduceIte, countMod256P_eq_count_map_planeK]
 
 end TauTrack.PrimeLevel

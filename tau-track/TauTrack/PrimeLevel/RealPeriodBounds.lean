@@ -477,4 +477,46 @@ theorem minimalRealPeriod_ge_of_boxes_neg (W : WeierstrassCurve ℚ) [W.IsEllipt
   have hle := (ENNReal.ofReal_le_ofReal_iff (by linarith [hω.1] : 0 ≤ ω / 2)).mp hsum
   linarith
 
+/-- **Piecewise-box real-period lower bound (`Δ > 0`, `Ω = 2 ω`)**:
+exact `Δ > 0` twin of `minimalRealPeriod_ge_of_boxes_neg` (for near-double-root curves such as
+`557a1`), proving `B ≤ 2 * (boxes.map (·.2.2)).sum ≤ 2 ω = W.minimalRealPeriod`. -/
+theorem minimalRealPeriod_ge_of_boxes_pos (W : WeierstrassCurve ℚ) [W.IsElliptic]
+    (hmin : W.IsGlobalMinimal ℤ) (hΔ : 0 < W.Δ)
+    {g₂ g₃ : ℝ} (hg₂ : (periodPair W).g₂ = (g₂ : ℂ)) (hg₃ : (periodPair W).g₃ = (g₃ : ℂ))
+    {e_hi B : ℝ} (boxes : List (ℝ × ℝ × ℝ))
+    (he_hi : ∀ X : ℝ, e_hi ≤ X → 0 < 4 * X ^ 3 - g₂ * X - g₃)
+    (hall : ∀ t ∈ boxes, 0 ≤ t.1 ∧ e_hi ≤ t.1 ∧ t.1 < t.2.1 ∧ 0 ≤ t.2.2 ∧
+      t.2.2 ^ 2 * max (4 * t.1 ^ 3 - g₂ * t.1 - g₃) (4 * t.2.1 ^ 3 - g₂ * t.2.1 - g₃) ≤
+        4 * (t.2.1 - t.1) ^ 2)
+    (hpair : boxes.Pairwise (fun t₁ t₂ ↦ t₁.2.1 ≤ t₂.1))
+    (hB : B ≤ 2 * (boxes.map (fun t ↦ t.2.2)).sum) :
+    B ≤ W.minimalRealPeriod := by
+  set ω : ℝ := (exists_isRealPeriod_periodLattice W).choose
+  have hω : S51.IsRealPeriod (W.baseChange ℂ).periodLattice.toAddSubgroup ω :=
+    (exists_isRealPeriod_periodLattice W).choose_spec
+  have hmin_eq : W.minimalRealPeriod = 2 * ω := by
+    rw [hmin.minimalRealPeriod_eq]
+    exact realPeriod_baseChange_eq_two_mul W hΔ hω.1 hω.2.1 hω.2.2
+  rw [hmin_eq]
+  have hlat : (periodPair W).lattice = (W.baseChange ℂ).periodLattice :=
+    (exists_periodPair_baseChange W).choose_spec.1
+  have hreal : ∀ z ∈ (periodPair W).lattice, z.im = 0 → ∃ n : ℤ, z = n * ω := by
+    rw [hlat]; exact hω.2.2
+  have hmem : (ω : ℂ) ∈ (periodPair W).lattice := by rw [hlat]; exact hω.2.1
+  set e : ℝ := reP (periodPair W) (ω / 2)
+  have hroot : 4 * e ^ 3 - g₂ * e - g₃ = 0 := cubic_reP_half _ hω.1 hreal hmem hg₂ hg₃
+  have he_le : e ≤ e_hi := by
+    by_contra hgt
+    exact (he_hi e (not_le.mp hgt).le).ne' hroot
+  have hpos_e : ∀ X : ℝ, e < X → 0 < 4 * X ^ 3 - g₂ * X - g₃ :=
+    fun X hX ↦ cubic_pos_of_reP_half_lt _ hω.1 hreal hmem hg₂ hg₃ hX
+  have hint := setLIntegral_Ioi_inv_sqrt_cubic _ hω.1 hreal hmem hg₂ hg₃
+  change ∫⁻ X in Ioi e, ENNReal.ofReal (√(4 * X ^ 3 - g₂ * X - g₃))⁻¹ =
+    ENNReal.ofReal (ω / 2) at hint
+  have hsum := lintegral_Ioi_ge_of_boxes (g₂ := g₂) (g₃ := g₃) boxes e
+    (fun t ht ↦ let h := hall t ht; ⟨h.1, he_le.trans h.2.1, h.2.2⟩) hpair hpos_e
+  rw [hint] at hsum
+  have hle := (ENNReal.ofReal_le_ofReal_iff (by linarith [hω.1] : 0 ≤ ω / 2)).mp hsum
+  linarith
+
 end TauTrack.PrimeLevel

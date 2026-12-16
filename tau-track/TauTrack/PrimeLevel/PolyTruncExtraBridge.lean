@@ -229,4 +229,306 @@ noncomputable def _root_.TauTrack.HeegnerDenom.WeightTwelve.FrickeDualMF.ofTheta
       rw [g.thetaForm_fricke τ, hdual]
       push_cast; ring)
 
+/-! ## Zero-import `O(√n)` Eisenstein & Pentagonal `TCert` bridges -/
+
+theorem agreeTo_zT_of_tcert {M : ℕ} {f : ℤ⟦X⟧} {l : List ℤ} (h : TCert M f l) :
+    TauTrack.BSDLadder.X0ThreeEightyNine.AgreeTo M f (TauTrack.BSDLadder.X0ThirtySeven.zT l) :=
+  fun n hn ↦ h n hn
+
+theorem tcert_of_eqTruncT {M : ℕ} {f : ℤ⟦X⟧} {l₁ l₂ : List ℤ}
+    (h1 : TCert M f l₁) (heq : eqTruncT (M + 1) l₂ l₁ = true) : TCert M f l₂ :=
+  fun n hn ↦ by rw [h1 n hn, (eqTruncT_sound (M + 1) l₂ l₁ heq n (Nat.lt_succ_of_le hn)).symm]
+
+theorem tcert_expand_of_eqTruncT {M N : ℕ} (hN : N ≠ 0) {f : ℤ⟦X⟧} {l lN : List ℤ}
+    (hf : TCert M f l) (heq : eqTruncT (M + 1) lN (expandT N (M + 1) l) = true) :
+    TCert M (PowerSeries.expand N hN f) lN :=
+  tcert_of_eqTruncT (tcert_expand hN hf) heq
+
+private theorem sigmaSqrtGoP_eq (k n m : ℕ) :
+    sigmaSqrtGoP k n m =
+      ∑ d ∈ Finset.Icc 1 m,
+        if d ∣ n then (if d * d = n then d ^ k else d ^ k + (n / d) ^ k) else 0 := by
+  induction m with
+  | zero => simp [sigmaSqrtGoP]
+  | succ m ih =>
+    rw [sigmaSqrtGoP, ih]
+    have hIcc : Finset.Icc 1 (m + 1) = insert (m + 1) (Finset.Icc 1 m) := by
+      ext x; simp only [Finset.mem_Icc, Finset.mem_insert]; omega
+    rw [hIcc, Finset.sum_insert (by simp), add_comm]
+    congr 1
+    have hmod : (n % (m + 1) == 0) = true ↔ (m + 1) ∣ n := by
+      rw [beq_iff_eq, Nat.dvd_iff_mod_eq_zero]
+    by_cases hd : (m + 1) ∣ n
+    · have h1 : (n % (m + 1) == 0) = true := hmod.mpr hd
+      simp only [h1, ↓reduceIte, hd]
+      by_cases hsq : (m + 1) * (m + 1) = n
+      · simp [hsq]
+      · have h2 : ((m + 1) * (m + 1) == n) = false := beq_false_of_ne hsq
+        simp [hsq, h2]
+    · have h1 : (n % (m + 1) == 0) = false := by
+        cases hc : (n % (m + 1) == 0)
+        · rfl
+        · exact absurd (hmod.mp hc) hd
+      simp [h1, hd]
+
+theorem sigmaSqrtP_eq_sigma (k n : ℕ) : sigmaSqrtP k n = ArithmeticFunction.sigma k n := by
+  rcases eq_or_ne n 0 with rfl | hn
+  · simp [sigmaSqrtP, sigmaSqrtGoP]
+  · set s := Nat.sqrt n
+    have hn_pos : 0 < n := Nat.pos_of_ne_zero hn
+    rw [ArithmeticFunction.sigma_apply]
+    set A := n.divisors.filter (fun d ↦ d ≤ s)
+    set B := n.divisors.filter (fun d ↦ ¬ d ≤ s)
+    have hsplit : ∑ d ∈ n.divisors, d ^ k = (∑ d ∈ A, d ^ k) + ∑ d ∈ B, d ^ k := by
+      rw [← Finset.sum_filter_add_sum_filter_not n.divisors (fun d ↦ d ≤ s)]
+    have hA : ∑ d ∈ A, d ^ k = ∑ d ∈ Finset.Icc 1 s, if d ∣ n then d ^ k else 0 := by
+      rw [← Finset.sum_filter]
+      refine Finset.sum_congr ?_ (fun _ _ ↦ rfl)
+      ext d
+      simp only [A, Finset.mem_filter, Nat.mem_divisors, Finset.mem_Icc]
+      constructor
+      · rintro ⟨⟨hd, _⟩, hle⟩
+        exact ⟨⟨Nat.pos_of_dvd_of_pos hd hn_pos, hle⟩, hd⟩
+      · rintro ⟨⟨_, hle⟩, hd⟩
+        exact ⟨⟨hd, hn⟩, hle⟩
+    set A' := n.divisors.filter (fun d ↦ d ≤ s ∧ d * d ≠ n)
+    have hB : ∑ d ∈ B, d ^ k = ∑ d ∈ A', (n / d) ^ k := by
+      refine Finset.sum_nbij (fun d ↦ n / d) ?_ ?_ ?_ (fun d hd ↦ ?_)
+      · intro d hd
+        simp only [B, Finset.mem_filter, Nat.mem_divisors, not_le] at hd
+        rcases hd with ⟨⟨hdvd, _⟩, hs_lt⟩
+        have hq_dvd : n / d ∣ n := Nat.div_dvd_of_dvd hdvd
+        have hprod : n / d * d = n := Nat.div_mul_cancel hdvd
+        have hq_le : n / d ≤ s := by
+          by_contra hgt
+          have h1 : s + 1 ≤ n / d := Nat.lt_of_not_ge hgt
+          have h2 : s + 1 ≤ d := hs_lt
+          have h3 : (s + 1) * (s + 1) ≤ n / d * d := Nat.mul_le_mul h1 h2
+          rw [hprod] at h3
+          exact absurd (Nat.lt_succ_sqrt n) (not_lt.mpr h3)
+        have hq_nsq : n / d * (n / d) ≠ n := by
+          intro hsq
+          have hq_eq_d : n / d = d := by
+            have hq_pos : 0 < n / d := Nat.pos_of_dvd_of_pos hq_dvd hn_pos
+            exact Nat.eq_of_mul_eq_mul_left hq_pos (hsq.trans hprod.symm)
+          omega
+        simp only [A', Finset.mem_filter, Nat.mem_divisors]
+        exact ⟨⟨hq_dvd, hn⟩, hq_le, hq_nsq⟩
+      · intro d₁ hd₁ d₂ hd₂ heq
+        dsimp only at heq
+        simp only [B, Finset.mem_coe, Finset.mem_filter, Nat.mem_divisors] at hd₁ hd₂
+        have h1 : n / d₁ * d₁ = n := Nat.div_mul_cancel hd₁.1.1
+        have h2 : n / d₂ * d₂ = n := Nat.div_mul_cancel hd₂.1.1
+        have hq_pos : 0 < n / d₁ := Nat.pos_of_dvd_of_pos (Nat.div_dvd_of_dvd hd₁.1.1) hn_pos
+        rw [heq] at h1 hq_pos
+        exact Nat.eq_of_mul_eq_mul_left hq_pos (h1.trans h2.symm)
+      · intro q hq
+        simp only [A', Finset.mem_coe, Finset.mem_filter, Nat.mem_divisors] at hq
+        rcases hq with ⟨⟨hqdvd, _⟩, hq_le, hq_nsq⟩
+        refine ⟨n / q, ?_, Nat.div_div_self hqdvd hn⟩
+        simp only [B, Finset.mem_coe, Finset.mem_filter, Nat.mem_divisors, not_le]
+        refine ⟨⟨Nat.div_dvd_of_dvd hqdvd, hn⟩, ?_⟩
+        by_contra hle
+        have hle' : n / q ≤ s := Nat.le_of_not_lt hle
+        have hprod : n / q * q = n := Nat.div_mul_cancel hqdvd
+        have hss : s * s ≤ n := Nat.sqrt_le n
+        have hmul_le : n / q * q ≤ s * s := Nat.mul_le_mul hle' hq_le
+        have hmul_eq : n / q * q = s * s := le_antisymm hmul_le (by omega)
+        have hqs : q = s := by
+          by_contra hne
+          have hlt : q < s := lt_of_le_of_ne hq_le hne
+          have hnq_pos : 0 < n / q := Nat.pos_of_dvd_of_pos (Nat.div_dvd_of_dvd hqdvd) hn_pos
+          have : n / q * q < s * s := by nlinarith
+          omega
+        subst hqs
+        have hnqs : n / s = s := by
+          have hs_pos : 0 < s := Nat.pos_of_dvd_of_pos hqdvd hn_pos
+          exact Nat.eq_of_mul_eq_mul_right hs_pos hmul_eq
+        exact hq_nsq (by rw [← hprod, hnqs])
+      · simp only [B, Finset.mem_filter, Nat.mem_divisors] at hd
+        rw [Nat.div_div_self hd.1.1 hn]
+    have hA' : ∑ d ∈ A', (n / d) ^ k =
+        ∑ d ∈ Finset.Icc 1 s, if d ∣ n then (if d * d = n then 0 else (n / d) ^ k) else 0 := by
+      rw [show (∑ d ∈ Finset.Icc 1 s, if d ∣ n then (if d * d = n then 0 else (n / d) ^ k) else 0) =
+          ∑ d ∈ (Finset.Icc 1 s).filter (fun d ↦ d ∣ n ∧ d * d ≠ n), (n / d) ^ k by
+        rw [Finset.sum_filter]
+        refine Finset.sum_congr rfl fun d _ ↦ ?_
+        by_cases h1 : d ∣ n <;> by_cases h2 : d * d = n <;> simp [h1, h2]]
+      refine Finset.sum_congr ?_ (fun _ _ ↦ rfl)
+      ext d
+      simp only [A', Finset.mem_filter, Nat.mem_divisors, Finset.mem_Icc]
+      constructor
+      · rintro ⟨⟨hd, _⟩, hle, hnsq⟩
+        exact ⟨⟨Nat.pos_of_dvd_of_pos hd hn_pos, hle⟩, hd, hnsq⟩
+      · rintro ⟨⟨_, hle⟩, hd, hnsq⟩
+        exact ⟨⟨hd, hn⟩, hle, hnsq⟩
+    rw [hsplit, hA, hB, hA', ← Finset.sum_add_distrib, sigmaSqrtP, sigmaSqrtGoP_eq]
+    refine Finset.sum_congr rfl fun d _ ↦ ?_
+    by_cases h1 : d ∣ n <;> by_cases h2 : d * d = n <;> simp [h1, h2]
+
+theorem tcert_e4_of_checkEisP {M : ℕ} {l : List ℤ} (hchk : checkEisP 240 3 M l = true) :
+    TCert M TauTrack.HeegnerBridge.Instances.e4Z l := fun n hn ↦ by
+  rw [checkEisP_sound 240 3 M l hchk n hn, sigmaSqrtP_eq_sigma,
+    TauTrack.HeegnerBridge.Instances.e4Z, map_add, coeff_one, coeff_ofNat_mul,
+    TauCeti.coeff_divisorSumSeries]
+  rcases eq_or_ne n 0 with rfl | hn0
+  · simp
+  · have hbf : (n == 0) = false := beq_false_of_ne hn0
+    simp [hn0, hbf]
+
+theorem tcert_e6_of_checkEisP {M : ℕ} {l : List ℤ} (hchk : checkEisP (-504) 5 M l = true) :
+    TCert M TauTrack.HeegnerBridge.Instances.e6Z l := fun n hn ↦ by
+  rw [checkEisP_sound (-504) 5 M l hchk n hn, sigmaSqrtP_eq_sigma,
+    TauTrack.HeegnerBridge.Instances.e6Z, map_sub, coeff_one, coeff_ofNat_mul,
+    TauCeti.coeff_divisorSumSeries]
+  rcases eq_or_ne n 0 with rfl | hn0
+  · simp
+  · have hbf : (n == 0) = false := beq_false_of_ne hn0
+    simp [hn0, hbf]
+
+private theorem pentagonal_nat_pos (k : ℕ) :
+    pentagonal (k : ℤ) = k * (3 * k - 1) / 2 := by
+  rw [pentagonal_def]
+  cases k with
+  | zero => rfl
+  | succ m =>
+    have h1 : ((m + 1 : ℕ) : ℤ) * (3 * ((m + 1 : ℕ) : ℤ) - 1) =
+        (((m + 1) * (3 * (m + 1) - 1) : ℕ) : ℤ) := by
+      push_cast
+      have h3 : (3 * (m + 1) - 1 : ℕ) = 3 * m + 2 := by omega
+      rw [h3]; push_cast; ring
+    rw [h1]
+    exact Int.toNat_natCast _
+
+private theorem pentagonal_nat_neg (k : ℕ) :
+    pentagonal (-(k : ℤ)) = k * (3 * k + 1) / 2 := by
+  rw [pentagonal_def]
+  have h1 : (-(k : ℤ)) * (3 * (-(k : ℤ)) - 1) = (((k * (3 * k + 1)) : ℕ) : ℤ) := by
+    push_cast; ring
+  rw [h1]
+  exact Int.toNat_natCast _
+
+private theorem pentagonal_inj_int {a b : ℤ} (h : pentagonal a = pentagonal b) : a = b := by
+  rw [pentagonal_def, pentagonal_def] at h
+  have hnn : ∀ k : ℤ, 0 ≤ k * (3 * k - 1) := fun k ↦ by
+    rcases le_or_gt k 0 with hk | hk
+    · nlinarith
+    · nlinarith
+  have hdiv : ∀ k : ℤ, 2 ∣ k * (3 * k - 1) := fun k ↦ by
+    rcases Int.even_or_odd k with ⟨m, rfl⟩ | ⟨m, rfl⟩
+    · exact ⟨m * (6 * m - 1), by ring⟩
+    · exact ⟨(2 * m + 1) * (3 * m + 1), by ring⟩
+  have hqa : 0 ≤ a * (3 * a - 1) / 2 := Int.ediv_nonneg (hnn a) (by norm_num)
+  have hqb : 0 ≤ b * (3 * b - 1) / 2 := Int.ediv_nonneg (hnn b) (by norm_num)
+  have hq : a * (3 * a - 1) / 2 = b * (3 * b - 1) / 2 := by omega
+  obtain ⟨qa, ha⟩ := hdiv a
+  obtain ⟨qb, hb⟩ := hdiv b
+  have heq : a * (3 * a - 1) = b * (3 * b - 1) := by omega
+  have hfac : (a - b) * (3 * (a + b) - 1) = 0 := by linear_combination heq
+  rcases mul_eq_zero.mp hfac with h1 | h2
+  · omega
+  · omega
+
+private theorem pentCoeffGoP_eq_of_mem (kMax : ℕ) :
+    ∀ (k : ℤ), k.natAbs ≤ kMax →
+      pentCoeffGoP (pentagonal k) kMax = ((Int.negOnePow k : ℤˣ) : ℤ) := by
+  induction kMax with
+  | zero =>
+    intro k hk
+    have hk0 : k = 0 := Int.natAbs_eq_zero.mp (Nat.le_zero.mp hk)
+    subst hk0
+    simp [pentCoeffGoP, pentagonal_def]
+  | succ m ih =>
+    intro k hk
+    rw [pentCoeffGoP]
+    have hp1 : (m + 1) * (3 * (m + 1) - 1) / 2 = pentagonal ((m + 1 : ℕ) : ℤ) :=
+      (pentagonal_nat_pos (m + 1)).symm
+    have hp2 : (m + 1) * (3 * (m + 1) + 1) / 2 = pentagonal (-((m + 1 : ℕ) : ℤ)) :=
+      (pentagonal_nat_neg (m + 1)).symm
+    by_cases hkn : k.natAbs = m + 1
+    · rcases Int.natAbs_eq k with hpos | hneg
+      · rw [hkn] at hpos
+        have hit : ((pentagonal k == (m + 1) * (3 * (m + 1) - 1) / 2) ||
+            (pentagonal k == (m + 1) * (3 * (m + 1) + 1) / 2)) = true := by
+          rw [Bool.or_eq_true]; left; rw [beq_iff_eq, hp1, hpos]
+        simp only [hit, ↓reduceIte]
+        rw [hpos]
+        rcases Nat.even_or_odd (m + 1) with ⟨r, hr⟩ | ⟨r, hr⟩
+        · have hev : Even ((m + 1 : ℕ) : ℤ) := ⟨r, by omega⟩
+          have hmod : (m + 1) % 2 = 0 := by omega
+          rw [Int.negOnePow_even _ hev]
+          simp [hmod]
+        · have hodd : Odd ((m + 1 : ℕ) : ℤ) := ⟨r, by omega⟩
+          have hmod : ¬ (m + 1) % 2 = 0 := by omega
+          rw [Int.negOnePow_odd _ hodd]
+          simp [hmod]
+      · rw [hkn] at hneg
+        have hit : ((pentagonal k == (m + 1) * (3 * (m + 1) - 1) / 2) ||
+            (pentagonal k == (m + 1) * (3 * (m + 1) + 1) / 2)) = true := by
+          rw [Bool.or_eq_true]; right; rw [beq_iff_eq, hp2, hneg]
+        simp only [hit, ↓reduceIte]
+        rw [hneg]
+        rcases Nat.even_or_odd (m + 1) with ⟨r, hr⟩ | ⟨r, hr⟩
+        · have hev : Even (-((m + 1 : ℕ) : ℤ)) := ⟨-r, by omega⟩
+          have hmod : (m + 1) % 2 = 0 := by omega
+          rw [Int.negOnePow_even _ hev]
+          simp [hmod]
+        · have hodd : Odd (-((m + 1 : ℕ) : ℤ)) := ⟨-(r + 1), by omega⟩
+          have hmod : ¬ (m + 1) % 2 = 0 := by omega
+          rw [Int.negOnePow_odd _ hodd]
+          simp [hmod]
+    · have hlt : k.natAbs ≤ m := by omega
+      have hne1 : pentagonal k ≠ (m + 1) * (3 * (m + 1) - 1) / 2 := by
+        rw [hp1]; intro heq
+        have := pentagonal_inj_int heq
+        omega
+      have hne2 : pentagonal k ≠ (m + 1) * (3 * (m + 1) + 1) / 2 := by
+        rw [hp2]; intro heq
+        have := pentagonal_inj_int heq
+        omega
+      have hbf : ((pentagonal k == (m + 1) * (3 * (m + 1) - 1) / 2) ||
+          (pentagonal k == (m + 1) * (3 * (m + 1) + 1) / 2)) = false := by
+        simp [beq_false_of_ne hne1, beq_false_of_ne hne2]
+      simp only [hbf, Bool.false_eq_true, ↓reduceIte]
+      exact ih k hlt
+
+private theorem pentCoeffGoP_eq_zero_of_not_mem (kMax n : ℕ)
+    (h : n ∉ Set.range pentagonal) : pentCoeffGoP n kMax = 0 := by
+  induction kMax with
+  | zero =>
+    have hn0 : n ≠ 0 := fun h0 ↦ h ⟨0, by rw [h0, pentagonal_def]; rfl⟩
+    simp [pentCoeffGoP, beq_false_of_ne hn0]
+  | succ m ih =>
+    rw [pentCoeffGoP]
+    have hne1 : n ≠ (m + 1) * (3 * (m + 1) - 1) / 2 := fun heq ↦
+      h ⟨((m + 1 : ℕ) : ℤ), (pentagonal_nat_pos (m + 1)).trans heq.symm⟩
+    have hne2 : n ≠ (m + 1) * (3 * (m + 1) + 1) / 2 := fun heq ↦
+      h ⟨-((m + 1 : ℕ) : ℤ), (pentagonal_nat_neg (m + 1)).trans heq.symm⟩
+    have hbf : ((n == (m + 1) * (3 * (m + 1) - 1) / 2) ||
+        (n == (m + 1) * (3 * (m + 1) + 1) / 2)) = false := by
+      simp [beq_false_of_ne hne1, beq_false_of_ne hne2]
+    simp only [hbf, Bool.false_eq_true, ↓reduceIte]
+    exact ih
+
+theorem tcert_pent_of_checkPentP {M kMax : ℕ} {l : List ℤ}
+    (hk : M < (kMax + 1) * (3 * (kMax + 1) - 1) / 2)
+    (hchk : checkPentP kMax M l = true) :
+    TCert M (pentagonalSeries ℤ) l := fun n hn ↦ by
+  rw [checkPentP_sound kMax M l hchk n hn]
+  by_cases hmem : n ∈ Set.range pentagonal
+  · obtain ⟨k, rfl⟩ := hmem
+    rw [coeff_pentagonalSeries_pentagonal]
+    have hk_le : k.natAbs ≤ kMax := by
+      by_contra hgt
+      have hge : kMax + 1 ≤ k.natAbs := Nat.lt_of_not_ge hgt
+      have hp_ge : (kMax + 1) * (3 * (kMax + 1) - 1) / 2 ≤ pentagonal k := by
+        rcases Int.natAbs_eq k with hpos | hneg
+        · rw [hpos, pentagonal_nat_pos]
+          exact Nat.div_le_div_right (Nat.mul_le_mul hge (by omega))
+        · rw [hneg, pentagonal_nat_neg]
+          exact Nat.div_le_div_right (Nat.mul_le_mul hge (by omega))
+      omega
+    exact (pentCoeffGoP_eq_of_mem kMax k hk_le).symm
+  · rw [coeff_pentagonalSeries_eq_zero ℤ hmem, pentCoeffGoP_eq_zero_of_not_mem kMax n hmem]
+
 end TauTrack.PrimeLevel.PolyTruncExtraBridge

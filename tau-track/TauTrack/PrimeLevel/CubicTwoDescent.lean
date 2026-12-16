@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import TauTrack.S51.ParityAtTwo
 import TauTrack.S51.ShaTwo
 import TauTrack.S52.ParityObstruction
+import TauCeti.NumberTheory.NumberField.Index.Basic
 import Mathlib.NumberTheory.Padics.Hensel
 import Mathlib.NumberTheory.Padics.RingHoms
 
@@ -577,5 +578,469 @@ theorem exists_padicInt_root_mod2 (F : ℤ[X]) (a : ℤ) {e v : ℕ}
   rw [← sub_eq_zero, ← map_intCast (PadicInt.toZModPow (e - v)) a, ← map_sub,
     ← RingHom.mem_ker, PadicInt.ker_toZModPow, ← PadicInt.norm_le_pow_iff_mem_span_pow]
   exact hsub
+
+/-! ## 5. Ideal-norm, index, unique-ramified-prime, and `ℚ₂`-square helpers -/
+
+theorem eq_of_le_of_absNorm_eq {F : Type*} [Field F] [NumberField F] {I J : Ideal (𝓞 F)}
+    (hle : I ≤ J) (hI : I ≠ ⊥) (hN : I.absNorm = J.absNorm) : I = J := by
+  obtain ⟨K, hK⟩ := Ideal.dvd_iff_le.mpr hle
+  have hmul : I.absNorm = J.absNorm * K.absNorm := by rw [hK, map_mul]
+  have hI0 : I.absNorm ≠ 0 := by rwa [Ne, Ideal.absNorm_eq_zero_iff]
+  have hJ0 : J.absNorm ≠ 0 := fun h0 ↦ hI0 (by rw [hmul, h0, zero_mul])
+  have hK1 : K.absNorm = 1 := Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hJ0) (by
+    rw [mul_one, ← hmul, hN])
+  rw [hK, Ideal.absNorm_eq_one_iff.mp hK1, Ideal.mul_top]
+
+theorem isMaximal_of_absNorm_prime {F : Type*} [Field F] [NumberField F] {I : Ideal (𝓞 F)}
+    {p : ℕ} (hp : p.Prime) (hI : I.absNorm = p) : I.IsMaximal := by
+  have hIbot : I ≠ ⊥ := fun h0 ↦ hp.ne_zero (by rw [← hI, h0, Ideal.absNorm_bot])
+  have hItop : I ≠ ⊤ := fun h1 ↦ hp.ne_one (by rw [← hI, h1, Ideal.absNorm_top])
+  rw [Ideal.isMaximal_iff]
+  refine ⟨fun h1 ↦ hItop (Submodule.eq_top_iff'.mpr fun x ↦ by
+      simpa using I.mul_mem_left x h1), fun J x hIJ hxI hxJ ↦ ?_⟩
+  obtain ⟨K, hK⟩ := Ideal.dvd_iff_le.mpr hIJ
+  have hmul : p = J.absNorm * K.absNorm := by rw [← hI, hK, map_mul]
+  rcases hp.eq_one_or_self_of_dvd J.absNorm ⟨K.absNorm, hmul⟩ with hJ1 | hJp
+  · have hJtop : J = ⊤ := Ideal.absNorm_eq_one_iff.mp hJ1
+    rw [hJtop]; trivial
+  · exfalso
+    have heq : I = J := eq_of_le_of_absNorm_eq hIJ hIbot (by rw [hI, hJp])
+    exact hxI (heq ▸ hxJ)
+
+theorem exists_zmod_sub_mem_of_absNorm_prime {F : Type*} [Field F] [NumberField F]
+    {I : Ideal (𝓞 F)} (θ : 𝓞 F) {p : ℕ} (hp : p.Prime) (hI : I.absNorm = p) :
+    ∃ (e : (𝓞 F ⧸ I) ≃+* ZMod p) (z : ZMod p),
+      e (Ideal.Quotient.mk I θ) = z ∧ ((z.val : ℤ) : 𝓞 F) - θ ∈ I := by
+  have : Fact p.Prime := ⟨hp⟩
+  have hcard : Nat.card (𝓞 F ⧸ I) = p := by
+    rw [← Submodule.cardQuot_apply, ← Ideal.absNorm_apply, hI]
+  have : Finite (𝓞 F ⧸ I) := Nat.finite_of_card_ne_zero (by rw [hcard]; exact hp.ne_zero)
+  have hp0 : (p : 𝓞 F ⧸ I) = 0 := by
+    obtain ⟨k, hk⟩ := addOrderOf_dvd_natCard (1 : 𝓞 F ⧸ I)
+    have hns : (Nat.card (𝓞 F ⧸ I)) • (1 : 𝓞 F ⧸ I) = 0 := by
+      rw [hk, mul_comm, mul_nsmul', addOrderOf_nsmul_eq_zero, smul_zero]
+    rw [hcard, nsmul_eq_mul, mul_one] at hns
+    exact hns
+  have hnt : Nontrivial (𝓞 F ⧸ I) := by
+    have h1 : 1 < Nat.card (𝓞 F ⧸ I) := by rw [hcard]; exact hp.one_lt
+    exact Finite.one_lt_card_iff_nontrivial.mp h1
+  have hchar : CharP (𝓞 F ⧸ I) p := by
+    refine ⟨fun n ↦ ⟨fun hn ↦ ?_, fun hd ↦ by obtain ⟨k, rfl⟩ := hd; simp [hp0]⟩⟩
+    by_contra hndvd
+    have hcop : Nat.Coprime n p := (hp.coprime_iff_not_dvd.mpr hndvd).symm
+    have hbez := Nat.gcd_eq_gcd_ab n p
+    rw [hcop.gcd_eq_one] at hbez
+    have h1 : (1 : 𝓞 F ⧸ I) = 0 := by
+      have hcast := congrArg (Int.cast (R := 𝓞 F ⧸ I)) hbez
+      push_cast at hcast
+      rw [hn, hp0, zero_mul, zero_mul, add_zero] at hcast
+      exact hcast
+    exact one_ne_zero h1
+  let f : ZMod p →+* 𝓞 F ⧸ I := ZMod.castHom (dvd_refl p) (𝓞 F ⧸ I)
+  have hbij : Function.Bijective f := by
+    have hinj : Function.Injective f := RingHom.injective f
+    let : Fintype (𝓞 F ⧸ I) := Fintype.ofFinite (𝓞 F ⧸ I)
+    have hcard_eq : Fintype.card (ZMod p) = Fintype.card (𝓞 F ⧸ I) := by
+      rw [ZMod.card, ← Nat.card_eq_fintype_card, hcard]
+    exact (Fintype.bijective_iff_injective_and_card f).mpr ⟨hinj, hcard_eq⟩
+  let e : (𝓞 F ⧸ I) ≃+* ZMod p := (RingEquiv.ofBijective f hbij).symm
+  refine ⟨e, e (Ideal.Quotient.mk I θ), rfl, ?_⟩
+  rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_intCast, Int.cast_natCast, sub_eq_zero]
+  apply e.injective
+  have hval : e ((e (Ideal.Quotient.mk I θ)).val : 𝓞 F ⧸ I) = e (Ideal.Quotient.mk I θ) := by
+    rw [map_natCast, ZMod.natCast_zmod_val]
+  exact hval
+
+theorem absNorm_ne_sq_of_no_prime_absNorm {F : Type*} [Field F] [NumberField F] {p : ℕ}
+    (hp : p.Prime) (hdeg : Module.finrank ℚ F = 3)
+    (hno : ∀ Q : Ideal (𝓞 F), Q.IsPrime → Q.absNorm = p → False)
+    {P : Ideal (𝓞 F)} (hP : P.IsPrime) (hPN : P.absNorm = p ^ 2) : False := by
+  have hp2 : ((p ^ 2 : ℕ) : 𝓞 F) ∈ P := by
+    rw [← hPN]
+    exact Ideal.absNorm_mem P
+  have hp_mem : (p : 𝓞 F) ∈ P := hP.mem_of_pow_mem 2 (by simpa using hp2)
+  have hle : Ideal.span {(p : 𝓞 F)} ≤ P := (Ideal.span_singleton_le_iff_mem P).mpr hp_mem
+  obtain ⟨Q, hQ⟩ := Ideal.dvd_iff_le.mpr hle
+  have hspanN : (Ideal.span {(p : 𝓞 F)}).absNorm = p ^ 3 := by
+    rw [Ideal.absNorm_span_singleton, show (p : 𝓞 F) = algebraMap ℤ (𝓞 F) p by simp,
+      Algebra.norm_algebraMap, NumberField.RingOfIntegers.rank, hdeg]
+    simp [Int.natAbs_pow]
+  have hmul : p ^ 3 = p ^ 2 * Q.absNorm := by rw [← hspanN, hQ, map_mul, hPN]
+  have hQN : Q.absNorm = p := Nat.eq_of_mul_eq_mul_left (pow_pos hp.pos 2) (by
+    rw [← hmul]; ring)
+  exact hno Q (isMaximal_of_absNorm_prime hp hQN).isPrime hQN
+
+theorem two_dvd_index_of_two_mul_eq_quad {K : Type*} [Field K] [NumberField K] {θ ω : 𝓞 K}
+    (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤) (hdeg : Module.finrank ℚ K = 3)
+    {a b : ℤ} (h2ω : (2 : 𝓞 K) * ω = (a : 𝓞 K) + (b : 𝓞 K) * θ + θ ^ 2) :
+    2 ∣ TauCeti.NumberField.IntegralPrimitiveElement.index (⟨θ, hgen⟩ : TauCeti.NumberField.IntegralPrimitiveElement K) := by
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let t : TauCeti.NumberField.IntegralPrimitiveElement K := ⟨θ, hgen⟩
+  have h2mem : ((2 : ℕ) : 𝓞 K) * ω ∈ t.adjoin := by
+    rw [Nat.cast_ofNat, h2ω]
+    exact Subalgebra.add_mem _ (Subalgebra.add_mem _ (Subalgebra.intCast_mem _ a)
+      (Subalgebra.mul_mem _ (Subalgebra.intCast_mem _ b) (Algebra.subset_adjoin rfl)))
+      (Subalgebra.pow_mem _ (Algebra.subset_adjoin rfl) 2)
+  have hnot : ω ∉ t.adjoin := by
+    intro hmem
+    have hdeg_min : (minpoly ℤ θ).natDegree = 3 := by
+      have h := t.natDegree_minpoly
+      rw [hdeg] at h; exact h
+    let pb := Algebra.adjoin.powerBasis' θ.isIntegral
+    have hdim : pb.dim = 3 := by
+      rw [Algebra.adjoin.powerBasis'_dim, hdeg_min]
+    have hG_mem : ω ∈ Algebra.adjoin ℤ {θ} := hmem
+    let v : Algebra.adjoin ℤ {θ} := ⟨ω, hG_mem⟩
+    have hrep := pb.basis.sum_repr v
+    have h0 : (pb.basis ⟨0, by omega⟩ : 𝓞 K) = 1 := by
+      rw [pb.basis_eq_pow]; simp
+    have h1 : (pb.basis ⟨1, by omega⟩ : 𝓞 K) = θ := by
+      rw [pb.basis_eq_pow]; simp [pb]
+    have h2 : (pb.basis ⟨2, by omega⟩ : 𝓞 K) = θ ^ 2 := by
+      rw [pb.basis_eq_pow]; simp [pb]
+    let c0 : ℤ := pb.basis.repr v ⟨0, by omega⟩
+    let c1 : ℤ := pb.basis.repr v ⟨1, by omega⟩
+    let c2 : ℤ := pb.basis.repr v ⟨2, by omega⟩
+    have hω_eq : ω = (c0 : 𝓞 K) + (c1 : 𝓞 K) * θ + (c2 : 𝓞 K) * θ ^ 2 := by
+      have hsum : ∑ i : Fin pb.dim, pb.basis.repr v i • pb.basis i =
+          c0 • pb.basis ⟨0, by omega⟩ + c1 • pb.basis ⟨1, by omega⟩ + c2 • pb.basis ⟨2, by omega⟩ := by
+        have hfin : (Finset.univ : Finset (Fin pb.dim)) =
+            {⟨0, by omega⟩, ⟨1, by omega⟩, ⟨2, by omega⟩} := by
+          ext ⟨i, hi⟩
+          simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_iff, Fin.mk.injEq]
+          omega
+        rw [hfin, Finset.sum_insert (by simp), Finset.sum_insert (by simp), Finset.sum_singleton]
+        abel
+      have hval := congrArg (fun x : Algebra.adjoin ℤ {θ} ↦ (x : 𝓞 K)) (hsum.symm.trans hrep)
+      simp only [Subalgebra.coe_add, zsmul_eq_mul, Subalgebra.coe_mul, h0, h1, h2, mul_one] at hval
+      push_cast at hval
+      exact hval.symm
+    have hrel : ((2 * c0 - a : ℤ) : 𝓞 K) + ((2 * c1 - b : ℤ) : 𝓞 K) * θ +
+        ((2 * c2 - 1 : ℤ) : 𝓞 K) * θ ^ 2 = 0 := by
+      have hsub : (2 : 𝓞 K) * ω - (2 : 𝓞 K) * ω = 0 := sub_self _
+      nth_rw 1 [hω_eq] at hsub
+      rw [h2ω] at hsub
+      push_cast
+      linear_combination hsub
+    let P : ℤ[X] := C (2 * c0 - a) + C (2 * c1 - b) * X + C (2 * c2 - 1) * X ^ 2
+    have hP0 : aeval θ P = 0 := by
+      simpa only [P, map_add, map_mul, map_pow, aeval_X, map_intCast, eq_intCast] using hrel
+    have hP_ne : P ≠ 0 := by
+      intro h0'
+      have hc := congrArg (fun q : ℤ[X] ↦ q.coeff 2) h0'
+      simp only [P, coeff_add, coeff_C, coeff_C_mul, coeff_X, coeff_X_pow, coeff_zero] at hc
+      norm_num at hc
+      omega
+    have hP_deg : P.natDegree < (minpoly ℤ θ).natDegree := by
+      rw [hdeg_min]
+      have hd : P.natDegree ≤ 2 := by
+        dsimp only [P]
+        compute_degree!
+      omega
+    have hdvd : minpoly ℤ θ ∣ P := minpoly.isIntegrallyClosed_dvd θ.isIntegral hP0
+    have hle := Polynomial.natDegree_le_of_dvd hdvd hP_ne
+    omega
+  exact t.dvd_index_of_natCast_mul_mem_adjoin hnot h2mem
+
+theorem unique_prime_above_two_pow_three_eq_span_two {K : Type*} [Field K] [NumberField K]
+    (hdeg : Module.finrank ℚ K = 3) {β γ : 𝓞 K}
+    (hβ : β ^ 3 = 2 * γ) (hγ : Odd (Algebra.norm ℤ γ)) :
+    (∀ P : Ideal (𝓞 K), P.IsPrime → (2 : 𝓞 K) ∈ P →
+      P ^ 3 = Ideal.span {(2 : 𝓞 K)} ∧ P.absNorm = 2) ∧
+    (∀ P Q : Ideal (𝓞 K), P.IsPrime → Q.IsPrime →
+      (2 : 𝓞 K) ∈ P → (2 : 𝓞 K) ∈ Q → P = Q) := by
+  have h2N : (Ideal.span {(2 : 𝓞 K)}).absNorm = 8 := by
+    rw [Ideal.absNorm_span_singleton, show (2 : 𝓞 K) = algebraMap ℤ (𝓞 K) 2 by simp,
+      Algebra.norm_algebraMap, NumberField.RingOfIntegers.rank, hdeg]
+    norm_num
+  have h2ne : (Ideal.span {(2 : 𝓞 K)} : Ideal (𝓞 K)) ≠ ⊥ := by
+    intro h0; rw [h0, Ideal.absNorm_bot] at h2N; norm_num at h2N
+  have hpart1 : ∀ P : Ideal (𝓞 K), P.IsPrime → (2 : 𝓞 K) ∈ P →
+      P ^ 3 = Ideal.span {(2 : 𝓞 K)} ∧ P.absNorm = 2 := by
+    intro P hP h2P
+    have hPne : P ≠ ⊥ := fun h0 ↦ by
+      rw [h0, Ideal.mem_bot] at h2P
+      have h0' : (Ideal.span {(2 : 𝓞 K)} : Ideal (𝓞 K)) = ⊥ := by
+        rw [h2P, Ideal.span_singleton_eq_bot]
+      exact h2ne h0'
+    have h2le : Ideal.span {(2 : 𝓞 K)} ≤ P := (Ideal.span_singleton_le_iff_mem P).mpr h2P
+    have hPN_dvd8 : P.absNorm ∣ 8 := by
+      rw [← h2N]; exact Ideal.absNorm_dvd_absNorm_of_le h2le
+    have hPN_gt1 : 1 < P.absNorm := by
+      have hne1 : P.absNorm ≠ 1 := fun h1 ↦ hP.ne_top (Ideal.absNorm_eq_one_iff.mp h1)
+      have hne0 : P.absNorm ≠ 0 := by rwa [Ne, Ideal.absNorm_eq_zero_iff]
+      omega
+    have h2dvd_PN : 2 ∣ P.absNorm := by
+      have : P.absNorm = 2 ∨ P.absNorm = 4 ∨ P.absNorm = 8 := by
+        have hle8 : P.absNorm ≤ 8 := Nat.le_of_dvd (by norm_num) hPN_dvd8
+        interval_cases h : P.absNorm <;> simp_all
+      rcases this with h | h | h <;> omega
+    have hγ_not : γ ∉ P := by
+      intro hγP
+      have hdvd := Ideal.absNorm_dvd_absNorm_of_le ((Ideal.span_singleton_le_iff_mem P).mpr hγP)
+      rw [Ideal.absNorm_span_singleton] at hdvd
+      have h2γ : 2 ∣ (Algebra.norm ℤ γ).natAbs := dvd_trans h2dvd_PN hdvd
+      have hodd : Odd (Algebra.norm ℤ γ).natAbs := Int.natAbs_odd.mpr hγ
+      obtain ⟨k, hk⟩ := hodd
+      omega
+    have hβP : β ∈ P := hP.mem_of_pow_mem 3 (hβ ▸ Ideal.mul_mem_right γ P h2P)
+    let w : HeightOneSpectrum (𝓞 K) := ⟨P, hP, hPne⟩
+    have hγv : w.intValuation γ = 1 := w.intValuation_eq_one_iff.mpr hγ_not
+    have hβv : w.intValuation β ≤ WithZero.exp (-1 : ℤ) :=
+      (w.intValuation_le_pow_iff_mem β 1).mpr (by simpa [w] using hβP)
+    have h2v : w.intValuation (2 : 𝓞 K) ≤ WithZero.exp (-3 : ℤ) := by
+      have hmul : w.intValuation (2 : 𝓞 K) = w.intValuation β ^ 3 := by
+        have h := congrArg w.intValuation hβ
+        rw [map_pow, map_mul, hγv, mul_one] at h
+        exact h.symm
+      rw [hmul]
+      calc w.intValuation β ^ 3 ≤ (WithZero.exp (-1 : ℤ)) ^ 3 := pow_le_pow_left' hβv 3
+        _ = WithZero.exp (-3 : ℤ) := by rw [← WithZero.exp_nsmul]; rfl
+    have h2mem3 : (2 : 𝓞 K) ∈ P ^ 3 := (w.intValuation_le_pow_iff_mem (2 : 𝓞 K) 3).mp h2v
+    have hle3 : Ideal.span {(2 : 𝓞 K)} ≤ P ^ 3 := (Ideal.span_singleton_le_iff_mem _).mpr h2mem3
+    have hPN3_dvd : P.absNorm ^ 3 ∣ 8 := by
+      rw [← h2N, ← map_pow]
+      exact Ideal.absNorm_dvd_absNorm_of_le hle3
+    have hPN2 : P.absNorm = 2 := by
+      have hle8 : P.absNorm ^ 3 ≤ 8 := Nat.le_of_dvd (by norm_num) hPN3_dvd
+      have hlt3 : P.absNorm < 3 := by
+        by_contra hge
+        have h3 : 3 ≤ P.absNorm := Nat.le_of_not_lt hge
+        have h27 : 3 ^ 3 ≤ P.absNorm ^ 3 := Nat.pow_le_pow_left h3 3
+        omega
+      omega
+    have heq : Ideal.span {(2 : 𝓞 K)} = P ^ 3 :=
+      eq_of_le_of_absNorm_eq hle3 h2ne (by rw [h2N, map_pow, hPN2]; norm_num)
+    exact ⟨heq.symm, hPN2⟩
+  refine ⟨hpart1, fun P Q hP hQ h2P h2Q ↦ ?_⟩
+  have hP3 := (hpart1 P hP h2P).1
+  have hle : P ^ 3 ≤ Q := by rw [hP3]; exact (Ideal.span_singleton_le_iff_mem Q).mpr h2Q
+  have hPQ : P ≤ Q := hQ.le_of_pow_le hle
+  have hPne : P ≠ ⊥ := fun h0 ↦ by
+    rw [h0, Ideal.mem_bot] at h2P
+    exact h2ne (by rw [h2P, Ideal.span_singleton_eq_bot])
+  exact (hP.isMaximal hPne).eq_of_le hQ.ne_top hPQ
+
+theorem two_dvd_valuation_of_unique_prime_above_two
+    {B L : Type*} [CommRing B] [IsDedekindDomain B] [Field L] [Algebra B L]
+    [IsFractionRing B L] [Algebra ℚ L] [FiniteDimensional ℚ L]
+    (w : HeightOneSpectrum B)
+    (hpow : w.asIdeal ^ 3 = Ideal.span {(2 : B)})
+    (hN2 : padicValRat 2 (Algebra.norm ℚ (algebraMap B L 2)) = 3)
+    (hunit : ∀ a : B, a ∉ w.asIdeal → padicValRat 2 (Algebra.norm ℚ (algebraMap B L a)) = 0)
+    (u : Lˣ) (hu : IsSquare (Algebra.norm ℚ (u : L))) :
+    (2 : ℤ) ∣ Multiplicative.toAdd (w.valuationOfNeZero u) := by
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have hpow3_ne : w.asIdeal ^ 3 ≠ ⊥ := by
+    intro hb
+    obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot w.ne_bot
+    exact pow_ne_zero 3 hx0 (Ideal.mem_bot.mp (hb ▸ Ideal.pow_mem_pow hx 3))
+  have h2ne0 : (2 : B) ≠ 0 := by
+    intro h0
+    exact hpow3_ne (by rw [hpow, h0, Ideal.span_singleton_eq_bot])
+  have h2val : w.intValuation (2 : B) = WithZero.exp (-3 : ℤ) := by
+    have hle : w.intValuation (2 : B) ≤ WithZero.exp (-3 : ℤ) :=
+      (w.intValuation_le_pow_iff_mem 2 3).mpr (hpow ▸ Ideal.mem_span_singleton_self 2)
+    have hnot : ¬ (2 : B) ∈ w.asIdeal ^ 4 := by
+      intro hmem
+      have hle4 : Ideal.span {(2 : B)} ≤ w.asIdeal ^ 4 := (Ideal.span_singleton_le_iff_mem _).mpr hmem
+      rw [← hpow] at hle4
+      obtain ⟨J, hJ⟩ := Ideal.dvd_iff_le.mpr hle4
+      have hmul : w.asIdeal ^ 3 * ⊤ = w.asIdeal ^ 3 * (w.asIdeal * J) := by
+        rw [Ideal.mul_top, ← mul_assoc, ← pow_succ, hJ]
+      have htop : ⊤ = w.asIdeal * J := mul_left_cancel₀ hpow3_ne hmul
+      exact w.isPrime.ne_top (top_le_iff.mp (htop.le.trans Ideal.mul_le_left))
+    have hgt : WithZero.exp (-4 : ℤ) < w.intValuation (2 : B) := by
+      by_contra hle4
+      exact hnot ((w.intValuation_le_pow_iff_mem 2 4).mp (not_lt.mp hle4))
+    obtain ⟨m, hm⟩ := WithZero.ne_zero_iff_exists.mp (w.intValuation_ne_zero 2 h2ne0)
+    rw [← hm] at hle hgt ⊢
+    have h1 : Multiplicative.toAdd m ≤ -3 := WithZero.coe_le_coe.mp hle
+    have h2 : -4 < Multiplicative.toAdd m := WithZero.coe_lt_coe.mp hgt
+    have hm3 : Multiplicative.toAdd m = -3 := by omega
+    rw [← hm3]; rfl
+  have hdecomp : ∀ x : B, x ≠ 0 → ∃ k : ℕ,
+      w.valuation L (algebraMap B L x) = WithZero.exp (-(k : ℤ)) ∧
+      padicValRat 2 (Algebra.norm ℚ (algebraMap B L x)) = (k : ℤ) := by
+    intro x hx
+    have hv0 : w.intValuation x ≠ 0 := w.intValuation_ne_zero x hx
+    obtain ⟨k, hk⟩ : ∃ k : ℕ, w.intValuation x = WithZero.exp (-(k : ℤ)) := by
+      have hle : w.intValuation x ≤ 1 := w.intValuation_le_one x
+      obtain ⟨m, hm⟩ := WithZero.ne_zero_iff_exists.mp hv0
+      have hmle' : m ≤ 1 := WithZero.coe_le_coe.mp (by simpa [← hm] using hle)
+      have hmle : Multiplicative.toAdd m ≤ 0 := hmle'
+      refine ⟨(-Multiplicative.toAdd m).toNat, ?_⟩
+      rw [← hm]
+      have h1 : -((-Multiplicative.toAdd m).toNat : ℤ) = Multiplicative.toAdd m := by omega
+      rw [h1]; rfl
+    have hx3_val : w.intValuation (x ^ 3) = WithZero.exp (-((3 * k : ℕ) : ℤ)) := by
+      rw [map_pow, hk, ← WithZero.exp_nsmul]; congr 1; simp [mul_comm]
+    have hx3_mem : x ^ 3 ∈ Ideal.span {(2 : B) ^ k} := by
+      rw [← Ideal.span_singleton_pow, ← hpow, ← pow_mul]
+      exact (w.intValuation_le_pow_iff_mem (x ^ 3) (3 * k)).mp (by rw [hx3_val])
+    obtain ⟨a, ha_eq⟩ := Ideal.mem_span_singleton.mp hx3_mem
+    have ha0 : a ≠ 0 := fun h0 ↦ pow_ne_zero 3 hx (by rw [ha_eq, h0, mul_zero])
+    have ha_val : w.intValuation a = 1 := by
+      have hm : w.intValuation (x ^ 3) = w.intValuation ((2 : B) ^ k) * w.intValuation a := by
+        rw [ha_eq, map_mul]
+      rw [hx3_val, map_pow, h2val, ← WithZero.exp_nsmul] at hm
+      have hexp : (k • (-3 : ℤ)) = -((3 * k : ℕ) : ℤ) := by simp; ring
+      rw [hexp] at hm
+      exact mul_left_cancel₀ (WithZero.exp_ne_zero (a := -((3 * k : ℕ) : ℤ))) (by simpa using hm.symm)
+    have ha_not : a ∉ w.asIdeal := w.intValuation_eq_one_iff.mp ha_val
+    have hNx : padicValRat 2 (Algebra.norm ℚ (algebraMap B L x)) = (k : ℤ) := by
+      have hmul := congrArg (fun y : B ↦ padicValRat 2 (Algebra.norm ℚ (algebraMap B L y))) ha_eq
+      rw [map_pow, map_pow, map_mul, map_mul, map_pow, map_pow,
+        padicValRat.pow (Algebra.norm ℚ (algebraMap B L x)),
+        padicValRat.mul (pow_ne_zero k (norm_ne_zero_of_ne_zero h2ne0)) (norm_ne_zero_of_ne_zero ha0),
+        padicValRat.pow (Algebra.norm ℚ (algebraMap B L 2)),
+        hN2, hunit a ha_not, add_zero] at hmul
+      omega
+    exact ⟨k, by rw [w.valuation_of_algebraMap, hk], hNx⟩
+  obtain ⟨num, den, hden, hu_eq⟩ := IsFractionRing.div_surjective (A := B) (u : L)
+  have hden0 : den ≠ 0 := nonZeroDivisors.ne_zero hden
+  have hnum0 : num ≠ 0 := fun h0 ↦ u.ne_zero (by rw [← hu_eq, h0, map_zero, zero_div])
+  obtain ⟨kn, hvn, hNn⟩ := hdecomp num hnum0
+  obtain ⟨kd, hvd, hNd⟩ := hdecomp den hden0
+  have hv : Multiplicative.toAdd (w.valuationOfNeZero u) = (kd : ℤ) - kn := by
+    have h : w.valuation L (u : L) = WithZero.exp ((kd : ℤ) - kn) := by
+      rw [← hu_eq, map_div₀, hvn, hvd, ← WithZero.exp_sub]; congr 1; omega
+    have hm : ((w.valuationOfNeZero u : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) =
+        WithZero.exp (Multiplicative.toAdd (w.valuationOfNeZero u)) := rfl
+    rw [← w.valuationOfNeZero_eq u, hm, WithZero.exp_inj] at h
+    exact h
+  have hNu : padicValRat 2 (Algebra.norm ℚ (u : L)) = (kn : ℤ) - kd := by
+    have hdenL : algebraMap B L den ≠ 0 :=
+      (map_ne_zero_iff (algebraMap B L) (IsFractionRing.injective B L)).mpr hden0
+    have hmul : Algebra.norm ℚ (u : L) * Algebra.norm ℚ (algebraMap B L den) =
+        Algebra.norm ℚ (algebraMap B L num) := by
+      rw [← map_mul, ← hu_eq, div_mul_cancel₀ _ hdenL]
+    have hvp := congrArg (padicValRat 2) hmul
+    rw [padicValRat.mul (Algebra.norm_ne_zero_iff.mpr u.ne_zero)
+      (norm_ne_zero_of_ne_zero hden0), hNn, hNd] at hvp
+    omega
+  obtain ⟨r, hr⟩ := hu
+  have hr0 : r ≠ 0 := fun h0 ↦ Algebra.norm_ne_zero_iff.mpr u.ne_zero (by rw [hr, h0, mul_zero])
+  have hsq : padicValRat 2 (Algebra.norm ℚ (u : L)) = 2 * padicValRat 2 r := by
+    rw [hr, padicValRat.mul hr0 hr0]; ring
+  rw [hv]
+  refine ⟨-padicValRat 2 r, ?_⟩
+  omega
+
+/-- **`ℚ₂`-nonsquare test from `toZModPow`**: if `u ∈ ℤ_[2]` satisfies `u ≡ 2^k · a (mod 2^(k+3))`
+with `a` odd and either `k` odd or `a % 8 ≠ 1`, then `(u : ℚ_[2])` is not a square in `ℚ_[2]`. -/
+theorem not_isSquare_padic_of_mod_eight {u : ℤ_[2]} {k : ℕ} {a : ℤ}
+    (hu : PadicInt.toZModPow (k + 3) u = ((2 ^ k * a : ℤ) : ZMod (2 ^ (k + 3))))
+    (ha : ¬ (2 : ℤ) ∣ a)
+    (hbad : Odd k ∨ a % 8 ≠ 1) :
+    ¬ IsSquare (u : ℚ_[2]) := by
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  rintro ⟨x, hx⟩
+  have hx_le : ‖x‖ ≤ 1 := by
+    have hsq : ‖x‖ ^ 2 ≤ 1 := by
+      rw [sq, ← norm_mul, ← hx]
+      exact PadicInt.norm_le_one u
+    nlinarith [norm_nonneg x]
+  let xi : ℤ_[2] := ⟨x, hx_le⟩
+  have hxi : u = xi * xi := by
+    apply Subtype.ext; exact hx
+  have hu_ne : u ≠ 0 := by
+    intro h0
+    rw [h0, map_zero] at hu
+    have hdvd : ((2 ^ (k + 3) : ℕ) : ℤ) ∣ 2 ^ k * a :=
+      (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hu.symm
+    have hpow : ((2 ^ (k + 3) : ℕ) : ℤ) = 2 ^ k * 8 := by push_cast; ring
+    rw [hpow] at hdvd
+    have h8a : (8 : ℤ) ∣ a := (mul_dvd_mul_iff_left (pow_ne_zero k (by norm_num))).mp hdvd
+    exact ha (dvd_trans (by norm_num : (2 : ℤ) ∣ 8) h8a)
+  have hxi_ne : xi ≠ 0 := fun h0 ↦ hu_ne (by rw [hxi, h0, mul_zero])
+  set m : ℕ := xi.valuation
+  have hxi_eq : xi = (2 : ℤ_[2]) ^ m * (PadicInt.unitCoeff hxi_ne : ℤ_[2]) := by
+    have h := PadicInt.unitCoeff_spec hxi_ne
+    simpa [m, mul_comm] using h
+  set v : ℤ_[2] := (PadicInt.unitCoeff hxi_ne : ℤ_[2])
+  have hv_norm : ‖v‖ = 1 := PadicInt.norm_units (PadicInt.unitCoeff hxi_ne)
+  have hu_eq : u = (2 : ℤ_[2]) ^ (2 * m) * (v * v) := by
+    rw [hxi, hxi_eq]; ring
+  have hu_norm : ‖u‖ = (2 : ℝ) ^ (-(k : ℤ)) := by
+    have hmem_k : u ∈ Ideal.span {((2 : ℕ) : ℤ_[2]) ^ k} := by
+      rw [← PadicInt.ker_toZModPow, RingHom.mem_ker]
+      have hproj := congrArg (ZMod.castHom (pow_dvd_pow 2 (by omega : k ≤ k + 3)) (ZMod (2 ^ k))) hu
+      have hcomp := RingHom.congr_fun (PadicInt.zmod_cast_comp_toZModPow (p := 2) k (k + 3) (by omega)) u
+      rw [RingHom.comp_apply] at hcomp
+      rw [hcomp, map_intCast] at hproj
+      rw [hproj]
+      exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr ⟨a, by push_cast; rfl⟩
+    have hnot_k1 : u ∉ Ideal.span {((2 : ℕ) : ℤ_[2]) ^ (k + 1)} := by
+      intro hmem
+      rw [← PadicInt.ker_toZModPow, RingHom.mem_ker] at hmem
+      have hproj := congrArg (ZMod.castHom (pow_dvd_pow 2 (by omega : k + 1 ≤ k + 3)) (ZMod (2 ^ (k + 1)))) hu
+      have hcomp := RingHom.congr_fun (PadicInt.zmod_cast_comp_toZModPow (p := 2) (k + 1) (k + 3) (by omega)) u
+      rw [RingHom.comp_apply] at hcomp
+      rw [hcomp, hmem, map_intCast] at hproj
+      have hdvd : ((2 ^ (k + 1) : ℕ) : ℤ) ∣ 2 ^ k * a :=
+        (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hproj.symm
+      have hpow : ((2 ^ (k + 1) : ℕ) : ℤ) = 2 ^ k * 2 := by push_cast; ring
+      rw [hpow] at hdvd
+      exact ha ((mul_dvd_mul_iff_left (pow_ne_zero k (by norm_num))).mp hdvd)
+    have hle := (PadicInt.norm_le_pow_iff_mem_span_pow u k).mpr hmem_k
+    have hgt : (2 : ℝ) ^ (-((k + 1 : ℕ) : ℤ)) < ‖u‖ :=
+      not_le.mp fun h ↦ hnot_k1 ((PadicInt.norm_le_pow_iff_mem_span_pow u (k + 1)).mp h)
+    have hval := PadicInt.norm_eq_zpow_neg_valuation hu_ne
+    rw [hval] at hle hgt ⊢
+    have h1 : -((u.valuation : ℤ)) ≤ -(k : ℤ) :=
+      (zpow_le_zpow_iff_right₀ (by norm_num : (1 : ℝ) < 2)).mp hle
+    have h2 : -((k + 1 : ℕ) : ℤ) < -(u.valuation : ℤ) :=
+      (zpow_lt_zpow_iff_right₀ (by norm_num : (1 : ℝ) < 2)).mp hgt
+    congr 1; omega
+  have hu_norm2 : ‖u‖ = (2 : ℝ) ^ (-((2 * m : ℕ) : ℤ)) := by
+    rw [hu_eq, norm_mul, norm_mul, norm_pow, hv_norm, mul_one, mul_one,
+      show (2 : ℤ_[2]) = ((2 : ℕ) : ℤ_[2]) from rfl, PadicInt.norm_p]
+    rw [zpow_neg, zpow_natCast, inv_pow]; norm_num
+  have hk_eq : k = 2 * m := by
+    have heq : (2 : ℝ) ^ (-(k : ℤ)) = (2 : ℝ) ^ (-((2 * m : ℕ) : ℤ)) := hu_norm.symm.trans hu_norm2
+    have := (zpow_right_inj₀ (by norm_num : (0 : ℝ) < 2) (by norm_num : (2 : ℝ) ≠ 1)).mp heq
+    omega
+  rcases hbad with hodd | hmod8
+  · rw [hk_eq] at hodd
+    exact Nat.not_even_iff_odd.mpr hodd ⟨m, by omega⟩
+  · subst hk_eq
+    have hsub : (2 : ℤ_[2]) ^ (2 * m) * (v * v - (a : ℤ_[2])) ∈
+        Ideal.span {((2 : ℕ) : ℤ_[2]) ^ (2 * m + 3)} := by
+      rw [← PadicInt.ker_toZModPow, RingHom.mem_ker, mul_sub, ← hu_eq, map_sub, hu,
+        map_mul, map_pow, map_ofNat, map_intCast]
+      push_cast; rw [sub_self]
+    rw [Ideal.mem_span_singleton] at hsub
+    obtain ⟨q, hq⟩ := hsub
+    have hpow_split : ((2 : ℕ) : ℤ_[2]) ^ (2 * m + 3) = (2 : ℤ_[2]) ^ (2 * m) * ((2 : ℕ) : ℤ_[2]) ^ 3 := by
+      rw [pow_add]; rfl
+    rw [hpow_split, mul_assoc] at hq
+    have hvv : v * v - (a : ℤ_[2]) = ((2 : ℕ) : ℤ_[2]) ^ 3 * q :=
+      mul_left_cancel₀ (pow_ne_zero (2 * m) (by norm_num : (2 : ℤ_[2]) ≠ 0)) hq
+    have hmod : PadicInt.toZModPow 3 (v * v - (a : ℤ_[2])) = 0 := by
+      rw [← RingHom.mem_ker, PadicInt.ker_toZModPow, Ideal.mem_span_singleton]
+      exact ⟨q, hvv⟩
+    rw [map_sub, map_mul, map_intCast, sub_eq_zero] at hmod
+    have hsq8 : (PadicInt.toZModPow 3 v) ^ 2 = (a : ZMod 8) := by
+      simpa [sq] using hmod
+    have hodd8 : (a : ZMod 8) = 1 ∨ (a : ZMod 8) = 3 ∨ (a : ZMod 8) = 5 ∨ (a : ZMod 8) = 7 := by
+      have hr : a % 8 = 1 ∨ a % 8 = 3 ∨ a % 8 = 5 ∨ a % 8 = 7 := by
+        have h2a : a % 2 ≠ 0 := fun h0 ↦ ha (Int.dvd_of_emod_eq_zero h0)
+        omega
+      have hcast : ∀ r : ℤ, a % 8 = r → (a : ZMod 8) = (r : ZMod 8) := fun r hr ↦ by
+        rw [← sub_eq_zero, ← Int.cast_sub, ZMod.intCast_zmod_eq_zero_iff_dvd]
+        exact ⟨a / 8, by omega⟩
+      rcases hr with h | h | h | h
+      · exact Or.inl (by rw [hcast 1 h]; rfl)
+      · exact Or.inr (Or.inl (by rw [hcast 3 h]; rfl))
+      · exact Or.inr (Or.inr (Or.inl (by rw [hcast 5 h]; rfl)))
+      · exact Or.inr (Or.inr (Or.inr (by rw [hcast 7 h]; rfl)))
+    have ha1 : (a : ZMod 8) = 1 := by
+      have hdec : ∀ (x y : ZMod 8), x ^ 2 = y → (y = 1 ∨ y = 3 ∨ y = 5 ∨ y = 7) → y = 1 := by decide
+      exact hdec _ _ hsq8 hodd8
+    have hdvd8 : (8 : ℤ) ∣ a - 1 := by
+      have h0 : ((a - 1 : ℤ) : ZMod 8) = 0 := by push_cast; rw [ha1, sub_self]
+      exact (ZMod.intCast_zmod_eq_zero_iff_dvd (a - 1) 8).mp h0
+    exact hmod8 (by omega)
 
 end TauTrack.PrimeLevel
