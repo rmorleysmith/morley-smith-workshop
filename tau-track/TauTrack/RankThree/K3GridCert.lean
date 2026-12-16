@@ -535,4 +535,19 @@ theorem seriesK3_pos_of_grid {x : ℝ} (hx : 0 < x) {c : ℕ → ℝ} {C : ℝ}
       < ((certLB3 P D G l2l l2h LR ul uh boxes : ℚ) : ℝ) := by exact_mod_cast hcert
   linarith
 
+/-! ### Chunks of grid checks -/
+
+/-- The grid checks `checkPoint3` over the points `lo ≤ j < hi`, for chunked kernel checks. -/
+def checkPoints3 (P D M wl wh A inv : ℕ) (vs : List ℤ) (ns : List ℕ) (boxes : List Box3)
+    (lo hi : ℕ) : Bool :=
+  (List.range' lo (hi - lo)).all fun j ↦
+    checkPoint3 P D M wl wh A inv vs (ns.getD j M) (boxes.getD j default) j
+
+theorem checkPoint3_of_checkPoints3 {P D M wl wh A inv : ℕ} {vs : List ℤ} {ns : List ℕ}
+    {boxes : List Box3} {lo hi : ℕ} (h : checkPoints3 P D M wl wh A inv vs ns boxes lo hi = true)
+    {j : ℕ} (h1 : lo ≤ j) (h2 : j < hi) :
+    checkPoint3 P D M wl wh A inv vs (ns.getD j M) (boxes.getD j default) j = true := by
+  simp only [checkPoints3, List.all_eq_true, List.mem_range'_1] at h
+  exact h j ⟨h1, by omega⟩
+
 end TauTrack.RankThree.Grid3
