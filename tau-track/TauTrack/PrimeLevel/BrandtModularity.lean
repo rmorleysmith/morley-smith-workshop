@@ -296,4 +296,225 @@ theorem frobeniusTrace_eq_of_card (W : WeierstrassCurve ℤ) (p : ℕ) [Fact p.P
   rw [frobeniusTrace_map_int, Nat.card_eq_fintype_card]
   exact hcard
 
+/-! ## Integral `2 f` power series for `BrandtPlaneEigen` with arbitrary `d ≥ 1` -/
+
+section ScaledNewform
+
+/-- Elementary integrality lemma: if `R : ℕ → ℤ` satisfies `R 0 = 1 · c` (wait: `R 1 = c`) and
+the Hecke prime-power recurrence `c · R(p^{n+2}) = R(p) · R(p^{n+1}) − c · p · R(p^n)` with
+`c ≠ 0`, then `c ∣ R p`. -/
+private theorem dvd_prime_of_hecke_rec {c : ℤ} (hc : c ≠ 0) (p : ℕ) (R : ℕ → ℤ)
+    (hR0 : R 1 = c)
+    (hrec : ∀ n : ℕ, c * R (p ^ (n + 2)) = R p * R (p ^ (n + 1)) - c * (p : ℤ) * R (p ^ n)) :
+    c ∣ R p := by
+  set a : ℚ := (R p : ℚ) / c
+  set u : ℤ := a.num
+  set v : ℕ := a.den
+  have hvpos : 0 < v := a.pos
+  have hcop : Nat.Coprime u.natAbs v := a.reduced
+  have hcu : c * u = (v : ℤ) * R p := by
+    have hq : (u : ℚ) / (v : ℚ) = (R p : ℚ) / (c : ℚ) := by
+      simpa [u, v] using Rat.num_div_den a
+    have hcQ : (c : ℚ) ≠ 0 := by exact_mod_cast hc
+    have hvQ : (v : ℚ) ≠ 0 := by exact_mod_cast hvpos.ne'
+    have hmul : (c : ℚ) * (u : ℚ) = (v : ℚ) * (R p : ℚ) := by
+      field_simp [hcQ, hvQ] at hq
+      linarith
+    exact_mod_cast hmul
+  -- Define `z : ℕ → ℤ` by `z 0 = 1`, `z 1 = u`, `z (n+2) = u * z (n+1) - p * v^2 * z n`.
+  let z : ℕ → ℤ := fun n ↦ Nat.twoStepInduction (motive := fun _ ↦ ℤ) 1 u
+    (fun _ z0 z1 ↦ u * z1 - (p : ℤ) * (v : ℤ) ^ 2 * z0) n
+  have hz0 : z 0 = 1 := rfl
+  have hz1 : z 1 = u := rfl
+  have hz_step : ∀ n, z (n + 2) = u * z (n + 1) - (p : ℤ) * (v : ℤ) ^ 2 * z n := fun _ ↦ rfl
+  have hcz : ∀ n, c * z n = (v : ℤ) ^ n * R (p ^ n) := fun n ↦ by
+    induction n using Nat.twoStepInduction with
+    | zero => simpa [hz0] using hR0.symm
+    | one => simpa [hz1, pow_one] using hcu
+    | more n ih0 ih1 =>
+      have hstep := hrec n
+      have hmul : c * (c * z (n + 2)) = c * ((v : ℤ) ^ (n + 2) * R (p ^ (n + 2))) := by
+        rw [hz_step]
+        calc c * (c * (u * z (n + 1) - (p : ℤ) * (v : ℤ) ^ 2 * z n))
+            = (c * u) * (c * z (n + 1)) - c * (p : ℤ) * (v : ℤ) ^ 2 * (c * z n) := by ring
+          _ = ((v : ℤ) * R p) * ((v : ℤ) ^ (n + 1) * R (p ^ (n + 1))) -
+                c * (p : ℤ) * (v : ℤ) ^ 2 * ((v : ℤ) ^ n * R (p ^ n)) := by rw [hcu, ih1, ih0]
+          _ = (v : ℤ) ^ (n + 2) * (R p * R (p ^ (n + 1)) - c * (p : ℤ) * R (p ^ n)) := by ring
+          _ = (v : ℤ) ^ (n + 2) * (c * R (p ^ (n + 2))) := by rw [hstep]
+          _ = c * ((v : ℤ) ^ (n + 2) * R (p ^ (n + 2))) := by ring
+      exact mul_left_cancel₀ hc hmul
+  have hv1 : v = 1 := by
+    by_contra hvne
+    have hq : v.minFac.Prime := Nat.minFac_prime hvne
+    set q := v.minFac
+    have hqv : (q : ℤ) ∣ (v : ℤ) := Int.natCast_dvd_natCast.mpr (Nat.minFac_dvd v)
+    have hqu : ¬ (q : ℤ) ∣ u := by
+      intro hd
+      have h1 : q ∣ u.natAbs := Int.natCast_dvd.mp hd
+      have h2 : q ∣ Nat.gcd u.natAbs v := Nat.dvd_gcd h1 (Nat.minFac_dvd v)
+      rw [hcop] at h2
+      exact hq.not_dvd_one h2
+    have hz_mod : ∀ n, (q : ℤ) ∣ (z n - u ^ n) := fun n ↦ by
+      induction n using Nat.twoStepInduction with
+      | zero => simp [hz0]
+      | one => simp [hz1]
+      | more n ih0 ih1 =>
+        rw [hz_step]
+        have h1 : (q : ℤ) ∣ u * (z (n + 1) - u ^ (n + 1)) := dvd_mul_of_dvd_right ih1 u
+        have h2 : (q : ℤ) ∣ (p : ℤ) * (v : ℤ) ^ 2 * z n := by
+          exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right (dvd_pow hqv (by norm_num)) _) _
+        have hdiff := dvd_sub h1 h2
+        have heq : u * (z (n + 1) - u ^ (n + 1)) - (p : ℤ) * (v : ℤ) ^ 2 * z n =
+            (u * z (n + 1) - (p : ℤ) * (v : ℤ) ^ 2 * z n) - u ^ (n + 2) := by ring
+        rwa [heq] at hdiff
+    have hq_not_z : ∀ n, ¬ (q : ℤ) ∣ z n := fun n hd ↦ by
+      have hsub := dvd_sub hd (hz_mod n)
+      have heq : z n - (z n - u ^ n) = u ^ n := by ring
+      rw [heq] at hsub
+      exact hqu ((Int.prime_iff_natAbs_prime.mpr (by simpa using hq)).dvd_of_dvd_pow hsub)
+    have hq_pow_c : ∀ n : ℕ, (q : ℤ) ^ n ∣ c := fun n ↦ by
+      have h1 : (q : ℤ) ^ n ∣ c * z n := by
+        rw [hcz n]
+        exact dvd_mul_of_dvd_left (pow_dvd_pow_of_dvd hqv n) _
+      have hcop_q : IsCoprime ((q : ℤ) ^ n) (z n) :=
+        ((Int.prime_iff_natAbs_prime.mpr (by simpa using hq)).coprime_iff_not_dvd.mpr
+          (hq_not_z n)).pow_left
+      exact hcop_q.dvd_of_dvd_mul_right h1
+    have hbig := hq_pow_c c.natAbs
+    have hnat : q ^ c.natAbs ∣ c.natAbs := by
+      have : ((q ^ c.natAbs : ℕ) : ℤ) ∣ c := by simpa using hbig
+      exact Int.natCast_dvd.mp this
+    have hle := Nat.le_of_dvd (Int.natAbs_pos.mpr hc) hnat
+    have hlt : c.natAbs < q ^ c.natAbs :=
+      lt_of_lt_of_le (Nat.lt_two_pow_self) (Nat.pow_le_pow_left hq.two_le c.natAbs)
+    omega
+  refine ⟨u, ?_⟩
+  rw [hv1, Nat.cast_one, one_mul] at hcu
+  exact hcu.symm
+
+namespace BrandtPlaneEigen
+
+variable {N : ℕ} [Fact N.Prime] [NeZero N] (B : BrandtPlaneEigen N)
+
+/-- Every Fourier coefficient `R(m) = ∑ v_k r_k(2m)` of a `BrandtPlaneEigen` with `2 * B.d ∣ B.R N`
+is divisible by `2 * B.d` (so `a_m(f) ∈ ℤ` for every `m : ℕ`). -/
+theorem two_mul_d_dvd_R (hRN : 2 * B.d ∣ B.R N) (m : ℕ) :
+    2 * B.d ∣ B.R m := by
+  set cut := B.toHeckeEigenCut
+  have h2d : 2 * B.d ≠ 0 := mul_ne_zero (by norm_num) B.hd
+  have hR_ac : ∀ n, (B.R n : ℂ) = (2 * B.d : ℤ) * ac cut.newform n := fun n ↦ by
+    have hq := B.qExpansion_cusp_coeff n
+    rw [ac, cut.coe_newform]
+    change (B.R n : ℂ) = (2 * B.d : ℤ) * (qExpansion 1 B.cusp).coeff n
+    rw [hq]
+    have hdC : (B.d : ℂ) ≠ 0 := by exact_mod_cast B.hd
+    push_cast
+    field_simp [hdC]
+  obtain ⟨sN, hsN⟩ := hRN
+  have hcoeffN : ac cut.newform N = (sN : ℂ) := by
+    have h := hR_ac N
+    rw [hsN] at h
+    have h2dC : ((2 * B.d : ℤ) : ℂ) ≠ 0 := by exact_mod_cast h2d
+    exact mul_left_cancel₀ h2dC (by push_cast at h ⊢; linear_combination -h)
+  induction m using Nat.recOnPosPrimePosCoprime with
+  | zero =>
+    have h0 : (B.R 0 : ℂ) = 0 := by rw [hR_ac 0, ac_zero, mul_zero]
+    have h0Z : B.R 0 = 0 := by exact_mod_cast h0
+    rw [h0Z]; exact dvd_zero _
+  | one =>
+    rw [B.R_one]
+  | prime_pow p e hp he =>
+    clear he
+    by_cases hN : p = N
+    · rcases hN with rfl
+      have heC : (B.R (p ^ e) : ℂ) = ((2 * B.d * sN ^ e : ℤ) : ℂ) := by
+        rw [hR_ac, coeff_level_pow cut.newform cut.newform_χ B.prime e, hcoeffN]
+        push_cast; ring
+      have heZ : B.R (p ^ e) = 2 * B.d * sN ^ e := by exact_mod_cast heC
+      exact ⟨sN ^ e, heZ⟩
+    · have hrec : ∀ n, (2 * B.d) * B.R (p ^ (n + 2)) =
+          B.R p * B.R (p ^ (n + 1)) - (2 * B.d) * (p : ℤ) * B.R (p ^ n) := fun n ↦ by
+        have hC : (((2 * B.d) * B.R (p ^ (n + 2)) : ℤ) : ℂ) =
+            ((B.R p * B.R (p ^ (n + 1)) - (2 * B.d) * (p : ℤ) * B.R (p ^ n) : ℤ) : ℂ) := by
+          push_cast
+          rw [hR_ac (p ^ (n + 2)), hR_ac p, hR_ac (p ^ (n + 1)), hR_ac (p ^ n),
+            coeff_prime_pow_add_two cut.newform cut.newform_χ B.prime hp hN n]
+          push_cast; ring
+        exact_mod_cast hC
+      have hp_dvd : 2 * B.d ∣ B.R p := dvd_prime_of_hecke_rec h2d p B.R B.R_one hrec
+      obtain ⟨ap, hap⟩ := hp_dvd
+      induction e using Nat.twoStepInduction with
+      | zero => rw [pow_zero, B.R_one]
+      | one => rw [pow_one]; exact ⟨ap, hap⟩
+      | more n ih0 ih1 =>
+        obtain ⟨k0, hk0⟩ := ih0
+        obtain ⟨k1, hk1⟩ := ih1
+        refine ⟨ap * k1 - (p : ℤ) * k0, ?_⟩
+        have hstep := hrec n
+        rw [hap, hk1, hk0] at hstep
+        exact mul_left_cancel₀ h2d (by linear_combination hstep)
+  | coprime a b _ _ hab iha ihb =>
+    obtain ⟨ka, hka⟩ := iha
+    obtain ⟨kb, hkb⟩ := ihb
+    refine ⟨ka * kb, ?_⟩
+    have hC : (B.R (a * b) : ℂ) = ((2 * B.d * (ka * kb) : ℤ) : ℂ) := by
+      rw [hR_ac (a * b), ac_mul_coprime cut.newform hab]
+      have haC : ac cut.newform a = (ka : ℂ) := by
+        have h := hR_ac a; rw [hka] at h; push_cast at h
+        have h2dC : (2 * (B.d : ℂ)) ≠ 0 := by exact_mod_cast h2d
+        exact mul_left_cancel₀ h2dC (by linear_combination -h)
+      have hbC : ac cut.newform b = (kb : ℂ) := by
+        have h := hR_ac b; rw [hkb] at h; push_cast at h
+        have h2dC : (2 * (B.d : ℂ)) ≠ 0 := by exact_mod_cast h2d
+        exact mul_left_cancel₀ h2dC (by linear_combination -h)
+      rw [haC, hbC]; push_cast; ring
+    exact_mod_cast hC
+
+/-- Integral power series `φ = 2 · f ∈ ℤ⟦X⟧` attached to `B : BrandtPlaneEigen N`
+(even when `B.d > 1`). -/
+def phiInt : ℤ⟦X⟧ := PowerSeries.mk fun m ↦ B.R m / B.d
+
+theorem coeff_phiInt_eq (hRN : 2 * B.d ∣ B.R N) (m : ℕ) :
+    ((PowerSeries.coeff m B.phiInt : ℤ) : ℂ) = 2 * (qExpansion 1 B.cusp).coeff m := by
+  rw [phiInt, PowerSeries.coeff_mk, B.qExpansion_cusp_coeff m]
+  obtain ⟨k, hk⟩ := B.two_mul_d_dvd_R hRN m
+  have hdiv : B.R m / B.d = 2 * k := by
+    rw [hk, show 2 * B.d * k = (2 * k) * B.d by ring, Int.mul_ediv_cancel _ B.hd]
+  rw [hdiv, hk]
+  have hdC : (B.d : ℂ) ≠ 0 := by exact_mod_cast B.hd
+  push_cast
+  field_simp [hdC]
+
+theorem C_d_mul_phiInt (hRN : 2 * B.d ∣ B.R N) :
+    PowerSeries.C B.d * B.phiInt = PowerSeries.mk B.R := by
+  ext m
+  rw [PowerSeries.coeff_C_mul, phiInt, PowerSeries.coeff_mk, PowerSeries.coeff_mk]
+  obtain ⟨k, hk⟩ := B.two_mul_d_dvd_R hRN m
+  have hdvd : B.d ∣ B.R m := ⟨2 * k, by linear_combination hk⟩
+  exact Int.mul_ediv_cancel' hdvd
+
+/-- Cancel `(C B.d) ^ 2` from the scaled Weierstrass identity `4 d² h² = phiScaled² F inner`
+to obtain the unscaled identity `4 h² = phiInt² F inner` required by `PrimeLevelModularityInput`. -/
+theorem rel_of_scaled_rel (hRN : 2 * B.d ∣ B.R N)
+    {phiScaled F G : ℤ⟦X⟧} {W : WeierstrassCurve ℤ}
+    (hphi : phiScaled = PowerSeries.mk B.R)
+    (hrel : 4 * (PowerSeries.C B.d) ^ 2 * (F * Szpiro.Cartier.theta G - G * Szpiro.Cartier.theta F) ^ 2 =
+      phiScaled ^ 2 * (F * (4 * G ^ 3 + PowerSeries.C W.b₂ * G ^ 2 * F +
+        PowerSeries.C (2 * W.b₄) * G * F ^ 2 + PowerSeries.C W.b₆ * F ^ 3))) :
+    4 * (F * Szpiro.Cartier.theta G - G * Szpiro.Cartier.theta F) ^ 2 =
+      B.phiInt ^ 2 * (F * (4 * G ^ 3 + PowerSeries.C W.b₂ * G ^ 2 * F +
+        PowerSeries.C (2 * W.b₄) * G * F ^ 2 + PowerSeries.C W.b₆ * F ^ 3)) := by
+  have hd2 : (PowerSeries.C B.d : ℤ⟦X⟧) ^ 2 ≠ 0 := by
+    apply pow_ne_zero 2
+    intro h0
+    have := congrArg (PowerSeries.coeff 0) h0
+    simp [B.hd] at this
+  apply mul_left_cancel₀ hd2
+  rw [hphi, ← B.C_d_mul_phiInt hRN, mul_pow] at hrel
+  linear_combination hrel
+
+end BrandtPlaneEigen
+
+end ScaledNewform
+
 end TauTrack.PrimeLevel
