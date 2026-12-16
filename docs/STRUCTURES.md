@@ -10315,3 +10315,28 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The Gross–Zagier formula in Lean (T001, T002, and Néron local heights).
   - The rank-three rule as a Lean theorem with `y_D` torsion as a certificate field.
   - Rank 4, which needs `L″ = 0` where `c_D = 0` (C3).
+
+### 1.324 The corners of the modular triangle decide the twists by `−3` and `−4`; integers as area plus corners (16 Dec 2026)
+
+- **Status.** Numerical, asserted (`docs/VOLUMES-PACKAGE.md` §12; `scripts/numerics/volumes/polyhedral_corners.py`).
+  Classical ingredients: Klein (1884), Gauss–Bonnet, Eichler's mass formula, Gross (1987), Gross–Zagier (1986).
+- **Statement.**
+  1. The regular maps `{3, N}` are `X(N)`: the tetrahedron, octahedron and icosahedron for `N = 3, 4, 5`, the flat
+     torus for 6, and Klein's quartic for 7. Euler's formula is the genus formula.
+  2. For prime `p`: `g(X₀(p)) = (p + 1)/12 − ε₂/4 − ε₃/3`, and `h = (p − 1)/12 + ½[p ≡ 3 (4)] + ⅔[p ≡ 2 (3)] = g + 1`.
+     In each case an integer is an area plus corner defects.
+  3. The hexagonal (`D = −3`) and square (`D = −4`) corners decide the twists `E ⊗ χ_D`.
+     - When `p` is inert, through the Brandt eigenvector at the class with `w = 3` or `w = 2`: `ψ_E(corner) = 0` iff
+       `L(E, 1)L(E^D, 1) = 0` (12 cases).
+     - When `p` splits, through the elliptic point of `X₀(p)`: `φ_E(corner)` is torsion iff
+       `ord L(E) + ord L(E^D) ≥ 3` (58 cases, including 5077a1).
+- **Interactions.**
+  - 1.323: these are the cases `D = −3, −4` of the rule `ord = [p split] + 2[t_D = 0]`.
+  - 1.319: the partition congruences are inertness in `ℤ[ρ]` and `ℤ[i]`; here splitting gives the corners.
+  - 1.316: the mass formula.
+  - 1.321: `E₈` and Leech.
+- **Open.**
+  - In Lean, the `D = −3, −4` cases of the rank-two rule need Gross's formula with `u_D = 3, 2`. The corpus states it
+    for `u = 1`.
+  - The Heegner point at an elliptic point is a single CM value, so its torsion is a small exact computation: the
+    natural first instance of the split side.

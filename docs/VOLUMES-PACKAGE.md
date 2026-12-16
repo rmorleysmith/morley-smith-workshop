@@ -580,3 +580,88 @@ levels, 11, 17 and 19 are Monster primes and the others are not.
   - one empty ordinary slot in `S₂(Γ₁(2411))`, mirrored at weight 2402.
 - Its position is consistent with chance: 56 events against 47.4 expected up to 600, and the `1/ℓ` heuristic
   expects about 2.3 non-ordinary primes for `Δ` between 11 and 10¹⁰, where 2 are known.
+
+## 12. Triangles, Platonic solids, and the two corners of the modular triangle (added 16 Dec 2026)
+
+The owner asked whether the Platonic solids correspond directly to our curves, and whether integers arise from a
+membrane of volume 1 that changes volume when it is twisted or stretched. Checks:
+`scripts/numerics/volumes/polyhedral_corners.py`, all asserted. It uses the Brandt data of `TernarySplit/` and the
+Heegner routine of `scripts/numerics/rank_three/heegner_rank_three.gp`.
+
+**1. The Platonic solids are modular curves** (Klein, *Lectures on the icosahedron*, 1884).
+- The upper half-plane is tiled by the modular triangle, with angles `π/2`, `π/3` and `0`.
+- Folding it up by `Γ(N)` gives the regular map `{3, N}` on `X(N)`: `F = μ/3` triangles, `E = μ/2` edges and
+  `V = μ/N` vertices (the cusps), where `μ = |PSL₂(ℤ/N)|`.
+- Euler's formula `V − E + F = 2 − 2g` is the genus formula of `X(N)`.
+
+| `N` | `μ` | `F, E, V` | genus | shape |
+|---|---|---|---|---|
+| 2 | 6 | 2, 3, 3 | 0 | dihedron |
+| 3 | 12 | 4, 6, 4 | 0 | tetrahedron |
+| 4 | 24 | 8, 12, 6 | 0 | octahedron |
+| 5 | 60 | 20, 30, 12 | 0 | icosahedron |
+| 6 | 72 | 24, 36, 12 | 1 | flat torus `{3, 6}` |
+| 7 | 168 | 56, 84, 24 | 3 | Klein's quartic |
+| 11 | 660 | 220, 330, 60 | 26 | `X(11)`, above `X₀(11) = 11a1` |
+
+The group orders `24, 48, 120` of the owner's table are `2μ` for `N = 3, 4, 5`: the full symmetry groups, with
+reflections. The flat tilings `{3, 6}`, `{6, 3}` and `{4, 4}` are the two lattices with extra symmetry, `ℤ[ρ]` and
+`ℤ[i]` (the CM curves with `j = 0` and `1728`). Beyond them every `{3, N}` is hyperbolic. Each of our curves `X₀(N)`
+is a quotient of `X(N)`, triangulated by `μ₀(N)` copies of the modular triangle (`p + 1` of them for prime `p`).
+Every curve over a number field has such a triangulation (Belyi, 1979; Grothendieck's *dessins d'enfants*).
+
+**2. Volume 1, and the integers as volume plus corners.**
+- Lattices of area 1 in the plane, up to rotation, form exactly the modular triangle `SL₂(ℤ)∖ℍ`. Its hyperbolic area
+  is `π/3`; in Siegel's normalisation the volume of `SL₂(ℝ)/SL₂(ℤ)` is `ζ(2)`.
+- Twisting and stretching a lattice moves it inside the triangle. Its corners `ρ` and `i` are the hexagonal and
+  square lattices, the only ones with extra rotations. The third corner, the cusp, is the infinitely stretched
+  lattice.
+- Adding level `N` covers the triangle `μ₀(N)` times, so the area grows by an integer factor.
+
+The integers then come out of Gauss–Bonnet, as an area plus corrections at the corners. For prime `p`:
+- **genus.** `g(X₀(p)) = (p + 1)/12 − ε₂/4 − ε₃/3`. Here `(p + 1)/12` is the area in units of `4π`, and
+  `ε₂ = 1 + (−4/p)` and `ε₃ = 1 + (−3/p)` count the corners.
+- **class number.** For the definite quaternion algebra the volume is Eichler's mass `Σ 1/w_i = (p − 1)/12`, which is
+  not an integer. The integer `h` is the mass plus the corner defects:
+  `h = (p − 1)/12 + ½·[p ≡ 3 (mod 4)] + ⅔·[p ≡ 2 (mod 3)]`.
+
+  The class with `w = 2` is the square corner and the class with `w = 3` the hexagonal corner. Moreover `h = g + 1`
+  (checked for every prime `5 ≤ p ≤ 400`).
+
+**3. The corners decide the twists by `−3` and `−4`.** A corner is a CM point of discriminant `D = −3` (hexagonal) or
+`D = −4` (square), so it enters the rank rule of 1.323 for the twist `E ⊗ χ_D`.
+- **`p` inert in `ℚ(√D)`.** The corner is the supersingular class with extra units, and Gross's formula reads
+  `L(E, 1)·L(E ⊗ χ_D, 1) = const·ψ_E(corner)²`. Checked at 12 curves on our 13 Brandt levels: `ψ_E(corner) = 0`
+  exactly when `L(E, 1)·L(E^D, 1) = 0`.
+  - At every curve of sign `−1` (43, 53, 89, 163, 197) the eigenvector vanishes at the corner.
+  - At every curve of rank 0 it does not.
+- **`p` split.** The corner is an elliptic point of `X₀(p)`: a vertex of the triangulation where 3 triangles
+  (`D = −3`) or 2 half-triangles (`D = −4`) meet. It is a Heegner point of discriminant `D`. Checked at 58 cases over
+  59 isogeny classes of prime conductor up to 1000, plus 5077a1: the image `φ_E(corner)` is **torsion** exactly when
+  `ord L(E) + ord L(E^D) ≥ 3`, which is Gross–Zagier. The torsion cases are:
+  - rank-1 curves whose `−3` or `−4` twist has rank 2: 229, 277, 797 and 811;
+  - every rank-2 curve: 389, 433, 571, 643, 709 and 997;
+  - 5077a1 at both corners (rank 3).
+
+So the two Platonic tori of the plane, hexagonal and square, sit inside every curve of prime level, either as a
+special supersingular class or as a special vertex of the triangulation. Whether the curve's image of that corner is
+zero, or a point of finite order, decides the rank of the twist by `−3` or `−4`.
+
+**4. The binary polyhedral groups.**
+- The finite unit groups of maximal orders in definite quaternion algebras are cyclic, dicyclic, or the binary
+  polyhedral groups `2T` (24), `2O` (48) and `2I` (120). These orders, 24, 48, 120, are the group orders of the
+  owner's table.
+- Over `ℚ` only `2T` occurs: it is the unit group of the Hurwitz order (`p = 2`), and its 24 elements are the
+  vertices of the 24-cell and the roots of `D₄`.
+- `2O` needs `ℚ(√2)`, and `2I`, the icosians, needs `ℚ(√5)`. With a twisted trace form the icosians are the `E₈`
+  lattice, whose 240 roots are `2·120`.
+- By the McKay correspondence `2T, 2O, 2I ↔ E₆, E₇, E₈`.
+- The "24" of Eichler's mass `(p − 1)/24 = Σ 1/|O_i^×|` is the order of `2T`.
+
+**5. The most stable configuration.** The precise form of "most stable" is minimal energy, not maximal entropy.
+- In dimension 2 the hexagonal lattice minimises the theta function among lattices of area 1 (Montgomery, 1988).
+- In dimensions 8 and 24, `E₈` and Leech are universally optimal: they minimise every completely monotone potential
+  (Cohn–Kumar–Miller–Radchenko–Viazovska, Ann. of Math. 196 (2022)).
+- Those proofs are built from modular forms: Viazovska's functions use `E₂`, `E₄`, `E₆`, `Δ` and theta series.
+- The Voronoi cells are the hexagon (`A₂ = ℤ[ρ]`), the square (`ℤ[i]`), the rhombic dodecahedron (`A₃`), the
+  24-cell (`D₄`, the Hurwitz order), and the cells of `E₈` and Leech.
