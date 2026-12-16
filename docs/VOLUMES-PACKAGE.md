@@ -665,3 +665,40 @@ zero, or a point of finite order, decides the rank of the twist by `−3` or `�
 - Those proofs are built from modular forms: Viazovska's functions use `E₂`, `E₄`, `E₆`, `Δ` and theta series.
 - The Voronoi cells are the hexagon (`A₂ = ℤ[ρ]`), the square (`ℤ[i]`), the rhombic dodecahedron (`A₃`), the
   24-cell (`D₄`, the Hurwitz order), and the cells of `E₈` and Leech.
+
+**6. The function `j`: the corners, `E₈`, and the Monster.** Part 4 of `polyhedral_corners.py` checks these, all
+asserted.
+- **`j` is the triangle function.** `j` maps the modular triangle, with its sides glued, one to one onto the sphere,
+  with `j(ρ) = 0`, `j(i) = 1728` and `j(cusp) = ∞`. These three values are the branch points of Belyi's theorem.
+- **`j` is made from `E₈`.**
+  - `j = E₄³/Δ`, where `E₄ = θ_{E₈}` is the theta series of `E₈`. So `j(ρ) = 0` because `θ_{E₈}` vanishes at the
+    hexagonal corner. Likewise `j − 1728 = E₆²/Δ` vanishes at the square corner.
+  - Expanding, `θ_{E₈}³/Δ = q⁻¹ + 744 + 196884q + 21493760q² + ⋯`.
+  - The constant term is `744 = 3·240 + 24`: the roots of `E₈³` plus the 24 of `1/Δ`.
+- **Moonshine.**
+  - `196884 = 1 + 196883`, where `196883` is the smallest nontrivial representation of the Monster `M` (McKay,
+    1978). Every coefficient of `j − 744` is the dimension of a natural representation of `M` (Conway–Norton, 1979).
+  - The module is built from the Leech lattice (Frenkel–Lepowsky–Meurman, 1988). Borcherds proved the conjecture in
+    1992.
+- **Ogg's primes are a corner count.**
+  - Fold `X₀(p)` by the Fricke involution `w_p`. By Riemann–Hurwitz,
+    `genus(X₀(p)/w_p) = (genus(X₀(p)) + 1)/2 − ν/4`, where `ν` counts the fixed points of `w_p`. Those fixed points
+    are new corners: the CM points of discriminant `−4p` and, when `p ≡ 3 (mod 4)`, `−p`. So
+    `ν = h(−4p) + h(−p)·[p ≡ 3 (mod 4)]`.
+  - The folded triangulation is a sphere (genus 0) exactly for the 15 primes dividing `|M|`: 2, 3, 5, 7, 11, 13,
+    17, 19, 23, 29, 31, 41, 47, 59, 71 (Ogg, 1974, checked here for `p < 200`). Equivalently, for these primes every
+    supersingular `j` lies in `𝔽_p`.
+  - Conway–Norton explained this: for these `p` the Hauptmodul of `Γ₀(p)+` is a McKay–Thompson series.
+  - 1.321 met the same primes through the non-ordinary primes of `Δ`.
+- **Singular moduli and Gross–Zagier.**
+  - At a CM point, `j` is an algebraic integer. `j((1 + √−163)/2) = −640320³ = −(2⁶·3·5·23·29)³`, and
+    `e^{π√163} = 640320³ + 744 − ε` with `ε < 10⁻¹²`.
+  - Every prime `> 3` in that factorisation is inert in both `ℚ(√−3)` and `ℚ(√−163)`. That is, the hexagonal corner
+    and the CM point of discriminant `−163` reduce to the same supersingular class there.
+  - This is Gross–Zagier, *On singular moduli* (J. reine angew. Math. 355 (1985)): the primes dividing
+    `j(τ₁) − j(τ₂)` are those at which both CM curves are supersingular, and they are at most `D₁D₂/4`. That paper
+    is the prototype of their height formula (1986), the hypothesis `GrossZagier` of 1.325.
+
+So `j` connects the corners, `E₈` and the Leech lattice, the Monster, and the Gross–Zagier formula. The Monster
+enters our curves only through the genus count and the coefficients of `j`. The singular moduli enter through the
+same supersingular classes as the Brandt eigenvectors of §12.3.

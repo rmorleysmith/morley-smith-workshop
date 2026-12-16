@@ -16,6 +16,8 @@
      discriminant D. Gross-Zagier (and Gross-Kohnen-Zagier when E has sign -1) ties phi_E(tau) to the twist.
    Checked: psi_E(corner) = 0 exactly when L(E, 1) L(E^D, 1) = 0, and phi_E(tau) is torsion exactly when the twist
    has the predicted higher order.
+4. j: j(rho) = 0, j(i) = 1728, j = theta_E8^3/Delta; Ogg's genus-zero primes for X_0(p)/w_p are the primes dividing
+   the order of the Monster; the singular modulus at -163 factors over primes inert in both CM fields.
 Exact where it says so; floats (torsion to 1e-25, analytic ranks) are looked at, as in rank_three/.
 
 Run from the workshop root:
@@ -171,4 +173,28 @@ for N in sorted(byN):
 print(f"   {n_split} cases: phi_E(corner) torsion exactly when ord L(E) + ord L(E^D) >= 3. Corners where phi_E is torsion (N, curve, D, sign, ord L(E), ord L(E^D)):")
 for e in events:
     print("     ", e)
+
+# ---------------------------------------------------------------- 4. j: the corners, E8, Ogg's Monster primes
+# j maps the modular triangle onto the sphere with j(rho) = 0, j(i) = 1728, j(cusp) = infinity; j = theta_E8^3 / Delta.
+assert int(pari("round(real(ellj(I)))")) == 1728 and int(pari("round(abs(ellj((-1+sqrt(-3))/2)))")) == 0
+jq = pari("my(th = 1 + 240*sum(n=1,12,sigma(n,3)*'q^n) + O('q^13), de = 'q*prod(n=1,12,(1-'q^n)^24) + O('q^14)); "
+          "Vec('q*th^3/de)")
+assert [int(jq[k]) for k in range(4)] == [1, 744, 196884, 21493760]
+monster = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 41, 47, 59, 71]
+ogg = []
+for p in primes(200):
+    g = int(pari.mfdim([p, 2], 1))
+    nu = 2 if p in (2, 3) else int(pari.qfbclassno(-4 * p)) + (int(pari.qfbclassno(-p)) if p % 4 == 3 else 0)
+    gplus = Fraction(g + 1, 2) - Fraction(nu, 4)  # Riemann-Hurwitz for X_0(p) -> X_0(p)/w_p
+    assert gplus.denominator == 1 and gplus >= 0, p
+    if gplus == 0:
+        ogg.append(p)
+assert ogg == monster, ogg
+J = -640320 ** 3
+assert abs(complex(pari("ellj((1+sqrt(-163))/2)")) - J) < 1e-3
+for q in [int(x) for x in pari.factor(J)[0] if int(x) > 3]:
+    assert kron(-3, q) == -1 and kron(-163, q) == -1, q
+print("4. j(i) = 1728, j(rho) = 0; theta_E8^3/Delta = 1/q + 744 + 196884 q + 21493760 q^2 + ...; "
+      f"genus X_0(p)/w_p = 0 for p < 200 exactly at {ogg} (the primes dividing |M|, Ogg 1974); "
+      "j((1+sqrt-163)/2) = -640320^3 = -(2^6.3.5.23.29)^3, every prime > 3 inert in Q(sqrt-3) and Q(sqrt-163)")
 print("ALL POLYHEDRAL CORNER CHECKS PASSED")

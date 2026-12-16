@@ -10340,6 +10340,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     for `u = 1`.
   - The Heegner point at an elliptic point is a single CM value, so its torsion is a small exact computation: the
     natural first instance of the split side.
+- **Addendum: `j`.** `j(ρ) = 0` and `j(i) = 1728`, and `j = θ_{E₈}³/Δ`. Folding `X₀(p)` by `w_p` gives
+  genus 0 exactly at the 15 primes dividing `|M|` (Ogg), a count of area plus corners in which the fixed points of
+  `w_p` are CM points of discriminant `−4p` and `−p`. Singular moduli factor over primes inert in both CM fields
+  (Gross–Zagier 1985). VOLUMES §12.6.
 
 ### 1.325 The rank-three rule in Lean, with Gross–Zagier as a named hypothesis; `37b1 ⊗ χ₋₁₃₉` (16 Dec 2026)
 
@@ -10361,3 +10365,32 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - 1.323: the numerics.
   - 1.324: the corners `D = −3, −4`.
   - T020, T002, T001: the Gross–Zagier programme.
+
+### 1.326 Strong BSD from a prime-level certificate; `353a1` and `353a2` (T018, 16 Dec 2026)
+
+- **Status.** Lean, standard axioms only (`tau-track/TauTrack/PrimeLevel/`, 22 modules; `TauTrack/Level353/`,
+  294 modules). Reviewed by a clean rebuild of all 316 modules (no failures or warnings, peak 6.6 GB), `#print axioms`
+  on the general theorem and all instances, and PARI.
+- **Statement.**
+  - `strongBSD_of_primeLevelCertificate`: for an elliptic curve `E` of odd prime conductor `N` with sign `+1`, a
+    `PrimeLevelCertificate` gives strong BSD. Its fields are all checkable data:
+    - a minimal integral model with `|Δ| = N^k`, its split node mod `N`, the Tamagawa product and torsion;
+    - the exact value `L(f, 1) = Ω·n·∏c/tors²` for a natural number `n`;
+    - modularity through a period bridge with denominator and the Fricke relation;
+    - a class-number-one Heegner field with the Kolyvagin pole-separation witnesses at every prime outside a finite
+      set;
+    - a descent specification for `Ш` at that finite set.
+
+    The theorem proves `#Ш = n`.
+  - Instances: `353a1 = [1, 1, 1, −2, 16]` directly, and `353a2 = [1, 1, 1, −7, 4]` across the 2-isogeny. `73a1`,
+    `109a1` and `113a1` are re-derived through the certificate.
+- **Open.**
+  - The other 12 rank-0 classes of prime conductor `300 < N < 700`. Eleven are registered in the generator and need
+    only generating and building.
+  - `557a1` needs the primitive determinant-4 Hecke chart.
+  - `571a1` (`#Ш = 4`) needs `Ш[4] = Ш[2]`, through the Cassels–Tate pairing or a second 2-descent.
+  - Report in `tasks/done/T018-prime-level-rule.md` §6.
+- **Interactions.**
+  - T017 (the twelve classes below 300).
+  - 1.293 (ten curves of conductor 11, 17, 19).
+  - 1.325 (the rank-three rule, which needs Gross–Zagier where this needs only Kolyvagin at rank 0).
