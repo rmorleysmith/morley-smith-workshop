@@ -22,7 +22,7 @@ constant vector is the equilibrium. Three general facts follow.
   the lattice `O_i` (its kissing number, as `2 nrd` takes the value `2`) is `#O_i^×`, so Eichler's
   mass formula is a sum of inverse kissing numbers.
 
-Classical: M. Eichler (1955, 1973), J. Voight, *Quaternion Algebras*, ch. 25 and 41. The
+Classical: M. Eichler (1955, 1973), J. Voight, *Quaternion Algebras* (2021). The
 `BrandtSystem` form over `ℚ` is `CauchyDirichlet.BrandtSystem.cusp_orthogonality`.
 -/
 

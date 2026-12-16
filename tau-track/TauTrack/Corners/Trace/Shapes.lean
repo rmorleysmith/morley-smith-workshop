@@ -41,7 +41,7 @@ and by the local factor `1 − (d/p)` that counts how it embeds at `p`. This fil
 Classical (recalled): M. Eichler, *Zur Zahlentheorie der Quaternionen-Algebren* (1955) and *The
 basis problem for modular forms and the traces of the Hecke operators* (1973); A. Hurwitz (1885) for
 the class number relations; B. Gross, *Heights and the special values of L-series* (1987), §1;
-J. Voight, *Quaternion Algebras*, ch. 30 and 41. No novelty is claimed.
+J. Voight, *Quaternion Algebras* (2021). No novelty is claimed.
 -/
 
 open Finset

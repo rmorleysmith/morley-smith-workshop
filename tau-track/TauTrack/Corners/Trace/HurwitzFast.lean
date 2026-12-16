@@ -19,8 +19,8 @@ too slow beyond `D ≈ 100`. Here the reduced forms are listed by `(a, b)` alone
 * `hurwitzClassNumber_eq_fastH`: **`H(D) = fastH D`**, the weighted count over `redList D`;
   `hurwitzClassNumber_eq_fastH6`: `6 H(D)` is the integer `fastH6 D`.
 
-No novelty is claimed: this is the classical enumeration of reduced forms (Cohen, *A Course in
-Computational Algebraic Number Theory*, Algorithm 5.3.5).
+No novelty is claimed: this is the classical enumeration of reduced forms (H. Cohen, *A Course in
+Computational Algebraic Number Theory*, ch. 5).
 -/
 
 namespace TauTrack.Corners.Trace
