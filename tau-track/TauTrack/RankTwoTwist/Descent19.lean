@@ -42,7 +42,7 @@ namespace TauTrack.RankTwoTwist.Descent
 
 section Nineteen
 
-local instance : Fact (Nat.Prime 19) := ⟨by norm_num⟩
+local instance factPrime19_1 : Fact (Nat.Prime 19) := ⟨by norm_num⟩
 
 /-- The simple root `e = 46 e_{M19} ∈ ℤ₁₉` of `f`, `e ≡ 5 (mod 19)`. -/
 noncomputable def eW : ℤ_[19] := 46 * eZ
@@ -262,7 +262,7 @@ theorem two_dvd_of_nineteen_mem_W (p : modelW.toAffine.f.Factors)
 section Local19
 
 attribute [local instance 10000] IsDedekindDomain.HeightOneSpectrum.instAlgebraAdicCompletion
-local instance : Fact (Nat.Prime 19) := ⟨by norm_num⟩
+local instance factPrime19_2 : Fact (Nat.Prime 19) := ⟨by norm_num⟩
 
 /-- **The local claim, on coordinates.** For `(x, y) ∈ W(ℚ₁₉)` with `x ≠ e`, the 19-adic
 valuation of `x − e` is even. Write `f = (X − e) h` with `h ≡ (X − 15)² (mod 19)`. If `v(x) < 0`

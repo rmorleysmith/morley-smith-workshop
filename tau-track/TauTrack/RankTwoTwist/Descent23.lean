@@ -40,7 +40,7 @@ namespace TauTrack.RankTwoTwist.Descent
 
 section TwentyThree
 
-local instance : Fact (Nat.Prime 23) := ⟨by norm_num⟩
+local instance factPrime23_1 : Fact (Nat.Prime 23) := ⟨by norm_num⟩
 
 theorem toZMod_eq_zero_iff_norm_lt_one23 (x : ℤ_[23]) :
     PadicInt.toZMod x = 0 ↔ ‖x‖ < 1 := by
@@ -361,7 +361,7 @@ end TwentyThree
 section Local23
 
 attribute [local instance 10000] IsDedekindDomain.HeightOneSpectrum.instAlgebraAdicCompletion
-local instance : Fact (Nat.Prime 23) := ⟨by norm_num⟩
+local instance factPrime23_2 : Fact (Nat.Prime 23) := ⟨by norm_num⟩
 
 /-- The place `23` of `ℚ`. -/
 noncomputable def placeTwentyThree : HeightOneSpectrum (𝓞 ℚ) :=
