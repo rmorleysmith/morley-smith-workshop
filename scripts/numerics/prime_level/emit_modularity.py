@@ -344,23 +344,100 @@ def emit_theta_files(out_dir: Path, data: Dict) -> Tuple[List[Path], List[int]]:
     # Linear combination for f_N: sum c_j * sh_j[m] = nf_den * an[m]
     nf_terms = data["nf_terms"]
     nf_den = data["nf_den"]
-    comb_parts = []
-    for pos_i, (idx, c) in enumerate(nf_terms):
-        term = f"(sh{N}_{idx}.getD m 0 : Int)"
-        if c == 1:
-            comb_parts.append(term if pos_i == 0 else f"+ {term}")
-        elif c == -1:
-            comb_parts.append(f"-{term}" if pos_i == 0 else f"- {term}")
-        elif c > 0:
-            comb_parts.append(f"{c} * {term}" if pos_i == 0 else f"+ {c} * {term}")
-        else:
-            comb_parts.append(f"({c}) * {term}" if pos_i == 0 else f"- {-c} * {term}")
-    comb_lhs = " ".join(comb_parts)
+    # Linear-time O(M) kernel verification of the newform combination (avoids O(M^2) List.getD!)
     flines.extend([
+        "private def scaleList (c : Int) : List Nat → List Int",
+        "  | [] => []",
+        "  | x :: xs => (c * (x : Int)) :: scaleList c xs",
+        "",
+        "private theorem scaleList_length (c : Int) : ∀ xs : List Nat, (scaleList c xs).length = xs.length",
+        "  | [] => rfl",
+        "  | _ :: xs => congrArg Nat.succ (scaleList_length c xs)",
+        "",
+        "private theorem scaleList_getD (c : Int) : ∀ (xs : List Nat) (m : Nat),",
+        "    m < xs.length → (scaleList c xs).getD m 0 = c * (xs.getD m 0 : Int)",
+        "  | [], _, h => absurd h (Nat.not_lt_zero _)",
+        "  | _ :: _, 0, _ => rfl",
+        "  | _ :: xs, m + 1, h => scaleList_getD c xs m (Nat.lt_of_succ_lt_succ h)",
+        "",
+        "private def addScaled (c : Int) : List Nat → List Int → List Int",
+        "  | x :: xs, a :: acc => (a + c * (x : Int)) :: addScaled c xs acc",
+        "  | _, _ => []",
+        "",
+        "private theorem addScaled_length (c : Int) : ∀ (xs : List Nat) (acc : List Int),",
+        "    xs.length = acc.length → (addScaled c xs acc).length = acc.length",
+        "  | [], [], _ => rfl",
+        "  | _ :: xs, _ :: acc, h => congrArg Nat.succ (addScaled_length c xs acc (Nat.succ.inj h))",
+        "  | [], _ :: _, h => Nat.noConfusion h",
+        "  | _ :: _, [], h => Nat.noConfusion h",
+        "",
+        "private theorem addScaled_getD (c : Int) : ∀ (xs : List Nat) (acc : List Int) (m : Nat),",
+        "    m < xs.length → m < acc.length →",
+        "    (addScaled c xs acc).getD m 0 = acc.getD m 0 + c * (xs.getD m 0 : Int)",
+        "  | [], _, _, h, _ => absurd h (Nat.not_lt_zero _)",
+        "  | _, [], _, _, h => absurd h (Nat.not_lt_zero _)",
+        "  | _ :: _, _ :: _, 0, _, _ => rfl",
+        "  | _ :: xs, _ :: acc, m + 1, hx, ha =>",
+        "      addScaled_getD c xs acc m (Nat.lt_of_succ_lt_succ hx) (Nat.lt_of_succ_lt_succ ha)",
+        "",
+        "private def eqScaled (d : Int) : List Int → List Int → Bool",
+        "  | [], [] => true",
+        "  | x :: xs, y :: ys => decide (x = d * y) && eqScaled d xs ys",
+        "  | _, _ => false",
+        "",
+        "private theorem eqScaled_sound (d : Int) : ∀ (xs ys : List Int),",
+        "    eqScaled d xs ys = true → ∀ m < xs.length, xs.getD m 0 = d * ys.getD m 0",
+        "  | [], [], _, _, hm => absurd hm (Nat.not_lt_zero _)",
+        "  | _ :: xs, _ :: ys, h, m, hm => by",
+        "      simp only [eqScaled, Bool.and_eq_true, decide_eq_true_eq] at h",
+        "      cases m with",
+        "      | zero => exact h.1",
+        "      | succ k => exact eqScaled_sound d xs ys h.2 k (Nat.lt_of_succ_lt_succ hm)",
+        "  | [], _ :: _, h, _, _ => Bool.noConfusion h",
+        "  | _ :: _, [], h, _, _ => Bool.noConfusion h",
+        "",
+    ])
+    # Build left-nested accumulator acc_0, acc_1, ..., acc_{r-1}
+    i0, c0 = nf_terms[0]
+    acc_expr = f"scaleList ({c0}) sh{N}_{i0}"
+    lhs_expr = f"({c0}) * (sh{N}_{i0}.getD m 0 : Int)"
+    flines.append(f"private def combAcc{N}_0 : List Int := {acc_expr}")
+    flines.append(
+        f"private theorem combAcc{N}_0_len : combAcc{N}_0.length = {M_nf + 1} := by"
+    )
+    flines.append(f"  rw [combAcc{N}_0, scaleList_length, sh{N}_{i0}_len]")
+    for step_i, (idx, c) in enumerate(nf_terms[1:], start=1):
+        flines.append(
+            f"private def combAcc{N}_{step_i} : List Int := addScaled ({c}) sh{N}_{idx} combAcc{N}_{step_i - 1}"
+        )
+        flines.append(
+            f"private theorem combAcc{N}_{step_i}_len : combAcc{N}_{step_i}.length = {M_nf + 1} := by"
+        )
+        flines.append(
+            f"  rw [combAcc{N}_{step_i}, addScaled_length _ _ _ (by rw [sh{N}_{idx}_len, combAcc{N}_{step_i - 1}_len]), combAcc{N}_{step_i - 1}_len]"
+        )
+        lhs_expr = f"({lhs_expr}) + ({c}) * (sh{N}_{idx}.getD m 0 : Int)"
+    last_i = len(nf_terms) - 1
+    flines.extend([
+        "",
         "set_option maxRecDepth 200000 in",
+        f"private theorem sh{N}_comb_ok : eqScaled {nf_den} combAcc{N}_{last_i} an{N} = true := by decide +kernel",
+        "",
         f"theorem sh{N}_comb : ∀ m ≤ {M_nf},",
-        f"    {comb_lhs} = {nf_den} * an{N}.getD m 0 := by",
-        "  decide +kernel",
+        f"    {lhs_expr} = {nf_den} * an{N}.getD m 0 := by",
+        "  intro m hm",
+        f"  have h := eqScaled_sound {nf_den} combAcc{N}_{last_i} an{N} sh{N}_comb_ok m (by rw [combAcc{N}_{last_i}_len]; exact Nat.lt_succ_of_le hm)",
+    ])
+    for step_i in range(last_i, 0, -1):
+        idx, c = nf_terms[step_i]
+        flines.append(
+            f"  rw [combAcc{N}_{step_i}, addScaled_getD _ _ _ m (by rw [sh{N}_{idx}_len]; exact Nat.lt_succ_of_le hm) (by rw [combAcc{N}_{step_i - 1}_len]; exact Nat.lt_succ_of_le hm)] at h"
+        )
+    flines.append(
+        f"  rw [combAcc{N}_0, scaleList_getD _ _ m (by rw [sh{N}_{i0}_len]; exact Nat.lt_succ_of_le hm)] at h"
+    )
+    flines.extend([
+        "  exact h",
         "",
         f"/-- The {nlat} theta shell lists indexed by `Nat`. -/",
         f"def sh{N} : Nat → List Nat",
@@ -1143,10 +1220,9 @@ def emit_x0(out_dir: Path, data: Dict, fg: Dict) -> List[Path]:
         "open TauTrack.BSDLadder.X0ThirtySeven (zN zT cartier_theta_eq)",
         "open TauTrack.BSDLadder.X0ThreeEightyNine (AgreeTo)",
         "open TauTrack.HeegnerDenom.BoxSlicePure TauTrack.HeegnerDenom.BoxSliceBridge",
-        "open TauTrack.HeegnerBridge.Instances",
     ])
     if uses_e4 or uses_e4N:
-        xlines.append("open TauTrack.HeegnerDenom.DeltaFormN")
+        xlines.append("open TauTrack.HeegnerBridge.Instances TauTrack.HeegnerDenom.DeltaFormN")
     xlines.extend([
         "",
         f"theorem agreeX0_{N} : ∀ k < {data['nlat']}, AgreeTo {M_x0} (thetaZ (lat{N} k)) (zN (shX0_{N} k)) := by",
@@ -1837,38 +1913,17 @@ def emit_modularity_lean(out_dir: Path, data: Dict, fg: Dict) -> Path:
         f"  rcases eq_or_ne p {N} with rfl | hN",
         f"  · rw [frobeniusTrace_curve{N}_level, coeff_cusp{N}_level]; norm_cast",
         f"  refine frobeniusTrace_curve{N}_of_unit hp2 hN fun hdvd ↦ ?_",
-        "  have hdvdN : p ∣ " + str(lead_c) + " := Int.ofNat_dvd.mp hdvd",
-        f"  have hle : p ≤ {max(small_primes)} := by",
+        f"  have hdvdN : p ∣ {lead_c} := Int.ofNat_dvd.mp hdvd",
     ])
-    # Prove p | lead_c -> p in small_primes!
+    # Prove p | lead_c -> p in small_primes via hp.out.dvd_mul!
     fac_dict = factorint(lead_c)
-    fac_prod = " * ".join(f"{q} ^ {e}" for q, e in sorted(fac_dict.items()))
-    lines.extend([
-        f"    have hfac : {lead_c} = {fac_prod} := by norm_num",
-        "    rw [hfac] at hdvdN",
-    ])
-    # Better: use `Nat.le_of_dvd` directly OR split prime factors via `hp.out.dvd_mul`!
-    # Wait: splitting prime factors via `hp.out.dvd_mul` gives `p = q_i` directly in 3 lines with ZERO `interval_cases`!
-    lines.pop()  # remove hfac line
-    lines.pop()  # remove hle line
-    # Rewrite clean prime-factor contradiction:
     q_list = sorted(fac_dict.keys())
-    lines.append(f"  have hfac : ({lead_c} : ℕ) = {' * '.join(f'{q} ^ {fac_dict[q]}' for q in q_list)} := by norm_num")
-    lines.append("  rw [hfac] at hdvdN")
-    # Iteratively peel off factors with hp.out.dvd_mul
     if len(q_list) == 1:
         q0 = q_list[0]
+        lines.append(f"  have hfac : ({lead_c} : ℕ) = {q0} ^ {fac_dict[q0]} := by norm_num")
+        lines.append("  rw [hfac] at hdvdN")
         lines.append(f"  exact hp{q0} ((Nat.prime_dvd_prime_iff_eq hp.out (by norm_num)).mp (hp.out.dvd_of_dvd_pow hdvdN))")
     else:
-        for idx_q, q in enumerate(q_list[:-1]):
-            rem_name = f"hrem{idx_q}"
-            src = "hdvdN" if idx_q == 0 else f"hrem{idx_q - 1}"
-            lines.append(f"  rcases hp.out.dvd_mul.mp {src} with hq{q} | {rem_name}")
-            if idx_q == len(q_list) - 2:
-                # Wait: in Lean `a * b * c` associates left `((a * b) * c)`!
-                pass
-        # Actually associate RIGHT using parentheses `q0^e0 * (q1^e1 * (...))` so `hp.out.dvd_mul.mp` peels q0, q1, ...!
-        lines = lines[: -len(q_list) * 1 - 2]  # roll back cleanly
         rhs_r = f"{q_list[-1]} ^ {fac_dict[q_list[-1]]}"
         for q in reversed(q_list[:-1]):
             rhs_r = f"{q} ^ {fac_dict[q]} * ({rhs_r})"
@@ -2178,8 +2233,8 @@ def emit_bridge(out_dir: Path, data: Dict, fg: Dict) -> Path:
         lines.append(f"  isGlobalMinimal_nsE1 hN_ns_{N}")
     else:
         lines.extend([
-            "  TauCeti.WeierstrassCurve.isGlobalMinimal_baseChange_of_isCoprime",
-            f"    (by rw [Δ_curve{N}]; simp [c₄, b₂, b₄, Int.isCoprime_iff_gcd_eq_one]; decide)",
+            f"  WeierstrassCurve.isGlobalMinimal_baseChange_of_isCoprime (O := ℤ) curve{N}",
+            f"    (by rw [Δ_curve{N}, Int.isCoprime_iff_gcd_eq_one]; simp [WeierstrassCurve.c₄, WeierstrassCurve.b₂, WeierstrassCurve.b₄]; decide)",
         ])
     pc3, pc2, pc1, pc0 = Pcert["p_coeffs"]
     c3, c2, c1_c, c0 = Pcert["c_coeffs"]

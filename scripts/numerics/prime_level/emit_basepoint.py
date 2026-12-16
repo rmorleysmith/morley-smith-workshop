@@ -32,6 +32,15 @@ def _cmul_lean(expr: str, c: int) -> str:
     return f"(cert_cmul_neg ({expr}) {-c} (Int.natCast_nonneg {-c}))"
 
 
+def _fold_tree(parts: Sequence[str], combine) -> str:
+    """Balanced binary tree fold (depth ceil(log2 n)) to avoid Lean maxRecDepth on 100+ term sums."""
+    assert len(parts) > 0
+    if len(parts) == 1:
+        return parts[0]
+    mid = len(parts) // 2
+    return combine(_fold_tree(parts[:mid], combine), _fold_tree(parts[mid:], combine))
+
+
 def _fmt_int_paren(x: int) -> str:
     return f"({x})" if x < 0 else str(x)
 
@@ -499,9 +508,7 @@ def emit_base_cert(out_dir: Path, data: Dict, fg: Dict, cm: Dict, cm14: Dict) ->
             parts = [f"{abs(v)} * m{wpref}_{N}_{i}" for i, v in pairs]
         else:
             parts = [f"{_fmt_int_paren(v)} * e{wpref}_{N}_{i}" for i, v in pairs]
-        acc = parts[0]
-        for p in parts[1:]:
-            acc = f"({acc}) + {p}"
+        acc = _fold_tree(parts, lambda a, b: f"({a} + {b})")
         return acc if use_abs else f"({acc}) % MMc_{N}"
 
     # Emit A10, A11, A20, A21, A30, A31 and re/im residuals for each target k!
@@ -818,28 +825,19 @@ def emit_base_cert(out_dir: Path, data: Dict, fg: Dict, cm: Dict, cm14: Dict) ->
         if not pairs:
             return "0"
         parts = [f"C {_fmt_int_paren(v)} * {wpref}Z_{N}_{i}" for i, v in pairs]
-        acc = parts[0]
-        for p in parts[1:]:
-            acc = f"({acc}) + {p}"
-        return acc
+        return _fold_tree(parts, lambda a, b: f"({a} + {b})")
 
     def _a_mf_expr(pairs, wpref: str) -> str:
         if not pairs:
             return "0"
         parts = [f"({_fmt_int_paren(v)} : ℂ) • {wpref}MF_{N}_{i}" for i, v in pairs]
-        acc = parts[0]
-        for p in parts[1:]:
-            acc = f"({acc}) + {p}"
-        return acc
+        return _fold_tree(parts, lambda a, b: f"({a} + {b})")
 
     def _a_cert_expr(pairs, wpref: str) -> str:
         if not pairs:
             return "cert_zero_cm"
         parts = [_cmul_lean(f"cert_{wpref}_{N}_{i}", v) for i, v in pairs]
-        acc = parts[0]
-        for p in parts[1:]:
-            acc = f"({acc}).add {p}"
-        return f"cert_mod_eq ({acc})"
+        return f"cert_mod_eq ({_fold_tree(parts, lambda a, b: f'(({a}).add ({b}))')})"
 
     dp41 = d_K * p41
     dp61 = d_K * p61
@@ -1381,8 +1379,8 @@ def emit_basepoint(out_dir: Path, data: Dict, fg: Dict, cm: Dict, cm14: Dict) ->
         f"theorem nonsingular_yK{N} : (E{N}Q⁄{K}).toAffine.Nonsingular {_fmt_K(xK)} {_fmt_K(yK)} := by",
         "  rw [Affine.nonsingular_iff, Affine.equation_iff]",
         "  simp only [WeierstrassCurve.baseChange, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆]",
-        "  refine ⟨by simp only [pow_succ, pow_zero, one_mul]; ext <;> simp <;> norm_num, Or.inr ?_⟩",
-        f"  intro h; have := congrArg QuadraticAlgebra.{dy_proj} h; simp at this; norm_num at this",
+        "  refine ⟨by simp only [pow_succ, pow_zero, one_mul]; simp [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def], Or.inr ?_⟩",
+        f"  intro h; have := congrArg QuadraticAlgebra.{dy_proj} h; simp at this; norm_num [QuadraticAlgebra.norm_def] at this",
         "",
         f"def yK{N} : (E{N}Q⁄{K}).toAffine.Point := .some {_fmt_K(xK)} {_fmt_K(yK)} nonsingular_yK{N}",
         "",
@@ -1490,8 +1488,8 @@ def emit_basepoint(out_dir: Path, data: Dict, fg: Dict, cm: Dict, cm14: Dict) ->
         f"    (by intro h; have := congrArg QuadraticAlgebra.{hphi_ne_proj} h; norm_num at this)",
         f"    cm_{N}_F cm_{N}_G cm_{N}_phi cm_{N}_H",
         f"    {_fmt_K(xK)} {_fmt_K(yK)} nonsingular_yK{N}",
-        "    (by ext <;> simp <;> norm_num)",
-        "    (by simp only [sq, WeierstrassCurve.baseChange, map_a₁, map_a₃]; ext <;> simp <;> norm_num)",
+        "    (by simp [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def])",
+        "    (by simp only [sq, WeierstrassCurve.baseChange, map_a₁, map_a₃]; simp [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def])",
         "",
         f"@[simp] theorem heckeBaseOne{N}_yK : heckeBaseOne{N}.yK = yK{N} := rfl",
         "",

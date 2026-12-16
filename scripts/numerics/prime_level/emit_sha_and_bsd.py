@@ -63,6 +63,17 @@ def emit_strong_bsd_ns(out_dir: Path, data: Dict) -> Path:
     needs_vc = (spec.target1_ainvs != spec.work_ainvs)
     k_str = f"({k})" if k < 0 else str(k)
 
+    eq_map_lems = ["WeierstrassCurve.map"]
+    if any(c == 0 for c in spec.work_ainvs):
+        eq_map_lems.append("map_zero")
+    if any(abs(c) == 1 for c in spec.work_ainvs):
+        eq_map_lems.append("map_one")
+    if any(c < 0 for c in spec.work_ainvs):
+        eq_map_lems.append("map_neg")
+    if any(abs(c) > 1 for c in spec.work_ainvs):
+        eq_map_lems.append("map_ofNat")
+    eq_map_str = ", ".join(eq_map_lems)
+
     lines = [
         HEADER,
         "import TauTrack.NeumannSetzer.Family",
@@ -280,7 +291,7 @@ theorem finrank_eq_three : Module.finrank ℚ K = 3 := by
   rw [t.powerBasis.finrank, ← t.powerBasis.natDegree_minpoly, t.powerBasis_gen,
     RingOfIntegers.minpoly_rat_coe,
     Polynomial.natDegree_map_eq_of_injective (Int.cast_injective (α := ℚ)), hmin]
-  compute_degree; norm_num
+  compute_degree!
 
 /-- The signed field discriminant is negative and at least `−139`. -/
 theorem discr_neg_and_ge : discr K < 0 ∧ -139 ≤ discr K := by
@@ -461,7 +472,7 @@ theorem isMaximal_span_p2 : (Ideal.span {θ ^ 2 - θ - 7} : Ideal (𝓞 K)).IsMa
     have h := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span rfl : θ ^ 2 - θ - 7 ∈ P)
     simpa only [map_sub, map_pow, map_ofNat] using h
   have hinv : q θ * (q θ + 1) = 1 := by
-    linear_combination hrel + (q θ + 4) * hq2
+    linear_combination hrel + (q θ + 3) * hq2
   rw [Ideal.Quotient.maximal_ideal_iff_isField_quotient]
   refine ⟨⟨0, 1, h10.symm⟩, mul_comm, fun {x} hx ↦ ?_⟩
   have hmem : x ∈ s := by rw [hs_univ]; exact Finset.mem_univ x
@@ -951,17 +962,12 @@ private theorem two_dvd_w1_valuationOfNeZero_of_isSquare (w₁ w₂ : HeightOneS
   have hn : padicValRat 2 (Algebra.norm ℚ (u : L)) + (j₁ + 2 * j₂) = i₁ + 2 * i₂ := by
     rw [← hni, ← hnj, ← padicValRat.mul hNu hNy, ← map_mul, hmul]
   have hv₁ : Multiplicative.toAdd (w₁.valuationOfNeZero u) - (j₁ : ℤ) = -(i₁ : ℤ) := by
-    have h1 := w₁.valuationOfNeZero_eq u
-    have h2 : w₁.valuation L ((u : L) * algebraMap B L y) = w₁.valuation L (algebraMap B L x) :=
-      congrArg (w₁.valuation L) hmul
-    rw [map_mul, h1, hvj₁, hvi₁] at h2
-    have h3 : ((w₁.valuationOfNeZero u : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) *
-        WithZero.exp (-(j₁ : ℤ)) =
-        WithZero.exp (Multiplicative.toAdd (w₁.valuationOfNeZero u) - (j₁ : ℤ)) := by
-      change WithZero.exp _ * WithZero.exp _ = _
-      rw [← WithZero.exp_add, sub_eq_add_neg]
-    rw [h3, WithZero.exp_inj] at h2
-    exact h2
+    have hv : w₁.valuation L (u : L) * WithZero.exp (-(j₁ : ℤ)) = WithZero.exp (-(i₁ : ℤ)) := by
+      rw [← hvi₁, ← hvj₁, ← map_mul, hmul]
+    have hm : ((w₁.valuationOfNeZero u : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) =
+        WithZero.exp (Multiplicative.toAdd (w₁.valuationOfNeZero u)) := rfl
+    rw [← w₁.valuationOfNeZero_eq u, hm, ← WithZero.exp_add, WithZero.exp_inj] at hv
+    linarith
   obtain ⟨r, hr⟩ := hu
   have hr0 : r ≠ 0 := fun h ↦ hNu (by rw [hr, h, mul_zero])
   have hpad : padicValRat 2 (Algebra.norm ℚ (u : L)) = 2 * padicValRat 2 r := by
@@ -984,9 +990,9 @@ theorem root_A_curve139a1Model_eq : 4 * 𝐓 ^ 3 + 5 * 𝐓 ^ 2 - 12 * 𝐓 - 16
     exact (AdjoinRoot.aeval_eq _).trans AdjoinRoot.mk_self
   simp only [map_add, map_mul, map_pow, aeval_X, aeval_C] at h
   have h5 : (4 : 𝐀) * algebraMap ℚ 𝐀 (5 / 4) = 5 := by
-    rw [← map_ofNat (algebraMap ℚ 𝐀) 4, ← map_mul]; norm_num
-  have h3 : algebraMap ℚ 𝐀 (-3) = -3 := by simp
-  have h4 : algebraMap ℚ 𝐀 (-4) = -4 := by simp
+    rw [← map_ofNat (algebraMap ℚ 𝐀) 4, ← map_mul, show (4 : ℚ) * (5 / 4) = 5 by norm_num, map_ofNat]
+  have h3 : algebraMap ℚ 𝐀 (-3) = -3 := by rw [map_neg, map_ofNat]
+  have h4 : algebraMap ℚ 𝐀 (-4) = -4 := by rw [map_neg, map_ofNat]
   rw [h3, h4] at h
   linear_combination 4 * h - 𝐓 ^ 2 * h5
 
@@ -994,7 +1000,7 @@ noncomputable def tA139 : 𝐀 := 𝐓 ^ 2 + algebraMap ℚ 𝐀 (5 / 4) * 𝐓 
 
 theorem tA139_cube : tA139 ^ 3 - 8 * tA139 - 9 = 0 := by
   have h5 : (4 : 𝐀) * algebraMap ℚ 𝐀 (5 / 4) = 5 := by
-    rw [← map_ofNat (algebraMap ℚ 𝐀) 4, ← map_mul]; norm_num
+    rw [← map_ofNat (algebraMap ℚ 𝐀) 4, ← map_mul, show (4 : ℚ) * (5 / 4) = 5 by norm_num, map_ofNat]
   have h4t : 4 * tA139 = 4 * 𝐓 ^ 2 + 5 * 𝐓 - 8 := by
     dsimp only [tA139]; linear_combination 𝐓 * h5
   have h64 : 64 * (tA139 ^ 3 - 8 * tA139 - 9) = 0 := by
@@ -1002,7 +1008,7 @@ theorem tA139_cube : tA139 ^ 3 - 8 * tA139 - 9 = 0 := by
     rw [hcube, h4t]
     linear_combination (16 * 𝐓 ^ 3 + 40 * 𝐓 ^ 2 - 23 * 𝐓 + 4) * root_A_curve139a1Model_eq
   have h64inv : algebraMap ℚ 𝐀 (1 / 64) * 64 = 1 := by
-    rw [← map_ofNat (algebraMap ℚ 𝐀) 64, ← map_mul]; norm_num
+    rw [← map_ofNat (algebraMap ℚ 𝐀) 64, ← map_mul, show (1 / 64 : ℚ) * 64 = 1 by norm_num, map_one]
   calc tA139 ^ 3 - 8 * tA139 - 9 = algebraMap ℚ 𝐀 (1 / 64) * (64 * (tA139 ^ 3 - 8 * tA139 - 9)) := by
         rw [← mul_assoc, h64inv, one_mul]
     _ = 0 := by rw [h64, mul_zero]
@@ -1012,11 +1018,11 @@ theorem projFactor_tA139 (p : curve139a1Model.toAffine.f.Factors) :
       curve139a1Model.toAffine.squarefree_f p tA139 =
       AdjoinRoot.root (p : ℚ[X]) ^ 2 +
         algebraMap ℚ (AdjoinRoot (p : ℚ[X])) (5 / 4) * AdjoinRoot.root (p : ℚ[X]) - 2 := by
-  have hroot : AdjoinRoot.projFactor curve139a1Model.toAffine.f_ne_zero
-      curve139a1Model.toAffine.squarefree_f p 𝐓 = AdjoinRoot.root (p : ℚ[X]) := by
-    change AdjoinRoot.lift _ _ _ (AdjoinRoot.mk _ X) = _
-    rw [AdjoinRoot.lift_mk, aeval_X]
+  have hroot := AdjoinRoot.projFactor_mk curve139a1Model.toAffine.f_ne_zero
+    curve139a1Model.toAffine.squarefree_f X p
+  simp only [AdjoinRoot.mk_X] at hroot
   simp only [tA139, map_sub, map_add, map_mul, map_pow, map_ofNat, AlgHom.commutes, hroot]
+  rfl
 
 /-- The unit `η = t² − 2t − 4` with inverse `t + 2` and norm `+1`. -/
 noncomputable def unitEta139 : curve139a1Model.toAffine.Aˣ :=
@@ -1029,11 +1035,11 @@ noncomputable def unitPi139 : curve139a1Model.toAffine.Aˣ :=
   ⟨tA139 ^ 2 - tA139 - 7, algebraMap ℚ 𝐀 (1 / 2) * (tA139 + 1),
     by
       have h2 : algebraMap ℚ 𝐀 (1 / 2) * 2 = 1 := by
-        rw [← map_ofNat (algebraMap ℚ 𝐀) 2, ← map_mul]; norm_num
+        rw [← map_ofNat (algebraMap ℚ 𝐀) 2, ← map_mul, show (1 / 2 : ℚ) * 2 = 1 by norm_num, map_one]
       linear_combination algebraMap ℚ 𝐀 (1 / 2) * tA139_cube + h2,
     by
       have h2 : algebraMap ℚ 𝐀 (1 / 2) * 2 = 1 := by
-        rw [← map_ofNat (algebraMap ℚ 𝐀) 2, ← map_mul]; norm_num
+        rw [← map_ofNat (algebraMap ℚ 𝐀) 2, ← map_mul, show (1 / 2 : ℚ) * 2 = 1 by norm_num, map_one]
       linear_combination algebraMap ℚ 𝐀 (1 / 2) * tA139_cube + h2⟩
 
 theorem val_unitEta139 : (unitEta139 : 𝐀) = tA139 ^ 2 - 2 * tA139 - 4 := rfl
@@ -1062,7 +1068,11 @@ private theorem norm_in_A_139 (u : curve139a1Model.toAffine.Aˣ) (c0 c1 c2 : ℤ
           AdjoinRoot (p0 : ℚ[X])) := by
     rw [hu]
     simp only [map_add, map_mul, map_pow, map_intCast, projFactor_tA139, ← hθ]
-  rw [hval, ← Algebra.coe_norm_int, Cubic139.norm_coords hmin hgen]
+  rw [hval]
+  exact (Algebra.coe_norm_int ((c0 : 𝓞 (AdjoinRoot (p0 : ℚ[X]))) +
+    (c1 : 𝓞 (AdjoinRoot (p0 : ℚ[X]))) * θ +
+    (c2 : 𝓞 (AdjoinRoot (p0 : ℚ[X]))) * θ ^ 2)).symm.trans
+    (congrArg Int.cast (Cubic139.norm_coords hmin hgen c0 c1 c2))
 
 theorem norm_unitEta139 : Algebra.norm ℚ (unitEta139 : 𝐀) = 1 := by
   have h := norm_in_A_139 unitEta139 (-4) (-2) 1 (by rw [val_unitEta139]; push_cast; ring)
@@ -1106,7 +1116,7 @@ theorem unitEta139_mem_selmerGroupA :
         curve139a1Model.toAffine.squarefree_f p (unitEta139 : 𝐀)
     rw [← algebraMap_factorEquivCurve139a1Model, RingEquiv.apply_symm_apply, val_unitEta139]
     change algebraMap (𝓞 (AdjoinRoot (p : ℚ[X]))) (AdjoinRoot (p : ℚ[X])) (θ ^ 2 - 2 * θ - 4) = _
-    simp only [map_add, map_sub, map_mul, map_pow, map_ofNat, projFactor_tA139, ← hθ]
+    simp only [map_sub, map_mul, map_pow, map_ofNat, projFactor_tA139, ← hθ]
   rw [← hb, HeightOneSpectrum.valuation_of_unit_eq, toAdd_one]
   exact dvd_zero 2
 
@@ -1200,9 +1210,10 @@ theorem mem_selmerGroupA_empty_or_mul_pi {ι : Type*} (Loc : ι → Type*)
       rw [← he]; change algebraMap (𝓞 L) L (e (e.symm (θ ^ 2 - θ - 7))) = _
       rw [RingEquiv.apply_symm_apply]
     rw [he2, ← Algebra.coe_norm_int, Cubic139.norm_p2 hmin hgen,
-      show ((4 : ℤ) : ℚ) = (2 : ℚ) ^ 2 by norm_num, padicValRat.pow (by norm_num),
+      show ((4 : ℤ) : ℚ) = ((2 : ℕ) : ℚ) ^ 2 by norm_num,
+      padicValRat.pow ((2 : ℕ) : ℚ),
       padicValRat.self (p := 2) (by norm_num)]
-    ring
+    norm_num
   have hunit : ∀ a : B, a ∉ w₁.asIdeal → a ∉ w₂.asIdeal →
       padicValRat 2 (Algebra.norm ℚ (algebraMap B L a)) = 0 := by
     intro a ha1 ha2
@@ -1647,10 +1658,10 @@ theorem exists_coords_baseChange139 (s : 𝐀) : ∃ U V W : L,
           rw [← map_ofNat (algebraMap L 𝐀) 5, ← map_neg, ← map_mul]; congr 1; ring
         rw [h67, h11, h5]; ring
   rw [hT2, hT]
-  simp only [AdjoinRoot.algebraMap_eq]
   have hneg7 : algebraMap L 𝐀 (-7 / 4 : L) = -algebraMap L 𝐀 (7 / 4 : L) := by rw [← map_neg]; congr 1; ring
   have hneg5 : algebraMap L 𝐀 (-5 / 16 : L) = -algebraMap L 𝐀 (5 / 16 : L) := by rw [← map_neg]; congr 1; ring
   rw [hneg7, hneg5]
+  simp only [AdjoinRoot.algebraMap_eq]
   ring
 
 theorem coords_eq_zero_baseChange139 (c0 c1 c2 : L)
@@ -1662,11 +1673,13 @@ theorem coords_eq_zero_baseChange139 (c0 c1 c2 : L)
   have htL : tL139 L = algebraMap L 𝐀 (-2 : L) + algebraMap L 𝐀 (5 / 4 : L) * 𝐓 + 𝐓 ^ 2 := by
     rw [tL139, ← h54]; simp only [map_neg, map_ofNat]; ring
   have htL2 : (tL139 L) ^ 2 = algebraMap L 𝐀 (9 : L) + algebraMap L 𝐀 (11 / 4 : L) * 𝐓 - 𝐓 ^ 2 := by
-    have h4 := four_T_eq_tL139 L
-    rw [htL] at h4
+    have h4 : (tL139 L) ^ 2 = 4 * 𝐓 - tL139 L + 7 := by
+      linear_combination -(four_T_eq_tL139 L)
     have h11 : algebraMap L 𝐀 (11 / 4 : L) = 4 - algebraMap L 𝐀 (5 / 4 : L) := by
       rw [← map_ofNat (algebraMap L 𝐀) 4, ← map_sub]; congr 1; ring
-    rw [h11]; linear_combination -h4
+    rw [h4, htL, h11]
+    simp only [map_neg, map_ofNat]
+    ring
   have hpoly : AdjoinRoot.mk (curve139a1Model.baseChange L).toAffine.f
       (C (c1 - c2) * X ^ 2 + C ((5 / 4 : L) * c1 + (11 / 4 : L) * c2) * X +
         C (c0 - 2 * c1 + 9 * c2)) = 0 := by
@@ -1946,7 +1959,7 @@ private theorem notMem_localCondition_of_mod8_139
       have h4xT : 4 * (algebraMap L 𝐀 x - 𝐓) =
           algebraMap L 𝐀 (4 * x + 7) + algebraMap L 𝐀 (-1 : L) * tL139 L +
             algebraMap L 𝐀 (-1 : L) * (tL139 L) ^ 2 := by
-        simp only [map_add, map_sub, map_mul, map_neg, map_one, map_ofNat]
+        simp only [map_add, map_mul, map_neg, map_one, map_ofNat]
         linear_combination -(four_T_eq_tL139 L)
       rw [h4xT] at hk
       have hz0 : algebraMap L 𝐀 (f0 U V W - (4 * x + 7)) +
@@ -2327,7 +2340,7 @@ theorem finrank_eq_three : Module.finrank ℚ K = 3 := by
   rw [t.powerBasis.finrank, ← t.powerBasis.natDegree_minpoly, t.powerBasis_gen,
     RingOfIntegers.minpoly_rat_coe,
     Polynomial.natDegree_map_eq_of_injective (Int.cast_injective (α := ℚ)), hmin]
-  compute_degree; norm_num
+  compute_degree!
 
 theorem discr_neg_and_ge : discr K < 0 ∧ -716 ≤ discr K := by
   let t : IntegralPrimitiveElement K := ⟨θ, hgen⟩
@@ -2945,7 +2958,7 @@ theorem root_A_curve179a1Model_eq : 8 * 𝐓 ^ 3 - 8 * 𝐓 - 6 = 0 := by
     exact (AdjoinRoot.aeval_eq _).trans AdjoinRoot.mk_self
   simp only [map_sub, map_pow, aeval_X, aeval_C] at h
   have h8 : (8 : 𝐀) * algebraMap ℚ 𝐀 (3 / 4) = 6 := by
-    rw [← map_ofNat (algebraMap ℚ 𝐀) 8, ← map_mul]; norm_num
+    rw [← map_ofNat (algebraMap ℚ 𝐀) 8, ← map_mul, show (8 : ℚ) * (3 / 4) = 6 by norm_num, map_ofNat]
   linear_combination 8 * h + h8
 
 noncomputable def unitEta179 : curve179a1Model.toAffine.Aˣ :=
@@ -2962,10 +2975,9 @@ theorem norm_unitEta179 : Algebra.norm ℚ (unitEta179 : 𝐀) = 1 := by
   rw [hprod]
   let p0 : curve179a1Model.toAffine.f.Factors := default
   obtain ⟨θ, hmin, hgen, hθ⟩ := exists_generator_curve179a1Model p0
-  have hroot : AdjoinRoot.projFactor curve179a1Model.toAffine.f_ne_zero
-      curve179a1Model.toAffine.squarefree_f p0 𝐓 = AdjoinRoot.root (p0 : ℚ[X]) := by
-    change AdjoinRoot.lift _ _ _ (AdjoinRoot.mk _ X) = _
-    rw [AdjoinRoot.lift_mk, aeval_X]
+  have hroot := AdjoinRoot.projFactor_mk curve179a1Model.toAffine.f_ne_zero
+    curve179a1Model.toAffine.squarefree_f X p0
+  simp only [AdjoinRoot.mk_X] at hroot
   have hval : AdjoinRoot.projFactor curve179a1Model.toAffine.f_ne_zero
       curve179a1Model.toAffine.squarefree_f p0 (unitEta179 : 𝐀) =
       ((((-19 : ℤ) : 𝓞 (AdjoinRoot (p0 : ℚ[X]))) + ((5 : ℤ) : 𝓞 (AdjoinRoot (p0 : ℚ[X]))) * θ +
@@ -2974,7 +2986,12 @@ theorem norm_unitEta179 : Algebra.norm ℚ (unitEta179 : 𝐀) = 1 := by
     rw [val_unitEta179]
     simp only [map_add, map_sub, map_mul, map_pow, map_intCast, map_ofNat, hroot, hθ]
     ring
-  rw [hval, ← Algebra.coe_norm_int, Cubic716.norm_coords hmin hgen]
+  rw [hval]
+  have hnorm := (Algebra.coe_norm_int (((-19 : ℤ) : 𝓞 (AdjoinRoot (p0 : ℚ[X]))) +
+    ((5 : ℤ) : 𝓞 (AdjoinRoot (p0 : ℚ[X]))) * θ +
+    ((1 : ℤ) : 𝓞 (AdjoinRoot (p0 : ℚ[X]))) * θ ^ 2)).symm.trans
+    (congrArg Int.cast (Cubic716.norm_coords hmin hgen (-19) 5 1))
+  rw [hnorm]
   norm_num
 
 theorem unitEta179_mem_selmerGroupA :
@@ -2990,10 +3007,9 @@ theorem unitEta179_mem_selmerGroupA :
     ⟨θ ^ 2 + 5 * θ - 19, 40 * θ ^ 2 + 101 * θ + 95,
       by linear_combination (40 * θ + 301) * heq,
       by linear_combination (40 * θ + 301) * heq⟩
-  have hroot : AdjoinRoot.projFactor curve179a1Model.toAffine.f_ne_zero
-      curve179a1Model.toAffine.squarefree_f p 𝐓 = AdjoinRoot.root (p : ℚ[X]) := by
-    change AdjoinRoot.lift _ _ _ (AdjoinRoot.mk _ X) = _
-    rw [AdjoinRoot.lift_mk, aeval_X]
+  have hroot := AdjoinRoot.projFactor_mk curve179a1Model.toAffine.f_ne_zero
+    curve179a1Model.toAffine.squarefree_f X p
+  simp only [AdjoinRoot.mk_X] at hroot
   have hb : Units.map (algebraMap (curve179a1Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p)
       (AdjoinRoot (p : ℚ[X])) : _ →* AdjoinRoot (p : ℚ[X]))
       (Units.map ((factorEquivCurve179a1Model p).symm : 𝓞 (AdjoinRoot (p : ℚ[X])) →*
@@ -3575,6 +3591,17 @@ def emit_strong_bsd_hecke(out_dir: Path, data: Dict) -> Path:
     (p1, c1), (p2, c2) = pair
     eq_pair = _fmt_zmod_eq_curve(spec.work_ainvs)
 
+    eq_map_lems = ["WeierstrassCurve.map"]
+    if any(c == 0 for c in spec.work_ainvs):
+        eq_map_lems.append("map_zero")
+    if any(abs(c) == 1 for c in spec.work_ainvs):
+        eq_map_lems.append("map_one")
+    if any(c < 0 for c in spec.work_ainvs):
+        eq_map_lems.append("map_neg")
+    if any(abs(c) > 1 for c in spec.work_ainvs):
+        eq_map_lems.append("map_ofNat")
+    eq_map_str = ", ".join(eq_map_lems)
+
     lines = [
         HEADER,
         "import TauTrack.HeegnerDenom.HeckePackaging",
@@ -3613,11 +3640,11 @@ def emit_strong_bsd_hecke(out_dir: Path, data: Dict) -> Path:
         f"      simp only [isTateTerminal_I_add_one, variableChange_def, curve{N}, Δ, b₂, b₄, b₆, b₈]",
         "      norm_num)",
         "",
-        f"private theorem curve{N}_equation_iff (p : ℕ) (x y : ZMod p) :",
+        f"private theorem curve{N}_zmod_eq_iff (p : ℕ) (x y : ZMod p) :",
         f"    (curve{N}.map (Int.castRingHom (ZMod p))).toAffine.Equation x y ↔",
         f"      {eq_pair.replace('xy.1', 'x').replace('xy.2', 'y')} := by",
         "  rw [Affine.equation_iff]",
-        "  simp only [WeierstrassCurve.map, map_zero, map_one, map_neg, map_ofNat]",
+        f"  simp only [{eq_map_str}]",
         "  constructor <;> intro h <;> linear_combination h",
         "",
     ]
@@ -3633,7 +3660,7 @@ def emit_strong_bsd_hecke(out_dir: Path, data: Dict) -> Path:
             "      rw [isElliptic_iff]; decide",
             "    rw [← pointCount_eq_card_point, pointCount_def,",
             f"      Nat.card_congr (Equiv.subtypeEquivRight fun xy : ZMod {pp} × ZMod {pp} ↦",
-            f"        curve{N}_equation_iff {pp} xy.1 xy.2),",
+            f"        curve{N}_zmod_eq_iff {pp} xy.1 xy.2),",
             "      Nat.card_eq_fintype_card]",
             "  rw [hcount]; clear hcount; decide +kernel",
             "",
@@ -3655,9 +3682,9 @@ def emit_strong_bsd_hecke(out_dir: Path, data: Dict) -> Path:
         "",
         f"private theorem frobeniusTrace_curve{N}_two :",
         f"    (curve{N}.baseChange (ZMod 2)).frobeniusTrace = {a2_val} := by",
-        f"  have h := traces{N} 2 (by norm_num)",
-        f"  rw [qExpansion_cusp{N}_coeff_eq 2 (by norm_num)] at h",
-        f"  simp only [an{N}] at h",
+        f"  have h := traces{N} 2",
+        f"  have ha : an{N}.getD 2 0 = {a2_val} := by decide",
+        f"  rw [qExpansion_cusp{N}_coeff_eq 2 (by norm_num), ha] at h",
         "  have hZ : (curve" + f"{N}.map (Int.castRingHom (ZMod 2))).frobeniusTrace = ({a2_val} : ℤ) := by",
         "    exact_mod_cast h",
         "  simpa [WeierstrassCurve.baseChange, eq_intCast] using hZ",

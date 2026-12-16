@@ -653,13 +653,27 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
     ])
     if gal_is_neg:
         # Exact mirror of Saturation109: galConj • yK = -yK and quadTwistEquiv yK = bcRat (equivEmin G)!
+        def _rat_map_lems(q: Fraction) -> str:
+            ls = []
+            if q.denominator > 1:
+                ls.append("map_div₀")
+            if q.numerator < 0:
+                ls.append("map_neg")
+            if abs(q.numerator) >= 2 or q.denominator >= 2:
+                ls.append("map_ofNat")
+            if abs(q.numerator) == 1:
+                ls.append("map_one")
+            if q.numerator == 0:
+                ls.append("map_zero")
+            return ", ".join(ls)
+
         lines.extend([
             f"  have hx1 : 4 * (({d_tw} : ℤ) : {K}) * {_fmt_K(xK, K)} = ({_fmt_rat_bare(qx1[0])} : {K}) := by",
-            "    ext <;> simp <;> norm_num",
+            "    simp [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def]",
             f"  have hy1 : 4 * (({d_tw} : ℤ) : {K}) * {sqrt_sym} *",
             f"      (2 * {_fmt_K(yK, K)} + (curve{N}.a₁ : {K}) * {_fmt_K(xK, K)} + (curve{N}.a₃ : {K})) =",
             f"      ({_fmt_rat_bare(qy1[0])} : {K}) := by",
-            f"    ext <;> simp{'' if is_k2 else f' [{sqrt_sym}]'} <;> norm_num",
+            f"    simp [QuadraticAlgebra.ext_iff{'' if is_k2 else f', {sqrt_sym}'}]; norm_num [QuadraticAlgebra.norm_def]",
             f"  have he1 : quadTwistEquiv curve{N} (D := {d_tw}) (by norm_num) {sqrt_sq} yK{N} =",
             f"      bcRat {K} ((quadTwist curve{N} ({d_tw}))⁄ℚ) (equivEmin{N} G{N}_min) := by",
             f"    rw [equivEmin{N}_G]",
@@ -667,15 +681,15 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
             f"    rw [ebc, yK{N}]",
             f"    refine (quadTwistEquiv_some curve{N} (D := {d_tw}) (by norm_num) {sqrt_sq}",
             f"      nonsingular_yK{N}).trans (some_eq_some ?_ ?_)",
-            "    · simpa [map_div₀, map_neg, map_ofNat] using hx1",
-            "    · simpa [map_div₀, map_neg, map_ofNat] using hy1",
+            f"    · simpa [{_rat_map_lems(qx1[0])}] using hx1",
+            f"    · simpa [{_rat_map_lems(qy1[0])}] using hy1",
             f"  have hxs : {gal_conj}.toAlgHom {_fmt_K(xK, K)} = {_fmt_K(xKc, K)} := by",
             "    ext",
-            f"    · simp [{gal_conj}]{'' if (is_k2 or xK[1] == 0) else '; norm_num'}",
+            f"    · simp [{gal_conj}]{'; norm_num [QuadraticAlgebra.norm_def]' if (xK[1] == 0 and xK[0].denominator > 1) else ('' if (is_k2 or xK[1] == 0) else '; norm_num')}",
             f"    · simp [{gal_conj}]{'; norm_num' if xK[1].denominator > 1 else ''}",
             f"  have hys : {gal_conj}.toAlgHom {_fmt_K(yK, K)} = {_fmt_K(yKc, K)} := by",
             "    ext",
-            f"    · simp [{gal_conj}]{'' if (is_k2 or yK[1] == 0) else '; norm_num'}",
+            f"    · simp [{gal_conj}]{'; norm_num [QuadraticAlgebra.norm_def]' if (yK[1] == 0 and yK[0].denominator > 1) else ('' if (is_k2 or yK[1] == 0) else '; norm_num')}",
             f"    · simp [{gal_conj}]{'; norm_num' if yK[1].denominator > 1 else ''}",
             f"  have hgal_neg : Affine.Point.map {gal_conj}.toAlgHom yK{N} = -yK{N} := by",
             f"    rw [yK{N}, Affine.Point.map_some, Affine.Point.neg_some]",
@@ -683,7 +697,7 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
             "    · exact hxs",
             f"    · simp only [Affine.negY, E{N}Q, curve{N}, WeierstrassCurve.baseChange,",
             "        map_a₁, map_a₃, hys]",
-            "      ext <;> simp <;> norm_num",
+            "      simp [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def]",
             "  rw [hgal_neg, sub_neg_eq_add, ← two_nsmul, map_nsmul, he1, ← map_nsmul, ← map_nsmul]",
         ])
     else:
@@ -705,11 +719,11 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
             f"      nonsingular_yK{N}).trans (some_eq_some hx1 hy1)⟩",
             f"  have hxs : {gal_conj}.toAlgHom {_fmt_K(xK, K)} = {_fmt_K(xKc, K)} := by",
             "    ext",
-            f"    · simp [{gal_conj}]{'' if (is_k2 or xK[1] == 0) else '; norm_num'}",
+            f"    · simp [{gal_conj}]{'; norm_num [QuadraticAlgebra.norm_def]' if (xK[1] == 0 and xK[0].denominator > 1) else ('' if (is_k2 or xK[1] == 0) else '; norm_num')}",
             f"    · simp [{gal_conj}]{'; norm_num' if xK[1].denominator > 1 else ''}",
             f"  have hys : {gal_conj}.toAlgHom {_fmt_K(yK, K)} = {_fmt_K(yKc, K)} := by",
             "    ext",
-            f"    · simp [{gal_conj}]{'' if (is_k2 or yK[1] == 0) else '; norm_num'}",
+            f"    · simp [{gal_conj}]{'; norm_num [QuadraticAlgebra.norm_def]' if (yK[1] == 0 and yK[0].denominator > 1) else ('' if (is_k2 or yK[1] == 0) else '; norm_num')}",
             f"    · simp [{gal_conj}]{'; norm_num' if yK[1].denominator > 1 else ''}",
             "  obtain ⟨hs, es⟩ : ∃ hs,",
             f"      Affine.Point.map {gal_conj}.toAlgHom yK{N} =",

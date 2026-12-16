@@ -31,6 +31,15 @@ def _cmul_lean(expr: str, c: int) -> str:
     return f"(cert_cmul_neg ({expr}) {-c} (Int.natCast_nonneg {-c}))"
 
 
+def _fold_tree(parts: Sequence[str], combine) -> str:
+    """Balanced binary tree fold (depth ceil(log2 n)) to avoid Lean maxRecDepth on 100+ term sums."""
+    assert len(parts) > 0
+    if len(parts) == 1:
+        return parts[0]
+    mid = len(parts) // 2
+    return combine(_fold_tree(parts[:mid], combine), _fold_tree(parts[mid:], combine))
+
+
 def _fmt_int_paren(x: int) -> str:
     return f"({x})" if x < 0 else str(x)
 
@@ -401,10 +410,7 @@ def emit_bezout(out_dir: Path, data: Dict, fg: Dict, bez: Dict) -> List[Path]:
             parts = [f"{abs(c)} * m{pref}_{N}_{i}" for c, i in pairs]
         else:
             parts = [f"{_fmt_int_paren(c)} * e{pref}_{N}_{i}" for c, i in pairs]
-        acc = parts[0]
-        for p in parts[1:]:
-            acc = f"({acc}) + {p}"
-        return acc
+        return _fold_tree(parts, lambda a, b: f"({a} + {b})")
 
     rlines.append(f"def eUb_{N} : Int := ({_sum_raw_mon(u_nz, 'Umon', False)}) % MMb_{N}")
     rlines.append(f"def mUb_{N} : Int := {_sum_raw_mon(u_nz, 'Umon', True)}")
@@ -481,6 +487,147 @@ def emit_bezout(out_dir: Path, data: Dict, fg: Dict, bez: Dict) -> List[Path]:
             f"def mFOdb_{N} : Int := packZAbsP fOdTab_{N}",
             f"def ePartb_{N} : Int := mulModP MMb_{N} eFExpb_{N} ((mulModP MMb_{N} eFEvb_{N} eFEvb_{N} - mulModP MMb_{N} BBb_{N} (mulModP MMb_{N} eFOdb_{N} eFOdb_{N})) % MMb_{N})",
             f"def mPartb_{N} : Int := mFExpb_{N} * (mFEvb_{N} * mFEvb_{N} + 1 * (mFOdb_{N} * mFOdb_{N}))",
+            "",
+            "-- Linear-time O(M_bez) kernel verification of fExpTab, fEvTab, fOdTab (zero Mathlib imports!)",
+            "private def scaleListB (c : Int) : List Nat → List Int",
+            "  | [] => []",
+            "  | x :: xs => (c * (x : Int)) :: scaleListB c xs",
+            "",
+            "private theorem scaleListB_length (c : Int) : ∀ xs : List Nat, (scaleListB c xs).length = xs.length",
+            "  | [] => rfl",
+            "  | _ :: xs => congrArg Nat.succ (scaleListB_length c xs)",
+            "",
+            "private theorem scaleListB_getD (c : Int) : ∀ (xs : List Nat) (m : Nat),",
+            "    m < xs.length → (scaleListB c xs).getD m 0 = c * (xs.getD m 0 : Int)",
+            "  | [], _, h => absurd h (Nat.not_lt_zero _)",
+            "  | _ :: _, 0, _ => rfl",
+            "  | _ :: xs, m + 1, h => scaleListB_getD c xs m (Nat.lt_of_succ_lt_succ h)",
+            "",
+            "private def addScaledB (c : Int) : List Nat → List Int → List Int",
+            "  | x :: xs, a :: acc => (a + c * (x : Int)) :: addScaledB c xs acc",
+            "  | _, _ => []",
+            "",
+            "private theorem addScaledB_length (c : Int) : ∀ (xs : List Nat) (acc : List Int),",
+            "    xs.length = acc.length → (addScaledB c xs acc).length = acc.length",
+            "  | [], [], _ => rfl",
+            "  | _ :: xs, _ :: acc, h => congrArg Nat.succ (addScaledB_length c xs acc (Nat.succ.inj h))",
+            "  | [], _ :: _, h => Nat.noConfusion h",
+            "  | _ :: _, [], h => Nat.noConfusion h",
+            "",
+            "private theorem addScaledB_getD (c : Int) : ∀ (xs : List Nat) (acc : List Int) (m : Nat),",
+            "    m < xs.length → m < acc.length →",
+            "    (addScaledB c xs acc).getD m 0 = acc.getD m 0 + c * (xs.getD m 0 : Int)",
+            "  | [], _, _, h, _ => absurd h (Nat.not_lt_zero _)",
+            "  | _, [], _, _, h => absurd h (Nat.not_lt_zero _)",
+            "  | _ :: _, _ :: _, 0, _, _ => rfl",
+            "  | _ :: xs, _ :: acc, m + 1, hx, ha =>",
+            "      addScaledB_getD c xs acc m (Nat.lt_of_succ_lt_succ hx) (Nat.lt_of_succ_lt_succ ha)",
+            "",
+            "private def expand2B : List Int → List Int",
+            "  | [] => []",
+            "  | x :: xs => x :: 0 :: expand2B xs",
+            "",
+            "private theorem expand2B_getD : ∀ (xs : List Int) (n : Nat),",
+            "    (expand2B xs).getD n 0 = if 2 ∣ n then xs.getD (n / 2) 0 else 0",
+            "  | [], _ => by change (0 : Int) = if 2 ∣ _ then 0 else 0; split <;> rfl",
+            "  | _ :: _, 0 => by simp [expand2B]",
+            "  | _ :: _, 1 => by simp [expand2B]",
+            "  | _ :: xs, k + 2 => by",
+            "      change (expand2B xs).getD k 0 = if 2 ∣ (k + 2) then (_ :: xs).getD ((k + 2) / 2) 0 else 0",
+            "      rw [expand2B_getD xs k]",
+            "      have hdvd : (2 ∣ k + 2) ↔ (2 ∣ k) := by omega",
+            "      have hdiv : (k + 2) / 2 = k / 2 + 1 := by omega",
+            "      rw [hdiv]",
+            "      change (if 2 ∣ k then xs.getD (k / 2) 0 else 0) = if 2 ∣ (k + 2) then xs.getD (k / 2) 0 else 0",
+            "      simp only [hdvd]",
+            "",
+            "private def ev2B : List Int → List Int",
+            "  | [] => []",
+            "  | [x] => [x]",
+            "  | x :: _ :: xs => x :: ev2B xs",
+            "",
+            "private theorem ev2B_getD : ∀ (xs : List Int) (n : Nat), (ev2B xs).getD n 0 = xs.getD (2 * n) 0",
+            "  | [], _ => rfl",
+            "  | [_], 0 => rfl",
+            "  | [_], k + 1 => by rw [show 2 * (k + 1) = 2 * k + 2 by omega]; rfl",
+            "  | _ :: _ :: _, 0 => rfl",
+            "  | _ :: _ :: xs, k + 1 => by rw [show 2 * (k + 1) = 2 * k + 2 by omega]; exact ev2B_getD xs k",
+            "",
+            "private def od2B : List Int → List Int",
+            "  | _ :: y :: xs => y :: od2B xs",
+            "  | _ => []",
+            "",
+            "private theorem od2B_getD : ∀ (xs : List Int) (n : Nat), (od2B xs).getD n 0 = xs.getD (2 * n + 1) 0",
+            "  | [], _ => rfl",
+            "  | [_], _ => rfl",
+            "  | _ :: _ :: _, 0 => rfl",
+            "  | _ :: _ :: xs, k + 1 => by rw [show 2 * (k + 1) + 1 = (2 * k + 1) + 2 by omega]; exact od2B_getD xs k",
+            "",
+        ])
+        f_len = 2 * M_bez + 2
+        c0_f, bi0_f = f_nz[0]
+        i0_f = fg["basis_tags"][bi0_f][1]
+        rlines.append(f"private def shF_{N}_{i0_f} : List Nat := sh{N}_{i0_f}.take {f_len}")
+        rlines.append(f"private theorem shF_{N}_{i0_f}_len : shF_{N}_{i0_f}.length = {f_len} := by decide +kernel")
+        rlines.append(f"private def fAcc_{N}_0 : List Int := scaleListB ({c0_f}) shF_{N}_{i0_f}")
+        rlines.append(f"private theorem fAcc_{N}_0_len : fAcc_{N}_0.length = {f_len} := by rw [fAcc_{N}_0, scaleListB_length, shF_{N}_{i0_f}_len]")
+        f_sh_lhs = f"{_fmt_int_paren(c0_f)} * (sh{N}_{i0_f}.getD m 0 : Int)"
+        for step_i, (c_f, bi_f) in enumerate(f_nz[1:], start=1):
+            ik_f = fg["basis_tags"][bi_f][1]
+            rlines.append(f"private def shF_{N}_{ik_f} : List Nat := sh{N}_{ik_f}.take {f_len}")
+            rlines.append(f"private theorem shF_{N}_{ik_f}_len : shF_{N}_{ik_f}.length = {f_len} := by decide +kernel")
+            rlines.append(f"private def fAcc_{N}_{step_i} : List Int := addScaledB ({c_f}) shF_{N}_{ik_f} fAcc_{N}_{step_i - 1}")
+            rlines.append(
+                f"private theorem fAcc_{N}_{step_i}_len : fAcc_{N}_{step_i}.length = {f_len} := by "
+                f"rw [fAcc_{N}_{step_i}, addScaledB_length _ _ _ (by rw [shF_{N}_{ik_f}_len, fAcc_{N}_{step_i - 1}_len]), fAcc_{N}_{step_i - 1}_len]"
+            )
+            f_sh_lhs = f"({f_sh_lhs}) + {_fmt_int_paren(c_f)} * (sh{N}_{ik_f}.getD m 0 : Int)"
+        last_fi = len(f_nz) - 1
+        rlines.extend([
+            f"private theorem fTab_{N}_getD (m : Nat) (hm : m ≤ {2 * M_bez + 1}) :",
+            f"    fAcc_{N}_{last_fi}.getD m 0 = {f_sh_lhs} := by",
+            "  have htake (l : List Nat) (h : m < " + str(f_len) + ") : (l.take " + str(f_len) + ").getD m 0 = l.getD m 0 := by",
+            "    simp only [List.getD_eq_getElem?_getD, List.getElem?_take_of_lt h]",
+        ])
+        # Build step-by-step rw from last_fi down to 0
+        rw_steps = []
+        for step_i in range(last_fi, 0, -1):
+            ik_f = fg["basis_tags"][f_nz[step_i][1]][1]
+            rw_steps.append(
+                f"  rw [fAcc_{N}_{step_i}, addScaledB_getD _ _ _ m (by rw [shF_{N}_{ik_f}_len]; omega) (by rw [fAcc_{N}_{step_i - 1}_len]; omega), shF_{N}_{ik_f}, htake _ (by omega)]"
+            )
+        rw_steps.append(
+            f"  rw [fAcc_{N}_0, scaleListB_getD _ _ m (by rw [shF_{N}_{i0_f}_len]; omega), shF_{N}_{i0_f}, htake _ (by omega)]"
+        )
+        rlines.extend(rw_steps)
+        rlines.extend([
+            "",
+            "set_option maxRecDepth 200000 in",
+            f"private theorem fExpTab_{N}_eq : (expand2B (fAcc_{N}_{last_fi}.take {M_bez // 2 + 1})).take {M_bez + 1} = fExpTab_{N} := by decide +kernel",
+            "set_option maxRecDepth 200000 in",
+            f"private theorem fEvTab_{N}_eq : ev2B fAcc_{N}_{last_fi} = fEvTab_{N} := by decide +kernel",
+            "set_option maxRecDepth 200000 in",
+            f"private theorem fOdTab_{N}_eq : od2B fAcc_{N}_{last_fi} = fOdTab_{N} := by decide +kernel",
+            "",
+            f"theorem fExpTab_{N}_ok : ∀ n ≤ {M_bez}, fExpTab_{N}.getD n 0 =",
+            f"    if 2 ∣ n then let m := n / 2; {f_sh_lhs} else 0 := by",
+            "  intro n hn",
+            f"  rw [← fExpTab_{N}_eq, List.getD_eq_getElem?_getD, List.getElem?_take_of_lt (by omega : n < {M_bez + 1}),",
+            "    ← List.getD_eq_getElem?_getD, expand2B_getD]",
+            "  split",
+            f"  · rw [List.getD_eq_getElem?_getD, List.getElem?_take_of_lt (by omega : n / 2 < {M_bez // 2 + 1}),",
+            f"      ← List.getD_eq_getElem?_getD, fTab_{N}_getD (n / 2) (by omega)]",
+            "  · rfl",
+            "",
+            f"theorem fEvTab_{N}_ok : ∀ n ≤ {M_bez}, fEvTab_{N}.getD n 0 =",
+            f"    let m := 2 * n; {f_sh_lhs} := by",
+            "  intro n hn",
+            f"  rw [← fEvTab_{N}_eq, ev2B_getD, fTab_{N}_getD (2 * n) (by omega)]",
+            "",
+            f"theorem fOdTab_{N}_ok : ∀ n ≤ {M_bez}, fOdTab_{N}.getD n 0 =",
+            f"    let m := 2 * n + 1; {f_sh_lhs} := by",
+            "  intro n hn",
+            f"  rw [← fOdTab_{N}_eq, od2B_getD, fTab_{N}_getD (2 * n + 1) (by omega)]",
             "",
         ])
 
@@ -604,12 +751,45 @@ def emit_bezout(out_dir: Path, data: Dict, fg: Dict, bez: Dict) -> List[Path]:
             return f"(FrickeDualMF.E4N {N})"
         return f"(thFD_{N}_{tag[1]}.mul thFD_{N}_{tag[2]})"
 
-    def _fd_sum(pairs, term_fn) -> str:
+    def _fd_sum(pairs, term_fn, balanced: bool = False) -> str:
         parts = [f"(FrickeDualMF.smul ({c} : ℚ) {term_fn(idx)})" for c, idx in pairs]
+        if balanced:
+            return _fold_tree(parts, lambda a, b: f"(({a}).add ({b}))")
         acc = parts[0]
         for p in parts[1:]:
             acc = f"({acc}).add {p}"
         return acc
+
+    def _fg_form_simp(pairs) -> str:
+        lats = set()
+        kinds = set()
+        for _, bi in pairs:
+            tag = fg["basis_tags"][bi]
+            kinds.add(tag[0])
+            if tag[0] == "th":
+                lats.add(tag[1])
+            elif tag[0] == "pair":
+                lats.add(tag[1])
+                lats.add(tag[2])
+        lems = ["FrickeDualMF.add", "FrickeDualMF.smul"]
+        if "pair" in kinds:
+            lems.append("FrickeDualMF.mul")
+        if "e4" in kinds:
+            lems.append("FrickeDualMF.E4")
+        if "e4N" in kinds:
+            lems.append("FrickeDualMF.E4N")
+        if lats:
+            lems.append("FrickeDualMF.thetaOfEvenQuat")
+            lems.extend(f"thFD_{N}_{k}" for k in sorted(lats))
+        lems.extend(f"bMF_{N}_{bi}" for _, bi in pairs)
+        lems.extend(["FunLike.coe_add", "FunLike.coe_smul"])
+        if "pair" in kinds:
+            lems.extend(["ModularForm.coe_mul", "ModularForm.mcast_apply"])
+        lems.extend(["Pi.add_apply", "Pi.smul_apply"])
+        if "pair" in kinds:
+            lems.append("Pi.mul_apply")
+        lems.append("smul_eq_mul")
+        return ", ".join(lems)
 
     g_nz = [(fg["cG"][bi], bi) for bi in range(len(fg["basis_tags"])) if fg["cG"][bi] != 0]
     blines.extend([
@@ -618,31 +798,21 @@ def emit_bezout(out_dir: Path, data: Dict, fg: Dict, bez: Dict) -> List[Path]:
         "",
         f"theorem F{N}_fd_form : F{N}_fd.form = F{N}MF := by",
         "  ext τ",
-        f"  simp only [F{N}_fd, F{N}MF, FrickeDualMF.add, FrickeDualMF.smul, FrickeDualMF.mul,",
-        f"    FrickeDualMF.E4, FrickeDualMF.E4N, FrickeDualMF.thetaOfEvenQuat,",
-        f"    {', '.join(f'thFD_{N}_{k}' for k in sorted(used_fd_lats))},",
-        f"    {', '.join(f'bMF_{N}_{bi}' for _, bi in f_nz)},",
-        "    FunLike.coe_add, FunLike.coe_smul, ModularForm.coe_mul, ModularForm.mcast_apply,",
-        "    Pi.add_apply, Pi.smul_apply, Pi.mul_apply, smul_eq_mul]",
+        f"  simp only [F{N}_fd, F{N}MF, {_fg_form_simp(f_nz)}]",
         "  push_cast; ring",
         "",
         f"theorem G{N}_fd_form : G{N}_fd.form = G{N}MF := by",
         "  ext τ",
-        f"  simp only [G{N}_fd, G{N}MF, FrickeDualMF.add, FrickeDualMF.smul, FrickeDualMF.mul,",
-        f"    FrickeDualMF.E4, FrickeDualMF.E4N, FrickeDualMF.thetaOfEvenQuat,",
-        f"    {', '.join(f'thFD_{N}_{k}' for k in sorted(used_fd_lats))},",
-        f"    {', '.join(f'bMF_{N}_{bi}' for _, bi in g_nz)},",
-        "    FunLike.coe_add, FunLike.coe_smul, ModularForm.coe_mul, ModularForm.mcast_apply,",
-        "    Pi.add_apply, Pi.smul_apply, Pi.mul_apply, smul_eq_mul]",
+        f"  simp only [G{N}_fd, G{N}MF, {_fg_form_simp(g_nz)}]",
         "  push_cast; ring",
         "",
     ])
 
-    # Build U_int_fd, V_int_fd, and scaled U_fd, V_fd
+    # Build U_int_fd, V_int_fd, and scaled U_fd, V_fd (balanced binary tree!)
     u_wt = 8 if is_fricke else 10
     v_wt = 8 if is_fricke else 6
-    blines.append(f"def U{N}_int_fd : FrickeDualMF {N} {u_wt} := {_fd_sum(u_nz, lambda i: '(' + _monomial_fd_cast(U_tags[i], N, u_wt) + ')')}")
-    blines.append(f"def V{N}_int_fd : FrickeDualMF {N} {v_wt} := {_fd_sum(v_nz, lambda j: '(' + _monomial_fd_cast(V_tags[j], N, v_wt) + ')')}")
+    blines.append(f"def U{N}_int_fd : FrickeDualMF {N} {u_wt} := {_fd_sum(u_nz, lambda i: '(' + _monomial_fd_cast(U_tags[i], N, u_wt) + ')', balanced=True)}")
+    blines.append(f"def V{N}_int_fd : FrickeDualMF {N} {v_wt} := {_fd_sum(v_nz, lambda j: '(' + _monomial_fd_cast(V_tags[j], N, v_wt) + ')', balanced=True)}")
     blines.append(f"def U{N}_fd : FrickeDualMF {N} {u_wt} := FrickeDualMF.smul (1 / ({D_bez} : ℚ)) U{N}_int_fd")
     if is_fricke:
         blines.append(f"def V{N}_fd : FrickeDualMF {N} {v_wt} := FrickeDualMF.smul (({N * N} : ℚ) / ({D_bez} : ℚ)) V{N}_int_fd")
@@ -653,10 +823,7 @@ def emit_bezout(out_dir: Path, data: Dict, fg: Dict, bez: Dict) -> List[Path]:
     # Build integer q-series UZ, VZ, PartZ and prove map_UZ, map_VZ, map_PartZ!
     def _z_comb_mon(pairs, tags) -> str:
         parts = [f"C {_fmt_int_paren(c)} * ({_monomial_z(tags[i], N)})" for c, i in pairs]
-        acc = parts[0]
-        for p in parts[1:]:
-            acc = f"({acc}) + {p}"
-        return acc
+        return _fold_tree(parts, lambda a, b: f"({a} + {b})")
 
     blines.append(f"def U{N}Z : ℤ⟦X⟧ := {_z_comb_mon(u_nz, U_tags)}")
     blines.append(f"def V{N}Z : ℤ⟦X⟧ := {_z_comb_mon(v_nz, V_tags)}")
@@ -875,13 +1042,10 @@ def emit_bezout(out_dir: Path, data: Dict, fg: Dict, bez: Dict) -> List[Path]:
         "",
     ])
 
-    # Cert for U, V, F, Part, E0, and Bez!
+    # Cert for U, V, F, Part, E0, and Bez (balanced binary tree matching U_Z, eUb, mUb!)
     def _cert_sum_mon(pairs, tags, pref: str) -> str:
         parts = [_cmul_lean(f"cert_{pref}_{N}_{i}", c) for c, i in pairs]
-        acc = parts[0]
-        for p in parts[1:]:
-            acc = f"({acc}).add {p}"
-        return f"cert_mod_eq ({acc})"
+        return f"cert_mod_eq ({_fold_tree(parts, lambda a, b: f'(({a}).add ({b}))')})"
 
     for _, i in u_nz:
         blines.append(f"private theorem cert_Umon_{N}_{i} : Cert BBb_{N} {M_bez} ({_monomial_z(U_tags[i], N)}) eUmon_{N}_{i} mUmon_{N}_{i} :=")
@@ -899,26 +1063,11 @@ def emit_bezout(out_dir: Path, data: Dict, fg: Dict, bez: Dict) -> List[Path]:
     blines.append("")
 
     if not is_fricke:
-        # Prove AgreeTo M_bez for fExp, fEv, fOd on F<N>!
-        f_sh_expr = " + ".join(f"{_fmt_int_paren(c)} * (sh{N}_{fg['basis_tags'][bi][1]}.getD m 0 : ℤ)" for c, bi in f_nz)
-        blines.extend([
-            "set_option maxRecDepth 200000 in",
-            f"private theorem fExpTab_{N}_ok : ∀ n ≤ {M_bez}, fExpTab_{N}.getD n 0 =",
-            f"    if 2 ∣ n then let m := n / 2; {f_sh_expr} else 0 := by decide +kernel",
-            "",
-            "set_option maxRecDepth 200000 in",
-            f"private theorem fEvTab_{N}_ok : ∀ n ≤ {M_bez}, fEvTab_{N}.getD n 0 =",
-            f"    let m := 2 * n; {f_sh_expr} := by decide +kernel",
-            "",
-            "set_option maxRecDepth 200000 in",
-            f"private theorem fOdTab_{N}_ok : ∀ n ≤ {M_bez}, fOdTab_{N}.getD n 0 =",
-            f"    let m := 2 * n + 1; {f_sh_expr} := by decide +kernel",
-            "",
-        ])
+        # Prove AgreeTo M_bez for fExp, fEv, fOd on F<N> using linear-time Raw theorems!
         agree_rws = ", ".join(f"agree{N}_{fg['basis_tags'][bi][1]} m (by omega)" for _, bi in f_nz)
         blines.extend([
             f"private theorem coeff_F{N}_eq_sh (m : ℕ) (hm : m ≤ {data['M_sturm']}) :",
-            f"    coeff m F{N} = {f_sh_expr} := by",
+            f"    coeff m F{N} = {f_sh_lhs} := by",
             f"  rw [F{N}]",
             f"  simp only [map_add, coeff_C_mul, {', '.join(f'bZ_{N}_{bi}' for _, bi in f_nz)}]",
             f"  rw [{agree_rws}]",
@@ -1169,13 +1318,11 @@ def emit_instance(out_dir: Path, data: Dict, fg: Dict) -> Path:
             f"def heckeBezout{N} : denom{N}.HeckeBezout 2 :=",
             f"  ofWeightTwoHeckeTwoBezout (by norm_num : {N} ≠ 2)",
             f"    F{N}_fd FT2_{N}_fd (fun _ ↦ rfl) U{N}_fd V{N}_fd denom{N}_d bezout_{N}_eq ({a2})",
-            "    (fun τ ↦ by",
-            f"      have hT : TauTrack.Manin.LevelN.heckeTCuspNat (N := {N}) 2 2 (TauTrack.Manin.LevelN.res denom{N}.base.f) =",
-            f"          (({a2} : ℤ) : ℂ) • TauTrack.Manin.LevelN.res denom{N}.base.f := by",
-            f"        have h := heckeT_cusp{N}_prime (ℓ := 2) Nat.prime_two",
-            f"        rw [qExpansion_cusp{N}_coeff_eq 2 (by norm_num)] at h",
-            f"        simpa [an{N}, denom{N}_base_f] using h",
-            f"      exact PeriodBridge.sum_param_primitiveReps_of_heckeT denom{N}.base Nat.prime_two (by norm_num) ({a2}) hT τ)",
+            "    (fun τ ↦ PeriodBridge.sum_param_primitiveReps_of_heckeT denom" + f"{N}.base Nat.prime_two (by norm_num) ({a2}) (by",
+            f"      have h := heckeT_cusp{N}_prime (ℓ := 2) Nat.prime_two",
+            f"      have ha : an{N}.getD 2 0 = {a2} := by decide",
+            f"      rw [qExpansion_cusp{N}_coeff_eq 2 (by norm_num), ha] at h",
+            f"      simpa [denom{N}_base_f] using h) τ)",
             "",
             f"@[simp] theorem heckeBezout{N}_a2 : heckeBezout{N}.a_ℓ = {a2} := rfl",
             "",
