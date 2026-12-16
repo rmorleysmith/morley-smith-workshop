@@ -10610,3 +10610,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `φ(e₂) = 0`, and what remains is `F(e₂) ≠ 0`.
 - **Interactions.** 1.324 (the corner rule, numerical there and Lean here); `GrossPrime/SmallD`; 1.211; 1.322–1.325;
   CORNERS-KEY-FACTS K15.
+
+### 1.333 Kolyvagin at depth `n`: `37a1` over `ℚ(√−67)` at `p = 3`, where Kolyvagin's bound is attained (T019, Gemini, pull request 33, 16 Dec 2026)
+
+- **Status.** Lean, merged into `main` (bc4f93d).
+  - Review: 19 modules rebuilt from clean under a 10 GB cap, peaking at 6.2 GB.
+  - Axioms: 1034 theorems in `KolyvaginDeep/*` and 606 under `HeegnerDenom/*`, all with the standard axioms only.
+  - Script: `scripts/numerics/kolyvagin_deep_stage0.py` passes.
+  - Report: `tasks/done/T019-kolyvagin-depth-n.md`.
+- **Statement.**
+  1. **The general theorems.** Kolyvagin's system at depth `n`, for every finite `s`:
+     - derivative classes mod `p^n`;
+     - finite–singular divisibility;
+     - the depth-`n` Chebotarev step.
+
+     The headline is `kolyvagin_deep_over_K`. Over `ℚ`, `kolyvagin_deep_over_rat_of_sign_{neg_one,one}` gives: if
+     `y_K ∉ p^{m+1}E(K)`, then `#Ш[p^n] | p^{2m}` and the rank is fixed by the sign. The named hypotheses are:
+     - good reduction or vanishing at each place;
+     - surjectivity of `ρ̄_{E,p}`;
+     - the ring-class Heegner system.
+  2. **The structure theorem.** `kolyvagin_deep_structure_over_K`:
+     - the invariants `m_r` are monotone and stabilise;
+     - the elementary divisors are bounded by them;
+     - the sharpened bound `p^{2(m₀ − m_∞)}` holds;
+     - in the equality case, the paired-square form holds.
+  3. **The instance, with no hypotheses.** `37a1` over `K = ℚ(√−67)` at `p = 3`:
+     - `y_K = (6, −15) = −6P`, so the Heegner index is 6 and `ord₃ = 1`;
+     - `rank E(K) = 1`;
+     - `#Sel_{3ⁿ} = 3ⁿ·#Ш[3ⁿ]`;
+     - `#Ш(E/K)[3ⁿ] | 9` (`kolyvagin_deep_37a1_over_Kneg67`; over `ℚ`, `kolyvagin_deep_37a1_over_rat`);
+     - `Ш[3^∞]` has exponent 3 over `K` and over `ℚ`, which rules out `ℤ/9` (`sha_exponent_three_37a1_over_*`);
+     - `Ш(E/K)[3] ≅ (ℤ/3)²` if its order is 9 (`sha_equiv_zmod3_sq_37a1_of_card_nine`).
+- **Independent check (PARI).**
+  - `37a1 ⊗ χ₋₆₇` has conductor 166093, analytic rank 0 and analytic `#Ш = 9`.
+  - Since `Ш(E/K)[3^∞] = Ш(E/ℚ)[3^∞] ⊕ Ш(E^{−67}/ℚ)[3^∞]`, the bound 9 is attained. This is the first instance in the
+    corpus where Kolyvagin's bound is sharp and `Ш` is non-trivial.
+- **Open.** The lower-bound half of Kolyvagin (1991, Theorem 1), with dated absence searches in §7.2 of the report.
+  Matching the upper bound with `#Ш = 9` would give the exact structure `(ℤ/3)²` for the twist.
+- **Interactions.** 1.297 (`37b1`); 1.325 (the rank-three rule); 1.211 (Heegner points on `X₀(37)`); T018 (1.326);
+  the Gross–Zagier programme (T002, T020, T001).
