@@ -179,7 +179,7 @@ All 19 Lean modules exited `0` with **0 warnings** in `KolyvaginDeep/` and `Heeg
 
 ### 3. Stage 0: Test Curve and Exact Numerics
 
-`scripts/numerics/kolyvagin_deep_stage0.py` (run under the 4 GB cap with `/home/rms/Math/.venv/bin/python -I`, `RSS = 78.7 MB`, `0.90s`, exit `0`) verifies completeness against PARI's rational newforms for all primes `N ≤ 100` (14 optimal curves) and scans all 7 class-number-one imaginary quadratic discriminants `D ∈ {-7, -8, -11, -19, -43, -67, -163}` in which `N` splits, finding 7 hits (`37a1/D=-67/p=3`, `43a1/D=-163/p=7`, `53a1/D=-43/p=3`, `53a1/D=-163/p=5`, `61a1/D=-163/p=5`, `83a1/D=-163/p=3`, `89a1/D=-67/p=3`).
+`scripts/numerics/kolyvagin_deep_stage0.py` (run under the 4 GB cap with the project Python environment (`python -I`), `RSS = 78.7 MB`, `0.90s`, exit `0`) verifies completeness against PARI's rational newforms for all primes `N ≤ 100` (14 optimal curves) and scans all 7 class-number-one imaginary quadratic discriminants `D ∈ {-7, -8, -11, -19, -43, -67, -163}` in which `N` splits, finding 7 hits (`37a1/D=-67/p=3`, `43a1/D=-163/p=7`, `53a1/D=-43/p=3`, `53a1/D=-163/p=5`, `61a1/D=-163/p=5`, `83a1/D=-163/p=3`, `89a1/D=-67/p=3`).
 
 The minimal-conductor hit is:
 - **Curve model**: `37a1 = [0, 0, 1, -1, 0]` (`Δ = 37`, `c₃₇ = 1`, `#E(ℚ)_tors = 1`, rank `1`, saturated generator `P₀ = (0, -1)`).
