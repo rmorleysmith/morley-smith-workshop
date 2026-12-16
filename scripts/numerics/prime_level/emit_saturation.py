@@ -669,7 +669,7 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
 
         lines.extend([
             f"  have hx1 : 4 * (({d_tw} : ℤ) : {K}) * {_fmt_K(xK, K)} = ({_fmt_rat_bare(qx1[0])} : {K}) := by",
-            "    simp [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def]",
+            "    rw [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def]",
             f"  have hy1 : 4 * (({d_tw} : ℤ) : {K}) * {sqrt_sym} *",
             f"      (2 * {_fmt_K(yK, K)} + (curve{N}.a₁ : {K}) * {_fmt_K(xK, K)} + (curve{N}.a₃ : {K})) =",
             f"      ({_fmt_rat_bare(qy1[0])} : {K}) := by",
@@ -681,8 +681,8 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
             f"    rw [ebc, yK{N}]",
             f"    refine (quadTwistEquiv_some curve{N} (D := {d_tw}) (by norm_num) {sqrt_sq}",
             f"      nonsingular_yK{N}).trans (some_eq_some ?_ ?_)",
-            f"    · simpa [{_rat_map_lems(qx1[0])}] using hx1",
-            f"    · simpa [{_rat_map_lems(qy1[0])}] using hy1",
+            f"    · exact hx1.trans (by rw [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def])",
+            f"    · exact hy1.trans (by rw [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def])",
             f"  have hxs : {gal_conj}.toAlgHom {_fmt_K(xK, K)} = {_fmt_K(xKc, K)} := by",
             "    ext",
             f"    · simp [{gal_conj}]{'; norm_num [QuadraticAlgebra.norm_def]' if (xK[1] == 0 and xK[0].denominator > 1) else ('' if (is_k2 or xK[1] == 0) else '; norm_num')}",

@@ -205,6 +205,7 @@ def emit_theta_files(out_dir: Path, data: Dict) -> Tuple[List[Path], List[int]]:
     written: List[Path] = []
     bits_list: List[int] = []
     bs_list: List[Tuple[int, int, int, int]] = []
+    fast_flags: List[bool] = []
 
     for k in range(nlat):
         G = grams[k]
@@ -220,102 +221,270 @@ def emit_theta_files(out_dir: Path, data: Dict) -> Tuple[List[Path], List[int]]:
         assert box_vol < (1 << bits) and max_sh < (1 << bits)
         bits_list.append(bits)
 
+        use_fast = Mk > 450
+        fast_flags.append(use_fast)
+
         # Compute a = 0 slice and positive a = 1..b0 slices
         sl_zero = _slice_hist_for_a(G, (b0, b1, b2, b3), Mk, 0)
-        inner_vol = (2 * b1 + 1) * (2 * b2 + 1) * (2 * b3 + 1)
-        step = 2 if inner_vol <= 8000 else 1
-        slice_lens: List[int] = []
-        slice_hists: List[List[int]] = []
-        pos = 1
-        while pos <= b0:
-            ln = min(step, b0 - pos + 1)
-            h_acc = [0] * (Mk + 1)
-            for a_v in range(pos, pos + ln):
-                ha = _slice_hist_for_a(G, (b0, b1, b2, b3), Mk, a_v)
-                for m in range(Mk + 1):
-                    h_acc[m] += ha[m]
-            slice_lens.append(ln)
-            slice_hists.append(h_acc)
-            pos += ln
-        assert sum(slice_lens) == b0
-        # Exact assertion: sl_zero + 2 * sum(slice_hists) == sh!
-        for m in range(Mk + 1):
-            tot = sl_zero[m] + 2 * sum(h[m] for h in slice_hists)
-            assert tot == sh[m], f"Slice mismatch N={N} lat={k} m={m}: {tot} != {sh[m]}"
-
         q_expr = (
             f"  {G[0][0]} * a * a + {G[1][1]} * b * b + {G[2][2]} * c * c + {G[3][3]} * d * d + "
             f"({2 * G[0][1]}) * a * b + ({2 * G[0][2]}) * a * c + ({2 * G[0][3]}) * a * d + "
             f"({2 * G[1][2]}) * b * c + ({2 * G[1][3]}) * b * d + ({2 * G[2][3]}) * c * d"
         )
 
-        lines = [
-            HEADER,
-            "import TauTrack.HeegnerDenom.BoxSlicePure",
-            "",
-            "/-!",
-            f"# Zero-import even-halved packed histogram for level-{N} lattice `g{N}_{k}` up to `q^{Mk}`",
-            "-/",
-            "",
-            f"namespace TauTrack.Level{N}",
-            "",
-            "open TauTrack.HeegnerDenom.BoxSlicePure",
-            "",
-            f"/-- `r_{k}(2m)`, `m ≤ {Mk}`, for `g{N}_{k}`. -/",
-            f"def sh{N}_{k} : List Nat := {common.fmt_list_nat(sh)}",
-            "",
-            f"def q{N}_{k} (a b c d : Int) : Int :=",
-            q_expr,
-            "",
-            f"private theorem q{N}_{k}_even (a b c d : Int) :",
-            f"    q{N}_{k} (-a) (-b) (-c) (-d) = q{N}_{k} a b c d := by",
-            f"  simp only [q{N}_{k}, Int.mul_neg, Int.neg_mul, Int.neg_neg]",
-            "",
-            f"private def sl{N}_{k}_zero : List Nat := {common.fmt_list_nat(sl_zero)}",
-            "",
-            "set_option maxRecDepth 100000 in",
-            f"private theorem hist{N}_{k}_zero :",
-            f"    boxPowSliceP (2 ^ {bits}) {Mk} q{N}_{k} {b0} {b1} {b2} {b3} {b0} 1 =",
-            f"      packP (2 ^ {bits}) sl{N}_{k}_zero := by",
-            "  decide +kernel",
-            "",
-        ]
-        cur_lo = b0 + 1
-        for s_idx, (ln, hs) in enumerate(zip(slice_lens, slice_hists)):
-            lines.extend([
-                f"private def sl{N}_{k}_{s_idx} : List Nat := {common.fmt_list_nat(hs)}",
+        if use_fast:
+            W = (Mk // 64) + 1
+            assert Mk < 64 * W and Mk + 1 <= 64 * W
+            ch = common.lower_cholesky(G)
+            ch_str = ", ".join(
+                str(ch[key])
+                for key in ("D", "w0", "w1", "w2", "w3", "v10", "v11", "v20", "v21", "v22", "v30", "v31", "v32", "v33")
+            )
+            # Partition a = 1..b0 by actual ellipsoid point count (budget <= 12,000 points/part)
+            PART_BUDGET = 12000
+            a_hists = [_slice_hist_for_a(G, (b0, b1, b2, b3), Mk, a_v) for a_v in range(1, b0 + 1)]
+            slice_lens: List[int] = []
+            slice_hists: List[List[int]] = []
+            idx_a = 0
+            while idx_a < b0:
+                ln = 0
+                pts = 0
+                h_acc = [0] * (Mk + 1)
+                while idx_a + ln < b0:
+                    ha = a_hists[idx_a + ln]
+                    pa = sum(ha)
+                    if ln > 0 and pts + pa > PART_BUDGET:
+                        break
+                    for m in range(Mk + 1):
+                        h_acc[m] += ha[m]
+                    pts += pa
+                    ln += 1
+                slice_lens.append(ln)
+                slice_hists.append(h_acc)
+                idx_a += ln
+            assert sum(slice_lens) == b0
+            for m in range(Mk + 1):
+                tot = sl_zero[m] + 2 * sum(h[m] for h in slice_hists)
+                assert tot == sh[m], f"Slice mismatch N={N} lat={k} m={m}: {tot} != {sh[m]}"
+
+            # 1) Theta<N>_<k>_Def_Raw.lean
+            def_lines = [
+                HEADER,
+                "import TauTrack.HeegnerDenom.FastThetaPure",
                 "",
-                "set_option maxRecDepth 100000 in",
-                f"private theorem hist{N}_{k}_{s_idx} :",
-                f"    boxPowSliceP (2 ^ {bits}) {Mk} q{N}_{k} {b0} {b1} {b2} {b3} {cur_lo} {ln} =",
-                f"      packP (2 ^ {bits}) sl{N}_{k}_{s_idx} := by",
-                "  decide +kernel",
+                "/-!",
+                f"# Zero-import definitions & lower-triangular Cholesky data for level-{N} lattice `g{N}_{k}` up to `q^{Mk}`",
+                "-/",
+                "",
+                f"namespace TauTrack.Level{N}",
+                "",
+                "open TauTrack.HeegnerDenom.BoxSlicePure TauTrack.HeegnerDenom.FastThetaPure",
+                "",
+                f"/-- `r_{k}(2m)`, `m ≤ {Mk}`, for `g{N}_{k}`. -/",
+                f"def sh{N}_{k} : List Nat := {common.fmt_list_nat(sh)}",
+                "",
+                f"def q{N}_{k} (a b c d : Int) : Int :=",
+                q_expr,
+                "",
+                f"theorem q{N}_{k}_even (a b c d : Int) :",
+                f"    q{N}_{k} (-a) (-b) (-c) (-d) = q{N}_{k} a b c d := by",
+                f"  simp only [q{N}_{k}, Int.mul_neg, Int.neg_mul, Int.neg_neg]",
+                "",
+                f"def chol{N}_{k} : Chol4 := ⟨{ch_str}⟩",
+                "",
+                f"end TauTrack.Level{N}",
+                "",
+            ]
+            p_def = out_dir / f"Theta{N}_{k}_Def_Raw.lean"
+            _write(p_def, "\n".join(def_lines))
+            written.append(p_def)
+
+            # 2) Theta<N>_<k>_Part<p>_Raw.lean (p = 0 is a=0; p = 1..nsl are positive slices)
+            parts_spec = [(b0, 1, sl_zero)]
+            cur_lo = b0 + 1
+            for ln, hs in zip(slice_lens, slice_hists):
+                parts_spec.append((cur_lo, ln, hs))
+                cur_lo += ln
+
+            for p_idx, (lo_v, ln_v, hs_v) in enumerate(parts_spec):
+                plines = [
+                    HEADER,
+                    f"import TauTrack.Level{N}.Theta{N}_{k}_Def_Raw",
+                    "",
+                    "/-!",
+                    f"# FastThetaPure 64-bucket slice `{p_idx}` (`lo={lo_v}, len={ln_v}`) for level-{N} lattice `g{N}_{k}`",
+                    "-/",
+                    "",
+                    f"namespace TauTrack.Level{N}",
+                    "",
+                    "open TauTrack.HeegnerDenom.FastThetaPure",
+                    "",
+                    f"def sl{N}_{k}_{p_idx} : List Nat := {common.fmt_list_nat(hs_v)}",
+                    "",
+                    "set_option maxRecDepth 100000 in",
+                    f"theorem fastHist{N}_{k}_{p_idx} :",
+                    f"    boxB64SliceP {bits} {W} {Mk} q{N}_{k} chol{N}_{k} {b0} {b1} {b2} {b3} {lo_v} {ln_v} B64.zero =",
+                    f"      B64.packList {bits} {W} sl{N}_{k}_{p_idx} := by",
+                    "  decide +kernel",
+                    "",
+                    f"end TauTrack.Level{N}",
+                    "",
+                ]
+                pp = out_dir / f"Theta{N}_{k}_Part{p_idx}_Raw.lean"
+                _write(pp, "\n".join(plines))
+                written.append(pp)
+
+            # 3) Theta<N>_<k>_Raw.lean assembling hist<N>_<k>_of_chol (pure term mode, zero WHNF unfolding!)
+            nsl = len(slice_lens)
+            ls_str = "[" + ", ".join(str(x) for x in slice_lens) + "]"
+            raw_lines = [HEADER, f"import TauTrack.Level{N}.Theta{N}_{k}_Def_Raw"]
+            for p_idx in range(len(parts_spec)):
+                raw_lines.append(f"import TauTrack.Level{N}.Theta{N}_{k}_Part{p_idx}_Raw")
+            raw_lines.extend([
+                "",
+                "/-!",
+                f"# Assembled zero-import histogram `hist{N}_{k}_of_chol` for level-{N} lattice `g{N}_{k}` up to `q^{Mk}`",
+                "-/",
+                "",
+                f"namespace TauTrack.Level{N}",
+                "",
+                "open TauTrack.HeegnerDenom.BoxSlicePure TauTrack.HeegnerDenom.FastThetaPure",
+                "",
+                "set_option maxRecDepth 200000 in",
+                f"theorem hist{N}_{k}_of_chol",
+                f"    (hchol : ∀ a b c d : Int,",
+                f"      chol{N}_{k}.D * q{N}_{k} a b c d =",
+                f"        chol{N}_{k}.w0 * (a * a) +",
+                f"        chol{N}_{k}.w1 * ((chol{N}_{k}.v10 * a + chol{N}_{k}.v11 * b) * (chol{N}_{k}.v10 * a + chol{N}_{k}.v11 * b)) +",
+                f"        chol{N}_{k}.w2 * ((chol{N}_{k}.v20 * a + chol{N}_{k}.v21 * b + chol{N}_{k}.v22 * c) * (chol{N}_{k}.v20 * a + chol{N}_{k}.v21 * b + chol{N}_{k}.v22 * c)) +",
+                f"        chol{N}_{k}.w3 * ((chol{N}_{k}.v30 * a + chol{N}_{k}.v31 * b + chol{N}_{k}.v32 * c + chol{N}_{k}.v33 * d) *",
+                f"                 (chol{N}_{k}.v30 * a + chol{N}_{k}.v31 * b + chol{N}_{k}.v32 * c + chol{N}_{k}.v33 * d))) :",
+                f"    boxPowP (2 ^ {bits}) {Mk} q{N}_{k} {b0} {b1} {b2} {b3} = packP (2 ^ {bits}) sh{N}_{k} := by",
+            ])
+            for p_idx, (lo_v, ln_v, _) in enumerate(parts_spec):
+                raw_lines.append(
+                    f"  have h{p_idx} := boxPowSliceP_eq_packP_of_boxB64SliceP {bits} {W} {Mk} (by decide) (by decide) "
+                    f"q{N}_{k} chol{N}_{k} (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) "
+                    f"hchol {b0} {b1} {b2} {b3} {lo_v} {ln_v} sl{N}_{k}_{p_idx} (by decide +kernel) fastHist{N}_{k}_{p_idx}"
+                )
+            # Chain positive slices from j = nsl down to 1
+            for j in range(nsl, 0, -1):
+                lo_j, ln_j, _ = parts_spec[j]
+                if j == 1:
+                    prev_lo_expr = f"({b0} + 1)"
+                else:
+                    lo_prev, ln_prev, _ = parts_spec[j - 1]
+                    prev_lo_expr = f"({lo_prev} + {ln_prev})"
+                if j == nsl:
+                    raw_lines.append(
+                        f"  have s{j} := boxPowSlicesP_singleton_packP (2 ^ {bits}) {Mk} q{N}_{k} {b0} {b1} {b2} {b3} "
+                        f"{prev_lo_expr} {lo_j} {ln_j} sl{N}_{k}_{j} rfl h{j}"
+                    )
+                else:
+                    rest_str = "[" + ", ".join(str(x) for x in slice_lens[j:]) + "]"
+                    raw_lines.append(
+                        f"  have s{j} := boxPowSlicesP_cons_packP (2 ^ {bits}) {Mk} q{N}_{k} {b0} {b1} {b2} {b3} "
+                        f"{prev_lo_expr} {lo_j} {ln_j} {rest_str} sl{N}_{k}_{j} _ rfl h{j} s{j + 1} (by decide +kernel)"
+                    )
+            raw_lines.extend([
+                f"  exact boxPowP_eq_packP_of_even_parts (2 ^ {bits}) {Mk} q{N}_{k} q{N}_{k}_even {b0} {b1} {b2} {b3} "
+                f"{ls_str} (by decide) sl{N}_{k}_0 _ sh{N}_{k} h0 s1 (by decide +kernel) (by decide +kernel)",
+                "",
+                f"end TauTrack.Level{N}",
                 "",
             ])
-            cur_lo += ln
+            p = out_dir / f"Theta{N}_{k}_Raw.lean"
+            _write(p, "\n".join(raw_lines))
+            written.append(p)
+        else:
+            inner_vol = (2 * b1 + 1) * (2 * b2 + 1) * (2 * b3 + 1)
+            step = 2 if inner_vol <= 8000 else 1
+            slice_lens = []
+            slice_hists = []
+            pos = 1
+            while pos <= b0:
+                ln = min(step, b0 - pos + 1)
+                h_acc = [0] * (Mk + 1)
+                for a_v in range(pos, pos + ln):
+                    ha = _slice_hist_for_a(G, (b0, b1, b2, b3), Mk, a_v)
+                    for m in range(Mk + 1):
+                        h_acc[m] += ha[m]
+                slice_lens.append(ln)
+                slice_hists.append(h_acc)
+                pos += ln
+            assert sum(slice_lens) == b0
+            # Exact assertion: sl_zero + 2 * sum(slice_hists) == sh!
+            for m in range(Mk + 1):
+                tot = sl_zero[m] + 2 * sum(h[m] for h in slice_hists)
+                assert tot == sh[m], f"Slice mismatch N={N} lat={k} m={m}: {tot} != {sh[m]}"
 
-        nsl = len(slice_lens)
-        ls_str = "[" + ", ".join(str(x) for x in slice_lens) + "]"
-        h_names = ", ".join([f"hist{N}_{k}_zero"] + [f"hist{N}_{k}_{i}" for i in range(nsl)])
-        lines.extend([
-            "set_option maxRecDepth 100000 in",
-            f"theorem hist{N}_{k}_pure : boxPowP (2 ^ {bits}) {Mk} q{N}_{k} {b0} {b1} {b2} {b3} = packP (2 ^ {bits}) sh{N}_{k} := by",
-            f"  rw [boxPowP_eq_even_slicesP _ _ _ q{N}_{k}_even _ _ _ _ {ls_str} (by decide)]",
-            f"  simp only [boxPowSlicesP, Nat.reduceAdd, {h_names}]",
-            "  rw [Nat.add_zero]",
-        ])
-        for _ in range(nsl - 1):
-            lines.append("  rw [packP_add _ _ _ (by decide +kernel)]")
-        lines.extend([
-            "  rw [mul_packP, packP_add _ _ _ (by decide +kernel)]",
-            f"  exact congrArg (packP (2 ^ {bits})) (by decide +kernel)",
-            "",
-            f"end TauTrack.Level{N}",
-            "",
-        ])
-        p = out_dir / f"Theta{N}_{k}_Raw.lean"
-        _write(p, "\n".join(lines))
-        written.append(p)
+            lines = [
+                HEADER,
+                "import TauTrack.HeegnerDenom.BoxSlicePure",
+                "",
+                "/-!",
+                f"# Zero-import even-halved packed histogram for level-{N} lattice `g{N}_{k}` up to `q^{Mk}`",
+                "-/",
+                "",
+                f"namespace TauTrack.Level{N}",
+                "",
+                "open TauTrack.HeegnerDenom.BoxSlicePure",
+                "",
+                f"/-- `r_{k}(2m)`, `m ≤ {Mk}`, for `g{N}_{k}`. -/",
+                f"def sh{N}_{k} : List Nat := {common.fmt_list_nat(sh)}",
+                "",
+                f"def q{N}_{k} (a b c d : Int) : Int :=",
+                q_expr,
+                "",
+                f"private theorem q{N}_{k}_even (a b c d : Int) :",
+                f"    q{N}_{k} (-a) (-b) (-c) (-d) = q{N}_{k} a b c d := by",
+                f"  simp only [q{N}_{k}, Int.mul_neg, Int.neg_mul, Int.neg_neg]",
+                "",
+                f"private def sl{N}_{k}_zero : List Nat := {common.fmt_list_nat(sl_zero)}",
+                "",
+                "set_option maxRecDepth 100000 in",
+                f"private theorem hist{N}_{k}_zero :",
+                f"    boxPowSliceP (2 ^ {bits}) {Mk} q{N}_{k} {b0} {b1} {b2} {b3} {b0} 1 =",
+                f"      packP (2 ^ {bits}) sl{N}_{k}_zero := by",
+                "  decide +kernel",
+                "",
+            ]
+            cur_lo = b0 + 1
+            for s_idx, (ln, hs) in enumerate(zip(slice_lens, slice_hists)):
+                lines.extend([
+                    f"private def sl{N}_{k}_{s_idx} : List Nat := {common.fmt_list_nat(hs)}",
+                    "",
+                    "set_option maxRecDepth 100000 in",
+                    f"private theorem hist{N}_{k}_{s_idx} :",
+                    f"    boxPowSliceP (2 ^ {bits}) {Mk} q{N}_{k} {b0} {b1} {b2} {b3} {cur_lo} {ln} =",
+                    f"      packP (2 ^ {bits}) sl{N}_{k}_{s_idx} := by",
+                    "  decide +kernel",
+                    "",
+                ])
+                cur_lo += ln
+
+            nsl = len(slice_lens)
+            ls_str = "[" + ", ".join(str(x) for x in slice_lens) + "]"
+            h_names = ", ".join([f"hist{N}_{k}_zero"] + [f"hist{N}_{k}_{i}" for i in range(nsl)])
+            lines.extend([
+                "set_option maxRecDepth 100000 in",
+                f"theorem hist{N}_{k}_pure : boxPowP (2 ^ {bits}) {Mk} q{N}_{k} {b0} {b1} {b2} {b3} = packP (2 ^ {bits}) sh{N}_{k} := by",
+                f"  rw [boxPowP_eq_even_slicesP _ _ _ q{N}_{k}_even _ _ _ _ {ls_str} (by decide)]",
+                f"  simp only [boxPowSlicesP, Nat.reduceAdd, {h_names}]",
+                "  rw [Nat.add_zero]",
+            ])
+            for _ in range(nsl - 1):
+                lines.append("  rw [packP_add _ _ _ (by decide +kernel)]")
+            lines.extend([
+                "  rw [mul_packP, packP_add _ _ _ (by decide +kernel)]",
+                f"  exact congrArg (packP (2 ^ {bits})) (by decide +kernel)",
+                "",
+                f"end TauTrack.Level{N}",
+                "",
+            ])
+            p = out_dir / f"Theta{N}_{k}_Raw.lean"
+            _write(p, "\n".join(lines))
+            written.append(p)
 
     # Theta<N>_Facts_Raw.lean
     flines = [HEADER]
@@ -475,6 +644,18 @@ def emit_theta_files(out_dir: Path, data: Dict) -> Tuple[List[Path], List[int]]:
             f"theorem qf_g{N}_{k} (a b c d : ℤ) : qf g{N}_{k}.G a b c d = q{N}_{k} a b c d := by",
             f"  simp [qf, q{N}_{k}, g{N}_{k}]",
             "",
+        ])
+        if fast_flags[k]:
+            tlines.extend([
+                f"theorem hist{N}_{k}_pure :",
+                f"    TauTrack.HeegnerDenom.BoxSlicePure.boxPowP (2 ^ {bits_list[k]}) {Mk} q{N}_{k} {b0} {b1} {b2} {b3} =",
+                f"      TauTrack.HeegnerDenom.BoxSlicePure.packP (2 ^ {bits_list[k]}) sh{N}_{k} :=",
+                f"  hist{N}_{k}_of_chol fun a b c d ↦ by",
+                f"    dsimp only [chol{N}_{k}, q{N}_{k}]",
+                "    ring",
+                "",
+            ])
+        tlines.extend([
             f"/-- **`θ_{k}` up to `q^{Mk}`.** -/",
             f"theorem agree{N}_{k} : AgreeTo {Mk} (thetaZ g{N}_{k}) (zN sh{N}_{k}) :=",
             f"  agree_thetaZ_of_boxPowP (by norm_num) g{N}_{k} q{N}_{k} qf_g{N}_{k} {b0} {b1} {b2} {b3} sh{N}_{k}",

@@ -713,6 +713,38 @@ def cholesky_witness(G: List[List[int]]) -> Tuple[int, List[int], List[List[int]
     return D, weights, int_rows
 
 
+def lower_cholesky(G: List[List[int]]) -> Dict[str, int]:
+    """Compute exact lower-triangular integer Cholesky decomposition of `G`:
+      D * q(a,b,c,d) = w0*a^2 + w1*(v10*a + v11*b)^2
+                     + w2*(v20*a + v21*b + v22*c)^2
+                     + w3*(v30*a + v31*b + v32*c + v33*d)^2
+    with D, w0, w1, w2, w3, v11, v22, v33 > 0 (for TauTrack.HeegnerDenom.FastThetaPure.Chol4).
+    """
+    G_rev = [[G[3 - i][3 - j] for j in range(4)] for i in range(4)]
+    D, ws, U = cholesky_witness(G_rev)
+    w0 = ws[3] * U[3][3] * U[3][3]
+    w1, v10, v11 = ws[2], U[2][3], U[2][2]
+    w2, v20, v21, v22 = ws[1], U[1][3], U[1][2], U[1][1]
+    w3, v30, v31, v32, v33 = ws[0], U[0][3], U[0][2], U[0][1], U[0][0]
+    assert D > 0 and w0 > 0 and w1 > 0 and w2 > 0 and w3 > 0 and v11 > 0 and v22 > 0 and v33 > 0
+    for a, b, c, d in [(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1), (1, 2, -3, 4), (-2, 3, -1, 5)]:
+        vec = [a, b, c, d]
+        q = sum(G[i][j] * vec[i] * vec[j] for i in range(4) for j in range(4))
+        rhs = (
+            w0 * a * a
+            + w1 * (v10 * a + v11 * b) ** 2
+            + w2 * (v20 * a + v21 * b + v22 * c) ** 2
+            + w3 * (v30 * a + v31 * b + v32 * c + v33 * d) ** 2
+        )
+        assert D * q == rhs
+    return {
+        "D": D, "w0": w0, "w1": w1, "w2": w2, "w3": w3,
+        "v10": v10, "v11": v11,
+        "v20": v20, "v21": v21, "v22": v22,
+        "v30": v30, "v31": v31, "v32": v32, "v33": v33,
+    }
+
+
 def gram_to_adj(G: List[List[int]], N: int) -> List[List[int]]:
     """Compute A = N * G^{-1} as an exact integer 4x4 matrix."""
     Gp = pari_mat(G)
@@ -795,34 +827,50 @@ def build_level_data(spec: CurveSpec, verbose: bool = False) -> Dict:
     # Pick row i maximizing sparsity and minimizing denominator of (v_j / w_j) and having q^1 coeff != 0!
     best_nf = None
     for row_i in range(h):
-        # Compute c_j = v_j / w_j as Fractions; theta_{row_i, j}
+        # Compute c_j = v_j / w_j as Fractions; merge unimodularly isometric Gram matrices!
         raw = [Fraction(eig[j], lvl.w[j]) for j in range(h)]
-        # q^1 coeff of sum raw[j] * theta(row_i, j)
-        q1 = sum(raw[j] * lvl.theta_counts(row_i, j, 2)[1] for j in range(h))
+        # Group by theta series up to 30, verified by exact gram_isometry!
+        merged_j: List[int] = []
+        merged_G: List[List[List[int]]] = []
+        merged_th: List[List[int]] = []
+        merged_w: List[Fraction] = []
+        for j in range(h):
+            if raw[j] == 0:
+                continue
+            th = lvl.theta_counts(row_i, j, 30)
+            Gj = [[int(x) for x in row] for row in lvl.gram(row_i, j)]
+            placed = False
+            for gi in range(len(merged_j)):
+                if merged_th[gi] == th and gram_isometry(Gj, merged_G[gi]) is not None:
+                    merged_w[gi] += raw[j]
+                    placed = True
+                    break
+            if not placed:
+                merged_j.append(j)
+                merged_G.append(Gj)
+                merged_th.append(th)
+                merged_w.append(raw[j])
+        # Drop cancelled entries
+        nz_groups = [(merged_j[gi], merged_th[gi], merged_w[gi]) for gi in range(len(merged_j)) if merged_w[gi] != 0]
+        if not nz_groups:
+            continue
+        q1 = sum(w * th[1] for _, th, w in nz_groups)
         if q1 == 0:
             continue
-        # Normalize so 2 * f_N = sum coeff_j * theta_{row_i, j} has integer coeffs!
-        # Wait: scale so f_N = (1/D_nf) * sum coeff_j * theta_{row_i, j} with coeff_j ints, sum coeff_j = 0!
-        scaled = [r / q1 for r in raw]  # gives f_N directly (q^1 coeff = 1)
-        # Check sum = 0 (cusp form!)
-        if sum(scaled) != 0:
+        scaled = [(j, th, w / q1) for j, th, w in nz_groups]
+        if sum(w for _, _, w in scaled) != 0:
             continue
         den = 1
-        for r in scaled:
+        for _, _, r in scaled:
             den = den * r.denominator // math.gcd(den, r.denominator)
-        # We want 2 * f_N to have integer coefficients in Z[[q]], and we want cusp = sum (c_j/2) (theta_j - theta_ref)
-        # Even better: halfDiffCusp gives (theta_j - theta_ref)/2!
-        # So if den is 1 or 2, we can write f_N as Z-linear comb of halfDiffCusp directly!
-        # Wait: what if den > 2? Then (1 / den) * sum ... works with 2*halfDiffCusp scaled by (c_j / den : C)!
-        # Let's prefer den <= 2, then fewest nonzero terms, then smallest sum(|c_j|)!
-        int_c = [int(r * den) for r in scaled]
-        nz = sum(1 for c in int_c if c != 0)
-        l1 = sum(abs(c) for c in int_c)
-        # Also verify against an_check up to 30!
+        int_c = [0] * h
+        for j, _, r in scaled:
+            int_c[j] = int(r * den)
+        nz = len(scaled)
+        l1 = sum(abs(int_c[j]) for j, _, _ in scaled)
         ok = True
-        ths = [lvl.theta_counts(row_i, j, 30) if int_c[j] != 0 else None for j in range(h)]
         for m in range(1, 31):
-            val = sum(int_c[j] * ths[j][m] for j in range(h) if int_c[j] != 0)
+            val = sum(int_c[j] * th[m] for j, th, _ in scaled)
             if val != den * an_check[m]:
                 ok = False
                 break
@@ -894,12 +942,27 @@ def build_level_data(spec: CurveSpec, verbose: bool = False) -> Dict:
             chosen_pairs.append((-1, k_idx))  # mark as explicit dual of k_idx
         k_idx += 1
 
-    # Sort coordinates of every lattice so A[0][0] >= A[1][1] >= A[2][2] >= A[3][3]
-    # (minimizes inner 3D box volume for Theta<N>_<k>_Raw.lean!)
+    # Dual-LLL-reduce (when strictly smaller box) and sort coordinates so A[0][0] >= A[1][1] >= A[2][2] >= A[3][3]
     for k in range(len(basis_grams)):
-        perm = sorted(range(4), key=lambda i: basis_adjs[k][i][i], reverse=True)
-        basis_grams[k] = permute_gram(basis_grams[k], perm)
-        basis_adjs[k] = permute_gram(basis_adjs[k], perm)
+        Gk = basis_grams[k]
+        Ak = basis_adjs[k]
+        if M_nf > 450:
+            Ap = pari_mat(Ak)
+            U = pari.qflllgram(Ap)
+            A_red = U.mattranspose() * Ap * U
+            Uinv = U ** (-1)
+            G_red = Uinv * pari_mat(Gk) * Uinv.mattranspose()
+            G2 = [[int(G_red[j][i]) for j in range(4)] for i in range(4)]
+            A2 = [[int(A_red[j][i]) for j in range(4)] for i in range(4)]
+            b_old = box_bounds(Ak, N, M_nf)
+            b_new = box_bounds(A2, N, M_nf)
+            v_old = (2 * b_old[0] + 1) * (2 * b_old[1] + 1) * (2 * b_old[2] + 1) * (2 * b_old[3] + 1)
+            v_new = (2 * b_new[0] + 1) * (2 * b_new[1] + 1) * (2 * b_new[2] + 1) * (2 * b_new[3] + 1)
+            if v_new < v_old:
+                Gk, Ak = G2, A2
+        perm = sorted(range(4), key=lambda i: Ak[i][i], reverse=True)
+        basis_grams[k] = permute_gram(Gk, perm)
+        basis_adjs[k] = permute_gram(Ak, perm)
 
     # Compute exact dual_idx and unimodular isometry P_k (P_k^T G_{dual[k]} P_k = A_k) for every k!
     nlat = len(basis_grams)

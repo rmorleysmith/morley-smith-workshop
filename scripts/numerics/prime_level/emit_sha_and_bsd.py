@@ -2473,7 +2473,7 @@ theorem isMaximal_span_q3_2 : (Ideal.span {θ + 1} : Ideal (𝓞 K)).IsMaximal :
     (by rw [Ideal.absNorm_span_singleton, norm_q3_2 hmin hgen]; norm_num)
 
 theorem isMaximal_span_q7 : (Ideal.span {θ ^ 2 - 2 * θ - 1} : Ideal (𝓞 K)).IsMaximal :=
-  isMaximal_of_absNorm_prime (by norm_num)
+  isMaximal_of_absNorm_prime (by norm_num : Nat.Prime 7)
     (by rw [Ideal.absNorm_span_singleton, norm_q7 hmin hgen]; norm_num)
 
 /-- **`(θ² − θ − 4)` is the unique prime above 2**: `(θ² − θ − 4)³ = −2(θ² + 5θ − 19)`. -/
@@ -2797,7 +2797,7 @@ theorem exists_generator_curve179a1Model (p : curve179a1Model.toAffine.f.Factors
 theorem valuation_a₂_curve179a1Model (v : HeightOneSpectrum (𝓞 ℚ)) :
     v.valuation ℚ curve179a1Model.toAffine.a₂ ≤ 1 := by
   change v.valuation ℚ 0 ≤ 1
-  rw [map_zero]; exact zero_le'
+  rw [map_zero]; exact zero_le
 
 theorem valuation_a₄_curve179a1Model (v : HeightOneSpectrum (𝓞 ℚ)) :
     v.valuation ℚ curve179a1Model.toAffine.a₄ ≤ 1 := by
@@ -2991,8 +2991,7 @@ theorem norm_unitEta179 : Algebra.norm ℚ (unitEta179 : 𝐀) = 1 := by
     ((5 : ℤ) : 𝓞 (AdjoinRoot (p0 : ℚ[X]))) * θ +
     ((1 : ℤ) : 𝓞 (AdjoinRoot (p0 : ℚ[X]))) * θ ^ 2)).symm.trans
     (congrArg Int.cast (Cubic716.norm_coords hmin hgen (-19) 5 1))
-  rw [hnorm]
-  norm_num
+  exact hnorm.trans (by norm_num)
 
 theorem unitEta179_mem_selmerGroupA :
     ((unitEta179 : curve179a1Model.toAffine.Aˣ) : curve179a1Model.toAffine.M) ∈
@@ -3189,16 +3188,12 @@ theorem exists_coords_baseChange179 (s : 𝐀) : ∃ U V W : L,
     ⟨_, _, _, eq_quadratic_of_degree_le_two hdeg⟩
   refine ⟨c0, c1 / 2, c2 / 4, ?_⟩
   rw [← hs, hq]
-  simp only [θ179, map_add, map_mul, map_pow, map_div₀, AdjoinRoot.mk_C, AdjoinRoot.mk_X,
-    AdjoinRoot.algebraMap_eq, map_ofNat]
-  have h2 : (algebraMap L 𝐀 2) ≠ 0 := by
-    rw [map_ofNat]; exact two_ne_zero
-  have h4 : (algebraMap L 𝐀 4) ≠ 0 := by
-    rw [map_ofNat]; norm_num
-  have hdiv2 : algebraMap L 𝐀 c1 / 2 * 2 = algebraMap L 𝐀 c1 := by
-    rw [← map_ofNat (algebraMap L 𝐀) 2, ← map_div₀, ← map_mul, div_mul_cancel₀ _ two_ne_zero]
-  have hdiv4 : algebraMap L 𝐀 c2 / 4 * 4 = algebraMap L 𝐀 c2 := by
-    rw [← map_ofNat (algebraMap L 𝐀) 4, ← map_div₀, ← map_mul, div_mul_cancel₀ _ (by norm_num)]
+  simp only [θ179, map_add, map_mul, map_pow, AdjoinRoot.mk_C, AdjoinRoot.mk_X]
+  simp only [← AdjoinRoot.algebraMap_eq]
+  have hdiv2 : algebraMap L 𝐀 (c1 / 2) * 2 = algebraMap L 𝐀 c1 := by
+    rw [← map_ofNat (algebraMap L 𝐀) 2, ← map_mul, div_mul_cancel₀ _ two_ne_zero]
+  have hdiv4 : algebraMap L 𝐀 (c2 / 4) * 4 = algebraMap L 𝐀 c2 := by
+    rw [← map_ofNat (algebraMap L 𝐀) 4, ← map_mul, div_mul_cancel₀ _ (by norm_num)]
   linear_combination -𝐓 * hdiv2 - 𝐓 ^ 2 * hdiv4
 
 theorem coords_eq_zero_baseChange179 (c0 c1 c2 : L)
@@ -3219,7 +3214,7 @@ theorem coords_eq_zero_baseChange179 (c0 c1 c2 : L)
   have e2 := congrArg (fun q : L[X] ↦ q.coeff 2) hz
   simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C, coeff_zero] at e0 e1 e2
   norm_num at e0 e1 e2
-  exact ⟨e0, by linear_combination (1 / 2) * e1, by linear_combination (1 / 4) * e2⟩
+  exact ⟨e0, e1, e2⟩
 
 theorem eta179_mul_sq_coords_baseChange (U V W : L) (s : 𝐀)
     (hs : s = algebraMap L 𝐀 U + algebraMap L 𝐀 V * θ179 L + algebraMap L 𝐀 W * θ179 L ^ 2) :
@@ -3250,17 +3245,19 @@ theorem eta179_mul_sq_ne_point_baseChange (s : 𝐀) (x : L) :
   rw [h] at hk
   have : CharZero L := algebraRat.charZero L
   have h2T : algebraMap L 𝐀 x - 𝐓 = algebraMap L 𝐀 x + algebraMap L 𝐀 (-1 / 2 : L) * θ179 L := by
-    simp only [θ179, map_div₀, map_neg, map_one, map_ofNat]
-    have hdiv : (-1 : 𝐀) / 2 * 2 = -1 := by
-      rw [← map_ofNat (algebraMap L 𝐀) 2, ← map_one (algebraMap L 𝐀), ← map_neg, ← map_div₀,
-        ← map_mul, div_mul_cancel₀ _ two_ne_zero, map_neg, map_one]
+    simp only [θ179]
+    have hdiv : algebraMap L 𝐀 (-1 / 2 : L) * 2 = -1 := by
+      rw [← map_ofNat (algebraMap L 𝐀) 2, ← map_mul,
+        show (-1 / 2 : L) * 2 = -1 by ring, map_neg, map_one]
     linear_combination -𝐓 * hdiv
   rw [h2T] at hk
+  have hhalf : algebraMap L 𝐀 (1 / 2 : L) + algebraMap L 𝐀 (-1 / 2 : L) = 0 := by
+    rw [← map_add, show (1 / 2 : L) + (-1 / 2 : L) = 0 by ring, map_zero]
   have hz : algebraMap L 𝐀 (-19 * U ^ 2 + 12 * U * V + 60 * U * W + 30 * V ^ 2 - 180 * V * W + 156 * W ^ 2 - x) +
       algebraMap L 𝐀 (5 * U ^ 2 - 30 * U * V + 52 * U * W + 26 * V ^ 2 - 60 * V * W + 14 * W ^ 2 + 1 / 2) * θ179 L +
       algebraMap L 𝐀 (U ^ 2 + 10 * U * V - 30 * U * W - 15 * V ^ 2 + 52 * V * W - 30 * W ^ 2) * θ179 L ^ 2 = 0 := by
-    simp only [map_add, map_sub, map_div₀, map_one, map_ofNat, map_neg] at hk ⊢
-    linear_combination -hk
+    simp only [map_add, map_sub] at hk ⊢
+    linear_combination -hk + θ179 L * hhalf
   obtain ⟨-, h1, h2⟩ := coords_eq_zero_baseChange179 L _ _ _ hz
   exact no_point179_of_valuationSubring O ρ4 U V W 1 one_ne_zero
     (by linear_combination 2 * h1) h2
