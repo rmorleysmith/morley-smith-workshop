@@ -257,3 +257,47 @@ Mestre's identity (§1, item 5) is the `E`-isotypic part of the same statement: 
     - Beal and Fermat.
 
     Guide 382 says the general tensor bounds of the paper on arithmetic tensor geometry are not formalised.
+
+## 7. Ramanujan's `Δ`: the weight-12 column (added 16 Dec 2026)
+
+`L(Δ, s) = Σ τ(n) n^{−s}`, with `Λ(Δ, s) = (2π)^{−s}Γ(s)L(Δ, s)`. What the corpus has, and the matching statement
+for an elliptic curve `E` of prime conductor `p`:
+
+| `Δ`, weight 12, level 1 | `E`, weight 2, level `p` | Corpus for `Δ` |
+|---|---|---|
+| Euler product (Mordell); `Λ(Δ, s) = Λ(Δ, 12 − s)` (Hecke) | Euler product; functional equation with root number | `RamanujanTau/Basic` (`ramanujanTau_isMultiplicative`); `Λ_delta_symm` |
+| `τ(m)` from class numbers: `Σ_t P₁₂(t, m) H(4m − t²) = −2τ(m) − λ₁₁(m)` (Eichler–Selberg) | `a_m` from the Brandt traces and the refined class numbers `H_p` (1.308) | `Hub/TauTermByTerm` (primes) |
+| Two periods: the odd values `Λ(1), Λ(3), …` and the even values `Λ(2), Λ(4), …` each lie on one line over `ℚ` (Manin 1973) | `L(E, 1)/Ω₊ ∈ ℚ` (Manin–Drinfeld) | `DeltaCriticalValuesPos`: `691 Λ(1) = 1620 Λ(3)`, `14 Λ(5) = 9 Λ(3)`, all `L(Δ, n) > 0` |
+| `⟨Δ, Δ⟩ = (225/2048) Λ(Δ, 2) Λ(Δ, 3)`, the Petersson norm as a product of the two periods (Haberland; Kohnen–Zagier 1984) | `4π²⟨f, f⟩ = deg φ_E · c² · area(E(ℂ))`, with `c` the Manin constant (Zagier 1985) | `peterssonInner_discriminant` (`RankinSelberg/SturmZagier`) |
+| `L(Δ ⊗ χ_D, 6) ∝ c(D)²` for every fundamental `D > 0`, with `c` from a form of weight 13/2 (Kohnen–Zagier 1981) | `L(E ⊗ χ_D, 1) ∝ c(D)²` with weight 3/2 (Waldspurger, Tunnell), or `∝ ⟨φ_E, c_D⟩²` (Gross) | `kohnenZagierDeltaAllD` (`ShimuraKohnen/KohnenZagierPosAllD`) |
+| Eisenstein congruence `τ(ℓ) ≡ 1 + ℓ¹¹ (mod 691)`, where 691 is the numerator of the constant term `ζ(−11)/2` of `E₁₂` | Eisenstein congruence modulo `n = num((p − 1)/12)`, the constant term `(p − 1)/24` of the weight-2 Eisenstein series of level `p`, which is the mass (Mazur 1977) | `ramanujanTau_congr` |
+| Ribet's class: `691` divides the order of a Selmer group, the `ω⁻¹¹`-part of `Cl(ℚ(μ₆₉₁))` (Ribet 1976) | `#E(ℚ)_tors` and `c_p` divide `n` and come from the cuspidal and component groups (Mazur; Emerton 2003: `c_p = #E(ℚ)_tors` for the optimal curve) | `GaloisSelmer/RibetDelta` (`le_natCard_selmerH1_delta`) |
+| Bloch–Kato's conjecture for the motive of `Δ` at its critical points | BSD | — |
+
+**The 691 in the periods (checked exactly, `scripts/numerics/volumes/delta_period_check.py`).** PARI's level-1 modular
+symbols give the two period polynomials of `Δ` exactly:
+- `36x¹⁰ − 691x⁸ + 2073x⁶ − 2073x⁴ + 691x² − 36`, with `2073 = 3·691`;
+- `4x⁹ − 25x⁷ + 42x⁵ − 25x³ + 4x`.
+
+Read as ratios of `Λ`-values, they reproduce the corpus's Lean relations `691 Λ(1) = 1620 Λ(3)` and
+`14 Λ(5) = 9 Λ(3)` and the symmetry `Λ(s) = Λ(12 − s)`, and give `Λ(2) : Λ(4) : Λ(6) = 48 : 25 : 20`. The Eisenstein
+prime 691 appears in the `L`-values themselves (Manin). In weight 2 the same happens through BSD: at prime level
+`L(E, 1)/Ω = #Ш/#E(ℚ)_tors` (§1, item 5), and `#E(ℚ)_tors` divides the Eisenstein modulus `n`.
+
+**One number in four places.** The numerator 691 of `ζ(−11)` appears in:
+- the rank-16 mass (§4);
+- the constant term of `E₁₂`;
+- Ramanujan's congruence;
+- the period polynomial of `Δ`.
+
+The numerator `n` of `(p − 1)/12` appears in:
+- the mass at level `p`;
+- the constant term of the level-`p` Eisenstein series;
+- the Eisenstein congruence;
+- the component group, as the discriminant of the supersingular lattice (§6);
+- the torsion of `J₀(p)`, which bounds `#E(ℚ)_tors` in the BSD formula.
+
+**V12.** At the generated levels, check exactly that the Brandt matrices act on the discriminant group `ℤ/n` of the
+supersingular lattice `X` (§6) as multiplication by `1 + ℓ`. This is Mazur's Eisenstein ideal in lattice form. Then
+ask whether Mestre's identity (§1, item 5) and Emerton's `c_p = #E(ℚ)_tors` can supply the torsion and Tamagawa
+certificates of T018 uniformly, instead of curve by curve.

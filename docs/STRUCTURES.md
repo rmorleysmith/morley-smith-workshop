@@ -9991,7 +9991,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     of the component group `num((p − 1)/12)` (Grothendieck, Mazur); this is checked at 13 levels
     (`scripts/numerics/volumes/component_group_check.py`).
 - **Open.**
-  - V1–V11 of `docs/VOLUMES-PACKAGE.md`.
+  - Ramanujan's `Δ` as the weight-12 column of the BSD dictionary (§7). Its period polynomials, computed exactly,
+    reproduce the corpus's Lean relations `691 Λ(1) = 1620 Λ(3)` and `14 Λ(5) = 9 Λ(3)`, and give
+    `Λ(2) : Λ(4) : Λ(6) = 48 : 25 : 20` (`scripts/numerics/volumes/delta_period_check.py`).
+  - V1–V12 of `docs/VOLUMES-PACKAGE.md`.
   - The literature check (16 Dec 2026) found that theta lifts over `ℚ` do not reach weight one beyond the dihedral
     case. Langlands–Tunnell for octahedral images, and the modularity of semistable curves, are formalised in
     `anthropics/fermats-last-theorem` (a different Lean and Mathlib version). See `docs/VOLUMES-PACKAGE.md` §2.
