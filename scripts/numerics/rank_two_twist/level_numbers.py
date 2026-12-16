@@ -16,6 +16,8 @@ from fractions import Fraction as Fr
 LEVEL = {
     67: dict(m=[5, -3, -1], f0=[-1328, -192, 4], X0=[-4, -6, 2],
              P=[-7, -1, 1], Q=[1, 1, 1], eta=[2, 1, 0]),
+    11: dict(m=[2, 0, -2], f0=[-1264, -160, -4], X0=[0, -14, 8],
+             P=[-3, 0, 1], Q=[-1, -2, 2], eta=[1, -1, 0]),
 }
 
 
@@ -148,6 +150,44 @@ def run(key):
     return dict(fW=fW, T=T, A=A, den=den, c1=c1, c2=c2, c3=c3)
 
 
+def level_data(N):
+    """The numbers of L<N>/Local<N>.lean: P^2 Q = N v, the cofactor w = N/Q, the root theta_Q at Q,
+    e0 = X0(theta_Q), f0(X0) = c m, and the non-membership combinations of P and Q."""
+    import cypari2
+    pari = cypari2.Pari()
+    L = LEVEL[N]
+    m = monic(L["m"])
+    M = show(m, "y")
+    P, Q, X0 = L["P"], L["Q"], L["X0"]
+    v = pari(f"lift(Mod({show(pmul(pmul(P, P), Q), 'y')}, {M}) / {N})")
+    vl = [int(v.polcoef(i)) for i in range(3)]
+    c, r = pdivmod(padd(pmul(pmul(P, P), Q), pscale(vl, -N)), m)
+    assert r == [0]
+    print(f"[L{N}] P^2 Q = {N} ({show(vl)}) + ({show([int(x) for x in c])}) m")
+    w = pari(f"lift(Mod({N}, {M}) / Mod({show(Q, 'y')}, {M}))")
+    wl = [int(w.polcoef(i)) for i in range(3)]
+    c, r = pdivmod(padd(pmul(Q, wl), [-N]), m)
+    assert r == [0]
+    tN = [x for x in range(N) if ev(m, x, N) == 0 and ev(Q, x, N) == 0][0]
+    print(f"[L{N}] w = N/Q = {show(wl)} (≡ {ev(wl, tN, N)}), Q w - N = ({show([int(x) for x in c])}) m")
+    print(f"[L{N}] thetaQ ≡ {tN}, m'(thetaQ) = {3 * tN * tN + 2 * m[2] * tN + m[1]}, P(thetaQ) ≡ {ev(P, tN, N)}")
+    c, r = pdivmod(compose(monic(L["f0"]), X0), m)
+    assert r == [0]
+    print(f"[L{N}] e0 = X0(thetaQ) ≡ {ev(X0, tN, N)}, f0(X0) = ({show([int(x) for x in c])}) m")
+    tP = [x for x in range(N) if ev(m, x, N) == 0 and ev(P, x, N) == 0][0]
+
+    def combo(a, pi, root):
+        n = ev(a, root, N)
+        n = n - N if n > N // 2 else n
+        x = pari(f"lift(Mod({show(a, 'y')} - ({n}), {M}) / Mod({show(pi, 'y')}, {M}))")
+        beta = [-int(x.polcoef(i)) for i in range(3)]
+        kk, rr = pdivmod(padd(padd(a, pmul(beta, pi)), [-n]), m)
+        assert rr == [0]
+        return n, show(beta), show([int(x) for x in kk])
+    print(f"[L{N}] P ∉ (Q): n, β, k =", combo(P, Q, tN))
+    print(f"[L{N}] Q ∉ (P): n, β, k =", combo(Q, P, tP))
+
+
 def descent_data(key):
     """Every number of the files P<key>/Descent*.lean beyond `run`: the place N (root e of f, the
     double root, f'(e)), the place q (chosen root of m with the unit eta non-good there), the primes
@@ -188,6 +228,10 @@ def descent_data(key):
         good = et in sq or (et * pow(k, -1, q)) % q in sq if k else None
         choices.append(dict(root=r, mprime=mp, u=u, k=k, eta=et, eta_good=good))
     out["q"] = dict(g=g, roots=choices)
+    uq = pscale(X0, -1)
+    cu, ru = pdivmod(compose(g, uq), m)
+    assert ru == [0]
+    print(f"[{key}] u = {show(uq)}, g(u) = ({show([int(x) for x in cu])}) m")
     print(f"[{key}] place N:", out["N"])
     print(f"[{key}] g = U^3 + {g[2]} U^2 + {g[1]} U + {g[0]}")
     for c in choices:
@@ -232,5 +276,8 @@ def descent_data(key):
 
 if __name__ == "__main__":
     for key in sys.argv[1:]:
-        run(key)
-        descent_data(key)
+        if key.startswith("L"):
+            level_data(int(key[1:]))
+        else:
+            run(key)
+            descent_data(key)
