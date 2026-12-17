@@ -10830,3 +10830,51 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - It needs `DescentClassesVanishAt` at 3 and 11.
   - `p = 5` needs a separate descent (there is a rational 5-isogeny), as do `p = 3` and `p = 11`.
 - **Interactions.** 1.251, 1.293, 1.297, 1.326, 1.332, 1.335; `docs/RANK-LADDER.md` §4; CORNERS-KEY-FACTS K15–K17.
+
+### 1.339 Central vanishing is equilibrium: the Gross point in the simplex, in Lean (17 Dec 2026, lane `lane/gross-simplex`)
+
+- **Status.** Lean, `tau-track/TauTrack/Corners/Simplex/`, 27 modules.
+  - Review: clean rebuild under an 8 GB cap, peaking at 5.9 GB.
+  - Axioms: all 895 theorems print only the standard axioms.
+  - Both generators (`gen_simplex_levels.py`, `gen_unit_polygons.py`) reproduce their files byte for byte.
+  - Report: `docs/CORNERS-SIMPLEX.md`.
+- **Statement.**
+  1. **The amplitude is the displacement from the equilibrium** (`Basic.lean`, over any field).
+     - For degree-zero `ψ`, the amplitude `⟨ψ, e⟩` is unchanged by moving `e` along the equilibrium line.
+     - It equals the mass times `Σ w_i ψ_i (μ_i − μ⁰_i)` (`dotProduct_eq_mass_mul_displacement`).
+     - With two classes, it vanishes exactly on the equilibrium line.
+     - The equilibrium line is the intersection of the degree-zero hyperplanes.
+  2. **Central vanishing is equilibrium at 11, 17 and 19** (`twist_eq_zero_iff_equilibrium_{p}`).
+     - `L(f ⊗ χ_D, 1) = 0` exactly when the embedding counts `e(D)` are constant, that is, when Gross's point sits at
+       the equilibrium.
+     - For every inert `D` this holds given `GrossProp64`; the `_of_forall` form takes exactly the statement T022
+       proves. For the `D` in the corpus's lists it is unconditional.
+     - Equilibrium discriminants: `−47` and `−103` at 11, `−23` and `−83` at 19, none at 17 in the lists.
+  3. **Hyperplanes at 67, 73, 89, 109 and 113** (`mul_eq_zero_iff_mem_hyperplane_{p}`,
+     `twist_eq_zero_iff_mem_hyperplane_{p}`).
+     - Vanishing happens exactly on `ψ_f^⊥`.
+     - At 89 the same holds for the second rational newform, given `IsWeightTwoHeckeSeq` for `form89_1`.
+  4. **Level 37, complete for every `D`** (`Level37.lean`).
+     - The equilibrium line is `ψ_{37a}^⊥ ∩ ψ_{37b}^⊥`.
+     - `L(37b ⊗ χ_D, 1) = 0` exactly at equilibrium, unconditionally for every inert fundamental `D`.
+     - Equilibrium is exactly the vanishing of `L(g, 1)·L(g ⊗ χ_D, 1)` for both newforms.
+  5. **Unit polygons at all 13 levels, 90 classes** (`Units{p}.lean`). The norm-one vectors number `2w_i` and have
+     the Gram matrix of a segment, a square or a regular hexagon.
+  6. **The 24-cell, from TauCeti's Hurwitz order** (`Hurwitz24.lean`).
+     - There are 24 units, and each has exactly 8 units at distance 1.
+     - The neighbours of 1 are `(1 ± i ± j ± k)/2`, and their distances are Hamming distances, so the vertex figure is
+       a cube.
+  7. **Pure vertices and the mirror.**
+     - At 11, `e(−3)` and `e(−67)` both sit at the hexagonal vertex.
+     - `emb(D)∘σ = emb(D)`, for an explicit `σ`, at the listed `D` of 67–113 and for every `D` at 37.
+- **Named hypotheses.**
+  - `GrossProp64`: Gross 1987, Prop. 6.4. T022 removes it. At 11 and 37 the corpus already has Gross's formula for
+    every `D` (`gross_definite_formula_11`, `_37b`).
+  - `emb{p} D ≠ 0` (Eichler).
+  - `IsWeightTwoHeckeSeq` for `form89_1` (Eichler).
+- **Open (checked against the corpus).**
+  - Newforms with irrational Hecke fields. Every Brandt eigenvector in the corpus has integer entries (`psi{p}_0`,
+    `psi89_1`), so "equilibrium ⟺ every twist vanishes" is proved only at 37.
+  - The mirror at 43 and 53.
+  - Levels 163 and 197, which have no per-`D` Gross lists.
+- **Interactions.** 1.332, 1.335, 1.336, 1.337; `docs/RANK-LADDER.md` §3 and §5; CORNERS-KEY-FACTS K15–K19.

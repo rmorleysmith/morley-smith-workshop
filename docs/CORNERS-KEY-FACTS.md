@@ -191,7 +191,9 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   its own level, `E` meets the configurations through `ψ_E`, not by reduction.
 - `e(D)` moves inside a simplex toward the equilibrium (Duke).
 - The Mordell–Weil lattice's Voronoi cell has dimension `r` and volume `√Reg`.
-- Status: `[script]` 1.336 (`docs/CONVEX-HULLS.md`); `docs/RANK-LADDER.md` §5.
+- Status: `[script]` 1.336 (`docs/CONVEX-HULLS.md`); `docs/RANK-LADDER.md` §5. `[Lean]` 1.339: central vanishing is
+  equilibrium of `e(D)` at 11, 17, 19 and 37, the hyperplanes at 67–113, the unit polygons, and the 24-cell's cube
+  vertex figure.
 
 ## The chain from the configurations to BSD, link by link
 
