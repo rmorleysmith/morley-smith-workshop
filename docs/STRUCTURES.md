@@ -11089,3 +11089,48 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     discriminant with squarefree part 6, so `K[3] = K(√−3)`.
   - **`p = 5`.** The 5-isogeny descent with kernel `ℤ/5 ⊗ χ₋₃`.
 - **Interactions.** 1.293, 1.338, 1.341; T013.
+
+### 1.345 The simplex at levels with irrational Hecke fields: equilibrium is the meet of every newform's hyperplane (17 Dec 2026, lane `lane/gross-simplex-2`)
+
+- **Status.**
+  - Lean: `tau-track/TauTrack/Corners/Simplex/{Orbit, Orbits43, Orbits53, Orbits67, Orbits73, Orbits89, Orbits109,
+    Orbits113, Mirror43, Mirror53}.lean`.
+  - Review: clean rebuild under an 8 GB cap, peaking at 6.2 GB; all 1611 theorems print only the standard axioms.
+  - Scripts: `gen_orbit_levels.py` regenerates the seven orbit files byte for byte. `hecke_orbits.py` (exact) passes.
+    `orbit_twists.py` (printed) matches all 44 rows at 113, and all 217 across the levels per the report.
+  - Report: `docs/CORNERS-SIMPLEX-2.md`.
+- **Newform orbits (PARI `mffields`).**
+  - 67: `[1, 2, 2]`, both pairs over `ℚ(√5)`.
+  - 73: `[1, 2, 2]`, over `ℚ(√13)` (`w = −1`) and `ℚ(√5)` (`w = +1`).
+  - 113: `[1, 2, 3, 3]`.
+- **Statement.**
+  1. **Eigenvectors at the real roots.** `ψ(α) = Σ_k α^k v_k` satisfies `B(ℓ)ψ(α) = a_ℓ(α)ψ(α)` at every root `α`
+     of the Hecke polynomial, for `ℓ ≤ 11` (`orbEigen…`). Together with the rational eigenvectors and the Eisenstein
+     vector they span the Brandt module (`span_eigBasis_p`).
+  2. **The equilibrium line is the meet of all the hyperplanes**, Galois conjugates included (`eisLine_eq_iInf_p`).
+     A whole orbit's amplitudes vanish exactly when its trace form `Σ_α ⟨ψ(α), e⟩²` does (Vandermonde, via Mathlib's
+     `Matrix.eq_zero_of_forall_index_sum_mul_pow_eq_zero`).
+  3. **Central vanishing at every newform** (`mem_eisLine_iff_L_p`, at 43, 53, 67, 73, 109 and 113). `e(D)` is at
+     the equilibrium exactly when `L(g, 1)·L(g ⊗ χ_D, 1) = 0` for every newform `g` of level `p`. For mirror-invariant
+     `e(D)` the same holds using only the `w = −1` newforms, at all seven levels including 89.
+  4. **Instances.** `L(g ⊗ χ_D, 1) = 0` for both conjugates of the `ℚ(√13)` orbit at 73 (`D = −31`, `−59`), and for
+     all three conjugates of the cubic orbit at 113 (`D = −71`).
+  5. **Which form carries the rank-two twists** (`[script]`, `lfunorderzero`).
+     - At 67 the order-2 twists belong to the rational curve (`D = −83`, `−131`).
+     - At 73 they belong to the `ℚ(√13)` orbit, and the rational curve's twists there are nonzero.
+     - In both cases exactly one `w = −1` hyperplane contains `e(D)`.
+  6. **The mirror at 43 and 53.** `ψ∘σ = −ψ`, and every `σ`-invariant `e(D)` lies on `ψ^⊥`. This holds at 12 new `D`
+     at 43 and 11 at 53.
+- **Named hypotheses.**
+  - `GrossProp64`.
+  - `GrossFormulaReal`: Gross 1987, Prop. 11.2 and Cor. 11.6, for the normalised theta series `orbitForm α` of
+    `ψ(α)`. It is true because `ψ(α)` spans the `a₃`-eigenline of `B(3)` (asserted exactly in `hecke_orbits.py`). The
+    Brandt matrices commute, so `ψ(α)` is a simultaneous eigenvector, and its theta series is the newform (Eichler;
+    Gross Prop. 4.4).
+- **Open.**
+  - In Lean: the `B(3)` eigenline, and that `orbitForm α` is a Hecke eigenform. The theta coefficients needed for a
+    Sturm argument run past the corpus's `m ≤ 11`.
+  - Gross's formula over a Hecke field.
+  - The level-89 statement without the mirror.
+  - The general mirror, which is T021.
+- **Interactions.** 1.328, 1.329, 1.335, 1.339; T021, T022.
