@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import TauTrack.RankLadder.Rung3.Descent139
 import TauTrack.RankThree.Neg139.Instance
 import TauTrack.IsogenyBSD.Transfer
+import TauTrack.RankLadder.Rung3
 
 /-!
 # The 3-isogeny `37b3 ⊗ χ₋₁₃₉ → 37b1 ⊗ χ₋₁₃₉`, and `rank (37b1 ⊗ χ₋₁₃₉)(ℚ) = 3`
@@ -34,6 +35,10 @@ by `ring` modulo `y² = f(x)` and `s · s⁻¹ = 1`.
 * `weakBSD_EQ_of_heegner`: weak BSD for `E`, given the finiteness of the order of the Heegner trace
   of discriminant `−139` on `37b1` and `GrossZagier bridge37b`.
 * `weakBSD_EQ_of_deriv'`: weak BSD for `E`, given `L′(f_b ⊗ χ₋₁₃₉, 1) = 0`.
+* `finrank_point_curveD_eq_three`: `rank D(ℚ) = 3`.
+* `ord_139_eq_finrank`, `ladder139'`, `weakBSD_139_of_rule'`: rung 3 of `RankLadder.Rung3` with
+  the field `rank E(ℚ) ≤ 3` discharged; the named inputs left are the finiteness of the order of
+  the Heegner trace and `GrossZagier bridge37b`.
 -/
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine TauCeti Module
@@ -162,5 +167,34 @@ theorem weakBSD_EQ_of_deriv'
       fund_m139 TauTrack.S52.cusp37b)) 1 = 0) :
     TauTrack.BSDBridge.FormalConjectures.WeakBSD EQ.toAffine :=
   weakBSD_EQ_of_deriv finrank_point_EQ_eq_three.le hL'
+
+/-- **`rank (37b3 ⊗ χ₋₁₃₉)(ℚ) = 3`**, by the isogeny invariance of the rank. -/
+theorem finrank_point_curveD_eq_three : finrank ℤ curveD.toAffine.Point = 3 :=
+  (TauTrack.IsogenyBSD.finrank_point_eq_of_isogeny isogenyDE).trans finrank_point_EQ_eq_three
+
+/-! ### Rung 3 with the rank bound discharged -/
+
+/-- **`ord_{s=1} L(f_b ⊗ χ₋₁₃₉, s) = rank (37b1 ⊗ χ₋₁₃₉)(ℚ)`**, given the finiteness of the order
+of the Heegner trace and `GrossZagier bridge37b`: both sides are `3`. -/
+theorem ord_139_eq_finrank
+    (htors : ∃ m : ℕ, 0 < m ∧ m • heegnerTrace TauTrack.Bridge37b.bridge37b heegnerQ = 0)
+    (hGZ : GrossZagier TauTrack.Bridge37b.bridge37b) :
+    analyticOrderAt (ModularForm.L two_pos (TauTrack.GrossZagier.RankinSelbergOne.twistChiD 37
+      fund_m139 TauTrack.S52.cusp37b)) 1 = (finrank ℤ EQ.toAffine.Point : ℕ∞) := by
+  rw [TauTrack.RankLadder.Rung3.ord_139 htors hGZ, finrank_point_EQ_eq_three]
+  rfl
+
+/-- **The ladder certificate of `37b1 ⊗ χ₋₁₃₉`**, rung `(1, 1)`, with `rank E(ℚ) ≤ 3` discharged. -/
+noncomputable def ladder139'
+    (htors : ∃ m : ℕ, 0 < m ∧ m • heegnerTrace TauTrack.Bridge37b.bridge37b heegnerQ = 0)
+    (hGZ : GrossZagier TauTrack.Bridge37b.bridge37b) : TauTrack.RankLadder.LadderCertificate :=
+  TauTrack.RankLadder.Rung3.ladder139 finrank_point_EQ_eq_three.le htors hGZ
+
+/-- **Weak BSD for `37b1 ⊗ χ₋₁₃₉` through the rule**, with `rank E(ℚ) ≤ 3` discharged. -/
+theorem weakBSD_139_of_rule'
+    (htors : ∃ m : ℕ, 0 < m ∧ m • heegnerTrace TauTrack.Bridge37b.bridge37b heegnerQ = 0)
+    (hGZ : GrossZagier TauTrack.Bridge37b.bridge37b) :
+    TauTrack.BSDBridge.FormalConjectures.WeakBSD EQ.toAffine :=
+  TauTrack.RankLadder.Rung3.weakBSD_139_of_rule finrank_point_EQ_eq_three.le htors hGZ
 
 end TauTrack.RankLadder.Rung3.Isogeny139
