@@ -84,8 +84,9 @@ root number is `−1` exactly for `n ≡ 5, 6, 7 (mod 8)`.
    (1996) and Dokchitser–Dokchitser `[reading]`).
 2. Beyond `2·10⁵`, a targeted search (`twist_rank_targeted.py`): in each block of `10⁶` values of `|D|` with the
    required `π_D`, the `D` with the largest Mestre–Nagao sums `S(D) = −Σ_{q ≤ 400} χ_D(q) a_q log q / q` are passed
-   to `ellrank` (300 per block up to `2·10⁷` for `π = 0`; 150 per block up to `10⁸` for `π = 1`). The scores only
-   choose which `D` to examine. A targeted search does not prove that a found `D` is the smallest.
+   to `ellrank` (300 per block up to `2·10⁷` for `π = 0`; 150 per block up to `10⁸` for `π = 1`, and 600 per
+   block in a second pass at 67a1 and 109a1). The scores only choose which `D` to examine. A targeted search does
+   not prove that a found `D` is the smallest.
 3. Each example is certified by `certify_examples.py`: `lo = hi`, the points on the curve and of non-zero
    regulator, the conductor `N D²`, `t_D = 0` (inert) from Gross's theta series or Tunnell's amplitude
    (congruent family, `π = 0`), and, for conductors below `3·10¹²`, `ellanalyticrank` and `Ш_an` from `ellbsd`
@@ -93,7 +94,19 @@ root number is `−1` exactly for `n ≡ 5, 6, 7 (mod 8)`.
 
 **Rank distribution, `|D| ≤ 2·10⁵`** `[script]` (counts of certified ranks, `lo = hi`; "open" is `lo < hi`).
 
-@@TABLE@@
+| family | `N` | tors | `π = 0`: rank 0 / 2 / 4 / open | `π = 1`: rank 1 / 3 / 5 / open | smallest rank 2, 3 |
+|---|---|---|---|---|---|
+| 11a1 | 11 | 5 | 23246 / 1498 / 0 / 3118 | 27711 / 136 / 0 / 26 | 47, 824 |
+| 17a1 | 17 | 4 | 21172 / 3140 / 2 / 4392 | 28372 / 204 / 0 / 138 | 39, 1131 |
+| 19a1 | 19 | 3 | 23823 / 2185 / 5 / 2864 | 28683 / 168 / 0 / 29 | 23, 1743 |
+| 37b1 | 37 | 3 | 23179 / 2176 / 2 / 4238 | 29344 / 183 / 0 / 75 | 23, 139 |
+| 67a1 | 67 | 1 | 24146 / 2776 / 1 / 3034 | 29759 / 105 / 0 / 85 | 24, 923 |
+| 109a1 | 109 | 1 | 24423 / 3049 / 2 / 2651 | 29940 / 132 / 0 / 49 | 8, 1211 |
+| 32a2 | 32 | 4 | 45484 / 6412 / 4 / 8882 | 59985 / 328 / 0 / 486 | 34, 1254 |
+
+Open cases with `hi ≥ 4` (`lo < hi`): 17a1 at `D = −133887, −145379, −174867`; 67a1 at `−164856`; 32a2 at ten
+`n` (68482, 93193, 99202, 104531, 116153, 122978, 138065, 143041, 196513, 199841). For
+32a2 the counts add up to the 121581 squarefree `n ≤ 2·10⁵` `[computed]`.
 
 **Rank 4 and rank 5 examples** `[script]` (ranks `lo = hi`; analytic ranks and `Ш_an` `[computed]`).
 
@@ -110,8 +123,8 @@ root number is `−1` exactly for `n ≡ 5, 6, 7 (mod 8)`.
 | 109a1 | 121903 | 1619777213581 | 4, 1.0000 | 143179 |
 | 32a2 (`n`) | 29274 | 13711473216 | 4, 1.0000 | 46274, 46754, 57715 |
 
-Every rank-4 example except `67a1 ⊗ χ₋₅₆₆₃₃₁` (conductor `2.1·10¹³`) has conductor below `3·10¹²`, and for each of
-these 21 curves `ellanalyticrank` returns 4 and `Ш_an = 1.0000`. `n = 29274` is the classical smallest congruent
+Every rank-4 example except `37b1 ⊗ χ₋₃₆₈₈₃₅` and `67a1 ⊗ χ₋₅₆₆₃₃₁` (conductors `5.0·10¹²` and `2.1·10¹³`) has
+conductor below `3·10¹²`, and for each of these 21 curves `ellanalyticrank` returns 4 and `Ш_an = 1.0000`. `n = 29274` is the classical smallest congruent
 number of rank 4 (Wiman, 1945 `[reading]`); the exhaustive search recovers it, and also the smallest of ranks 2
 and 3 (`n = 34`, `1254`).
 
@@ -125,7 +138,7 @@ the smallest *found*, not known to be the smallest.
 | 17a1 | 23715960 | 9561594898267200 | 26730068, 37605464, 94881336, 96150639 (and 46886536 open: `lo = 1`, `hi = 5`) |
 | 19a1 | 16763912 | 5339546165331136 | 86646587 |
 | 37b1 | 64602343 | 154418120680317013 | 65319199, 85439003 |
-@@R5REST@@
+| 67a1, 109a1 | none found | | 600 candidates per block, `\|D\| < 10⁸` (59880 twists each): 697 and 669 of rank 3, none of rank 5 |
 | 32a2 (`n`) | 48272239 | 74566689858339872 | 65750366, 78911246 (targeted) |
 
 For the congruent family the smallest `n` of rank 5 is 48272239 (Watkins, Donnelly, Elkies, Fisher, Granville and
@@ -144,14 +157,15 @@ discriminants listed.
 
 ### 3.1 The first amplitude vanishes at every rank ≥ 2
 
-- **Inert side** `[script]` (`amplitude_statistics.py`, all six levels, `|D| ≤ 2·10⁵` where the rank tables are
-  complete): at every inert `D` with `lo ≥ 2`, `t_D = 0`; at every `D` with `t_D ≠ 0`, `lo = 0`. The theorems behind
+- **Inert side** `[script]` (`amplitude_statistics.py`, all six levels, every inert `D` with `|D| ≤ 2·10⁵`): at
+  every inert `D` with `lo ≥ 2`, `t_D = 0`; at every `D` with `t_D ≠ 0`, `lo = 0`. The theorems behind
   both directions: Gross's formula (`t_D² ∝ L(E,1)L(E^D,1)`, `L(E,1) ≠ 0`) and Kolyvagin's theorem
   (`L(E^D, 1) ≠ 0 ⇒ rank 0`). `certify_examples.py` asserts `t_D = 0` at every rank-4 twist of §2.
 - **The undetermined cases.** At 11a1, `ellrank` leaves 3118 inert `D ≤ 2·10⁵` with `(lo, hi) = (0, 2)`. Of these,
-  2657 have `t_D ≠ 0`, so rank 0 with `Ш[2] ≠ 0`; 461 have `t_D = 0`, so analytic rank ≥ 2 and, by the parity
-  theorem, rank 0 or 2 `[script]`. At 17a1: 3985 and 404 (and three with `hi = 4`, all with `t_D = 0`); at 19a1:
-  2471 and 393; at 37b1: 3611 and 627; @@OPEN67@@
+  2657 have `t_D ≠ 0`, so rank 0 (Kolyvagin) with `Ш[2] ≠ 0`; 461 have `t_D = 0`, so analytic rank `≥ 2`; their
+  rank is at most 2, and 0 or 2 if the parity conjecture holds `[script]`. At 17a1: 3985 and 404 (and three with `hi = 4`, all with `t_D = 0`); at 19a1:
+  2471 and 393; at 37b1: 3611 and 627; at 67a1: 2640 and 393 (and `−164856`, `(lo, hi) = (2, 4)`, `t_D = 0`); at
+  109a1: 2316 and 335.
 - **Split side.** For `π = 1` and rank `≥ 3`, the Heegner point `y_D` is torsion: if it were not, Kolyvagin's
   theorem would give `rank E(K) = 1`, while `rank E(K) = rank E(ℚ) + rank E^D(ℚ) ≥ 3`. Equivalently
   `L′(E^D, 1) = 0` by Gross–Zagier `[reading]`. `ellanalyticrank` returns 3 at the sixteen rank-3 curves checked
@@ -194,14 +208,38 @@ orbit is free, each generator has order `c + 1`, and the fibre sum is `a_{c₁}a
 this is why `λ(m) mod 3` does not depend on the base ideals). Asserted for every single prime: `λ(c) ≡ 0 (mod 3)`
 (odd `ν(m)`, sign `+1`). `ρ̄_{E,3}` is surjective (asserted: the 3-division polynomial has Galois group `S₄`).
 
-@@KOLY@@
+Results (`second_rung.py 11 3 12 …` and `second_rung.py 17 3 20 …`; 12 or 20 pairs taken in order of increasing
+`(c₁ + 1)(c₂ + 1)` among the eight smallest Kolyvagin primes):
 
-Sweeting's Theorem D predicts exactly this: depth `ν = max(r⁺, r⁻) = rank E^D` (when `Ш` is finite), so
-`λ(c₁c₂) ≠ 0` in `O/I_m` for some pair at rank 2 and `λ(c₁c₂) = 0` in `O/I_m` (hence `≡ 0 mod 3`) for every pair at
-rank 4. The hypotheses `(unr)` (`3 ∤ 2N·disc K`) and `(sclr)` (scalars in the image of `ρ̄₃`) hold here; condition
-`♦` was not checked. The vanishing at rank 4 is checked on 20 pairs per discriminant, not on all pairs, and the
-non-vanishing of some `λ(m)` with four primes at rank 4 is not computed: a fibre has `∏(cᵢ + 1)` points, about
-`2.7·10⁶` per CM point for the four smallest primes at `−34840`.
+| curve, `D` | rank | `h(D)` | `t_D` | pairs `c₁c₂` with `λ ≢ 0 (mod 3)` |
+|---|---|---|---|---|
+| 11a1, −56 | 0 | 4 | 4 | 5 of 12 |
+| 11a1, −67 | 0, `#Ш = 9` | 1 | 6 | 1 of 12 (`113·239`) |
+| 11a1, −47 | 2 | 5 | 0 | 3 of 12 |
+| 11a1, −103 | 2 | 5 | 0 | 6 of 12 |
+| 11a1, −119 | 2 | 10 | 0 | 3 of 12 |
+| 11a1, −159 | 2 | 10 | 0 | 4 of 12 |
+| 17a1, −56 | 2 | 4 | 0 | 4 of 20 |
+| 17a1, −95 | 2 | 8 | 0 | 12 of 20 |
+| 17a1, −28963 | 2 | 16 | 0 | 10 of 20 |
+| 17a1, −31243 | 2 | 16 | 0 | 4 of 20 |
+| 17a1, −30199 | **4** | 80 | 0 | **0 of 20** |
+| 17a1, −34840 | **4** | 32 | 0 | **0 of 20** |
+
+Sweeting's Theorem D gives the rank-4 rows: depth `ν = max(r⁺, r⁻) = rank E^D = 4` (when `Ш` is finite), so
+`λ(c₁c₂) = 0` in `O/I_m` for every pair, and since `I_m ⊆ 3O` every `λ(c₁c₂)` is `≡ 0 (mod 3)`. At rank 2 it gives
+some pair with `λ(c₁c₂) ≠ 0` in `O/I_m`, which need not be non-zero mod 3. The observed non-vanishing mod 3 at every
+rank-2 row is the stronger, mod-3 statement. Its expected form (the mod-`ℓ` reading of Kolyvagin's argument, stated
+here as an expectation, not quoted as a theorem): the least `ν(m)` with `λ(m) ≢ 0 (mod ℓ)` is `dim Sel_ℓ(E^D)`,
+not the rank. The rows fit it. At the rank-0 twist `11a1 ⊗ χ₋₆₇`, `t_D = 6 = 2λ(1) ≡ 0 (mod 3)`, matching
+`Ш[3] ≅ (ℤ/3)²` (RANK-LADDER §4), and a pair with `λ ≢ 0` appears at `ν = 2`: modulo 3 this twist sits on the same
+rung as the rank-2 twists. At `11a1 ⊗ χ₋₅₆`, `λ(1) = 2 ≢ 0`: depth 0. Since `Ш_an = 1` at the rank-2 and rank-4
+twists tested (§4), the mod-3 depth separates rank 2 (some pair non-zero) from rank 4 (every tested pair zero).
+
+Hypotheses and limits. `(unr)` (`3 ∤ 2N·disc K`) holds at every `D` of the table except `−159`; `(sclr)` holds
+(`ρ̄₃` surjective); condition `♦` was not checked. The vanishing at rank 4 is checked on 20 pairs per discriminant,
+not on all pairs. The non-vanishing of some `λ(m)` with four primes at rank 4 (the prediction `ν = 4`) is not
+computed: a fibre has `∏(cᵢ + 1)` points, about `2.7·10⁶` per CM point for the four smallest primes at `−34840`.
 
 **The augmentation filtration** (Bertolini–Darmon, Invent. Math. 126 (1996), Conj. 4.1 `[reading]`).
 `θ = Σ F(x^σ)σ` is tested in the powers `I^k` of the augmentation ideal of `ℤ_(q)[Pic(O_D)_q]` for odd `q | h(D)`
@@ -214,23 +252,37 @@ of `Pic(O_D)`, so `L(E/K, χ, 1) = 0` for them by Gross's formula. This does not
 40 rank-2 twists with `|D| > 10⁵` at each). Identical vanishing of the image in `ℤ[G_q]` occurs in 1 of the 18
 pairs (rank-4 twist, odd `q | h(D)`) and in 13 of the 337 pairs (rank-2 twist, odd `q | h(D)`) `[computed]`. At
 rank 2 it occurs for small `q`: `q = 3` at 3 of 17 twists of 17a1, 3 of 22 of 109a1 and 2 of 8 of 11a1, `q = 5` at
-2 of 9 of 17a1. It never occurs for
-the torsion prime (`q = 5` at 11a1, `q = 3` at 19a1 and 37b1; 0 of 40 rank-2 twists each), and the script asserts
-why: the Eisenstein congruence makes every coset sum non-zero mod `q` `[script]`.
+2 of 9 of 17a1. It never occurs for the torsion prime (`q = 5` at 11a1, `q = 3` at 19a1 and 37b1; 0 of 40 rank-2
+twists each), and the script asserts why: the Eisenstein congruence makes every coset sum non-zero mod `q`
+`[script]`.
 
 ## 4. The jump hypotheses
 
 1. **Additive, by parity: confirmed in the data.** The ranks found are `π + 2k`: 0, 2, 4 at `π = 0` and 1, 3, 5
-   at `π = 1`. Rank 4 occurs in all seven families, and rank 5 in @@R5FAMS@@ (§2). Each rung of 2 is two Kolyvagin
-   primes deeper (§1), and at `ℓ = 3` the rung from 2 to 4 is visible in the derived amplitudes (§3.2(d)).
+   at `π = 1`. Rank 4 occurs in all seven families, and rank 5 in five of them (§2; not found at 67a1 and 109a1).
+   Each rung of 2 is two Kolyvagin primes deeper (§1), and at `ℓ = 3` the rung from 2 to 4 is visible in the
+   derived amplitudes (§3.2(d)).
 2. **`3 → 9`: refuted as "the next jump".** Ranks 5 and 4 lie between, in the same families. In the congruent
    family the smallest `n` of ranks 5, 6, 7 are 48272239, 6611719866 and 797507543735 (Watkins et al., Publ. Math.
    Besançon (2014) `[reading]`); rank 5 at 48272239 is certified here `[script]`. Nothing in the data singles out
    9, and no mechanism in §1 does: depth grows by two Kolyvagin primes per rung, additively.
-3. **Frequencies of the rungs** `[computed]`. At `|D| ≤ 2·10⁵` the proportion of each certified rank among the
-   inert, resp. split, `D` falls by roughly an order of magnitude or more per rung (table of §2): at 19a1, rank 2 is
-   7.6% of the inert `D`, rank 4 is 0.017%; rank 3 is 0.58% of the split `D` and rank 5 does not occur. This is the
-   usual picture of high ranks in quadratic twist families. It is not a multiplicative law.
+3. **Frequencies of the rungs** `[computed]` (certified ranks of the table of §2, `|D| ≤ 2·10⁵`):
+
+   | family | rank 2 : rank 0 | rank 4 : rank 2 | rank 3 : rank 1 | rank 5 : rank 3 |
+   |---|---|---|---|---|
+   | 11a1 | 0.064 | 0 | 0.0049 | 0 |
+   | 17a1 | 0.148 | 0.00064 | 0.0072 | 0 |
+   | 19a1 | 0.092 | 0.0023 | 0.0059 | 0 |
+   | 37b1 | 0.094 | 0.00092 | 0.0062 | 0 |
+   | 67a1 | 0.115 | 0.00036 | 0.0035 | 0 |
+   | 109a1 | 0.125 | 0.00066 | 0.0044 | 0 |
+   | 32a2 (`n`) | 0.141 | 0.00062 | 0.0055 | 0 |
+
+   The step `0 → 2` costs a factor of 7 to 16 in frequency, the step `2 → 4` a factor of 400 to 2800 (and more at
+   11a1), and `3 → 5` does not occur below `2·10⁵`. The rungs are equally spaced in rank (two at a time) but not in frequency:
+   each further rung is rarer than the last by a larger factor at a given height. The smallest `|D|` of each rank
+   show no multiplicative law either: at 11a1 they are 47, 824, 203567 and (found) 25351367 for ranks 2 to 5; for
+   `E_n` the smallest `n` of ranks 1 to 5 are 5 (classical), 34, 1254, 29274 (§2) and 48272239 (Watkins et al.).
 4. **Rank and `Ш`** `[computed]`. `Ш_an = 1` (after saturation at primes `≤ 200`) at all 53 curves tested: the
    five smallest twists with `lo = hi` of rank 2 and of rank 3 at 11a1, 17a1 and 19a1, `E_34`, `E_1254`, and the
    21 rank-4 curves of §2. The order 9 of `Ш(11a1 ⊗ χ₋₆₇)` (RANK-LADDER §4) is a rank-0 phenomenon, the square of
@@ -248,9 +300,10 @@ All statistics use `t_D` for every inert fundamental `D` with `|D| ≤ 2·10⁶`
 - **The mirror `σ`.** `e_i(D) = #Emb(O_D, R_i)` depends only on the isomorphism class of the right order `R_i`.
   The mirror `σ = B(p)` permutes the left classes inside each type (a non-doubled type is a pair of classes with
   isomorphic right orders). So `e(D)` is `σ`-even for every `D`. `B(p)` acts on Gross's vector by `a_p = −w_p`,
-  which is `+1` for a form of sign `+1` (asserted in `voronoi_configurations.py`). The mirror forces
-  `⟨ψ, e(D)⟩ = 0` for every `D` exactly when `ψ` is `σ`-odd, which is the sign `−1` case (`L(E, 1) = 0`). For the
-  rank-ladder curves it forces nothing, and it cannot single out particular `D`.
+  which is `+1` for a form of sign `+1` (asserted by `voronoi_configurations.py` in
+  `scripts/numerics/corners/equilibrium/`). The mirror forces `⟨ψ, e(D)⟩ = 0` for every `D` exactly when `ψ` is
+  `σ`-odd, which is the sign `−1` case (`L(E, 1) = 0`). For the rank-ladder curves it forces nothing, and it cannot
+  single out particular `D`.
 - **Genus characters.** `t_D` is the component of the trivial character, and its square is proportional to
   `L(E, 1)L(E^D, 1)`, both of sign `+1` when `π_D = 0`. The sign mechanism that kills `θ(χ_{D₁})` (§3.2(b)) does not
   apply to it.
@@ -368,9 +421,11 @@ conventions. Floats are never asserted.
 | `odd_part_projection.py` | image of `θ` in `ℤ[G_q]` (coset sums), rank 4 against rank 2 | no coset sum `≡ 0 (mod q)` for `q \| #E(ℚ)_tors` |
 | `amplitude_statistics.py` | `t_D` for all inert `\|D\| ≤ X`; statistics of §5 | CM orbits (`\|D\| ≤ 400`); Eisenstein congruence mod `2q`; ranks vs `t_D`; weight-3/2 Hecke relation |
 
-Runs reported here: `twist_rank_search.py` to `2·10⁵` for the seven families; `twist_rank_targeted.py` as in §2;
-`amplitude_statistics.py <p> 2000000` for the six levels; `second_rung.py 11 3 …` and `second_rung.py 17 3 20 …`
-on the discriminants of §3.2(d); `certify_examples.py` on the examples of §2.
+Runs reported here: `twist_rank_search.py` to `2·10⁵` for the seven families, and from `2·10⁵` to 309263
+(11a1) and 368835 (37b1); `twist_rank_targeted.py` as in §2; `amplitude_statistics.py <p> 2000000` for the six
+levels, with the rank tables; `second_rung.py 11 3 …` and `second_rung.py 17 3 20 …` on the discriminants of
+§3.2(d); `odd_part_projection.py` at the six levels as in §3.2; `certify_examples.py` on the examples of §2 (with
+`LMAX = 3·10¹²`).
 
 ## 7. Proposed replacement for RANK-LADDER §2 ("Depth")
 
@@ -385,13 +440,13 @@ three need correcting. Proposed text (for the owner's decision; RANK-LADDER is n
 >   The other corank is at most `ν`, with the same parity. Equivalently `ν = max(r⁺, r⁻) − 1` (W. Zhang, Camb. J.
 >   Math. 2 (2014), Theorem 1.2, which proves the conjecture for `p ≥ 5` under hypotheses; Sweeting 2022 removes
 >   several of them).
-> - *Definite side* (`N` inert). Sweeting (arXiv 2012.11771, Theorem D): the least number of Kolyvagin primes `m`
->   with `λ(m) ≠ 0` — `λ(m)` the derivative of Gross's amplitude over the CM points of conductor `m` — equals
+> - *Definite side* (`N` inert). Sweeting (arXiv 2012.11771, Theorem D, under its hypotheses): the least number of
+>   Kolyvagin primes `m` with `λ(m) ≠ 0` — `λ(m)` the derivative of Gross's amplitude over the CM points of conductor `m` — equals
 >   `max(r⁺, r⁻)`, and only even `ν(m)` occur for a form of sign `+1`. `λ(1)` is the first amplitude.
 > - For the families (`rank E(ℚ) = 0`): depth `= rank E^D` on the inert side and `rank E^D − 1` on the split side.
 >   Each rung of 2 in the rank is **two** Kolyvagin primes deeper. The rungs are at depth 0, 2, 4, … on both sides.
->   At 11a1 and 17a1 (`ℓ = 3`), rank-2 twists show non-zero `λ(c₁c₂)`, and the rank-4 twists of 17a1 show
->   `λ(c₁c₂) ≡ 0` on all pairs tested (RANK-BEYOND-THREE §3.2(d)).
+>   At 11a1 and 17a1 (`ℓ = 3`), every rank-2 twist tested has some `λ(c₁c₂) ≢ 0 (mod 3)`, and the rank-4 twists
+>   have `λ(c₁c₂) ≡ 0 (mod 3)` on all pairs tested (RANK-BEYOND-THREE §3.2(d)).
 > - Bertolini–Darmon (Ann. of Math. 162 (2005)) and Howard (J. reine angew. Math. 597 (2006)) use *admissible*
 >   primes (level raising), not Kolyvagin primes. Each admissible prime switches the quaternion algebra between
 >   definite and indefinite and changes the total Selmer rank by `±1`. Their reciprocity laws link the two sides
