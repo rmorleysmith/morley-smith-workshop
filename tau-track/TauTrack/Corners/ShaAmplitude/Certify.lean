@@ -349,6 +349,157 @@ theorem Ψ₂Sq_negOne_eval (W : WeierstrassCurve ℚ) (x : ℝ) :
   push_cast
   ring
 
+
+/-! ### 6. Exponentials, `x = 2π/√N`, and the central value from a table -/
+
+/-- Taylor's polynomial of `exp` of degree `7`. -/
+def expTaylor (y : ℚ) : ℚ :=
+  1 + y + y ^ 2 / 2 + y ^ 3 / 6 + y ^ 4 / 24 + y ^ 5 / 120 + y ^ 6 / 720 + y ^ 7 / 5040
+
+/-- Lagrange's remainder bound of `Real.exp_bound` at `n = 8`: `|y|⁸ · 9/(8! · 8)`. -/
+def expErr (y : ℚ) : ℚ := |y| ^ 8 * (9 / 322560)
+
+def expHi (y : ℚ) : ℚ := expTaylor y + expErr y
+
+def expLo (y : ℚ) : ℚ := expTaylor y - expErr y
+
+theorem exp_mem_expLo_expHi {y : ℚ} (hy : |y| ≤ 1) :
+    ((expLo y : ℚ) : ℝ) ≤ Real.exp y ∧ Real.exp y ≤ ((expHi y : ℚ) : ℝ) := by
+  have hy' : |(y : ℝ)| ≤ 1 := by exact_mod_cast hy
+  have h := Real.exp_bound hy' (n := 8) (by norm_num)
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial, Nat.succ_eq_add_one]
+    at h
+  norm_num at h
+  have h2 := abs_le.1 h
+  simp only [expLo, expHi, expTaylor, expErr]
+  push_cast
+  constructor <;> nlinarith [h2.1, h2.2]
+
+/-- `x_l ≤ 2π/√N` from `x_l² N ≤ 4 · 3.141592²`. -/
+theorem le_xN_of {N : ℕ} [NeZero N] {xl : ℚ} (h0 : 0 ≤ xl)
+    (h : xl ^ 2 * N ≤ 4 * (3141592 / 1000000) ^ 2) : (xl : ℝ) ≤ xN N := by
+  have hN : (0 : ℝ) < Real.sqrt N := Real.sqrt_pos.2 (Nat.cast_pos.2 (NeZero.pos N))
+  rw [xN, le_div_iff₀ hN]
+  have h' := (Rat.cast_le (K := ℝ)).2 h
+  push_cast at h'
+  have hsq : (Real.sqrt N) ^ 2 = N := Real.sq_sqrt (Nat.cast_nonneg _)
+  have hpi := Real.pi_gt_d6
+  have hxl : (0 : ℝ) ≤ xl := by exact_mod_cast h0
+  by_contra hc
+  push Not at hc
+  have h1 : (2 * π) ^ 2 < ((xl : ℝ) * Real.sqrt N) ^ 2 :=
+    pow_lt_pow_left₀ hc (by positivity) (by norm_num)
+  have e : ((xl : ℝ) * Real.sqrt N) ^ 2 = (xl : ℝ) ^ 2 * N := by rw [mul_pow, hsq]
+  rw [e] at h1
+  nlinarith
+
+/-- `2π/√N ≤ x_h` from `4 · 3.141593² ≤ x_h² N`. -/
+theorem xN_le_of {N : ℕ} [NeZero N] {xh : ℚ} (h0 : 0 ≤ xh)
+    (h : 4 * (3141593 / 1000000) ^ 2 ≤ xh ^ 2 * N) : xN N ≤ xh := by
+  have hN : (0 : ℝ) < Real.sqrt N := Real.sqrt_pos.2 (Nat.cast_pos.2 (NeZero.pos N))
+  rw [xN, div_le_iff₀ hN]
+  have h' := (Rat.cast_le (K := ℝ)).2 h
+  push_cast at h'
+  have hsq : (Real.sqrt N) ^ 2 = N := Real.sq_sqrt (Nat.cast_nonneg _)
+  have hpi := Real.pi_lt_d6
+  have hpi0 := Real.pi_pos
+  have hxh : (0 : ℝ) ≤ xh := by exact_mod_cast h0
+  by_contra hc
+  push Not at hc
+  have h1 : ((xh : ℝ) * Real.sqrt N) ^ 2 < (2 * π) ^ 2 :=
+    pow_lt_pow_left₀ hc (by positivity) (by norm_num)
+  have e : ((xh : ℝ) * Real.sqrt N) ^ 2 = (xh : ℝ) ^ 2 * N := by rw [mul_pow, hsq]
+  rw [e] at h1
+  nlinarith
+
+/-- **`L(F, 1)` from above by a rational certificate**: the coefficients agree with a table `a`
+up to `M`, `x = 2π/√N ∈ [x_l, x_h]`, `e^{−x} ∈ [q_l, q_h]`, `e^{−x/2} ≤ r_h < 1`, `1/x ≤ u`. -/
+theorem L_le_of_cert {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic] {F : CuspForm Γ 2} {N : ℕ}
+    [NeZero N] (h : HasRootNumber F N 1) (h1 : (1 : ℝ) ∈ Γ.strictPeriods) {c : ℕ → ℝ}
+    (hc : ∀ m, (UpperHalfPlane.qExpansion 1 F).coeff m = (c m : ℂ))
+    (hb : ∀ m : ℕ, |c m| ≤ 1 * (m : ℝ) ^ 2) (a : ℕ → ℤ) (M : ℕ) (ha : ∀ m ≤ M, c m = a m)
+    {xl xh ql qh rh u : ℚ} (hxl0 : 0 < xl) (hxl : xl ^ 2 * N ≤ 4 * (3141592 / 1000000) ^ 2)
+    (hxh : 4 * (3141593 / 1000000) ^ 2 ≤ xh ^ 2 * N) (hxlh : xl ≤ xh) (hxh1 : xh ≤ 1)
+    (hqh : expHi (-xl) ≤ qh) (hql : ql ≤ expLo (-xh)) (hql0 : 0 ≤ ql)
+    (hrh : expHi (-(xl / 2)) ≤ rh) (hrh1 : rh < 1) (hu : 1 ≤ u * xl) :
+    ∃ ℓ : ℝ, ModularForm.L two_pos F 1 = ℓ ∧
+      ℓ ≤ ((2 * upperSum a M ql qh + 4 * u * rh ^ (M + 1) / (1 - rh) : ℚ) : ℝ) := by
+  obtain ⟨ℓ, hℓ, hle⟩ := L_one_le_signed h h1 hc hb M
+  refine ⟨ℓ, hℓ, ?_⟩
+  have hx0 : (0 : ℝ) < xN N := xN_pos N
+  have hxl' : (xl : ℝ) ≤ xN N := le_xN_of hxl0.le hxl
+  have hxh' : xN N ≤ xh := xN_le_of (hxl0.le.trans hxlh) hxh
+  have hxl1 : |(-xl : ℚ)| ≤ 1 := by rw [abs_neg, abs_of_pos hxl0]; exact hxlh.trans hxh1
+  have hxh1' : |(-xh : ℚ)| ≤ 1 := by rw [abs_neg, abs_of_pos (hxl0.trans_le hxlh)]; exact hxh1
+  have hxl2 : |(-(xl / 2) : ℚ)| ≤ 1 := by
+    rw [abs_neg, abs_of_pos (by positivity)]; linarith
+  -- `e^{−x} ∈ [q_l, q_h]`
+  have hqh' : Real.exp (-xN N) ≤ qh := by
+    have e1 := (exp_mem_expLo_expHi hxl1).2
+    have e2 : Real.exp (-xN N) ≤ Real.exp ((-xl : ℚ) : ℝ) := by
+      rw [Real.exp_le_exp]; push_cast; linarith
+    have e3 : ((expHi (-xl) : ℚ) : ℝ) ≤ qh := by exact_mod_cast hqh
+    linarith
+  have hql' : (ql : ℝ) ≤ Real.exp (-xN N) := by
+    have e1 := (exp_mem_expLo_expHi hxh1').1
+    have e2 : Real.exp ((-xh : ℚ) : ℝ) ≤ Real.exp (-xN N) := by
+      rw [Real.exp_le_exp]; push_cast; linarith
+    have e3 : (ql : ℝ) ≤ ((expLo (-xh) : ℚ) : ℝ) := by exact_mod_cast hql
+    linarith
+  have hrh' : Real.exp (-xN N / 2) ≤ rh := by
+    have e1 := (exp_mem_expLo_expHi hxl2).2
+    have e2 : Real.exp (-xN N / 2) ≤ Real.exp ((-(xl / 2) : ℚ) : ℝ) := by
+      rw [Real.exp_le_exp]; push_cast; linarith
+    have e3 : ((expHi (-(xl / 2)) : ℚ) : ℝ) ≤ rh := by exact_mod_cast hrh
+    linarith
+  have hu1 : (1 : ℝ) ≤ u * xl := by exact_mod_cast hu
+  have hxl0' : (0 : ℝ) < xl := by exact_mod_cast hxl0
+  have hu0 : (0 : ℝ) < u := by
+    by_contra hc
+    push Not at hc
+    nlinarith
+  have hu' : 4 / xN N ≤ 4 * (u : ℝ) := by
+    rw [div_le_iff₀ hx0]
+    nlinarith [mul_le_mul_of_nonneg_left hxl' hu0.le]
+  -- the finite sum
+  have hsum : ∑ m ∈ Finset.range (M + 1), c m * Real.exp (-xN N) ^ m / m ≤
+      ((upperSum a M ql qh : ℚ) : ℝ) := by
+    rw [Finset.sum_congr rfl fun m hm ↦ by
+      rw [ha m (Nat.lt_succ_iff.1 (Finset.mem_range.1 hm))]]
+    exact sum_le_upperSum a M hql0 hql' hqh'
+  -- the tail
+  have hr0 : 0 < Real.exp (-xN N / 2) := Real.exp_pos _
+  have hrh1' : (rh : ℝ) < 1 := by exact_mod_cast hrh1
+  have htail : 4 / xN N * Real.exp (-xN N / 2) ^ (M + 1) / (1 - Real.exp (-xN N / 2)) ≤
+      4 * (u : ℝ) * (rh : ℝ) ^ (M + 1) / (1 - rh) := by
+    have hp : Real.exp (-xN N / 2) ^ (M + 1) ≤ (rh : ℝ) ^ (M + 1) :=
+      pow_le_pow_left₀ hr0.le hrh' _
+    have hd : 0 < 1 - (rh : ℝ) := by linarith
+    have hd' : 1 - (rh : ℝ) ≤ 1 - Real.exp (-xN N / 2) := by linarith
+    have h4 : 0 ≤ 4 / xN N := by positivity
+    calc 4 / xN N * Real.exp (-xN N / 2) ^ (M + 1) / (1 - Real.exp (-xN N / 2))
+        ≤ 4 / xN N * Real.exp (-xN N / 2) ^ (M + 1) / (1 - rh) :=
+          div_le_div_of_nonneg_left (by positivity) hd hd'
+      _ ≤ 4 * (u : ℝ) * (rh : ℝ) ^ (M + 1) / (1 - rh) := by
+          have : (0 : ℝ) ≤ 4 * u := by positivity
+          gcongr
+  push_cast
+  linarith
+
+/-- **`Ω⁻` from below by a certificate**, for `Ψ₂Sq` of the twist by `−1` equal to
+`4x³ + βx² + γx + δ`, i.e. `β = −b₂`, `γ = 2b₄`, `δ = −b₆`. -/
+theorem negOnePeriod_ge_of_cert (W : WeierstrassCurve ℚ) [W.IsElliptic] {β γ δ : ℚ}
+    (hβ : -W.b₂ = β) (hγ : 2 * W.b₄ = γ) (hδ : -W.b₆ = δ)
+    (a : ℚ) (L : List (ℚ × ℚ)) (s C t : ℚ)
+    (hok : piecesOK β γ δ a L = true) (htail : tailOK β γ δ (piecesEnd a L) s C t = true) :
+    ((2 * piecesSum a L + 4 / t : ℚ) : ℝ) ≤ negOnePeriod (W.baseChange ℝ) := by
+  have : ((W.baseChange ℝ).quadraticTwistOf 0 (1 / 4)).IsElliptic :=
+    (W.baseChange ℝ).isElliptic_quadraticTwistOf 0 (1 / 4) (by norm_num)
+  have hΨ : ∀ x : ℝ, ((W.baseChange ℝ).quadraticTwistOf 0 (1 / 4)).Ψ₂Sq.eval x =
+      4 * x ^ 3 + β * x ^ 2 + γ * x + δ := fun x ↦ by
+    rw [Ψ₂Sq_negOne_eval, hβ, hγ, hδ]
+  exact realPeriod_ge_of_cert _ β γ δ hΨ a L s C t hok htail
+
 /-! ### 5. Assembly -/
 
 section Assembly
@@ -367,6 +518,20 @@ theorem lt_two_mul_of_certs {ℓ S T Ωm : ℝ} {sq Sq Tq Ωq : ℚ} {r : ℝ} (
     have hsq0 : (0 : ℝ) ≤ sq := hr.trans hrq
     calc r * ℓ ≤ sq * ℓ := mul_le_mul_of_nonneg_right hrq h.le
       _ ≤ sq * (2 * Sq + Tq) := mul_le_mul_of_nonneg_left h1 hsq0
+      _ < 2 * Ωq := hc
+      _ ≤ 2 * Ωm := by linarith
+
+/-- **`r ℓ < 2Ω⁻` from the certificates**, in the form used at each level. -/
+theorem lt_two_mul_of_le {ℓ Ωm r : ℝ} {sq B Ωq : ℚ} (hr : 0 ≤ r) (hrq : r ≤ sq)
+    (hℓ : ℓ ≤ B) (hΩ : (Ωq : ℝ) ≤ Ωm) (hΩq : 0 < Ωq) (hcheck : sq * B < 2 * Ωq) :
+    r * ℓ < 2 * Ωm := by
+  have hc : (sq : ℝ) * B < 2 * Ωq := by exact_mod_cast hcheck
+  have hΩq' : (0 : ℝ) < Ωq := by exact_mod_cast hΩq
+  rcases le_or_gt ℓ 0 with h | h
+  · nlinarith
+  · have hsq0 : (0 : ℝ) ≤ sq := hr.trans hrq
+    calc r * ℓ ≤ sq * ℓ := mul_le_mul_of_nonneg_right hrq h.le
+      _ ≤ sq * B := mul_le_mul_of_nonneg_left hℓ hsq0
       _ < 2 * Ωq := hc
       _ ≤ 2 * Ωm := by linarith
 
