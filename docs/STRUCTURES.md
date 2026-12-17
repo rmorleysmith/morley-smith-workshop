@@ -10793,3 +10793,40 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Rungs 4 and 5 need the second vanishing (`L″ = 0` or `L‴ = 0`), for which there is no classical source. They stay
     certificate fields.
 - **Interactions.** 1.315, 1.322, 1.323, 1.325, 1.332, 1.335; `docs/RANK-LADDER.md` §1–§2.
+
+### 1.338 The BSD quotient of the conductor-99 curve is its squared corner amplitude; weak BSD for the corner twists of conductor 801 and 1017 (17 Dec 2026, lane `lane/bsd99`)
+
+- **Status.** Lean, `tau-track/TauTrack/Corners/BSD99/`, 6 modules.
+  - Review: clean rebuild under a 10 GB cap, peaking at 6.1 GB.
+  - Axioms: all 203 theorems print only the standard axioms.
+  - `scripts/numerics/corners/bsd99/bsd99_invariants.py` passes.
+  - Report: `docs/CORNERS-BSD99.md`.
+- **Statement.** Let `E₉₉ = 11a3 ⊗ χ₋₃ = [0, 3, −3, 0, −9]`, with minimal model `[0, 0, 1, −3, −5]`.
+  1. **The corner gives the BSD quotient** (`CentralValue.bsdQuotient_eq_cornerAmplitude_sq`,
+     `L_twist_neg_three_one`): `L(f₁₁ ⊗ χ₋₃, 1)/Ω(E₉₉) = m₁₁(−3)²/4 = 1`. Here `m₁₁(−3) = −2` is the amplitude of the
+     level-11 eigenvector on Gross's point of `D = −3`, the hexagonal corner, and `Ω` is TauCeti's `minimalRealPeriod`.
+     - The period lattice is `Λ₉₉ = (i/√3)·Λ(11a3)` (`Period.periodLattice_E99C`).
+     - Every continuation of `L(E₉₉, s)` takes the value `Ω(E₉₉)` at 1 (`continuation_one_eq_minimalRealPeriod`).
+     - This is the rank-zero content of the conjecture of 1.251 for `E₉₉`: a lattice amplitude, squared, is Tate's
+       quotient `#Ш·∏c/#tors²`.
+  2. **The arithmetic side.**
+     - `Ш(E₉₉)[2] = 0` (`ShaTwo.sha_torsionBy_two_E99`, by a 2-descent with a mod-4 local argument at 2).
+     - `c₃ = 1` (type `I₀*`, by Tate's algorithm) and `c₁₁ = 1` (type `I₁`).
+     - `#E₉₉(ℚ)_tors = 1`, and the model is globally minimal.
+  3. **Strong BSD reduces to the odd part of `Ш`** (`StrongBSD.strongBSD_E99_iff_odd`): strong BSD holds for `E₉₉`
+     exactly when `Ш(E₉₉)[p] = 0` for every odd prime `p`, and exactly when `Ш(E₉₉) = 0`.
+  4. **Weak BSD at 801 and 1017** (`RankZeroTwists.weakBSD_E801`, `weakBSD_E1017`). These are the twists of 89b1 and
+     113a1 at `ρ`.
+     - Rank 0 comes from a sharper 2-isogeny bound, `2^r·#E[2]·2 ≤ |S₁||S₂|`, which applies when `(0, 0)` is not in
+       the image.
+     - It also uses new local obstructions for quartics with a middle term, at 2, 3 and `∞`.
+     - This closes 1.332's open ranks.
+- **Open: `Ш(E₉₉)[p] = 0` for odd `p`.** The reasons were checked against the corpus.
+  - `LocalTamagawa.kolyvagin_over_rat_of_sign_neg_one_of_vanishing` has the right shape over `K = ℚ(√−2)`, where 3 and
+    11 split; numerically, `E₉₉ ⊗ χ₋₈` has rank 1 and `#Ш_an = 1`.
+  - Kolyvagin needs a Heegner system at level 99. The corpus has period bridges only at prime levels (11, 37, 67, 73,
+    109, 113, 233, 353).
+  - It needs `RhoBarSurjective` for `E₉₉`, which is not semistable.
+  - It needs `DescentClassesVanishAt` at 3 and 11.
+  - `p = 5` needs a separate descent (there is a rational 5-isogeny), as do `p = 3` and `p = 11`.
+- **Interactions.** 1.251, 1.293, 1.297, 1.326, 1.332, 1.335; `docs/RANK-LADDER.md` §4; CORNERS-KEY-FACTS K15–K17.

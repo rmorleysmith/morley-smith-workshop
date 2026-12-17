@@ -174,7 +174,8 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Through Gross's formula, `#Ш(E^D)·∏c/#tors²` is, for inert `D`, a fixed multiple of `t_D²/√|D|·Ω(E^D)^{−1}`.
 - At 11, `D = −3` and `D = −67` both land on the hexagonal class. The amplitudes are `−2` and `−6`, and the orders of
   `Ш` are `1` and `9 = w_c²` (1.335).
-- Status: `[Lean]` both Gross formulas; `[script]` the embeddings and `Ш`; general form: lane `lane/amplitude-sha`.
+- Status: `[Lean]` both Gross formulas; `[Lean]` for `E₉₉ = 11a3 ⊗ χ₋₃`, `L/Ω = m₁₁(−3)²/4 = 1` with no hypotheses
+  (1.338); `[script]` the embeddings and `Ш`; general form: lane `lane/amplitude-sha`.
 
 **K18. The rank ladder.**
 - `ord L(f ⊗ χ_D, 1) = π_D + 2·[t_D = 0]`. The parity bit `π_D` records where the CM points of discriminant `D` live:
@@ -225,8 +226,9 @@ In the tower of levels `(2, 3, N)`:
 
 1. **The trace formula in general.** Done at 13 levels (1.334). The general case needs Eichler's optimal-embedding
    theorem: Gemini task T022, with the identity checked at 651 pairs (1.335).
-2. **Strong BSD for a corner twist,** with `#Ш` read off `ψ_E(corner)²`. Lane `lane/bsd99` (conductor 99), and
-   `lane/amplitude-sha` for the family.
+2. **Strong BSD for a corner twist,** with `#Ш` read off `ψ_E(corner)²`. At conductor 99 the quotient
+   `L/Ω = m₁₁(−3)²/4` and `Ш[2] = 0` are proved (1.338). What remains is `Ш[p] = 0` at odd `p`, through a level-99
+   Heegner system. `lane/amplitude-sha` covers the family.
 3. **The mirror in Lean.** At each level: the isometry pairing, `B(p)` = the mirror permutation, and the parity of each
    `ψ_E`. In general: the Frobenius involution on the Brandt module. Task T021.
 4. **The Ramanujan property in Lean** at the 13 levels, as a finite Sturm certificate. Task T021.
