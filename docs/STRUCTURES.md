@@ -11134,3 +11134,45 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The level-89 statement without the mirror.
   - The general mirror, which is T021.
 - **Interactions.** 1.328, 1.329, 1.335, 1.339; T021, T022.
+
+### 1.346 Rung 1 at level 11 with no hypotheses; the three Heegner points of discriminant −139 lie on one line (17 Dec 2026, lane `lane/rank-ladder-3`)
+
+- **Status.**
+  - Lean: `tau-track/TauTrack/RankLadder/Rung1/{Level11, Twist11m19, Twist11m43}.lean` and
+    `RankLadder/Rung3/{Line139, Trace139}.lean`.
+  - Review: clean rebuild under an 8 GB cap, peaking at 6.6 GB; all 469 theorems print only the standard axioms.
+  - Scripts: `gen_twist11_rung1.py` regenerates both twist files byte for byte and asserts every certificate
+    inequality. `trace139_line.py` asserts the exact line data and prints the numerics.
+  - Report: `docs/RANK-LADDER-LEAN-3.md`.
+- **Statement.**
+  1. **The rung-1 rule at level 11** (`rung1_level11`). Assume a `HeegnerBase11 K` with 11 split in `K`, a prime
+     `p ≠ 2, 5, 11`, and `y_K ∉ pE(K)`. Then `rank E(K) = 1` and `Ш(E/K)[p] = 0`, `rank E(ℚ) = 0`, and the twist has
+     rank 1.
+  2. **Weak BSD with no hypotheses** for `11a1 ⊗ χ₋₁₉` (conductor 3971) and `11a1 ⊗ χ₋₄₃` (conductor 20339)
+     (`Twist11m19.weakBSD_EQ`, `Twist11m43.weakBSD_EQ`).
+     - The rank is 1 by Kolyvagin over `ℚ(√−19)` and `ℚ(√−43)`. The corpus's `heegnerBase_Kneg19` and
+       `heegnerBase_Kneg43` are used.
+     - `ord = 1` comes from exact-rational `L′` certificates: 60 terms at `−19`, and 200 terms at `−43` with a
+       moving tangent point for `log`.
+     - `Ш[p] = 0` for `p ≠ 2, 5, 11`.
+  3. **The three Heegner points of discriminant −139 lie on one line** (`Line139`, `Trace139`).
+     - On all of `ℍ`, `C = (5 − 2t)A − (t² + 3t + 22)d²`, with `t = (η(τ)/η(37τ))²`, by a weight-22 Sturm certificate.
+     - At each `τᵢ`, `γᵢτᵢ = 37τᵢ` for an explicit `γᵢ ∈ SL₂(ℤ)`, so `t(τᵢ) = (3 + √−139)/2` for all three.
+     - So the three points lie on `(5 + w)y = 2(2 − w)(x + 3)`, `w = √−139`. Their `x`-coordinates are roots of one
+       cubic over `K`, and that cubic has no root in `K`.
+     - The chord law (`sum_three_eq_zero_of_collinear`): three points on one line with distinct `x` sum to zero.
+     - So **the Heegner trace is zero once the `x`-coordinates are distinct**. That gives round two's Kolyvagin
+       hypothesis, and with `GrossZagier bridge37b`, `ord = 3` and weak BSD for `37b1 ⊗ χ₋₁₃₉`.
+- **Named hypotheses.**
+  - `ShimuraReciprocity139` (new): the elementary symmetric functions of `x₀, x₁, x₂` lie in `ℚ(√−139)`. This is
+    Shimura 1971, Thm 5.4 and §6.8. It is true because the three points form one `Gal(H/K)`-orbit and `x` has a
+    rational `q`-expansion. It is used only to get distinctness.
+  - `GrossZagier bridge37b`.
+- **Open.**
+  - Distinctness of the `x`-coordinates without reciprocity. The corpus's Heegner reciprocity needs the two primes
+    above 37 to have different classes. In `ℚ(√−139)` both are principal (`37 = N((3 + √−139)/2)`), and the
+    machinery is written in `(j, j₃₇)`, not `(j, t)`. Numerically the values are `6.46 + 3.06i`, `−3.31 + 0.10i` and
+    `−2.69 + 0.0016i`, well separated.
+  - `Ш[2], Ш[5], Ш[11]` for the twists.
+  - Depth `n` at level 11, which has no `ModularBridge 11`.
+- **Interactions.** 1.325, 1.333, 1.337, 1.342; `docs/RANK-LADDER.md` §1; CORNERS-KEY-FACTS K18.
