@@ -138,8 +138,8 @@ The finite-layer test then gives the displayed bound.
 
 In particular a single trace of infinite order suffices for finiteness.
 By Mordell–Weil, the quotient by torsion is finite free over $\mathbf Z$,
-so some integral coordinate of that trace is nonzero. The argument gives
-no nonvanishing of the trace itself.
+so some integral coordinate of that trace is nonzero. [The auxiliary construction with inert q](NONVANISHING-TWISTS.md)
+now gives such a trace in each family.
 
 Let $A$ be the Gross amplitude and $B=|A/2|$.
 [TraceMatching](../tau-track/TauTrack/Corners/InertTwists/TraceMatching.lean)

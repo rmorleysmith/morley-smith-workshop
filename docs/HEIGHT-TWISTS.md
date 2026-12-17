@@ -17,7 +17,9 @@ uses the rational twist's minimal real period. Both are integer squares.
 Changing $K$ can change the first square while leaving the second fixed.
 The question is whether the $H_K$ generate a subgroup containing $4^k C$
 for some $k\ge0$. This would give the [odd upper bounds](CONJUGATION-TWISTS.md#3-the-arithmetic-test-on-bottom-traces).
-The existence of such a combination remains open.
+[Nonvanishing](NONVANISHING-TWISTS.md) now supplies an infinite-order
+trace and proves that one factor of four suffices whenever such a combination
+exists. Membership itself remains open.
 
 ## 1. A square for every trace
 
@@ -129,8 +131,9 @@ $$
 
 These lower tests use the primes of $|B|$, a different list. For $|B|=1$
 they are empty. The [arithmetic construction of a datum](CONJUGATION-TWISTS.md#4-a-criterion-in-all-genera)
-still needs twisted-level input. The next trace target is a certified
-positive height, followed by the excess valuations above.
+still needs twisted-level input. [The inert auxiliary fields](NONVANISHING-TWISTS.md#5-what-remains-for-strong-bsd)
+now supply the first positive height. Their coordinate $b$ in this section
+is twice the odd index used there, with the same odd valuations.
 
 ## 4. What a change of coordinates remembers
 
@@ -152,32 +155,11 @@ Reversing the twist replaces $a_p$ by $-a_p$, so the phases agree exactly
 when $6\mid a_p$. The residue belongs to the selected shear. It supplies
 no trace nonvanishing or Selmer bound here.
 
-## 5. A separate lead for the boundary of the tower
+## 5. Recovering nonzero branches
 
-The side discussion suggested keeping the first surviving coefficient of
-a shifted lattice theta component when ordinary pinching kills it.
-The following are **proposed calculations outside this Lean batch**.
-The starting results in [SiegelMetaplecticTower](../tau-track/TauTrack/Braiding/SiegelMetaplecticTower.lean)
-are `siegelThetaVec_fromBlocks`, `siegelThetaShift_neg` and
-`tendsto_siegelThetaTower_pinch`.
-
-For a last coset with minimum $m$ of $Q(x)=\|x\|^2/2$ attained $r$ times,
-try multiplying the component on $\operatorname{diag}(Z,it)$ by
-$e^{2\pi mt}/r$ before taking the limit. Block factorization leaves one
-shifted series. For $t\ge1$ the rescaled terms before division by $r$
-are bounded by $e^{2\pi m}e^{-2\pi Q(x)}$. Dominated convergence should
-select the minimum shell and recover the parent component.
-
-For $A_2$ the three vectors $v_i=e_i-(1,1,1)/3$ have pairings $2/3$ on
-the diagonal and $-1/3$ off it. Opposite cosets would both use $m=1/3,r=3$.
-Keep the transverse variable $z$ before restricting to the diagonal.
-Writing $u=e^{2\pi iz/3}$, the three equal and six unequal ordered pairs
-give $3u^2+6u^{-1}$ and $3u^{-2}+6u$ for the two sign patterns in the
-first joint shell. Both become 9 at $z=0$. Their difference is
-$3(u-u^{-1})(u+u^{-1}-2)$, whose first nonzero term is cubic in $z$.
-For a sign word $s$ the analogous test is the multiplicity of the Gram
-matrix $(2/3)ss^\mathsf T$ up to global negation. The link to twisted
-quaternary data remains to be established.
+The proposed normalization and the first-shell calculations have since
+been formalized. See [the shifted boundary](THETA-BOUNDARY.md) for the
+all-genera limit, sign-word coefficients and cubic contact at genus two.
 
 ## Verification
 

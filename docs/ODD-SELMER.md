@@ -107,7 +107,9 @@ leaves only reverse divisibilities at the finite set of primes dividing B.
 [The nodal calculation](NODES-AND-SCALING.md) discharges the remaining
 local condition, including when p ramifies in K. It supplies fields satisfying
 the splitting conditions and allows arbitrary finite exceptional sets.
-The compatible point system and its trace bound remain open.
+The [complete system](CONJUGATION-TWISTS.md) and [infinite-order trace](NONVANISHING-TWISTS.md)
+now give finiteness. The bound by the predicted order remains open.
+The normalized height gives an alternative test at a single odd level.
 
 ## 4. What the Gaussian graphs detect
 

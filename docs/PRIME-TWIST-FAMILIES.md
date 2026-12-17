@@ -5,6 +5,7 @@
 Let p be the level of one of 17a1, 73a1, 89b1 and 113a1. Take a prime q ≡ 3
 modulo 4 for which p is a nonsquare modulo q. Put D = −q and W = Eᴰ.
 The workshop proves weak BSD for W, with both ranks zero and Ш(W)[2] trivial.
+The [nonvanishing argument](NONVANISHING-TWISTS.md) also proves finiteness of Ш.
 For any bound X there is a single q > X for which all four conclusions hold together.
 
 The proof uses the same quadratic character twice. In the optimal embedding count,
@@ -151,8 +152,8 @@ gives exactly
 
 Here # uses Lean's Nat.card. An infinite Ш would give zero on the left of the
 numerical equality, whereas t_D is nonzero. Thus the equality itself implies
-finiteness. We have proved that a finite Ш must have odd order. Determining
-its odd part, including the finiteness argument, remains open in these families.
+finiteness. The infinite-order trace now gives finiteness and odd order
+independently. The exact order remains open in general.
 
 [The odd Selmer comparison](ODD-SELMER.md) proves that the local product
 is four, rational torsion has order two and the amplitude is 2 modulo 4.

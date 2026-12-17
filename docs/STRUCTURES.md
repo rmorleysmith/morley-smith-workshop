@@ -11686,3 +11686,69 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Lean.** `twist_degree_shear_iff`, `etaSq_slash_pencilShear_eq_iff`,
   `twist_shear_phases_eq_iff`. **Classical links.** Dedekind, Weil.
   **Interactions.** 1.31, 1.368.
+
+### 1.376 The two halves of a genus-character orbit (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Taking half](NONVANISHING-TWISTS.md#2-taking-half-without-dividing-an-arbitrary-point).
+- **Statement.** Choose an imaginary quadratic field with prime absolute
+  discriminant, q inert and prescribed levels split. The two halves R,S
+  of the conductor-q orbit each contain h(q+1)/2 terms. Their sum is a_q
+  times the lower trace P. For even a_q the point R−(a_q/2)P twists to a
+  K-rational half of the bottom trace.
+- **Lean.** `exists_splitAuxiliary_inert`, `ReadySource.trace_at_twist_prime`,
+  `ReadySource.half_descent`. **Classical links.** Dirichlet, Gauss, Hecke.
+  **Interactions.** 1.370, 1.373.
+
+### 1.377 The missing half of the Fricke translation (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Cusp orders](NONVANISHING-TWISTS.md#3-keeping-the-cusp-translation).
+- **Statement.** Reflection changes the untwisted half by h·#E(𝔽q)/2
+  times the cusp point. The 2-part of #E(𝔽q) matches its order, four at
+  17 and two at 73, 89 and 113. The difference is nonzero. Inertia and
+  the quadratic two-division calculation rule out a torsion half.
+- **Lean.** `ReadySource.half_defect`, `frob_eight17`, `frobeniusTrace_mod_four_ns`,
+  `ReadySource.infinite_of_defect`. **Classical links.** Fricke, Néron–Ogg–Shafarevich.
+  **Interactions.** 1.369, 1.376.
+
+### 1.378 Infinite-order traces and finite rational Ш (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Nonvanishing](NONVANISHING-TWISTS.md).
+- **Statement.** For every prime q congruent to 3 modulo 4 with level N
+  nonsquare modulo q in the four families, arbitrarily large auxiliary
+  prime discriminants give rank one over K and normalized height 4b²,
+  b odd. The rational twist has finite Ш of order dividing b². The common
+  progression admits simultaneous nonvanishing over the same field.
+- **Lean.** `ReadySource.height_primitive`, `CuspTest.nonvanishing`,
+  `nonvanishing17` and companions, `four_nonvanishing`, `simultaneous_finite_sha`.
+  **Classical links.** Kolyvagin, Néron–Tate. **Interactions.** 1.371, 1.373, 1.377.
+
+### 1.379 A single odd Selmer level and one factor of four (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Arithmetic comparison](NONVANISHING-TWISTS.md#5-what-remains-for-strong-bsd).
+- **Statement.** Every odd multiple of b² gives a Selmer group isomorphic
+  to Ш. Strong BSD and matching a supplied datum are each equivalent to
+  the order at b² being (A/2)². In the height subgroup test one may take
+  k = 1 whenever any k works. The exact order is open.
+- **Lean.** `TraceResult.one_level`, `TraceResult.four_suffices`.
+  **Classical links.** Kummer, Selmer, Tate. **Interactions.** 1.368, 1.374, 1.378.
+
+### 1.380 Minimum-shell recovery in every genus (17 Dec 2026)
+
+- **Status.** [Lean, branch] [The shifted theta boundary](THETA-BOUNDARY.md).
+- **Statement.** With last coset minimum m and multiplicity r the factor
+  exp(2πmt)/r recovers the parent on a block diagonal in every genus.
+  At each genus all components are simultaneously nonzero at some point.
+- **Lean.** `normalized_tower`, `tower_simultaneous_ne_zero`.
+  **Classical links.** Siegel boundary, Gaussian summation.
+  **Interactions.** 1.251, 1.372.
+
+### 1.381 The A₂ sign words and the transverse derivative (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Sign words](THETA-BOUNDARY.md).
+- **Statement.** A rank-one Gram target selects exactly a sign word and
+  its global negative, with multiplicity three each. The pinned coefficient
+  vectors are independent. The genus-two minimum-shell difference first
+  appears at the third transverse derivative, with value 36(2πi/3)³.
+- **Lean.** `TernaryShell.independent`, `TernaryShell.transverse_deriv`,
+  `TernaryShell.third_contact`. **Classical links.** Fourier–Jacobi expansion.
+  **Interactions.** 1.372, 1.380.

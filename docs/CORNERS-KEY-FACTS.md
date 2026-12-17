@@ -289,7 +289,7 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 **K31. Coordinates of traces from different fields can be combined.**
 - For every nonzero integer b in the subgroup they generate, Ш is finite
   and #Ш divides b². An infinite-order trace suffices for finiteness.
-  Nonvanishing of a coordinate is still required.
+  K35 now supplies such coordinates in the four families.
 - Status on this branch is `[Lean, branch, conditional]` 1.371. [Integral test](CONJUGATION-TWISTS.md#3-the-arithmetic-test-on-bottom-traces).
 
 **K32. A nonzero quaternary coefficient forces survival in all higher genera.**
@@ -310,6 +310,26 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Among lower unipotent shears the degree pencils determine the parameter.
   The forward and reverse phases coincide precisely for traces divisible by six.
 - Status on this branch is `[Lean, branch]` 1.375. [The selected shear](HEIGHT-TWISTS.md#4-what-a-change-of-coordinates-remembers).
+
+**K35. The Fricke translation forces nonvanishing in the four families.**
+- Choose q inert in the auxiliary field, of odd class number h. The half
+  trace on E changes by h·#E(𝔽q)/2 times the rational cusp point under
+  conjugation. This point has order two. An infinite-order trace results,
+  with normalized height 4b² for odd b. The rational Ш is finite of order
+  dividing b². All four traces can use the same auxiliary field.
+- Status on this branch is `[Lean, branch]` 1.376–1.378. [The nonvanishing proof](NONVANISHING-TWISTS.md).
+
+**K36. One odd Selmer level captures the entire rational Ш.**
+- For b as in K35, every odd multiple of b² gives a Selmer group isomorphic
+  to Ш. Strong BSD is equivalent to the order at b² being (A/2)².
+  The order evaluation remains open. One factor of four suffices in K33.
+- Status on this branch is `[Lean, branch]` 1.379. [The single-level test](NONVANISHING-TWISTS.md#5-what-remains-for-strong-bsd).
+
+**K37. Every last coset recovers the parent after minimum-shell normalization.**
+- In every genus there is one point where all components are nonzero.
+  For A₂ the two nonzero labels separate at third order in the first
+  joint shell. Fixing one sign yields independent Gram coefficient vectors.
+- Status on this branch is `[Lean, branch]` 1.380–1.381. [The shifted boundary](THETA-BOUNDARY.md).
 
 ## The chain from the configurations to BSD, link by link
 
