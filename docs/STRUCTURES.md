@@ -10878,3 +10878,55 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The mirror at 43 and 53.
   - Levels 163 and 197, which have no per-`D` Gross lists.
 - **Interactions.** 1.332, 1.335, 1.336, 1.337; `docs/RANK-LADDER.md` §3 and §5; CORNERS-KEY-FACTS K15–K19.
+
+### 1.340 The order of Ш as a squared lattice amplitude across eight twist families; the conjecture's leading-coefficient clause at `11a1 ⊗ χ₋₆₇` (17 Dec 2026, lane `lane/amplitude-sha`)
+
+- **Status.**
+  - Lean, `tau-track/TauTrack/Corners/ShaAmplitude/`, 13 modules. Clean rebuild under an 8 GB cap, peaking at 5.9 GB;
+    all 166 theorems print only the standard axioms.
+  - Script: `scripts/numerics/corners/sha_amplitude/sha_amplitude.py` reproduces its 3503-row table exactly.
+  - Generators: `gen_ratio.py` regenerates the 70 ratio files byte for byte.
+  - Split side: `heegner_split.py` passes at 115 rank-one twists.
+  - Report: `docs/CORNERS-SHA-AMPLITUDE.md`.
+- **Statement.**
+  1. **The formula** (`[script]`, exact, 3503 pairs).
+     - Range: 11a1, 17a1, 19a1, 67a1, 73a1, 89b1, 109a1 and 113a1, with every inert fundamental `|D| ≤ 3000`.
+     - `#Ш(E^D)·∏c(E^D)/#tors(E^D)² = κ_E·t_D²·λ(D)`.
+     - `κ_E = 1/(2·#tors(E)·L(E,1)/Ω(E)) = 1/2` at all eight curves, and `λ(D) = 1/(2|u_D|)`. Here `u_D` is the
+       scaling to a minimal model; `|u_D| = 2` exactly when `8 | D` and `a₂(E)` is even (observed and asserted, not
+       proved).
+     - The table entries `#Ш_an`, rank and Tamagawa numbers come from PARI.
+     - Derivation: Gross 1987 Prop. 11.2; Zagier 1985 (`4π²⟨f, f⟩ = deg φ·vol`, Manin constant 1);
+       `⟨ψ, ψ⟩ = deg φ·#tors` (Mestre 1986; checked exactly at the eight curves); BSD for `E`; and the twist period
+       relation, which is proved in Lean.
+  2. **What the table shows** (`[script]`).
+     - `t_D = 0` at 554 pairs, and the analytic rank is 2 at every one.
+     - `#Ш_an` is a perfect square at all 2949 pairs with `t_D ≠ 0`. Its odd part is exactly the square of the odd
+       part of `s_D = t_D/2`.
+     - When `e(D)` sits on one class `c`, `s_D = ψ_c·w_c·h(D)`.
+       - Weight 3: 9 divides `#Ш` at every instance (11a1 at `−67`, `−235`, `−427`; 17a1 at `−643`, where `#Ш = 81`).
+       - Weight 2: the factor 4 reaches `#Ш` at 5 of 8 instances at 11a1; at the others it is absorbed by
+         `c_{|D|} = 4`.
+     - On the split side, for 11a1, 17a1, 19a1 and 37b1 with `|D| ≤ 300`, the squared Heegner index equals `#Ш_an`
+       at every rank-one twist.
+  3. **Lean.**
+     - `twist_ratio_of_gross` and 70 exact ratios between twisted central values, e.g.
+       `√67·L(f₁₁ ⊗ χ₋₆₇, 1) = 9·√3·L(f₁₁ ⊗ χ₋₃, 1)`.
+     - The twist period relation `√|D|·Ω_min(E^D) = |u_C|·Ω⁻(E)` for any minimalising change of variables
+       (`sqrt_mul_minimalRealPeriod_quadraticTwistOf`).
+     - At 11, for every inert `D` with a minimal twist model: `4|u_C|·L(f₁₁ ⊗ χ_D, 1) = Ω(E^D)·m₁₁(D)²`
+       (`four_mul_L_twist_eta11`, from the corpus's `gross_definite_formula_11`).
+     - Unconditional: `L(f₁₁ ⊗ χ₋₃, 1) = Ω(E^{−3})` and **`L(f₁₁ ⊗ χ₋₆₇, 1) = 9·Ω(E^{−67})`**.
+     - `GrossTwistInputs` packages the five inputs, all discharged at 11. At rank 0, BSD for `E^D` holds exactly when
+       `#Ш·∏c/#tors² = κt²λ` (`bsdQuotient_eq_iff`; at `−67`, `= 9`).
+     - **The conjecture** (`Siegel.lean`): for a rank-0 `SiegelMetaplecticBSDDatum` of `E^D` whose leading value is
+       `L(f ⊗ χ_D, 1)`, `MatchesTateBSD` holds exactly when the rank is 0, `Ш` is finite and the squared-amplitude
+       identity holds (`matchesTateBSD_iff_shaQuotient`; at `11a1 ⊗ χ₋₆₇`, `matchesTateBSD_m67_iff` with value 9).
+       So each nonvanishing row is the leading-coefficient clause of the conjecture of 1.251 at one curve.
+- **Open.**
+  - Global minimality of the twist models for all odd squarefree `D` (a composite-`q` Bezout lemma).
+  - A proof of the 2-adic rule.
+  - The package at levels other than 11: Petersson norms in terms of periods, and `Ω⁻`.
+  - Coefficientwise modularity of `E^D`, so the Siegel datum is built from `twistChiD` and is not taken as given.
+  - The split side in Lean.
+- **Interactions.** 1.251, 1.293, 1.332, 1.335, 1.338, 1.339; CORNERS-KEY-FACTS K15–K17; `docs/RANK-LADDER.md` §4.

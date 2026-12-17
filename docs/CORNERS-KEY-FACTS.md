@@ -175,7 +175,8 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - At 11, `D = −3` and `D = −67` both land on the hexagonal class. The amplitudes are `−2` and `−6`, and the orders of
   `Ш` are `1` and `9 = w_c²` (1.335).
 - Status: `[Lean]` both Gross formulas; `[Lean]` for `E₉₉ = 11a3 ⊗ χ₋₃`, `L/Ω = m₁₁(−3)²/4 = 1` with no hypotheses
-  (1.338); `[script]` the embeddings and `Ш`; general form: lane `lane/amplitude-sha`.
+  (1.338); `[Lean]` `L(f₁₁ ⊗ χ₋₆₇, 1) = 9·Ω` and, at 11, `4|u|·L(f ⊗ χ_D, 1) = Ω(E^D)·m(D)²` for every `D` (1.340);
+  `[script]` `#Ш·∏c/#tors² = κ_E t_D² λ(D)` at 3503 pairs over eight families (1.340).
 
 **K18. The rank ladder.**
 - `ord L(f ⊗ χ_D, 1) = π_D + 2·[t_D = 0]`. The parity bit `π_D` records where the CM points of discriminant `D` live:
