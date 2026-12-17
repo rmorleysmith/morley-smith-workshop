@@ -19,6 +19,24 @@ The 2-division algebra is again the cubic field `Cubic148` (`θ³ − 4θ + 2 = 
    primes above `139`. Outside `{2, 139}` the discriminant `37·139⁶/16` has valuation at most `1`
    (TauCeti's `selmerGroup₂_le_selmerGroupA`); at the one prime `(θ)` above `2` the norm condition
    makes the valuation even (`ParityAtTwo`), exactly as for `37b3`.
+2. `card_selmerGroupA_139_le`: `#A(S, 2) ≤ 64` for `S` the primes above `139`: the unramified
+   part has order `8` (unit rank `2`, class number `1`, `card_selmerGroupFactor_empty_curveD`),
+   and there are at most `3` primes above `139` (`finite_and_card_primesAbove139_le`).
+3. Three independent cuts of index `2`:
+   - the real place: `f_D` has a smallest real root `e ≤ −110` (`exists_smallest_root_curveD`;
+     `f_D(−111) < 0 < f_D(−110)`), at which `θ(e) < 1`, and `−1` is negative there;
+   - the norm: `a = 1 − θ` (`N a = −1`), `b = 11 − 7θ` (`N b = −139`) and `ab` (`N(ab) = 139`) are
+     units of `A` in `A(S, 2)` (`unitA_mem_selmerGroupA`, `unitB_mem_selmerGroupA`), positive at
+     `e`, with norms that are not squares in `ℚ` (`normM_mk_ne_one`).
+   So `#Sel₂ ≤ 64/2/4 = 8` (`card_selmerGroup₂_curveD_le_eight`, `four_mul_card_le_of_notMem`).
+4. `finrank_point_curveD_le_three`: **`rank (37b3 ⊗ χ₋₁₃₉)(ℚ) ≤ 3`**, from
+   `2^rank · #E[2](ℚ) ≤ #Sel₂` with `E[2](ℚ) = 0` (`card_ker_nsmul_two_curveD`, `f_D` irreducible).
+
+The count `#Sel₂ = 8` for the norm and real conditions on this model was computed first with PARI
+(`nfinit`, `bnfinit`, `bnfsunit` over `θ³ − 4θ + 2`); the kernel checks here do not use it.
+Classical links: the descent via the cubic algebra `ℚ[x]/(f)`, J. Cassels, *Lectures on Elliptic
+Curves* (1991); E. Schaefer and M. Stoll, *How to do a p-descent on an elliptic curve*, Trans.
+AMS 356 (2004); J. Cremona, *Algorithms for Modular Elliptic Curves* (1997), ch. 3.
 -/
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
