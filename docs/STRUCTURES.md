@@ -11286,3 +11286,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The four-prime non-vanishing predicted at rank 4.
   - `ℓ = 3` at levels 19 and 37, where `ρ̄₃` is reducible.
 - **Interactions.** 1.325, 1.333, 1.335, 1.337, 1.342, 1.346; `docs/RANK-LADDER.md` §2.
+
+### 1.350 The orbit theta series are newforms at 43–113; Gross's formula for irrational Hecke fields is the one input left (17 Dec 2026, lane `lane/gross-simplex-3`)
+
+- **Status.**
+  - Lean: `tau-track/TauTrack/Corners/Simplex/{HeckeCoeff, HeckeField, Hecke43, Hecke53, Hecke67, Hecke73, Hecke89,
+    Hecke109, Hecke113, Hecke89Odd}.lean`, the theta rows `Row{p}.lean` and `Raw/R{p}_{j}.lean`: 65 new files.
+    The only edit to an existing file is the doc comment of `GrossFormulaReal` in `Orbit.lean`.
+  - Review:
+    - clean rebuild of all new modules and their downstream under an 8 GB cap (63 build calls, 859 s);
+    - all 3360 theorems print only the standard axioms;
+    - `hecke_tables.py` passes at all seven levels;
+    - `gen_theta_row.py` and `gen_hecke_levels.py` regenerate every file byte for byte, and `qfrep` agrees with each
+      theta row.
+  - Report: `docs/CORNERS-SIMPLEX-3.md`.
+- **Statement.** At 43, 53, 67, 73, 89, 109 and 113, for every newform orbit and every real root `α`:
+  1. **The eigenline** (`orbLine{p}_k`). The `a_{m₀}(α)`-eigenspace of `B(m₀)` is the line of `φ(α)`. This is shown by
+     one integer line certificate over `ℤ[α]`, valid at all roots at once.
+  2. **A simultaneous eigenvector** (`orbAll{p}_k`). `φ(α)` is an eigenvector of every `B(ℓ)`, by the corpus's
+     `CommCheck`.
+  3. **The newform** (`orbNewform{p}_k : Newform p 2`, `orbHecke{p}_k`). The normalised theta series of `ψ(α)` is a
+     TauCeti newform with eigenvalues `a_ℓ(α)`. This uses the Hecke relations below Sturm's bound, read from one theta
+     row of depth `M` = 49 to 361.
+  4. **Level 89.**
+     - `isWeightTwoHeckeSeq_form89_1` discharges the hypothesis left open in 1.339.
+     - Gross's formula holds for `form89_1` (`gross_formula_89_form89_1`).
+     - Ten unconditional vanishing statements.
+     - `mem_eisLine_iff_L_89` no longer needs the mirror.
+- **Named hypotheses.**
+  - `GrossFormulaReal`: Gross 1987, Prop. 11.2. It is now applied only to proved newforms, so it is Gross's formula
+    for a newform with an irrational Hecke field and nothing else.
+  - `GrossProp64` for `D` outside the lists.
+- **Open.** Gross's formula over `ℝ`. The corpus's `gross_formula_of_orth` is written over `ℚ` (`ψ : ι → ℚ`, `wpair`,
+  `heightForm`).
+- **Interactions.** 1.339, 1.345; T021, T022.

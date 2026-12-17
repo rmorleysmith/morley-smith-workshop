@@ -202,7 +202,8 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - The Mordell–Weil lattice's Voronoi cell has dimension `r` and volume `√Reg`.
 - Status: `[script]` 1.336 (`docs/CONVEX-HULLS.md`); `docs/RANK-LADDER.md` §5. `[Lean]` 1.339: central vanishing is
   equilibrium of `e(D)` at 11, 17, 19 and 37, the hyperplanes at 67–113, the unit polygons, and the 24-cell's cube
-  vertex figure.
+  vertex figure. `[Lean]` 1.345, 1.350: at 43–113 the equilibrium is the meet of every newform's hyperplane, and every
+  orbit's theta series is a proved newform.
 
 ## The chain from the configurations to BSD, link by link
 
