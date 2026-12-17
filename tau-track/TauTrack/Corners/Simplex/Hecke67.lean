@@ -19,7 +19,8 @@ At level `67` (`6` classes) the Galois orbits of newforms of degree `> 1` have B
   (`commCheck67`, `ThetaBrandtData.commute_bQ`);
 * `coeff_orbForm67_<k>`: **the coefficients `a_m(α)` of the orbit form for `m ≤ 121`**, as elements
   `orbAm67_<k> m` of `ℤ[α]`, read on row `4` of the theta table (`Row67.lean`);
-* `orbHecke67_<k>`: **the orbit form is a normalised Hecke eigenform**:
+* `orbNewform67_<k>`, `orbHecke67_<k>`: **the orbit form is a TauCeti newform**, hence
+  a normalised Hecke eigenform:
   `IsWeightTwoHeckeSeq 67` for its coefficients. The Hecke relations at the primes `[2, 3, 5, 7, 11]` hold
   on the indices below `S = 12` (Sturm's bound `⌊2·68/12⌋ < 12`), checked in `ℤ[α]`
   (`orbHeckeTab`), and `HeckeCoeff.CoeffEigen` turns them into a TauCeti newform.
@@ -37,7 +38,7 @@ namespace TauTrack.Corners.Simplex.Q67
 
 open TauTrack.Corners.Trace TauTrack.Corners.Simplex TauTrack.GrossPrime
 open TauTrack.Siegel.LatticeCholesky TauTrack.TernarySplit.ThetaBrandt TauTrack.TernarySplit.Q67
-open TauTrack.GrossZagier.RankinSelbergOne
+open TauTrack.GrossZagier.RankinSelbergOne HeckeRing.GL2
 
 /-! ### The level -/
 
@@ -51,6 +52,12 @@ theorem sturm67 : ((2 : ℤ) * ((67 + 1 : ℕ) : ℤ)).toNat / 12 < 12 := by dec
 
 theorem row67 (j : Fin 6) (m : ℕ) (hm : m ≤ 121) :
     r2 (thetaData67.L 4 j) m = (shR67 j).getD m 0 := r2_row67 j hm
+
+/-- Row `4` of the theta table as a list of lists (for the one-pass checks). -/
+def rowsR67 : List (List ℕ) := [Raw.shR67_0, Raw.shR67_1, Raw.shR67_2, Raw.shR67_3, Raw.shR67_4, Raw.shR67_5]
+
+theorem rowsR67_get (j : Fin 6) : rowsR67.getD j [] = shR67 j := by
+  fin_cases j <;> rfl
 
 /-! ### The orbit `y^2 - y - 1` -/
 
@@ -126,8 +133,8 @@ def orbTab67_1 : List (List ℤ) := [
 /-- `a_m(y)` in coordinates. -/
 def orbAm67_1 (m : ℕ) : Fin 2 → ℤ := fun t ↦ (orbTab67_1.getD m []).getD t 0
 
-theorem orbRowsTab67_1 : RowsK orbP67_1 orbV67_1 (w67 4) 4 shR67 orbAm67_1 121 := by
-  decide +kernel
+theorem orbRowsTab67_1 : RowsK orbP67_1 orbV67_1 (w67 4) 4 shR67 orbAm67_1 121 :=
+  rowsK_of_rowsL orbV67_1 rowsR67_get (tab := orbTab67_1) (by decide +kernel) (by decide +kernel)
 
 theorem orbHeckeTab67_1 : HeckeK orbP67_1 orbAm67_1 [2, 3, 5, 7, 11] 12 := by decide +kernel
 
@@ -147,13 +154,25 @@ theorem coeff_orbForm67_1 (m : Fin 2) {ℓ : ℕ} (hℓ : ℓ ≤ 121) :
     (orbI067_1 m) ℓ (orbAll67_1 m ℓ) _
     (rows_of_rowsK thetaData67 orbV67_1 (orbRootK67_1 m) (i₀ := 4) orbRowsTab67_1 row67 ℓ hℓ)
 
-/-- **The orbit form is a normalised Hecke eigenform** at every root of `y^2 - y - 1`. -/
-theorem orbHecke67_1 (m : Fin 2) :
-    IsWeightTwoHeckeSeq 67 (fun ℓ ↦ (qExpansion 1 (orbForm67_1 m)).coeff ℓ) :=
-  isWeightTwoHeckeSeq_orbitForm thetaData67 (by norm_num) orbV67_1 orbV67_1_deg 0 (orbRootK67_1 m)
+/-- The orbit form with its Hecke relations below Sturm's bound. -/
+noncomputable def orbCE67_1 (m : Fin 2) : CoeffEigen 67 :=
+  coeffEigenOrbit thetaData67 (by norm_num) orbV67_1 orbV67_1_deg 0 (orbRootK67_1 m)
     bQ67_one (orbV67_1_a0_ne _) 4 (orbI067_1 m) (orbAll67_1 m) orbAm67_1 121
     (rows_of_rowsK thetaData67 orbV67_1 (orbRootK67_1 m) (i₀ := 4) orbRowsTab67_1 row67) 12 [2, 3, 5, 7, 11]
     primes67 primesM67 orbHeckeTab67_1 sturm67 (by norm_num) (by norm_num)
+
+/-- **The orbit form is a TauCeti newform** of level `67`, at every root of `y^2 - y - 1`. -/
+noncomputable def orbNewform67_1 (m : Fin 2) : Newform 67 2 := (orbCE67_1 m).newform
+
+theorem coe_orbNewform67_1 (m : Fin 2) : ⇑(orbNewform67_1 m).toCuspForm = ⇑(orbForm67_1 m) :=
+  rfl
+
+theorem orbNewform67_1_χ (m : Fin 2) : (orbNewform67_1 m).χ = 1 := rfl
+
+/-- **The orbit form is a normalised Hecke eigenform** at every root of `y^2 - y - 1`. -/
+theorem orbHecke67_1 (m : Fin 2) :
+    IsWeightTwoHeckeSeq 67 (fun ℓ ↦ (qExpansion 1 (orbForm67_1 m)).coeff ℓ) :=
+  (orbCE67_1 m).isWeightTwoHeckeSeq
 
 /-! ### The orbit `y^2 - y - 1` -/
 
@@ -229,8 +248,8 @@ def orbTab67_2 : List (List ℤ) := [
 /-- `a_m(y)` in coordinates. -/
 def orbAm67_2 (m : ℕ) : Fin 2 → ℤ := fun t ↦ (orbTab67_2.getD m []).getD t 0
 
-theorem orbRowsTab67_2 : RowsK orbP67_2 orbV67_2 (w67 4) 4 shR67 orbAm67_2 121 := by
-  decide +kernel
+theorem orbRowsTab67_2 : RowsK orbP67_2 orbV67_2 (w67 4) 4 shR67 orbAm67_2 121 :=
+  rowsK_of_rowsL orbV67_2 rowsR67_get (tab := orbTab67_2) (by decide +kernel) (by decide +kernel)
 
 theorem orbHeckeTab67_2 : HeckeK orbP67_2 orbAm67_2 [2, 3, 5, 7, 11] 12 := by decide +kernel
 
@@ -250,12 +269,24 @@ theorem coeff_orbForm67_2 (m : Fin 2) {ℓ : ℕ} (hℓ : ℓ ≤ 121) :
     (orbI067_2 m) ℓ (orbAll67_2 m ℓ) _
     (rows_of_rowsK thetaData67 orbV67_2 (orbRootK67_2 m) (i₀ := 4) orbRowsTab67_2 row67 ℓ hℓ)
 
-/-- **The orbit form is a normalised Hecke eigenform** at every root of `y^2 - y - 1`. -/
-theorem orbHecke67_2 (m : Fin 2) :
-    IsWeightTwoHeckeSeq 67 (fun ℓ ↦ (qExpansion 1 (orbForm67_2 m)).coeff ℓ) :=
-  isWeightTwoHeckeSeq_orbitForm thetaData67 (by norm_num) orbV67_2 orbV67_2_deg 2 (orbRootK67_2 m)
+/-- The orbit form with its Hecke relations below Sturm's bound. -/
+noncomputable def orbCE67_2 (m : Fin 2) : CoeffEigen 67 :=
+  coeffEigenOrbit thetaData67 (by norm_num) orbV67_2 orbV67_2_deg 2 (orbRootK67_2 m)
     bQ67_one (orbV67_2_a0_ne _) 4 (orbI067_2 m) (orbAll67_2 m) orbAm67_2 121
     (rows_of_rowsK thetaData67 orbV67_2 (orbRootK67_2 m) (i₀ := 4) orbRowsTab67_2 row67) 12 [2, 3, 5, 7, 11]
     primes67 primesM67 orbHeckeTab67_2 sturm67 (by norm_num) (by norm_num)
+
+/-- **The orbit form is a TauCeti newform** of level `67`, at every root of `y^2 - y - 1`. -/
+noncomputable def orbNewform67_2 (m : Fin 2) : Newform 67 2 := (orbCE67_2 m).newform
+
+theorem coe_orbNewform67_2 (m : Fin 2) : ⇑(orbNewform67_2 m).toCuspForm = ⇑(orbForm67_2 m) :=
+  rfl
+
+theorem orbNewform67_2_χ (m : Fin 2) : (orbNewform67_2 m).χ = 1 := rfl
+
+/-- **The orbit form is a normalised Hecke eigenform** at every root of `y^2 - y - 1`. -/
+theorem orbHecke67_2 (m : Fin 2) :
+    IsWeightTwoHeckeSeq 67 (fun ℓ ↦ (qExpansion 1 (orbForm67_2 m)).coeff ℓ) :=
+  (orbCE67_2 m).isWeightTwoHeckeSeq
 
 end TauTrack.Corners.Simplex.Q67

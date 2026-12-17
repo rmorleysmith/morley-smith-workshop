@@ -19,7 +19,8 @@ At level `89` (`8` classes) the Galois orbits of newforms of degree `> 1` have B
   (`commCheck89`, `ThetaBrandtData.commute_bQ`);
 * `coeff_orbForm89_<k>`: **the coefficients `a_m(α)` of the orbit form for `m ≤ 195`**, as elements
   `orbAm89_<k> m` of `ℤ[α]`, read on row `2` of the theta table (`Row89.lean`);
-* `orbHecke89_<k>`: **the orbit form is a normalised Hecke eigenform**:
+* `orbNewform89_<k>`, `orbHecke89_<k>`: **the orbit form is a TauCeti newform**, hence
+  a normalised Hecke eigenform:
   `IsWeightTwoHeckeSeq 89` for its coefficients. The Hecke relations at the primes `[2, 3, 5, 7, 11, 13]` hold
   on the indices below `S = 16` (Sturm's bound `⌊2·90/12⌋ < 16`), checked in `ℤ[α]`
   (`orbHeckeTab`), and `HeckeCoeff.CoeffEigen` turns them into a TauCeti newform.
@@ -37,7 +38,7 @@ namespace TauTrack.Corners.Simplex.Q89
 
 open TauTrack.Corners.Trace TauTrack.Corners.Simplex TauTrack.GrossPrime
 open TauTrack.Siegel.LatticeCholesky TauTrack.TernarySplit.ThetaBrandt TauTrack.TernarySplit.Q89
-open TauTrack.GrossZagier.RankinSelbergOne
+open TauTrack.GrossZagier.RankinSelbergOne HeckeRing.GL2
 
 /-! ### The level -/
 
@@ -51,6 +52,12 @@ theorem sturm89 : ((2 : ℤ) * ((89 + 1 : ℕ) : ℤ)).toNat / 12 < 16 := by dec
 
 theorem row89 (j : Fin 8) (m : ℕ) (hm : m ≤ 195) :
     r2 (thetaData89.L 2 j) m = (shR89 j).getD m 0 := r2_row89 j hm
+
+/-- Row `2` of the theta table as a list of lists (for the one-pass checks). -/
+def rowsR89 : List (List ℕ) := [Raw.shR89_0, Raw.shR89_1, Raw.shR89_2, Raw.shR89_3, Raw.shR89_4, Raw.shR89_5, Raw.shR89_6, Raw.shR89_7]
+
+theorem rowsR89_get (j : Fin 8) : rowsR89.getD j [] = shR89 j := by
+  fin_cases j <;> rfl
 
 /-! ### The orbit `y^5 - 2*y^4 - 6*y^3 + 4*y^2 + 4*y - 2` -/
 
@@ -135,8 +142,8 @@ def orbTab89_2 : List (List ℤ) := [
 /-- `a_m(y)` in coordinates. -/
 def orbAm89_2 (m : ℕ) : Fin 5 → ℤ := fun t ↦ (orbTab89_2.getD m []).getD t 0
 
-theorem orbRowsTab89_2 : RowsK orbP89_2 orbV89_2 (w89 2) 2 shR89 orbAm89_2 195 := by
-  decide +kernel
+theorem orbRowsTab89_2 : RowsK orbP89_2 orbV89_2 (w89 2) 2 shR89 orbAm89_2 195 :=
+  rowsK_of_rowsL orbV89_2 rowsR89_get (tab := orbTab89_2) (by decide +kernel) (by decide +kernel)
 
 theorem orbHeckeTab89_2 : HeckeK orbP89_2 orbAm89_2 [2, 3, 5, 7, 11, 13] 16 := by decide +kernel
 
@@ -156,12 +163,24 @@ theorem coeff_orbForm89_2 (m : Fin 5) {ℓ : ℕ} (hℓ : ℓ ≤ 195) :
     (orbI089_2 m) ℓ (orbAll89_2 m ℓ) _
     (rows_of_rowsK thetaData89 orbV89_2 (orbRootK89_2 m) (i₀ := 2) orbRowsTab89_2 row89 ℓ hℓ)
 
-/-- **The orbit form is a normalised Hecke eigenform** at every root of `y^5 - 2*y^4 - 6*y^3 + 4*y^2 + 4*y - 2`. -/
-theorem orbHecke89_2 (m : Fin 5) :
-    IsWeightTwoHeckeSeq 89 (fun ℓ ↦ (qExpansion 1 (orbForm89_2 m)).coeff ℓ) :=
-  isWeightTwoHeckeSeq_orbitForm thetaData89 (by norm_num) orbV89_2 orbV89_2_deg 0 (orbRootK89_2 m)
+/-- The orbit form with its Hecke relations below Sturm's bound. -/
+noncomputable def orbCE89_2 (m : Fin 5) : CoeffEigen 89 :=
+  coeffEigenOrbit thetaData89 (by norm_num) orbV89_2 orbV89_2_deg 0 (orbRootK89_2 m)
     bQ89_one (orbV89_2_a0_ne _) 2 (orbI089_2 m) (orbAll89_2 m) orbAm89_2 195
     (rows_of_rowsK thetaData89 orbV89_2 (orbRootK89_2 m) (i₀ := 2) orbRowsTab89_2 row89) 16 [2, 3, 5, 7, 11, 13]
     primes89 primesM89 orbHeckeTab89_2 sturm89 (by norm_num) (by norm_num)
+
+/-- **The orbit form is a TauCeti newform** of level `89`, at every root of `y^5 - 2*y^4 - 6*y^3 + 4*y^2 + 4*y - 2`. -/
+noncomputable def orbNewform89_2 (m : Fin 5) : Newform 89 2 := (orbCE89_2 m).newform
+
+theorem coe_orbNewform89_2 (m : Fin 5) : ⇑(orbNewform89_2 m).toCuspForm = ⇑(orbForm89_2 m) :=
+  rfl
+
+theorem orbNewform89_2_χ (m : Fin 5) : (orbNewform89_2 m).χ = 1 := rfl
+
+/-- **The orbit form is a normalised Hecke eigenform** at every root of `y^5 - 2*y^4 - 6*y^3 + 4*y^2 + 4*y - 2`. -/
+theorem orbHecke89_2 (m : Fin 5) :
+    IsWeightTwoHeckeSeq 89 (fun ℓ ↦ (qExpansion 1 (orbForm89_2 m)).coeff ℓ) :=
+  (orbCE89_2 m).isWeightTwoHeckeSeq
 
 end TauTrack.Corners.Simplex.Q89

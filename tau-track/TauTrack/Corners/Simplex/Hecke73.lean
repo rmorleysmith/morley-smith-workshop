@@ -19,7 +19,8 @@ At level `73` (`6` classes) the Galois orbits of newforms of degree `> 1` have B
   (`commCheck73`, `ThetaBrandtData.commute_bQ`);
 * `coeff_orbForm73_<k>`: **the coefficients `a_m(α)` of the orbit form for `m ≤ 132`**, as elements
   `orbAm73_<k> m` of `ℤ[α]`, read on row `2` of the theta table (`Row73.lean`);
-* `orbHecke73_<k>`: **the orbit form is a normalised Hecke eigenform**:
+* `orbNewform73_<k>`, `orbHecke73_<k>`: **the orbit form is a TauCeti newform**, hence
+  a normalised Hecke eigenform:
   `IsWeightTwoHeckeSeq 73` for its coefficients. The Hecke relations at the primes `[2, 3, 5, 7, 11]` hold
   on the indices below `S = 13` (Sturm's bound `⌊2·74/12⌋ < 13`), checked in `ℤ[α]`
   (`orbHeckeTab`), and `HeckeCoeff.CoeffEigen` turns them into a TauCeti newform.
@@ -37,7 +38,7 @@ namespace TauTrack.Corners.Simplex.Q73
 
 open TauTrack.Corners.Trace TauTrack.Corners.Simplex TauTrack.GrossPrime
 open TauTrack.Siegel.LatticeCholesky TauTrack.TernarySplit.ThetaBrandt TauTrack.TernarySplit.Q73
-open TauTrack.GrossZagier.RankinSelbergOne
+open TauTrack.GrossZagier.RankinSelbergOne HeckeRing.GL2
 
 /-! ### The level -/
 
@@ -51,6 +52,12 @@ theorem sturm73 : ((2 : ℤ) * ((73 + 1 : ℕ) : ℤ)).toNat / 12 < 13 := by dec
 
 theorem row73 (j : Fin 6) (m : ℕ) (hm : m ≤ 132) :
     r2 (thetaData73.L 2 j) m = (shR73 j).getD m 0 := r2_row73 j hm
+
+/-- Row `2` of the theta table as a list of lists (for the one-pass checks). -/
+def rowsR73 : List (List ℕ) := [Raw.shR73_0, Raw.shR73_1, Raw.shR73_2, Raw.shR73_3, Raw.shR73_4, Raw.shR73_5]
+
+theorem rowsR73_get (j : Fin 6) : rowsR73.getD j [] = shR73 j := by
+  fin_cases j <;> rfl
 
 /-! ### The orbit `y^2 - y - 3` -/
 
@@ -127,8 +134,8 @@ def orbTab73_1 : List (List ℤ) := [
 /-- `a_m(y)` in coordinates. -/
 def orbAm73_1 (m : ℕ) : Fin 2 → ℤ := fun t ↦ (orbTab73_1.getD m []).getD t 0
 
-theorem orbRowsTab73_1 : RowsK orbP73_1 orbV73_1 (w73 2) 2 shR73 orbAm73_1 132 := by
-  decide +kernel
+theorem orbRowsTab73_1 : RowsK orbP73_1 orbV73_1 (w73 2) 2 shR73 orbAm73_1 132 :=
+  rowsK_of_rowsL orbV73_1 rowsR73_get (tab := orbTab73_1) (by decide +kernel) (by decide +kernel)
 
 theorem orbHeckeTab73_1 : HeckeK orbP73_1 orbAm73_1 [2, 3, 5, 7, 11] 13 := by decide +kernel
 
@@ -148,13 +155,25 @@ theorem coeff_orbForm73_1 (m : Fin 2) {ℓ : ℕ} (hℓ : ℓ ≤ 132) :
     (orbI073_1 m) ℓ (orbAll73_1 m ℓ) _
     (rows_of_rowsK thetaData73 orbV73_1 (orbRootK73_1 m) (i₀ := 2) orbRowsTab73_1 row73 ℓ hℓ)
 
-/-- **The orbit form is a normalised Hecke eigenform** at every root of `y^2 - y - 3`. -/
-theorem orbHecke73_1 (m : Fin 2) :
-    IsWeightTwoHeckeSeq 73 (fun ℓ ↦ (qExpansion 1 (orbForm73_1 m)).coeff ℓ) :=
-  isWeightTwoHeckeSeq_orbitForm thetaData73 (by norm_num) orbV73_1 orbV73_1_deg 0 (orbRootK73_1 m)
+/-- The orbit form with its Hecke relations below Sturm's bound. -/
+noncomputable def orbCE73_1 (m : Fin 2) : CoeffEigen 73 :=
+  coeffEigenOrbit thetaData73 (by norm_num) orbV73_1 orbV73_1_deg 0 (orbRootK73_1 m)
     bQ73_one (orbV73_1_a0_ne _) 2 (orbI073_1 m) (orbAll73_1 m) orbAm73_1 132
     (rows_of_rowsK thetaData73 orbV73_1 (orbRootK73_1 m) (i₀ := 2) orbRowsTab73_1 row73) 13 [2, 3, 5, 7, 11]
     primes73 primesM73 orbHeckeTab73_1 sturm73 (by norm_num) (by norm_num)
+
+/-- **The orbit form is a TauCeti newform** of level `73`, at every root of `y^2 - y - 3`. -/
+noncomputable def orbNewform73_1 (m : Fin 2) : Newform 73 2 := (orbCE73_1 m).newform
+
+theorem coe_orbNewform73_1 (m : Fin 2) : ⇑(orbNewform73_1 m).toCuspForm = ⇑(orbForm73_1 m) :=
+  rfl
+
+theorem orbNewform73_1_χ (m : Fin 2) : (orbNewform73_1 m).χ = 1 := rfl
+
+/-- **The orbit form is a normalised Hecke eigenform** at every root of `y^2 - y - 3`. -/
+theorem orbHecke73_1 (m : Fin 2) :
+    IsWeightTwoHeckeSeq 73 (fun ℓ ↦ (qExpansion 1 (orbForm73_1 m)).coeff ℓ) :=
+  (orbCE73_1 m).isWeightTwoHeckeSeq
 
 /-! ### The orbit `y^2 - y - 1` -/
 
@@ -231,8 +250,8 @@ def orbTab73_2 : List (List ℤ) := [
 /-- `a_m(y)` in coordinates. -/
 def orbAm73_2 (m : ℕ) : Fin 2 → ℤ := fun t ↦ (orbTab73_2.getD m []).getD t 0
 
-theorem orbRowsTab73_2 : RowsK orbP73_2 orbV73_2 (w73 2) 2 shR73 orbAm73_2 132 := by
-  decide +kernel
+theorem orbRowsTab73_2 : RowsK orbP73_2 orbV73_2 (w73 2) 2 shR73 orbAm73_2 132 :=
+  rowsK_of_rowsL orbV73_2 rowsR73_get (tab := orbTab73_2) (by decide +kernel) (by decide +kernel)
 
 theorem orbHeckeTab73_2 : HeckeK orbP73_2 orbAm73_2 [2, 3, 5, 7, 11] 13 := by decide +kernel
 
@@ -252,12 +271,24 @@ theorem coeff_orbForm73_2 (m : Fin 2) {ℓ : ℕ} (hℓ : ℓ ≤ 132) :
     (orbI073_2 m) ℓ (orbAll73_2 m ℓ) _
     (rows_of_rowsK thetaData73 orbV73_2 (orbRootK73_2 m) (i₀ := 2) orbRowsTab73_2 row73 ℓ hℓ)
 
-/-- **The orbit form is a normalised Hecke eigenform** at every root of `y^2 - y - 1`. -/
-theorem orbHecke73_2 (m : Fin 2) :
-    IsWeightTwoHeckeSeq 73 (fun ℓ ↦ (qExpansion 1 (orbForm73_2 m)).coeff ℓ) :=
-  isWeightTwoHeckeSeq_orbitForm thetaData73 (by norm_num) orbV73_2 orbV73_2_deg 2 (orbRootK73_2 m)
+/-- The orbit form with its Hecke relations below Sturm's bound. -/
+noncomputable def orbCE73_2 (m : Fin 2) : CoeffEigen 73 :=
+  coeffEigenOrbit thetaData73 (by norm_num) orbV73_2 orbV73_2_deg 2 (orbRootK73_2 m)
     bQ73_one (orbV73_2_a0_ne _) 2 (orbI073_2 m) (orbAll73_2 m) orbAm73_2 132
     (rows_of_rowsK thetaData73 orbV73_2 (orbRootK73_2 m) (i₀ := 2) orbRowsTab73_2 row73) 13 [2, 3, 5, 7, 11]
     primes73 primesM73 orbHeckeTab73_2 sturm73 (by norm_num) (by norm_num)
+
+/-- **The orbit form is a TauCeti newform** of level `73`, at every root of `y^2 - y - 1`. -/
+noncomputable def orbNewform73_2 (m : Fin 2) : Newform 73 2 := (orbCE73_2 m).newform
+
+theorem coe_orbNewform73_2 (m : Fin 2) : ⇑(orbNewform73_2 m).toCuspForm = ⇑(orbForm73_2 m) :=
+  rfl
+
+theorem orbNewform73_2_χ (m : Fin 2) : (orbNewform73_2 m).χ = 1 := rfl
+
+/-- **The orbit form is a normalised Hecke eigenform** at every root of `y^2 - y - 1`. -/
+theorem orbHecke73_2 (m : Fin 2) :
+    IsWeightTwoHeckeSeq 73 (fun ℓ ↦ (qExpansion 1 (orbForm73_2 m)).coeff ℓ) :=
+  (orbCE73_2 m).isWeightTwoHeckeSeq
 
 end TauTrack.Corners.Simplex.Q73

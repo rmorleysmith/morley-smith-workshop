@@ -364,6 +364,59 @@ instance (p : Fin (d + 1) → ℤ) (v : Fin (d + 1) → Fin n → ℤ) (z : ℤ)
     Decidable (RowsK p v z i₀ r A M) := by
   unfold RowsK; infer_instance
 
+/-- **The coefficient rows by one pass** over the theta rows `rs` (one list per class `j`) and the
+table `tab`, so that the kernel never searches a long list (`rowsK_of_rowsL`). -/
+def rowsL (p : Fin (d + 1) → ℤ) (v : Fin (d + 1) → Fin n → ℤ) (z : ℤ) (i₀ : Fin n) :
+    List (List ℕ) → List (List ℤ) → Bool
+  | _, [] => true
+  | rs, a :: as =>
+    decide (∀ t, ∑ j : Fin n, (((rs.getD j []).headD 0 : ℕ) : ℤ) * v t j =
+        2 * z * mulK p (fun s ↦ v s i₀) (fun t ↦ a.getD t 0) t) &&
+      rowsL p v z i₀ (rs.map List.tail) as
+
+omit [NeZero N] in
+theorem getD_map_tail {β : Type*} (rs : List (List β)) (j : ℕ) :
+    (rs.map List.tail).getD j [] = (rs.getD j []).tail := by
+  induction rs generalizing j with
+  | nil => simp only [List.map_nil, List.getD_nil, List.tail_nil]
+  | cons r rs ih =>
+    cases j with
+    | zero => rfl
+    | succ j =>
+      simp only [List.map_cons, List.getD_cons_succ]
+      exact ih j
+
+omit [NeZero N] in
+theorem getD_succ_eq_tail {β : Type*} (l : List β) (m : ℕ) (b : β) :
+    l.getD (m + 1) b = l.tail.getD m b := by
+  cases l <;> simp
+
+omit [NeZero N] in
+theorem rowsL_spec {p : Fin (d + 1) → ℤ} {z : ℤ} {i₀ : Fin n} :
+    ∀ (tab : List (List ℤ)) (rs : List (List ℕ)), rowsL p v z i₀ rs tab = true →
+      ∀ m < tab.length, ∀ t, ∑ j : Fin n, (((rs.getD j []).getD m 0 : ℕ) : ℤ) * v t j =
+        2 * z * mulK p (fun s ↦ v s i₀) (fun t ↦ (tab.getD m []).getD t 0) t
+  | [], _, _, m, hm, _ => absurd hm (Nat.not_lt_zero _)
+  | a :: as, rs, h, m, hm, t => by
+    simp only [rowsL, Bool.and_eq_true, decide_eq_true_eq] at h
+    cases m with
+    | zero =>
+      have e : ∀ l : List ℕ, l.getD 0 0 = l.headD 0 := fun l ↦ by cases l <;> rfl
+      simpa only [e, List.getD_cons_zero] using h.1 t
+    | succ m =>
+      have := rowsL_spec as (rs.map List.tail) h.2 m (by simpa using hm) t
+      simpa only [getD_map_tail, ← getD_succ_eq_tail, List.getD_cons_succ] using this
+
+omit [NeZero N] in
+/-- `RowsK` from the one-pass check. -/
+theorem rowsK_of_rowsL {p : Fin (d + 1) → ℤ} {z : ℤ} {i₀ : Fin n} {r : Fin n → List ℕ}
+    {rs : List (List ℕ)} (hrs : ∀ j : Fin n, rs.getD j [] = r j) {tab : List (List ℤ)} {M : ℕ}
+    (hM : M < tab.length) (h : rowsL p v z i₀ rs tab = true) :
+    RowsK p v z i₀ r (fun m t ↦ (tab.getD m []).getD t 0) M := by
+  intro m hm t
+  have := rowsL_spec v tab rs h m (by omega) t
+  simpa only [hrs] using this
+
 omit [NeZero N] in
 /-- The coefficient rows over `ℝ`, from the coordinate check and a row of theta series. -/
 theorem rows_of_rowsK {p : Fin (d + 1) → ℤ} {α : ℝ} (hα : IsRootK p α) {i₀ : Fin n}
@@ -385,14 +438,14 @@ theorem psiAt_ne_zero_of_inv {p : Fin (d + 1) → ℤ} {α : ℝ} (hα : IsRootK
   simp only [evalK_mulK hα, evalK_constK, ← psiAt_eq_evalK, h0, zero_mul] at this
   exact hc (by exact_mod_cast this.symm)
 
-/-- **The orbit form is a normalised Hecke eigenform**, from
+/-- **The orbit form with its Hecke relations below Sturm's bound**, from
 
 * `hall`: `φ(α)` is an eigenvector of every `B(m)` (`exists_bQ_mulVec_eq_smul`);
 * `hrow`: a row `i₀` of theta series up to `M` and a table `A(m) ∈ ℤ[α]`,
   `Σ_j r_{i₀ j}(2m) ψ_j(α) = 2 w_{i₀} ψ_{i₀}(α) A_m(α)`;
 * `hheck`: the Hecke relations at the primes below `S` on the table, in coordinates, with
   `S` above Sturm's bound of `S₂(Γ₀(N))`. -/
-theorem isWeightTwoHeckeSeq_orbitForm {p : Fin (d + 1) → ℤ} {α : ℝ} (hα : IsRootK p α)
+noncomputable def coeffEigenOrbit {p : Fin (d + 1) → ℤ} {α : ℝ} (hα : IsRootK p α)
     (hB1 : D.bQ 1 = 1) (h0 : psiAt v α a₀ ≠ 0) (i₀ : Fin n) (hi₀ : psiAt v α i₀ ≠ 0)
     (hall : ∀ m, ∃ c : ℝ, ∀ k, ∑ j, ((D.bQ m k j : ℚ) : ℝ) * (D.w j * psiAt v α j) =
       c * (D.w k * psiAt v α k))
@@ -401,38 +454,35 @@ theorem isWeightTwoHeckeSeq_orbitForm {p : Fin (d + 1) → ℤ} {α : ℝ} (hα 
       2 * D.w i₀ * psiAt v α i₀ * evalK (A m) α)
     (S : ℕ) (ps : List ℕ) (hps : ∀ q < S, q.Prime → q ∈ ps) (hSM : ∀ q ∈ ps, ∀ i < S, q * i ≤ M)
     (hheck : HeckeK p A ps S) (hsturm : ((2 : ℤ) * ((N + 1 : ℕ) : ℤ)).toNat / 12 < S)
-    (hSN : S ≤ N) (h2 : 2 < S) :
-    IsWeightTwoHeckeSeq N (fun m ↦ (qExpansion 1 (orbitForm D hN v hv a₀ α)).coeff m) := by
+    (hSN : S ≤ N) (h2 : 2 < S) : CoeffEigen N :=
   have hc : ∀ m ≤ M, (qExpansion 1 (orbitForm D hN v hv a₀ α)).coeff m = (evalK (A m) α : ℂ) :=
     fun m hm ↦ coeff_orbitForm_eq_of_row D hN v hv a₀ α h0 i₀ hi₀ m (hall m) _ (hrow m hm)
-  have h2ps : 2 ∈ ps := hps 2 h2 Nat.prime_two
-  have hiM : ∀ i < S, i ≤ M := fun i hi ↦ le_trans (by omega) (hSM 2 h2ps i hi)
-  let E : CoeffEigen N :=
-    { f := orbitForm D hN v hv a₀ α
-      S := S
-      prime := hN
-      sturm := hsturm
-      S_le := hSN
-      two_lt := h2
-      one := coeff_one_orbitForm D hN v hv a₀ hB1 α h0
-      hecke := fun q hq hqp i hi ↦ by
-        have hqs := hps q hq hqp
-        have hqM : q * i ≤ M := hSM q hqs i hi
-        have hq1 : q ≤ M := by
-          have := hSM q hqs 1 (by omega)
-          rwa [mul_one] at this
-        rw [hc _ hqM, hc _ hq1, hc _ (hiM i hi)]
-        have hk := congrArg (fun z ↦ evalK z α) (funext (hheck q hqs i hi))
-        rw [evalK_mulK hα] at hk
-        by_cases hd : q ∣ i
-        · simp only [hd, ↓reduceIte] at hk ⊢
-          rw [evalK_add, evalK_mul_left] at hk
-          rw [hc _ (le_trans (Nat.div_le_self i q) (hiM i hi))]
-          push_cast at hk ⊢
-          exact_mod_cast congrArg (fun z : ℝ ↦ (z : ℂ)) hk
-        · simp only [hd, ↓reduceIte, add_zero] at hk ⊢
-          exact_mod_cast congrArg (fun z : ℝ ↦ (z : ℂ)) hk }
-  exact E.isWeightTwoHeckeSeq
+  have hiM : ∀ i < S, i ≤ M := fun i hi ↦
+    le_trans (by omega) (hSM 2 (hps 2 h2 Nat.prime_two) i hi)
+  { f := orbitForm D hN v hv a₀ α
+    S := S
+    prime := hN
+    sturm := hsturm
+    S_le := hSN
+    two_lt := h2
+    one := coeff_one_orbitForm D hN v hv a₀ hB1 α h0
+    hecke := fun q hq hqp i hi ↦ by
+      have hqs := hps q hq hqp
+      have hqM : q * i ≤ M := hSM q hqs i hi
+      have hq1 : q ≤ M := by
+        have := hSM q hqs 1 (by omega)
+        rwa [mul_one] at this
+      rw [hc _ hqM, hc _ hq1, hc _ (hiM i hi)]
+      have hk := congrArg (fun z ↦ evalK z α) (funext (hheck q hqs i hi))
+      rw [evalK_mulK hα] at hk
+      by_cases hd : q ∣ i
+      · simp only [hd, ↓reduceIte] at hk ⊢
+        rw [evalK_add, evalK_mul_left] at hk
+        rw [hc _ (le_trans (Nat.div_le_self i q) (hiM i hi))]
+        push_cast at hk ⊢
+        exact_mod_cast congrArg (fun z : ℝ ↦ (z : ℂ)) hk
+      · simp only [hd, ↓reduceIte, add_zero] at hk ⊢
+        exact_mod_cast congrArg (fun z : ℝ ↦ (z : ℂ)) hk }
 
 end Hecke
 

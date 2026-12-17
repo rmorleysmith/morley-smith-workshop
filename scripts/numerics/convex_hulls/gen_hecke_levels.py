@@ -58,7 +58,8 @@ def emit(p, L):
            f"  (`commCheck{p}`, `ThetaBrandtData.commute_bQ`);",
            f"* `coeff_orbForm{p}_<k>`: **the coefficients `a_m(α)` of the orbit form for `m ≤ {M}`**, as elements",
            f"  `orbAm{p}_<k> m` of `ℤ[α]`, read on row `{i0}` of the theta table (`Row{p}.lean`);",
-           f"* `orbHecke{p}_<k>`: **the orbit form is a normalised Hecke eigenform**:",
+           f"* `orbNewform{p}_<k>`, `orbHecke{p}_<k>`: **the orbit form is a TauCeti newform**, hence",
+           f"  a normalised Hecke eigenform:",
            f"  `IsWeightTwoHeckeSeq {p}` for its coefficients. The Hecke relations at the primes `{pss}` hold",
            f"  on the indices below `S = {S}` (Sturm's bound `⌊2·{p + 1}/12⌋ < {S}`), checked in `ℤ[α]`",
            "  (`orbHeckeTab`), and `HeckeCoeff.CoeffEigen` turns them into a TauCeti newform.", "",
@@ -70,7 +71,7 @@ def emit(p, L):
            f"namespace TauTrack.Corners.Simplex.Q{p}", "",
            "open TauTrack.Corners.Trace TauTrack.Corners.Simplex TauTrack.GrossPrime",
            f"open TauTrack.Siegel.LatticeCholesky TauTrack.TernarySplit.ThetaBrandt TauTrack.TernarySplit.Q{p}",
-           "open TauTrack.GrossZagier.RankinSelbergOne", "",
+           "open TauTrack.GrossZagier.RankinSelbergOne HeckeRing.GL2", "",
            "/-! ### The level -/", "",
            f"theorem primes{p} : ∀ q < {S}, q.Prime → q ∈ {pss} := by",
            "  intro q hq hp",
@@ -78,7 +79,11 @@ def emit(p, L):
            f"theorem primesM{p} : ∀ q ∈ {pss}, ∀ i < {S}, q * i ≤ {M} := by decide", "",
            f"theorem sturm{p} : ((2 : ℤ) * (({p} + 1 : ℕ) : ℤ)).toNat / 12 < {S} := by decide", "",
            f"theorem row{p} (j : Fin {h}) (m : ℕ) (hm : m ≤ {M}) :",
-           f"    r2 (thetaData{p}.L {i0} j) m = (shR{p} j).getD m 0 := r2_row{p} j hm", ""]
+           f"    r2 (thetaData{p}.L {i0} j) m = (shR{p} j).getD m 0 := r2_row{p} j hm", "",
+           f"/-- Row `{i0}` of the theta table as a list of lists (for the one-pass checks). -/",
+           f"def rowsR{p} : List (List ℕ) := [" + ", ".join(f"Raw.shR{p}_{j}" for j in range(h)) + "]", "",
+           f"theorem rowsR{p}_get (j : Fin {h}) : rowsR{p}.getD j [] = shR{p} j := by",
+           "  fin_cases j <;> rfl", ""]
     for O in L["orbs"]:
         o, k = O["orb"], O["k"]
         d = o["d"]
@@ -130,8 +135,8 @@ def emit(p, L):
                 f"def orbTab{n} : List (List ℤ) := {tab(O['am'])}", "",
                 f"/-- `a_m(y)` in coordinates. -/",
                 f"def orbAm{n} (m : ℕ) : Fin {d} → ℤ := fun t ↦ (orbTab{n}.getD m []).getD t 0", "",
-                f"theorem orbRowsTab{n} : RowsK orbP{n} orbV{n} (w{p} {i0}) {i0} shR{p} orbAm{n} {M} := by",
-                "  decide +kernel", "",
+                f"theorem orbRowsTab{n} : RowsK orbP{n} orbV{n} (w{p} {i0}) {i0} shR{p} orbAm{n} {M} :=",
+                f"  rowsK_of_rowsL orbV{n} rowsR{p}_get (tab := orbTab{n}) (by decide +kernel) (by decide +kernel)", "",
                 f"theorem orbHeckeTab{n} : HeckeK orbP{n} orbAm{n} {pss} {S} := by decide +kernel", "",
                 f"/-- `ψ_{i0}(y) u(y) = {O['uc']}`. -/",
                 f"def orbInv{n} : Fin {d} → ℤ := {vec(O['u'])}", "",
@@ -145,13 +150,21 @@ def emit(p, L):
                 f"  coeff_orbitForm_eq_of_row thetaData{p} _ orbV{n} orbV{n}_deg {a0} _ (orbV{n}_a0_ne _) {i0}",
                 f"    (orbI0{n} m) ℓ (orbAll{n} m ℓ) _",
                 f"    (rows_of_rowsK thetaData{p} orbV{n} (orbRootK{n} m) (i₀ := {i0}) orbRowsTab{n} row{p} ℓ hℓ)", "",
+                f"/-- The orbit form with its Hecke relations below Sturm's bound. -/",
+                f"noncomputable def orbCE{n} (m : Fin {d}) : CoeffEigen {p} :=",
+                f"  coeffEigenOrbit thetaData{p} (by norm_num) orbV{n} orbV{n}_deg {a0} (orbRootK{n} m)",
+                f"    bQ{p}_one (orbV{n}_a0_ne _) {i0} (orbI0{n} m) (orbAll{n} m) orbAm{n} {M}",
+                f"    (rows_of_rowsK thetaData{p} orbV{n} (orbRootK{n} m) (i₀ := {i0}) orbRowsTab{n} row{p}) {S} {pss}",
+                f"    primes{p} primesM{p} orbHeckeTab{n} sturm{p} (by norm_num) (by norm_num)", "",
+                f"/-- **The orbit form is a TauCeti newform** of level `{p}`, at every root of `{o['P']}`. -/",
+                f"noncomputable def orbNewform{n} (m : Fin {d}) : Newform {p} 2 := (orbCE{n} m).newform", "",
+                f"theorem coe_orbNewform{n} (m : Fin {d}) : ⇑(orbNewform{n} m).toCuspForm = ⇑(orbForm{n} m) :=",
+                "  rfl", "",
+                f"theorem orbNewform{n}_χ (m : Fin {d}) : (orbNewform{n} m).χ = 1 := rfl", "",
                 f"/-- **The orbit form is a normalised Hecke eigenform** at every root of `{o['P']}`. -/",
                 f"theorem orbHecke{n} (m : Fin {d}) :",
                 f"    IsWeightTwoHeckeSeq {p} (fun ℓ ↦ (qExpansion 1 (orbForm{n} m)).coeff ℓ) :=",
-                f"  isWeightTwoHeckeSeq_orbitForm thetaData{p} (by norm_num) orbV{n} orbV{n}_deg {a0} (orbRootK{n} m)",
-                f"    bQ{p}_one (orbV{n}_a0_ne _) {i0} (orbI0{n} m) (orbAll{n} m) orbAm{n} {M}",
-                f"    (rows_of_rowsK thetaData{p} orbV{n} (orbRootK{n} m) (i₀ := {i0}) orbRowsTab{n} row{p}) {S} {pss}",
-                f"    primes{p} primesM{p} orbHeckeTab{n} sturm{p} (by norm_num) (by norm_num)", ""]
+                f"  (orbCE{n} m).isWeightTwoHeckeSeq", ""]
     out += [f"end TauTrack.Corners.Simplex.Q{p}", ""]
     (OUT / f"Hecke{p}.lean").write_text("\n".join(out))
 
