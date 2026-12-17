@@ -11211,3 +11211,35 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Even `D` at 17 and 19.
   - The tower witness at level `N·D²`.
 - **Interactions.** 1.251, 1.339, 1.340, 1.343; CORNERS-KEY-FACTS K17.
+
+### 1.348 Conductor 99: `√−3 ∈ K[3]` and the 5-isogeny; `Ш[5]` reduced to two Selmer groups (17 Dec 2026, lane `lane/bsd99-4`)
+
+- **Status.**
+  - Lean: `tau-track/TauTrack/Corners/BSD99/{SqrtNegThree, FiveIsogeny99}.lean`, with `private` removed from two
+    declarations of `Heegner/MainTheoremCM.lean` (checked line by line).
+  - Review: clean rebuild under an 8 GB cap, together with that file and its importers; all 350 theorems print only
+    the standard axioms.
+  - Script: `scripts/numerics/bsd99_five_isogeny_check.py` passes, with exact assertions.
+  - Report: `docs/CORNERS-BSD99-4.md`. Strong BSD for `E₉₉` is **not** proved.
+- **Statement.**
+  1. **The ring class field at 3** (`K = ℚ(√−2)`).
+     - `K(√−3) ≤ K[3]`, by Bauer's theorem (`fieldSqrtNegThree_le_ringClassFieldOf_three`).
+     - `−3` is not a square in `K[f]` for `3 ∤ f` (`sq_ne_neg_three_of_mem_ringClassFieldOf`).
+  2. **The 5-isogeny over ℚ** (`isogeny99`, `degree_isogeny99 = 5`). It goes `E₉₉ → E′ = 11a1 ⊗ χ₋₃`, written
+     directly from Vélu's formulas. Its kernel is `ℤ/5 ⊗ χ₋₃`, which has no rational point.
+  3. **`Ш[5]` by the isogeny.** `E₉₉(ℚ) = 0`, so `#Sel₅(E₉₉) = #Ш(E₉₉)[5] ≤ #Sel^φ·#Sel^φ̂`.
+     `Ш(E₉₉)[5] = 0` follows once that product is 1.
+  4. **The sharpest conditional** (`strongBSD_E99_of_heegnerPoints_of_selmer`). `StrongBSD E₉₉` follows from:
+     - Heegner systems at `p ∉ {2, 5}`;
+     - `#Sel^φ(E₉₉)·#Sel^φ̂(E′) ≤ 1`, named, after Cassels 1965 and Schaefer–Stoll 2004. It does not mention `Ш`.
+- **Open.**
+  - **The two Selmer groups.**
+    - `Sel^φ̂` lies in the `χ₋₃`-part of the classes of `ℚ(√−3)` that are 5th powers away from `{3, 5, 11}`.
+    - `Sel^φ` would give an unramified cyclic quintic extension of `ℚ(√−3)`, which class number 1 excludes.
+    - Missing: twisted Kummer theory for TauCeti's isogeny Selmer groups, the `S`-units, and local conditions for
+      twisted kernels. This is T013's material.
+  - **The Heegner system.**
+    - The base point at conductor 3, which needs CM values at discriminant `−72` (class number 2).
+    - `[K[3f] : K[f]] = 2` when 3 splits; the corpus has the degree formula only for inert primes.
+    - The conductor-`3f` Frobenius and conjugation relations.
+- **Interactions.** 1.338, 1.341, 1.344; T013.
