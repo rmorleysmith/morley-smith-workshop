@@ -1,6 +1,6 @@
 # When a class number prevents central vanishing
 
-17 December 2026 · STRUCTURES 1.353–1.354 · Review branch `codex/t022-review`
+17 December 2026 · STRUCTURES 1.353–1.354 · First review on `codex/t022-review`
 
 **Result.** Let D be a negative prime discriminant and let p be inert in the corresponding
 quadratic field. For each of the four forms of 17a1, 73a1, 89b1 and 113a1, taking p to be
@@ -118,15 +118,15 @@ the comparison has right-hand quotient (ψ_c w_c h(D) / u)². The instances requ
 single-vertex support, and at 67 and 109 a nonzero coordinate. The other five
 vectors are nonzero on every vertex.
 
-The open arithmetic task is to prove rank zero, finiteness and the displayed equality
-independently. In particular, the analytic square by itself supplies no count of Ш.
+The [family descent](PRIME-TWIST-FAMILIES.md) now proves rank zero and Ш[2] trivial
+for the four odd prime-discriminant families. Rank zero remains a separate task at other D. In particular, the analytic square by itself supplies no count of Ш.
 For the existential Siegel–metaplectic conjecture the tower witness must also be constructed.
 See [the statement](../tau-track/TauTrack/GrossZagier/SiegelMetaplecticBSD.lean).
 
 ## 5. Review of T022
 
 **Disposition.** The reviewed source at `13a038fb` passes the independent checks on
-the workshop base `023c5fed`. It is integrated on the review branch. No change to main is implied.
+the workshop base `023c5fed`. T022 was subsequently merged into main by PR 34 at `dcb95bf9`.
 
 * `ClassList` includes a row-zero identity for every positive norm, a norm-one
   separation condition and lattice and ideal data. It supplies neither the optimal
@@ -158,7 +158,8 @@ The [audit script](../scripts/check-inert-twists.lean) checks all constants in b
 namespaces. From `tau-track/`, under the same cap, build the five modules individually
 in the order ClassObstruction, Parity, RungFour, TateSquare, Corners, plus
 `TauTrack.Corners.Embeddings.LevelsEichler`, `LevelsTrace` and `LevelsGrossExtra`.
-Then run `lake env lean ../scripts/check-inert-twists.lean`.
+For the extended audit, also build [the seven follow-up modules](PRIME-TWIST-FAMILIES.md#verification-and-attribution)
+before running `lake env lean ../scripts/check-inert-twists.lean`.
 
 Classical links include Gauss's genus theory, Eichler's optimal embedding formula (1955),
 Gross, *Heights and the special values of L-series* (1987), and the Eisenstein

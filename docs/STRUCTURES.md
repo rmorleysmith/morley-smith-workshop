@@ -11398,7 +11398,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
 ### 1.353 Eichler's optimal embeddings, Gross's Proposition 6.4 and the Brandt trace (17 Dec 2026, T022)
 
-- **Status.** Lean on review branch `codex/t022-review`. Gemini's T022 at `13a038fb` was rebuilt on
+- **Status.** Lean on main via PR 34. Gemini's T022 at `13a038fb` was rebuilt on
   `023c5fed`. All 21 modules passed, all 479 public theorems and all 1,323 constants have only standard
   axiom dependencies, and the exact E1/E2 calibration passed at 651 pairs over 13 levels.
 - **Statement.** For a supplied odd-prime class list, optimal embeddings of negative discriminant d
@@ -11433,3 +11433,32 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical links.** Gauss's genus theory, Eichler's embedding count, Gross's central-value formula
   and the Eisenstein congruence of 1.318 and 1.334.
 - **Interactions.** 1.339, 1.343, 1.347, 1.349, 1.351–1.353. See also RANK-BEYOND-THREE §5.2.
+
+### 1.355 Torsion and the full Eisenstein congruence (17 Dec 2026)
+
+- **Status.** [Lean, branch] `codex/torsion-families`. [Derivation](PRIME-TWIST-FAMILIES.md#1-what-torsion-measures).
+- **Statement.** At 11, 17, 19, 73, 89 and 113, the following have the same greatest modulus,
+  the base curve's rational torsion order. The weighted vector is constant, all degree-zero
+  integral pairings vanish, and aₘ(E) = σₚ(m) modulo that modulus for every positive m.
+- **Proof.** The integral row identity and a primitive pair of coordinates transfer any constant
+  congruence to all coefficients. The defect at 2, or at 3 for 113, bounds the modulus from above.
+  The lower congruence is checked on each vector.
+- **Lean.** `Corners/InertTwists/Precision`, especially `degree_zero_iff`, `row_transfer`,
+  `precision_of_row` and `precision{p}`.
+- **Classical links.** Mazur (1977), Gross (1987). **Interactions.** 1.318, 1.334, 1.354.
+
+### 1.356 Weak BSD simultaneously in four prime-twist families (17 Dec 2026)
+
+- **Status.** [Lean, branch] `codex/torsion-families`. [Proof and scope](PRIME-TWIST-FAMILIES.md).
+- **Statement.** Let p be the level of 17a1, 73a1, 89b1 or 113a1. For q prime, q ≡ 3 modulo 4
+  and (p/q) = −1, the twist by −q satisfies weak BSD, rank zero and Ш[2] = 0.
+  Infinitely many q work simultaneously, including all primes congruent to 159 modulo 49922948.
+  Strong BSD is equivalent to `#Ш · ∏c / #tors² = t_D² / 4`. The equality forces finiteness
+  since Nat.card is zero on infinite types. The equality itself remains to be proved.
+- **Arithmetic.** Rank zero and Ш[2] = 0 for both twisted Neumann–Setzer models whenever
+  p = (4k+1)² + 64 is prime and q satisfies those conditions. The two Kummer indices have product
+  4 · 2ʳ. Bounds 2 by 2 suffice here, and 4 by 1 at u = −15, u² + 64 = 17².
+- **Lean.** `Corners/InertTwists/`, especially `index_pair`, `sharp_descent`, `prime_twist_pair`,
+  `ns_twist_clean`, `prime_twist{p}`, `rK_scale` and `simultaneous_prime_twists`.
+- **Classical links.** Genus theory, Gross (1987), isogeny descent (Silverman X.4, X.6),
+  quadratic reciprocity and Dirichlet's theorem. **Interactions.** 1.334, 1.347, 1.352–1.355.

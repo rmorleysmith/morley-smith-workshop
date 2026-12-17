@@ -7,7 +7,7 @@ This file is the fixed reference for the corners programme. For each fact it giv
 - the classical result it reaches.
 
 The argument is in `docs/CORNERS-PROGRAMME.md` and the survey of earlier material is in `docs/CORNERS-MAP.md`. The
-entries are STRUCTURES 1.324–1.354, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
+entries are STRUCTURES 1.324–1.356, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
 
 **Status tags**
 
@@ -116,7 +116,8 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - `ψ_E` is congruent to a constant vector modulo exactly `#E(ℚ)_tors`.
 - `#E(ℚ)_tors` divides `num((p − 1)/12)`.
 - Status: `[script]` 13 curves and 87 classes (1.327; first seen in 1.318); `[Lean]` at 11, 17, 19, 73, 89 and 113
-  (`torsion_precision{p}`, 1.334).
+  (`torsion_precision{p}`, 1.334). `[Lean, branch]` The same modulus is exact on all degree-zero
+  pairings and all positive-index Hecke coefficients (1.355).
 - Classical: Mazur (1977), the Eisenstein ideal.
 
 **K11. The two points at infinity carry the torsion.**
@@ -216,18 +217,26 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - For inert negative fundamental D, write U for the full number of quadratic units. If
   `wᵢ ψᵢ ≡ c (mod m)` for all i, then `U t_D ≡ 4 c h(D) (mod 4m)`. A unit residue c
   forces `m ∣ h(D)` whenever the amplitude vanishes.
-- Status on the review branch: `[Lean, branch]` 1.353–1.354. At 17, 73, 89 and 113 the modulus
+- Status on the review branch: `[Lean, branch]` 1.354. At 17, 73, 89 and 113 the modulus
   is even, so every inert prime discriminant has analytic order zero by genus theory.
   See [the proof and scope](INERT-TWISTS.md), including the arithmetic obligations in K17.
+
+**K21. The same inertness condition gives the two rank statements.**
+- At 17a1, 73a1, 89b1 and 113a1, twist by −q for q prime, q ≡ 3 modulo 4 and (p/q) = −1.
+  The odd class number gives nonvanishing, and the local quartics give rank zero and Ш[2] trivial.
+- The isogeny and its dual have composite [2]. Their rational image indices multiply to 4 · 2ʳ.
+  At the inert prime the Rankin–Selberg ideal counts satisfy r_K(p²m) = r_K(m).
+- Status on this branch is `[Lean, branch]` 1.356. Infinitely many prime twists satisfy weak BSD
+  at all four levels simultaneously. [Derivation and remaining equality](PRIME-TWIST-FAMILIES.md).
 
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |
 |---|---|---|---|
 | 1 | the configurations at `p` | equilibrium plus modes, one mode per curve (K7, K8) | `[Lean]` row 0 of the equilibrium; the rest is `[script]`, with the Lean lane running |
-| 2 | a mode | the central value: amplitude at a corner, squared, equals `L(E, 1)·L(E^D, 1)/c_D` (K15) | `[Lean]` at the `SmallD` levels and `[Lean, branch]` by T022 at ten levels for inert fundamental D |
+| 2 | a mode | the central value: amplitude at a corner, squared, equals `L(E, 1)·L(E^D, 1)/c_D` (K15) | `[Lean]` at the `SmallD` levels and `[Lean]` by T022 at ten levels for inert fundamental D |
 | 3 | the central value | Tate's BSD at rank 0: `L(E^D, 1)/Ω = #Ш·∏c_v/#tors²` | `[Lean]` at the strong-BSD instances (1.297, 1.326); in general, the conjecture |
-| 4 | `#tors` | the precision of the mode against the equilibrium, and the difference of the two cusps (K10, K11) | `[script]`; `[classical]` |
+| 4 | `#tors` | the precision of the mode against the equilibrium, and the difference of the two cusps (K10, K11) | `[Lean, branch]` for the six modes (1.355), `[classical]` for the cusps |
 | 5 | parity | the mirror at `p` decides whether the central value is forced to vanish; odd modes vanish at the corners (K13) | `[script]`; `[classical]` |
 | 6 | rank `> 0` | at split corners, the Heegner point replaces the squared amplitude by a height (Gross–Zagier), with the rank rule of 1.325 | `[Lean]` with Gross–Zagier as a named hypothesis |
 
@@ -252,7 +261,7 @@ In the tower of levels `(2, 3, N)`:
 ## Open, in order of value for BSD
 
 1. **Construct the class list at arbitrary odd prime level.** Finite tables at 13 levels (1.334).
-   `[Lean, branch]` T022 proves the trace formula for
+   `[Lean]` T022 proves the trace formula for
    every positive m on any supplied class list (1.353).
 2. **Strong BSD for a corner twist,** with `#Ш` read off `ψ_E(corner)²`. At conductor 99 the quotient
    `L/Ω = m₁₁(−3)²/4` and `Ш[2] = 0` are proved (1.338). What remains is `Ш[p] = 0` at odd `p`, through a level-99

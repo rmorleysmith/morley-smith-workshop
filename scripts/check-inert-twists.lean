@@ -25,9 +25,16 @@ import TauTrack.Corners.InertTwists.Parity
 import TauTrack.Corners.InertTwists.RungFour
 import TauTrack.Corners.InertTwists.TateSquare
 import TauTrack.Corners.InertTwists.Corners
+import TauTrack.Corners.InertTwists.MixedQuartic
+import TauTrack.Corners.InertTwists.SharpDescent
+import TauTrack.Corners.InertTwists.TwistDescent
+import TauTrack.Corners.InertTwists.TwistModels
+import TauTrack.Corners.InertTwists.PrimeTwistBSD
+import TauTrack.Corners.InertTwists.Precision
+import TauTrack.Corners.InertTwists.Simultaneous
 
 /-!
-# Axiom audit for the T022 review and its first applications
+# Axiom audit for the T022 review and the inert twist families
 
 Run under the workshop memory cap with `lake env lean ../scripts/check-inert-twists.lean`
 from tau-track after building the imported modules. Walk the .olean constants to include
@@ -56,4 +63,4 @@ private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Com
 
 run_cmd do
   checkNamespace `TauTrack.Corners.Embeddings 21 479
-  checkNamespace `TauTrack.Corners.InertTwists 5 53
+  checkNamespace `TauTrack.Corners.InertTwists 12 87
