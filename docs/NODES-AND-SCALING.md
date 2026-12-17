@@ -82,23 +82,21 @@ For each odd prime ℓ the remaining input to the Kolyvagin upper bound is
 
 The [twisted point construction](HEEGNER-TWISTS.md) and
 [Frobenius theorem](FROBENIUS-TWISTS.md) supply the field, points, norm law,
-reduction after doubling and common bottom trace. The sign −1 conjugation
-law and the divisibility bound on that trace remain open.
+reduction after doubling and common bottom trace. The [conjugation theorem](CONJUGATION-TWISTS.md)
+gives sign −1 in these families. Trace divisibility remains open.
 
 The field and exceptional set may vary with ℓ. The exceptional set may
 include auxiliary primes from a construction. `GlobalInput.of_mul` allows
 a multiplier prime to ℓ. The theorem `trace_bound` gives a sufficient
 condition for the third item. An integral additive coordinate φ on W(K)
 with φ(y) dividing the nonzero A/2 would work at every prime for that y.
-No such coordinate or point system is assumed to exist unconditionally.
+The system is constructed. The required coordinate remains to be found.
 
 Given those inputs at all odd primes, Ш is finite and #Ш divides B².
 Strong BSD then requires reverse divisibilities only at primes dividing B.
 
-The [point construction](HEEGNER-TWISTS.md) now uses the prime-level
-parametrisation at conductor qf. It proves the field inclusion, the point
-descent, the trace law at every depth and the formula for the base trace.
-The reduction congruence, conjugation and the base trace bound remain.
+The [integral trace test](CONJUGATION-TWISTS.md#3-the-arithmetic-test-on-bottom-traces)
+allows several auxiliary fields and arbitrary powers of two.
 
 ## 4. Ramanujan's τ and all six torsion moduli
 

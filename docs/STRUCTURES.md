@@ -11604,3 +11604,49 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `primeDatum` constructors, `FamilyData.matches_iff_selmer` and
   `LocalFamily.tower_matching`. **Classical links.** Gross, Böcherer, Tate.
   **Interactions.** 1.360, 1.366, GrossZagier/SiegelMetaplecticBSD.
+
+### 1.369 Reflection on CM classes and the sign on twisted points (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Three signs](CONJUGATION-TWISTS.md#2-three-signs-and-a-trace).
+- **Statement.** Conjugation inverts the CM class at every positive conductor.
+  For the inert families, conjugation and the opposite level prime both negate
+  √(−q). The Fricke sign −1 survives twisting and tracing. S4 holds on the
+  undoubled points, with a projected Artin translate and torsion correction.
+- **Lean.** `conj_jPic_inv`, `jPic_real_iff`, `artin_star_cls'_neg`,
+  `PrimeSource.conj_of_root`. **Classical links.** Complex multiplication,
+  Artin reciprocity, Fricke. **Interactions.** 1.363–1.366.
+
+### 1.370 Complete systems over one auxiliary field (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Conjugation and tower](CONJUGATION-TWISTS.md).
+- **Statement.** The doubled systems satisfy S1–S5 with sign −1, uniformly in
+  descent prime and depth. For any positive M a single auxiliary field works
+  for all eligible prime models at levels dividing M. In particular the four
+  twists from the common progression share a field and embedding.
+- **Lean.** `ReadySource.doubled`, `PrimeModel.exists_complete_tower`,
+  `exists_common_tower`, `four_complete`. **Classical links.** Dirichlet,
+  Heegner, Kolyvagin. **Interactions.** 1.365–1.366, 1.369.
+
+### 1.371 Integer combinations of the trace coordinates (17 Dec 2026)
+
+- **Status.** [Lean, branch, conditional] [Integral test](CONJUGATION-TWISTS.md#3-the-arithmetic-test-on-bottom-traces).
+- **Statement.** Every nonzero b in the subgroup of integral trace coordinates
+  yields finiteness of Ш and #Ш dividing b². Membership of 2ᵏ(A/2) for some k
+  gives all odd upper bounds. Only reverse divisibilities at primes dividing
+  A/2 then remain for strong BSD. Membership is open.
+- **Lean.** `LocalFamily.sha_dvd_coordinate`, `LocalFamily.finite_of_basePoint`,
+  `LocalFamily.matching_of_relation`. **Classical links.** Mordell–Weil,
+  Kolyvagin. **Interactions.** 1.360, 1.368, 1.370.
+
+### 1.372 Quaternary sums in every genus (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Criterion and level eleven](CONJUGATION-TWISTS.md#4-a-criterion-in-all-genera).
+- **Statement.** For finite rational combinations of positive even quaternary
+  lattices, a nonzero Fourier coefficient in genus r implies nonvanishing in
+  every genus ≥ r. Genus-one cancellation, an admissible nonzero fundamental
+  principal coefficient and Böcherer's identity suffice for the rank-zero
+  tower of a nonzero form. Verified for the existing lift at 11. The twisted
+  forms at Nq² still require these inputs.
+- **Lean.** `QuaternarySum.all_higher`, `QuaternarySum.Arithmetic.tower`,
+  `yoshidaCusp11_all_higher`, `matching_of_arithmetic`. **Classical links.**
+  Siegel, Yoshida, Gross, Böcherer. **Interactions.** 1.251, 1.368, 1.371.

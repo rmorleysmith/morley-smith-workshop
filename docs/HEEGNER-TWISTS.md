@@ -138,7 +138,7 @@ auxiliary field must be fixed throughout the comparison.
 | S1 | `system` constructs the point over the required ring class field for every finite set. |
 | S2 | `lifted_trace` uses the prescribed group-ring generator and normalisation. |
 | S3ₖ | [Proved with $k=2$](FROBENIUS-TWISTS.md#1-a-uniform-reduction-theorem) outside a fixed finite set. This works for every odd descent prime. |
-| S4 | Open. Obtain the sign $-1$ conjugation relation up to a Galois translate and torsion. |
+| S4 | [Proved for the four inert twist families](CONJUGATION-TWISTS.md#2-three-signs-and-a-trace). Conjugation acts by sign $-1$ up to the projected Artin translate and torsion. |
 | S5 | `trace_empty` descends to the same $y_K$ for every $p$ and exceptional set. |
 
 `ReadySource.Compatibility` contains exactly S3ₖ and S4, including their
@@ -146,6 +146,10 @@ witnesses. `ReadySource.globalInput` also requires a finite exceptional set,
 $q$ unramified in $K$, and $y_K\notin p^{v_p(|A/2|)+1}W(K)$ for the Gross
 amplitude $A$. The [existing descent](../tau-track/TauTrack/Corners/InertTwists/GlobalInput.lean) then applies.
 The reverse Selmer divisibilities at primes dividing $A/2$ remain separate.
+[CompleteTower](../tau-track/TauTrack/Corners/InertTwists/CompleteTower.lean)
+now supplies both compatibility fields in the inert families. The
+[trace test](CONJUGATION-TWISTS.md#3-the-arithmetic-test-on-bottom-traces)
+allows integer combinations across auxiliary fields.
 
 [FrobeniusTower](../tau-track/TauTrack/Corners/InertTwists/FrobeniusTower.lean)
 now supplies the S3ₖ component for all four models. The sign on the twisting

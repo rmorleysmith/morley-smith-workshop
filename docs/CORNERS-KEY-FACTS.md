@@ -264,7 +264,7 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 **K27. The conductor sign cancels the root sign under Frobenius.**
 - At every depth, each conjugate reduces after doubling to Frobenius of the
   corresponding lower conjugate after doubling. The same multiplier works
-  at every odd descent prime. Conjugation and bottom trace divisibility remain open.
+  at every odd descent prime. K30 supplies conjugation. Trace divisibility remains open.
 - Status on this branch is `[Lean, branch]` 1.366. [Conductor square](FROBENIUS-TWISTS.md).
 
 **K28. The sign survives in the gaps of the point-count matrix.**
@@ -278,6 +278,25 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   the rank-zero tower witness at the twisted level. For any datum the
   matching condition is equivalent to the exact odd Selmer orders.
 - Status on this branch is `[Lean, branch]` 1.368. [Realization and matching](FROBENIUS-TWISTS.md#3-the-siegelmetaplectic-bsd-conjecture).
+
+**K30. Two root signs cancel, preserving the Fricke sign.**
+- The singular modulus of class a is real exactly when a² = 1. Conjugation
+  and the Artin translate of the opposite level prime both negate √(−q).
+  All five point relations hold for the doubled system. One auxiliary field
+  works across the four levels for the common progression.
+- Status on this branch is `[Lean, branch]` 1.369–1.370. [Reflection and signs](CONJUGATION-TWISTS.md).
+
+**K31. Coordinates of traces from different fields can be combined.**
+- For every nonzero integer b in the subgroup they generate, Ш is finite
+  and #Ш divides b². An infinite-order trace suffices for finiteness.
+  Nonvanishing of a coordinate is still required.
+- Status on this branch is `[Lean, branch, conditional]` 1.371. [Integral test](CONJUGATION-TWISTS.md#3-the-arithmetic-test-on-bottom-traces).
+
+**K32. A nonzero quaternary coefficient forces survival in all higher genera.**
+- Fourier uniqueness and the Siegel boundary limit work for any finite
+  rational combination of positive even quaternary lattices. The level-eleven
+  Yoshida sum survives in all genera from two upwards.
+- Status on this branch is `[Lean, branch]` 1.372. [Arithmetic criterion](CONJUGATION-TWISTS.md#4-a-criterion-in-all-genera).
 
 ## The chain from the configurations to BSD, link by link
 

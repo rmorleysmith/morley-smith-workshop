@@ -131,7 +131,7 @@ and $B=|A/2|$, an odd integer. There are three concrete consequences.
 3. [LocalFamily.tower_matching](../tau-track/TauTrack/Corners/InertTwists/TowerMatching.lean)
    makes the remaining descent inputs explicit. For each odd $p$ take
    a source as in §1, unramified at $q$, a finite exceptional set as
-   above, and an embedding of $K$. Supply S4 and
+   above, and an embedding of $K$. Use [S4 for the inert families](CONJUGATION-TWISTS.md) and supply
    $y_K\notin p^{m+1}W(K)$ for the [bottom trace](HEEGNER-TWISTS.md#2-why-the-order-of-operations-matters).
    The choices may vary with $p$. Then Ш is finite, its order divides
    $B^2$, and matching any supplied datum is equivalent to the **reverse**
@@ -139,11 +139,11 @@ and $B=|A/2|$, an odd integer. There are three concrete consequences.
    If $B=1$ this last list is empty. The inputs for every odd $p$ still
    matter in that case.
 
-The next point calculation is S4. It asks for one conjugation acting
-at every depth by $y_s\mapsto-\sigma'_s y_s+t_s$ with $t_s$ torsion.
-One needs to track both the change of root and the Artin translate of
-the CM class. S3₂ concerns reduction at fresh inert primes, so it does
-not determine this global sign.
+[SignedConj](../tau-track/TauTrack/Corners/InertTwists/SignedConj.lean)
+proves S4 by comparing conjugation and the opposite level prime on the
+twisting root. Both negate it. See [the trace test and the quaternary
+criterion](CONJUGATION-TWISTS.md#3-the-arithmetic-test-on-bottom-traces)
+for the remaining arithmetic and automorphic inputs.
 
 ## 4. What the pencil remembers
 
