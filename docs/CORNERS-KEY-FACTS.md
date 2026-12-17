@@ -1,4 +1,4 @@
-# The corners: key facts and links (16 Dec 2026)
+# The corners: key facts and links (17 Dec 2026)
 
 This file is the fixed reference for the corners programme. For each fact it gives:
 - the statement;
@@ -7,14 +7,14 @@ This file is the fixed reference for the corners programme. For each fact it giv
 - the classical result it reaches.
 
 The argument is in `docs/CORNERS-PROGRAMME.md` and the survey of earlier material is in `docs/CORNERS-MAP.md`. The
-entries are STRUCTURES 1.324–1.334, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
+entries are STRUCTURES 1.324–1.354, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
 
 **Status tags**
 
 | Tag | Meaning |
 |---|---|
 | `[Lean]` | A theorem on this branch, printing only the standard axioms. |
-| `[Lean, lane]` | On a lane branch, awaiting review and merge. |
+| `[Lean, lane]` or `[Lean, branch]` | On a lane branch, awaiting review and merge. |
 | `[script]` | Exact and asserted. |
 | `[classical]` | A published theorem, recalled with its source. |
 | `[reading]` | An interpretation. |
@@ -166,27 +166,32 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 **K16. Both sides are volumes.**
 - The lattice side is a Tamagawa number (Siegel; Weil).
 - The BSD side is a Tamagawa number (Bloch 1980; Bloch–Kato 1990).
-- The conjecture of 1.251 (`SiegelMetaplecticTateEquivalenceConjecture`) is equivalent to BSD as formalised, so the
-  content lies in the instances.
+- The conjecture of 1.251 requires a datum for every curve. Given a datum, matching it is equivalent to
+  BSD together with finiteness of `Ш` (`matchesTateBSD_iff_birchSwinnertonDyer_and_finite_sha`).
 - Status: `[Lean]` `GrossZagier/SiegelMetaplecticBSD`; `[reading]` the bridge is Waldspurger's theorem.
 
-**K17. `Ш` is a squared amplitude, and corners carry their symmetry into it.**
-- Through Gross's formula, `#Ш(E^D)·∏c/#tors²` is, for inert `D`, a fixed multiple of `t_D²/√|D|·Ω(E^D)^{−1}`.
-- At 11, `D = −3` and `D = −67` both land on the hexagonal class. The amplitudes are `−2` and `−6`, and the orders of
+**K17. The rank-zero BSD prediction for `Ш` involves a squared amplitude.**
+- For inert `D` with `t_D ≠ 0`, Gross's formula and rank-zero BSD predict that
+  `#Ш(E^D)·∏c/#tors²` is a fixed multiple of `t_D²/√|D|·Ω(E^D)^{−1}`.
+- At 11, `D = −3` and `D = −67` both land on the hexagonal class. The amplitudes are `−2` and `−6`, and the predicted orders of
   `Ш` are `1` and `9 = w_c²` (1.335).
 - Status: `[Lean]` both Gross formulas; `[Lean]` for `E₉₉ = 11a3 ⊗ χ₋₃`, `L/Ω = m₁₁(−3)²/4 = 1` with no hypotheses
   (1.338); `[Lean]` `L(f₁₁ ⊗ χ₋₆₇, 1) = 9·Ω` and, at 11, `4|u|·L(f ⊗ χ_D, 1) = Ω(E^D)·m(D)²` for every `D` (1.340);
-  `[script]` `#Ш·∏c/#tors² = κ_E t_D² λ(D)` at 3503 pairs over eight families (1.340).
-  `[Lean]` at 11a1, for every odd inert `D`: `BSD(E^D)` holds exactly when `#Ш·∏c/#tors² = m₁₁(D)²/4`, and the
-  conjecture's datum matches Tate's exactly then; at a hexagonal corner the quotient is `(3h(D)/u)²` (1.343).
+  `[script]` `#Ш_an·∏c/#tors² = κ_E t_D² λ(D)` at the 2949 nonvanishing pairs in the 3503-row table (1.340).
+  `[Lean]` at 11a1 for odd inert `D` with `m₁₁(D) ≠ 0`, BSD with finite `Ш` is equivalent to rank zero,
+  finite `Ш` and `#Ш·∏c/#tors² = m₁₁(D)²/4`. Given a datum, it matches Tate's exactly then.
+  Also, at a hexagonal corner the quotient is `(3h(D)/u)²` (1.343).
   At 17 and 19 the same equivalence holds, with `8π²⟨f, f⟩ = ΩΩ⁻` proved; at `17a1 ⊗ χ₋₆₄₃` the value is
   `81 = (w_c·h)²` (1.347). `[Lean]` The same equivalence at 67, 73, 89, 109 and 113, with Petersson identities
   proved by certified lattice index and 49 unconditional instances (1.352).
+  `[Lean, branch]` The seven comparisons at 17–113 now use T022 for Gross’s Proposition 6.4, including
+  the case `D = 4m` with `m` odd at 17 and 19. See [the precise hypotheses](INERT-TWISTS.md#4-the-precise-remaining-bsd-statement).
 
 **K18. The rank ladder.**
-- `ord L(f ⊗ χ_D, 1) = π_D + 2·[t_D = 0]`. The parity bit `π_D` records where the CM points of discriminant `D` live:
+- The rule `ord L(f ⊗ χ_D, 1) = π_D + 2·[t_D = 0]` uses the relevant Gross or Gross–Zagier input and,
+  when the amplitude vanishes, a nonvanishing certificate for the next permitted derivative. The parity bit `π_D` records where the CM points of discriminant `D` live:
   in the configurations at `N` when `N` is inert (Eichler's count `2h(D)`, `π_D = 0`), or on `X₀(N)` as Heegner points
-  when `N` splits (count `0`, `π_D = 1`). The amplitude is a lattice sum (inert) or a Heegner point (split).
+  when `N` splits (quaternion embedding count `0`, `π_D = 1`). The amplitude is a lattice sum (inert) or a Heegner point (split).
 - Status: `[Lean]` the rule and rungs 0–2 (1.337); the parity bit as `e(D) = 0` at nine levels, and
   `rank (37b1 ⊗ χ₋₁₃₉)(ℚ) = 3` unconditionally (1.342); rung 1 at `11a1 ⊗ χ₋₁₉`, `χ₋₄₃` with no hypotheses, and the
   three `−139` Heegner points on one line, their trace zero with no hypothesis, so `ord = 3` rests on Gross–Zagier
@@ -207,12 +212,20 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   vertex figure. `[Lean]` 1.345, 1.350: at 43–113 the equilibrium is the meet of every newform's hyperplane, and every
   orbit's theta series is a proved newform.
 
+**K20. The class number constrains the amplitude.**
+- For inert negative fundamental D, write U for the full number of quadratic units. If
+  `wᵢ ψᵢ ≡ c (mod m)` for all i, then `U t_D ≡ 4 c h(D) (mod 4m)`. A unit residue c
+  forces `m ∣ h(D)` whenever the amplitude vanishes.
+- Status on the review branch: `[Lean, branch]` 1.353–1.354. At 17, 73, 89 and 113 the modulus
+  is even, so every inert prime discriminant has analytic order zero by genus theory.
+  See [the proof and scope](INERT-TWISTS.md), including the arithmetic obligations in K17.
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |
 |---|---|---|---|
 | 1 | the configurations at `p` | equilibrium plus modes, one mode per curve (K7, K8) | `[Lean]` row 0 of the equilibrium; the rest is `[script]`, with the Lean lane running |
-| 2 | a mode | the central value: amplitude at a corner, squared, equals `L(E, 1)·L(E^D, 1)/c_D` (K15) | `[Lean]` at the `SmallD` levels |
+| 2 | a mode | the central value: amplitude at a corner, squared, equals `L(E, 1)·L(E^D, 1)/c_D` (K15) | `[Lean]` at the `SmallD` levels and `[Lean, branch]` by T022 at ten levels for inert fundamental D |
 | 3 | the central value | Tate's BSD at rank 0: `L(E^D, 1)/Ω = #Ш·∏c_v/#tors²` | `[Lean]` at the strong-BSD instances (1.297, 1.326); in general, the conjecture |
 | 4 | `#tors` | the precision of the mode against the equilibrium, and the difference of the two cusps (K10, K11) | `[script]`; `[classical]` |
 | 5 | parity | the mirror at `p` decides whether the central value is forced to vanish; odd modes vanish at the corners (K13) | `[script]`; `[classical]` |
@@ -238,8 +251,9 @@ In the tower of levels `(2, 3, N)`:
 
 ## Open, in order of value for BSD
 
-1. **The trace formula in general.** Done at 13 levels (1.334). The general case needs Eichler's optimal-embedding
-   theorem: Gemini task T022, with the identity checked at 651 pairs (1.335).
+1. **Construct the class list at arbitrary odd prime level.** Finite tables at 13 levels (1.334).
+   `[Lean, branch]` T022 proves the trace formula for
+   every positive m on any supplied class list (1.353).
 2. **Strong BSD for a corner twist,** with `#Ш` read off `ψ_E(corner)²`. At conductor 99 the quotient
    `L/Ω = m₁₁(−3)²/4` and `Ш[2] = 0` are proved (1.338). What remains is `Ш[p] = 0` at odd `p`, through a level-99
    Heegner system. `lane/amplitude-sha` covers the family.

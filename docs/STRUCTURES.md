@@ -11395,3 +11395,41 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `8 | D` at 17 and 19, which needs a scaled model.
   - Even `D` other than `−4`, and corners outside the listed `D`. Both wait on Prop. 6.4 for composite `|D|` (T022).
 - **Interactions.** 1.340, 1.343, 1.347; CORNERS-KEY-FACTS K17.
+
+### 1.353 Eichler's optimal embeddings, Gross's Proposition 6.4 and the Brandt trace (17 Dec 2026, T022)
+
+- **Status.** Lean on review branch `codex/t022-review`. Gemini's T022 at `13a038fb` was rebuilt on
+  `023c5fed`. All 21 modules passed, all 479 public theorems and all 1,323 constants have only standard
+  axiom dependencies, and the exact E1/E2 calibration passed at 651 pairs over 13 levels.
+- **Statement.** For a supplied odd-prime class list, optimal embeddings of negative discriminant d
+  have total orbit count (1 − (d/p)) h(d) when p² ∤ d. When p² ∣ d the count is zero.
+  For fundamental D the optimal embeddings equal the ternary representation counts. At inert D the
+  Gross point gives the trace identity of Gross (1987), Proposition 6.4, coefficient by coefficient.
+  The Brandt trace equals the shape count at every positive m.
+- **Scope.** The 13 concrete lists give Proposition 6.4. The Hecke and eigenline inputs for the
+  central-value formula are supplied at ten levels, and the base central value is nonzero at eight.
+- **Lean.** `Corners/Embeddings/`, in particular `eichler_E1`, `eichler_E2`,
+  `classList_natCard_optEmb_eq_ncard_ternSet`, `grossProp64_of_classList` and
+  `trace_brandtMatrix_eq_shapeSide`.
+- **Classical links.** Eichler (1955), Gross (1987), Propositions 6.4 and 11.2.
+- **Interactions.** 1.315, 1.334, 1.342, 1.351, 1.352. [Review and scope](INERT-TWISTS.md#5-review-of-t022).
+
+### 1.354 Class numbers obstruct central vanishing in inert twist families (17 Dec 2026)
+
+- **Status.** Lean on review branch `codex/t022-review`. [Proof and scope](INERT-TWISTS.md).
+- **Statement.** For negative fundamental D inert at p, let U be the quadratic unit count.
+  Counting one orientation gives U eᵢ = 4 wᵢ nᵢ with Σ nᵢ = h(D). Hence wᵢ ψᵢ ≡ c mod m for all i
+  implies U t_D ≡ 4c h(D) mod 4m. For c coprime to m, vanishing forces m ∣ h(D).
+  The moduli are 5, 4, 3, 2, 2 and 2 at 11, 17, 19, 73, 89 and 113 respectively.
+  Genus theory gives analytic rank zero for every negative inert prime discriminant at 17, 73, 89 and 113.
+- **Applications.** Geometric parity for every negative fundamental D on any class list. At
+  17a1 twisted by −30199 the class number is 80, the rank is at least four and the analytic order
+  is at least two. The squared-amplitude BSD equivalences at seven levels lose their Gross premise
+  and the single-vertex comparisons use the actual class number. Rank zero, finiteness of Ш and
+  its exact order remain arithmetic obligations.
+- **Lean.** `Corners/InertTwists/`, especially `amplitude_congruence`,
+  `dvd_classNumber_of_zero_amplitude`, `ord_twist17_of_primeDiscriminant`, `parityBit_of_classList`,
+  `classNumber_m30199`, `rung4_unconditional`, `tateSquare17_prime` and `comparison_of_support`.
+- **Classical links.** Gauss's genus theory, Eichler's embedding count, Gross's central-value formula
+  and the Eisenstein congruence of 1.318 and 1.334.
+- **Interactions.** 1.339, 1.343, 1.347, 1.349, 1.351–1.353. See also RANK-BEYOND-THREE §5.2.
