@@ -10715,3 +10715,41 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Interactions.** 1.315, 1.322, 1.323, 1.325, 1.332, 1.333, 1.334; CORNERS-KEY-FACTS K15 and K17.
 - **Links to classical results.** Eichler (1955); Gross (1987) §1 and Prop. 6.4; Waldspurger (1981); Cassels (`#Ш`
   is a square when finite).
+
+### 1.336 Convex hulls in the corners picture: unit polygons, Gross points in the mirror-invariant simplex, Mordell–Weil cells, Heegner coordinates (17 Dec 2026, probe `probe/convex-hulls`)
+
+- **Status.** `[script]`, with exact assertions; the decay rates and the Voronoi types are `[computed]`.
+  - Six scripts in `scripts/numerics/convex_hulls/`. Their outputs are committed as `.out` files, and a rerun under a
+    4 GB cap reproduced every output and both figures byte for byte.
+  - Report: `docs/CONVEX-HULLS.md`; `docs/RANK-LADDER.md` §5 rewritten from it.
+- **Statement.**
+  1. **Units.** At every class of the 13 levels, the units of `O_i` have exactly the Gram matrix of a segment, a
+     square or a regular hexagon (`w_i = 1, 2, 3`).
+     - At `p = 2` the 24 Hurwitz units span the 24-cell: f-vector `(24, 96, 96, 24)`, with regular octahedral facets.
+     - At `p = 3` the 12 units are two regular hexagons in orthogonal planes, spanning the 6,6-duopyramid: f-vector
+       `(12, 48, 72, 36)`.
+  2. **Gross points** (13 levels, fundamental `|D| ≤ 30000`, about 4500 `D` per level, counted by Gross's ternary
+     lattices and calibrated against `optimal_embeddings.py`).
+     - Eichler's identity `Σ_i m_i(D) = 2h(D)` holds at 57,807 pairs.
+     - `e(D)` is fixed by the mirror `σ` at every `D` computed, so it moves in the mirror-invariant simplex. The number
+       of `σ`-orbits is `1 +` the dimension of the newforms with `a_p = +1`.
+     - Odd modes give `t_D = 0` at every `D`. At 11 of the 13 levels the hull of the normalised `e(D)` is the whole
+       mirror-invariant simplex, whose vertices are the `D` with all CM points on one orbit (the corners `−3` and
+       `−4`, then small class numbers). At 89 and 197 some orbits are never reached, and the hulls have 15 and 34
+       vertices.
+     - `[computed]` The mean-square distance to the equilibrium decays like `|D|^{−1/4}`, the Lindelöf rate through
+       Gross's formula.
+  3. **Mordell–Weil cells.**
+     - The eight rank-two twists of 1.322 have hexagonal Voronoi cells, and the four rank-three twists of 1.323 have
+       truncated octahedra. These are the generic types (`[computed]`).
+     - The listed generators of `11a1 ⊗ χ₋₁₀₀₇` had index 3. `docs/RANK-THREE.md` is corrected (`Reg = 4.828662`),
+       and `#Ш_an = 1` stands.
+  4. **Heegner coordinates of 37a1.** `y_D = n_D·P` with `n_D = −u_D·c(|D|)` at 150 discriminants, where `c` are
+     the coefficients of the weight-3/2 form of 37a1 in Kohnen's plus space (Gross–Kohnen–Zagier). Collinearity is
+     automatic in rank one; the content is the coordinates.
+  5. **Newton polygons.** At good primes, the Newton polygon has one slope exactly when `j(E) mod ℓ` is a
+     configuration at level `ℓ`. At its own level a curve has multiplicative reduction, and it meets the
+     configurations through `ψ_E` (Jacquet–Langlands).
+- **Links to classical results.** Coxeter (the 24-cell); Duke (1988), Iwaniec (1987) and Michel (2004)
+  (equidistribution); Gross–Kohnen–Zagier (1987); Voronoi and Fedorov (parallelohedra); Deuring. The *convexity bound*
+  for `L`-functions comes from Phragmén–Lindelöf, not from a convex hull.
