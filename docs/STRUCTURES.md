@@ -11053,3 +11053,39 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     constant). At 37b only the inclusion `2πiΛ_f ⊆ Λ_W` is proved.
   - The split side, which needs the Gross–Zagier height formula; the corpus's versions are qualitative.
 - **Interactions.** 1.251, 1.293, 1.338, 1.339, 1.340, 1.341; CORNERS-KEY-FACTS K17.
+
+### 1.344 Strong BSD at conductor 99 reduced to a Heegner system and `Ш[5]`; local conditions at every odd prime (17 Dec 2026, lane `lane/bsd99-3`)
+
+- **Status.**
+  - Lean: `tau-track/TauTrack/Corners/BSD99/{NodeLang, CuspLang, UnramifiedNode99, LocalEleven99, LocalThree99,
+    Assembly99}.lean`.
+  - Review: clean rebuild under an 8 GB cap, together with the changed `Heegner/Level11HeegnerSystem.lean` and its
+    importers; all 256 theorems print only the standard axioms.
+  - Report: `docs/CORNERS-BSD99-3.md`. Strong BSD for `E₉₉` is **not** proved.
+- **Statement.**
+  1. **Norm-zero points on singular cubics over finite fields.** At a node, split or nonsplit, and at a cusp, a
+     norm-zero point on the smooth part is `πc − c` (`NodeLang`, `CuspLang`). Frobenius acts as `u ↦ u^{±q}` on the
+     node parameter, and by Artin–Schreier on the cusp parameter.
+  2. **Unramified places with `v(Δ_min) ≤ 1`.** Here `E₀ = E` over every unramified extension, so the local
+     condition holds for every `p` (`descentClassesVanishAt_of_le_one`). This covers 11, a nonsplit node, for every
+     `p`.
+  3. **Additive `I₀*`.** `E(F)/E₀(F)` is killed by 2, by TauCeti's `I₀*` coset criterion, so the local condition holds
+     for every odd `p` (`descentClassesVanishAt_of_isTateTerminal_IStar_zero`). This covers 3.
+  4. **Every place, every odd prime** (`descentClassesVanishAt_E99_of_odd`). So Kolyvagin applies to `E₉₉` over
+     `ℚ(√−2)` for every `p ∉ {2, 5}`, given a Heegner system (`kolyvagin_E99_of_heegnerPoints_of_ne_five`).
+  5. **The reduction** (`strongBSD_E99_of_heegnerPoints`). `StrongBSD E₉₉` follows from:
+     - a Heegner system at every `p ∉ {2, 5}`, with base point `k·y_K` for some `k ∣ 5`;
+     - `Ш(E₉₉)[5] = 0`.
+
+     Both are explicit hypotheses.
+  6. **Corpus change.** `private` is removed from 18 declarations of `Heegner/Level11HeegnerSystem.lean` (`yHeegner`,
+     `yAtLevel`, `trace_yAtLevel`, `frob_cong_yAtLevel`, `conj_yAtLevel`, …). Nothing else in the file changed; I
+     checked this line by line.
+- **Open.**
+  - **The base case of the Heegner system at conductor 3.** `Pic(O₃)` has order 2, so the corpus's `f ≥ 13` argument
+    has no analogue. Showing `±5·y_K` needs the CM values at discriminant `−72`.
+  - **`√−3 ∈ K[3]`.** Bauer's theorem is in the corpus but `private` (`MainTheoremCM.lean`,
+    `intermediateField_le_of_frobeniusPrimeSet_one_subset`). By PARI, the class polynomial of discriminant `−72` has
+    discriminant with squarefree part 6, so `K[3] = K(√−3)`.
+  - **`p = 5`.** The 5-isogeny descent with kernel `ℤ/5 ⊗ χ₋₃`.
+- **Interactions.** 1.293, 1.338, 1.341; T013.
