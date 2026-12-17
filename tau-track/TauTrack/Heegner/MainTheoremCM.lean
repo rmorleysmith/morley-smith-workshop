@@ -1771,7 +1771,7 @@ private lemma algEquiv_zpow_apply_eq {L : Type*} [Field L] [Algebra K L]
     rw [zpow_sub_one, AlgEquiv.mul_apply, hinv, ih]
 
 omit [IsTotallyComplex K] in
-private lemma numberField_of_finiteDimensional (K : Type) [Field K] [NumberField K]
+lemma numberField_of_finiteDimensional (K : Type) [Field K] [NumberField K]
     {E : Type*} [Field E] [CharZero E] [Algebra K E] [FiniteDimensional K E] : NumberField E := by
   have : FiniteDimensional ℚ E := FiniteDimensional.trans ℚ K E
   exact ⟨⟩
@@ -1807,7 +1807,7 @@ omit [IsTotallyComplex K] in
 /-- **Bauer's theorem (for Galois intermediate fields)**: if two finite Galois intermediate fields
 `E₁, E₂ ≤ SeparableClosure K` satisfy that every degree-1 prime outside a finite set `B` that
 splits completely in `E₁` also splits completely in `E₂`, then `E₂ ≤ E₁`. -/
-private theorem intermediateField_le_of_frobeniusPrimeSet_one_subset
+theorem intermediateField_le_of_frobeniusPrimeSet_one_subset
     (E₁ E₂ : IntermediateField K (SeparableClosure K))
     [FiniteDimensional K E₁] [Normal K E₁] [FiniteDimensional K E₂] [Normal K E₂]
     (B : Set (HeightOneSpectrum (𝓞 K))) (hB : B.Finite)
