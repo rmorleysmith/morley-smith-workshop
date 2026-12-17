@@ -239,9 +239,9 @@ theorem lintegral_Ioi_inv_sqrt_cube_sub {b s C : ℝ} (hsb : s < b) (hC : 0 < C)
   simp only [Set.indicator, Set.mem_Ioi]
   by_cases hx : b < x
   · have hx' : b - s < x - s := by linarith
-    simp only [hx, hx', if_true]
+    simp only [hx, hx', ite_true]
   · have hx' : ¬ b - s < x - s := fun h ↦ hx (by linarith)
-    simp only [hx, hx', if_false]
+    simp only [hx, hx', ite_false]
 
 /-- **The real period from below, by a constant piece and a shifted cube**: if
 `0 < Ψ₂Sq ≤ M` on `(r, b)` and `0 < Ψ₂Sq(x) ≤ C (x − s)³` for `x > b`, then

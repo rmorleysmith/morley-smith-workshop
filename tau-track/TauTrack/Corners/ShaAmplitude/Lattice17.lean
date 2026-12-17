@@ -170,11 +170,11 @@ theorem eq_of_int_mul {x Ωm : ℝ} {k : ℤ} (hx : (x : ℂ) = k * (Ωm : ℂ))
   have hx' : x = k * Ωm := by exact_mod_cast hx
   have hk0 : (0 : ℝ) < k := by
     by_contra h
-    push_neg at h
+    push Not at h
     nlinarith
   have hk2 : (k : ℝ) < 2 := by
     by_contra h
-    push_neg at h
+    push Not at h
     nlinarith
   have hk1 : k = 1 := by
     have : (0 : ℤ) < k := by exact_mod_cast hk0

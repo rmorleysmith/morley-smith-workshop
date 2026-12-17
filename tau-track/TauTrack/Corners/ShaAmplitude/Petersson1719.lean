@@ -129,12 +129,12 @@ theorem abs_c17_le (m : ℕ) : |c17 m| ≤ 1 * (m : ℝ) ^ 2 := by
     _ = _ := by ring
 
 /-- `aₘ(f₁₇ ⊗ χ₋₃)`, `m ≤ 20`. -/
-def w17 : List ℤ := [0, 1, 1, 0, -1, 2, 0, 4, -3, 0, 2, 0, 0, -2, 4, 0, -1, -1, 0, -4, -2]
+def coeffs17m3 : List ℤ := [0, 1, 1, 0, -1, 2, 0, 4, -3, 0, 2, 0, 0, -2, 4, 0, -1, -1, 0, -4, -2]
 
-theorem chi_an17 : ∀ m ≤ 20, eulerChi 3 m * an.getD m 0 = w17.getD m 0 := by
+theorem chi_an17 : ∀ m ≤ 20, eulerChi 3 m * an.getD m 0 = coeffs17m3.getD m 0 := by
   decide +kernel
 
-theorem c17_eq (m : ℕ) (hm : m ≤ 20) : c17 m = w17.getD m 0 := by
+theorem c17_eq (m : ℕ) (hm : m ≤ 20) : c17 m = coeffs17m3.getD m 0 := by
   have ha : E17Q.LFunction m = an.getD m 0 := by
     have h := (modularity17 m).trans (qExpansion_cusp17_coeff_eq m (by omega))
     exact_mod_cast h
@@ -166,7 +166,7 @@ theorem exp_neg_quarter_le : Real.exp (-(1 / 4)) ≤ 7789 / 10000 := by
 /-- **`L(f₁₇ ⊗ χ₋₃, 1) ≤ 1.958`.** -/
 theorem L_twist17_m3_le :
     ∃ ℓ : ℝ, ModularForm.L two_pos (twistChiD 17 isFundamentalDiscr_neg_three cusp17) 1 = ℓ ∧
-      ℓ ≤ 2 * ∑ m ∈ Finset.range (20 + 1), |((w17.getD m 0 : ℤ) : ℝ)| * (6066 / 10000) ^ m / m +
+      ℓ ≤ 2 * ∑ m ∈ Finset.range (20 + 1), |((coeffs17m3.getD m 0 : ℤ) : ℝ)| * (6066 / 10000) ^ m / m +
         4 * 2 * (7789 / 10000) ^ (20 + 1) / (1 - 7789 / 10000) := by
   obtain ⟨ℓ, hℓ, hle⟩ := L_one_le_of_series hasRootNumber_twist17_m3
     (one_mem_strictPeriods_Gamma1_map _) coeff_twist17_m3 abs_c17_le 20
@@ -180,7 +180,7 @@ theorem L_twist17_m3_le :
   have hu : x⁻¹ ≤ (2 : ℝ) := by
     rw [inv_le_comm₀ hx0 (by norm_num)]
     linarith
-  have hB := series_bound_le (c := c17) w17 20 c17_eq hx0 hq hr (by norm_num) hu
+  have hB := series_bound_le (c := c17) coeffs17m3 20 c17_eq hx0 hq hr (by norm_num) hu
   exact ⟨ℓ, hℓ, hle.trans hB⟩
 
 /-- `Ψ₂Sq` of the twist of `17a1` by `−1`: `4x³ + 3x² − 2x + 55`. -/
@@ -256,20 +256,20 @@ theorem hlt17 :
     norm_num
   have hs0 : 0 ≤ Real.sqrt ((-3 : ℤ).natAbs : ℝ) := Real.sqrt_nonneg _
   have hnum : (17321 / 10000 : ℝ) * (2 * ∑ m ∈ Finset.range (20 + 1),
-      |((w17.getD m 0 : ℤ) : ℝ)| * (6066 / 10000) ^ m / m +
+      |((coeffs17m3.getD m 0 : ℤ) : ℝ)| * (6066 / 10000) ^ m / m +
         4 * 2 * (7789 / 10000) ^ (20 + 1) / (1 - 7789 / 10000)) <
       2 * (8 / (8063 / 1000 : ℝ) + 4 / (32097 / 10000)) := by
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, w17]
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, coeffs17m3]
     norm_num
   have hB0 : (0 : ℝ) ≤ 2 * ∑ m ∈ Finset.range (20 + 1),
-      |((w17.getD m 0 : ℤ) : ℝ)| * (6066 / 10000) ^ m / m +
+      |((coeffs17m3.getD m 0 : ℤ) : ℝ)| * (6066 / 10000) ^ m / m +
         4 * 2 * (7789 / 10000) ^ (20 + 1) / (1 - 7789 / 10000) := by
     have : (0 : ℝ) ≤ ∑ m ∈ Finset.range (20 + 1),
-        |((w17.getD m 0 : ℤ) : ℝ)| * (6066 / 10000) ^ m / m :=
+        |((coeffs17m3.getD m 0 : ℤ) : ℝ)| * (6066 / 10000) ^ m / m :=
       Finset.sum_nonneg fun m _ ↦ by positivity
     have h2 : (0 : ℝ) ≤ 4 * 2 * (7789 / 10000) ^ (20 + 1) / (1 - 7789 / 10000) := by norm_num
     linarith
-  set B := 2 * ∑ m ∈ Finset.range (20 + 1), |((w17.getD m 0 : ℤ) : ℝ)| * (6066 / 10000) ^ m / m +
+  set B := 2 * ∑ m ∈ Finset.range (20 + 1), |((coeffs17m3.getD m 0 : ℤ) : ℝ)| * (6066 / 10000) ^ m / m +
     4 * 2 * (7789 / 10000) ^ (20 + 1) / (1 - 7789 / 10000)
   calc Real.sqrt ((-3 : ℤ).natAbs : ℝ) * ℓ ≤ Real.sqrt ((-3 : ℤ).natAbs : ℝ) * B :=
         mul_le_mul_of_nonneg_left hle hs0
@@ -339,13 +339,13 @@ theorem abs_c19_le (m : ℕ) : |c19 m| ≤ 1 * (m : ℝ) ^ 2 := by
     _ = _ := by ring
 
 /-- `aₘ(f₁₉ ⊗ χ₋₄)`, `m ≤ 30`. -/
-def w19 : List ℤ := [0, 1, 0, 2, 0, 3, 0, 1, 0, 1, 0, -3, 0, -4, 0, 6, 0, -3, 0, -1, 0, 2, 0, 0, 0,
+def coeffs19m4 : List ℤ := [0, 1, 0, 2, 0, 3, 0, 1, 0, 1, 0, -3, 0, -4, 0, 6, 0, -3, 0, -1, 0, 2, 0, 0, 0,
   4, 0, -4, 0, 6, 0]
 
-theorem chi_an19 : ∀ m ≤ 30, chi4Int m * an.getD m 0 = w19.getD m 0 := by
+theorem chi_an19 : ∀ m ≤ 30, chi4Int m * an.getD m 0 = coeffs19m4.getD m 0 := by
   decide +kernel
 
-theorem c19_eq (m : ℕ) (hm : m ≤ 30) : c19 m = w19.getD m 0 := by
+theorem c19_eq (m : ℕ) (hm : m ≤ 30) : c19 m = coeffs19m4.getD m 0 := by
   have ha : E19Q.LFunction m = an.getD m 0 := by
     have h := (modularity19 m).trans (qExpansion_cusp19_coeff_eq m (by omega))
     exact_mod_cast h
@@ -377,7 +377,7 @@ theorem exp_neg_seven_fortieths_le : Real.exp (-(7 / 40)) ≤ 8395 / 10000 := by
 /-- **`L(f₁₉ ⊗ χ₋₄, 1) ≤ 2.457`.** -/
 theorem L_twist19_m4_le :
     ∃ ℓ : ℝ, ModularForm.L two_pos (twistChiD 19 isFundamentalDiscr_neg_four cusp19) 1 = ℓ ∧
-      ℓ ≤ 2 * ∑ m ∈ Finset.range (30 + 1), |((w19.getD m 0 : ℤ) : ℝ)| * (7047 / 10000) ^ m / m +
+      ℓ ≤ 2 * ∑ m ∈ Finset.range (30 + 1), |((coeffs19m4.getD m 0 : ℤ) : ℝ)| * (7047 / 10000) ^ m / m +
         4 * (20 / 7) * (8395 / 10000) ^ (30 + 1) / (1 - 8395 / 10000) := by
   obtain ⟨ℓ, hℓ, hle⟩ := L_one_le_of_series hasRootNumber_twist19_m4
     (one_mem_strictPeriods_Gamma1_map _) coeff_twist19_m4 abs_c19_le 30
@@ -391,7 +391,7 @@ theorem L_twist19_m4_le :
   have hu : x⁻¹ ≤ (20 / 7 : ℝ) := by
     rw [inv_le_comm₀ hx0 (by norm_num)]
     linarith
-  have hB := series_bound_le (c := c19) w19 30 c19_eq hx0 hq hr (by norm_num) hu
+  have hB := series_bound_le (c := c19) coeffs19m4 30 c19_eq hx0 hq hr (by norm_num) hu
   exact ⟨ℓ, hℓ, hle.trans hB⟩
 
 /-- `Ψ₂Sq` of the twist of `19a1` by `−1`: `4x³ − 4x² − 36x + 59`. -/
@@ -471,10 +471,10 @@ theorem hlt19 :
     exact Real.sqrt_sq (by norm_num)
   rw [hs4]
   have hnum : (2 * ∑ m ∈ Finset.range (30 + 1),
-      |((w19.getD m 0 : ℤ) : ℝ)| * (7047 / 10000) ^ m / m +
+      |((coeffs19m4.getD m 0 : ℤ) : ℝ)| * (7047 / 10000) ^ m / m +
         4 * (20 / 7) * (8395 / 10000) ^ (30 + 1) / (1 - 8395 / 10000)) <
       (52 / 5) / (9644 / 1000 : ℝ) + 4 / (20872 / 10000) := by
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, w19]
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, coeffs19m4]
     norm_num
   linarith
 
