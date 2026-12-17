@@ -25,13 +25,11 @@ period relation `√|D| Ω(E^D) = |u_D| Ω⁻(E)` holds with `|u_D| = 2`:
 * Instance `D = −56`: `m₁₁(−56) = −4`, `#Ш · ∏ c_p / #tors² = 2` (PARI: `#Ш = 1`, `c₇ = 2`).
 
 With `four_mul_L_twist_eta11_odd` (odd `D`, `|u_D| = 1`) this is the direction
-`8 ∣ D ⇒ |u_D| = 2` of the rule `|u_D| = 2 ⟺ 8 ∣ D` at `11a1` (`a₂ = −2` even). The remaining case
-`D = 4m`, `m ≡ 3 (mod 4)`, where the model `E.quadraticTwistOf 0 (−m)` has `v₂(Δ) = 12` and
-`|u_D| = 1` means that no integral model with `u = 2` exists, is not proved here: it needs a
-criterion for minimality at `2` when `v₂(Δ) = 12` (Kraus's conditions, or Tate's algorithm at
-`2`), which neither TauCeti nor the corpus has. For even `D` the twist rule `LFunction_twist_odd`
-does not apply (the twist is additive at `2`), so the statements here are the value identity and
-the package, not the BSD equivalence of `EveryD11`.
+`8 ∣ D ⇒ |u_D| = 2` of the rule `|u_D| = 2 ⟺ 8 ∣ D` at `11a1`. The remaining case `D = 4m`,
+`m ≡ 3 (mod 4)`, where the twist model has `v₂(Δ) = 12` and is nevertheless minimal, and the rule
+itself, are in `TwoAdicIff11` (through TauCeti's Step 11 of Tate's algorithm). For even `D` the
+twist rule `LFunction_twist_odd` does not apply (the twist is additive at `2`), so the statements
+here are the value identity and the package, not the BSD equivalence of `EveryD11`.
 -/
 
 open Complex WeierstrassCurve TauCeti TauCeti.WorkedExamples TauCeti.Multiquadratic

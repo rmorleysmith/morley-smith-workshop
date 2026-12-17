@@ -21,7 +21,7 @@ Gross's amplitude is `m(D) = Σ_i ψ_i e_i(D)`. If the embeddings of `O_D` land 
 
   `s_D = m(D)/2 = ψ_c w_c h(D) / u`,
 
-and the Birch–Swinnertonn-Dyer quotient of the twist, `s_D² / |u_D|`, carries the weight of the
+and the Birch–Swinnerton-Dyer quotient of the twist, `s_D² / |u_D|`, carries the weight of the
 corner class squared:
 
   `#Ш · ∏ c_p / #tors² = (ψ_c w_c h(D) / u)² / |u_D|`.
