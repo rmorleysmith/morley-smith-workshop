@@ -179,6 +179,8 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   `[script]` `#Ш·∏c/#tors² = κ_E t_D² λ(D)` at 3503 pairs over eight families (1.340).
   `[Lean]` at 11a1, for every odd inert `D`: `BSD(E^D)` holds exactly when `#Ш·∏c/#tors² = m₁₁(D)²/4`, and the
   conjecture's datum matches Tate's exactly then; at a hexagonal corner the quotient is `(3h(D)/u)²` (1.343).
+  At 17 and 19 the same equivalence holds, with `8π²⟨f, f⟩ = ΩΩ⁻` proved; at `17a1 ⊗ χ₋₆₄₃` the value is
+  `81 = (w_c·h)²` (1.347).
 
 **K18. The rank ladder.**
 - `ord L(f ⊗ χ_D, 1) = π_D + 2·[t_D = 0]`. The parity bit `π_D` records where the CM points of discriminant `D` live:

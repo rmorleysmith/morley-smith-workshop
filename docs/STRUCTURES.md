@@ -11176,3 +11176,38 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `Ш[2], Ш[5], Ш[11]` for the twists.
   - Depth `n` at level 11, which has no `ModularBridge 11`.
 - **Interactions.** 1.325, 1.333, 1.337, 1.342; `docs/RANK-LADDER.md` §1; CORNERS-KEY-FACTS K18.
+
+### 1.347 The squared-amplitude BSD equivalence at 17 and 19; `81 = (w_c·h)²` at `17a1 ⊗ χ₋₆₄₃` (17 Dec 2026, lane `lane/amplitude-sha-3`)
+
+- **Status.**
+  - Lean: `tau-track/TauTrack/Corners/ShaAmplitude/{TwistEven11, Lattice17, Gross17m643, CentralBound, Petersson1719,
+    Package1719}.lean`.
+  - Review: clean rebuild under an 8 GB cap, and all 534 theorems print only the standard axioms.
+  - Report: `docs/CORNERS-SHA-AMPLITUDE-3.md`.
+  - Every statement is an equivalence ("BSD with `Ш` finite ⟺ rank 0, `Ш` finite and the quotient equals the value").
+    None proves BSD, rank 0 or the finiteness of `Ш`.
+- **Statement.**
+  1. **The Petersson norm by the curve's own periods**, `8π²⟨f, f⟩ = Ω·Ω⁻` at 17 and 19, with no hypothesis
+     (`petersson17`, `petersson19`).
+     - Twisted central values lie in `iℤΩ⁻` (Birch–Manin and the period bridge), so `√|D₀|·L = kΩ⁻` with `k ∈ ℤ`.
+     - Gross's formula at one discriminant gives `k ≥ 1`.
+     - A certified upper bound on `L` by its series and a certified lower bound on `Ω⁻` give `k < 2`.
+     - So the index between the form's period lattice and the curve's is 1 here: the Manin constant, as a theorem
+       at these two curves.
+  2. **The package at 17 and 19.** `birchSwinnertonDyer_twist{17,19}_iff` gives `BSD(E^D) ∧ Ш finite ⟺ rank 0 ∧ Ш finite
+     ∧ #Ш·∏c/#tors² = t_D²/4`, for every odd inert `D` with `t_D ≠ 0`, given `GrossProp64`. There are 14 unconditional
+     instances, all with value 1.
+  3. **The corner at 17** (`birchSwinnertonDyer_m643_iff`, no hypotheses). `BSD(17a1 ⊗ χ₋₆₄₃) ∧ Ш finite ⟺ rank 0 ∧ Ш
+     finite ∧ #Ш·∏c/#tors² = 81`. Here:
+     - `e(−643) = (18, 0)`: every embedding lands in the hexagonal class `w_c = 3`;
+     - `h(−643) = 3`, `u = 1`, and Eichler's relation `18/6 = 3` is checked, not assumed.
+
+     So `81 = (w_c·h)²`. The exact table of 1.340 gives `#Ш_an = 81`, `c₁₇ = c₆₄₃ = 2` and `#tors = 2`.
+  4. **Even `D` at 11** (`birchSwinnertonDyer_twist11_eight_iff`, `_four_iff`). The value is `m²/8` at `8 ∣ D` and
+     `m²/4` at `4 ∥ D`.
+- **Named hypothesis.** `GrossProp64` (Gross 1987, Prop. 6.4), in the general-`D` statements only. T022 removes it.
+- **Open.**
+  - 37b, where `Δ > 0` and `deg φ = 2`.
+  - Even `D` at 17 and 19.
+  - The tower witness at level `N·D²`.
+- **Interactions.** 1.251, 1.339, 1.340, 1.343; CORNERS-KEY-FACTS K17.
