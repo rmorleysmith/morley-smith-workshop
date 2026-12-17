@@ -124,9 +124,9 @@ Open cases with `hi ≥ 4` (`lo < hi`): 17a1 at `D = −133887, −145379, −17
 | 32a2 (`n`) | 29274 | 13711473216 | 4, 1.0000 | 46274, 46754, 57715 |
 
 Every rank-4 example except `37b1 ⊗ χ₋₃₆₈₈₃₅` and `67a1 ⊗ χ₋₅₆₆₃₃₁` (conductors `5.0·10¹²` and `2.1·10¹³`) has
-conductor below `3·10¹²`, and for each of these 21 curves `ellanalyticrank` returns 4 and `Ш_an = 1.0000`. `n = 29274` is the classical smallest congruent
-number of rank 4 (Wiman, 1945 `[reading]`); the exhaustive search recovers it, and also the smallest of ranks 2
-and 3 (`n = 34`, `1254`).
+conductor below `3·10¹²`, and for each of these 21 curves `ellanalyticrank` returns 4 and `Ш_an = 1.0000`.
+`n = 29274` is the classical smallest congruent number of rank 4 (Wiman, 1945 `[reading]`); the exhaustive search
+recovers it, and also the smallest of ranks 2 and 3 (`n = 34`, `1254`).
 
 *Rank 5 (`π = 1`).* Found by the targeted search (`|D| < 10⁸`, 150 candidates per block of `10⁶`); all
 certified `lo = hi = 5` `[script]`. No family has a rank-5 twist with `|D| ≤ 2·10⁵` (exhaustive). The values are
@@ -163,9 +163,9 @@ discriminants listed.
   (`L(E^D, 1) ≠ 0 ⇒ rank 0`). `certify_examples.py` asserts `t_D = 0` at every rank-4 twist of §2.
 - **The undetermined cases.** At 11a1, `ellrank` leaves 3118 inert `D ≤ 2·10⁵` with `(lo, hi) = (0, 2)`. Of these,
   2657 have `t_D ≠ 0`, so rank 0 (Kolyvagin) with `Ш[2] ≠ 0`; 461 have `t_D = 0`, so analytic rank `≥ 2`; their
-  rank is at most 2, and 0 or 2 if the parity conjecture holds `[script]`. At 17a1: 3985 and 404 (and three with `hi = 4`, all with `t_D = 0`); at 19a1:
-  2471 and 393; at 37b1: 3611 and 627; at 67a1: 2640 and 393 (and `−164856`, `(lo, hi) = (2, 4)`, `t_D = 0`); at
-  109a1: 2316 and 335.
+  rank is at most 2, and 0 or 2 if the parity conjecture holds `[script]`. At 17a1: 3985 and 404 (and three with
+  `hi = 4`, all with `t_D = 0`); at 19a1: 2471 and 393; at 37b1: 3611 and 627; at 67a1: 2640 and 393 (and
+  `−164856`, `(lo, hi) = (2, 4)`, `t_D = 0`); at 109a1: 2316 and 335.
 - **Split side.** For `π = 1` and rank `≥ 3`, the Heegner point `y_D` is torsion: if it were not, Kolyvagin's
   theorem would give `rank E(K) = 1`, while `rank E(K) = rank E(ℚ) + rank E^D(ℚ) ≥ 3`. Equivalently
   `L′(E^D, 1) = 0` by Gross–Zagier `[reading]`. `ellanalyticrank` returns 3 at the sixteen rank-3 curves checked
@@ -206,10 +206,11 @@ norm `m` with cyclic quotient. On them, `Gal(K[m]/K[1])` acts by `J ↦ Jφ(β) 
 `λ(m) = Σ_σ Σ_{e₁, e₂} e₁e₂ F(type of g₁^{e₁} g₂^{e₂} J_σ)` (Sweeting's `λ(m)`). Asserted on every fibre: the
 orbit is free, each generator has order `c + 1`, and the fibre sum is `a_{c₁}a_{c₂}F(x^σ)` (the Hecke relation;
 this is why `λ(m) mod 3` does not depend on the base ideals). Asserted for each of the four smallest single
-primes: `λ(c) ≡ 0 (mod 3)` (odd `ν(m)`, sign `+1`). `ρ̄_{E,3}` is surjective (asserted: the 3-division polynomial has Galois group `S₄`).
+primes: `λ(c) ≡ 0 (mod 3)` (odd `ν(m)`, sign `+1`). `ρ̄_{E,3}` is surjective (asserted: the 3-division
+polynomial has Galois group `S₄`).
 
-Results (`second_rung.py 11 3 12 …` and `second_rung.py 17 3 20 …`; 12 or 20 pairs taken in order of increasing
-`(c₁ + 1)(c₂ + 1)` among the eight smallest Kolyvagin primes):
+Results (`second_rung.py <p> 3 <n> …` with `n = 12` at levels 11, 67, 109 and `n = 20` at level 17; the pairs are
+taken in order of increasing `(c₁ + 1)(c₂ + 1)` among the eight smallest Kolyvagin primes):
 
 | curve, `D` | rank | `h(D)` | `t_D` | pairs `c₁c₂` with `λ ≢ 0 (mod 3)` |
 |---|---|---|---|---|
@@ -225,6 +226,22 @@ Results (`second_rung.py 11 3 12 …` and `second_rung.py 17 3 20 …`; 12 or 20
 | 17a1, −31243 | 2 | 16 | 0 | 4 of 20 |
 | 17a1, −30199 | **4** | 80 | 0 | **0 of 20** |
 | 17a1, −34840 | **4** | 32 | 0 | **0 of 20** |
+| 67a1, −35 | 2 | 2 | 0 | 5 of 12 |
+| 67a1, −104 | 2 | 6 | 0 | 4 of 12 |
+| 67a1, −131 | 2 | 5 | 0 | 5 of 12 |
+| 67a1, −167 | 2 | 11 | 0 | 5 of 12 |
+| 67a1, −185867 | **4** | 108 | 0 | **0 of 12** |
+| 109a1, −8 | 2 | 1 | 0 | 6 of 12 |
+| 109a1, −52 | 2 | 2 | 0 | 5 of 12 |
+| 109a1, −67 | 2 | 1 | 0 | 7 of 12 |
+| 109a1, −212 | 2 | 6 | 0 | 8 of 12 |
+| 109a1, −121903 | **4** | 158 | 0 | **0 of 12** |
+| 109a1, −143179 | **4** | 56 | 0 | **0 of 12** |
+
+In total: each of the 16 rank-2 twists has a pair with `λ ≢ 0 (mod 3)` (3 to 12 of the pairs tested), and the 5
+rank-4 twists have none in 76 pairs. The rank-2 twists `−28963` and `−31243` of 17a1 have `|D|` close to that of
+the rank-4 twists of 17a1 (`h(D) = 16` against 32 and 80), so the contrast is not an effect of the size of `D`.
+The levels 19 and 37 are not tested at `ℓ = 3`: there `ρ̄_{E,3}` is reducible (rational 3-torsion).
 
 Sweeting's Theorem D gives the rank-4 rows: depth `ν = max(r⁺, r⁻) = rank E^D = 4` (when `Ш` is finite), so
 `λ(c₁c₂) = 0` in `O/I_m` for every pair, and since `I_m ⊆ 3O` every `λ(c₁c₂)` is `≡ 0 (mod 3)`. At rank 2 it gives
@@ -237,9 +254,11 @@ rung as the rank-2 twists. At `11a1 ⊗ χ₋₅₆`, `λ(1) = 2 ≢ 0`: depth 0
 twists tested (§4), the mod-3 depth separates rank 2 (some pair non-zero) from rank 4 (every tested pair zero).
 
 Hypotheses and limits. `(unr)` (`3 ∤ 2N·disc K`) holds at every `D` of the table except `−159`; `(sclr)` holds
-(`ρ̄₃` surjective); condition `♦` was not checked. The vanishing at rank 4 is checked on 20 pairs per discriminant,
-not on all pairs. The non-vanishing of some `λ(m)` with four primes at rank 4 (the prediction `ν = 4`) is not
-computed: a fibre has `∏(cᵢ + 1)` points, about `2.7·10⁶` per CM point for the four smallest primes at `−34840`.
+(`ρ̄₃` surjective, asserted at levels 11, 17, 67, 109); condition `♦` was not checked. The vanishing at rank 4 is
+checked on 12 or 20 pairs per discriminant, not on all pairs. The rank-4 twists of 11a1 were not tested: with
+`h(D) = 200` to 500 and smallest Kolyvagin primes `53` to `227`, ten pairs need `3.5·10⁷` to `1.3·10⁸` CM points.
+The non-vanishing of some `λ(m)` with four primes at rank 4 (the prediction `ν = 4`) is not computed: a fibre has
+`∏(cᵢ + 1)` points, about `2.7·10⁶` per CM point for the four smallest primes at `−34840`.
 
 **The augmentation filtration** (Bertolini–Darmon, Invent. Math. 126 (1996), Conj. 4.1 `[reading]`).
 `θ = Σ F(x^σ)σ` is tested in the powers `I^k` of the augmentation ideal of `ℤ_(q)[Pic(O_D)_q]` for odd `q | h(D)`
@@ -279,8 +298,8 @@ twists each), and the script asserts why: the Eisenstein congruence makes every 
    | 32a2 (`n`) | 0.141 | 0.00062 | 0.0055 | 0 |
 
    The step `0 → 2` costs a factor of 7 to 16 in frequency, the step `2 → 4` a factor of 400 to 2800 (and more at
-   11a1), and `3 → 5` does not occur below `2·10⁵`. The rungs are equally spaced in rank (two at a time) but not in frequency:
-   each further rung is rarer than the last by a larger factor at a given height. The smallest `|D|` of each rank
+   11a1), and `3 → 5` does not occur below `2·10⁵`. The rungs are equally spaced in rank (two at a time) but not
+   in frequency: each further rung is rarer than the last by a larger factor at a given height. The smallest `|D|` of each rank
    show no multiplicative law either: at 11a1 they are 47, 824, 203567 and (found) 25351367 for ranks 2 to 5; for
    `E_n` the smallest `n` of ranks 1 to 5 are 5 (classical), 34, 1254, 29274 (§2) and 48272239 (Watkins et al.).
 4. **Rank and `Ш`** `[computed]`. `Ш_an = 1` (after saturation at primes `≤ 200`) at all 53 curves tested: the
@@ -423,9 +442,9 @@ conventions. Floats are never asserted.
 
 Runs reported here: `twist_rank_search.py` to `2·10⁵` for the seven families, and from `2·10⁵` to 309263
 (11a1) and 368835 (37b1); `twist_rank_targeted.py` as in §2; `amplitude_statistics.py <p> 2000000` for the six
-levels, with the rank tables; `second_rung.py 11 3 …` and `second_rung.py 17 3 20 …` on the discriminants of
-§3.2(d); `odd_part_projection.py` at the six levels as in §3.2; `certify_examples.py` on the examples of §2 (with
-`LMAX = 3·10¹²`).
+levels, with the rank tables; `second_rung.py 11 3 12 …`, `17 3 20 …`, `67 3 12 …`, `109 3 12 …` on the
+discriminants of §3.2(d); `odd_part_projection.py` at the six levels as in §3.2; `certify_examples.py` on the
+examples of §2 (with `LMAX = 3·10¹²`).
 
 ## 7. Proposed replacement for RANK-LADDER §2 ("Depth")
 
@@ -441,12 +460,13 @@ three need correcting. Proposed text (for the owner's decision; RANK-LADDER is n
 >   Math. 2 (2014), Theorem 1.2, which proves the conjecture for `p ≥ 5` under hypotheses; Sweeting 2022 removes
 >   several of them).
 > - *Definite side* (`N` inert). Sweeting (arXiv 2012.11771, Theorem D, under its hypotheses): the least number of
->   Kolyvagin primes `m` with `λ(m) ≠ 0` — `λ(m)` the derivative of Gross's amplitude over the CM points of conductor `m` — equals
->   `max(r⁺, r⁻)`, and only even `ν(m)` occur for a form of sign `+1`. `λ(1)` is the first amplitude.
+>   Kolyvagin primes `m` with `λ(m) ≠ 0` — `λ(m)` the derivative of Gross's amplitude over the CM points of
+>   conductor `m` — equals `max(r⁺, r⁻)`, and only even `ν(m)` occur for a form of sign `+1`. `λ(1)` is the first
+>   amplitude.
 > - For the families (`rank E(ℚ) = 0`): depth `= rank E^D` on the inert side and `rank E^D − 1` on the split side.
 >   Each rung of 2 in the rank is **two** Kolyvagin primes deeper. The rungs are at depth 0, 2, 4, … on both sides.
->   At 11a1 and 17a1 (`ℓ = 3`), every rank-2 twist tested has some `λ(c₁c₂) ≢ 0 (mod 3)`, and the rank-4 twists
->   have `λ(c₁c₂) ≡ 0 (mod 3)` on all pairs tested (RANK-BEYOND-THREE §3.2(d)).
+>   At 11a1, 17a1, 67a1 and 109a1 (`ℓ = 3`), every rank-2 twist tested (16) has some `λ(c₁c₂) ≢ 0 (mod 3)`, and
+>   the rank-4 twists tested (5) have `λ(c₁c₂) ≡ 0 (mod 3)` on all pairs tested (RANK-BEYOND-THREE §3.2(d)).
 > - Bertolini–Darmon (Ann. of Math. 162 (2005)) and Howard (J. reine angew. Math. 597 (2006)) use *admissible*
 >   primes (level raising), not Kolyvagin primes. Each admissible prime switches the quaternion algebra between
 >   definite and indefinite and changes the total Selmer rank by `±1`. Their reciprocity laws link the two sides
