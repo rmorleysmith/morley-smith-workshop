@@ -298,6 +298,19 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   Yoshida sum survives in all genera from two upwards.
 - Status on this branch is `[Lean, branch]` 1.372. [Arithmetic criterion](CONJUGATION-TWISTS.md#4-a-criterion-in-all-genera).
 
+**K33. The normalized trace heights generate the square of the coordinate subgroup.**
+- If the coordinates generate dℤ, the heights divided by their respective
+  regulators generate d²ℤ. For the four families the central ratio is
+  (A/2)². Strong BSD implies each bottom point is divisible by A/2 over
+  its own field. In the opposite direction, generating the central ratio
+  up to a power of four suffices for the upper bound.
+- Status on this branch is `[Lean, branch]` 1.373–1.374. [Comparison and remaining tests](HEIGHT-TWISTS.md).
+
+**K34. The η² character of the sign-changing shear reads the trace modulo 12.**
+- Among lower unipotent shears the degree pencils determine the parameter.
+  The forward and reverse phases coincide precisely for traces divisible by six.
+- Status on this branch is `[Lean, branch]` 1.375. [The selected shear](HEIGHT-TWISTS.md#4-what-a-change-of-coordinates-remembers).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

@@ -11650,3 +11650,39 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Lean.** `QuaternarySum.all_higher`, `QuaternarySum.Arithmetic.tower`,
   `yoshidaCusp11_all_higher`, `matching_of_arithmetic`. **Classical links.**
   Siegel, Yoshida, Gross, Böcherer. **Interactions.** 1.251, 1.368, 1.371.
+
+### 1.373 Trace coordinates and the normalized height subgroup (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Rank and regulator](HEIGHT-TWISTS.md#1-a-square-for-every-trace).
+- **Statement.** An infinite-order bottom trace forces rank one over K.
+  For every complete source unramified at q the height divided by the
+  regulator is the square of a generating integral coordinate, including
+  zero for torsion. If the coordinates generate dℤ the ratios generate d²ℤ.
+  Odd division of the coordinates is equivalent to division of the point.
+- **Lean.** `ReadySource.height_index`, `LocalFamily.height_lattice`,
+  `LocalFamily.odd_division`. **Classical links.** Néron–Tate, Mordell–Weil,
+  Kolyvagin. **Interactions.** 1.370, 1.371.
+
+### 1.374 Gross comparison and the finite list of trace witnesses (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Two squares](HEIGHT-TWISTS.md#2-comparing-the-two-squares).
+- **Statement.** For B = A/2 the central ratio C is B². Strong BSD implies
+  every trace is B times a point over its auxiliary field. Generating 4ᵏC
+  by normalized heights suffices for all odd upper bounds. Given a first
+  positive height ratio b², this last condition for some k is equivalent
+  to finding witnesses at the odd primes where vₚ(b) exceeds vₚ(B).
+  Nonvanishing, the witnesses and the reverse Selmer bounds remain open.
+- **Lean.** `grossCentral17` and companions, `ReadySource.division_of_strong`,
+  `GrossCentral.compare_lattices`, `GrossCentral.test_from_height`.
+  **Classical links.** Gross, Tate, Kolyvagin. **Interactions.** 1.371–1.373.
+
+### 1.375 The η² character of the twist shear (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Trace residues](HEIGHT-TWISTS.md#4-what-a-change-of-coordinates-remembers).
+- **Statement.** For negative twist sign the unique matching lower
+  unipotent shear is STᵃS⁻¹ for the original Frobenius trace a.
+  The weight-one η² multiplier reads a modulo twelve. Reversing the
+  twist preserves the phase exactly when six divides a.
+- **Lean.** `twist_degree_shear_iff`, `etaSq_slash_pencilShear_eq_iff`,
+  `twist_shear_phases_eq_iff`. **Classical links.** Dedekind, Weil.
+  **Interactions.** 1.31, 1.368.

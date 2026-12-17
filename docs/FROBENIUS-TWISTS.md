@@ -180,6 +180,10 @@ $e=\chi_D(r)$.
 This separates the information retained by the spectrum from the sign
 needed on points. The pencil calculation alone supplies no genus-two lift.
 
+[The η² calculation](HEIGHT-TWISTS.md#4-what-a-change-of-coordinates-remembers)
+recovers the original trace modulo 12 from the unique lower unipotent
+shear when the twist sign is negative.
+
 ## Verification and sources
 
 After the [Heegner modules](HEEGNER-TWISTS.md#verification-and-sources),

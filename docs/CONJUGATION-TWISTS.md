@@ -157,6 +157,11 @@ $p^{2m}\mid\#\mathrm{Sel}_{p^{2m+1}}(W)$ for $p\mid B$ and $m=v_p(B)$.
 For $B=1$ the relation alone implies strong BSD. Establishing the relation
 for the constructed traces is open.
 
+[Trace heights and the Gross amplitude](HEIGHT-TWISTS.md) identifies
+the height subgroup with the square of this coordinate subgroup. One
+positive normalized height reduces the relation to witnesses at just
+the odd primes of excess valuation.
+
 ## 4. A criterion in all genera
 
 The [all-genera lattice results](../tau-track/TauTrack/GrossZagier/AllGeneraUnification.lean)
