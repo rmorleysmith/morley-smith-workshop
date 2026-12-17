@@ -133,6 +133,10 @@ The character here is the one of ℚ(i). Inertness in ℚ(√−q) is a separate
 condition. The identification compares finite Galois modules. It supplies
 neither a geometric specialization map nor a comparison of Selmer conditions.
 
+For the reverse divisibility see [the singleton criterion](DERIVATIVE-LOWER.md).
+It uses two rational Selmer classes obtained by descending fixed
+multiples of Kolyvagin classes.
+
 ## Verification and sources
 
 After the earlier [family builds](PRIME-TWIST-FAMILIES.md#verification-and-attribution),

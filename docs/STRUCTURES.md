@@ -11799,3 +11799,39 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `TernaryShell.quarterPart_leading`.
   **Classical links.** Kolyvagin, cyclic character projections.
   **Interactions.** 1.381, 1.382.
+
+### 1.386 Detecting primitivity on the derivative point (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Point test](DERIVATIVE-LOWER.md#1-the-three-tests).
+- **Statement.** In the doubled tower at depth m+1 and any finite
+  index, the class has order p^(m+1) exactly when its derivative point
+  is indivisible by p in the corresponding ring class field.
+- **Lean.** `derivative_zero_iff`, `derivative_primitive_iff`, `ring_primitive_iff`.
+  **Classical links.** Kummer theory, Kolyvagin derivatives.
+  **Interactions.** 1.382, 1.383.
+
+### 1.387 A second singleton by reciprocity (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Conditional lower bound](DERIVATIVE-LOWER.md#2-where-the-square-comes-from).
+- **Statement.** At depth m+1 take a nonzero bottom class and a full
+  order singleton whose localization at its own prime dies under p.
+  A second prime supplies a second class. After descent one localization
+  detects factors p^m in both the kernel and the image. In the four
+  families the earlier upper bound gives exact primary order p^(2m).
+- **Lean.** `fixed_selmer_lift`, `lower_of_singletons`, `strict_primitive_lower`,
+  `SingletonInput.exact_primary`.
+  **Classical links.** Chebotarev, Tate local duality, Kolyvagin.
+  **Interactions.** 1.383, 1.386.
+
+### 1.388 The singleton criterion for the Gross square (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Sufficient criterion](DERIVATIVE-LOWER.md#3-returning-to-the-gross-square).
+- **Statement.** With B = A/2, the inputs of 1.387 at every prime
+  of B give the lower divisibility at |B| and force |B| to divide
+  the exponent of Ш. Ordinary trace witnesses at the remaining odd
+  primes of one nonzero trace coordinate then suffice for strong BSD.
+  Existence of the inputs remains open.
+- **Lean.** `FirstDerivatives.lower`, `TraceResult.strong_of_singletons`,
+  `FirstDerivatives.exponent_eq`.
+  **Classical links.** Gross, Kolyvagin.
+  **Interactions.** 1.382, 1.384, 1.387.

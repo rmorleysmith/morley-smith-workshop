@@ -184,6 +184,10 @@ The inclusion $4C\in J$ is still open. The next trace problem is to remove
 excess **odd** valuations by varying the auxiliary field. Even with that
 upper bound one needs the reverse Selmer divisibilities at primes of $B$.
 
+[One derivative and two localizations](DERIVATIVE-LOWER.md) now give
+a sufficient criterion for the lower divisibility. The primitive
+derivative and its local condition remain to be supplied.
+
 ## Verification and attribution
 
 After the [height modules](HEIGHT-TWISTS.md#verification), build one

@@ -1,0 +1,178 @@
+import TauTrack.Corners.Embeddings.AmplitudeRule
+import TauTrack.Corners.Embeddings.BimoduleNorm
+import TauTrack.Corners.Embeddings.BimoduleSplit
+import TauTrack.Corners.Embeddings.EichlerTheorem
+import TauTrack.Corners.Embeddings.EichlerTransitivity
+import TauTrack.Corners.Embeddings.GeneralTrace
+import TauTrack.Corners.Embeddings.GrossLink
+import TauTrack.Corners.Embeddings.GrossProp64General
+import TauTrack.Corners.Embeddings.GrossProp64Trace
+import TauTrack.Corners.Embeddings.HasseMinkowski
+import TauTrack.Corners.Embeddings.LevelsEichler
+import TauTrack.Corners.Embeddings.LevelsGrossExtra
+import TauTrack.Corners.Embeddings.LevelsGrossLarge
+import TauTrack.Corners.Embeddings.LevelsGrossMed
+import TauTrack.Corners.Embeddings.LevelsGrossSmall
+import TauTrack.Corners.Embeddings.LevelsTrace
+import TauTrack.Corners.Embeddings.LocalGluing
+import TauTrack.Corners.Embeddings.MatrixLift
+import TauTrack.Corners.Embeddings.PicAction
+import TauTrack.Corners.Embeddings.RamifiedPrime
+import TauTrack.Corners.Embeddings.Saturation
+
+import TauTrack.Corners.InertTwists.ClassObstruction
+import TauTrack.Corners.InertTwists.Parity
+import TauTrack.Corners.InertTwists.RungFour
+import TauTrack.Corners.InertTwists.TateSquare
+import TauTrack.Corners.InertTwists.Corners
+import TauTrack.Corners.InertTwists.MixedQuartic
+import TauTrack.Corners.InertTwists.SharpDescent
+import TauTrack.Corners.InertTwists.TwistDescent
+import TauTrack.Corners.InertTwists.TwistModels
+import TauTrack.Corners.InertTwists.PrimeTwistBSD
+import TauTrack.Corners.InertTwists.Precision
+import TauTrack.Corners.InertTwists.Simultaneous
+import TauTrack.Corners.InertTwists.OddImage
+import TauTrack.Corners.InertTwists.GraphBridge
+import TauTrack.Corners.InertTwists.TwistTorsion
+import TauTrack.Corners.InertTwists.TwistTamagawa
+import TauTrack.Corners.InertTwists.PrimaryTest
+import TauTrack.Corners.InertTwists.OddSelmer
+import TauTrack.Corners.InertTwists.HalfAmplitude
+import TauTrack.Corners.InertTwists.FamilyFactors
+import TauTrack.Corners.InertTwists.OddBSD
+import TauTrack.Corners.InertTwists.DeepBounds
+import TauTrack.Corners.InertTwists.TwistLocal
+import TauTrack.Corners.InertTwists.NodeIndex
+import TauTrack.Corners.InertTwists.NodeDescent
+import TauTrack.Corners.InertTwists.SemistableTwist
+import TauTrack.Corners.InertTwists.GlobalInput
+import TauTrack.Corners.InertTwists.Auxiliary
+import TauTrack.Corners.InertTwists.TauScaling
+import TauTrack.Corners.InertTwists.CommonScale
+import TauTrack.Corners.InertTwists.GenusRoot
+import TauTrack.Corners.InertTwists.TwistFrobenius
+import TauTrack.Corners.InertTwists.RelativeTrace
+import TauTrack.Corners.InertTwists.TwistMap
+import TauTrack.Corners.InertTwists.CMChart
+import TauTrack.Corners.InertTwists.HeegnerNorm
+import TauTrack.Corners.InertTwists.TwistedPoint
+import TauTrack.Corners.InertTwists.PrimeModels
+import TauTrack.Corners.InertTwists.TwistedSystem
+import TauTrack.Corners.InertTwists.TwistedOrbit
+import TauTrack.Corners.InertTwists.TwistedDescent
+import TauTrack.Corners.InertTwists.ConductorSquare
+import TauTrack.Corners.InertTwists.RootFrobenius
+import TauTrack.Corners.InertTwists.TwistCoords
+import TauTrack.Corners.InertTwists.FrobeniusPair
+import TauTrack.Corners.InertTwists.InertStep
+import TauTrack.Corners.InertTwists.InertValue
+import TauTrack.Corners.InertTwists.ChartFrobenius
+import TauTrack.Corners.InertTwists.FrickeTwo
+import TauTrack.Corners.InertTwists.AffineFrobenius
+import TauTrack.Corners.InertTwists.TraceFrobenius
+import TauTrack.Corners.InertTwists.SignedFrobenius
+import TauTrack.Corners.InertTwists.FrobeniusTower
+import TauTrack.Corners.InertTwists.MetaplecticTwists
+import TauTrack.Corners.InertTwists.PencilTwists
+import TauTrack.Corners.InertTwists.PencilSpectrum
+import TauTrack.Corners.InertTwists.FamilyDatum
+import TauTrack.Corners.InertTwists.TowerMatching
+import TauTrack.Corners.InertTwists.PencilSign
+import TauTrack.Corners.InertTwists.RealJ
+import TauTrack.Corners.InertTwists.LevelProduct
+import TauTrack.Corners.InertTwists.ChartConj
+import TauTrack.Corners.InertTwists.ArtinSign
+import TauTrack.Corners.InertTwists.TwistConj
+import TauTrack.Corners.InertTwists.TraceConj
+import TauTrack.Corners.InertTwists.SignedConj
+import TauTrack.Corners.InertTwists.CompleteTower
+import TauTrack.Corners.InertTwists.CommonTower
+import TauTrack.Corners.InertTwists.QuaternarySum
+import TauTrack.Corners.InertTwists.QuaternaryDatum
+import TauTrack.Corners.InertTwists.QuaternaryEleven
+import TauTrack.Corners.InertTwists.TraceLattice
+import TauTrack.Corners.InertTwists.TraceMatching
+import TauTrack.Corners.InertTwists.TraceIndex
+import TauTrack.Corners.InertTwists.HeightLattice
+import TauTrack.Corners.InertTwists.TraceDivision
+import TauTrack.Corners.InertTwists.GrossCentral
+import TauTrack.Corners.InertTwists.GrossComparison
+import TauTrack.Corners.InertTwists.TracePrimes
+import TauTrack.Corners.InertTwists.EtaShear
+import TauTrack.Corners.InertTwists.HalfOrbit
+import TauTrack.Corners.InertTwists.FrickeTrace
+import TauTrack.Corners.InertTwists.TraceCusp
+import TauTrack.Corners.InertTwists.TraceTwo
+import TauTrack.Corners.InertTwists.TraceInertia
+import TauTrack.Corners.InertTwists.InertAux
+import TauTrack.Corners.InertTwists.FrobFour
+import TauTrack.Corners.InertTwists.FrobEight
+import TauTrack.Corners.InertTwists.GenusHalf
+import TauTrack.Corners.InertTwists.InertTrace
+import TauTrack.Corners.InertTwists.TraceDefect
+import TauTrack.Corners.InertTwists.TracePrimitive
+import TauTrack.Corners.InertTwists.CuspTest
+import TauTrack.Corners.InertTwists.TraceNonvanishing
+import TauTrack.Corners.InertTwists.NonzeroTower
+import TauTrack.Corners.InertTwists.TraceSelmer
+import TauTrack.Corners.InertTwists.FourNonvanishing
+import TauTrack.Corners.InertTwists.TraceStability
+import TauTrack.Corners.InertTwists.ThetaMinimum
+import TauTrack.Corners.InertTwists.TernaryShell
+import TauTrack.Corners.InertTwists.SelmerRestriction
+import TauTrack.Corners.InertTwists.TraceStructure
+import TauTrack.Corners.InertTwists.TraceExponent
+import TauTrack.Corners.InertTwists.LinearSelmer
+import TauTrack.Corners.InertTwists.TraceDetection
+import TauTrack.Corners.InertTwists.LocalWitness
+import TauTrack.Corners.InertTwists.SharpPrimary
+import TauTrack.Corners.InertTwists.PairedRotation
+import TauTrack.Corners.InertTwists.NormalizeTrace
+import TauTrack.Corners.InertTwists.PrimitivePlace
+import TauTrack.Corners.InertTwists.QuarterJet
+import TauTrack.Corners.InertTwists.FixedDescent
+import TauTrack.Corners.InertTwists.FixedSelmer
+import TauTrack.Corners.InertTwists.CrossPairing
+import TauTrack.Corners.InertTwists.SingletonLocal
+import TauTrack.Corners.InertTwists.TwoClasses
+import TauTrack.Corners.InertTwists.LocalOrder
+import TauTrack.Corners.InertTwists.SingletonLower
+import TauTrack.Corners.InertTwists.RingSingleton
+import TauTrack.Corners.InertTwists.DerivativePoint
+import TauTrack.Corners.InertTwists.DerivativeLower
+import TauTrack.Corners.InertTwists.SingletonInput
+import TauTrack.Corners.InertTwists.LowerMatching
+import TauTrack.Corners.InertTwists.SingletonExponent
+
+/-!
+# Axiom audit for the T022 review and the inert twist families
+
+Run under the workshop memory cap with `lake env lean ../scripts/check-derivative-lower.lean`
+from tau-track after building the imported modules. Walk the .olean constants to include
+private theorems and compiler-generated declarations as well as the public statements.
+Extends check-odd-traces.lean to cover the derivative lower bound.
+-/
+
+open Lean
+
+private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Command.CommandElabM Unit := do
+  let env ← getEnv
+  let mut total : Nat := 0
+  let mut nmods : Nat := 0
+  let mut nthms : Nat := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    unless pref.isPrefixOf mod do continue
+    nmods := nmods + 1
+    for decl in data.constants do
+      total := total + 1
+      if let .thmInfo _ := decl then nthms := nthms + 1
+      for ax in ← collectAxioms decl.name do
+        unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+          throwError "unexpected axiom {ax} in {decl.name}"
+  logInfo m!"{pref} — {nmods} modules, {total} constants including {nthms} theorems"
+  unless nmods ≥ minMods ∧ nthms ≥ minThms do throwError "incomplete audit"
+
+run_cmd do
+  checkNamespace `TauTrack.Corners.Embeddings 21 1203
+  checkNamespace `TauTrack.Corners.InertTwists 124 1663

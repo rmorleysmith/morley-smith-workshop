@@ -30,6 +30,10 @@ $$
 Any supplied Siegel–metaplectic datum matches Tate BSD under exactly
 the same test. This leaves the order evaluation open.
 
+[The derivative lower bound](DERIVATIVE-LOWER.md) gives sufficient
+conditions for the order evaluation. It also explains why using a single
+derivative at each prime places an extra constraint on the exponent.
+
 ## 1. The two remaining tests
 
 [PrimitivePlace](../tau-track/TauTrack/Corners/InertTwists/PrimitivePlace.lean)

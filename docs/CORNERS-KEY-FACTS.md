@@ -351,6 +351,21 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   A comparison of the actions remains open.
 - Status on this branch is `[Lean, branch]` 1.385. [The two projections](THETA-BOUNDARY.md#4-the-two-odd-residue-classes).
 
+**K41. One suitable derivative gives two factors in the Selmer order.**
+- Full order of a Kolyvagin class at any finite index is detected by
+  nondivision of the derivative point by p in its own field. For a
+  singleton at depth m+1, add nondivision of the trace by p^(m+1)
+  and vanishing of p times the localization at its own prime.
+  Reciprocity then gives a second class and the lower factor p^(2m).
+- Status on this branch is `[Lean, branch]` 1.386–1.387. [The proof](DERIVATIVE-LOWER.md).
+
+**K42. The first derivative constrains the exponent.**
+- The singleton criterion at all primes of B = A/2 forces |B| to divide
+  the exponent of Ш. With 2B in the trace lattice this gives equality.
+  Several shorter pairs could give the predicted order without satisfying
+  this condition. Existence of suitable derivatives remains open.
+- Status on this branch is `[Lean, branch]` 1.388. [The restriction](DERIVATIVE-LOWER.md#4-why-higher-indices-matter).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |
