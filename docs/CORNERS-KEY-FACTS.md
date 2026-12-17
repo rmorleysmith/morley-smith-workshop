@@ -177,6 +177,8 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status: `[Lean]` both Gross formulas; `[Lean]` for `E₉₉ = 11a3 ⊗ χ₋₃`, `L/Ω = m₁₁(−3)²/4 = 1` with no hypotheses
   (1.338); `[Lean]` `L(f₁₁ ⊗ χ₋₆₇, 1) = 9·Ω` and, at 11, `4|u|·L(f ⊗ χ_D, 1) = Ω(E^D)·m(D)²` for every `D` (1.340);
   `[script]` `#Ш·∏c/#tors² = κ_E t_D² λ(D)` at 3503 pairs over eight families (1.340).
+  `[Lean]` at 11a1, for every odd inert `D`: `BSD(E^D)` holds exactly when `#Ш·∏c/#tors² = m₁₁(D)²/4`, and the
+  conjecture's datum matches Tate's exactly then; at a hexagonal corner the quotient is `(3h(D)/u)²` (1.343).
 
 **K18. The rank ladder.**
 - `ord L(f ⊗ χ_D, 1) = π_D + 2·[t_D = 0]`. The parity bit `π_D` records where the CM points of discriminant `D` live:

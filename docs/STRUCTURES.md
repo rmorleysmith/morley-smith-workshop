@@ -11010,3 +11010,46 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     the group law over the sextic ring class field; the corpus has singular moduli only at class number one.
   - Rung 1 across families.
 - **Interactions.** 1.325, 1.335, 1.337, 1.339; CORNERS-KEY-FACTS K18; `docs/RANK-LADDER.md` §1.
+
+### 1.343 BSD for every odd inert twist of 11a1 is the squared-amplitude identity; the corner factor `(3h/u)²` (17 Dec 2026, lane `lane/amplitude-sha-2`)
+
+- **Status.**
+  - Lean: `tau-track/TauTrack/Corners/ShaAmplitude/{TwistOdd, Minimal, TwoAdic11, TwoAdicIff11, EveryD11, TwistDatum,
+    Corner}.lean`.
+  - Review: clean rebuild under an 8 GB cap; all 289 theorems print only the standard axioms.
+  - Report: `docs/CORNERS-SHA-AMPLITUDE-2.md`.
+- **Statement.**
+  1. **The twist rule for composite `D`** (`LFunction_twist_odd`): `a_n(E^D) = χ_D(n)·a_n(E)` for every odd squarefree
+     `D` prime to `N`.
+  2. **Minimal models and the 2-adic rule.**
+     - Every odd squarefree twist model of 11a1 is globally minimal (`isGlobalMinimal_twist11`).
+     - `|u_D| = 2 ⟺ 8 ∣ D`, for every fundamental `D` (`abs_u_twist11_eq_two_iff`). The proof uses TauCeti's Tate
+       Step 11 at `4 ∥ D`.
+  3. **BSD at every odd inert twist, as the amplitude identity** (`birchSwinnertonDyer_twist11_iff`).
+     - For every negative fundamental `D ≡ 1 (mod 4)` with `χ_D(11) = −1` and `m₁₁(D) ≠ 0`:
+       `BSD(E^D) ∧ Ш finite ⟺ rank 0 ∧ Ш finite ∧ #Ш·∏c_p/#tors² = m₁₁(D)²/4`.
+     - The conjecture of 1.251 is the same statement (`matchesTateBSD_twist11_iff`): for every
+       `SiegelMetaplecticBSDDatum` of `E^D`, `MatchesTateBSD` holds exactly when the squared-amplitude identity holds.
+       No hypothesis is placed on the datum.
+     - The datum is built from `twistChiD` on `Γ₀(N D²)` (`twistDatum11`), except for the tower witness.
+  4. **The corner factor** (`corner_amplitude`, `birchSwinnertonDyer_corner11_iff`). When every embedding of
+     discriminant `D` lands in the hexagonal class, Eichler's relation gives `m·u = 2ψ_c w_c h(D)`. The BSD quotient
+     is then `(3h(D)/u)²`: the corner weight `w_c = 3`, squared, times the class number.
+
+     | `D` | `(3h/u)²` | PARI |
+     |---|---|---|
+     | `−3` | 1 | `#Ш = 1` |
+     | `−67` | 9 | `#Ш = 9` |
+     | `−235` | 36 | `#Ш = 9`, `c₄₇ = 4` |
+     | `−427` | 36 | `#Ш = 9`, `c₇c₆₁ = 4` |
+
+  5. **Even `D`.** The value identities are proved: `8L = Ω·m²` at `8 ∣ D`, and `4L = Ω·m²` at `4 ∥ D`. The BSD
+     equivalence is not, since it needs the additive Euler factor at 2.
+- **Open (checked against the corpus).**
+  - The tower witness of the datum at level `11D²`.
+  - The BSD equivalence at even `D`.
+  - Levels other than 11. Gross's formula exists at 17 and 19 per `D` (`GrossPrime/Q17*`, `Q19*`) and in general
+    given `GrossProp64`. The gap is the lattice comparison between the form's periods and the curve's (the Manin
+    constant). At 37b only the inclusion `2πiΛ_f ⊆ Λ_W` is proved.
+  - The split side, which needs the Gross–Zagier height formula; the corpus's versions are qualitative.
+- **Interactions.** 1.251, 1.293, 1.338, 1.339, 1.340, 1.341; CORNERS-KEY-FACTS K17.
