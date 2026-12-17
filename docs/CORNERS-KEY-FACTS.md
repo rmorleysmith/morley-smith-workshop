@@ -254,6 +254,13 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   modulo torsion at the six levels dividing M. The prescribed primes split at −r.
 - Status on this branch is `[Lean, branch]` 1.361–1.362. [Proof and scope](NODES-AND-SCALING.md).
 
+**K26. The Heegner trace repeats over every interval of conductors.**
+- Twist the original point at qf, trace down to f, then apply the Legendre sign of f.
+  Removing any set of fresh Kolyvagin primes multiplies the lower point by the product
+  of their twisted Frobenius traces. At level pᵐ each removed prime contributes at
+  least m powers of p. The trace to K is a single integral genus-character sum.
+- Status on this branch is `[Lean, branch]` 1.363–1.365. [Point construction and open inputs](HEEGNER-TWISTS.md).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

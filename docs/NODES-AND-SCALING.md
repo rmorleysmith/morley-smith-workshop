@@ -90,15 +90,10 @@ No such coordinate or point system is assumed to exist unconditionally.
 Given those inputs at all odd primes, Ш is finite and #Ш divides B².
 Strong BSD then requires reverse divisibilities only at primes dividing B.
 
-The next comparison is with `HeegnerDenom/SystemHeckeDeep`. Its two-prime
-cover supplies the right shape of multiplier and exceptional set, but its
-constructor assumes a prime level and a class-number-one base datum.
-The twist conductor has a square factor q². One possible route to investigate
-is projection by the twisting character from a system at the original level
-and conductor qf. This would require the relevant ring class field inclusion,
-descent to the twist, compatibility with the trace and Frobenius relations,
-and control of the resulting trace. The coefficient result below does not
-supply these point identities.
+The [point construction](HEEGNER-TWISTS.md) now uses the prime-level
+parametrisation at conductor qf. It proves the field inclusion, the point
+descent, the trace law at every depth and the formula for the base trace.
+The reduction congruence, conjugation and the base trace bound remain.
 
 ## 4. Ramanujan's τ and all six torsion moduli
 

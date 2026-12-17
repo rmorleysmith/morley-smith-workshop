@@ -11535,3 +11535,33 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Lean.** `Corners/InertTwists/Auxiliary` and `CommonScale`, especially `exists_common_scale`.
   **Classical links.** Dirichlet's theorem, Heegner splitting, Rankin–Selberg coefficients.
   **Interactions.** 1.356, 1.360–1.361.
+
+### 1.363 A common root and the character sum on the twist (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Twist and trace](HEEGNER-TWISTS.md#2-why-the-order-of-operations-matters).
+- **Statement.** For q prime congruent to 3 modulo 4, every imaginary quadratic K has
+  √(−q) in K[q]. One choice defines the point map at all conductors divisible by q.
+  The base trace equals the twist of the integral signed sum over Gal(K[q]/K).
+- **Lean.** `Corners/InertTwists` modules GenusRoot, RelativeTrace, TwistMap and TwistedOrbit.
+  **Classical links.** Reciprocity, Bauer, quadratic twists. **Interactions.** 1.338, 1.362.
+
+### 1.364 Distribution of twisted Heegner points (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Conductor square](HEEGNER-TWISTS.md#3-the-conductor-square).
+- **Statement.** At 17a1, 73a1, 89b1 and 113a1, for every distinct twisting prime q ≡ 3
+  modulo 4, arbitrarily large auxiliary discriminants support the point tower. For every
+  T ⊆ S the trace from S to T is the lower point times the product of the twisted
+  Frobenius traces at S ∖ T. For level-pᵐ places with p odd, the scalar is divisible
+  by p^(m·|S ∖ T|).
+- **Lean.** CMChart, HeegnerNorm, TwistFrobenius, TwistedPoint, PrimeModels,
+  TwistedSystem, TwistedDescent. **Classical links.** CM and Hecke. **Interactions.** 1.362–1.363.
+
+### 1.365 The remaining inputs for twisted descent (17 Dec 2026)
+
+- **Status.** [Lean, branch, conditional] [Descent fields](HEEGNER-TWISTS.md#4-what-reaches-the-selmer-bound).
+- **Statement.** S1, S2 and S5 hold for the constructed points at every depth. Given
+  S3ₖ with k prime to the descent prime, sign −1 in S4 and the bottom trace bound,
+  the global input of 1.360 follows for a finite exceptional set containing N and q
+  and an auxiliary field unramified at q.
+- **Lean.** `ReadySource.deep` and `ReadySource.globalInput` in TwistedDescent.
+  **Classical links.** Kolyvagin. **Interactions.** 1.360, 1.363–1.364.
