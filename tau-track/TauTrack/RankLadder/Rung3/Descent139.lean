@@ -322,4 +322,593 @@ theorem selmerGroup₂_curveD_le_selmerGroupA_139 {ι : Type*} (Loc : ι → Typ
       (by simpa using isSquare_norm_projFactor_curveD u hN p)
   · exact hSp w fun h ↦ h.elim hw2 hw
 
+/-! ## 4. `#A(139, 2) ≤ 64` -/
+
+/-- **The `S`-Selmer group is at most `2^{#S}` times the unramified one**: the valuations at the
+primes of `S` give a homomorphism to `S → ZMod 2` whose kernel is `K⟮∅, 2⟯`
+(`IsDedekindDomain.selmerGroup.valuation_ker_eq`). -/
+theorem card_selmerGroup_le {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K]
+    [Algebra R K] [IsFractionRing R K] (S : Set (HeightOneSpectrum R)) [Finite S] :
+    Nat.card (selmerGroup (R := R) (K := K) (S := S) (n := 2)) ≤
+      Nat.card (selmerGroup (R := R) (K := K) (S := ∅) (n := 2)) * 2 ^ Nat.card S := by
+  have hker := Subgroup.card_ker_mul_card_range
+    (selmerGroup.valuation (R := R) (K := K) (S := S) (n := 2))
+  rw [selmerGroup.valuation_ker_eq] at hker
+  have h1 : Nat.card ((selmerGroup (R := R) (K := K) (S := ∅) (n := 2)).subgroupOf
+      (selmerGroup (R := R) (K := K) (S := S) (n := 2))) =
+      Nat.card (selmerGroup (R := R) (K := K) (S := ∅) (n := 2)) :=
+    Nat.card_congr (Subgroup.subgroupOfEquivOfLe
+      (selmerGroup.monotone (Set.empty_subset S))).toEquiv
+  have h2 : Nat.card (selmerGroup.valuation (R := R) (K := K) (S := S) (n := 2)).range ≤
+      2 ^ Nat.card S := by
+    calc _ ≤ Nat.card (S → Multiplicative (ZMod 2)) := Subgroup.card_le_card_group _
+      _ = 2 ^ Nat.card S := by
+        rw [Nat.card_fun, Nat.card_eq_fintype_card (α := Multiplicative (ZMod 2))]
+        rfl
+  rw [← hker, h1]
+  exact Nat.mul_le_mul_left _ h2
+
+theorem finrank_factor_curveD (p : curveD.toAffine.f.Factors) :
+    finrank ℚ (AdjoinRoot (p : ℚ[X])) = 3 := by
+  rw [(AdjoinRoot.powerBasis p.monic.ne_zero).finrank, AdjoinRoot.powerBasis_dim,
+    coe_factor_curveD]
+  compute_degree!
+
+/-- **At most three primes above `139`** in the field factor (TauCeti's
+`card_primesOverFinset_le_finrank`, through `factorEquivCurveD`). -/
+theorem finite_and_card_primesAbove139_le (p : curveD.toAffine.f.Factors) :
+    Finite (HeightOneSpectrum.primesAbove (𝓞 ℚ)
+      (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) placesAbove139) ∧
+    Nat.card (HeightOneSpectrum.primesAbove (𝓞 ℚ)
+      (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) placesAbove139) ≤ 3 := by
+  have : Fact (Nat.Prime 139) := ⟨by norm_num⟩
+  let e := factorEquivCurveD p
+  let F : HeightOneSpectrum.primesAbove (𝓞 ℚ)
+      (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) placesAbove139 →
+      IsDedekindDomain.primesOverFinset (Ideal.span {((139 : ℕ) : ℤ)})
+        (𝓞 (AdjoinRoot (p : ℚ[X]))) := fun w ↦
+    ⟨w.1.asIdeal.map e, by
+      rw [TauCeti.NumberField.mem_primesOverFinset_span_natCast_iff]
+      refine ⟨Ideal.map_isPrime_of_equiv e, ?_⟩
+      have h139 : (139 : curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) ∈ w.1.asIdeal := by
+        have h : (139 : 𝓞 ℚ) ∈ (HeightOneSpectrum.under (𝓞 ℚ) w.1).asIdeal := w.2
+        rw [HeightOneSpectrum.under_asIdeal, Ideal.under_def, Ideal.mem_comap, map_ofNat] at h
+        exact h
+      have h := Ideal.mem_map_of_mem e h139
+      rw [map_ofNat] at h
+      exact_mod_cast h⟩
+  have hF : Function.Injective F := by
+    intro w₁ w₂ h
+    have h' : w₁.1.asIdeal.map e = w₂.1.asIdeal.map e := congrArg Subtype.val h
+    have h'' : w₁.1.asIdeal = w₂.1.asIdeal :=
+      calc w₁.1.asIdeal = (w₁.1.asIdeal.map e).map e.symm := (Ideal.map_of_equiv e).symm
+        _ = (w₂.1.asIdeal.map e).map e.symm := by rw [h']
+        _ = w₂.1.asIdeal := Ideal.map_of_equiv e
+    exact Subtype.ext (HeightOneSpectrum.ext h'')
+  refine ⟨Finite.of_injective F hF, ?_⟩
+  calc Nat.card _ ≤ Nat.card (IsDedekindDomain.primesOverFinset (Ideal.span {((139 : ℕ) : ℤ)})
+        (𝓞 (AdjoinRoot (p : ℚ[X])))) := Nat.card_le_card_of_injective F hF
+    _ = (IsDedekindDomain.primesOverFinset (Ideal.span {((139 : ℕ) : ℤ)})
+        (𝓞 (AdjoinRoot (p : ℚ[X])))).card := Nat.card_eq_finsetCard _
+    _ ≤ finrank ℚ (AdjoinRoot (p : ℚ[X])) := TauCeti.NumberField.card_primesOverFinset_le_finrank
+    _ = 3 := finrank_factor_curveD p
+
+theorem card_selmerGroupFactor_empty_curveD (p : curveD.toAffine.f.Factors) :
+    Nat.card (curveD.toAffine.selmerGroupFactor (𝓞 ℚ) ∅ p) = 8 := by
+  obtain ⟨θ, hmin, hgen, -⟩ := exists_generator_curveD p
+  have hu : finrank ℤ (Additive (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p)ˣ) = 2 :=
+    (finrank_units_integralClosure ℚ _).trans
+      (TauCeti.NumberField.Cubic148.units_rank_eq_two hmin hgen)
+  have hpid : IsPrincipalIdealRing (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) :=
+    (isPrincipalIdealRing_integralClosure_iff ℚ _).mpr
+      (TauCeti.NumberField.Cubic148.classNumber_eq_one hmin hgen)
+  have hc : Nat.card (ClassGroup (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p)) = 1 := by
+    rw [Nat.card_eq_fintype_card, card_classGroup_eq_one]
+  have hk : Nat.card (powMonoidHom 2 :
+      ClassGroup (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) →*
+        ClassGroup (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p)).ker = 1 := by
+    have h1 := (Subgroup.card_le_card_group (powMonoidHom 2 :
+      ClassGroup (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) →*
+        ClassGroup (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p)).ker).trans hc.le
+    have h2 : 0 < Nat.card (powMonoidHom 2 :
+      ClassGroup (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) →*
+        ClassGroup (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p)).ker :=
+      Nat.card_pos
+    omega
+  rw [card_selmerGroupFactor_empty, hu, hk]
+  norm_num
+
+/-- **`#A(139, 2) ≤ 64`**: `#A(∅, 2) = 2^{2+1} = 8` (unit rank 2, class number 1), times at most
+`2³` for the three primes above `139`. -/
+theorem card_selmerGroupA_139_le :
+    Nat.card (curveD.toAffine.selmerGroupA (𝓞 ℚ) placesAbove139) ≤ 64 := by
+  rw [card_selmerGroupA, Fintype.prod_unique]
+  obtain ⟨hfin, hcard⟩ := finite_and_card_primesAbove139_le default
+  have h0 := card_selmerGroupFactor_empty_curveD default
+  simp only [selmerGroupFactor, selmerGroupAbove_def] at h0 ⊢
+  rw [HeightOneSpectrum.primesAbove_empty] at h0
+  calc _ ≤ _ * 2 ^ Nat.card (HeightOneSpectrum.primesAbove (𝓞 ℚ)
+        (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) default) placesAbove139) :=
+        card_selmerGroup_le _
+    _ ≤ 8 * 2 ^ 3 := by
+        rw [h0]
+        exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by norm_num) hcard)
+    _ = 64 := by norm_num
+
+theorem finite_placesAbove139 : placesAbove139.Finite := by
+  refine (Ideal.finite_factors (I := Ideal.span {(139 : 𝓞 ℚ)}) ?_).subset fun v hv ↦ ?_
+  · rw [Ne, Ideal.zero_eq_bot, Ideal.span_singleton_eq_bot]
+    norm_num
+  · change v.asIdeal ∣ _
+    rw [Ideal.dvd_iff_le, Ideal.span_le, Set.singleton_subset_iff]
+    exact hv
+
+/-! ## 5. The classes `−1`, `1 − θ` and `11 − 7θ` -/
+
+theorem root_A_eq :
+    4 * AdjoinRoot.root curveD.toAffine.f ^ 3 - 556 * AdjoinRoot.root curveD.toAffine.f ^ 2 -
+      231852 * AdjoinRoot.root curveD.toAffine.f - 13428095 = 0 :=
+  root_eq_of_aeval (by rw [← f_curveD]; exact (AdjoinRoot.aeval_eq _).trans AdjoinRoot.mk_self)
+
+/-- `c = −1/139` in `A`. -/
+abbrev cA : curveD.toAffine.A := algebraMap ℚ _ (-1 / 139)
+
+/-- `T = −R/139` in `A`, a root of `4T³ + 4T² − 12T + 5`. -/
+def TA : curveD.toAffine.A := cA * AdjoinRoot.root curveD.toAffine.f
+
+theorem TA_root : 4 * TA ^ 3 + 4 * TA ^ 2 - 12 * TA + 5 = 0 :=
+  root_T_of_root root_A_eq (hc139 _)
+
+/-- The `Cubic148` generator `θ = 14 − 14T − 8T²` in `A`. -/
+def thetaA : curveD.toAffine.A := 14 - 14 * TA - 8 * TA ^ 2
+
+theorem thetaA_cubic : thetaA ^ 3 - 4 * thetaA + 2 = 0 := cubic148_of_root TA_root
+
+theorem TA_eq_theta : -3 + (1 / 2 : ℚ) • thetaA + thetaA ^ 2 = TA := by
+  have h2 : (2 : curveD.toAffine.A) * algebraMap ℚ _ (1 / 2) = 1 := by
+    rw [← map_ofNat (algebraMap ℚ curveD.toAffine.A) 2, ← map_mul]; norm_num
+  have hhalf : (1 / 2 : ℚ) • thetaA = 7 - 7 * TA - 4 * TA ^ 2 := by
+    rw [Algebra.smul_def, thetaA]
+    linear_combination (7 - 7 * TA - 4 * TA ^ 2) * h2
+  rw [hhalf, thetaA]
+  linear_combination (16 * TA + 40) * TA_root
+
+theorem finrank_A : finrank ℚ curveD.toAffine.A = 3 := by
+  rw [(AdjoinRoot.powerBasis curveD.toAffine.monic_f.ne_zero).finrank,
+    AdjoinRoot.powerBasis_dim, natDegree_f]
+
+theorem finrank_cubic148 : finrank ℚ (AdjoinRoot (X ^ 3 - 4 * X + 2 : ℚ[X])) = 3 := by
+  have hmon : (X ^ 3 - 4 * X + 2 : ℚ[X]).Monic := by monicity!
+  rw [(AdjoinRoot.powerBasis hmon.ne_zero).finrank, AdjoinRoot.powerBasis_dim]
+  compute_degree!
+
+/-- The `ℚ`-algebra map `Cubic148 → A`, `θ ↦ thetaA`. -/
+def homCubic148A : AdjoinRoot (X ^ 3 - 4 * X + 2 : ℚ[X]) →ₐ[ℚ] curveD.toAffine.A :=
+  AdjoinRoot.liftAlgHom _ (Algebra.ofId ℚ _) thetaA (by
+    change aeval thetaA (X ^ 3 - 4 * X + 2 : ℚ[X]) = 0
+    simp only [map_add, map_sub, map_mul, map_pow, aeval_X, map_ofNat]
+    exact thetaA_cubic)
+
+theorem homCubic148A_root :
+    homCubic148A (AdjoinRoot.root (X ^ 3 - 4 * X + 2 : ℚ[X])) = thetaA := by
+  simp [homCubic148A]
+
+theorem surjective_homCubic148A : Function.Surjective homCubic148A := by
+  set g := AdjoinRoot.root (X ^ 3 - 4 * X + 2 : ℚ[X])
+  have hR : AdjoinRoot.root curveD.toAffine.f ∈ homCubic148A.range := by
+    refine ⟨(-139 : ℚ) • (-3 + (1 / 2 : ℚ) • g + g ^ 2), ?_⟩
+    change homCubic148A _ = _
+    rw [map_smul, map_add, map_add, map_neg, map_smul, map_pow, map_ofNat, homCubic148A_root,
+      TA_eq_theta, TA, Algebra.smul_def, ← mul_assoc, ← map_mul]
+    norm_num
+  have htop : homCubic148A.range = ⊤ := by
+    rw [eq_top_iff, ← AdjoinRoot.adjoinRoot_eq_top, Algebra.adjoin_le_iff,
+      Set.singleton_subset_iff]
+    exact hR
+  intro y
+  have hy : y ∈ homCubic148A.range := htop ▸ Algebra.mem_top
+  obtain ⟨x, hx⟩ := hy
+  exact ⟨x, hx⟩
+
+/-- `ℚ`-algebra equivalence `AdjoinRoot (X³ − 4X + 2) ≃ₐ[ℚ] curveD.toAffine.A`. -/
+def equivCubic148A : AdjoinRoot (X ^ 3 - 4 * X + 2 : ℚ[X]) ≃ₐ[ℚ] curveD.toAffine.A :=
+  haveI : FiniteDimensional ℚ (AdjoinRoot (X ^ 3 - 4 * X + 2 : ℚ[X])) :=
+    (AdjoinRoot.powerBasis (by monicity! : (X ^ 3 - 4 * X + 2 : ℚ[X]).Monic).ne_zero).finite
+  haveI : FiniteDimensional ℚ curveD.toAffine.A :=
+    (AdjoinRoot.powerBasis curveD.toAffine.monic_f.ne_zero).finite
+  AlgEquiv.ofBijective homCubic148A
+    ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+        (finrank_cubic148.trans finrank_A.symm) (f := homCubic148A.toLinearMap)).mpr
+        surjective_homCubic148A,
+      surjective_homCubic148A⟩
+
+theorem equivCubic148A_apply (x : AdjoinRoot (X ^ 3 - 4 * X + 2 : ℚ[X])) :
+    equivCubic148A x = homCubic148A x := rfl
+
+theorem norm_equivCubic148A (x : AdjoinRoot (X ^ 3 - 4 * X + 2 : ℚ[X])) :
+    Algebra.norm ℚ (equivCubic148A x) = Algebra.norm ℚ x := by
+  have hlm : Algebra.lmul ℚ curveD.toAffine.A (equivCubic148A x) =
+      (equivCubic148A.toLinearEquiv : _ →ₗ[ℚ] _) ∘ₗ
+        Algebra.lmul ℚ (AdjoinRoot (X ^ 3 - 4 * X + 2 : ℚ[X])) x ∘ₗ
+        (equivCubic148A.toLinearEquiv.symm : _ →ₗ[ℚ] _) := by
+    ext y
+    simp
+  rw [Algebra.norm_apply, hlm, LinearMap.det_conj, ← Algebra.norm_apply]
+
+/-- `N(c − θ) = g(c)` in `Cubic148`, `g = X³ − 4X + 2`. -/
+theorem norm_cubic148_C_sub (c : ℚ) :
+    Algebra.norm ℚ (algebraMap ℚ (AdjoinRoot (X ^ 3 - 4 * X + 2 : ℚ[X])) c -
+      AdjoinRoot.root (X ^ 3 - 4 * X + 2 : ℚ[X])) = c ^ 3 - 4 * c + 2 := by
+  have hmon : (X ^ 3 - 4 * X + 2 : ℚ[X]).Monic := by monicity!
+  rw [AdjoinRoot.algebraMap_eq, AdjoinRoot.norm_algebraMap_sub_root hmon]
+  simp
+
+/-- `N(1 − θ) = −1`. -/
+theorem norm_one_sub_theta :
+    Algebra.norm ℚ (1 - thetaA) = -1 := by
+  have h : 1 - thetaA = equivCubic148A (algebraMap ℚ _ 1 -
+      AdjoinRoot.root (X ^ 3 - 4 * X + 2 : ℚ[X])) := by
+    rw [map_sub, AlgEquiv.commutes, map_one, equivCubic148A_apply, homCubic148A_root]
+  rw [h, norm_equivCubic148A, norm_cubic148_C_sub]
+  norm_num
+
+/-- `N(11 − 7θ) = −139`. -/
+theorem norm_eleven_sub_seven_theta :
+    Algebra.norm ℚ (11 - 7 * thetaA) = -139 := by
+  have h2 : algebraMap ℚ (AdjoinRoot (X ^ 3 - 4 * X + 2 : ℚ[X])) 11 -
+      algebraMap ℚ _ 7 * AdjoinRoot.root (X ^ 3 - 4 * X + 2 : ℚ[X]) = algebraMap ℚ _ 7 *
+      (algebraMap ℚ _ (11 / 7) - AdjoinRoot.root (X ^ 3 - 4 * X + 2 : ℚ[X])) := by
+    rw [mul_sub, ← map_mul]
+    norm_num
+  have h : 11 - 7 * thetaA = equivCubic148A (algebraMap ℚ _ 7 *
+      (algebraMap ℚ _ (11 / 7) - AdjoinRoot.root (X ^ 3 - 4 * X + 2 : ℚ[X]))) := by
+    rw [← h2, map_sub, map_mul, AlgEquiv.commutes, AlgEquiv.commutes, equivCubic148A_apply,
+      homCubic148A_root, map_ofNat, map_ofNat]
+  rw [h, norm_equivCubic148A, map_mul, Algebra.norm_algebraMap, finrank_cubic148,
+    norm_cubic148_C_sub]
+  norm_num
+
+/-- The unit `t₁ = θ − 1` of `A`, with inverse `θ² + θ − 3`. -/
+def unitT : curveD.toAffine.Aˣ where
+  val := thetaA - 1
+  inv := thetaA ^ 2 + thetaA - 3
+  val_inv := by linear_combination thetaA_cubic
+  inv_val := by linear_combination thetaA_cubic
+
+/-- The unit `1 − θ` of `A`, with inverse `−(θ² + θ − 3)`. -/
+def unitA : curveD.toAffine.Aˣ where
+  val := 1 - thetaA
+  inv := -(thetaA ^ 2 + thetaA - 3)
+  val_inv := by linear_combination thetaA_cubic
+  inv_val := by linear_combination thetaA_cubic
+
+/-- `11 − 7θ`, invertible in `A` with inverse `−(49θ² + 77θ − 75)/139`. -/
+def unitB : curveD.toAffine.Aˣ where
+  val := 11 - 7 * thetaA
+  inv := cA * (49 * thetaA ^ 2 + 77 * thetaA - 75)
+  val_inv := by linear_combination (-343 * cA) * thetaA_cubic - hc139 curveD.toAffine.A
+  inv_val := by linear_combination (-343 * cA) * thetaA_cubic - hc139 curveD.toAffine.A
+
+theorem projFactor_root (p : curveD.toAffine.f.Factors) :
+    AdjoinRoot.projFactor curveD.toAffine.f_ne_zero curveD.toAffine.squarefree_f p
+      (AdjoinRoot.root curveD.toAffine.f) = AdjoinRoot.root (p : ℚ[X]) := by
+  have hroot := AdjoinRoot.projFactor_mk curveD.toAffine.f_ne_zero
+    curveD.toAffine.squarefree_f X p
+  simpa only [AdjoinRoot.mk_X] using hroot
+
+theorem projFactor_thetaA (p : curveD.toAffine.f.Factors) :
+    AdjoinRoot.projFactor curveD.toAffine.f_ne_zero curveD.toAffine.squarefree_f p thetaA =
+      14 - 14 * (algebraMap ℚ _ (-1 / 139) * AdjoinRoot.root (p : ℚ[X])) -
+        8 * (algebraMap ℚ _ (-1 / 139) * AdjoinRoot.root (p : ℚ[X])) ^ 2 := by
+  simp only [thetaA, TA, cA, map_sub, map_mul, map_pow, map_ofNat, AlgHom.commutes,
+    projFactor_root]
+  rfl
+
+/-- A unit of `A` that is a polynomial in `θ` with integral inverse lies in `A(S, 2)`, for any `S`. -/
+theorem unit_mem_selmerGroupA_of_poly (S : Set (HeightOneSpectrum (𝓞 ℚ)))
+    (u : curveD.toAffine.Aˣ) (P Q : ℤ[X])
+    (hP : (u : curveD.toAffine.A) = aeval thetaA P)
+    (hPQ : ∀ (R : Type) [CommRing R] (x : R), x ^ 3 - 4 * x + 2 = 0 →
+      aeval x P * aeval x Q = 1) :
+    ((u : curveD.toAffine.Aˣ) : curveD.toAffine.M) ∈ curveD.toAffine.selmerGroupA (𝓞 ℚ) S := by
+  rw [mem_selmerGroupA_iff]
+  intro p
+  rw [AdjoinRoot.modPowEquivPiFactors_mk, mem_selmerGroupFactor_unit_iff]
+  intro w _
+  obtain ⟨θ, hmin, -, hθ⟩ := exists_generator_curveD p
+  have heq : θ ^ 3 - 4 * θ + 2 = 0 := by
+    have h := minpoly.aeval ℤ θ
+    rw [hmin] at h
+    have h4 : aeval θ (4 : ℤ[X]) = (4 : 𝓞 (AdjoinRoot (p : ℚ[X]))) := map_ofNat _ 4
+    have h2 : aeval θ (2 : ℤ[X]) = (2 : 𝓞 (AdjoinRoot (p : ℚ[X]))) := map_ofNat _ 2
+    simpa only [map_sub, map_add, map_mul, map_pow, aeval_X, h4, h2] using h
+  let uO : (𝓞 (AdjoinRoot (p : ℚ[X])))ˣ :=
+    ⟨aeval θ P, aeval θ Q, hPQ _ θ heq, by rw [mul_comm]; exact hPQ _ θ heq⟩
+  have hb : Units.map (algebraMap (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p)
+      (AdjoinRoot (p : ℚ[X])) : _ →* AdjoinRoot (p : ℚ[X]))
+      (Units.map ((factorEquivCurveD p).symm : 𝓞 (AdjoinRoot (p : ℚ[X])) →*
+        curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) uO) =
+      Units.map (AdjoinRoot.projFactor curveD.toAffine.f_ne_zero
+        curveD.toAffine.squarefree_f p).toRingHom.toMonoidHom u := by
+    ext
+    simp only [Units.coe_map, MonoidHom.coe_ofClass]
+    rw [← algebraMap_factorEquivCurveD, RingEquiv.apply_symm_apply]
+    change algebraMap (𝓞 (AdjoinRoot (p : ℚ[X]))) (AdjoinRoot (p : ℚ[X])) (aeval θ P) =
+      AdjoinRoot.projFactor curveD.toAffine.f_ne_zero
+        curveD.toAffine.squarefree_f p (u : curveD.toAffine.A)
+    have hcomm : AdjoinRoot.projFactor curveD.toAffine.f_ne_zero curveD.toAffine.squarefree_f p
+        (aeval thetaA P) = aeval (AdjoinRoot.projFactor curveD.toAffine.f_ne_zero
+          curveD.toAffine.squarefree_f p thetaA) P :=
+      (Polynomial.aeval_algHom_apply ((AdjoinRoot.projFactor curveD.toAffine.f_ne_zero
+        curveD.toAffine.squarefree_f p).toRingHom.toIntAlgHom) thetaA P).symm
+    rw [hP, hcomm, projFactor_thetaA, ← hθ, ← aeval_algebraMap_apply]
+  rw [← hb, HeightOneSpectrum.valuation_of_unit_eq, toAdd_one]
+  exact dvd_zero 2
+
+theorem unitA_mem_selmerGroupA (S : Set (HeightOneSpectrum (𝓞 ℚ))) :
+    ((unitA : curveD.toAffine.Aˣ) : curveD.toAffine.M) ∈ curveD.toAffine.selmerGroupA (𝓞 ℚ) S :=
+  unit_mem_selmerGroupA_of_poly S unitA (1 - X) (-(X ^ 2 + X - 3))
+    (by simp [unitA]) (fun R _ x hx ↦ by
+      simp only [map_sub, map_add, map_neg, map_pow, map_one, map_ofNat, aeval_X]
+      linear_combination hx)
+
+/-- **`11 − 7θ` lies in `A(139, 2)`**: `(11 − 7θ)(49θ² + 77θ − 75) = −139`, so `11 − 7θ` lies in
+no prime outside `139`. -/
+theorem unitB_mem_selmerGroupA :
+    ((unitB : curveD.toAffine.Aˣ) : curveD.toAffine.M) ∈
+      curveD.toAffine.selmerGroupA (𝓞 ℚ) placesAbove139 := by
+  rw [mem_selmerGroupA_iff]
+  intro p
+  rw [AdjoinRoot.modPowEquivPiFactors_mk, mem_selmerGroupFactor_unit_iff]
+  intro w hw
+  obtain ⟨θ, hmin, -, hθ⟩ := exists_generator_curveD p
+  have heq : θ ^ 3 - 4 * θ + 2 = 0 := by
+    have h := minpoly.aeval ℤ θ
+    rw [hmin] at h
+    have h4 : aeval θ (4 : ℤ[X]) = (4 : 𝓞 (AdjoinRoot (p : ℚ[X]))) := map_ofNat _ 4
+    have h2 : aeval θ (2 : ℤ[X]) = (2 : 𝓞 (AdjoinRoot (p : ℚ[X]))) := map_ofNat _ 2
+    simpa only [map_sub, map_add, map_mul, map_pow, aeval_X, h4, h2] using h
+  let e := factorEquivCurveD p
+  have hβq : (11 - 7 * θ) * (49 * θ ^ 2 + 77 * θ - 75) = -139 := by
+    linear_combination (-343) * heq
+  have hβw : e.symm (11 - 7 * θ) ∉ w.asIdeal := by
+    intro h
+    apply hw
+    change (139 : 𝓞 ℚ) ∈ (HeightOneSpectrum.under (𝓞 ℚ) w).asIdeal
+    rw [HeightOneSpectrum.under_asIdeal, Ideal.under_def, Ideal.mem_comap, map_ofNat]
+    have h139 : (139 : curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) =
+        -(e.symm (11 - 7 * θ) * e.symm (49 * θ ^ 2 + 77 * θ - 75)) := by
+      rw [← map_mul, hβq, map_neg, map_ofNat, neg_neg]
+    rw [h139]
+    exact w.asIdeal.neg_mem (w.asIdeal.mul_mem_right _ h)
+  have hb : ((Units.map (AdjoinRoot.projFactor curveD.toAffine.f_ne_zero
+      curveD.toAffine.squarefree_f p).toRingHom.toMonoidHom unitB : (AdjoinRoot (p : ℚ[X]))ˣ) :
+        AdjoinRoot (p : ℚ[X])) =
+      algebraMap (curveD.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) (AdjoinRoot (p : ℚ[X]))
+        (e.symm (11 - 7 * θ)) := by
+    rw [← algebraMap_factorEquivCurveD, RingEquiv.apply_symm_apply]
+    simp only [Units.coe_map, unitB]
+    change AdjoinRoot.projFactor curveD.toAffine.f_ne_zero curveD.toAffine.squarefree_f p
+      (11 - 7 * thetaA) = _
+    rw [map_sub, map_mul, map_ofNat, map_ofNat, projFactor_thetaA, ← hθ]
+    simp only [map_sub, map_mul, map_ofNat]
+  have hv : w.valuationOfNeZero (Units.map (AdjoinRoot.projFactor curveD.toAffine.f_ne_zero
+      curveD.toAffine.squarefree_f p).toRingHom.toMonoidHom unitB) = 1 := by
+    rw [HeightOneSpectrum.valuationOfNeZero_eq_one_iff, hb,
+      HeightOneSpectrum.valuation_of_algebraMap, HeightOneSpectrum.intValuation_eq_one_iff]
+    exact hβw
+  rw [hv, toAdd_one]
+  exact dvd_zero 2
+
+/-! ## 6. The smallest real root `e ≤ −110` and the signs -/
+
+theorem f_curveD_baseChange_real :
+    (curveD.baseChange ℝ).toAffine.f = X ^ 3 - 139 * X ^ 2 - 57963 * X + C (-13428095 / 4) := by
+  rw [Affine.baseChange_f, f_curveD]
+  simp only [Polynomial.map_add, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow,
+    Polynomial.map_X, Polynomial.map_C, Polynomial.map_ofNat]
+  norm_num
+
+/-- The smallest real root `e` of `f_D` satisfies `e ≤ −110` (`f_D(−111) < 0 < f_D(−110)`). -/
+theorem exists_smallest_root_curveD :
+    ∃ e : ℝ, (curveD.baseChange ℝ).toAffine.f.eval e = 0 ∧
+      (∀ x, (curveD.baseChange ℝ).toAffine.f.eval x = 0 → e ≤ x) ∧ e ≤ -110 := by
+  have hP0 := (curveD.baseChange ℝ).toAffine.monic_f.ne_zero
+  have hP := f_curveD_baseChange_real
+  obtain ⟨x₀, hx₀, hx₀P⟩ : ∃ x₀ ∈ Set.Icc (-111 : ℝ) (-110),
+      (curveD.baseChange ℝ).toAffine.f.eval x₀ = 0 := by
+    have h := intermediate_value_Icc (by norm_num : (-111 : ℝ) ≤ -110)
+      ((curveD.baseChange ℝ).toAffine.f.continuous.continuousOn)
+    refine h ⟨?_, ?_⟩ <;> simp only [hP, eval_add, eval_sub, eval_mul, eval_pow, eval_X,
+      eval_C, eval_ofNat] <;> norm_num
+  have hmem : x₀ ∈ (curveD.baseChange ℝ).toAffine.f.roots.toFinset := by
+    simpa [Multiset.mem_toFinset, mem_roots hP0] using hx₀P
+  set e := (curveD.baseChange ℝ).toAffine.f.roots.toFinset.min' ⟨x₀, hmem⟩
+  have he : (curveD.baseChange ℝ).toAffine.f.eval e = 0 := by
+    have := Finset.min'_mem _ ⟨x₀, hmem⟩
+    simpa [Multiset.mem_toFinset, mem_roots hP0] using this
+  have hmin : ∀ x, (curveD.baseChange ℝ).toAffine.f.eval x = 0 → e ≤ x := fun x hx ↦
+    Finset.min'_le _ _ (by simpa [Multiset.mem_toFinset, mem_roots hP0] using hx)
+  exact ⟨e, he, hmin, le_trans (Finset.min'_le _ _ hmem) hx₀.2⟩
+
+theorem evalA_mapA_algebraMap {e : ℝ} (he : (curveD.baseChange ℝ).toAffine.f.eval e = 0)
+    (q : ℚ) :
+    (curveD.baseChange ℝ).toAffine.evalA he (curveD.toAffine.mapA ℝ (algebraMap ℚ _ q)) = q := by
+  rw [AdjoinRoot.algebraMap_eq, ← AdjoinRoot.mk_C, mapA_mk, Polynomial.map_C, AdjoinRoot.mk_C,
+    evalA_of, eq_ratCast]
+
+theorem evalA_mapA_thetaA {e : ℝ} (he : (curveD.baseChange ℝ).toAffine.f.eval e = 0) :
+    (curveD.baseChange ℝ).toAffine.evalA he (curveD.toAffine.mapA ℝ thetaA) =
+      14 - 14 * (-1 / 139 * e) - 8 * (-1 / 139 * e) ^ 2 := by
+  have hrootR : curveD.toAffine.mapA ℝ (AdjoinRoot.root curveD.toAffine.f) =
+      AdjoinRoot.root (curveD.baseChange ℝ).toAffine.f := by
+    rw [← AdjoinRoot.mk_X, mapA_mk, Polynomial.map_X, AdjoinRoot.mk_X]
+  simp only [thetaA, TA, cA, map_sub, map_mul, map_pow, map_ofNat, hrootR, evalA_root,
+    evalA_mapA_algebraMap]
+  push_cast
+  ring
+
+/-! ## 7. `#Sel₂(curveD/ℚ) ≤ 8` and `rank ≤ 3` -/
+
+/-- **Two cuts**: in a group of exponent `2`, a subgroup `H ≤ N` missing `a`, `b` and `ab` has
+index at least `4` in `N`. -/
+theorem four_mul_card_le_of_notMem {G : Type*} [Group G] (hcomm : ∀ x y : G, x * y = y * x)
+    (hG : ∀ x : G, x ^ 2 = 1) {H N : Subgroup G} [Finite N] (hHN : H ≤ N) {a b c : G} (ha : a ∈ N) (hb : b ∈ N)
+    (haH : a ∉ H) (hbH : b ∉ H) (hc : a * b = c) (hcH : c ∉ H) : 4 * Nat.card H ≤ Nat.card N := by
+  let _ : CommGroup G := { (inferInstance : Group G) with mul_comm := hcomm }
+  let H' := H ⊔ Subgroup.zpowers a
+  have hH'N : H' ≤ N := sup_le hHN (Subgroup.zpowers_le.mpr ha)
+  have : Finite H' := Finite.of_injective _ (Subgroup.inclusion_injective hH'N)
+  have h1 : 2 * Nat.card H ≤ Nat.card H' := two_mul_card_le_of_notMem (le_sup_left : H ≤ H')
+    (Subgroup.mem_sup_right (Subgroup.mem_zpowers a)) haH
+  have hbH' : b ∉ H' := by
+    intro hb'
+    obtain ⟨y, hy, z, hz, hyz⟩ := Subgroup.mem_sup.mp hb'
+    obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.mp hz
+    have ha2 : a ^ (2 : ℤ) = 1 := by rw [zpow_two, ← sq]; exact hG a
+    rcases Int.even_or_odd k with ⟨m, rfl⟩ | ⟨m, rfl⟩
+    · rw [← two_mul, zpow_mul, ha2, one_zpow, mul_one] at hyz
+      exact hbH (hyz ▸ hy)
+    · rw [zpow_add, zpow_mul, ha2, one_zpow, one_mul, zpow_one] at hyz
+      apply hcH
+      have : a * b = y * a ^ 2 := by rw [← hyz, sq]; exact mul_left_comm a y a
+      rw [← hc, this, hG a, mul_one]
+      exact hy
+  have h2 := two_mul_card_le_of_notMem hH'N hb hbH'
+  omega
+
+theorem sq_eq_one_M (m : curveD.toAffine.M) : m ^ 2 = 1 := by
+  obtain ⟨u, rfl⟩ := QuotientGroup.mk_surjective m
+  rw [← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff]
+  exact ⟨u, rfl⟩
+
+theorem not_isSquare_rat_of (q : ℚ) (hq : q = -1 ∨ q = -139 ∨ q = 139) : ¬ IsSquare q := by
+  rintro ⟨z, hz⟩
+  rcases hq with rfl | rfl | rfl
+  · nlinarith [sq_nonneg z]
+  · nlinarith [sq_nonneg z]
+  · have : Fact (Nat.Prime 139) := ⟨by norm_num⟩
+    have hz0 : z ≠ 0 := by rintro rfl; norm_num at hz
+    have h1 : padicValRat 139 (z * z) = padicValRat 139 z + padicValRat 139 z :=
+      padicValRat.mul hz0 hz0
+    rw [← hz] at h1
+    have h2 : padicValRat 139 (139 : ℚ) = 1 := by
+      exact_mod_cast padicValRat.self (p := 139) (by norm_num)
+    omega
+
+theorem normM_mk_ne_one (u : curveD.toAffine.Aˣ)
+    (hu : Algebra.norm ℚ (u : curveD.toAffine.A) = -1 ∨
+      Algebra.norm ℚ (u : curveD.toAffine.A) = -139 ∨
+      Algebra.norm ℚ (u : curveD.toAffine.A) = 139) :
+    curveD.toAffine.normM (u : curveD.toAffine.M) ≠ 1 := by
+  rw [normM_mk, Ne, TauCeti.powMonoidHom_range_mk_eq_one_iff_exists_pow]
+  rintro ⟨z, hz⟩
+  have hz' : (z : ℚ) ^ 2 = Algebra.norm ℚ (u : curveD.toAffine.A) := by simpa using hz
+  exact not_isSquare_rat_of _ hu ⟨z, by rw [← hz', sq]⟩
+
+open scoped Classical in
+/-- **`#Sel₂(curveD/ℚ) ≤ 8`** (local conditions at the finite places and at `ℝ`).
+
+`A(139, 2)` has order at most `64`; the sign at the smallest real root `e` cuts `−1`; the norm
+class cuts `1 − θ` (norm `−1`), `11 − 7θ` (norm `−139`) and their product (norm `139`), all three
+positive at `e`. -/
+theorem card_selmerGroup₂_curveD_le_eight :
+    Nat.card (curveD.toAffine.selmerGroup₂ (𝓞 ℚ) (fun _ : Unit ↦ ℝ)) ≤ 8 := by
+  obtain ⟨e, he, hmin, hle⟩ := exists_smallest_root_curveD
+  have hθ := evalA_mapA_thetaA he
+  have hθ1 : 14 - 14 * (-1 / 139 * e) - 8 * (-1 / 139 * e) ^ 2 < 1 := by nlinarith
+  let A1 := curveD.toAffine.selmerGroupA (𝓞 ℚ) placesAbove139
+  have : Finite A1 := curveD.toAffine.finite_selmerGroupA (𝓞 ℚ) finite_placesAbove139
+  let real := ((curveD.baseChange ℝ).toAffine.evalM he).comp (curveD.toAffine.localRes ℝ)
+  let G1 : Subgroup curveD.toAffine.M := A1 ⊓ real.ker
+  let H : Subgroup curveD.toAffine.M := G1 ⊓ curveD.toAffine.normM.ker
+  have hG1A : G1 ≤ A1 := inf_le_left
+  have : Finite G1 := Finite.of_injective _ (Subgroup.inclusion_injective hG1A)
+  have hHG : H ≤ G1 := inf_le_left
+  have : Finite H := Finite.of_injective _ (Subgroup.inclusion_injective hHG)
+  have hreal : ∀ u : curveD.toAffine.Aˣ, real (u : curveD.toAffine.M) = 1 ↔
+      0 < (curveD.baseChange ℝ).toAffine.evalA he (curveD.toAffine.mapA ℝ u) := fun u ↦ by
+    simp only [real, MonoidHom.comp_apply]
+    rw [localRes_mk, evalM_mk_eq_one_iff_real]
+    rfl
+  have hn : ((-1 : curveD.toAffine.Aˣ) : curveD.toAffine.M) ∉ G1 := fun h ↦ by
+    have h' := (hreal (-1)).mp (MonoidHom.mem_ker.mp h.2)
+    simp only [Units.val_neg, Units.val_one, map_neg, map_one] at h'
+    norm_num at h'
+  have hG1 := two_mul_card_le_of_notMem hG1A
+    (curveD.toAffine.neg_one_mem_selmerGroupA (𝓞 ℚ) placesAbove139) hn
+  have hGa : ((unitA : curveD.toAffine.Aˣ) : curveD.toAffine.M) ∈ G1 :=
+    ⟨unitA_mem_selmerGroupA _, MonoidHom.mem_ker.mpr ((hreal _).mpr (by
+      simp only [unitA, map_sub, map_one, hθ]
+      linarith))⟩
+  have hGb : ((unitB : curveD.toAffine.Aˣ) : curveD.toAffine.M) ∈ G1 :=
+    ⟨unitB_mem_selmerGroupA, MonoidHom.mem_ker.mpr ((hreal _).mpr (by
+      simp only [unitB, map_sub, map_mul, map_ofNat, hθ]
+      linarith))⟩
+  have hHa : ((unitA : curveD.toAffine.Aˣ) : curveD.toAffine.M) ∉ H := fun h ↦
+    normM_mk_ne_one unitA (Or.inl norm_one_sub_theta) (MonoidHom.mem_ker.mp h.2)
+  have hHb : ((unitB : curveD.toAffine.Aˣ) : curveD.toAffine.M) ∉ H := fun h ↦
+    normM_mk_ne_one unitB (Or.inr (Or.inl norm_eleven_sub_seven_theta))
+      (MonoidHom.mem_ker.mp h.2)
+  have hHab : (((unitA * unitB : curveD.toAffine.Aˣ)) : curveD.toAffine.M) ∉ H := by
+    exact fun h ↦ normM_mk_ne_one (unitA * unitB) (Or.inr (Or.inr (by
+      rw [Units.val_mul, map_mul]
+      change Algebra.norm ℚ (1 - thetaA) * Algebra.norm ℚ (11 - 7 * thetaA) = 139
+      rw [norm_one_sub_theta, norm_eleven_sub_seven_theta]
+      norm_num))) (MonoidHom.mem_ker.mp h.2)
+  have hH := four_mul_card_le_of_notMem (fun x y ↦ mul_comm x y) sq_eq_one_M hHG hGa hGb hHa hHb
+    (QuotientGroup.mk_mul _ unitA unitB).symm hHab
+  have hSH : curveD.toAffine.selmerGroup₂ (𝓞 ℚ) (fun _ : Unit ↦ ℝ) ≤ H := fun m hm ↦ by
+    have hm' := (curveD.toAffine.mem_selmerGroup₂_iff (𝓞 ℚ) (fun _ : Unit ↦ ℝ)).mp hm
+    have hR := (mem_localCondition_real_iff curveD.toAffine he hmin _).mp (hm'.2.2 ())
+    exact ⟨⟨selmerGroup₂_curveD_le_selmerGroupA_139 _ hm, MonoidHom.mem_ker.mpr hR.2⟩,
+      MonoidHom.mem_ker.mpr hm'.1⟩
+  have hA : Nat.card A1 ≤ 64 := card_selmerGroupA_139_le
+  have hle8 : Nat.card H ≤ 8 := by omega
+  exact (Subgroup.card_le_of_le hSH).trans hle8
+
+/-- `curveD(ℚ)[2] = 0`: a 2-torsion point gives a rational root of the irreducible `f_D`. -/
+theorem card_ker_nsmul_two_curveD [inst : DecidableEq ℚ] :
+    Nat.card (nsmulAddMonoidHom (α := curveD.toAffine.Point) 2).ker = 1 := by
+  have hbot : (nsmulAddMonoidHom (α := curveD.toAffine.Point) 2).ker = ⊥ := by
+    refine (AddSubgroup.eq_bot_iff_forall _).mpr fun P hP ↦ ?_
+    rcases P with _ | ⟨x, y, h⟩
+    · rfl
+    · exfalso
+      rw [AddMonoidHom.mem_ker, nsmulAddMonoidHom_apply, two_nsmul,
+        add_eq_zero_iff_eq_neg, Point.neg_some, Point.some.injEq] at hP
+      have hy0 : y = 0 := by
+        have hneg : curveD.toAffine.negY x y = -y := by
+          simp [Affine.negY]
+        rw [hneg] at hP
+        linarith [hP.2]
+      have heq := (Affine.equation_iff x y).mp h.1
+      rw [hy0] at heq
+      have hroot : IsRoot curveD.toAffine.f x := by
+        rw [IsRoot, f_curveD]
+        simp only [eval_add, eval_sub, eval_mul, eval_pow, eval_X, eval_C, eval_ofNat]
+        change 0 ^ 2 + 0 * x * 0 + 0 * 0 =
+          x ^ 3 + (-139) * x ^ 2 + (-57963) * x + (-13428095 / 4) at heq
+        linarith
+      have h1 := natDegree_eq_of_degree_eq_some
+        (degree_eq_one_of_irreducible_of_root irreducible_f_curveD hroot)
+      have h3 : curveD.toAffine.f.natDegree = 3 := natDegree_f _
+      rw [h3] at h1
+      exact absurd h1 (by norm_num)
+  rw [hbot, AddSubgroup.card_bot]
+
+/-- **`rank curveD(ℚ) ≤ 3`**: `rank (37b3 ⊗ χ₋₁₃₉)(ℚ) ≤ 3`, by the 2-descent over `Cubic148`. -/
+theorem finrank_point_curveD_le_three [inst : DecidableEq ℚ] :
+    finrank ℤ curveD.toAffine.Point ≤ 3 := by
+  obtain rfl : inst = fun a b ↦ Classical.propDecidable (a = b) := Subsingleton.elim _ _
+  have h := curveD.toAffine.pow_rank_le_card_selmerGroup₂ (fun _ : Unit ↦ ℝ)
+  rw [@card_ker_nsmul_two_curveD (fun a b ↦ Classical.propDecidable (a = b)), mul_one] at h
+  have hle := h.trans card_selmerGroup₂_curveD_le_eight
+  have aux : ∀ r : ℕ, 2 ^ r ≤ 8 → r ≤ 3 := fun r hr ↦ by
+    by_contra h4
+    have h16 : 2 ^ 4 ≤ 2 ^ r := Nat.pow_le_pow_right (by norm_num) (by omega)
+    norm_num at h16
+    omega
+  exact aux _ hle
+
 end TauTrack.RankLadder.Rung3.Descent139
