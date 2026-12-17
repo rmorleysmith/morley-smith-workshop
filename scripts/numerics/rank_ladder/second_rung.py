@@ -10,10 +10,10 @@ For a level p, a prime ell (the Kolyvagin prime of the construction) and inert d
     Kolyvagin primes c of ell: c inert in K, c != p, ell | c + 1, ell | a_c(E).
 
 Asserted: the orbit check of cm_points (t_D from ideals = t_D from the ternary theta series); the Hecke relation on
-every conductor-m fibre (sum = prod a_{c_i} F(x^sigma)); lambda(c) = 0 mod ell for every single Kolyvagin prime
-(the parity of the definite side: complex conjugation inverts the generator and fixes F); the genus amplitude
-vanishes whenever E^{D1} and E^{D2} both have sign -1; rho-bar_{E, ell} is surjective (ell = 3: the 3-division
-polynomial has Galois group S_4).
+every conductor-m fibre (sum = prod a_{c_i} F(x^sigma)); lambda(c) = 0 mod ell for each of the four smallest
+Kolyvagin primes c (the parity of the definite side: complex conjugation inverts the generator and fixes F); the
+genus amplitude vanishes whenever E^{D1} and E^{D2} both have sign -1; rho-bar_{E, ell} is surjective (ell = 3: the
+3-division polynomial has Galois group S_4).
 Looked at: which lambda(c1 c2) are non-zero mod ell (Sweeting, arXiv 2012.11771, Theorem D: the least number of
 Kolyvagin primes with lambda(m) != 0 in O/I_m is max(r+, r-), here rank E^D when Sha is finite; lambda(m) = 0 in
 O/I_m implies lambda(m) = 0 mod ell, since ell divides every generator a_c, c + 1 of I_m).

@@ -205,8 +205,8 @@ Kolyvagin's conjecture and non-trivial elements in the Shafarevich–Tate group*
 norm `m` with cyclic quotient. On them, `Gal(K[m]/K[1])` acts by `J ↦ Jφ(β) + mR_σ`. The script computes
 `λ(m) = Σ_σ Σ_{e₁, e₂} e₁e₂ F(type of g₁^{e₁} g₂^{e₂} J_σ)` (Sweeting's `λ(m)`). Asserted on every fibre: the
 orbit is free, each generator has order `c + 1`, and the fibre sum is `a_{c₁}a_{c₂}F(x^σ)` (the Hecke relation;
-this is why `λ(m) mod 3` does not depend on the base ideals). Asserted for every single prime: `λ(c) ≡ 0 (mod 3)`
-(odd `ν(m)`, sign `+1`). `ρ̄_{E,3}` is surjective (asserted: the 3-division polynomial has Galois group `S₄`).
+this is why `λ(m) mod 3` does not depend on the base ideals). Asserted for each of the four smallest single
+primes: `λ(c) ≡ 0 (mod 3)` (odd `ν(m)`, sign `+1`). `ρ̄_{E,3}` is surjective (asserted: the 3-division polynomial has Galois group `S₄`).
 
 Results (`second_rung.py 11 3 12 …` and `second_rung.py 17 3 20 …`; 12 or 20 pairs taken in order of increasing
 `(c₁ + 1)(c₂ + 1)` among the eight smallest Kolyvagin primes):
