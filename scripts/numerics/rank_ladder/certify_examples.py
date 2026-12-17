@@ -8,7 +8,8 @@ For each (family, D) (or (32a2, n) for the congruent-number curve E_n : y^2 = x^
   2. Asserted: r = pi_D (mod 2), the root number of E^D is (-1)^r, and the conductor of E^D is N D^2 (N prime to D;
      for the congruent family, the conductor is printed).
   3. For an inert D (pi_D = 0) of a prime-level family: t_D = 0 asserted from Gross's ternary theta series
-     (gross_data.Level), as Gross's formula and Kolyvagin's theorem require for rank >= 2. For a split D (pi_D = 1):
+     (gross_data.Level), as Gross's formula and Kolyvagin's theorem require for rank >= 2. For the congruent-number
+     curve with pi = 0: Tunnell's amplitude (A_n - 2 B_n, or C_n - 2 D_n for n even) asserted to vanish. For a split D (pi_D = 1):
      the Heegner point y_D is torsion, since a non-torsion y_D would give rank E(K) = 1 (Kolyvagin), while
      rank E(K) = rank E(Q) + rank E^D(Q) = r >= 3 (printed, not computed).
   4. Where the conductor is at most LMAX: ellanalyticrank and the analytic order of Sha from ellbsd and the
@@ -28,6 +29,33 @@ import gross_data  # noqa: E402
 
 pari = gross_data.pari
 CURVES = {"11a1": 11, "17a1": 17, "19a1": 19, "37b1": 37, "67a1": 67, "109a1": 109}
+
+
+def reps(m, a, b, c):
+    """#{(x, y, z) in Z^3 : a x^2 + b y^2 + c z^2 = m}."""
+    from math import isqrt
+    n = 0
+    z = 0
+    while c * z * z <= m:
+        y = 0
+        while c * z * z + b * y * y <= m:
+            r = m - c * z * z - b * y * y
+            if r % a == 0:
+                x2 = r // a
+                x = isqrt(x2)
+                if x * x == x2:
+                    n += (1 if x == 0 else 2) * (1 if y == 0 else 2) * (1 if z == 0 else 2)
+            y += 1
+        z += 1
+    return n
+
+
+def tunnell_amplitude(n):
+    """Tunnell's definite amplitude of the congruent-number curve E_n (n squarefree): A_n - 2 B_n for n odd,
+    C_n - 2 D_n for n even (Tunnell 1983; corpus STRUCTURES 1.285). L(E_n, 1) = 0 iff it vanishes."""
+    if n % 2:
+        return reps(n, 1, 2, 8) - 2 * reps(n, 1, 2, 32)
+    return reps(n // 2, 1, 4, 8) - 2 * reps(n // 2, 1, 4, 32)
 
 
 def main():
@@ -66,6 +94,9 @@ def main():
         if fam != "32a2":
             assert N == CURVES[fam] * D * D, (fam, D, N)
         line = f"{label}: pi = {pi}, rank {rank} (ellrank lo = hi), conductor {N}"
+        if fam == "32a2" and pi == 0:
+            assert tunnell_amplitude(n) == 0, n
+            line += "; Tunnell's amplitude = 0"
         if fam != "32a2":
             if pi == 0:
                 if p not in levels:

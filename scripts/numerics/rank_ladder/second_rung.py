@@ -14,7 +14,9 @@ every conductor-m fibre (sum = prod a_{c_i} F(x^sigma)); lambda(c) = 0 mod ell f
 (the parity of the definite side: complex conjugation inverts the generator and fixes F); the genus amplitude
 vanishes whenever E^{D1} and E^{D2} both have sign -1; rho-bar_{E, ell} is surjective (ell = 3: the 3-division
 polynomial has Galois group S_4).
-Looked at: which lambda(c1 c2) are non-zero mod ell; the floats L(E^{D1}, 1) L(E^{D2}, 1) next to theta(chi).
+Looked at: which lambda(c1 c2) are non-zero mod ell (Sweeting, arXiv 2012.11771, Theorem D: the least number of
+Kolyvagin primes with lambda(m) != 0 in O/I_m is max(r+, r-), here rank E^D when Sha is finite; lambda(m) = 0 in
+O/I_m implies lambda(m) = 0 mod ell, since ell divides every generator a_c, c + 1 of I_m).
 
 Run from the workshop root:
     python -I scripts/numerics/rank_ladder/second_rung.py <p> <ell> <npairs> <D1,D2,...>
