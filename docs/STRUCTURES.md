@@ -11320,3 +11320,45 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Open.** Gross's formula over `ℝ`. The corpus's `gross_formula_of_orth` is written over `ℚ` (`ψ : ι → ℚ`, `wpair`,
   `heightForm`).
 - **Interactions.** 1.339, 1.345; T021, T022.
+
+### 1.351 Rank three rests on Gross–Zagier alone; rung 4 at `17a1 ⊗ χ₋₃₀₁₉₉` (17 Dec 2026, lane `lane/rank-ladder-4`)
+
+- **Status.**
+  - Lean: `tau-track/TauTrack/RankLadder/Rung3/{Rel139, Ball, Table37a, Discs139, Distinct139}.lean`,
+    `Rung1/Level17_19.lean`, `Rung4/{Slices, RankLowerOdd, Geometric17m30199, Curve17m30199, Rule17m30199}.lean`.
+  - Review: clean rebuild under an 8 GB cap, peaking at 6.9 GB; all 818 theorems print only the standard axioms.
+  - Scripts: `gen_distinct139.py` reproduces the enclosures, and `gen_twist_rung1.py 11 −19` / `11 −43` regenerate
+    both level-11 files byte for byte. `gen_rung4_17m30199.py` checks the rung-4 data.
+  - Report: `docs/RANK-LADDER-LEAN-4.md`.
+- **Statement.**
+  1. **The three `−139` Heegner `x`-coordinates are distinct, with no hypothesis** (`xH_pairwise_ne`).
+     - A weight-16 Sturm identity at level 37 (bound 50) makes `x_b` a root of a quadratic over `ℚ(f_a, f_b)`.
+       Reducing the line's cubic modulo it leaves a linear relation, so `xᵢ = xₖ` would force `Δᵢₖ = 0`.
+     - Certified enclosures checked by the kernel exclude that: `|Δ₀₁| ≈ 9.1·10⁷`, `|Δ₀₂| ≈ 6.0·10⁹` and
+       `|Δ₁₂| ≈ 3.0·10¹³`, each with a radius below 1%.
+     - The enclosures sum `q`-series to `n = 140`. The tail is bounded by `|aₙ| ≤ n²`, which comes from the corpus's
+       `abs_LFunction_le_sq` through the modularity of 37a1 and 37b1.
+     - So the Heegner trace is 0 and `KolyvaginRankOne139` holds, both with no hypothesis. `ShimuraReciprocity139`
+       (1.346) is no longer used.
+     - **Weak BSD for `37b1 ⊗ χ₋₁₃₉` (`ord = rank = 3`) now rests on `GrossZagier bridge37b` alone**, the classical
+       theorem of Gross–Zagier (1986).
+  2. **Rung 1 at 17 and 19, with no hypotheses** (`rung1_level17`, `rung1_level19`). Over `ℚ(√−2)`: rank 1 and
+     `Ш[p] = 0` over `K`, and weak BSD for `17a1 ⊗ χ₋₈` and `19a1 ⊗ χ₋₈`. The corpus has Heegner systems at these
+     levels only over `ℚ(√−2)`.
+  3. **Rung 4 at `17a1 ⊗ χ₋₃₀₁₉₉`.**
+     - `e(−30199) = (120, 120)`, so `t_D = 0`: the Gross point is `80` times the equilibrium (`grossPoint_m30199`),
+       with no hypothesis. The kernel counts are split into slices.
+     - `rank ≥ 4`, unconditional (`four_le_finrank_point_EQ`). This uses four points and functionals through `ℓ = 3`
+       (`RankLowerOdd`), because the twist has a rational 2-torsion point.
+     - The twist's coefficients are those of `f₁₇ ⊗ χ₋₃₀₁₉₉`.
+     - `ord ≥ 2`, given `GrossProp64` at `−30199` (`rung4_17m30199`).
+- **Named hypotheses.**
+  - `GrossZagier bridge37b`.
+  - `GrossProp64` at `D = −30199 = −13·23·101`. The corpus proves Prop. 6.4 only at prime `|D|`; T022 gives it for
+    every `D`.
+- **Open.**
+  - `ord ≥ 4` at rung 4, which is two Kolyvagin primes deeper (1.349).
+  - `rank ≤ 4`, which needs a 2-descent over the cubic 2-division field.
+  - Rung 1 at the other class-number-one fields, where the corpus has no Heegner systems.
+  - Depth `n` at 37.
+- **Interactions.** 1.325, 1.342, 1.346, 1.349; `docs/RANK-LADDER.md` §1; CORNERS-KEY-FACTS K18.

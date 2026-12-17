@@ -188,7 +188,8 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   when `N` splits (count `0`, `π_D = 1`). The amplitude is a lattice sum (inert) or a Heegner point (split).
 - Status: `[Lean]` the rule and rungs 0–2 (1.337); the parity bit as `e(D) = 0` at nine levels, and
   `rank (37b1 ⊗ χ₋₁₃₉)(ℚ) = 3` unconditionally (1.342); rung 1 at `11a1 ⊗ χ₋₁₉`, `χ₋₄₃` with no hypotheses, and the
-  three `−139` Heegner points on one line (1.346); `[Lean, named hypothesis]` `ord = 3` at rung 3;
+  three `−139` Heegner points on one line, their trace zero with no hypothesis, so `ord = 3` rests on Gross–Zagier
+  alone, and rank `≥ 4` with `t_D = 0` at `17a1 ⊗ χ₋₃₀₁₉₉` (1.346, 1.351);
   `[script]` ranks 4 and 5 in the families, so the next jumps are `2 → 4` and `3 → 5`; each rung of 2 is two Kolyvagin
   primes deeper, and the derived amplitudes `λ(c₁c₂)` mod 3 separate rank 4 from rank 2 (1.349); `[Lean]` the derivative series
   for every rung, with the second vanishing open; `[reading]` rungs beyond 3 by depth
