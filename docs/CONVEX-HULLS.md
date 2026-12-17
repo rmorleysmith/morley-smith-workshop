@@ -21,7 +21,7 @@ Scripts are in `scripts/numerics/convex_hulls/`, each with its output (`*.out`).
 | §5 item | Result |
 |---|---|
 | 1. Units | At every class of the 13 levels the units' hull is a segment, square or regular hexagon (`w = 1, 2, 3`). At `p = 2` it is the 24-cell, f-vector `(24, 96, 96, 24)`, with regular octahedral facets. At `p = 3` it is the 6,6-duopyramid, f-vector `(12, 48, 72, 36)`. `[script]` |
-| 4. Equilibrium | `e(D)` is mirror-symmetric for every `D` (`[script]`), so the hull lives in the mirror-invariant simplex. At 11 of 13 levels it *is* that simplex, and its vertices are the `D` whose CM points all reduce to one mirror orbit. The distance to the equilibrium decays like `\|D\|^{−1/4}` in mean square (`[computed]`). At `h = 2` the rank-two `D` sit exactly at the equilibrium. |
+| 4. Equilibrium | `e(D)` is mirror-symmetric for every `D` computed, `|D| ≤ 30000` (`[script]`), so the hull lives in the mirror-invariant simplex. At 11 of 13 levels it *is* that simplex, and its vertices are the `D` whose CM points all reduce to one mirror orbit. The distance to the equilibrium decays like `\|D\|^{−1/4}` in mean square (`[computed]`). At `h = 2` the rank-two `D` sit exactly at the equilibrium. |
 | 5. Mordell–Weil | Hexagons in rank 2 and truncated octahedra in rank 3: the generic Voronoi types, with no pattern beyond genericity (`[computed]`). Correction: the corpus generators of `11a1 ⊗ χ₋₁₀₀₇` span a sublattice of index 3 (`[script]`). |
 | 6. Heegner | For 37a1, `y_D = n_D·P` exactly, with `n_D = −u_D·c(\|D\|)` for the 37a1 eigenform `g` of Kohnen's plus space `S⁺_{3/2}(148)`, at 150 discriminants (`[script]`). Collinearity is automatic in rank one; the coordinates are the content. |
 | 3. Newton polygon | At good primes, one slope exactly when the curve is supersingular, which is exactly when `j(E) mod ℓ` is a configuration at level `ℓ` (`[script]`). At its own level the curve has multiplicative reduction, so §5 item 3 is restated below. |
@@ -119,7 +119,7 @@ discriminants per level).
    every fundamental `|D| ≤ 103`, at 13–20 discriminants per level.
 2. **Eichler.** Every `m_i(D)` is an integer, and `Σ_i m_i(D) = 2h(D)`, at 57,807 pairs `(p, D)`.
 3. **The mirror.**
-   - `m_{σ(i)}(D) = m_i(D)` for every `D`, where `σ` is the isometry pairing of the cells (1.328).
+   - `m_{σ(i)}(D) = m_i(D)` for every `D` computed (`|D| ≤ 30000`), where `σ` is the isometry pairing of the cells (1.328).
    - So `e(D)` lies in the mirror-invariant face `Δ^σ`. This is the simplex on the `σ`-orbits, and its vertices are
      the orbit barycentres.
 4. **Dimension.**

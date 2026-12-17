@@ -131,16 +131,17 @@ picture, each with its status. The computations are in `docs/CONVEX-HULLS.md`, w
      its roots in `𝔽_p` number the doubled cells (`newton_polygons.py`). `[classical]` Deuring.
 4. **Equidistribution.**
    - `e(D)/|e(D)|` lies in the simplex of probability measures on the classes. As `|D| → ∞` it tends to the
-     equilibrium `(1/w_i)/Σ(1/w_j)`. This is the supersingular analogue of Duke (1988), through Gross's formula and
-     subconvex bounds for the twists.
+     equilibrium `(1/w_i)/Σ(1/w_j)`. This is the supersingular analogue of Duke (1988), proved through Gross's formula and
+     subconvex bounds for the twists (Michel, Ann. of Math. 160 (2004)).
    - `e(D)` is fixed by the mirror, so it moves in the mirror-invariant simplex.
    - At 11 of the 13 levels the convex hull of all `e(D)/|e(D)|` is that whole simplex. Its vertices are the `D` whose
      CM points all reduce to one mirror orbit (`−3`, `−4`, `−7`, … of class number 1 or 2). At 89 and 197 some orbits
      are never reached for `|D| ≤ 30000`, and the hulls have extra vertices.
    - The amplitude `t_D` is the displacement of `e(D)` along `ψ`. Vanishing means that `e(D)` lies on the hyperplane
-     `ψ^⊥` through the equilibrium. At the levels with two classes (11, 17, 19) the rank-two `D` sit exactly at the
-     equilibrium.
-   - The distance to the equilibrium decays like `|D|^{−1/4}` in mean square, as the Lindelöf hypothesis predicts.
+     `ψ^⊥` through the equilibrium. At the levels with two classes (11, 17, 19) there is one fluctuation direction, so the
+     rank-two `D` sit exactly at the equilibrium.
+   - `[computed]` The distance to the equilibrium decays like `|D|^{−1/4}` in mean square. That is the rate the Lindelöf
+     hypothesis predicts through Gross's formula, since `h(D)` grows like `|D|^{1/2}`.
    - **Terminology.** The *convexity bound* for `L(E^D, 1)` is a different use of the word. It comes from the
      Phragmén–Lindelöf convexity of `log|L|` in `Re s`, not from a convex hull. Through Gross's formula, a
      subconvex bound in `D` is equivalent to `e(D)` approaching the equilibrium faster than the trivial rate (Michel,
