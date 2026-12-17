@@ -137,7 +137,7 @@ auxiliary field must be fixed throughout the comparison.
 |---|---|
 | S1 | `system` constructs the point over the required ring class field for every finite set. |
 | S2 | `lifted_trace` uses the prescribed group-ring generator and normalisation. |
-| S3ₖ | Open. Compare reduction of every conjugate with Frobenius after multiplication by a common $k$ prime to $p$. |
+| S3ₖ | [Proved with $k=2$](FROBENIUS-TWISTS.md#1-a-uniform-reduction-theorem) outside a fixed finite set. This works for every odd descent prime. |
 | S4 | Open. Obtain the sign $-1$ conjugation relation up to a Galois translate and torsion. |
 | S5 | `trace_empty` descends to the same $y_K$ for every $p$ and exceptional set. |
 
@@ -147,10 +147,11 @@ $q$ unramified in $K$, and $y_K\notin p^{v_p(|A/2|)+1}W(K)$ for the Gross
 amplitude $A$. The [existing descent](../tau-track/TauTrack/Corners/InertTwists/GlobalInput.lean) then applies.
 The reverse Selmer divisibilities at primes dividing $A/2$ remain separate.
 
-A next calculation is to compare the two relative kernels on the vertical
-edges after reduction at $r$. The character on the root should be tracked
-through Frobenius there. Equality of Frobenius **traces** in the coefficient
-calculation alone gives no congruence of the reduced **points**.
+[FrobeniusTower](../tau-track/TauTrack/Corners/InertTwists/FrobeniusTower.lean)
+now supplies the S3ₖ component for all four models. The sign on the twisting
+root cancels the sign from the change of conductor. See the
+[conductor square argument](FROBENIUS-TWISTS.md#2-why-the-two-paths-agree)
+and the [remaining metaplectic matching test](FROBENIUS-TWISTS.md#3-the-siegelmetaplectic-bsd-conjecture).
 
 ## 5. Where Beilinson–Bloch enters the corpus
 

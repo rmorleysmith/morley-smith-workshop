@@ -80,6 +80,11 @@ For each odd prime ℓ the remaining input to the Kolyvagin upper bound is
    with a finite exceptional set and good reduction outside it,
 3. a trace y outside ℓ^(vℓ(B)+1) W(K).
 
+The [twisted point construction](HEEGNER-TWISTS.md) and
+[Frobenius theorem](FROBENIUS-TWISTS.md) supply the field, points, norm law,
+reduction after doubling and common bottom trace. The sign −1 conjugation
+law and the divisibility bound on that trace remain open.
+
 The field and exceptional set may vary with ℓ. The exceptional set may
 include auxiliary primes from a construction. `GlobalInput.of_mul` allows
 a multiplier prime to ℓ. The theorem `trace_bound` gives a sufficient

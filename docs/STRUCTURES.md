@@ -11565,3 +11565,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   and an auxiliary field unramified at q.
 - **Lean.** `ReadySource.deep` and `ReadySource.globalInput` in TwistedDescent.
   **Classical links.** Kolyvagin. **Interactions.** 1.360, 1.363–1.364.
+
+### 1.366 Frobenius on every twisted Heegner conjugate (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Reduction through the conductor square](FROBENIUS-TWISTS.md).
+- **Statement.** In 1.363–1.365, away from N, q and the divisors of twice the chart
+  denominator, S3₂ holds for all four families at arbitrary depth. Restriction
+  bijects the vertical kernels. The sign of Frobenius on √(−q) cancels the
+  conductor sign change. Doubling kills the Fricke translation and is a unit
+  at every odd descent prime.
+- **Lean.** `conductorSquare`, `ReadySource.trace_frob`, `PrimeModel.frobenius`,
+  `PrimeModel.exists_frobenius_tower` and `ReadySource.global_of_conjugation`.
+  **Classical links.** Kronecker, Fricke, Kolyvagin. **Interactions.** 1.360, 1.363–1.365.
+
+### 1.367 Reversal and the sign at a gap (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Frobenius pencil](FROBENIUS-TWISTS.md#4-what-the-pencil-remembers).
+- **Statement.** At good unramified primes an odd fundamental twist preserves
+  the integral degree pencil up to a determinant-one shear. The normalized
+  point-count matrix is invariant under reversal. The twist acts by the sign
+  raised to the gap between indices, preserving every finite sample's
+  characteristic polynomial. For negative sign the full matrix is unchanged
+  exactly at trace zero.
+- **Lean.** `twist_degree_shear`, `countToeplitz_reverse`, `countBlock_twist_charpoly`
+  and `countToeplitz_twist_eq_iff`. **Classical links.** Hasse, Weil.
+  **Interactions.** Hub/FrobeniusPencil, Hub/RelativePencil, S75/WeilPencil.
+
+### 1.368 Realization and matching for the inert prime twists (17 Dec 2026)
+
+- **Status.** [Lean, branch, conditional] [Siegel–metaplectic BSD](FROBENIUS-TWISTS.md#3-the-siegelmetaplectic-bsd-conjecture).
+- **Statement.** For each of the four families with N nonsquare modulo q, the
+  twisted form gives a datum with rank zero and leading value Ω A²/4 given
+  its rank-zero tower witness at Nq². For any datum matching is equivalent
+  to the odd Selmer orders. Given S4 and the trace bound for each odd prime
+  on towers as in 1.366, only the reverse divisibilities at primes dividing A/2
+  remain in that equivalence.
+- **Lean.** `metaplectic_iff_realization_and_strong`, `squareDatum`, the four
+  `primeDatum` constructors, `FamilyData.matches_iff_selmer` and
+  `LocalFamily.tower_matching`. **Classical links.** Gross, Böcherer, Tate.
+  **Interactions.** 1.360, 1.366, GrossZagier/SiegelMetaplecticBSD.

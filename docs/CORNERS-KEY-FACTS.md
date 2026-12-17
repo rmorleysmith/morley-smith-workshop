@@ -261,6 +261,24 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   least m powers of p. The trace to K is a single integral genus-character sum.
 - Status on this branch is `[Lean, branch]` 1.363–1.365. [Point construction and open inputs](HEEGNER-TWISTS.md).
 
+**K27. The conductor sign cancels the root sign under Frobenius.**
+- At every depth, each conjugate reduces after doubling to Frobenius of the
+  corresponding lower conjugate after doubling. The same multiplier works
+  at every odd descent prime. Conjugation and bottom trace divisibility remain open.
+- Status on this branch is `[Lean, branch]` 1.366. [Conductor square](FROBENIUS-TWISTS.md).
+
+**K28. The sign survives in the gaps of the point-count matrix.**
+- Twisting preserves the proper class of the Frobenius degree pencil and the
+  characteristic polynomial of every finite sample of the point-count matrix.
+  A negative twist sign is visible at gap one exactly when the trace is nonzero.
+- Status on this branch is `[Lean, branch]` 1.367. [Pencil and reversal](FROBENIUS-TWISTS.md#4-what-the-pencil-remembers).
+
+**K29. The same odd Selmer tests decide metaplectic matching.**
+- At the four inert prime twists the analytic datum is constructed given
+  the rank-zero tower witness at the twisted level. For any datum the
+  matching condition is equivalent to the exact odd Selmer orders.
+- Status on this branch is `[Lean, branch]` 1.368. [Realization and matching](FROBENIUS-TWISTS.md#3-the-siegelmetaplectic-bsd-conjecture).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |
