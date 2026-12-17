@@ -120,12 +120,33 @@ def corpus_psis(p):
             re.findall(rf"^def psi{p}_(\d+) : Fin \d+ → ℤ := !\[([^\]]*)\]", txt, re.M)}
 
 
+def level_file(p):
+    """Round two's Level{p}.lean, or this round's Mirror{p}.lean (levels 43 and 53)."""
+    for name in (f"Level{p}.lean", f"Mirror{p}.lean"):
+        if (OUT / name).exists():
+            return OUT / name
+    return None
+
+
 def mirror(p):
-    path = OUT / f"Level{p}.lean"
-    if not path.exists():
+    path = level_file(p)
+    if path is None:
         return None
     m = re.search(rf"^def mirror{p} : Fin \d+ → Fin \d+ := !\[([^\]]*)\]", path.read_text(), re.M)
     return G.parse_vec(m.group(1)) if m else None
+
+
+def per_d(p):
+    """(tag, D, e, source) for the D with an embedding vector in the corpus or in Mirror{p}.lean."""
+    out = []
+    for path in (TT / "GrossPrime" / f"Q{p}GrossSmall.lean", TT / "GrossPrime" / f"Q{p}GrossPrimeD.lean",
+                 TT / "Corners" / "Twists" / f"Q{p}GrossSmall.lean", OUT / f"Mirror{p}.lean"):
+        if not path.exists():
+            continue
+        for m in re.finditer(rf"^theorem emb{p}_(m\d+|neg_three|neg_four) : emb{p} \((-\d+)\) = !\[([^\]]*)\]",
+                             path.read_text(), re.M):
+            out.append((m.group(1), int(m.group(2)), G.parse_vec(m.group(3)), path.name))
+    return out
 
 
 def solve_cert(psis, h, i0=0):
@@ -181,8 +202,9 @@ def gen(p):
     w, h, r, B, orbs = H.level(p, verbose=False)
     psis = corpus_psis(p)
     sigma = mirror(p)
-    has_level = (OUT / f"Level{p}.lean").exists()
-    data = G.per_d(p) if has_level else []
+    lf = level_file(p)
+    has_level = lf is not None
+    data = per_d(p) if has_level else []
     ells = sorted({l for o in orbs for l in o["aps"]})
     assert all(l <= 11 for l in ells)
 
@@ -217,7 +239,7 @@ def gen(p):
       "Released under Apache 2.0 license as described in the file LICENSE.\n-/")
     A("import TauTrack.Corners.Simplex.Orbit")
     if has_level:
-        A(f"import TauTrack.Corners.Simplex.Level{p}")
+        A(f"import TauTrack.Corners.Simplex.{lf.stem}")
     else:
         A(f"import TauTrack.TernarySplit.Q{p}Eigen")
     A("")
@@ -291,7 +313,7 @@ def gen(p):
     A(f"namespace TauTrack.Corners.Simplex.Q{p}")
     A("")
     if has_level:
-        lv = (OUT / f"Level{p}.lean").read_text()
+        lv = lf.read_text()
         body = lv[lv.index(f"namespace TauTrack.Corners.Simplex.Q{p}"):]
         for line in body.splitlines()[1:]:
             if line.startswith("open "):
@@ -854,9 +876,217 @@ def gen(p):
     return "\n".join(L) + "\n"
 
 
+# ---------------------------------------------------------------- the mirror at 43 and 53
+
+MIRROR = {43: dict(newform="TauTrack.BSDLadder.Newform43", curve="43a1"),
+          53: dict(newform="TauTrack.BSDLadder.Level53", curve="53a1")}
+
+
+def tdet(S):
+    return (S[0][0] * (S[1][1] * S[2][2] - S[1][2] ** 2) - S[0][1] * (S[0][1] * S[2][2] - S[1][2] * S[0][2])
+            + S[0][2] * (S[0][1] * S[1][2] - S[1][1] * S[0][2]))
+
+
+def tern_count(S, n):
+    """#{y : y^T S y = n} over the box |y_k| <= b_k, b_k minimal with A_kk n < det (b_k + 1)^2
+    (the bound of GrossPrime.SmallD.tf_box)."""
+    d = tdet(S)
+    A = [S[1][1] * S[2][2] - S[1][2] ** 2, S[0][0] * S[2][2] - S[0][2] ** 2, S[0][0] * S[1][1] - S[0][1] ** 2]
+    assert d > 0 and min(A) > 0 and S[1][1] > 0 and S[2][2] > 0
+    bs = []
+    for k in range(3):
+        b = 0
+        while not (A[k] * n < d * (b + 1) ** 2):
+            b += 1
+        bs.append(b)
+    cnt = 0
+    for x in range(-bs[0], bs[0] + 1):
+        for y in range(-bs[1], bs[1] + 1):
+            for z in range(-bs[2], bs[2] + 1):
+                v = (x, y, z)
+                if sum(S[a][b] * v[a] * v[b] for a in range(3) for b in range(3)) == n:
+                    cnt += 1
+    return bs, cnt
+
+
+def tern_forms(p):
+    txt = (TT / "TernarySplit" / f"Q{p}Orders.lean").read_text()
+    out = {}
+    for i, body in re.findall(rf"^def S{p}_(\d+) : Matrix \(Fin 3\) \(Fin 3\) ℤ := !!\[([^\]]*)\]", txt, re.M):
+        out[int(i)] = [[int(x) for x in r.split(",")] for r in body.split(";")]
+    return [out[i] for i in range(len(out))]
+
+
+def gp_mirror(p):
+    saved = sys.argv
+    sys.argv = ["gross_points", str(TT / "TernarySplit")]
+    import gross_points as GP  # noqa: E402
+    sys.argv = saved
+    h, w, diag, forms = GP.level_data(p)
+    return GP.mirror(diag)
+
+
+def gen_mirror(p, qmax=151):
+    w = H.read_w(p)
+    h = len(w)
+    psi = corpus_psis(p)[0]
+    sig = gp_mirror(p)
+    assert all(w[sig[i]] == w[i] for i in range(h))
+    assert all(psi[sig[j]] == -psi[j] for j in range(h)), "the rational newform is mirror-odd"
+    S = tern_forms(p)
+    assert len(S) == h
+    corpus = [(t, D, e) for t, D, e, src in per_d(p) if src != f"Mirror{p}.lean"]
+    new = []
+    for q in range(3, qmax + 1):
+        if not pari.isprime(q) or q % 4 != 3 or int(pari.kronecker(-q, p)) != -1:
+            continue
+        if any(D == -q for _, D, _ in corpus):
+            continue
+        boxes = [tern_count(S[i], q) for i in range(h)]
+        new.append((f"m{q}", -q, [c for _, c in boxes], boxes))
+    for t, D, e in corpus:
+        assert [tern_count(S[i], -D)[1] for i in range(h)] == e
+    for _, _, e, _ in new:
+        assert all(e[sig[i]] == e[i] for i in range(h)) and sum(a * b for a, b in zip(psi, e)) == 0
+    pp = sum(w[i] * psi[i] ** 2 for i in range(h))
+    nf = MIRROR[p]["newform"]
+    L = []
+    A = L.append
+    A("/-\nCopyright (c) 2026 The TauTrack contributors. All rights reserved.\n"
+      "Released under Apache 2.0 license as described in the file LICENSE.\n-/")
+    A("import TauTrack.Corners.Simplex.Orbit")
+    A(f"import TauTrack.Corners.Twists.Q{p}GrossSmall")
+    A("import TauTrack.GrossPrime.PrimeD")
+    A("")
+    A("/-!")
+    A(f"# Level {p}: the mirror, the Gross points, and the hyperplane of the rank-one newform")
+    A("")
+    A(f"At level `{p}` there are `{h}` classes, `w = {G.vec_str(w)}`. The rational newform `f = cusp{p}`")
+    A(f"(the curve {MIRROR[p]['curve']}) has `w_{p} = +1`, root number `−1`, and Brandt eigenvector")
+    A(f"`ψ = psi{p}_0 = {G.vec_str(psi)}` (`Σ_i w_i ψ_i² = {pp}`).")
+    A("")
+    A(f"* `mul_eq_zero_iff_mem_hyperplane_{p}`: from Gross's formula (`Corners.Twists.gross_formula_{p}`),")
+    A(f"  for every negative fundamental `D` with `χ_D({p}) = −1` and Gross's Proposition 6.4 for `c_D`:")
+    A(f"  **`L(f, 1) L(f ⊗ χ_D, 1) = 0 ⟺ e(D) ∈ ψ^⊥`**.")
+    A(f"* `mirror{p}`: the mirror permutation `σ = {G.vec_str(sig)}` as data (computed in")
+    A(f"  `scripts/numerics/convex_hulls/gross_points.py` from the isomorphisms of the norm forms of the")
+    A(f"  maximal orders; the mirror in general is not proved here); `mirror{p}_involutive`,")
+    A(f"  `w{p}_comp_mirror`: `σ` is an involution preserving the weights; `psi{p}_0_odd`: `ψ ∘ σ = −ψ`.")
+    A(f"* `mem_hyperplane_of_mirror_{p}`: **every `σ`-invariant `e` lies on `ψ^⊥`**;")
+    A(f"  `mul_eq_zero_of_mirror_{p}`: with Proposition 6.4, `L(f, 1) L(f ⊗ χ_D, 1) = 0` at every")
+    A(f"  `σ`-invariant Gross point (the root number of `f` is `−1`).")
+    A(f"* `emb{p}_<D>`, `emb{p}_comp_mirror_<D>`: the embedding numbers at the negative prime")
+    A(f"  discriminants `D = −q`, `q ≡ 3 mod 4`, `q ≤ {qmax}`, with `χ_D({p}) = −1` (`fund_<D>`: `D` is")
+    A(f"  fundamental), and **`e(D) ∘ σ = e(D)` for every listed `D`**, the corpus's included:")
+    for t, D, e in corpus:
+        A(f"  `D = {D}`: `e = {G.vec_str(e)}` (`Corners.Twists.Q{p}GrossSmall`);")
+    for i, (t, D, e, _) in enumerate(new):
+        A(f"  `D = {D}`: `e = {G.vec_str(e)}`" + ("." if i == len(new) - 1 else ";"))
+    A("")
+    A("Classical links (recalled): B. Gross, *Heights and the special values of L-series* (1987),")
+    A("§3 and Prop. 11.2; M. Eichler (1955). No novelty is claimed.")
+    A("")
+    A("Generated by `scripts/numerics/convex_hulls/gen_orbit_levels.py`.")
+    A("-/")
+    A("")
+    A("open Complex ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti")
+    A("open scoped MatrixGroups")
+    A("")
+    A(f"namespace TauTrack.Corners.Simplex.Q{p}")
+    A("")
+    A("open TauTrack.Corners.Trace TauTrack.Corners.Simplex TauTrack.GrossPrime")
+    A(f"open TauTrack.Corners.Twists.Q{p}")
+    A(f"open TauTrack.Siegel.LatticeCholesky TauTrack.TernarySplit.ThetaBrandt TauTrack.TernarySplit.Q{p}")
+    A("open TauTrack.GrossZagier TauTrack.GrossZagier.RankinSelbergOne TauTrack.GrossZagier.GrossTraceLocal")
+    A("open TauTrack.S75.TwistFricke (chiD)")
+    A(f"open {nf}")
+    A("")
+    A(f"theorem w{p}_pos' : ∀ i, 0 < w{p} i := by decide")
+    A("")
+    A(f"theorem psi{p}_deg : (fun i ↦ (psi{p}_0 i : ℚ)) ∈ (degZero : Submodule ℚ (Fin {h} → ℚ)) :=")
+    A(f"  intCast_mem_degZero (by decide)")
+    A("")
+    A(f"/-- **The hyperplane of the newform**: `L(f, 1) L(f ⊗ χ_D, 1) = 0 ⟺ e(D) ∈ ψ^⊥`. -/")
+    A(f"theorem mul_eq_zero_iff_mem_hyperplane_{p} {{D : ℤ}} [NeZero D.natAbs] (hD_neg : D < 0)")
+    A(f"    (hD_fund : Int.IsFundamentalDiscr D) (hχ : chiD hD_fund ({p} : ZMod D.natAbs) = -1)")
+    A(f"    (hP : GrossProp64 {p} latAll{p} hD_fund (grossPoint w{p} (emb{p} D))) :")
+    A(f"    ModularForm.L two_pos cusp{p} 1 * ModularForm.L two_pos (twistChiD {p} hD_fund cusp{p}) 1 = 0 ↔")
+    A(f"      (fun i ↦ (emb{p} D i : ℚ)) ∈ hyperplane (fun i ↦ (psi{p}_0 i : ℚ)) := by")
+    A(f"  rw [mem_hyperplane]")
+    A(f"  exact mul_eq_zero_iff_of_gross_formula (ne_zero_of_heckeSeq isWeightTwoHeckeSeq{p}) hD_neg.ne")
+    A(f"    (by norm_num) (gross_formula_{p} hD_neg hD_fund hχ hP)")
+    A("")
+    A(f"/-- **The mirror** `σ = {G.vec_str(sig)}` (data). -/")
+    A(f"def mirror{p} : Fin {h} → Fin {h} := {lvec(sig)}")
+    A("")
+    A(f"theorem mirror{p}_involutive : ∀ i, mirror{p} (mirror{p} i) = i := by decide")
+    A("")
+    A(f"theorem w{p}_comp_mirror : w{p} ∘ mirror{p} = w{p} := by decide")
+    A("")
+    A(f"/-- The newform is odd under the mirror: `ψ ∘ σ = −ψ`. -/")
+    A(f"theorem psi{p}_0_odd : ∀ j, psi{p}_0 (mirror{p} j) = -psi{p}_0 j := by decide")
+    A("")
+    A(f"/-- **Every mirror-invariant point lies on the hyperplane of the newform.** -/")
+    A(f"theorem mem_hyperplane_of_mirror_{p} (e : Fin {h} → ℕ) (he : e ∘ mirror{p} = e) :")
+    A(f"    (fun i ↦ (e i : ℚ)) ∈ hyperplane (fun i ↦ (psi{p}_0 i : ℚ)) := by")
+    A(f"  rw [natCast_mem_hyperplane_iff]")
+    A(f"  exact sum_mul_eq_zero_of_odd mirror{p}_involutive psi{p}_0 psi{p}_0_odd e he")
+    A("")
+    A(f"/-- **The central product vanishes at every mirror-invariant Gross point.** -/")
+    A(f"theorem mul_eq_zero_of_mirror_{p} {{D : ℤ}} [NeZero D.natAbs] (hD_neg : D < 0)")
+    A(f"    (hD_fund : Int.IsFundamentalDiscr D) (hχ : chiD hD_fund ({p} : ZMod D.natAbs) = -1)")
+    A(f"    (hP : GrossProp64 {p} latAll{p} hD_fund (grossPoint w{p} (emb{p} D)))")
+    A(f"    (he : emb{p} D ∘ mirror{p} = emb{p} D) :")
+    A(f"    ModularForm.L two_pos cusp{p} 1 * ModularForm.L two_pos (twistChiD {p} hD_fund cusp{p}) 1 = 0 :=")
+    A(f"  (mul_eq_zero_iff_mem_hyperplane_{p} hD_neg hD_fund hχ hP).mpr (mem_hyperplane_of_mirror_{p} _ he)")
+    A("")
+    for t, D, e in corpus:
+        A(f"theorem emb{p}_comp_mirror_{t} : emb{p} ({D}) ∘ mirror{p} = emb{p} ({D}) := by")
+        A(f"  rw [emb{p}_{t}]")
+        A(f"  decide")
+        A("")
+    for t, D, e, boxes in new:
+        q = -D
+        A(f"/-! ### `D = {D}` -/")
+        A("")
+        A(f"theorem hDq_{t} : ({D} : ℤ) = -(({q} : ℕ) : ℤ) := by norm_num")
+        A("")
+        A(f"theorem fund_{t} : Int.IsFundamentalDiscr ({D}) :=")
+        A(f"  (isPrimeDiscriminant_neg_prime (q := {q}) (by norm_num) (by norm_num) hDq_{t}).isFundamentalDiscr")
+        A("")
+        for i, (bs, cnt) in enumerate(boxes):
+            A(f"/-- `e_{i}({D}) = {cnt}`: the box `|y| ≤ ({bs[0]}, {bs[1]}, {bs[2]})`. -/")
+            A(f"theorem emb{p}_{t}_{i} : (ternSet (S{p} {i}) {q}).ncard = {cnt} := by")
+            A(f"  rw [ncard_ternSet_eq (S{p} {i}) {q} {bs[0]} {bs[1]} {bs[2]} (tf_box (S{p} {i}) {q} {bs[0]} {bs[1]} {bs[2]}")
+            A(f"    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]")
+            A(f"  decide +kernel")
+            A("")
+        A(f"/-- **The embedding numbers at `D = {D}`**: `e = {G.vec_str(e)}`. -/")
+        A(f"theorem emb{p}_{t} : emb{p} ({D}) = {lvec(e)} := by")
+        A(f"  funext i")
+        A(f"  fin_cases i")
+        for i in range(h):
+            A(f"  · rw [emb{p}, neg_neg]; exact emb{p}_{t}_{i}")
+        A("")
+        A(f"theorem emb{p}_comp_mirror_{t} : emb{p} ({D}) ∘ mirror{p} = emb{p} ({D}) := by")
+        A(f"  rw [emb{p}_{t}]")
+        A(f"  decide")
+        A("")
+    A(f"end TauTrack.Corners.Simplex.Q{p}")
+    return "\n".join(L) + "\n"
+
+
 if __name__ == "__main__":
-    for p in [int(x) for x in sys.argv[1:]]:
-        txt = gen(p)
-        path = OUT / f"Orbits{p}.lean"
-        path.write_text(txt)
-        print(f"wrote {path.relative_to(H.ROOT)} ({len(txt.splitlines())} lines)")
+    args = sys.argv[1:]
+    if args and args[0] == "--mirror":
+        for p in [int(x) for x in args[1:]]:
+            txt = gen_mirror(p)
+            path = OUT / f"Mirror{p}.lean"
+            path.write_text(txt)
+            print(f"wrote {path.relative_to(H.ROOT)} ({len(txt.splitlines())} lines)")
+    else:
+        for p in [int(x) for x in args]:
+            txt = gen(p)
+            path = OUT / f"Orbits{p}.lean"
+            path.write_text(txt)
+            print(f"wrote {path.relative_to(H.ROOT)} ({len(txt.splitlines())} lines)")
