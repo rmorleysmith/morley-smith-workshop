@@ -20,7 +20,8 @@ of weight-2 newforms are totally real), and the eigenvector of the newform at `�
 
 * `psiAt_dotProduct`: for a rational vector `e`, `⟨ψ(α), e⟩ = Σ_k α^k ⟨v_k, e⟩`.
 * `forall_psiAt_dotProduct_eq_zero_iff`: **`⟨ψ(α), e⟩ = 0` at every root `α` (every newform of the
-  orbit) iff `⟨v_k, e⟩ = 0` for every `k`** (the Vandermonde determinant of `d` distinct roots).
+  orbit) iff `⟨v_k, e⟩ = 0` for every `k`** (the Vandermonde determinant of `d` distinct roots,
+  Mathlib's `Matrix.eq_zero_of_forall_index_sum_mul_pow_eq_zero`).
 * `sum_sq_psiAt_dotProduct_eq_zero_iff`: the same for the trace form `Σ_α ⟨ψ(α), e⟩²`.
 * `psiAt_dotProduct_eq_zero_iff_of_irrational`: for `d = 2` one irrational root suffices (Galois
   conjugation).
@@ -94,24 +95,14 @@ theorem sum_psiAt {R : Type*} [CommRing R] (v : Fin d → ι → ℤ) (hv : ∀ 
   rw [← Finset.sum_mul]
   rw [← Int.cast_sum, hv k, Int.cast_zero, zero_mul]
 
-/-- **A polynomial of degree `< d` vanishing at `d` distinct points is zero** (Vandermonde). -/
-theorem eq_zero_of_forall_root {α : Fin d → ℝ} (hα : Function.Injective α) {c : Fin d → ℝ}
-    (h : ∀ m, ∑ k, c k * α m ^ (k : ℕ) = 0) : c = 0 := by
-  have hdet : (Matrix.vandermonde α).det ≠ 0 := Matrix.det_vandermonde_ne_zero_iff.mpr hα
-  apply Matrix.eq_zero_of_mulVec_eq_zero hdet
-  funext m
-  simp only [Matrix.mulVec, dotProduct, Matrix.vandermonde_apply, Pi.zero_apply]
-  rw [← h m]
-  exact Finset.sum_congr rfl fun k _ ↦ mul_comm _ _
-
 /-- **Every newform of the orbit**: `⟨ψ(α), e⟩ = 0` at every root iff `⟨v_k, e⟩ = 0` for all `k`. -/
 theorem forall_psiAt_dotProduct_eq_zero_iff (v : Fin d → ι → ℤ) {α : Fin d → ℝ}
     (hα : Function.Injective α) (e : ι → ℚ) :
     (∀ m, psiAt v (α m) ⬝ᵥ (fun j ↦ (e j : ℝ)) = 0) ↔ ∀ k, (fun j ↦ (v k j : ℚ)) ⬝ᵥ e = 0 := by
   constructor
   · intro h k
-    have hc := eq_zero_of_forall_root hα (c := fun k ↦ (ampVec v e k : ℝ))
-      (fun m ↦ by rw [← psiAt_dotProduct]; exact h m)
+    have hc := Matrix.eq_zero_of_forall_index_sum_mul_pow_eq_zero hα
+      (v := fun k ↦ (ampVec v e k : ℝ)) (fun m ↦ by rw [← psiAt_dotProduct]; exact h m)
     have := congrFun hc k
     simp only [Pi.zero_apply, Rat.cast_eq_zero] at this
     exact this
@@ -276,14 +267,6 @@ theorem quadRoots_eq_int (c : ℤ) (Δ : ℕ) (e : ℤ) (h : c ^ 2 - Δ = 4 * e)
     ring
   rw [← h']
   exact quadRoots_eq c Δ m
-
-/-- A natural number strictly between consecutive squares is not a square. -/
-theorem not_isSquare_of_lt {n : ℕ} (k : ℕ) (h1 : k * k < n) (h2 : n < (k + 1) * (k + 1)) :
-    ¬IsSquare n := by
-  rintro ⟨r, rfl⟩
-  have a := Nat.mul_self_lt_mul_self_iff.mp h1
-  have b := Nat.mul_self_lt_mul_self_iff.mp h2
-  omega
 
 theorem quadRoots_injective (c : ℤ) {Δ : ℕ} (hΔ : 0 < Δ) : Function.Injective (quadRoots c Δ) := by
   have hs : 0 < √(Δ : ℝ) := Real.sqrt_pos.mpr (by exact_mod_cast hΔ)

@@ -384,7 +384,7 @@ def gen(p):
             A(f"theorem {R_}_injective : Function.Injective {R_} := quadRoots_injective ({c}) (by norm_num)")
             A("")
             A(f"theorem irrational_{R_} (m : Fin 2) : Irrational ({R_} m) :=")
-            A(f"  irrational_quadRoots ({c}) (not_isSquare_of_lt {isqrt(Dl)} (by norm_num) (by norm_num)) m")
+            A(f"  irrational_quadRoots ({c}) (by norm_num) m")
             A("")
         else:
             iv = isolate(Pcs)

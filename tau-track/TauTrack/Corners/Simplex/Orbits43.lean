@@ -137,7 +137,7 @@ theorem orbRoots43_1_eq (m : Fin 2) : orbRoots43_1 m ^ 2 - 2 = 0 := by
 theorem orbRoots43_1_injective : Function.Injective orbRoots43_1 := quadRoots_injective (0) (by norm_num)
 
 theorem irrational_orbRoots43_1 (m : Fin 2) : Irrational (orbRoots43_1 m) :=
-  irrational_quadRoots (0) (not_isSquare_of_lt 2 (by norm_num) (by norm_num)) m
+  irrational_quadRoots (0) (by norm_num) m
 
 /-- `a_2 = y` on the orbit. -/
 def orbA43_1_2 : ℝ → ℝ := fun x ↦ x

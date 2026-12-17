@@ -150,7 +150,7 @@ theorem orbRoots73_1_eq (m : Fin 2) : orbRoots73_1 m ^ 2 - orbRoots73_1 m - 3 = 
 theorem orbRoots73_1_injective : Function.Injective orbRoots73_1 := quadRoots_injective (1) (by norm_num)
 
 theorem irrational_orbRoots73_1 (m : Fin 2) : Irrational (orbRoots73_1 m) :=
-  irrational_quadRoots (1) (not_isSquare_of_lt 3 (by norm_num) (by norm_num)) m
+  irrational_quadRoots (1) (by norm_num) m
 
 /-- `a_2 = -y + 1` on the orbit. -/
 def orbA73_1_2 : ℝ → ℝ := fun x ↦ -x + 1
@@ -372,7 +372,7 @@ theorem orbRoots73_2_eq (m : Fin 2) : orbRoots73_2 m ^ 2 - orbRoots73_2 m - 1 = 
 theorem orbRoots73_2_injective : Function.Injective orbRoots73_2 := quadRoots_injective (1) (by norm_num)
 
 theorem irrational_orbRoots73_2 (m : Fin 2) : Irrational (orbRoots73_2 m) :=
-  irrational_quadRoots (1) (not_isSquare_of_lt 2 (by norm_num) (by norm_num)) m
+  irrational_quadRoots (1) (by norm_num) m
 
 /-- `a_2 = y - 2` on the orbit. -/
 def orbA73_2_2 : ℝ → ℝ := fun x ↦ x - 2
