@@ -7,7 +7,7 @@ This file is the fixed reference for the corners programme. For each fact it giv
 - the classical result it reaches.
 
 The argument is in `docs/CORNERS-PROGRAMME.md` and the survey of earlier material is in `docs/CORNERS-MAP.md`. The
-entries are STRUCTURES 1.324–1.359, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
+entries are STRUCTURES 1.324–1.362, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
 
 **Status tags**
 
@@ -241,6 +241,18 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   The two classes coincide in the ambient reduction and form a basis in M/2M. They correspond
   equivariantly to the two points with x = D(u ± 8i). Their sum is the rational point (0,0).
 - Status on this branch is `[Lean, branch]` 1.359. See [the comparison](ODD-SELMER.md#4-what-the-gaussian-graphs-detect).
+
+**K24. The nodal index scales with ramification.**
+- At Iₙ the index is n or gcd(2,n). Over a quadratic field it divides en with e = 1 or 2,
+  and continues to divide en over the unramified tower. This supplies the local condition
+  at p for all odd moduli when n is a power of two, including nonsplit reduction.
+- Status on this branch is `[Lean, branch]` 1.360. [All finite places](NODES-AND-SCALING.md#2-an-all-places-statement).
+
+**K25. A common progression preserves three coefficient calculations.**
+- For any divisor t of 60, τ(r²m) ≡ τ(m) modulo t for all m iff the prime r is −1 modulo t.
+  Taking r ≡ −1 modulo 60qM also preserves the ideal counts at −q and the base coefficients
+  modulo torsion at the six levels dividing M. The prescribed primes split at −r.
+- Status on this branch is `[Lean, branch]` 1.361–1.362. [Proof and scope](NODES-AND-SCALING.md).
 
 ## The chain from the configurations to BSD, link by link
 

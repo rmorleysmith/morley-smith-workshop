@@ -78,7 +78,7 @@ Apply this to Ш, using torsion in H¹ and the known test at 2. In Lean,
 `Nat.card` is zero for infinite groups. Zero cannot equal N or divide the
 positive target at any prime. The proof uses no conjectural finiteness.
 
-## 3. The remaining Kolyvagin inputs
+## 3. The Kolyvagin inputs before the nodal calculation
 
 [DeepBounds.lean](../tau-track/TauTrack/Corners/InertTwists/DeepBounds.lean)
 applies the workshop's arbitrary-depth theorem for sign −1. For an odd prime
@@ -104,17 +104,10 @@ reduction. This works at every odd modulus, including powers of q. See
 Given the inputs at every odd prime, `FamilyData.upper_of_deep` proves
 finiteness of Ш and #Ш ∣ N. Then `FamilyData.strong_iff_lower_of_deep`
 leaves only reverse divisibilities at the finite set of primes dividing B.
-The inputs have yet to be constructed for these families.
-
-**Next comparison.** At p, the conductor-99 node argument in
-`LocalEleven99.descentClassesVanishAt_of_le_one` uses discriminant valuation
-one. Here the valuations are two and four. The analogous useful statement
-would bound the component group over unramified extensions by a power of
-two, including for nonsplit reduction. On the global side, compare
-`HeegnerDenom/SystemOneDeep` and `SystemHeckeDeep` with the required level
-and trace. The class-number-one base datum in the former is an extra
-restriction. A compatible system alone does not bound the divisibility
-of its trace.
+[The nodal calculation](NODES-AND-SCALING.md) discharges the remaining
+local condition, including when p ramifies in K. It supplies fields satisfying
+the splitting conditions and allows arbitrary finite exceptional sets.
+The compatible point system and its trace bound remain open.
 
 ## 4. What the Gaussian graphs detect
 

@@ -11499,3 +11499,39 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Lean.** `Corners/InertTwists/GraphBridge`, especially `graph_index`, `lattice_comparison`,
   `nonsplit_complex` and `oddChange_swap`. **Classical links.** Graph classes on CM products,
   Silverman III.2. **Interactions.** S75, HodgeRho and 1.356–1.357.
+
+### 1.360 Local descent at arbitrary nodes and all finite places (17 Dec 2026)
+
+- **Status.** [Lean, branch] `codex/torsion-families`. [Proof](NODES-AND-SCALING.md).
+- **Statement.** For an integral V with gcd(c₄,Δ) = 1 and a prime q ≡ 3 modulo 4,
+  q ∤ Δ, twist by −q. Over any quadratic field unramified at q the local descent condition
+  holds at every finite place for every odd modulus coprime to all positive vₚ(Δ).
+  At Iₙ the index divides en after ramification of index e and subsequent unramified extension.
+  In particular both Neumann–Setzer models and 17a1 allow all odd moduli.
+- **Application.** The four families in 1.357 need a compatible global Heegner system
+  and the trace bound for the upper divisibilities. A multiplier prime to ℓ and an enlarged
+  finite exceptional set are allowed. The lower bounds remain separate.
+- **Lean.** NodeIndex, NodeDescent, SemistableTwist, GlobalInput in `Corners/InertTwists`.
+  **Classical links.** Tate (1975), Silverman IV.9, Kolyvagin (1990). **Interactions.** 1.338, 1.358.
+
+### 1.361 Van der Pol's identity and all six base-curve congruences (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Coefficient proof](NODES-AND-SCALING.md).
+- **Statement.** Put w(n) = 25n² + 36n. Then τ(n) ≡ w(n) σ₁(n) modulo 60. For
+  each t dividing 60 and r prime, τ(r²m) ≡ τ(m) for every m modulo t iff r ≡ −1 modulo t.
+  At the six levels N in 1.355, subtracting the term τ(m/N) when N divides m gives
+  w(m) aₘ(E) modulo the full rational torsion order.
+- **Lean.** `Corners/InertTwists/TauScaling`, especially `tau_square_scale_iff` and `six_tau`.
+  **Classical links.** Ramanujan, Hecke and van der Pol (1951). **Interactions.** 1.355–1.356.
+
+### 1.362 Simultaneous splitting and iterated square scaling (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Two discriminants](NODES-AND-SCALING.md#5-one-progression-two-quadratic-fields).
+- **Statement.** For q prime congruent to 3 modulo 4 and M positive, arbitrarily large primes
+  r ≡ −1 modulo 60qM are inert at −q. Every prime dividing 15qM splits at −r with the
+  two classes distinct at every conductor prime to that prime. The index change m ↦ r^(2j)m
+  preserves the ideal count at −q, τ modulo 60 and the coefficients of 1.361 at levels dividing M
+  modulo their torsion orders. The point systems required in 1.360 remain to be constructed.
+- **Lean.** `Corners/InertTwists/Auxiliary` and `CommonScale`, especially `exists_common_scale`.
+  **Classical links.** Dirichlet's theorem, Heegner splitting, Rankin–Selberg coefficients.
+  **Interactions.** 1.356, 1.360–1.361.
