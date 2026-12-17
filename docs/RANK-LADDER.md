@@ -106,39 +106,65 @@ it should be treated as possibly not accidental. These are the candidate mechani
 ## 5. Convex hulls
 
 The owner raised the phrase *convex hull* on 16 Dec. These are the places where a convex hull appears in the
-picture, each with its status.
+picture, each with its status. The computations are in `docs/CONVEX-HULLS.md`, with scripts in
+`scripts/numerics/convex_hulls/`.
 
 1. **The units.**
-   - The norm-one elements of `O_i` are its units. Their convex hull in `B ⊗ ℝ` is a regular polygon with `2w_i`
-     vertices in a plane: a segment, a square or a hexagon for `w_i = 1, 2, 3`.
-   - At `p = 2` it is the 24-cell of the Hurwitz order.
+   - The norm-one elements of `O_i` are its units. For `p > 3` their convex hull in `B ⊗ ℝ` is a regular polygon with
+     `2w_i` vertices: a segment, a square or a hexagon for `w_i = 1, 2, 3`.
+   - At `p = 2` it is the 24-cell of the Hurwitz order, with f-vector `(24, 96, 96, 24)` and regular octahedral facets.
+   - At `p = 3` the 12 units form two regular hexagons in orthogonal planes. Their hull is the 6,6-duopyramid, with
+     f-vector `(12, 48, 72, 36)`.
    - The corner weights `½` and `⅓` of the trace formula are the reciprocals `1/w_i` of these polygons' half-orders.
-   - `[script]`, to assert.
+   - `[script]` at every class of the 13 levels, and at `p = 2, 3` by exact face lattices (`unit_hulls.py`).
 2. **The Voronoi cells** of the maximal orders (K2) are convex polytopes, and the facet vectors are the relevant
    vectors. `[script]` 1.328.
 3. **The Newton polygon.**
-   - At `p`, the lower convex hull of the `p`-adic valuations of the coefficients of `x² − a_p x + p` has one slope
-     `½` exactly when `E` is supersingular at `p`.
-   - The configurations are the supersingular points (Deuring), so they sit where the Newton polygon does not break.
-   - `[classical]`.
+   - For a curve `E` and a prime `ℓ` of good reduction, the lower convex hull of the `ℓ`-adic valuations of the
+     coefficients of `x² − a_ℓ x + ℓ` has one slope `½` exactly when `ℓ | a_ℓ`, i.e. when `E` is supersingular at `ℓ`.
+   - That happens exactly when `E mod ℓ` is one of the configurations at level `ℓ`: the configurations at a prime are
+     the supersingular curves in that characteristic (Deuring), each with a single-sloped Frobenius polygon.
+   - At its own prime level `N` a curve has multiplicative reduction, `a_N = ±1` is the root number, and the Euler
+     factor has degree 1. So the configurations at `N` are not reductions of `E`. `E` meets them through its Brandt
+     eigenvector `ψ_E` (Jacquet–Langlands).
+   - `[script]` for the 14 curves at the 13 level primes. The supersingular polynomial at each level has `h` roots, and
+     its roots in `𝔽_p` number the doubled cells (`newton_polygons.py`). `[classical]` Deuring.
 4. **Equidistribution.**
    - `e(D)/|e(D)|` lies in the simplex of probability measures on the classes. As `|D| → ∞` it tends to the
-     equilibrium `(1/w_i)/Σ(1/w_j)`: Duke (1988); Iwaniec (1987) for the coefficients of weight 3/2.
+     equilibrium `(1/w_i)/Σ(1/w_j)`. This is the supersingular analogue of Duke (1988), proved through Gross's formula and
+     subconvex bounds for the twists (Michel, Ann. of Math. 160 (2004)).
+   - `e(D)` is fixed by the mirror, so it moves in the mirror-invariant simplex.
+   - At 11 of the 13 levels the convex hull of all `e(D)/|e(D)|` is that whole simplex. Its vertices are the `D` whose
+     CM points all reduce to one mirror orbit (`−3`, `−4`, `−7`, … of class number 1 or 2). At 89 and 197 some orbits
+     are never reached for `|D| ≤ 30000`, and the hulls have extra vertices.
    - The amplitude `t_D` is the displacement of `e(D)` along `ψ`. Vanishing means that `e(D)` lies on the hyperplane
-     `ψ^⊥` through the equilibrium.
+     `ψ^⊥` through the equilibrium. At the levels with two classes (11, 17, 19) there is one fluctuation direction, so the
+     rank-two `D` sit exactly at the equilibrium.
+   - `[computed]` The distance to the equilibrium decays like `|D|^{−1/4}` in mean square. That is the rate the Lindelöf
+     hypothesis predicts through Gross's formula, since `h(D)` grows like `|D|^{1/2}`.
    - **Terminology.** The *convexity bound* for `L(E^D, 1)` is a different use of the word. It comes from the
      Phragmén–Lindelöf convexity of `log|L|` in `Re s`, not from a convex hull. Through Gross's formula, a
      subconvex bound in `D` is equivalent to `e(D)` approaching the equilibrium faster than the trivial rate (Michel,
      Ann. of Math. 160 (2004); Michel–Venkatesh, Publ. IHÉS 111 (2010)).
-   - `[classical]`; the corpus families are `[script]`, to compute.
+   - `[classical]` for the limit; `[script]` for the mirror symmetry, the zeros and the vertices; the decay is computed
+     at 13 levels, `|D| ≤ 30000` (`gross_points.py`).
 5. **Mordell–Weil.**
    - `E(ℚ)/tors` with the Néron–Tate height is a lattice of dimension `r`, the rank. Its Voronoi cell is a convex
      polytope of dimension `r` and volume `√Reg`.
    - So the rank is the dimension of a polytope, and the regulator in BSD's leading term is its squared volume. This
      puts BSD's own lattice beside the lattices at `p` (K16).
-   - `[classical]`; the cells of the rank-two and rank-three twists are `[script]`, to compute.
-6. **Heegner points are collinear.** The `y_D` for varying `D` lie on one line of `E(ℚ) ⊗ ℝ`
-   (Gross–Kohnen–Zagier 1987), even when the rank is at least 2. Their convex hull is a segment. `[classical]`.
+   - The eight rank-two twists have hexagonal cells, and the four rank-three twists have truncated octahedra: the
+     generic Fedorov types, with no further pattern. The listed generators of `11a1 ⊗ χ₋₁₀₀₇` have index 3, and the
+     regulator is 4.828662 (`mordell_weil_cells.py`).
+   - `[classical]`; `[script]` for the lattices, computed for the cells.
+6. **Heegner points are collinear.**
+   - The `y_D` for varying `D` lie on one line of `E(ℚ) ⊗ ℝ` (Gross–Kohnen–Zagier 1987). Their convex hull is a
+     segment.
+   - Since Kolyvagin, the line is automatic: in rank one `E(ℚ) ⊗ ℝ` is a line, and if `L′(E, 1) = 0` every `y_D` is
+     torsion.
+   - The content is the coordinates. For 37a1, `y_D = n_D·P` with `n_D = −u_D·c(|D|)`, where `c` are the coefficients
+     of the weight-3/2 form of 37a1 in Kohnen's plus space (`heegner_37a.py`, 150 discriminants).
+   - `[classical]`; `[script]` for 37a1.
 
 ## 6. Wiring (16 Dec 2026, night)
 

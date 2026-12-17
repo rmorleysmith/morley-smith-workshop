@@ -1,0 +1,61 @@
+19a1 x chi_-23: conductor 10051, rank 2, saturated at primes <= 200; corpus generators = reduced basis up to GL_2(Z) (det +1, exact)
+   reduced basis: [15, 264], [61, 264]
+   reduced Gram (Neron-Tate): [0.964408, -0.159384]; [-0.159384, 1.005625]
+   Reg = 0.944429849, cell volume sqrt(Reg) = 0.971818; Selling parameters 0.159384, 0.805024, 0.846241 (min/max = 0.1883)
+   Voronoi cell: hexagon (6 relevant vectors, 6 vertices); shape tau = -0.165266 + 1.007683 i, |tau| = 1.021145
+11a1 x chi_-47: conductor 24299, rank 2, saturated at primes <= 200; corpus generators = reduced basis up to GL_2(Z) (det +1, exact)
+   reduced basis: [63, 1104], [110, 1104]
+   reduced Gram (Neron-Tate): [1.380821, -0.501224]; [-0.501224, 1.415161]
+   Reg = 1.702858909, cell volume sqrt(Reg) = 1.304936; Selling parameters 0.501224, 0.879597, 0.913937 (min/max = 0.5484)
+   Voronoi cell: hexagon (6 relevant vectors, 6 vertices); shape tau = -0.362990 + 0.945044 i, |tau| = 1.012358
+11a1 x chi_-103: conductor 116699, rank 2, saturated at primes <= 200; corpus generators = reduced basis up to GL_2(Z) (det +1, exact)
+   reduced basis: [343, 5304], [3742, 228093]
+   reduced Gram (Neron-Tate): [1.563906, 0.497139]; [0.497139, 3.627753]
+   Reg = 5.426315164, cell volume sqrt(Reg) = 2.329445; Selling parameters 1.066766, 0.497139, 3.130613 (min/max = 0.1588)
+   Voronoi cell: hexagon (6 relevant vectors, 6 vertices); shape tau = +0.317883 + 1.489505 i, |tau| = 1.523048
+19a1 x chi_-83: conductor 130891, rank 2, saturated at primes <= 200; corpus generators = reduced basis up to GL_2(Z) (det +1, exact)
+   reduced basis: [-194, 3444], [469/4, 6885/8]
+   reduced Gram (Neron-Tate): [1.530103, 0.123083]; [0.123083, 2.117833]
+   Reg = 3.225353238, cell volume sqrt(Reg) = 1.795927; Selling parameters 1.407020, 0.123083, 1.994750 (min/max = 0.0617)
+   Voronoi cell: hexagon (6 relevant vectors, 6 vertices); shape tau = +0.080441 + 1.173729 i, |tau| = 1.176483
+109a1 x chi_-59: conductor 379429, rank 2, saturated at primes <= 200; corpus generators = reduced basis up to GL_2(Z) (det +1, exact)
+   reduced basis: [-44, 1762], [1726, 70497]
+   reduced Gram (Neron-Tate): [1.123224, 0.266451]; [0.266451, 3.369058]
+   Reg = 3.713210354, cell volume sqrt(Reg) = 1.926969; Selling parameters 0.856773, 0.266451, 3.102607 (min/max = 0.0859)
+   Voronoi cell: hexagon (6 relevant vectors, 6 vertices); shape tau = +0.237220 + 1.715570 i, |tau| = 1.731893
+67a1 x chi_-83: conductor 461563, rank 2, saturated at primes <= 200; corpus generators = reduced basis up to GL_2(Z) (det +1, exact)
+   reduced basis: [304, 3444], [-28, -3445]
+   reduced Gram (Neron-Tate): [1.026404, 0.233744]; [0.233744, 1.154774]
+   Reg = 1.130629045, cell volume sqrt(Reg) = 1.063310; Selling parameters 0.792660, 0.233744, 0.921030 (min/max = 0.2538)
+   Voronoi cell: hexagon (6 relevant vectors, 6 vertices); shape tau = +0.227731 + 1.035957 i, |tau| = 1.060692
+109a1 x chi_-67: conductor 489301, rank 2, saturated at primes <= 200; corpus generators = reduced basis up to GL_2(Z) (det +1, exact)
+   reduced basis: [218, 2135], [1024/9, 695/27]
+   reduced Gram (Neron-Tate): [1.004681, 0.456652]; [0.456652, 1.919974]
+   Reg = 1.720431185, cell volume sqrt(Reg) = 1.311652; Selling parameters 0.548030, 0.456652, 1.463322 (min/max = 0.3121)
+   Voronoi cell: hexagon (6 relevant vectors, 6 vertices); shape tau = +0.454524 + 1.305540 i, |tau| = 1.382399
+67a1 x chi_-131: conductor 1149787, rank 2, saturated at primes <= 200; corpus generators = reduced basis up to GL_2(Z) (det +1, exact)
+   reduced basis: [-306, 8580], [741/4, 17157/8]
+   reduced Gram (Neron-Tate): [1.566826, -0.090692]; [-0.090692, 1.776621]
+   Reg = 2.775431544, cell volume sqrt(Reg) = 1.665963; Selling parameters 0.090692, 1.476135, 1.685929 (min/max = 0.0538)
+   Voronoi cell: hexagon (6 relevant vectors, 6 vertices); shape tau = -0.057882 + 1.063272 i, |tau| = 1.064846
+37b1 x chi_-139: conductor 714877, rank 3, saturated at primes <= 200; corpus generators = reduced basis up to GL_3(Z) (det +1, exact)
+   reduced basis: [649, 9660], [-5279/9, 357425/27], [1901/4, 19317/8]
+   reduced Gram (Neron-Tate): [1.499482, 0.713222, 0.339527]; [0.713222, 1.805086, 0.480051]; [0.339527, 0.480051, 2.476302]
+   Reg = 5.121788263, cell volume sqrt(Reg) = 2.263137; Selling parameters 0.786260, 0.140524, 0.951340, 0.339527, 0.373695, 1.996251 (min/max = 0.0704)
+   Voronoi cell: truncated octahedron (14 facets, 24 vertices); zero Selling parameters: []
+11a1 x chi_-824: conductor 7468736, rank 3, saturated at primes <= 200; corpus generators = reduced basis up to GL_3(Z) (det -1, exact)
+   reduced basis: [2438, 116699], [6566/25, 1283689/125], [-28931/36, 1283689/216]
+   reduced Gram (Neron-Tate): [1.347714, -0.086851, 0.267974]; [-0.086851, 2.417548, 0.662319]; [0.267974, 0.662319, 3.209838]
+   Reg = 9.638331067, cell volume sqrt(Reg) = 3.104566; Selling parameters 0.086851, 0.992889, 0.267974, 1.668377, 0.662319, 2.279545 (min/max = 0.0381)
+   Voronoi cell: truncated octahedron (14 facets, 24 vertices); zero Selling parameters: []
+11a1 x chi_-1007: conductor 11154539, rank 3, saturated at primes <= 200; the corpus generators span a sublattice of index 3 (exact); corpus regulator = 9 Reg
+   reduced basis: [3463, 169944], [-2950, 169944], [35248/9, 5577256/27]
+   reduced Gram (Neron-Tate): [1.648965, 0.508898, -0.507113]; [0.508898, 1.804693, -0.062429]; [-0.507113, -0.062429, 1.938595]
+   Reg = 4.828661717, cell volume sqrt(Reg) = 2.197422; Selling parameters 1.295795, 0.062429, 0.446468, 0.444683, 0.695384, 1.431483 (min/max = 0.0436)
+   Voronoi cell: truncated octahedron (14 facets, 24 vertices); zero Selling parameters: []
+17a1 x chi_-1131: conductor 21745737, rank 3, saturated at primes <= 200; corpus generators = reduced basis up to GL_3(Z) (det +1, exact)
+   reduced basis: [-1718, 129532], [-94, 142176], [787082, 697886236]
+   reduced Gram (Neron-Tate): [1.832819, 0.151585, 0.229673]; [0.151585, 2.439010, 0.753757]; [0.229673, 0.753757, 4.812727]
+   Reg = 20.286089257, cell volume sqrt(Reg) = 4.504008; Selling parameters 0.151585, 0.602172, 1.685253, 1.603146, 0.078088, 3.980881 (min/max = 0.0196)
+   Voronoi cell: truncated octahedron (14 facets, 24 vertices); zero Selling parameters: []
+MORDELL-WEIL CHECKS PASSED (exact parts asserted; Gram matrices and cells are floats)

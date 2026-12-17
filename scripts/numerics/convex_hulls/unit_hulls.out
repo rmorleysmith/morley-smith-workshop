@@ -1,0 +1,16 @@
+p =  11: 2 classes; units' hulls: 1 squares, 1 hexagons
+p =  17: 2 classes; units' hulls: 1 segments, 1 hexagons
+p =  19: 2 classes; units' hulls: 1 segments, 1 squares
+p =  43: 4 classes; units' hulls: 3 segments, 1 squares
+p =  53: 5 classes; units' hulls: 4 segments, 1 hexagons
+p =  61: 5 classes; units' hulls: 5 segments
+p =  67: 6 classes; units' hulls: 5 segments, 1 squares
+p =  73: 6 classes; units' hulls: 6 segments
+p =  89: 8 classes; units' hulls: 7 segments, 1 hexagons
+p = 109: 9 classes; units' hulls: 9 segments
+p = 113: 10 classes; units' hulls: 9 segments, 1 hexagons
+p = 163: 14 classes; units' hulls: 13 segments, 1 squares
+p = 197: 17 classes; units' hulls: 16 segments, 1 hexagons
+p =   2: the 24 Hurwitz units: hull f-vector (24, 96, 96, 24); 24 facets, each a regular octahedron; 96 equilateral triangles; 96 edges of squared length 2: the 24-cell {3,4,3}
+p =   3: the 12 units: two regular hexagons in orthogonal planes; hull f-vector (12, 48, 72, 36), 36 tetrahedral facets (edge * edge): the 6,6-duopyramid
+ALL UNIT-HULL CHECKS PASSED
