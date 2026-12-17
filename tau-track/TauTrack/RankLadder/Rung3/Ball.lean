@@ -317,6 +317,27 @@ theorem mem_widen {A : GB} {y z : ℂ} (hy : A.Mem y) {r : ℕ} (h : ‖z - y‖
   simp only [widen, Nat.cast_add, add_div]
   linarith
 
+/-- `A ⊆ B`: `‖centre A − centre B‖ + rad A ≤ rad B`, the distance bounded by `sqrtUB`. -/
+def le (A B : GB) : Bool :=
+  sqrtUB ((A.re - B.re).natAbs ^ 2 + (A.im - B.im).natAbs ^ 2) + A.rad ≤ B.rad
+
+theorem mem_of_le {A B : GB} {z : ℂ} (h : A.Mem z) (hle : le A B = true) : B.Mem z := by
+  have hSR := S_real_pos
+  have hle' := of_decide_eq_true hle
+  have hd := norm_center_le ⟨A.re - B.re, A.im - B.im, 0⟩
+  have hc : (⟨A.re - B.re, A.im - B.im, 0⟩ : GB).center = A.center - B.center := by
+    apply Complex.ext <;> simp [center, sub_div]
+  rw [hc] at hd
+  have hn : ((⟨A.re - B.re, A.im - B.im, 0⟩ : GB).nrm : ℝ) + A.rad ≤ B.rad := by
+    exact_mod_cast hle'
+  unfold Mem at *
+  have e : z - B.center = (z - A.center) + (A.center - B.center) := by ring
+  rw [e]
+  refine (norm_add_le _ _).trans ?_
+  have : ((⟨A.re - B.re, A.im - B.im, 0⟩ : GB).nrm : ℝ) / S + (A.rad : ℝ) / S ≤ (B.rad : ℝ) / S := by
+    rw [← add_div]; exact div_le_div_of_nonneg_right hn hSR.le
+  linarith
+
 /-- The disc misses `0`: `rad² < re² + im²`. -/
 def excludesZero (B : GB) : Bool := B.rad * B.rad < B.re.natAbs ^ 2 + B.im.natAbs ^ 2
 
