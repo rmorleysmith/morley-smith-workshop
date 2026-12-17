@@ -193,11 +193,12 @@ are printed, never asserted.
 | 53 | 12 | 24 | 24 |
 | 67 | 11 | 33 | 33 |
 | 73 | 10 | 30 | 30 |
-| 89 | 10 | 30 | PENDING89 |
-| 109 | 10 | 30 | PENDING109 |
-| 113 | 11 | 44 | PENDING113 |
+| 89 | 10 | 30 | 30 |
+| 109 | 10 | 30 | 30 |
+| 113 | 11 | 44 | 44 |
 
-The matches recorded:
+All 217 orbit rows match: an orbit's product of central values vanishes at every conjugate
+exactly where its exact amplitudes all vanish, and nowhere else. The matches recorded:
 
 - At 67, `L(67a1 ⊗ χ_D, 1) = 0` exactly at `D = −83, −131`, where `psi67_0` is on, while the
   twists of the `ℚ(√5)` orbit with `w = −1` are nonzero there.
