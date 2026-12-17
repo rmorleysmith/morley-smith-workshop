@@ -50,6 +50,9 @@ Each newform of an orbit is a real root `α` of its Hecke polynomial, and its Br
   Gross's formula for every orbit newform as a named hypothesis (`Simplex.GrossFormulaReal`):
   **`e(D)` lies on the equilibrium line iff `L(g, 1) L(g ⊗ χ_D, 1) = 0` for every newform `g`
   of level 109**.
+* `mem_eisLine_iff_L_of_mirror_109`: for a mirror-invariant `e(D)`, **`e(D)` lies on the
+  equilibrium line iff `L(g, 1) L(g ⊗ χ_D, 1) = 0` for every newform `g` with `w_109 = −1`**
+  (Gross's formula for these newforms as named hypotheses).
 * `orbHyper109_<D>`: for every `D` of the corpus's lists, which hyperplanes contain `e(D)`
   (`⟨ψ_f, e⟩` for the rational newforms, the amplitudes `(⟨v_k, e⟩)_k` for the orbits):
   `D = -11`: `e = (0, 0, 0, 0, 2, 0, 0, 0, 0)`; `⟨psi109_0, e⟩ = -2`, `y^3 - y^2 - 2*y + 1`: `(0, 0, 0)` (on), `y^4 - y^3 - 5*y^2 + 4*y + 3`: `(-10, -6, 4, 2)` (off);
@@ -1212,6 +1215,29 @@ theorem mem_eisLine_iff_L_109 {D : ℤ} [NeZero D.natAbs] (hD_neg : D < 0)
     ((forall_congr' fun m ↦
       (mul_eq_zero_iff_of_grossFormulaReal (orbForm109_2_ne_zero m)
         hD_neg.ne w109_pos' (orbPsi109_2_ne_zero m) (hG2 m)).symm)))
+
+/-- **At a mirror-invariant Gross point, the equilibrium is the vanishing of the central
+products of the newforms with `w_109 = −1`** (level 109): for every negative fundamental `D`
+with `e(D) ∘ σ = e(D)`, given Gross's formula for every orbit newform with `w_109 = −1`
+(`GrossFormulaReal`, named hypotheses: B. Gross 1987, Prop. 11.2 and Cor. 11.6, true when
+`χ_D(109) = −1`) and Gross's Proposition 6.4 for `c_D`, `e(D)` lies on the equilibrium line
+iff `L(g, 1) L(g ⊗ χ_D, 1) = 0` for each of these newforms. The newforms with `w_109 = +1`
+are odd under the mirror (`mem_eisLine_iff_of_mirror_109`) and drop out. -/
+theorem mem_eisLine_iff_L_of_mirror_109 {D : ℤ} [NeZero D.natAbs] (hD_neg : D < 0)
+    (hD_fund : Int.IsFundamentalDiscr D) (hχ : chiD hD_fund (109 : ZMod D.natAbs) = -1)
+    (hP : GrossProp64 109 latAll109 hD_fund (grossPoint w109 (emb109 D)))
+    (hG2 : ∀ m, GrossFormulaReal (orbForm109_2 m) hD_fund w109
+      (psiAt orbV109_2 (orbRoots109_2 m)) (emb109 D))
+    (he : emb109 D ∘ mirror109 = emb109 D) :
+    (fun i ↦ (emb109 D i : ℚ)) ∈ (eisLine : Submodule ℚ (Fin 9 → ℚ)) ↔
+      ModularForm.L two_pos cusp109 1 * ModularForm.L two_pos (twistChiD 109 hD_fund cusp109) 1 = 0 ∧
+      (∀ m, ModularForm.L two_pos (orbForm109_2 m) 1 *
+        ModularForm.L two_pos (twistChiD 109 hD_fund (orbForm109_2 m)) 1 = 0) := by
+  rw [mem_eisLine_iff_of_mirror_109 _ he, mul_eq_zero_iff_mem_hyperplane_109 hD_neg hD_fund hχ hP,
+    natCast_mem_hyperplane_iff]
+  exact and_congr Iff.rfl ((forall_congr' fun m ↦
+      (mul_eq_zero_iff_of_grossFormulaReal (orbForm109_2_ne_zero m)
+        hD_neg.ne w109_pos' (orbPsi109_2_ne_zero m) (hG2 m)).symm))
 
 /-- **`L(g, 1) ≠ 0` for the newforms of the orbit `y^4 - y^3 - 5*y^2 + 4*y + 3`**, from Gross's formula at
 `D = -11` (named hypothesis), where `⟨ψ(α), e(-11)⟩ ≠ 0`. -/

@@ -293,6 +293,10 @@ def gen(p):
         A(f"  Gross's formula for every orbit newform as a named hypothesis (`Simplex.GrossFormulaReal`):")
         A(f"  **`e(D)` lies on the equilibrium line iff `L(g, 1) L(g ⊗ χ_D, 1) = 0` for every newform `g`")
         A(f"  of level {p}**.")
+    if has_level and sigma is not None and any(o["odd"] for o in orbs):
+        A(f"* `mem_eisLine_iff_L_of_mirror_{p}`: for a mirror-invariant `e(D)`, **`e(D)` lies on the")
+        A(f"  equilibrium line iff `L(g, 1) L(g ⊗ χ_D, 1) = 0` for every newform `g` with `w_{p} = −1`**")
+        A(f"  (Gross's formula for these newforms as named hypotheses).")
     if has_level:
         A(f"* `orbHyper{p}_<D>`: for every `D` of the corpus's lists, which hyperplanes contain `e(D)`")
         A(f"  (`⟨ψ_f, e⟩` for the rational newforms, the amplitudes `(⟨v_k, e⟩)_k` for the orbits):")
@@ -836,6 +840,57 @@ def gen(p):
                 expr = f"and_congr {t} ({expr})" if not t.startswith("(") else f"and_congr {t}\n    ({expr})"
             A(f"  exact {expr}")
             A("")
+        ev = [o for o in orbs if not o["odd"]]
+        rat_ev = [o for o in ev if o["d"] == 1]
+        if sigma is not None and odd and len(rat_ev) <= 1:
+            assert all(o["d"] > 1 for o in ev[len(rat_ev):])
+            if len(rat) != 1:
+                A("/-! ### The L-function side -/")
+                A("")
+            Lconds, hyps, terms = [], [], []
+            for o in ev:
+                if o["d"] == 1:
+                    Lconds.append(f"ModularForm.L two_pos cusp{p} 1 * ModularForm.L two_pos (twistChiD {p} hD_fund cusp{p}) 1 = 0")
+                    terms.append("Iff.rfl")
+                    continue
+                oi = o["idx"]
+                Lconds.append(f"(∀ m, ModularForm.L two_pos (orbForm{p}_{oi} m) 1 *\n        "
+                              f"ModularForm.L two_pos (twistChiD {p} hD_fund (orbForm{p}_{oi} m)) 1 = 0)")
+                hyps.append(f"(hG{oi} : ∀ m, GrossFormulaReal (orbForm{p}_{oi} m) hD_fund w{p}\n      "
+                            f"(psiAt {o['name']} (orbRoots{p}_{oi} m)) (emb{p} D))")
+                terms.append(f"(forall_congr' fun m ↦\n      (mul_eq_zero_iff_of_grossFormulaReal (orbForm{p}_{oi}_ne_zero m)\n"
+                             f"        hD_neg.ne w{p}_pos' (orbPsi{p}_{oi}_ne_zero m) (hG{oi} m)).symm)")
+            A(f"/-- **At a mirror-invariant Gross point, the equilibrium is the vanishing of the central")
+            A(f"products of the newforms with `w_{p} = −1`** (level {p}): for every negative fundamental `D`")
+            A(f"with `e(D) ∘ σ = e(D)`, given Gross's formula for every orbit newform with `w_{p} = −1`")
+            A(f"(`GrossFormulaReal`, named hypotheses: B. Gross 1987, Prop. 11.2 and Cor. 11.6, true when")
+            if rat_ev:
+                A(f"`χ_D({p}) = −1`) and Gross's Proposition 6.4 for `c_D`, `e(D)` lies on the equilibrium line")
+            else:
+                A(f"`χ_D({p}) = −1`), `e(D)` lies on the equilibrium line")
+            A(f"iff `L(g, 1) L(g ⊗ χ_D, 1) = 0` for each of these newforms. The newforms with `w_{p} = +1`")
+            A(f"are odd under the mirror (`mem_eisLine_iff_of_mirror_{p}`) and drop out. -/")
+            A(f"theorem mem_eisLine_iff_L_of_mirror_{p} {{D : ℤ}} [NeZero D.natAbs] (hD_neg : D < 0)")
+            if rat_ev:
+                A(f"    (hD_fund : Int.IsFundamentalDiscr D) (hχ : chiD hD_fund ({p} : ZMod D.natAbs) = -1)")
+                A(f"    (hP : GrossProp64 {p} latAll{p} hD_fund (grossPoint w{p} (emb{p} D)))")
+            else:
+                A(f"    (hD_fund : Int.IsFundamentalDiscr D)")
+            A("    " + "\n    ".join(hyps))
+            A(f"    (he : emb{p} D ∘ mirror{p} = emb{p} D) :")
+            A(f"    (fun i ↦ (emb{p} D i : ℚ)) ∈ (eisLine : Submodule ℚ (Fin {h} → ℚ)) ↔")
+            A("      " + " ∧\n      ".join(Lconds) + " := by")
+            if rat_ev:
+                A(f"  rw [mem_eisLine_iff_of_mirror_{p} _ he, mul_eq_zero_iff_mem_hyperplane_{p} hD_neg hD_fund hχ hP,")
+                A(f"    natCast_mem_hyperplane_iff]")
+            else:
+                A(f"  rw [mem_eisLine_iff_of_mirror_{p} _ he]")
+            expr = terms[-1]
+            for t in reversed(terms[:-1]):
+                expr = f"and_congr {t} ({expr})" if not t.startswith("(") else f"and_congr {t}\n    ({expr})"
+            A(f"  exact {expr}")
+            A("")
+        if True:
             # L(g,1) != 0 and twist vanishing instances
             for o in irr:
                 if o["odd"]:
@@ -859,7 +914,8 @@ def gen(p):
                     if any(amps):
                         continue
                     fund = G.fund_chi_prop(p, tag)[0]
-                    A(f"/-- **`L(g ⊗ χ_{{{D}}}, 1) = 0` for both conjugates of the orbit `{o['P']}`**, from")
+                    every = "both conjugates" if d == 2 else f"all {d} conjugates"
+                    A(f"/-- **`L(g ⊗ χ_{{{D}}}, 1) = 0` for {every} of the orbit `{o['P']}`**, from")
                     A(f"Gross's formula (named hypotheses) at `D = {D0}` and `D = {D}`. -/")
                     A(f"theorem twist_eq_zero_orb{p}_{oi}_{tag} (m : Fin {d})")
                     A(f"    (hG₀ : GrossFormulaReal (orbForm{p}_{oi} m) {fund0} w{p}")

@@ -39,6 +39,9 @@ Each newform of an orbit is a real root `α` of its Hecke polynomial, and its Br
   Gross's formula for every orbit newform as a named hypothesis (`Simplex.GrossFormulaReal`):
   **`e(D)` lies on the equilibrium line iff `L(g, 1) L(g ⊗ χ_D, 1) = 0` for every newform `g`
   of level 43**.
+* `mem_eisLine_iff_L_of_mirror_43`: for a mirror-invariant `e(D)`, **`e(D)` lies on the
+  equilibrium line iff `L(g, 1) L(g ⊗ χ_D, 1) = 0` for every newform `g` with `w_43 = −1`**
+  (Gross's formula for these newforms as named hypotheses).
 * `orbHyper43_<D>`: for every `D` of the corpus's lists, which hyperplanes contain `e(D)`
   (`⟨ψ_f, e⟩` for the rational newforms, the amplitudes `(⟨v_k, e⟩)_k` for the orbits):
   `D = -4`: `e = (2, 0, 0, 0)`; `⟨psi43_0, e⟩ = 0`, `y^2 - 2`: `(4, 0)` (off);
@@ -749,6 +752,26 @@ theorem mem_eisLine_iff_L_43 {D : ℤ} [NeZero D.natAbs] (hD_neg : D < 0)
   exact and_congr Iff.rfl ((forall_congr' fun m ↦
       (mul_eq_zero_iff_of_grossFormulaReal (orbForm43_1_ne_zero m)
         hD_neg.ne w43_pos' (orbPsi43_1_ne_zero m) (hG1 m)).symm))
+
+/-- **At a mirror-invariant Gross point, the equilibrium is the vanishing of the central
+products of the newforms with `w_43 = −1`** (level 43): for every negative fundamental `D`
+with `e(D) ∘ σ = e(D)`, given Gross's formula for every orbit newform with `w_43 = −1`
+(`GrossFormulaReal`, named hypotheses: B. Gross 1987, Prop. 11.2 and Cor. 11.6, true when
+`χ_D(43) = −1`), `e(D)` lies on the equilibrium line
+iff `L(g, 1) L(g ⊗ χ_D, 1) = 0` for each of these newforms. The newforms with `w_43 = +1`
+are odd under the mirror (`mem_eisLine_iff_of_mirror_43`) and drop out. -/
+theorem mem_eisLine_iff_L_of_mirror_43 {D : ℤ} [NeZero D.natAbs] (hD_neg : D < 0)
+    (hD_fund : Int.IsFundamentalDiscr D)
+    (hG1 : ∀ m, GrossFormulaReal (orbForm43_1 m) hD_fund w43
+      (psiAt orbV43_1 (orbRoots43_1 m)) (emb43 D))
+    (he : emb43 D ∘ mirror43 = emb43 D) :
+    (fun i ↦ (emb43 D i : ℚ)) ∈ (eisLine : Submodule ℚ (Fin 4 → ℚ)) ↔
+      (∀ m, ModularForm.L two_pos (orbForm43_1 m) 1 *
+        ModularForm.L two_pos (twistChiD 43 hD_fund (orbForm43_1 m)) 1 = 0) := by
+  rw [mem_eisLine_iff_of_mirror_43 _ he]
+  exact (forall_congr' fun m ↦
+      (mul_eq_zero_iff_of_grossFormulaReal (orbForm43_1_ne_zero m)
+        hD_neg.ne w43_pos' (orbPsi43_1_ne_zero m) (hG1 m)).symm)
 
 /-- **`L(g, 1) ≠ 0` for the newforms of the orbit `y^2 - 2`**, from Gross's formula at
 `D = -4` (named hypothesis), where `⟨ψ(α), e(-4)⟩ ≠ 0`. -/

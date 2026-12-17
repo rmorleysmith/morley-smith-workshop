@@ -543,7 +543,14 @@ variable {N : ℕ} [NeZero N]
 (real, `φ_j = w_j ψ_j`), `√|D| L(g, 1) L(g ⊗ χ_D, 1) = 2π² ⟨g, g⟩ ⟨ψ, e(D)⟩² / Σ_i w_i ψ_i²`.
 B. Gross, *Heights and the special values of L-series* (1987), Prop. 11.2 and Cor. 11.6, for every
 newform of prime level `N` and every negative fundamental `D` with `χ_D(N) = −1`; the corpus proves
-this shape for the rational newforms (`GrossPrime.gross_formula`). -/
+this shape for the rational newforms (`GrossPrime.gross_formula`).
+
+The level files apply it to `g = orbitForm … α`, the normalised theta series of an orbit
+eigenvector `ψ(α)`. There it is a true statement by classical facts that are not formalised here:
+`ψ(α)` spans the `a_3(α)`-eigenspace of `B(3)` (an exact kernel computation over the Hecke field,
+asserted in `scripts/numerics/convex_hulls/hecke_orbits.py`), so, the Brandt matrices commuting,
+`ψ(α)` is an eigenvector of every `B(m)`, and its normalised theta series is the newform with
+Hecke eigenvalues `a_ℓ(α)` (Eichler 1955; Gross 1987, Prop. 4.4 and §5). -/
 def GrossFormulaReal (g : CuspForm ((Gamma0 N).map (mapGL ℝ)) 2) {D : ℤ} [NeZero D.natAbs]
     (hD_fund : Int.IsFundamentalDiscr D) {ι : Type*} [Fintype ι] (w : ι → ℕ) (ψ : ι → ℝ)
     (e : ι → ℕ) : Prop :=

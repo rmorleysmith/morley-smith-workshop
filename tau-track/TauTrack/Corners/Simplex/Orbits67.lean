@@ -47,6 +47,9 @@ Each newform of an orbit is a real root `α` of its Hecke polynomial, and its Br
   Gross's formula for every orbit newform as a named hypothesis (`Simplex.GrossFormulaReal`):
   **`e(D)` lies on the equilibrium line iff `L(g, 1) L(g ⊗ χ_D, 1) = 0` for every newform `g`
   of level 67**.
+* `mem_eisLine_iff_L_of_mirror_67`: for a mirror-invariant `e(D)`, **`e(D)` lies on the
+  equilibrium line iff `L(g, 1) L(g ⊗ χ_D, 1) = 0` for every newform `g` with `w_67 = −1`**
+  (Gross's formula for these newforms as named hypotheses).
 * `orbHyper67_<D>`: for every `D` of the corpus's lists, which hyperplanes contain `e(D)`
   (`⟨ψ_f, e⟩` for the rational newforms, the amplitudes `(⟨v_k, e⟩)_k` for the orbits):
   `D = -4`: `e = (2, 0, 0, 0, 0, 0)`; `⟨psi67_0, e⟩ = 2`, `y^2 - y - 1`: `(4, 0)` (off), `y^2 - y - 1`: `(0, 0)` (on);
@@ -1167,6 +1170,29 @@ theorem mem_eisLine_iff_L_67 {D : ℤ} [NeZero D.natAbs] (hD_neg : D < 0)
     ((forall_congr' fun m ↦
       (mul_eq_zero_iff_of_grossFormulaReal (orbForm67_2_ne_zero m)
         hD_neg.ne w67_pos' (orbPsi67_2_ne_zero m) (hG2 m)).symm)))
+
+/-- **At a mirror-invariant Gross point, the equilibrium is the vanishing of the central
+products of the newforms with `w_67 = −1`** (level 67): for every negative fundamental `D`
+with `e(D) ∘ σ = e(D)`, given Gross's formula for every orbit newform with `w_67 = −1`
+(`GrossFormulaReal`, named hypotheses: B. Gross 1987, Prop. 11.2 and Cor. 11.6, true when
+`χ_D(67) = −1`) and Gross's Proposition 6.4 for `c_D`, `e(D)` lies on the equilibrium line
+iff `L(g, 1) L(g ⊗ χ_D, 1) = 0` for each of these newforms. The newforms with `w_67 = +1`
+are odd under the mirror (`mem_eisLine_iff_of_mirror_67`) and drop out. -/
+theorem mem_eisLine_iff_L_of_mirror_67 {D : ℤ} [NeZero D.natAbs] (hD_neg : D < 0)
+    (hD_fund : Int.IsFundamentalDiscr D) (hχ : chiD hD_fund (67 : ZMod D.natAbs) = -1)
+    (hP : GrossProp64 67 latAll67 hD_fund (grossPoint w67 (emb67 D)))
+    (hG1 : ∀ m, GrossFormulaReal (orbForm67_1 m) hD_fund w67
+      (psiAt orbV67_1 (orbRoots67_1 m)) (emb67 D))
+    (he : emb67 D ∘ mirror67 = emb67 D) :
+    (fun i ↦ (emb67 D i : ℚ)) ∈ (eisLine : Submodule ℚ (Fin 6 → ℚ)) ↔
+      ModularForm.L two_pos cusp67 1 * ModularForm.L two_pos (twistChiD 67 hD_fund cusp67) 1 = 0 ∧
+      (∀ m, ModularForm.L two_pos (orbForm67_1 m) 1 *
+        ModularForm.L two_pos (twistChiD 67 hD_fund (orbForm67_1 m)) 1 = 0) := by
+  rw [mem_eisLine_iff_of_mirror_67 _ he, mul_eq_zero_iff_mem_hyperplane_67 hD_neg hD_fund hχ hP,
+    natCast_mem_hyperplane_iff]
+  exact and_congr Iff.rfl ((forall_congr' fun m ↦
+      (mul_eq_zero_iff_of_grossFormulaReal (orbForm67_1_ne_zero m)
+        hD_neg.ne w67_pos' (orbPsi67_1_ne_zero m) (hG1 m)).symm))
 
 /-- **`L(g, 1) ≠ 0` for the newforms of the orbit `y^2 - y - 1`**, from Gross's formula at
 `D = -4` (named hypothesis), where `⟨ψ(α), e(-4)⟩ ≠ 0`. -/

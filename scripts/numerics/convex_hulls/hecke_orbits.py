@@ -145,6 +145,9 @@ def level(p, verbose=True):
             Ml = pari.matrix(h, h, [Ky(str(B[l][i][j])) - (Ky(a) if i == j else 0) for i in range(h) for j in range(h)])
             lines[l] = int(pari.matsize(pari.matker(Ml))[1]) == 1
         check_eigen(p, w, h, r, P, d, v, {l: (a, None) for l, a in aps.items()})
+        # psi(alpha) spans the a_l(alpha)-eigenspace of B(l) over K for some l <= 11 (a "line
+        # prime"), so it is the Brandt eigenvector of the newform (the Brandt matrices commute)
+        assert any(lines.values()), (p, str(P), "no line prime")
         span += v
         out.append(dict(P=str(P), d=d, AL=al, eps=-al, a0=a0, v=v, aps={l: str(a) for l, a in aps.items()},
                         lines=lines))
