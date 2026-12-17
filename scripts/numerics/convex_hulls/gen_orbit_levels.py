@@ -386,13 +386,15 @@ def gen(p):
             A(f"theorem {R_}_eq (m : Fin {d}) : {Pstr.replace('x', f'{R_} m')} = 0 := by")
             A(f"  fin_cases m")
             for (a, bb) in iv:
-                A(f"  · exact isolatedRoot_eq (a := {fmt_q(a)}) (b := {fmt_q(bb)}) orbPoly{p}_{oi}_cont _ _")
+                A(f"  · exact isolatedRoot_eq (a := {fmt_q(a)}) (b := {fmt_q(bb)}) orbPoly{p}_{oi}_cont (by norm_num)\n"
+                  f"      (by norm_num [orbPoly{p}_{oi}])")
             A("")
             A(f"theorem {R_}_mem (m : Fin {d}) : {R_} m ∈ Set.Ioo ({lvec([fmt_q(a) for a, _ in iv])} m)"
               f" ({lvec([fmt_q(bb) for _, bb in iv])} m) := by")
             A(f"  fin_cases m")
             for (a, bb) in iv:
-                A(f"  · exact isolatedRoot_mem (a := {fmt_q(a)}) (b := {fmt_q(bb)}) orbPoly{p}_{oi}_cont _ _")
+                A(f"  · exact isolatedRoot_mem (a := {fmt_q(a)}) (b := {fmt_q(bb)}) orbPoly{p}_{oi}_cont (by norm_num)\n"
+                  f"      (by norm_num [orbPoly{p}_{oi}])")
             A("")
             A(f"theorem {R_}_injective : Function.Injective {R_} :=")
             A(f"  injective_of_isolating {R_} _ _ {R_}_mem (by intro m; fin_cases m <;> norm_num)")
