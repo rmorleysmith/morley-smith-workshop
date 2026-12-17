@@ -14,8 +14,8 @@ Let `E/ℚ` be an elliptic curve of prime conductor `N` with `L(E, 1) ≠ 0`, `f
    curves*, Canad. Math. Bull. 28 (1985), with Manin constant `1`):
    `4π² ⟨f, f⟩ = deg φ · vol(ℂ/Λ_E)`, and `vol(ℂ/Λ_E) = Ω Ω⁻ / 2` when `Δ(E) < 0`.
 3. **`⟨ψ, ψ⟩ = deg φ · #E(ℚ)_tors`** at the eight curves of `sha_amplitude.py` (checked there in
-   exact arithmetic; the relation between the Brandt eigenvector and the modular degree is
-   J.-F. Mestre's, *La méthode des graphes. Exemples et applications*, 1986).
+   exact arithmetic; the modular degree is computed from the Brandt eigenvector by Mestre's method
+   of graphs, J.-F. Mestre, *La méthode des graphes. Exemples et applications*, 1986).
 4. **BSD for `E` itself**: `L(E, 1) = Ω · Q_E`, `Q_E = #Ш(E) ∏ c_p(E) / #E(ℚ)_tors²`.
 5. **The period relation for the twist** (`TwistPeriod`): `√|D| · Ω(E^D) = |u_D| · Ω⁻(E)`.
 
@@ -31,8 +31,9 @@ So, if `E^D` has rank `0` and the Birch–Swinnerton-Dyer formula holds for it (
 This is STRUCTURES 1.251 for the family `{E^D}`: the lattice side (the amplitude `t_D`, a sum of
 representation numbers of the ternary forms of the maximal orders) and Tate's side (`#Ш`,
 Tamagawa numbers, torsion) describe one quantity. At all eight curves of `sha_amplitude.py`
-`κ_E = 1/2`; `|u_D| = 2` exactly when `8 | D` and `a₂(E)` is even, otherwise `1`; the identity
-holds with PARI's `#Ш_an` at 3503 pairs `(E, D)`, `|D| ≤ 3000`.
+`κ_E = 1/2`; `|u_D| = 2` exactly when `8 | D` and `a₂(E)` is even, otherwise `1`; for
+`|D| ≤ 3000` the identity holds with PARI's `#Ш_an` at the 2949 pairs `(E, D)` with `t_D ≠ 0`, and
+PARI's analytic rank is `2` at the 554 pairs with `t_D = 0`.
 
 * `GrossTwistInputs`: the five inputs as equations between numbers.
 * `GrossTwistInputs.L_twist_eq`: the twisted central value in units of `Ω(E^D)`.
@@ -99,7 +100,8 @@ structure GrossTwistInputs where
   /-- `8π² ⟨f, f⟩ = deg φ · Ω · Ω⁻`, i.e. `4π² ⟨f, f⟩ = deg φ · vol` with `vol = ΩΩ⁻/2`
   (Zagier 1985, Manin constant `1`, `Δ(E) < 0`). -/
   petersson : 8 * (π : ℂ) ^ 2 * pet = ((deg * Ω * Ωm : ℝ) : ℂ)
-  /-- `⟨ψ, ψ⟩ = deg φ · #E(ℚ)_tors` (Mestre 1986; exact at the eight curves of the numerics). -/
+  /-- `⟨ψ, ψ⟩ = deg φ · #E(ℚ)_tors` (Mestre's method of graphs, 1986; exact at the eight curves of
+  the numerics). -/
   mestre : P = deg * tors
   /-- `L(E, 1) = Ω(E) · Q_E`: the Birch–Swinnerton-Dyer formula for `E`. -/
   bsd_E : Lf = ((Ω * QE : ℝ) : ℂ)
