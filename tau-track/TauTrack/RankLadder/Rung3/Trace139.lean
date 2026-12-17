@@ -36,6 +36,15 @@ classical hypothesis); a repeated `xᵢ` would then lie in `K`, but `F` has no r
 (`Fw_ne_zero_of_inK`: the two integral cubics `P, Q` with `D³ F((A + B√−139)/D) = P + √−139 Q`
 have no common nontrivial zero modulo 5, and a descent on `D` follows).
 
+The corpus's Shimura reciprocity at Heegner points (`HeegnerBridge.artin_heegnerValue` with
+`psi_heegnerValue`, and `HeegnerDenom.DenomBridge.FrickeBezout.point`) does not discharge
+`ShimuraReciprocity139`: it reads a Heegner point through the pair `(j(τ), j(37τ))` and needs the
+classes of `𝔫` and `𝔫'` in `Pic(O_f)` to differ (the hypothesis `hnd`). At conductor `f = 1` both
+classes are trivial, `𝔫 = ((3 + √−139)/2)` and `𝔫' = ((3 − √−139)/2)`, so the Heegner points for
+`𝔫` and for `𝔫'` above a class `c` have the same image `(j(c), j(c))`. The function `t` separates
+them (`t = λ` at the first and `t = λ̄` at the second), but the corpus's rational expressions for
+functions on `X₀(N)` are in `(j, j(N·))`.
+
 * `sum_three_eq_zero_of_collinear`: three nonsingular points with distinct `x` on a line sum to `0`.
 * `t37_τ`: **`t(τᵢ) = (3 + √−139)/2`** for `i = 0, 1, 2`.
 * `line_τ`, `Fw_xH`: **the three Heegner points of discriminant `−139` lie on one line**.
