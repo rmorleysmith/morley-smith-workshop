@@ -30,8 +30,11 @@ prime to `N`, and `E/ℚ` a curve with `aₙ(E) = χ_D(n) aₙ(f)`, so that `L(E
   `RankTwoTwist.Rule.weakBSD_of_grossTwistCertificate`, rung `3` by
   `RankThree.weakBSD_of_rankThreeCertificate`, rung `1` by `weakBSD_of_rankOneTwist` below (the
   corpus's rank-one rule `TwistFamily.weakBSD_of_twist` is the case `D = −8`).
-* `LadderCertificate.ofHeegnerTwistCertificate`: rung `3` from a Heegner system with torsion trace
-  and `RankThree.GrossZagier` (the route of `weakBSD_of_heegnerTwistCertificate`).
+* `LadderCertificate.ofGrossTwistCertificate`, `ofRankThreeCertificate`,
+  `ofHeegnerTwistCertificate`: the corpus's rung-`2` and rung-`3` certificates as ladder
+  certificates (the last from a Heegner system with torsion trace and `RankThree.GrossZagier`).
+* `weakBSD_of_grossTwistCertificate_of_grossDatum`, `weakBSD_of_heegnerTwistCertificate_of_rule`:
+  the corpus's rung-`2` and rung-`3` certificates through the rule `weakBSD_of_amplitude`.
 * `LadderCertificate.ofAmplitude`, `weakBSD_of_amplitude`: **the rule at the level of curves**:
   from an amplitude datum (`Analytic.lean`: Gross's formula when `N` is inert, a Heegner system
   with the two directions of Gross–Zagier when `N` splits), the certificate
@@ -39,8 +42,11 @@ prime to `N`, and `E/ℚ` a curve with `aₙ(E) = χ_D(n) aₙ(f)`, so that `L(E
   weak BSD holds for `E`.
 * `RungCertificate`, `weakBSD_of_rungCertificate`: **rung `π + 2j` for every `j`**: if
   `L^{(π+2i)}(F, 1) = 0` for `i < j`, `Σ aₘ K_{π+2j}(m x) > 0` and `rank E(ℚ) = π + 2j`, weak BSD
-  holds for `E` (`Deriv.analyticOrderAt_L_eq_ladder`). Rungs `4` and `5` are instances of it,
-  with their certificates to be supplied.
+  holds for `E` (`Deriv.analyticOrderAt_L_eq_ladder`).
+* `weakBSD_of_rungFour`, `weakBSD_of_rungFive`, and `weakBSD_of_rungFour_of_grossDatum`,
+  `weakBSD_of_rungFive_of_heegnerDatum`: rungs `4` and `5`, where the amplitude supplies the
+  first vanishing (`L(F, 1) = 0`, resp. `L′(F, 1) = 0`) and the second (`L″(F, 1) = 0`, resp.
+  `L‴(F, 1) = 0`) is a hypothesis.
 -/
 
 open UpperHalfPlane hiding I
@@ -615,5 +621,83 @@ end RungCertificate
 theorem weakBSD_of_rungCertificate (C : RungCertificate) :
     TauTrack.BSDBridge.FormalConjectures.WeakBSD C.E.toAffine :=
   weakBSD_of_twist_of_analyticOrderAt C.hcoeff (by rw [C.ord_eq, C.hrank])
+
+/-! ### 5. Rungs `4` and `5` -/
+
+section HigherRungs
+
+variable {N : ℕ} [NeZero N] {D : ℤ} [NeZero D.natAbs] {hD : Int.IsFundamentalDiscr D}
+  {f : CuspForm ((Gamma0 N).map (mapGL ℝ)) 2} {E : WeierstrassCurve ℚ}
+
+/-- **Rung `4`**: for `f ⊗ χ_D` of root number `+1` (`χ_D(−N) = 1`), if `L(f ⊗ χ_D, 1) = 0`,
+`L″(f ⊗ χ_D, 1) = 0`, `Σ aₘ K₄(m x) > 0` and `rank E(ℚ) = 4`, weak BSD holds for `E`. -/
+theorem weakBSD_of_rungFour (hf : HasRootNumber f N 1) (hcop : Nat.Coprime N D.natAbs)
+    (hχ : fundamentalDiscriminantChar D hD (-((N : ℕ) : ZMod D.natAbs)) = 1)
+    (hL0 : ModularForm.L two_pos (twistChiD N hD f) 1 = 0)
+    (hL2 : iteratedDeriv 2 (ModularForm.L two_pos (twistChiD N hD f)) 1 = 0)
+    (hcoeff : ∀ n : ℕ, (E.LFunction n : ℂ) = chiD hD n * (qExpansion 1 f).coeff n)
+    (hseries : 0 < ∑' m : ℕ, (E.LFunction m : ℝ) * Kk 4 (m * xN (N * D.natAbs ^ 2)))
+    (hrank : Module.finrank ℤ E.toAffine.Point = 4) :
+    TauTrack.BSDBridge.FormalConjectures.WeakBSD E.toAffine :=
+  weakBSD_of_rungCertificate
+    { N := N, f := f, hf := hf, D := D, hD := hD, hcop := hcop, E := E, hcoeff := hcoeff,
+      parity := 0, hparity := zero_le_one, hχ := by rw [hχ, pow_zero], j := 2
+      hvan := fun i hi ↦ by
+        interval_cases i
+        · simpa using hL0
+        · simpa using hL2
+      hseries := hseries, hrank := hrank }
+
+/-- **Rung `5`**: for `f ⊗ χ_D` of root number `−1` (`χ_D(−N) = −1`), if `L′(f ⊗ χ_D, 1) = 0`,
+`L‴(f ⊗ χ_D, 1) = 0`, `Σ aₘ K₅(m x) > 0` and `rank E(ℚ) = 5`, weak BSD holds for `E`. -/
+theorem weakBSD_of_rungFive (hf : HasRootNumber f N 1) (hcop : Nat.Coprime N D.natAbs)
+    (hχ : fundamentalDiscriminantChar D hD (-((N : ℕ) : ZMod D.natAbs)) = -1)
+    (hL1 : deriv (ModularForm.L two_pos (twistChiD N hD f)) 1 = 0)
+    (hL3 : iteratedDeriv 3 (ModularForm.L two_pos (twistChiD N hD f)) 1 = 0)
+    (hcoeff : ∀ n : ℕ, (E.LFunction n : ℂ) = chiD hD n * (qExpansion 1 f).coeff n)
+    (hseries : 0 < ∑' m : ℕ, (E.LFunction m : ℝ) * Kk 5 (m * xN (N * D.natAbs ^ 2)))
+    (hrank : Module.finrank ℤ E.toAffine.Point = 5) :
+    TauTrack.BSDBridge.FormalConjectures.WeakBSD E.toAffine :=
+  weakBSD_of_rungCertificate
+    { N := N, f := f, hf := hf, D := D, hD := hD, hcop := hcop, E := E, hcoeff := hcoeff,
+      parity := 1, hparity := le_rfl, hχ := by rw [hχ, pow_one], j := 2
+      hvan := fun i hi ↦ by
+        interval_cases i
+        · simpa using hL1
+        · simpa using hL3
+      hseries := hseries, hrank := hrank }
+
+/-- **Rung `4` from Gross's formula**: `N` inert, amplitude `t_D = 0` and `L(f, 1) ≠ 0` give
+`L(f ⊗ χ_D, 1) = 0`; with `L″(f ⊗ χ_D, 1) = 0`, `Σ aₘ K₄(m x) > 0` and `rank E(ℚ) = 4`, weak BSD
+holds for `E`. -/
+theorem weakBSD_of_rungFour_of_grossDatum (G : GrossInertDatum hD f) (ht : G.t = 0)
+    (hf : HasRootNumber f N 1) (hL : ModularForm.L two_pos f 1 ≠ 0) (hneg : D < 0)
+    (hcop : Nat.Coprime N D.natAbs) (hπ : parityBit hD N = 0)
+    (hL2 : iteratedDeriv 2 (ModularForm.L two_pos (twistChiD N hD f)) 1 = 0)
+    (hcoeff : ∀ n : ℕ, (E.LFunction n : ℂ) = chiD hD n * (qExpansion 1 f).coeff n)
+    (hseries : 0 < ∑' m : ℕ, (E.LFunction m : ℝ) * Kk 4 (m * xN (N * D.natAbs ^ 2)))
+    (hrank : Module.finrank ℤ E.toAffine.Point = 4) :
+    TauTrack.BSDBridge.FormalConjectures.WeakBSD E.toAffine := by
+  have hχ := chi_neg_eq_neg_one_pow_parityBit hD hneg hcop (N := N)
+  rw [hπ, pow_zero] at hχ
+  exact weakBSD_of_rungFour hf hcop hχ (G.L_twist_eq_zero hL ht) hL2 hcoeff hseries hrank
+
+/-- **Rung `5` from a Heegner system**: `N` split, `y_D` torsion, `RankThree.GrossZagier` and
+`L(f, 1) ≠ 0` give `L′(f ⊗ χ_D, 1) = 0`; with `L‴(f ⊗ χ_D, 1) = 0`, `Σ aₘ K₅(m x) > 0` and
+`rank E(ℚ) = 5`, weak BSD holds for `E`. -/
+theorem weakBSD_of_rungFive_of_heegnerDatum (H : HeegnerDatum hD f) (htors : H.IsTorsion)
+    (hGZ : GrossZagier H.B) (hf : HasRootNumber f N 1) (hL : ModularForm.L two_pos f 1 ≠ 0)
+    (hneg : D < 0) (hcop : Nat.Coprime N D.natAbs) (hπ : parityBit hD N = 1)
+    (hL3 : iteratedDeriv 3 (ModularForm.L two_pos (twistChiD N hD f)) 1 = 0)
+    (hcoeff : ∀ n : ℕ, (E.LFunction n : ℂ) = chiD hD n * (qExpansion 1 f).coeff n)
+    (hseries : 0 < ∑' m : ℕ, (E.LFunction m : ℝ) * Kk 5 (m * xN (N * D.natAbs ^ 2)))
+    (hrank : Module.finrank ℤ E.toAffine.Point = 5) :
+    TauTrack.BSDBridge.FormalConjectures.WeakBSD E.toAffine := by
+  have hχ := chi_neg_eq_neg_one_pow_parityBit hD hneg hcop (N := N)
+  rw [hπ, pow_one] at hχ
+  exact weakBSD_of_rungFive hf hcop hχ (H.deriv_L_twist_eq_zero hGZ hf hneg hcop hπ hL htors) hL3
+    hcoeff hseries hrank
+
+end HigherRungs
 
 end TauTrack.RankLadder
