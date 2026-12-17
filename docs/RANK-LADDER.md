@@ -34,7 +34,7 @@ Status tags are those of CORNERS-KEY-FACTS: `[Lean]`, `[Lean, named hypothesis]`
 | 0 (`π = 0`, `t ≠ 0`) | `11a3 ⊗ χ₋₃`, conductor 99, from the hexagonal corner | `[Lean]` weak BSD, 1.332 |
 | 1 (`π = 1`, `t ≠ 0`) | `17a1 ⊗ χ₋₈`; the Heegner systems of 11a1, 17a1, 19a1, 37b1; T019 | `[Lean]` through the rule (1.337); Kolyvagin at depth `n` (1.333) |
 | 2 (`π = 0`, `t = 0`) | eight twists of rank two | `[Lean]` weak BSD and `Ш[2] = 0`, 1.322 |
-| 3 (`π = 1`, `t = 0`) | `37b1 ⊗ χ₋₁₃₉`, `11a1 ⊗ χ₋₈₂₄`, `11a1 ⊗ χ₋₁₀₀₇`, `17a1 ⊗ χ₋₁₁₃₁` | `[Lean, named hypothesis]` Gross–Zagier, 1.325 |
+| 3 (`π = 1`, `t = 0`) | `37b1 ⊗ χ₋₁₃₉`, `11a1 ⊗ χ₋₈₂₄`, `11a1 ⊗ χ₋₁₀₀₇`, `17a1 ⊗ χ₋₁₁₃₁` | `[Lean]` rank 3 for `37b1 ⊗ χ₋₁₃₉`, unconditional (1.342); `ord = 3` given Gross–Zagier and Kolyvagin (1.325, 1.342) |
 
 ## 2. Why the steps are 2, and what the next steps might be
 

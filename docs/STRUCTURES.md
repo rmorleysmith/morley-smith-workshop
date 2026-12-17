@@ -10968,3 +10968,45 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - **p = 3 and p = 11.** No local lemma covers these: the corpus has only the split-node version
     (`Kolyvagin/UnramifiedSplitNode.lean`), and nothing at the additive place 3 in residue characteristic 3.
 - **Interactions.** 1.293, 1.297, 1.338, 1.340; `docs/RANK-LADDER.md` §4; CORNERS-KEY-FACTS K17.
+
+### 1.342 The parity bit as geometry at nine levels; `rank (37b1 ⊗ χ₋₁₃₉)(ℚ) = 3` unconditionally (17 Dec 2026, lane `lane/rank-ladder-2`)
+
+- **Status.**
+  - Lean: `tau-track/TauTrack/RankLadder/Geometric/` (13 modules) and `RankLadder/Rung3/{Descent139, Isogeny139,
+    Kolyvagin139}.lean`.
+  - Review: clean rebuild under an 8 GB cap, peak 6.2 GB; all 5718 theorems print only the standard axioms.
+  - Report: `docs/RANK-LADDER-LEAN-2.md`.
+- **Statement.**
+  1. **The parity bit is where the CM points live** (`Geometric/Basic.lean`).
+     - From Eichler's count (E1) alone, `e(D) = 0` exactly when `χ_D(N) = 1`, so `π_D = [e(D) = 0]`
+       (`GrossLevel.parityBit_eq_ite`).
+     - The ladder over the amplitude (`analyticOrderAt_twist_eq_geomOrder`):
+       - order 0 off `ψ^⊥`;
+       - order `≥ 2` on `ψ^⊥ ∖ 0`, and `= 2` given the `L″` certificate;
+       - order `1 + 2·[y_D torsion]` at `e = 0`.
+  2. **Nine levels** (`Level{N}.lean`, `N` = 11, 17, 19, 37, 67, 73, 89, 109, 113). `e(D) = 0` exactly when `N` splits
+     in `ℚ(√D)`, for all 47 fundamental `−150 ≤ D < 0`; the list is proved complete. Level 37 is unconditional in that
+     range.
+  3. **Rank three, unconditionally** (`finrank_point_EQ_eq_three`). `rank (37b1 ⊗ χ₋₁₃₉)(ℚ) = 3`:
+     - three independent points (1.325);
+     - a 2-descent over the cubic field `θ³ − 4θ + 2` (`#Sel₂ ≤ 8`, PARI gives exactly 8) on `37b3 ⊗ χ₋₁₃₉`;
+     - an explicit twisted 3-isogeny `37b3 ⊗ χ₋₁₃₉ → 37b1 ⊗ χ₋₁₃₉` built as a TauCeti `Isogeny`.
+
+     So `rank 37b1(ℚ(√−139)) = 3` (`finrank_point_K139_eq_three`), and `ord L(37b1 ⊗ χ₋₁₃₉, 1)` is odd,
+     unconditionally (`odd_ord_139`).
+  4. **Weak BSD at rank three** (`weakBSD_EQ_of_kolyvagin`). `ord = rank = 3` for `37b1 ⊗ χ₋₁₃₉`, given
+     `GrossZagier bridge37b` and `KolyvaginRankOne139`. With rank 3 over `K` proved, Kolyvagin's theorem forces the
+     Heegner trace to be torsion (`htors_of_kolyvagin`).
+  5. **Rung 1.** In the corpus, only `17a1 ⊗ χ₋₈` and `19a1 ⊗ χ₋₈` have both an `L′ ≠ 0` certificate and a proved rank
+     of one.
+- **Named hypotheses.**
+  - `GrossProp64` at the eight levels other than 37 (T022 removes it).
+  - `EichlerCount`: Eichler 1955; T022's statement (E1).
+  - `RankThree.GrossZagier bridge37b`.
+  - `KolyvaginRankOne139`, new: if the Heegner trace of discriminant `−139` has infinite order, then
+    `rank 37b1(ℚ(√−139)) = 1`. This is Kolyvagin 1990; it holds because 37 splits in `ℚ(√−139)`.
+- **Open.**
+  - A direct proof that the trace is torsion. That needs the CM values at discriminant `−139` (class number 3) and
+    the group law over the sextic ring class field; the corpus has singular moduli only at class number one.
+  - Rung 1 across families.
+- **Interactions.** 1.325, 1.335, 1.337, 1.339; CORNERS-KEY-FACTS K18; `docs/RANK-LADDER.md` §1.

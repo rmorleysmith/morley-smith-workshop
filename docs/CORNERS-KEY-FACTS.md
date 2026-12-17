@@ -182,7 +182,8 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - `ord L(f ⊗ χ_D, 1) = π_D + 2·[t_D = 0]`. The parity bit `π_D` records where the CM points of discriminant `D` live:
   in the configurations at `N` when `N` is inert (Eichler's count `2h(D)`, `π_D = 0`), or on `X₀(N)` as Heegner points
   when `N` splits (count `0`, `π_D = 1`). The amplitude is a lattice sum (inert) or a Heegner point (split).
-- Status: `[Lean]` the rule and rungs 0–2 (1.337); `[Lean, named hypothesis]` rung 3; `[Lean]` the derivative series
+- Status: `[Lean]` the rule and rungs 0–2 (1.337); the parity bit as `e(D) = 0` at nine levels, and
+  `rank (37b1 ⊗ χ₋₁₃₉)(ℚ) = 3` unconditionally (1.342); `[Lean, named hypothesis]` `ord = 3` at rung 3; `[Lean]` the derivative series
   for every rung, with the second vanishing open; `[reading]` rungs beyond 3 by depth
   (`docs/RANK-LADDER.md`).
 
