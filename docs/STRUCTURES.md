@@ -11752,3 +11752,50 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Lean.** `TernaryShell.independent`, `TernaryShell.transverse_deriv`,
   `TernaryShell.third_contact`. **Classical links.** Fourier–Jacobi expansion.
   **Interactions.** 1.372, 1.380.
+
+### 1.382 The rational exponent and trace division (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Odd traces](ODD-TRACES.md).
+- **Statement.** The rational Ш exponent divides every trace coordinate
+  and each trace point over its auxiliary field, including any successive
+  half. For normalized height 4b² in the inert construction, level |b|
+  already captures the entire rational Ш.
+- **Lean.** `TraceWitness.structure_bound`, `LocalFamily.exponent_dvd_trace`,
+  `ReadySource.division_by_exponent`, `TraceResult.linear_level`.
+  **Classical links.** Kolyvagin's 1991 structure theorem, Kummer descent.
+  **Interactions.** 1.378, 1.379.
+
+### 1.383 Simultaneous local detection (17 Dec 2026)
+
+- **Status.** [Lean, branch] [The two classes](ODD-TRACES.md#2-how-one-inert-place-sees-two-classes).
+- **Statement.** For p odd and n positive, one Kolyvagin place outside
+  any finite set preserves the order of a prescribed restricted Selmer
+  class and all p-divisibilities through depth n for a prescribed point.
+- **Lean.** `kummer_anti`, `LocalFamily.one_place`, `TraceResult.local_test`.
+  **Classical links.** Chebotarev and the two conjugation eigenspaces.
+  **Interactions.** 1.379, 1.382.
+
+### 1.384 Normalize the point before testing primitivity (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Joint criterion](ODD-TRACES.md#1-the-two-remaining-tests).
+- **Statement.** B = A/2. The lower divisibility B² ∣ #Sel at |B| forces
+  division of every trace by B. Together with a depth-one witness for
+  each excess odd prime on the divided points it is equivalent to strong
+  BSD and 2B in the trace lattice. Both inputs remain open in general.
+- **Lean.** `ReadySource.division_of_lower`, `TraceResult.primitive_test`,
+  `LocalFamily.linear_lower`, `TraceResult.local_matching`.
+  **Classical links.** Kummer theory, Gross and Kolyvagin.
+  **Interactions.** 1.379, 1.382, 1.383.
+
+### 1.385 Two actions with square equal to negation (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Paired factors](ODD-TRACES.md#4-a-conditional-four-cycle)
+  and [A₂ projections](THETA-BOUNDARY.md#4-the-two-odd-residue-classes).
+- **Statement.** At equality in the primary bound, paired cyclic factors
+  admit a rotation of period four on nonzero elements. Independently the
+  A₂ gap has exact period four under z ↦ iz. The two projected first
+  nonzero derivatives are 36c³ and 180c⁵. No comparison map is known here.
+- **Lean.** `TraceWitness.primary_rotation`, `TernaryShell.gap_rotation_iff`,
+  `TernaryShell.quarterPart_leading`.
+  **Classical links.** Kolyvagin, cyclic character projections.
+  **Interactions.** 1.381, 1.382.

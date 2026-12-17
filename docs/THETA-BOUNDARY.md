@@ -82,3 +82,28 @@ There is no claimed identification between the two constructions. In
 particular the shifted boundary theorem does not supply a Böcherer identity
 for the four twists. For build and audit details see
 [verification](NONVANISHING-TWISTS.md#verification-and-attribution).
+
+
+## 4. The two odd residue classes
+
+[QuarterJet](../tau-track/TauTrack/Corners/InertTwists/QuarterJet.lean)
+acts on the entire function $f=C_{++}-C_{+-}$ by $Rf(z)=f(iz)$.
+Since $f$ is odd, $R^2f=-f$. For $c\ne0$ the cubic derivative detects
+the exact stabilizer. The identity $f(i^nz)=f(z)$ for every $z$ holds
+precisely when $4\mid n$ (`gap_rotation_iff`).
+
+For $\lambda=\pm i$ let $f_\lambda=(f-\lambda Rf)/2$.
+These two projections sum to $f$ and satisfy $Rf_\lambda=\lambda f_\lambda$.
+A derivative of order $n$ at zero picks up $i^n$, so `quarterPart_residues`
+and `quarterPart_leading` give
+
+| Eigenvalue | Orders retained modulo four | First nonzero derivative at zero |
+| --- | --- | --- |
+| $-i$ | 3 | $f_{-i}^{(3)}(0)=36c^3$ |
+| $i$ | 1 | $f_i^{(5)}(0)=180c^5$ |
+
+The first derivative in the second row cancels because $2^1-2=0$.
+This rotation concerns one coefficient as a function of $z$. Extending
+it to the entire Siegel domain would require further arguments.
+[Odd traces](ODD-TRACES.md) describes a conditional rotation on paired
+cyclic factors of Ш. A comparison between the two actions remains open.

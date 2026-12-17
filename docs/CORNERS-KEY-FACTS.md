@@ -331,6 +331,26 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   joint shell. Fixing one sign yields independent Gram coefficient vectors.
 - Status on this branch is `[Lean, branch]` 1.380–1.381. [The shifted boundary](THETA-BOUNDARY.md).
 
+**K38. The Sha exponent divides the integral trace coordinates.**
+- In K36 every odd multiple of |b| already suffices. The exponent divides
+  the trace point and each of its successive halves in the auxiliary field.
+- Status on this branch is `[Lean, branch]` 1.382. [The linear level](ODD-TRACES.md).
+
+**K39. One place detects both classes.**
+- A point and a rational odd prime-power Selmer class have opposite
+  conjugation signs in torsion cohomology over K. A single inert place
+  preserves the order of the restricted class and all point divisibilities
+  through the chosen depth. With the lower Selmer bound at |A/2|, testing
+  the trace inclusion reduces to local nondivision by p after normalization.
+- Status on this branch is `[Lean, branch]` 1.383–1.384. [The two tests](ODD-TRACES.md#1-the-two-remaining-tests).
+
+**K40. Two distinct rotations square to negation.**
+- Sharpness in the primary order bound gives a choice of paired cyclic
+  coordinates. Every nonzero element then has period four under rotation.
+  Independently, the two A₂ projections start at degrees three and five.
+  A comparison of the actions remains open.
+- Status on this branch is `[Lean, branch]` 1.385. [The two projections](THETA-BOUNDARY.md#4-the-two-odd-residue-classes).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

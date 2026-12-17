@@ -8,6 +8,9 @@ The workshop proves weak BSD for W, with both ranks zero and Ш(W)[2] trivial.
 The [nonvanishing argument](NONVANISHING-TWISTS.md) also proves finiteness of Ш.
 For any bound X there is a single q > X for which all four conclusions hold together.
 
+See [odd trace divisibility](ODD-TRACES.md) for the single Selmer level and
+the remaining depth-one tests on normalized points.
+
 The proof uses the same quadratic character twice. In the optimal embedding count,
 χ_D(p) = −1 gives two orientations. At the twisting prime, the equality
 χ_D(p) = (p/q) gives a local obstruction to a rational point on a descent quartic.

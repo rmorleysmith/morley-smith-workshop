@@ -109,7 +109,9 @@ local condition, including when p ramifies in K. It supplies fields satisfying
 the splitting conditions and allows arbitrary finite exceptional sets.
 The [complete system](CONJUGATION-TWISTS.md) and [infinite-order trace](NONVANISHING-TWISTS.md)
 now give finiteness. The bound by the predicted order remains open.
-The normalized height gives an alternative test at a single odd level.
+The [exponent and local tests](ODD-TRACES.md) give a single odd level
+from the normalized height. With the trace inclusion, the test at a prime
+of B needs only depth m.
 
 ## 4. What the Gaussian graphs detect
 

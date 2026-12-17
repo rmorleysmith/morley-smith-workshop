@@ -9,7 +9,7 @@ Its precise order is still open in general.
 [FourNonvanishing](../tau-track/TauTrack/Corners/InertTwists/FourNonvanishing.lean)
 has the four entry points `nonvanishing17`, `nonvanishing73`,
 `nonvanishing89` and `nonvanishing113`. Apply `.finite` to get finiteness,
-`.towers` for the points or `.one_level` for the Selmer comparison.
+`.towers` for the points or `.linear_level` for the sharper [odd Selmer comparison](ODD-TRACES.md).
 The common progression is needed only to apply all four simultaneously.
 
 For arbitrarily large prime absolute discriminants we construct an
@@ -164,6 +164,7 @@ $$
 \#\operatorname{Sel}_{b^2}(W/\mathbb Q)=B^2.
 $$
 
+The [exponent bound](ODD-TRACES.md) now gives the same equivalence at level $|b|$.
 Any supplied Siegel–metaplectic datum matches exactly under the same test.
 The proof is existential. It gives no numerical evaluation of $b$ or the
 Selmer order. Twisted-level realization of the datum is a separate question.
