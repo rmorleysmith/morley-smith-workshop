@@ -234,7 +234,7 @@ private theorem embQ_sigma0 (hK : Module.finrank ℚ K = 2) (σ₀ : K →ₐ[�
 
 /-- The induced complex embedding `SeparableClosure K →+* ℂ` extending `ιK` compatibly with
 `separableClosureRingEquiv ℚ K σ₀`. -/
-private def embK (hK : Module.finrank ℚ K = 2) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+def embK (hK : Module.finrank ℚ K = 2) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (ιK : K →+* ℂ) : SeparableClosure K →+* ℂ :=
   (embQ hK σ₀ ιK).comp (separableClosureRingEquiv ℚ K σ₀).toRingHom
 
@@ -291,7 +291,7 @@ private theorem exists_preimage_conj_embQ (hK : Module.finrank ℚ K = 2)
   exact ⟨w, hw.symm⟩
 
 /-- Complex conjugation on `SeparableClosure ℚ`, pulled back from `starRingEnd ℂ` along `embQ`. -/
-private def complexConjQ (hK : Module.finrank ℚ K = 2) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+def complexConjQ (hK : Module.finrank ℚ K = 2) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (ιK : K →+* ℂ) : AbsoluteGaloisGroup ℚ where
   toFun z := (exists_preimage_conj_embQ hK σ₀ ιK z).choose
   invFun z := (exists_preimage_conj_embQ hK σ₀ ιK z).choose
@@ -353,7 +353,7 @@ private def toCurve11 (K L : Type*) [Field K] [Algebra ℚ K]
     (curve11a2_baseChange_KL K L)
 
 /-- Push a point of `(((curve11a2⁄ℚ)⁄K)⁄L)(L)` to `11a1(ℂ)` along a ring hom `φ : L →+* ℂ`. -/
-private def mapPointToC (K L : Type*) [Field K] [Algebra ℚ K]
+def mapPointToC (K L : Type*) [Field K] [Algebra ℚ K]
     [Field L] [DecidableEq L] [Algebra K L] (φ : L →+* ℂ) :
     (((curve11a2⁄ℚ)⁄K)⁄L).toAffine.Point →+ (curve11a2⁄ℂ).toAffine.Point :=
   letI := Classical.decEq ℂ
@@ -374,7 +374,7 @@ private theorem mapPointToC_some (K L : Type*) [Field K] [Algebra ℚ K]
     Affine.Point.map_some]
   exact ⟨_, rfl⟩
 
-private theorem mapPointToC_injective (K L : Type*) [Field K] [Algebra ℚ K]
+theorem mapPointToC_injective (K L : Type*) [Field K] [Algebra ℚ K]
     [Field L] [DecidableEq L] [Algebra K L] (φ : L →+* ℂ) :
     Function.Injective (mapPointToC K L φ) := by
   let _ := Classical.decEq ℂ
@@ -2989,13 +2989,13 @@ private theorem exists_heegnerTau (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f] 
 
 /-- Canonical Heegner point `heegnerTau B f hf11 c ∈ ℍ` for `f ≥ 1`, `11 ∤ f`, `c : Pic O_f`,
 chosen equal to `scaleGL f • B.τ₁` when `c = 1`. -/
-private noncomputable def heegnerTau (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f]
+noncomputable def heegnerTau (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f]
     (hf11 : ¬ 11 ∣ f) (c : Pic (intAddMulOrder K f)) : ℍ :=
   letI := Classical.decEq (Pic (intAddMulOrder K f))
   if c = 1 then scaleGL f • B.τ₁
   else (exists_heegnerTau B f hf11 c).choose
 
-private theorem heegnerTau_one (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f] (hf11 : ¬ 11 ∣ f) :
+theorem heegnerTau_one (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f] (hf11 : ¬ 11 ∣ f) :
     heegnerTau B f hf11 1 = scaleGL f • B.τ₁ := by
   simp [heegnerTau]
 
@@ -3096,14 +3096,14 @@ private theorem exists_yHeegner (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] 
   exact ⟨x, y, hns, hx, hy⟩
 
 /-- The algebraic Heegner point `yHeegner B σ₀ f hf13 hf11 c ∈ E(K[f])` for `f ≥ 13`, `11 ∤ f`. -/
-private noncomputable def yHeegner (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+noncomputable def yHeegner (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (f : ℕ) [NeZero f] (hf13 : 13 ≤ f) (hf11 : ¬ 11 ∣ f)
     (c : Pic (intAddMulOrder K f)) :
     (((curve11a2⁄ℚ)⁄K)⁄(ringClassFieldOf K f)).toAffine.Point :=
   let h := exists_yHeegner B σ₀ f hf13 hf11 c
   .some h.choose h.choose_spec.choose h.choose_spec.choose_spec.choose
 
-private theorem yHeegner_spec (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+theorem yHeegner_spec (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (f : ℕ) [NeZero f] (hf13 : 13 ≤ f) (hf11 : ¬ 11 ∣ f)
     (c : Pic (intAddMulOrder K f)) :
     ∃ (x y : ringClassFieldOf K f)
@@ -3115,7 +3115,7 @@ private theorem yHeegner_spec (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] Se
   exact ⟨h.choose, h.choose_spec.choose, h.choose_spec.choose_spec.choose, rfl,
     h.choose_spec.choose_spec.choose_spec.1, h.choose_spec.choose_spec.choose_spec.2⟩
 
-private theorem mapPointToC_yHeegner (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+theorem mapPointToC_yHeegner (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (f : ℕ) [NeZero f] (hf13 : 13 ≤ f) (hf11 : ¬ 11 ∣ f)
     (c : Pic (intAddMulOrder K f)) [DecidableEq (ringClassFieldOf K f)] :
     mapPointToC K (ringClassFieldOf K f)
@@ -3130,7 +3130,7 @@ private theorem mapPointToC_yHeegner (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[
 
 /-- **Exact Shimura Reciprocity on `X₀(11)`**: for `f ≥ 13` with `11 ∤ f` and any `g, c : Pic O_f`,
 the Artin automorphism `ringClassArtinEquiv O_f g` acts on `yHeegner` via `cmSign`. -/
-private theorem artin_smul_yHeegner (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+theorem artin_smul_yHeegner (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (f : ℕ) [NeZero f] (hf13 : 13 ≤ f) (hf11 : ¬ 11 ∣ f)
     (g c : Pic (intAddMulOrder K f)) [DecidableEq (ringClassFieldOf K f)] :
     (AbelianGal.mk (ringClassArtinEquiv (intAddMulOrder K f) g)) •
@@ -3922,7 +3922,7 @@ private theorem sum_ker_point11C_heegnerTau (B : HeegnerBase11 K hK)
 open scoped Classical in
 /-- The level-`s` Heegner point `y_s ∈ 11a1(K[s])`: base-change of `B.yK` at `s = ∅`, and
 `yHeegner (kolyvaginConductor s) 1` when `s` is nonempty (so `kolyvaginConductor s ≥ 13`). -/
-private noncomputable def yAtLevel (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+noncomputable def yAtLevel (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (p : ℕ) [Fact p.Prime]
     (s : Finset (KolyvaginPlaceAway K (curve11a2⁄ℚ) p badPrimes11)) :
     (((curve11a2⁄ℚ)⁄K)⁄(ringClassFieldOf K (kolyvaginConductor s))).toAffine.Point :=
@@ -3971,7 +3971,7 @@ private theorem mapPointToC_yAtLevel (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[
     exact ⟨by simpa [RingHom.comp_apply] using congrFun (congrArg DFunLike.coe hcomp) x,
       by simpa [RingHom.comp_apply] using congrFun (congrArg DFunLike.coe hcomp) y⟩
 
-private theorem natCard_ker_mapPic_mul (B : HeegnerBase11 K hK) (f ℓ : ℕ) [NeZero f] [NeZero ℓ]
+theorem natCard_ker_mapPic_mul (B : HeegnerBase11 K hK) (f ℓ : ℕ) [NeZero f] [NeZero ℓ]
     (hℓ : ℓ.Prime) (hndvd : ¬ ℓ ∣ f) (hinert : (Ideal.span {(ℓ : 𝓞 K)}).IsPrime) :
     Nat.card ((conductorOrderHom hK f ℓ).mapPic.ker) = ℓ + 1 := by
   have : Fact ℓ.Prime := ⟨hℓ⟩
@@ -3993,7 +3993,7 @@ private theorem natCard_ker_mapPic_mul (B : HeegnerBase11 K hK) (f ℓ : ℕ) [N
   have hpos : 0 < Nat.card (Pic (intAddMulOrder K f)) := Nat.card_pos
   exact Nat.eq_of_mul_eq_mul_left hpos (by simpa [mul_comm] using hlag)
 
-private theorem sum_pow_smul_yHeegner (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+theorem sum_pow_smul_yHeegner (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (f ℓ f_s : ℕ) [NeZero f] [NeZero ℓ] [NeZero f_s] (hf_eq : f_s = f * ℓ)
     (hf11 : ¬ 11 ∣ f) (hℓ : ℓ.Prime) (hℓ13 : 13 ≤ ℓ)
     (hndvd : ¬ ℓ ∣ f) (hinert : (Ideal.span {(ℓ : 𝓞 K)}).IsPrime)
@@ -4094,7 +4094,7 @@ private theorem sum_pow_smul_yHeegner (B : HeegnerBase11 K hK) (σ₀ : K →ₐ
 
 open scoped Classical in
 /-- **(S2) Trace relation** for `yAtLevel` on `11a1`. -/
-private theorem trace_yAtLevel (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+theorem trace_yAtLevel (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (p : ℕ) [Fact p.Prime]
     (s : Finset (KolyvaginPlaceAway K (curve11a2⁄ℚ) p badPrimes11)) (_hs : s.card ≤ 2)
     (q : KolyvaginPlaceAway K (curve11a2⁄ℚ) p badPrimes11) (hq : q ∈ s) :
@@ -4952,7 +4952,7 @@ private theorem ringClassRedAt_eq_ringClassFrobRedAt_of_coords
 
 open scoped Classical in
 /-- **(S3) Eichler–Shimura Frobenius congruence** for `yAtLevel` on `11a1`. -/
-private theorem frob_cong_yAtLevel (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+theorem frob_cong_yAtLevel (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (p : ℕ) [Fact p.Prime]
     (s : Finset (KolyvaginPlaceAway K (curve11a2⁄ℚ) p badPrimes11)) (_hs : s.card ≤ 2)
     (q : KolyvaginPlaceAway K (curve11a2⁄ℚ) p badPrimes11) (hq : q ∈ s)
@@ -5256,7 +5256,7 @@ private theorem point11C_negConj_scaleGL (B : HeegnerBase11 K hK)
   abel
 
 open scoped Classical in
-private noncomputable def tAtLevel (p : ℕ) [Fact p.Prime]
+noncomputable def tAtLevel (p : ℕ) [Fact p.Prime]
     (s : Finset (KolyvaginPlaceAway K (curve11a2⁄ℚ) p badPrimes11)) :
     (((curve11a2⁄ℚ)⁄K)⁄(ringClassFieldOf K (kolyvaginConductor s))).toAffine.Point :=
   (toCurve11 K (ringClassFieldOf K (kolyvaginConductor s))).symm T11
@@ -5279,7 +5279,7 @@ private theorem mapPointToC_tAtLevel (p : ℕ) [Fact p.Prime]
   simp only [tAtLevel, mapPointToC, AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom,
     AddEquiv.apply_symm_apply, T11_eq_some, Affine.Point.map_some, map_ofNat, map_neg]
 
-private noncomputable def σ'AtLevel (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+noncomputable def σ'AtLevel (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (p : ℕ) [Fact p.Prime]
     (s : Finset (KolyvaginPlaceAway K (curve11a2⁄ℚ) p badPrimes11)) :
     AbelianGal K (ringClassFieldOf K (kolyvaginConductor s)) :=
@@ -5292,7 +5292,7 @@ private noncomputable def σ'AtLevel (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[
 
 open scoped Classical in
 /-- **(S4) Complex conjugation relation** for `yAtLevel` on `11a1`. -/
-private theorem conj_yAtLevel (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+theorem conj_yAtLevel (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (p : ℕ) [Fact p.Prime]
     (s : Finset (KolyvaginPlaceAway K (curve11a2⁄ℚ) p badPrimes11)) :
     conjPoint ℚ K σ₀ (curve11a2⁄ℚ) (complexConjQ hK σ₀ B.ιK)
