@@ -1,22 +1,24 @@
 """The Hecke-eigenform data of the orbit eigenvectors (exact arithmetic over the Hecke fields).
 
 For a level p and the Galois orbits of hecke_orbits.py (eigenvector psi(y) = sum_k y^k v_k over
-K = Q[y]/(P), P monic in Z[y]), this script computes, and asserts exactly:
+K = Q[y]/(P), P monic in Z[y] of degree d), this script computes, and asserts exactly:
 
-  * the structure constants T[a][b][t] of the basis 1, y, ..., y^{d-1}: y^a y^b = sum_t T[a][b][t] y^t
-    modulo P (integers, P monic);
+  * the coordinates p_t of y^d = sum_t p_t y^t modulo P;
   * the line certificate at the commuting prime m0 of the corpus's CommCheck (2, or 3 at 113): with
-    N(y) = (r_kj(2 m0) - 2 a_{m0}(y) w_j delta_kj) and M0(y) = psi_{a0}(y) I - psi(y) e_{a0}^T, an
+    N(y) = (r_kj(2 m0) - 2 a_{m0}(y) w_k delta_kj) and M0(y) = psi_{a0}(y) I - psi(y) e_{a0}^T, an
     integer-coordinate matrix C(y) and an integer dd != 0 with C(y) N(y) = dd M0(y) in K: every
     kernel vector of N(alpha) is a multiple of psi(alpha), so the a_{m0}(alpha)-eigenspace of B(m0)
-    is the line of phi(alpha) = w psi(alpha);
+    is the line of phi(alpha) = w psi(alpha); m0 is a line prime of the orbit;
   * a theta row i0 of the Brandt table (the cheapest with psi_{i0}(y) a unit of K for every orbit),
-    its representation numbers r_{i0 j}(2m), m <= M, by PARI's qfrep;
-  * the Hecke eigenvalues a_m(y) = (sum_j r_{i0 j}(2m) psi_j(y)) / (2 w_{i0} psi_{i0}(y)) in K for
-    m <= M, as integer coordinates over a common denominator den; they agree with PARI's mfcoefs of
-    the eigenform (matched on a_2, ..., a_11) and satisfy the Hecke relations
-    a(p i) + [p | i] p a(i/p) = a(p) a(i) for every prime p < S and every i < S, where S exceeds
-    Sturm's bound floor(2(p + 1)/12) of S_2(Gamma_0(p)).
+    its representation numbers r_{i0 j}(2m), m <= M, by PARI's qfrep, and an inverse certificate
+    psi_{i0}(y) u(y) = c, c a nonzero integer;
+  * the Hecke eigenvalues a_m(y) = (sum_j r_{i0 j}(2m) psi_j(y)) / (2 w_{i0} psi_{i0}(y)) for
+    m <= M: they lie in Z[y], they equal PARI's mfcoefs of the eigenform for every m <= M, and they
+    satisfy the Hecke relations a(q i) + [q | i] q a(i/q) = a(q) a(i) for every prime q < S and
+    every i < S, where S exceeds Sturm's bound floor(2(p + 1)/12) of S_2(Gamma_0(p)) and
+    M = max q i.
+
+gen_hecke_levels.py writes these data as Lean certificates.
 
 Usage (from the repository root):  python scripts/numerics/convex_hulls/hecke_tables.py 73
 """
@@ -181,7 +183,8 @@ def level(p, verbose=True):
                 assert am[q * i] + (q * am[i // q] if i % q == 0 else 0) == am[q] * am[i], (p, q, i)
         amq = [coords(x, d) for x in am]
         den = lcm(*[x.denominator for c in amq for x in c])
-        amc = [[int(x * den) for x in c] for c in amq]
+        assert den == 1, (p, o["P"], den)  # a_m(y) in Z[y]: the Lean tables are its coordinates
+        amc = [[int(x) for x in c] for c in amq]
         assert o["lines"][m0], (p, o["P"], m0)
         cert = line_cert(p, w, h, r, o, m0)
         # alpha^d = sum_t pc_t alpha^t, and an inverse certificate psi_{i0}(y) u(y) = c (c != 0)

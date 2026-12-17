@@ -546,11 +546,12 @@ newform of prime level `N` and every negative fundamental `D` with `χ_D(N) = �
 this shape for the rational newforms (`GrossPrime.gross_formula`).
 
 The level files apply it to `g = orbitForm … α`, the normalised theta series of an orbit
-eigenvector `ψ(α)`. There it is a true statement by classical facts that are not formalised here:
-`ψ(α)` spans the `a_3(α)`-eigenspace of `B(3)` (an exact kernel computation over the Hecke field,
-asserted in `scripts/numerics/convex_hulls/hecke_orbits.py`), so, the Brandt matrices commuting,
-`ψ(α)` is an eigenvector of every `B(m)`, and its normalised theta series is the newform with
-Hecke eigenvalues `a_ℓ(α)` (Eichler 1955; Gross 1987, Prop. 4.4 and §5). -/
+eigenvector `ψ(α)`. That `g` is the newform of the orbit at `α` is proved in `Hecke{p}.lean`: the
+`a_{m₀}(α)`-eigenspace of `B(m₀)` is the line of `φ(α)` (`orbLine…`, a line certificate over
+`ℤ[α]`); every `B(m)` commutes with `B(m₀)` (`CommCheck m₀`), so `φ(α)` is an eigenvector of every
+`B(m)` (`orbAll…`); and the Hecke relations below Sturm's bound make `g` a TauCeti newform of level
+`N` with Hecke eigenvalues `a_ℓ(α)` (`orbNewform…`, `orbHecke…`). The hypothesis is therefore
+Gross's formula for that newform and nothing else. -/
 def GrossFormulaReal (g : CuspForm ((Gamma0 N).map (mapGL ℝ)) 2) {D : ℤ} [NeZero D.natAbs]
     (hD_fund : Int.IsFundamentalDiscr D) {ι : Type*} [Fintype ι] (w : ι → ℕ) (ψ : ι → ℝ)
     (e : ι → ℕ) : Prop :=
