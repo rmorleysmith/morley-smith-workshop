@@ -3,39 +3,44 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import TauTrack.Corners.BSD99.NodeLang
+import TauTrack.Corners.BSD99.CuspLang
 import TauTrack.Unramified.CohomologySplitNode
 import TauTrack.Kolyvagin.UnramifiedSplitNode
 
 /-!
-# Unramified descent classes at a node, split or not
+# Unramified descent classes at a singular reduction
 
 Let `E` be an elliptic curve over a nonarchimedean local field `L` with `2 ≠ 0`, given by a minimal
-equation whose reduction has a node: a singular point `(x₀, y₀)` at which the tangent quadratic
-`T² + a₁ T - (3 x₀ + a₂)` has nonzero discriminant. The tangent slopes need not lie in the residue
-field, so nonsplit multiplicative reduction is included.
+equation whose reduction has a singular point `(x₀, y₀)`: a node, split or not, or a cusp.
 
 * Over a finite unramified extension `M / L` with Frobenius `σ`, a point of `E₀(M)` of norm zero
-  is `σ b - b` (`exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_nodalReduction`). The proof is
-  that of `TauTrack.Unramified.exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_splitNode`, with
-  the residue-field step supplied by `exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_isNode`,
-  which needs no rational tangent slope.
+  is `σ b - b` (`exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_isSingular`). The proof is that
+  of `TauTrack.Unramified.exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_splitNode`, with the
+  residue-field step supplied by Lang's argument on the nonsingular locus of the reduced cubic
+  (`exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_isNode`,
+  `exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_isCusp`); no tangent slope need lie in the
+  residue field. The general form `exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_residue` takes
+  the residue-field step as a hypothesis.
+* If for every unramified `M / L` some `m` prime to `p` sends `E(M)` into `E₀(M)` (for instance
+  the index `[E(M) : E₀(M)]`), an unramified cocycle killed by `p` is a coboundary
+  (`isCoboundary₁_of_unramified_of_isSingular_of_nsmul_mem`), and for a descent datum `D` whose
+  open subgroup contains the image of inertia the class of `D.Q` restricts to zero in `H¹(L, E)`
+  (`DescentDatum.pointRes_classQ_eq_zero_of_unramified_of_nsmul_mem`).
 * If `v(Δ_min) ≤ 1`, every point of `E(M)` has nonsingular reduction for every unramified `M`
-  (`nonsingularReduction_baseChange_eq_top_of_le_one`): the base change stays minimal with the same
-  `v(Δ_min)`, and a discriminant outside `𝔪²` leaves no point reducing to the node. So `Ĥ⁻¹` of
-  `E(M)` vanishes, and an unramified cocycle killed by any `p` is a coboundary
-  (`isCoboundary₁_of_unramified_of_node_of_le_one`); no bound on `p` enters.
-* For a descent datum `D` whose open subgroup contains the image of inertia, the class of `D.Q`
-  restricts to zero in `H¹(L, E)` (`DescentDatum.pointRes_classQ_eq_zero_of_unramified_node`).
+  (`nonsingularReduction_baseChange_eq_top_of_le_one`), so `m = 1` serves for every `p`
+  (`DescentDatum.pointRes_classQ_eq_zero_of_unramified_of_le_one`).
 
-This is the input of Kolyvagin's local condition at a place of nonsplit multiplicative reduction
-with `v(Δ_min) = 1`, for every prime `p`, including the residue characteristic.
+These are the inputs of Kolyvagin's local condition at a place of bad reduction which does not
+divide the conductor of the ring class field: at a nonsplit multiplicative place with
+`v(Δ_min) = 1` for every `p`, and at an additive place for every `p` prime to the indices.
 
 ## Main results
 
-* `TauTrack.Corners.BSD99.exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_nodalReduction`.
+* `TauTrack.Corners.BSD99.exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_isSingular`.
 * `TauTrack.Corners.BSD99.nonsingularReduction_baseChange_eq_top_of_le_one`.
-* `TauTrack.Corners.BSD99.isCoboundary₁_of_unramified_of_node_of_le_one`.
-* `TauTrack.Corners.BSD99.DescentDatum.pointRes_classQ_eq_zero_of_unramified_node`.
+* `TauTrack.Corners.BSD99.isCoboundary₁_of_unramified_of_isSingular_of_nsmul_mem`.
+* `TauTrack.Corners.BSD99.DescentDatum.pointRes_classQ_eq_zero_of_unramified_of_nsmul_mem`.
+* `TauTrack.Corners.BSD99.DescentDatum.pointRes_classQ_eq_zero_of_unramified_of_le_one`.
 -/
 
 noncomputable section
@@ -51,17 +56,21 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
   [FiniteDimensional K L] [IsGalois K L] [IsUnramified K L] [DecidableEq L]
 
-/-- **Norm-zero points with nonsingular reduction over an unramified extension, at a node.** Let
-`L / K` be a finite unramified Galois extension of nonarchimedean local fields with `2 ≠ 0`, of
-degree `n` and with Frobenius `σ`, and let `E` be an elliptic curve over `K` given by a minimal
-equation whose reduction has a singular point `(x₀, y₀)` at which the tangent quadratic
-`T² + a₁ T - (3 x₀ + a₂)` has nonzero discriminant. Then every point `a ∈ E₀(L)` with
-`a + σ a + ⋯ + σ^(n-1) a = 0` is `σ b - b` for some `b ∈ E(L)`. -/
-theorem exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_nodalReduction (h2 : (2 : L) ≠ 0)
-    (E : WeierstrassCurve K) [E.IsElliptic] [IsMinimal 𝒪[K] E] {x₀ y₀ : 𝓀[K]}
-    (h : ((integralModel 𝒪[K] E).map (residue 𝒪[K])).toAffine.IsSingular x₀ y₀)
-    (hd : ((integralModel 𝒪[K] E).map (residue 𝒪[K])).a₁ ^ 2 +
-      4 * (3 * x₀ + ((integralModel 𝒪[K] E).map (residue 𝒪[K])).a₂) ≠ 0)
+open scoped Classical in
+/-- **Norm-zero points with nonsingular reduction over an unramified extension, given the
+residue-field step.** Let `L / K` be a finite unramified Galois extension of nonarchimedean local
+fields with `2 ≠ 0`, of degree `n` and with Frobenius `σ`, and let `E` be an elliptic curve over
+`K` given by a minimal equation with reduced curve `C` over `𝓀[K]`. Suppose that every
+nonsingular point of `C(𝓀[L])` of norm zero under the `q`-power map `π` is `π c - c`. Then every
+point `a ∈ E₀(L)` with `a + σ a + ⋯ + σ^(n-1) a = 0` is `σ b - b` for some `b ∈ E(L)`. -/
+theorem exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_residue (h2 : (2 : L) ≠ 0)
+    (E : WeierstrassCurve K) [E.IsElliptic] [IsMinimal 𝒪[K] E]
+    (hres : ∀ [Fintype 𝓀[K]]
+      (a : (((integralModel 𝒪[K] E).map (residue 𝒪[K]))⁄𝓀[L]).toAffine.Point),
+      cyclicNorm (Affine.Point.map (W' := (integralModel 𝒪[K] E).map (residue 𝒪[K]))
+        (FiniteField.frobeniusAlgHom 𝓀[K] 𝓀[L])) (Module.finrank 𝓀[K] 𝓀[L]) a = 0 →
+      ∃ c, a = Affine.Point.map (W' := (integralModel 𝒪[K] E).map (residue 𝒪[K]))
+        (FiniteField.frobeniusAlgHom 𝓀[K] 𝓀[L]) c - c)
     {a : (E⁄L).toAffine.Point}
     (ha : a ∈ (E⁄L).toAffine.nonsingularReduction (valuation L))
     (hN : cyclicNorm (Affine.Point.map (W' := E) (frobeniusAlgEquiv (K := K) (L := L)).toAlgHom)
@@ -157,8 +166,7 @@ theorem exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_nodalReduction (h2 : (2
     simp only [← hredacti]
     rw [← map_sum]
     exact (congrArg red hN₀).trans (map_zero red)
-  obtain ⟨c, hc⟩ := exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_isNode (F := 𝓀[K])
-    (k := 𝓀[L]) C h hd hNred
+  obtain ⟨c, hc⟩ := hres (red a₀) hNred
   obtain ⟨b₀, rfl⟩ := hredsurj c
   -- the difference lies in the kernel of reduction and has norm zero
   set a' : E₀ := a₀ - (act₀ b₀ - b₀) with ha'
@@ -186,6 +194,29 @@ theorem exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_nodalReduction (h2 : (2
   rw [this, hb₁]
   abel
 
+
+
+open scoped Classical in
+/-- **Norm-zero points with nonsingular reduction over an unramified extension, at any singular
+reduction.** Let `L / K` be a finite unramified Galois extension of nonarchimedean local fields
+with `2 ≠ 0`, of degree `n` and with Frobenius `σ`, and let `E` be an elliptic curve over `K`
+given by a minimal equation whose reduction has a singular point (a node, split or not, or a
+cusp). Then every point `a ∈ E₀(L)` with `a + σ a + ⋯ + σ^(n-1) a = 0` is `σ b - b` for some
+`b ∈ E(L)`. -/
+theorem exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_isSingular (h2 : (2 : L) ≠ 0)
+    (E : WeierstrassCurve K) [E.IsElliptic] [IsMinimal 𝒪[K] E] {x₀ y₀ : 𝓀[K]}
+    (h : ((integralModel 𝒪[K] E).map (residue 𝒪[K])).toAffine.IsSingular x₀ y₀)
+    {a : (E⁄L).toAffine.Point}
+    (ha : a ∈ (E⁄L).toAffine.nonsingularReduction (valuation L))
+    (hN : cyclicNorm (Affine.Point.map (W' := E) (frobeniusAlgEquiv (K := K) (L := L)).toAlgHom)
+      (Module.finrank K L) a = 0) :
+    ∃ b : (E⁄L).toAffine.Point,
+      a = Affine.Point.map (W' := E) (frobeniusAlgEquiv (K := K) (L := L)).toAlgHom b - b := by
+  refine exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_residue h2 E (fun a hN => ?_) ha hN
+  by_cases hd : ((integralModel 𝒪[K] E).map (residue 𝒪[K])).a₁ ^ 2 +
+      4 * (3 * x₀ + ((integralModel 𝒪[K] E).map (residue 𝒪[K])).a₂) = 0
+  · exact exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_isCusp _ h hd hN
+  · exact exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_isNode _ h hd hN
 
 omit [FiniteDimensional K L] [IsGalois K L] in
 /-- **At most one power of the maximal ideal in the discriminant gives `E₀ = E` over every
@@ -222,29 +253,48 @@ end NormZero
 
 section Cohomology
 
+/-- The cyclic norm commutes with multiplication by a natural number. -/
+theorem cyclicNorm_nsmul {M : Type*} [AddCommGroup M] (φ : M →+ M) (n m : ℕ) (a : M) :
+    cyclicNorm φ n (m • a) = m • cyclicNorm φ n a := by
+  have hi : ∀ i : ℕ, (φ^[i]) (m • a) = m • (φ^[i]) a := by
+    intro i
+    induction i with
+    | zero => rfl
+    | succ i ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, map_nsmul]
+  rw [cyclicNorm, cyclicNorm, Finset.smul_sum]
+  exact Finset.sum_congr rfl fun i _ => hi i
+
 variable {L : Type} [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
   (E : WeierstrassCurve L)
 
 open scoped Classical in
-/-- **Unramified cocycles killed by any `p` are coboundaries at a node with `v(Δ_min) ≤ 1`.** Let
-`E` be an elliptic curve over a nonarchimedean local field `L` with `2 ≠ 0`, given by a minimal
-equation with `v(Δ_min) ≤ 1` whose reduction has a singular point `(x₀, y₀)` at which the tangent
-quadratic has nonzero discriminant. For every natural number `p`, a continuous `1`-cocycle `c` of
+/-- **Unramified cocycles killed by `p` are coboundaries at a singular reduction, given an
+index prime to `p`.** Let `E` be an elliptic curve over a nonarchimedean local field `L` with
+`2 ≠ 0`, given by a minimal equation whose reduction has a singular point, and let `p` be a
+natural number. Suppose that for every finite unramified extension `M / L` inside `Lˢ` some `m`
+prime to `p` sends every point of `E(M)` into `E₀(M)`. Then a continuous `1`-cocycle `c` of
 `G_L` with values in `E(Lˢ)` which vanishes on an open normal subgroup containing the inertia
 subgroup, and such that `p • c` is a coboundary, is a coboundary. -/
-theorem isCoboundary₁_of_unramified_of_node_of_le_one [E.IsElliptic] [IsMinimal 𝒪[L] E]
+theorem isCoboundary₁_of_unramified_of_isSingular_of_nsmul_mem [E.IsElliptic] [IsMinimal 𝒪[L] E]
     (h2 : (2 : L) ≠ 0) {x₀ y₀ : 𝓀[L]}
-    (h : ((integralModel 𝒪[L] E).map (residue 𝒪[L])).toAffine.IsSingular x₀ y₀)
-    (hd : ((integralModel 𝒪[L] E).map (residue 𝒪[L])).a₁ ^ 2 +
-      4 * (3 * x₀ + ((integralModel 𝒪[L] E).map (residue 𝒪[L])).a₂) ≠ 0)
-    (hΔ : E.localMinimalDiscriminantValuation 𝒪[L] ≤ 1) (p : ℕ)
+    (h : ((integralModel 𝒪[L] E).map (residue 𝒪[L])).toAffine.IsSingular x₀ y₀) (p : ℕ)
+    (hidx : ∀ (f : ℕ), f ≠ 0 →
+      ∀ [ValuativeRel (unramifiedExtension L (SeparableClosure L) f)]
+        [TopologicalSpace (unramifiedExtension L (SeparableClosure L) f)]
+        [IsNonarchimedeanLocalField (unramifiedExtension L (SeparableClosure L) f)]
+        [ValuativeExtension L (unramifiedExtension L (SeparableClosure L) f)]
+        [IsUnramified L (unramifiedExtension L (SeparableClosure L) f)],
+      ∃ m : ℕ, m.Coprime p ∧
+        ∀ P : (E⁄(unramifiedExtension L (SeparableClosure L) f)).toAffine.Point,
+          m • P ∈ (E⁄(unramifiedExtension L (SeparableClosure L) f)).toAffine.nonsingularReduction
+            (valuation (unramifiedExtension L (SeparableClosure L) f)))
     {c : AbsoluteGaloisGroup L → E.PointCoeff} (hc : groupCohomology.IsCocycle₁ c)
     (hcont : Continuous c) (N' : Subgroup (AbsoluteGaloisGroup L)) [N'.Normal]
     (hN'open : IsOpen (N' : Set (AbsoluteGaloisGroup L)))
     (hI : separableClosureInertiaSubgroup L ≤ N') (hcN : ∀ g ∈ N', c g = 0)
     (hcp : groupCohomology.IsCoboundary₁ (p • c)) :
     groupCohomology.IsCoboundary₁ c := by
-  refine isCoboundary₁_of_unramified_of_norm E p (fun f _ => ?_) hc hcont N' hN'open hI hcN hcp
+  refine isCoboundary₁_of_unramified_of_norm E p (fun f hf => ?_) hc hcont N' hN'open hI hcN hcp
   intro _ _ _ _ _
   have h2M : (2 : unramifiedExtension L (SeparableClosure L) f) ≠ 0 := by
     intro h'
@@ -254,10 +304,29 @@ theorem isCoboundary₁_of_unramified_of_node_of_le_one [E.IsElliptic] [IsMinima
     rw [map_ofNat, map_zero] at this
     exact (map_eq_zero_iff (algebraMap L (SeparableClosure L))
       (algebraMap L (SeparableClosure L)).injective).1 (by rw [map_ofNat]; exact this)
-  refine ⟨1, Nat.coprime_one_left p, fun a hN => ?_⟩
-  rw [one_smul]
-  refine exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_nodalReduction (K := L)
-    (L := unramifiedExtension L (SeparableClosure L) f) h2M E h hd ?_ hN
+  obtain ⟨m, hm, hmem⟩ := hidx f hf
+  refine ⟨m, hm, fun a hN => ?_⟩
+  refine exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_isSingular (K := L)
+    (L := unramifiedExtension L (SeparableClosure L) f) h2M E h (hmem a) ?_
+  rw [cyclicNorm_nsmul, hN, smul_zero]
+
+open scoped Classical in
+/-- **Unramified cocycles killed by any `p` are coboundaries at a singular reduction with
+`v(Δ_min) ≤ 1`.** -/
+theorem isCoboundary₁_of_unramified_of_isSingular_of_le_one [E.IsElliptic] [IsMinimal 𝒪[L] E]
+    (h2 : (2 : L) ≠ 0) {x₀ y₀ : 𝓀[L]}
+    (h : ((integralModel 𝒪[L] E).map (residue 𝒪[L])).toAffine.IsSingular x₀ y₀)
+    (hΔ : E.localMinimalDiscriminantValuation 𝒪[L] ≤ 1) (p : ℕ)
+    {c : AbsoluteGaloisGroup L → E.PointCoeff} (hc : groupCohomology.IsCocycle₁ c)
+    (hcont : Continuous c) (N' : Subgroup (AbsoluteGaloisGroup L)) [N'.Normal]
+    (hN'open : IsOpen (N' : Set (AbsoluteGaloisGroup L)))
+    (hI : separableClosureInertiaSubgroup L ≤ N') (hcN : ∀ g ∈ N', c g = 0)
+    (hcp : groupCohomology.IsCoboundary₁ (p • c)) :
+    groupCohomology.IsCoboundary₁ c := by
+  refine isCoboundary₁_of_unramified_of_isSingular_of_nsmul_mem E h2 h p (fun f _ => ?_) hc hcont
+    N' hN'open hI hcN hcp
+  intro _ _ _ _ _
+  refine ⟨1, Nat.coprime_one_left p, fun P => ?_⟩
   rw [nonsingularReduction_baseChange_eq_top_of_le_one (K := L)
     (L := unramifiedExtension L (SeparableClosure L) f) E hΔ]
   trivial
@@ -274,16 +343,24 @@ variable {K : Type*} {L : Type} [Field K] [Field L] [ValuativeRel L] [Topologica
   {W : WeierstrassCurve K} [(W⁄L).IsElliptic] [IsMinimal 𝒪[L] (W⁄L)]
   {N : Subgroup (AbsoluteGaloisGroup K)} {p : ℕ} {P : W.PointCoeff} (D : DescentDatum N p P)
 
-/-- **Unramified places of nodal reduction with `v(Δ_min) ≤ 1` kill `classQ` for every `p`.** If
-`W⁄L` is minimal with `v(Δ_min) ≤ 1` and a node in its reduction (tangent slopes in the residue
-field or not), `2 ≠ 0` in `L`, and the inertia subgroup of `G_L` maps into `N`, then
-`pointRes ρ D.classQ = 0`. -/
-theorem DescentDatum.pointRes_classQ_eq_zero_of_unramified_node (h2 : (2 : L) ≠ 0)
+open scoped Classical in
+/-- **Unramified places of singular reduction kill `classQ` for every `p` prime to the indices.**
+If `W⁄L` is minimal with a singular point in its reduction, `2 ≠ 0` in `L`, for every finite
+unramified `M / L` inside `Lˢ` some `m` prime to `p` sends `E(M)` into `E₀(M)`, and the inertia
+subgroup of `G_L` maps into `N`, then `pointRes ρ D.classQ = 0`. -/
+theorem DescentDatum.pointRes_classQ_eq_zero_of_unramified_of_nsmul_mem (h2 : (2 : L) ≠ 0)
     {x₀ y₀ : 𝓀[L]}
     (h : ((integralModel 𝒪[L] (W⁄L)).map (residue 𝒪[L])).toAffine.IsSingular x₀ y₀)
-    (hd : ((integralModel 𝒪[L] (W⁄L)).map (residue 𝒪[L])).a₁ ^ 2 +
-      4 * (3 * x₀ + ((integralModel 𝒪[L] (W⁄L)).map (residue 𝒪[L])).a₂) ≠ 0)
-    (hΔ : (W⁄L).localMinimalDiscriminantValuation 𝒪[L] ≤ 1)
+    (hidx : ∀ (f : ℕ), f ≠ 0 →
+      ∀ [ValuativeRel (unramifiedExtension L (SeparableClosure L) f)]
+        [TopologicalSpace (unramifiedExtension L (SeparableClosure L) f)]
+        [IsNonarchimedeanLocalField (unramifiedExtension L (SeparableClosure L) f)]
+        [ValuativeExtension L (unramifiedExtension L (SeparableClosure L) f)]
+        [IsUnramified L (unramifiedExtension L (SeparableClosure L) f)],
+      ∃ m : ℕ, m.Coprime p ∧
+        ∀ Q : ((W⁄L)⁄(unramifiedExtension L (SeparableClosure L) f)).toAffine.Point,
+          m • Q ∈ ((W⁄L)⁄(unramifiedExtension L (SeparableClosure L) f)).toAffine.nonsingularReduction
+            (valuation (unramifiedExtension L (SeparableClosure L) f)))
     (hunr : ∀ g ∈ separableClosureInertiaSubgroup L, absoluteGaloisGroupMap ρ g ∈ N) :
     W.pointRes ρ D.classQ = 0 := by
   rw [DescentDatum.classQ, W.pointRes_eq_explicitMap1, H1pi, QuotientAddGroup.mk'_apply,
@@ -297,7 +374,7 @@ theorem DescentDatum.pointRes_classQ_eq_zero_of_unramified_node (h2 : (2 : L) �
     obtain ⟨hcont, hcoc⟩ := mem_Z1_iff.1 z.property
     have hnormal : (N.comap (absoluteGaloisGroupMap ρ : AbsoluteGaloisGroup L →*
         AbsoluteGaloisGroup K)).Normal := D.normal.comap _
-    refine isCoboundary₁_of_unramified_of_node_of_le_one (W⁄L) h2 h hd hΔ p hcoc
+    refine isCoboundary₁_of_unramified_of_isSingular_of_nsmul_mem (W⁄L) h2 h p hidx hcoc
       hcont (N.comap (absoluteGaloisGroupMap ρ : AbsoluteGaloisGroup L →* AbsoluteGaloisGroup K))
       (D.isOpen.preimage (absoluteGaloisGroupMap ρ).continuous) (fun g hg => hunr g hg)
       (fun g hg => ?_) ⟨W.pointCoeffBaseChange ρ P, fun g => ?_⟩
@@ -306,6 +383,25 @@ theorem DescentDatum.pointRes_classQ_eq_zero_of_unramified_node (h2 : (2 : L) �
     · change _ = p • (z : AbsoluteGaloisGroup L → (W⁄L).PointCoeff) g
       rw [hz, ← map_nsmul, D.nsmul_Q, map_sub, W.pointCoeffBaseChange_smul]
   exact key _ fun g => rfl
+
+/-- **Unramified places of singular reduction with `v(Δ_min) ≤ 1` kill `classQ` for every `p`.**
+If `W⁄L` is minimal with `v(Δ_min) ≤ 1` and a singular point in its reduction (a node, its
+tangent slopes in the residue field or not), `2 ≠ 0` in `L`, and the inertia subgroup of `G_L`
+maps into `N`, then `pointRes ρ D.classQ = 0`. -/
+theorem DescentDatum.pointRes_classQ_eq_zero_of_unramified_of_le_one (h2 : (2 : L) ≠ 0)
+    {x₀ y₀ : 𝓀[L]}
+    (h : ((integralModel 𝒪[L] (W⁄L)).map (residue 𝒪[L])).toAffine.IsSingular x₀ y₀)
+    (hΔ : (W⁄L).localMinimalDiscriminantValuation 𝒪[L] ≤ 1)
+    (hunr : ∀ g ∈ separableClosureInertiaSubgroup L, absoluteGaloisGroupMap ρ g ∈ N) :
+    W.pointRes ρ D.classQ = 0 := by
+  classical
+  refine DescentDatum.pointRes_classQ_eq_zero_of_unramified_of_nsmul_mem ρ D h2 h (fun f _ => ?_)
+    hunr
+  intro _ _ _ _ _
+  refine ⟨1, Nat.coprime_one_left p, fun Q => ?_⟩
+  rw [nonsingularReduction_baseChange_eq_top_of_le_one (K := L)
+    (L := unramifiedExtension L (SeparableClosure L) f) (W⁄L) hΔ]
+  trivial
 
 end Descent
 
