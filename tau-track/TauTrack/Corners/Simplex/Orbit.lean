@@ -60,6 +60,18 @@ variable {ι : Type*} [Fintype ι] {d : ℕ}
 def psiAt {R : Type*} [CommRing R] (v : Fin d → ι → ℤ) (α : R) : ι → R :=
   fun j ↦ ∑ k, (v k j : R) * α ^ (k : ℕ)
 
+/-- Expand the dot product, `psiAt`, and sums over `Fin n` of explicit vectors and matrices
+(`![…]`, `!![…]`) into polynomial expressions; used before `ring` and `linear_combination`. -/
+syntax "orbit_expand" (Lean.Parser.Tactic.location)? : tactic
+
+macro_rules
+  | `(tactic| orbit_expand $[$loc]?) =>
+    `(tactic| simp only [_root_.dotProduct, TauTrack.Corners.Simplex.psiAt, Fin.sum_univ_succ,
+      Fin.sum_univ_zero, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.cons_val_one,
+      Fin.isValue, Fin.val_zero, Fin.val_one, Fin.val_two, Fin.val_succ, Fin.zero_eta, Fin.mk_one,
+      Fin.reduceFinMk, Matrix.cons_val] $[$loc]?)
+
 /-- The rational amplitudes `⟨v_k, e⟩`. -/
 def ampVec (v : Fin d → ι → ℤ) (e : ι → ℚ) : Fin d → ℚ :=
   fun k ↦ (fun j ↦ (v k j : ℚ)) ⬝ᵥ e
@@ -188,6 +200,57 @@ omit [Fintype ι] in
 theorem psiAt_ne_zero {R : Type*} [CommRing R] (v : Fin d → ι → ℤ) (α : R) {a₀ : ι}
     (h : psiAt v α a₀ ≠ 0) : psiAt v α ≠ 0 := fun h' ↦ h (congrFun h' a₀)
 
+omit [Fintype ι] in
+/-- **Integer coordinate identities give the eigen-rows at a root.** If `a · x^k = Σ_t M_{tk} x^t`
+(the matrix of multiplication by `a` in the basis `1, x, …, x^{d−1}`) and
+`Σ_j R_ij (v_t)_j = 2 w_i Σ_k M_{tk} (v_k)_i` in `ℤ`, then `Σ_j R_ij ψ(x)_j = 2 w_i a ψ(x)_i`. -/
+theorem rows_of_coords {n : ℕ} (R : Matrix (Fin n) (Fin n) ℤ) (w : Fin n → ℕ)
+    (v : Fin d → Fin n → ℤ) (M : Matrix (Fin d) (Fin d) ℤ) (x a : ℝ)
+    (hM : ∀ k : Fin d, a * x ^ (k : ℕ) = ∑ t, (M t k : ℝ) * x ^ (t : ℕ))
+    (hcoord : ∀ i t, ∑ j, R i j * v t j = 2 * (w i : ℤ) * ∑ k, M t k * v k i) (i : Fin n) :
+    ∑ j, (R i j : ℝ) * psiAt v x j = 2 * w i * a * psiAt v x i := by
+  have hc : ∀ t, ∑ j, (R i j : ℝ) * (v t j : ℝ) =
+      2 * (w i : ℝ) * ∑ k, (M t k : ℝ) * (v k i : ℝ) := by
+    intro t
+    exact_mod_cast hcoord i t
+  calc ∑ j, (R i j : ℝ) * psiAt v x j
+      = ∑ t, (∑ j, (R i j : ℝ) * (v t j : ℝ)) * x ^ (t : ℕ) := by
+        simp only [psiAt, Finset.mul_sum, Finset.sum_mul]
+        rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl fun t _ ↦ Finset.sum_congr rfl fun j _ ↦ by ring
+    _ = ∑ t, (2 * (w i : ℝ) * ∑ k, (M t k : ℝ) * (v k i : ℝ)) * x ^ (t : ℕ) := by
+        simp only [hc]
+    _ = 2 * w i * ∑ k, (v k i : ℝ) * ∑ t, (M t k : ℝ) * x ^ (t : ℕ) := by
+        simp only [Finset.mul_sum, Finset.sum_mul]
+        rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun t _ ↦ by ring
+    _ = 2 * w i * a * psiAt v x i := by
+        simp only [← hM, psiAt, Finset.mul_sum]
+        exact Finset.sum_congr rfl fun k _ ↦ by ring
+
+/-- **An odd vector pairs to zero with an even one**: if `σ` is an involution, `u ∘ σ = −u` and
+`e ∘ σ = e`, then `Σ_j u_j e_j = 0`. -/
+theorem sum_mul_eq_zero_of_odd {σ : ι → ι} (hσ : Function.Involutive σ) (u : ι → ℤ)
+    (hu : ∀ j, u (σ j) = -u j) (e : ι → ℕ) (he : e ∘ σ = e) : ∑ j, u j * (e j : ℤ) = 0 := by
+  have he' : ∀ j, e (σ j) = e j := fun j ↦ congrFun he j
+  have h : ∑ j, u (σ j) * (e (σ j) : ℤ) = ∑ j, u j * (e j : ℤ) :=
+    Fintype.sum_bijective σ hσ.bijective _ _ (fun _ ↦ rfl)
+  simp only [hu, he', neg_mul, Finset.sum_neg_distrib] at h
+  linarith
+
+/-- **An odd orbit vanishes on even data**: if every `v_k` is odd under the involution `σ` and
+`e ∘ σ = e`, then `⟨ψ(α), e⟩ = 0` at every root. -/
+theorem psiAt_natCast_eq_zero_of_odd (v : Fin d → ι → ℤ) {σ : ι → ι} (hσ : Function.Involutive σ)
+    (hv : ∀ k j, v k (σ j) = -v k j) (e : ι → ℕ) (he : e ∘ σ = e) (α : ℝ) :
+    psiAt v α ⬝ᵥ (fun j ↦ (e j : ℝ)) = 0 := by
+  have h := psiAt_dotProduct v α (fun j ↦ (e j : ℚ))
+  simp only [Rat.cast_natCast] at h
+  rw [h]
+  refine Finset.sum_eq_zero fun k _ ↦ ?_
+  have hk : ampVec v (fun j ↦ (e j : ℚ)) k = 0 :=
+    (natCast_dotProduct_eq_zero_iff (v k) e).mpr (sum_mul_eq_zero_of_odd hσ (v k) (hv k) e he)
+  rw [hk, Rat.cast_zero, zero_mul]
+
 end Comb
 
 /-! ### Real roots -/
@@ -213,6 +276,14 @@ theorem quadRoots_eq_int (c : ℤ) (Δ : ℕ) (e : ℤ) (h : c ^ 2 - Δ = 4 * e)
     ring
   rw [← h']
   exact quadRoots_eq c Δ m
+
+/-- A natural number strictly between consecutive squares is not a square. -/
+theorem not_isSquare_of_lt {n : ℕ} (k : ℕ) (h1 : k * k < n) (h2 : n < (k + 1) * (k + 1)) :
+    ¬IsSquare n := by
+  rintro ⟨r, rfl⟩
+  have a := Nat.mul_self_lt_mul_self_iff.mp h1
+  have b := Nat.mul_self_lt_mul_self_iff.mp h2
+  omega
 
 theorem quadRoots_injective (c : ℤ) {Δ : ℕ} (hΔ : 0 < Δ) : Function.Injective (quadRoots c Δ) := by
   have hs : 0 < √(Δ : ℝ) := Real.sqrt_pos.mpr (by exact_mod_cast hΔ)
