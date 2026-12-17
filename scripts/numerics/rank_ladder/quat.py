@@ -20,6 +20,7 @@ from math import gcd
 import cypari2
 
 pari = cypari2.Pari()
+pari.allocatemem(4 * 10 ** 8)
 
 
 class Alg:
@@ -151,9 +152,17 @@ class TypeBook:
         return tuple(int(t) for t in pari.qfrep(G, self.nterms, 1))
 
     def identify(self, G, add=True):
+        """The index of the type of the order with norm-form Gram matrix G. The Gram matrix is LLL-reduced first. Once
+        the list of types is complete (add=False), an invariant shared with exactly one type decides; otherwise
+        qfisom decides."""
+        U = pari.qflllgram(G)
+        G = pari.mattranspose(U) * G * U
         iv = self.invariant(G)
-        for t, (H, ivt) in enumerate(zip(self.reps, self.inv)):
-            if ivt == iv and pari.qfisom(H, G) != 0:
+        cand = [t for t, ivt in enumerate(self.inv) if ivt == iv]
+        if not add and len(cand) == 1:
+            return cand[0]
+        for t in cand:
+            if pari.qfisom(self.reps[t], G) != 0:
                 return t
         if not add:
             return None

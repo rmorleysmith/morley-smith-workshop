@@ -35,6 +35,19 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 TS = os.path.join(ROOT, "tau-track", "TauTrack", "TernarySplit")
 
 
+def ap_odd(a, q):
+    """a_q of y^2 + a1 xy + a3 y = x^3 + a2 x^2 + a4 x + a6 at an odd prime q of good reduction."""
+    a1, a2, a3, a4, a6 = a
+    b2, b4, b6 = a1 * a1 + 4 * a2, 2 * a4 + a1 * a3, a3 * a3 + 4 * a6
+    h = (q - 1) // 2
+    s = 0
+    for x in range(q):
+        f = (4 * x * x * x + b2 * x * x + 2 * b4 * x + b6) % q
+        if f:
+            s += 1 if pow(f, h, q) == 1 else -1
+    return -s
+
+
 class Level:
     def __init__(self, p):
         self.p = p
@@ -44,13 +57,31 @@ class Level:
         self.w = [u // 2 for u in self.units]
         self.mult = [1 if d else 2 for _, _, d in self.orders]
         self.grams = [quat.int_gram(self.A, R) for R, _, _ in self.orders]
-        self.E = pari.ellinit(CURVES[p])
-        assert int(pari.ellglobalred(self.E)[0]) == p and int(pari.ellrootno(self.E)) == 1
+        # No long-lived ellinit object is kept: PARI caches data inside it, and with cypari2 that has led to double
+        # frees. Every query builds a fresh curve from the coefficients.
+        E = pari.ellinit(CURVES[p])
+        assert int(pari.ellglobalred(E)[0]) == p and int(pari.ellrootno(E)) == 1
+        self.tors = int(pari.elltors(E)[0])
+        del E
+        self._ap = {}
         self.psi = self._psi()
         self.F = [self.w[t] * self.psi[t] for t in range(self.T)]  # the eigenfunction on types (CM-point weights)
         tern = [self._ternary(R) for R, _, _ in self.orders]
         self.ternary = [t[0] for t in tern]
         self.ternary_basis = [t[1] for t in tern]
+
+    def a(self, q):
+        """a_q of the optimal curve. For an odd prime q of good reduction this is counted in Python:
+        a_q = -sum_x (f(x)/q), f = 4x^3 + b2 x^2 + 2 b4 x + b6 (no PARI elliptic-curve object is involved)."""
+        if q not in self._ap:
+            if q == 2 or q == self.p:
+                self._ap[q] = int(pari.ellap(pari.ellinit(CURVES[self.p]), q))
+            else:
+                self._ap[q] = ap_odd(CURVES[self.p], q)
+        return self._ap[q]
+
+    def curve(self):
+        return pari.ellinit(CURVES[self.p])
 
     def type_of(self, R):
         t = self.book.identify(quat.int_gram(self.A, R), add=False)
@@ -63,7 +94,7 @@ class Level:
         for s, (R, _, _) in enumerate(self.orders):
             for _, R2 in quat.neighbours(self.A, R, 2):
                 B[s][self.type_of(R2)] += 1
-        a2 = int(pari.ellap(self.E, 2))
+        a2 = self.a(2)
         M = pari.matrix(T, T, [B[s][t] - (a2 if s == t else 0) for s in range(T) for t in range(T)])
         K = pari.matker(M)
         assert int(pari.matsize(K)[1]) == 1, (self.p, B)
@@ -135,8 +166,8 @@ class Level:
         """r_tau(m) = #{y in S_tau : nrd y = m} for 1 <= m <= X, one list per type."""
         out = []
         for G in self.ternary:
-            q = pari.qfrep(G, X, 1)
-            out.append([0] + [2 * int(q[m - 1]) for m in range(1, X + 1)])
+            q = [int(v) for v in pari.qfrep(G, X, 1)]
+            out.append([0] + [2 * v for v in q])
         return out
 
     def amplitude_from_counts(self, counts, m):

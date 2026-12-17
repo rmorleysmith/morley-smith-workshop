@@ -31,6 +31,36 @@ import quat
 
 pari = quat.pari
 
+# The walk over the CM points of conductor m runs inside PARI (one call per fibre): creating and freeing many
+# small cypari2 objects in that loop led to a double free in cypari2 2.2.9, so the loop holds no Python-side PARI
+# objects. The GP code mirrors the Python description in the module docstring.
+pari("""rk_mul(Cm, u, v) = sum(i = 1, 4, u[i] * (Cm[i] * v));""")
+pari("""rk_gram(Cm, cM, G, J, m) = my(P = matrix(4, 16), k = 0, H, Gr);
+  for (a = 1, 4, my(ca = cM * J[, a]); for (b = 1, 4, k++; P[, k] = rk_mul(Cm, ca, J[, b])));
+  H = mathnf(P); if (matsize(H)[2] != 4, error("rk_gram: rank"));
+  Gr = H~ * G * H; if (denominator(Gr / m^2) != 1, error("rk_gram: not divisible by m^2")); Gr / m^2;""")
+pari("""rk_ident(Gr, invs, reps) = my(U = qflllgram(Gr), H = U~ * Gr * U, v = Vec(qfrep(H, #invs[1], 1)), c = List());
+  for (t = 1, #invs, if (invs[t] == v, listput(c, t)));
+  if (#c == 1, return(c[1]));
+  for (i = 1, #c, if (qfisom(reps[c[i]], H), return(c[i])));
+  error("rk_ident: no type");""")
+pari("""rk_key(J) = vector(16, i, J[(i - 1) % 4 + 1, (i - 1) \\ 4 + 1]);""")
+pari("""rk_walk(J, k, D) = my(cs = D[1], mats = D[2], m = D[3], out = List(), keys = List(), Jc = J, r);
+  if (k > #cs, return([[D[7][rk_ident(rk_gram(D[4], D[5], D[6], J, m), D[8], D[9])]], [rk_key(J)]]));
+  for (e = 0, cs[k], r = rk_walk(Jc, k + 1, D);
+    for (i = 1, #r[1], listput(out, r[1][i]); listput(keys, r[2][i]));
+    Jc = mathnfmodid(mats[k] * Jc, m));
+  if (Jc != J, error("rk_walk: generator order is not c + 1"));
+  [Vec(out), Vec(keys)];""")
+pari("""rk_fibre(J0, D) = my(r = rk_walk(mathnfmodid(J0, D[3]), 1, D));
+  if (#Set(r[2]) != #r[2], error("rk_fibre: orbit not free")); r[1];""")
+
+
+def _pmat(M):
+    M = np.array(M, dtype=object)
+    R, C = M.shape
+    return pari.matrix(R, C, [int(M[r, c]) for r in range(R) for c in range(C)])
+
 
 class OrderZ:
     """An order with integral structure constants on its basis."""
@@ -69,12 +99,37 @@ class OrderZ:
 
 
 def hnf(cols):
-    """HNF basis (4 x 4 integer numpy array, columns) of the lattice spanned by the given integer columns."""
-    cols = np.array(cols, dtype=object)
-    M = pari.matrix(4, cols.shape[1], [int(cols[r, c]) for r in range(4) for c in range(cols.shape[1])])
-    H = pari.mathnf(M)
-    assert int(pari.matsize(H)[1]) == 4
-    return np.array([[int(H[r, c]) for c in range(4)] for r in range(4)], dtype=object)
+    """A basis (4 x 4 integer numpy array, columns) of the full-rank lattice spanned by the given integer columns:
+    Hermite normal form computed in Python integers (row echelon form of the generators, made unique by reducing
+    above the pivots)."""
+    rows = [[int(x) for x in col] for col in np.array(cols, dtype=object).T]
+    piv = []
+    for j in range(4):
+        # bring the gcd of column j (over the rows not yet used) into one row by Euclid
+        while True:
+            nz = [r for r in rows[len(piv):] if r[j] != 0]
+            if len(nz) <= 1:
+                break
+            nz.sort(key=lambda r: abs(r[j]))
+            a = nz[0]
+            for r in nz[1:]:
+                q = r[j] // a[j]
+                for k in range(4):
+                    r[k] -= q * a[k]
+            rows = rows[:len(piv)] + [r for r in rows[len(piv):] if any(r)]
+        nz = [r for r in rows[len(piv):] if r[j] != 0]
+        assert len(nz) == 1, "lattice not of full rank"
+        a = nz[0]
+        if a[j] < 0:
+            a = [-x for x in a]
+        rest = [r for r in rows[len(piv):] if r is not nz[0] and any(r)]
+        piv.append(a)
+        rows = piv + rest
+    for j in range(4):
+        for i in range(j):
+            q = piv[i][j] // piv[j][j]
+            piv[i] = [x - q * y for x, y in zip(piv[i], piv[j])]
+    return np.array(piv, dtype=object).T
 
 
 def right_order_gram(Rz, J, m):
@@ -146,7 +201,10 @@ class CMOrbit:
         cu = pari.quadclassunit(D)
         self.h = int(cu[0])
         self.cyc = [int(c) for c in cu[1]]
-        gens = [cu[2][i] for i in range(len(self.cyc))]
+        # rebuild the generators from integers (no references into the PARI object cu are kept)
+        gcoef = [[int(t) for t in pari.Vec(cu[2][i])][:3] for i in range(len(self.cyc))]
+        del cu
+        gens = [pari.Qfb(*abc) for abc in gcoef]
         elems = [((), pari.qfbred(pari.Qfb(1, delta, (delta - D) // 4)))]
         for gi, ci in zip(gens, self.cyc):
             new = []
@@ -265,35 +323,22 @@ class CMOrbit:
         det = abs(int(pari.matdet(pari.matrix(4, 4, [int(J0[r, c]) for r in range(4) for c in range(4)]))))
         assert det == m * m, (det, m)
         shape = tuple(c + 1 for c in cs)
-        vals = np.zeros(shape, dtype=np.int64)
-        # walk the grid: apply g_i successively
-        def apply(J, M):
-            cols = [M @ J[:, a] for a in range(4)] + [m * np.eye(4, dtype=int)[:, i].astype(object) for i in range(4)]
-            return hnf(np.array(cols, dtype=object).T)
-        seen = {}
-        def walk(J, idx, k):
-            if k == len(cs):
-                key = tuple(int(t) for t in J.flat)
-                assert key not in seen, "orbit not free"
-                seen[key] = 1
-                G = right_order_gram(Rz, J, m)
-                t = L.book.identify(G, add=False)
-                assert t is not None
-                vals[idx] = L.F[t]
-                return
-            Jc = J
-            for e in range(cs[k] + 1):
-                walk(Jc, idx + (e,), k + 1)
-                Jc = apply(Jc, mats[k])
-            assert all(int(a) == int(b) for a, b in zip(Jc.flat, J.flat)), "generator order is not c + 1"
-        walk(J0, (), 0)
+        book = L.book
+        if "gpdata" not in pt:
+            Cm = [_pmat(self_C_slice) for self_C_slice in
+                  [np.array([[Rz.C[i, j, r] for j in range(4)] for r in range(4)], dtype=object) for i in range(4)]]
+            pt["gpdata"] = (Cm, _pmat(Rz.conjM), _pmat(Rz.G))
+        Cm, cM, Gm = pt["gpdata"]
+        Dgp = [list(cs), [_pmat(M) for M in mats], m, Cm, cM, Gm, list(L.F),
+               [list(iv) for iv in book.inv], book.reps]
+        out = pari("rk_fibre")(_pmat(J0), Dgp)
+        vals = np.array([int(t) for t in out], dtype=np.int64).reshape(shape)
         return vals
 
 
 def derived_amplitude(orbit, cs, ell, return_fibres=False):
     """lambda(m) mod ell for m = prod cs (Kolyvagin primes for ell), and the Hecke check on each fibre."""
     gens = orbit.generators(cs)
-    E = orbit.L.E
     total = 0
     fibres = []
     for pt, Fv in zip(orbit.points, orbit.F):
@@ -301,7 +346,7 @@ def derived_amplitude(orbit, cs, ell, return_fibres=False):
         # Hecke: summing over the last axis gives a_c * (values one level down); at the bottom, a_c * F(pt)
         prod_a = 1
         for c in cs:
-            prod_a *= int(pari.ellap(E, c))
+            prod_a *= orbit.L.a(c)
         assert int(vals.sum()) == prod_a * Fv, (orbit.D, cs, vals.sum(), Fv)
         idx = [np.arange(c + 1, dtype=np.int64) for c in cs]
         lam = vals.astype(object)
@@ -312,3 +357,95 @@ def derived_amplitude(orbit, cs, ell, return_fibres=False):
     if return_fibres:
         return total % ell, total, fibres
     return total % ell, total
+
+
+def genus_components(orbit):
+    """For each factorisation D = D1 D2 into fundamental discriminants (D1 < 0 < D2 up to order, D1 a product of
+    some of the prime discriminants of D), the genus amplitude theta(chi) = sum_sigma chi_{D1}(sigma) F(x^sigma),
+    where chi_{D1}([a, b, c]) = (D1 / n) for any n prime to D1 represented by the form."""
+    D = orbit.D
+    pd = [int(q) for q in pari.factor(abs(D))[0]]
+    prime_discs = []
+    for q in pd:
+        if q == 2:
+            continue
+        prime_discs.append(q if q % 4 == 1 else -q)
+    rest = D
+    for q in prime_discs:
+        rest //= q
+    if rest != 1:
+        prime_discs.append(rest)  # -4, 8 or -8
+    assert all(int(pari.isfundamental(x)) for x in prime_discs) and D == __import__("math").prod(prime_discs)
+    out = []
+    t = len(prime_discs)
+    for mask in range(1, 2 ** t - 1):
+        D1 = 1
+        for i in range(t):
+            if mask >> i & 1:
+                D1 *= prime_discs[i]
+        D2 = D // D1
+        if D1 > 0:
+            continue
+        val = 0
+        for pt, Fv in zip(orbit.points, orbit.F):
+            a, b = pt["form"]
+            c = (b * b - D) // (4 * a)
+            n = next(v for v in (a, c, a + b + c, a - b + c, 4 * a + 2 * b + c, a + 2 * b + 4 * c)
+                     if gcd(v, D1) == 1)
+            val += int(pari.kronecker(D1, n)) * Fv
+        out.append((D1, D2, val))
+    return out
+
+
+def augmentation_order(orbit, ell, kmax=6):
+    """The largest k <= kmax with theta = sum_sigma F(x^sigma) sigma in I^k (x) Z_(ell), I the augmentation ideal of
+    Z[Pic(O_D)]; only the ell-part of Pic(O_D) matters. Returns (k, |G_ell|)."""
+    vs = [int(pari.valuation(n, ell)) for n in orbit.cyc]
+    mods = [ell ** v for v in vs]
+    idx = [i for i in range(len(mods)) if mods[i] > 1]
+    if not idx:
+        return None, 1
+    import itertools
+    elems = list(itertools.product(*[range(mods[i]) for i in idx]))
+    pos = {e: k for k, e in enumerate(elems)}
+    n = len(elems)
+    theta = [0] * n
+    for pt, Fv in zip(orbit.points, orbit.F):
+        e = tuple(pt["expo"][i] % mods[i] for i in idx)
+        theta[pos[e]] += Fv
+
+    def shift(vec, g):  # multiply by group element g
+        out = [0] * n
+        for e, k in pos.items():
+            e2 = tuple((a + b) % mods[i] for a, b, i in zip(e, g, idx))
+            out[pos[e2]] += vec[k]
+        return out
+
+    def times_T(vec, i):  # multiply by (g_i - 1)
+        g = tuple(1 if j == i else 0 for j in range(len(idx)))
+        s = shift(vec, g)
+        return [a - b for a, b in zip(s, vec)]
+
+    if sum(theta) != 0:
+        return 0, n
+    best = 0
+    for k in range(1, kmax + 1):
+        # I^k is spanned over Z by the g * prod (g_i - 1)^{a_i}, sum a_i = k
+        gens = []
+        for a in itertools.combinations_with_replacement(range(len(idx)), k):
+            base = [0] * n
+            base[pos[tuple(0 for _ in idx)]] = 1
+            for i in a:
+                base = times_T(base, i)
+            for g in elems:
+                gens.append(shift(base, g))
+        M = pari.matrix(n, len(gens), [gens[c][r] for r in range(n) for c in range(len(gens))])
+        H = pari.mathnf(M)
+        sol = pari.matinverseimage(H, pari.matrix(n, 1, theta))
+        if int(pari.matsize(sol)[1]) == 0:
+            break
+        dens = [int(pari.denominator(sol[r, 0])) for r in range(int(pari.matsize(sol)[0]))]
+        if any(d % ell == 0 for d in dens):
+            break
+        best = k
+    return best, n

@@ -9,8 +9,8 @@ parity bit pi = [n = 5, 6, 7 (mod 8)], and S uses a_q(E_n) = chi_n(q) a_q(E_1) (
 for odd q, which agrees with that of Q(sqrt -n) on the q with a_q(E_1) != 0, q = 1 mod 4).
 
 Asserted at every D examined: lo <= hi and hi = pi_D (mod 2) (2-Selmer parity). The scores are floats; they only
-choose which D to examine, and nothing is concluded from them. Output: a TSV of the D with hi >= 4 and the counts
-of (lo, hi) among the examined D.
+choose which D to examine, and nothing is concluded from them. Output: a TSV of the D with hi >= 4 and, per block of
+10^6, the counts of (lo, hi) among the examined D; a rerun skips the blocks already recorded.
 
 Run from the workshop root:
     python -I scripts/numerics/rank_ladder/twist_rank_targeted.py <family> <pi> <X1> <X2> <K per 10^6> <outfile>
@@ -60,11 +60,21 @@ def main():
     qs = [int(q) for q in primes_upto(Q) if N % int(q)]
     aq = {q: int(pari.ellap(E, q)) for q in qs}
     sieve_primes = primes_upto(int(math.isqrt(X2)) + 2)
+    done = set()
+    try:  # resume: skip the blocks already recorded
+        for line in open(out):
+            if line.startswith("#block"):
+                done.add(int(line.split()[1]))
+    except FileNotFoundError:
+        pass
     f = open(out, "a")
-    counts = {}
+    total = {}
     B = 10 ** 6
     for b0 in range(X1, X2, B):
         b1 = min(b0 + B, X2)
+        if b0 in done:
+            continue
+        counts = {}
         t0 = time.time()
         d = np.arange(b0, b1, dtype=np.int64)
         if fam == "32a2":
@@ -116,7 +126,7 @@ def main():
                 Et = pari.ellinit([0, 0, 0, -dd * dd, 0])
                 key = dd
             else:
-                Et = pari.ellinit(pari.elltwist(E, -dd))
+                Et = pari.ellinit(pari.elltwist(CURVES[fam], -dd))
                 key = -dd
             r = pari.ellrank(Et)
             lo, hi = int(r[0]), int(r[1])
@@ -127,8 +137,10 @@ def main():
                 f.flush()
         f.write(f"#block {b0} {b1} {sorted(counts.items())} {time.time() - t0:.0f}s\n")
         f.flush()
+        for k, c in counts.items():
+            total[k] = total.get(k, 0) + c
     f.close()
-    print(fam, pi, X1, X2, sorted(counts.items()))
+    print(fam, pi, X1, X2, "(this run)", sorted(total.items()))
 
 
 if __name__ == "__main__":
