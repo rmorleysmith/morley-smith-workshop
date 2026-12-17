@@ -23,14 +23,16 @@ Status tags are those of CORNERS-KEY-FACTS: `[Lean]`, `[Lean, named hypothesis]`
   - `N` split: `t_D` is the Heegner point `y_D` modulo torsion. Gross–Zagier gives `L′(f ⊗ χ_D, 1)` as a non-zero
     multiple of `ĥ(y_D)`.
 
-**The rule (1.323).** `ord_{s=1} L(f ⊗ χ_D, s) = π_D + 2·[t_D = 0]`.
+**The rule (1.323; in Lean, 1.337).** `ord_{s=1} L(f ⊗ χ_D, s) = π_D + 2·[t_D = 0]`. In Lean it is
+`RankLadder.analyticOrderAt_twist_eq_parity_add_two_mul`, and every rung `π + 2j` has the derivative series
+`L^{(k)}(f, 1) = 2x·Σ aₘ K_k(mx)` (`RankLadder.analyticOrderAt_L_eq_ladder`).
 - The rule was found at 843 Heegner discriminants in six families (11a1, 17a1, 19a1, 37b1, 67a1, 109a1). On the
   inert side it was also seen at 1.315.
 
 | Rung | Example | Status |
 |---|---|---|
 | 0 (`π = 0`, `t ≠ 0`) | `11a3 ⊗ χ₋₃`, conductor 99, from the hexagonal corner | `[Lean]` weak BSD, 1.332 |
-| 1 (`π = 1`, `t ≠ 0`) | the Heegner systems of 11a1, 17a1, 19a1, 37b1; T019 | `[Lean]` Kolyvagin at depth `n`, 1.333 |
+| 1 (`π = 1`, `t ≠ 0`) | `17a1 ⊗ χ₋₈`; the Heegner systems of 11a1, 17a1, 19a1, 37b1; T019 | `[Lean]` through the rule (1.337); Kolyvagin at depth `n` (1.333) |
 | 2 (`π = 0`, `t = 0`) | eight twists of rank two | `[Lean]` weak BSD and `Ш[2] = 0`, 1.322 |
 | 3 (`π = 1`, `t = 0`) | `37b1 ⊗ χ₋₁₃₉`, `11a1 ⊗ χ₋₈₂₄`, `11a1 ⊗ χ₋₁₀₀₇`, `17a1 ⊗ χ₋₁₁₃₁` | `[Lean, named hypothesis]` Gross–Zagier, 1.325 |
 

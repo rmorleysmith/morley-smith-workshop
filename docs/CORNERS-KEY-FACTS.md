@@ -177,9 +177,11 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status: `[Lean]` both Gross formulas; `[script]` the embeddings and `Ш`; general form: lane `lane/amplitude-sha`.
 
 **K18. The rank ladder.**
-- `ord L(f ⊗ χ_D, 1) = π_D + 2·[t_D = 0]`, where the parity bit `π_D` is the mirror read at the twist, and the
-  amplitude is a lattice sum (inert) or a Heegner point (split).
-- Status: `[Lean]` rungs 0–2; `[Lean, named hypothesis]` rung 3; `[reading]` rungs beyond 3 by depth
+- `ord L(f ⊗ χ_D, 1) = π_D + 2·[t_D = 0]`. The parity bit `π_D` records where the CM points of discriminant `D` live:
+  in the configurations at `N` when `N` is inert (Eichler's count `2h(D)`, `π_D = 0`), or on `X₀(N)` as Heegner points
+  when `N` splits (count `0`, `π_D = 1`). The amplitude is a lattice sum (inert) or a Heegner point (split).
+- Status: `[Lean]` the rule and rungs 0–2 (1.337); `[Lean, named hypothesis]` rung 3; `[Lean]` the derivative series
+  for every rung, with the second vanishing open; `[reading]` rungs beyond 3 by depth
   (`docs/RANK-LADDER.md`).
 
 **K19. Convex hulls.**

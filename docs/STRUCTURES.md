@@ -10753,3 +10753,43 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Links to classical results.** Coxeter (the 24-cell); Duke (1988), Iwaniec (1987) and Michel (2004)
   (equidistribution); Gross–Kohnen–Zagier (1987); Voronoi and Fedorov (parallelohedra); Deuring. The *convexity bound*
   for `L`-functions comes from Phragmén–Lindelöf, not from a convex hull.
+
+### 1.337 The rank ladder as one Lean theorem: parity, the `k`-th derivative series, and rungs 0–3 through one certificate (17 Dec 2026, lane `lane/rank-ladder`)
+
+- **Status.** Lean, `tau-track/TauTrack/RankLadder/`, 8 modules.
+  - Review: clean rebuild under a 10 GB cap, peaking at 5.7 GB, with no warnings.
+  - Axioms: all 302 theorems print only the standard axioms (meta-program over `TauTrack/RankLadder/*`).
+  - No `decide +kernel` is used. Report: `docs/RANK-LADDER-LEAN.md`.
+- **Statement.**
+  1. **Parity** (`Parity.lean`).
+     - `HasRootNumber F N ε`; the functional equation `Λ(2 − s) = εΛ(s)`; `(−1)^ord = ε`
+       (`neg_one_pow_analyticOrderNatAt_L`).
+     - Birch's lemma: `f ⊗ χ_D` has root number `w·χ_D(−N)` (`twistChiD_hasRootNumber`).
+     - `ord L(f ⊗ χ_D, 1) ≡ π_D (mod 2)` (`analyticOrderNatAt_twist_mod_two`), where `π_D = [χ_D(N) = 1]`. The bit
+       is zero exactly when `N` is inert, by TauCeti's decomposition law.
+  2. **The `k`-th derivative** (`Deriv.lean`), for every `k`.
+     - With root number `(−1)^k` and order at least `k`, `L^{(k)}(F, 1) = 2x·Σ aₘ K_k(mx)`, where
+       `K_k(y) = ∫₁^∞ log^k t·e^{−yt} dt` (`iteratedDeriv_L_eq_series`).
+     - The rung rule: `L^{(p+2i)}(F, 1) = 0` for `i < j`, together with `Σ aₘ K_{p+2j}(mx) ≠ 0`, gives order exactly
+       `p + 2j` (`analyticOrderAt_L_eq_ladder`).
+  3. **The rule** (`Analytic.lean`): `ord = π_D + 2·[t_D = 0]` (`analyticOrderAt_twist_eq_parity_add_two_mul`).
+     The amplitude is either a Gross datum (inert) or a Heegner datum (split).
+  4. **One certificate** (`Rule.lean`).
+     - `LadderCertificate` and `weakBSD_of_ladderCertificate` reuse the corpus rules at rungs 0, 2 and 3. Rung 1 uses
+       a new `weakBSD_of_rankOneTwist`, which holds for every `D`.
+     - `RungCertificate` covers rung `p + 2j` for every `j`, including `weakBSD_of_rungFour` and
+       `weakBSD_of_rungFive`.
+  5. **Instances.**
+     - Unconditional: rung 0 `E₉₉` (amplitude `−2`); rung 1 `17a1 ⊗ χ₋₈`; rung 2 all eight twists of 1.322.
+     - Rung 3 `37b1 ⊗ χ₋₁₃₉`: `ord = 3`, given the torsion of the trace and `GrossZagier bridge37b` (1.325).
+- **Named hypotheses.**
+  - `RankThree.GrossZagier`, unchanged.
+  - The new `GrossZagierNonTorsion`: a non-torsion Heegner trace gives `d/ds[L(f, s)L(f ⊗ χ_D, s)](1) ≠ 0`. This is
+    Gross–Zagier (1986, Thm V.2.1; Zhang 2001; Yuan–Zhang–Zhang 2013) together with the positivity of the Néron–Tate
+    height. No instance uses it.
+  - `GrossProp64` enters through `GrossInertDatum.ofGrossFormula`. Its discharge for every `D` is T022.
+- **Open.**
+  - Gross–Zagier (T001, T002, T020); `GrossProp64` for every `D` (T022); the three open items at `−139` (1.325).
+  - Rungs 4 and 5 need the second vanishing (`L″ = 0` or `L‴ = 0`), for which there is no classical source. They stay
+    certificate fields.
+- **Interactions.** 1.315, 1.322, 1.323, 1.325, 1.332, 1.335; `docs/RANK-LADDER.md` §1–§2.
