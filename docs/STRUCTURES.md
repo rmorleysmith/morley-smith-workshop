@@ -11243,3 +11243,46 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     - `[K[3f] : K[f]] = 2` when 3 splits; the corpus has the degree formula only for inert primes.
     - The conductor-`3f` Frobenius and conjugation relations.
 - **Interactions.** 1.338, 1.341, 1.344; T013.
+
+### 1.349 Ranks four and five in the twist families; depth corrected; Kolyvagin's derived amplitudes mod 3 separate the rungs (17 Dec 2026, probe `probe/rank-beyond-three`)
+
+- **Status.**
+  - `[script]`: `docs/RANK-BEYOND-THREE.md`; `scripts/numerics/rank_ladder/{twist_rank_search, twist_rank_targeted,
+    certify_examples, amplitude_statistics, second_rung, cm_points, odd_part_projection}.py`.
+  - Review: I reran `certify_examples.py` on six examples (ranks 4 at 17, 19, 67 and 109, the congruent number 29274,
+    and rank 5 at `19a1 ⊗ χ₋₁₆₇₆₃₉₁₂`), and all assertions passed. `second_rung.py` at `17a1` (`−56`, `−30199`) and
+    `11a1` (`−67`, `−47`) reproduced the report's counts exactly.
+  - The rank upper bounds come from PARI's `ellrank`, which computes class groups under GRH. The lower bounds are
+    unconditional.
+- **Statement.**
+  1. **Rank 4 and rank 5.**
+     - Rank 4 occurs in every family: 11a1, 17a1, 19a1, 37b1, 67a1, 109a1 and the congruent-number curve. The smallest
+       are exhaustive for `|D| ≤ 2·10⁵`, e.g. `17a1 ⊗ χ₋₃₀₁₉₉` and `n = 29274` (Wiman 1945).
+     - Rank 5 occurs at 11a1, 17a1, 19a1, 37b1 and the congruent-number curve (`n = 48272239`), by a targeted search,
+       not proven smallest. None was found at 67a1 or 109a1.
+     - So the next jumps are `2 → 4` and `3 → 5`. `3 → 9` is not the next jump.
+  2. **The vanishing amplitude at every rung.** `t_D = 0` at every inert `D` of rank `≥ 2` (six levels, `|D| ≤ 2·10⁵`).
+     On the split side, `y_D` is torsion at rank `≥ 3`.
+  3. **What does not separate rung 2 from rung 4.**
+     - Non-maximal orders: these amplitudes are integer multiples of `t_D` by the weight-3/2 Hecke relation, asserted
+       at about 50 000 pairs per level.
+     - Genus characters: they detect other twists.
+     - The augmentation filtration: identical vanishing occurs at both rungs.
+  4. **What does separate them: Kolyvagin's derived amplitudes mod 3** (Sweeting's `λ(c₁c₂)`). Every rank-2 twist
+     tested (16) has a pair with `λ ≢ 0 (mod 3)`; the five rank-4 twists have none (76 pairs). This is as Sweeting's
+     Theorem D predicts: depth 4 forces `λ(c₁c₂) ∈ 3O`.
+  5. **Depth, corrected.** Kolyvagin gives an equality, `ν = max(r⁺, r⁻) − 1` on the split side, and Sweeting gives
+     `ν = max(r⁺, r⁻)` on the inert side. So each rung of 2 in the rank is two Kolyvagin primes deeper.
+     Bertolini–Darmon and Howard work with admissible primes, which change the total Selmer rank by `±1`.
+     `docs/RANK-LADDER.md` §2 now carries this text.
+  6. **Not accidental.**
+     - The vanishing set is structured by local data and one exact congruence: Mazur's Eisenstein congruence
+       `t_D ≡ 2F̄h(D) mod 2q`, so `t_D = 0` forces `q ∣ h(D)` at the four levels with rational torsion.
+     - Zeros are biased in arithmetic progressions by the square root of the Euler-factor ratio, to within 4.1% in
+       24 cases.
+     - No forcing symmetry was found beyond the mirror, which forces zeros only at sign `−1`.
+- **Open.**
+  - Rank 5 at 67a1 and 109a1.
+  - The four-prime non-vanishing predicted at rank 4.
+  - `ℓ = 3` at levels 19 and 37, where `ρ̄₃` is reducible.
+- **Interactions.** 1.325, 1.333, 1.335, 1.337, 1.342, 1.346; `docs/RANK-LADDER.md` §2.

@@ -46,17 +46,30 @@ Status tags are those of CORNERS-KEY-FACTS: `[Lean]`, `[Lean, named hypothesis]`
 - The rule says the rise is *exactly* 2 in every case computed. That is a fact about the families, not a consequence
   of parity.
 
-**Depth.** `[reading]`, to be checked by the probe lane `probe/rank-beyond-three`.
-- Kolyvagin's structure theorem (Kolyvagin, *On the structure of Selmer groups*, Math. Ann. 291 (1991)) bounds the
-  Selmer corank of `E` over `K` by the *depth* `ν`. This is the smallest number of Kolyvagin primes for which a
-  derived Heegner class is non-zero, `ν = 0` being the Heegner point itself.
-  - It assumes that some derived class is non-zero (Kolyvagin's conjecture), which W. Zhang proved under hypotheses
-    (Cambridge J. Math. 2 (2014)).
-- On the definite side, the level-raised amplitudes of Bertolini–Darmon (Ann. of Math. 162 (2005)) and Howard's
-  bipartite Euler systems (J. reine angew. Math. 597 (2006)) play the same part. The quaternion algebras alternate
-  between definite and indefinite as primes are added to the level.
-- In this reading the rungs are additive: `π`, `π + 2`, `π + 4`, …, each detected one level deeper. The first
-  amplitude is depth 0.
+**Depth.** `[reading]`, checked against the sources in `docs/RANK-BEYOND-THREE.md` §1 and §7 (1.349).
+- *Split side* (`N` split in `K`). Kolyvagin (Math. Ann. 291 (1991), Thm 4) gives an *equality*, assuming that some
+  derived Heegner class is non-zero (Kolyvagin's conjecture).
+  - One eigenspace of complex conjugation has Selmer corank `ν + 1`, where `ν` is the least number of Kolyvagin
+    primes with a non-zero derived class. The other corank is at most `ν`, with the same parity.
+  - Equivalently, `ν = max(r⁺, r⁻) − 1`.
+  - W. Zhang (Camb. J. Math. 2 (2014), Thm 1.2) proves the conjecture for `p ≥ 5` under hypotheses, and Sweeting
+    (arXiv 2012.11771) removes several of them.
+- *Inert side* (`N` inert in `K`). Sweeting (arXiv 2012.11771, Thm D, under its hypotheses): the least number of
+  Kolyvagin primes `m` with `λ(m) ≠ 0` equals `max(r⁺, r⁻)`.
+  - `λ(m)` is the derivative of Gross's amplitude over the CM points of conductor `m`, and `λ(1)` is the first
+    amplitude.
+  - For a form of sign `+1`, only even `ν(m)` occur.
+- **For the families** (`rank E(ℚ) = 0`), depth is `rank E^D` on the inert side and `rank E^D − 1` on the split side.
+  - Each rung of 2 in the rank is **two** Kolyvagin primes deeper; the rungs sit at depth 0, 2, 4, … on both sides.
+  - `[script]` At 11a1, 17a1, 67a1 and 109a1 with `ℓ = 3`, every rank-2 twist tested (16) has some
+    `λ(c₁c₂) ≢ 0 (mod 3)`, and the five rank-4 twists tested have `λ(c₁c₂) ≡ 0 (mod 3)` on every pair tested. The
+    rank-0 twist `11a1 ⊗ χ₋₆₇`, where `Ш[3] = (ℤ/3)²`, sits on rung 2 modulo 3.
+- Bertolini–Darmon (Ann. of Math. 162 (2005)) and Howard (J. reine angew. Math. 597 (2006)) use *admissible* primes
+  (level raising), not Kolyvagin primes.
+  - Each admissible prime switches the quaternion algebra between definite and indefinite, and changes the total
+    Selmer rank by `±1`.
+  - Their reciprocity laws link the two sides (`∂_ℓ κ(ℓ) = λ(1)`, `v_{ℓ₂}κ(ℓ₁) = λ(ℓ₁ℓ₂)`). They bound Selmer groups,
+    but do not by themselves give the depth eigenspace by eigenspace.
 
 **The questions (owner, 16 Dec 2026).** After `0 → 2` and `1 → 3`, are the next jumps `2 → 4` and `3 → 5` (one
 rung of depth each), or `3 → 9`, or another pattern?
@@ -65,6 +78,13 @@ rung of depth each), or `3 → 9`, or another pattern?
 - For each such twist it computes the first amplitude, and as many deeper invariants as the families allow.
 - One observation bears on `3 → 9`: the orders of `Ш` are squares, and they are squares of amplitudes (§4). A
   multiplicative pattern, if there is one, would be expected first in `Ш` rather than in the rank.
+- **The answers** (`[script]`, `docs/RANK-BEYOND-THREE.md`, 1.349).
+  - The next jumps are `2 → 4` and `3 → 5`. Rank 4 occurs in all seven families, with exhaustive searches for the
+    smallest; rank 5 occurs in five of them.
+  - `3 → 9` is not the next jump, since ranks 4 and 5 lie in between.
+  - The congruent-number family gives smallest `n` of ranks 1–5 equal to 5, 34, 1254, 29274 and 48272239.
+  - Each step is rarer than the last by a growing factor; there is no multiplicative law.
+  - `Ш_an = 1` at all 53 curves of ranks 2–4 tested.
 
 ## 3. "Accidental" vanishing: possibly not accidental
 
