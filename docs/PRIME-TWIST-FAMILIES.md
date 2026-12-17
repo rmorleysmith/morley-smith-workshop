@@ -154,9 +154,10 @@ numerical equality, whereas t_D is nonzero. Thus the equality itself implies
 finiteness. We have proved that a finite Ш must have odd order. Determining
 its odd part, including the finiteness argument, remains open in these families.
 
-The next comparison should pair the odd-primary Selmer bounds with the odd
-part of the amplitude and the local factors. A vanishing theorem for all odd
-parts would be too strong when the predicted order is greater than one.
+[The odd Selmer comparison](ODD-SELMER.md) proves that the local product
+is four, rational torsion has order two and the amplitude is 2 modulo 4.
+Thus the exact target is #Ш = (t_D/2)². The comparison gives one finite
+Selmer test per odd prime and identifies the remaining Kolyvagin inputs.
 
 ## Verification and attribution
 
@@ -164,7 +165,7 @@ From `tau-track/` build the five modules in [the first review](INERT-TWISTS.md#5
 then MixedQuartic, SharpDescent, TwistDescent, TwistModels, PrimeTwistBSD, Precision
 and Simultaneous under `TauTrack.Corners.InertTwists`, one per capped Lake call.
 Run `lake env lean ../scripts/check-inert-twists.lean` under the same cap.
-The combined audit checked 184 declarations in the 12 application modules and
+The first family audit checked 184 declarations in the 12 application modules and
 1,323 in the 21 embedding modules. Separate `#print axioms` checks covered the 87
 public application theorems. Only propext, Classical.choice and Quot.sound occurred.
 

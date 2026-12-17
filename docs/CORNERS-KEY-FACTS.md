@@ -7,7 +7,7 @@ This file is the fixed reference for the corners programme. For each fact it giv
 - the classical result it reaches.
 
 The argument is in `docs/CORNERS-PROGRAMME.md` and the survey of earlier material is in `docs/CORNERS-MAP.md`. The
-entries are STRUCTURES 1.324–1.356, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
+entries are STRUCTURES 1.324–1.359, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
 
 **Status tags**
 
@@ -228,6 +228,19 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   At the inert prime the Rankin–Selberg ideal counts satisfy r_K(p²m) = r_K(m).
 - Status on this branch is `[Lean, branch]` 1.356. Infinitely many prime twists satisfy weak BSD
   at all four levels simultaneously. [Derivation and remaining equality](PRIME-TWIST-FAMILIES.md).
+
+**K22. The finite factors cancel in the four prime-twist families.**
+- Under K21, #W(ℚ) = 2 and c_p = c_q = 2. All other local factors are one. The amplitude
+  A is 2 modulo 4. Strong BSD is equivalent to #Ш = (A/2)², including finiteness.
+- Put m = vℓ(|A/2|). At every odd prime the exact test is #Sel_{ℓ^(2m+1)} = ℓ^(2m).
+  The upper divisibilities alone imply finiteness. These divisibilities remain open in general.
+- Status on this branch is `[Lean, branch]` 1.357–1.358. [Proof and hypotheses](ODD-SELMER.md).
+
+**K23. The graph lattice sees the target's two-torsion.**
+- The span M of the Gaussian conjugate graphs has index two in the plane with basis H and classD4.
+  The two classes coincide in the ambient reduction and form a basis in M/2M. They correspond
+  equivariantly to the two points with x = D(u ± 8i). Their sum is the rational point (0,0).
+- Status on this branch is `[Lean, branch]` 1.359. See [the comparison](ODD-SELMER.md#4-what-the-gaussian-graphs-detect).
 
 ## The chain from the configurations to BSD, link by link
 

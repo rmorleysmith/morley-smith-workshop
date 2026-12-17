@@ -11462,3 +11462,40 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `ns_twist_clean`, `prime_twist{p}`, `rK_scale` and `simultaneous_prime_twists`.
 - **Classical links.** Genus theory, Gross (1987), isogeny descent (Silverman X.4, X.6),
   quadratic reciprocity and Dirichlet's theorem. **Interactions.** 1.334, 1.347, 1.352–1.355.
+
+### 1.357 Cancellation of the local and rational factors (17 Dec 2026)
+
+- **Status.** [Lean, branch] `codex/torsion-families`. [Proof](ODD-SELMER.md).
+- **Statement.** Under 1.356 the twist W has two rational points and full residual image at
+  every odd prime. The local factors are two at p and q and one elsewhere. The arithmetic
+  proof extends to every first Neumann–Setzer model of prime conductor with these twist conditions.
+  At the four levels the Gross amplitude A is 2 modulo 4. Strong BSD is equivalent to #Ш = (A/2)².
+- **Lean.** `Corners/InertTwists/` OddImage, TwistTorsion, TwistTamagawa, FamilyFactors,
+  HalfAmplitude and `OddBSD.FamilyData.strong_iff_card` (file and declaration).
+- **Classical links.** Serre (1972), Tate (1975), Gross (1987), Silverman III.2, X.4–5.
+  **Interactions.** 1.354–1.356.
+
+### 1.358 One Selmer depth per odd prime (17 Dec 2026)
+
+- **Status.** [Lean, branch] Equivalence and conditional upper bound. [Scope](ODD-SELMER.md).
+- **Statement.** For m = vℓ(|A/2|), strong BSD in 1.357 is equivalent to
+  #Sel_{ℓ^(2m+1)} = ℓ^(2m) for every odd prime ℓ. Upper divisibilities imply finiteness of Ш
+  and #Ш ∣ (A/2)². The lower divisibilities are then needed only for ℓ ∣ A/2.
+- **Local input.** For an integral curve with q ∤ Δ, q prime congruent to 3 modulo 4, the
+  −q twist satisfies the local descent condition at q at every odd modulus over a quadratic
+  field unramified at q. For 1.357 the remaining local input is above p. The ring class
+  system and the bound on divisibility of its trace are still required.
+- **Lean.** `Corners/InertTwists/` PrimaryTest, OddSelmer, OddBSD, DeepBounds and TwistLocal.
+  **Classical links.** Kummer theory, Tate's algorithm, Kolyvagin (1990), Gross (1991).
+  **Interactions.** 1.338, 1.356–1.357.
+
+### 1.359 Gaussian graph lattice and the short target at two (17 Dec 2026)
+
+- **Status.** [Lean, branch] Finite module comparison. [Scope](ODD-SELMER.md).
+- **Statement.** The graph pair H ± classD4 generates a lattice M of index two in their
+  integral coordinate plane. M/2M identifies equivariantly with the target's 2-torsion
+  via the points (D(u ± 8i),0). The invariant diagonal has no invariant complement
+  under conjugation. The sum and difference basis works in odd characteristic.
+- **Lean.** `Corners/InertTwists/GraphBridge`, especially `graph_index`, `lattice_comparison`,
+  `nonsplit_complex` and `oddChange_swap`. **Classical links.** Graph classes on CM products,
+  Silverman III.2. **Interactions.** S75, HodgeRho and 1.356–1.357.
