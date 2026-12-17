@@ -11362,3 +11362,36 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Rung 1 at the other class-number-one fields, where the corpus has no Heegner systems.
   - Depth `n` at 37.
 - **Interactions.** 1.325, 1.342, 1.346, 1.349; `docs/RANK-LADDER.md` §1; CORNERS-KEY-FACTS K18.
+
+### 1.352 Ш as squared amplitude at every prime level in the table (17 Dec 2026, lane `lane/amplitude-sha-4`)
+
+- **Status.**
+  - Lean: `tau-track/TauTrack/Corners/ShaAmplitude/{Certify, Petersson67, Petersson73, Petersson89, Petersson109,
+    Petersson113, Package67, Package73, Package89, Package109, Package113, TwistEven1719}.lean`.
+  - Review: clean rebuild under an 8 GB cap, peaking at 6.7 GB; all 1203 theorems print only the standard axioms.
+  - Scripts: `certify_levels.py` verifies every certificate. `gen_petersson_lean.py` and `gen_package_lean.py`
+    regenerate all ten level files byte for byte.
+  - Report: `docs/CORNERS-SHA-AMPLITUDE-4.md`.
+- **Statement.**
+  1. **Petersson identities, with no hypothesis** (`petersson{N}`). For N = 67, 73, 89, 109, 113:
+     `8π²⟨f,f⟩ = deg·Ω·Ω⁻`, with `deg = 5, 3, 5, 4, 6`.
+     - This is the Lattice17 argument made reusable (`Certify.petersson_of_lt`). Gross's formula at one discriminant
+       `D₀` and one certified upper bound pin the integer index between the two period lattices.
+  2. **The squared-amplitude BSD equivalence** (`birchSwinnertonDyer_twist{N}_iff`). For every odd negative
+     fundamental `D` with `χ_D(N) = −1` and `t_D ≠ 0`: BSD for `E ⊗ χ_D` with `Ш` finite holds if and only if the
+     rank is 0, `Ш` is finite, and `#Ш·∏c_p/#tors² = t_D²/4`.
+     - There are 49 unconditional instances, at the listed `D`.
+     - The excluded `D` are those with `t_D = 0`, where the twist has analytic rank 2.
+  3. **Corners** (`birchSwinnertonDyer_corner{N}_iff`). The BSD quotient is `(ψ_c·w_c·h(D)/u)²`.
+     - Weight 3 occurs at 89 and 113, at `D = −3`.
+     - Twelve weight-1 instances.
+  4. **Even `D = 4m` at 17 and 19** (`TwistEven1719`). The twist model is globally minimal, the quotient is
+     `t_D²/4`, and `19a1 ⊗ χ₋₄` holds with no hypothesis.
+- **Named hypotheses.**
+  - `GrossProp64` at general `D`; it is checked by the kernel at every listed instance.
+  - `heich`, Eichler's relation, in the corner theorems only.
+- **Open.**
+  - 37b: three lemmas, listed in the report.
+  - `8 | D` at 17 and 19, which needs a scaled model.
+  - Even `D` other than `−4`, and corners outside the listed `D`. Both wait on Prop. 6.4 for composite `|D|` (T022).
+- **Interactions.** 1.340, 1.343, 1.347; CORNERS-KEY-FACTS K17.
