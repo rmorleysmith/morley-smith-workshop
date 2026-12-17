@@ -30,7 +30,8 @@ import TauTrack.S56.ShaTransfer
   `χ₋19(−11) = −1` and the root number is `−1`.
 * `weakBSD_EQ`: **weak BSD for `E`**, `ord_{s=1} L(E, s) = rank E(ℚ) = 1`, with no hypothesis.
 
-Numerically `L′(E, 1) = 7.5139…`.
+Numerically `L′(E, 1) = 7.5139…`. Generator and exact check:
+`scripts/numerics/rank_ladder/gen_twist11_rung1.py`.
 -/
 
 open WeierstrassCurve TauCeti TauCeti.Multiquadratic Real

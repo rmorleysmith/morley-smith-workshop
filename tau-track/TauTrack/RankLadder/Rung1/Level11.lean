@@ -41,9 +41,9 @@ restriction argument of `TwistFamily.Descent` gives the twist its own `Ш[p] = 0
 * `twistModel_neg19_rank_and_sha`, `twistModel_neg43_rank_and_sha`: **`rank E^{(D)}(ℚ) = 1`,
   `Ш(E^{(D)}/ℚ)[p] = 0` and `E^{(D)}(ℚ)[p] = 0`** for `p ≠ 2, 5, 11`, `D = −19, −43`.
 
-The analytic side (`ord_{s=1} L(E^{(D)}, s) = 1`, weak BSD for the twists) needs
-`L′(f₁₁ ⊗ χ_D, 1) ≠ 0` at conductors `11·19² = 3971` and `11·43² = 20339`; it is not done here
-(see `docs/RANK-LADDER-LEAN-3.md`).
+The analytic side, `ord_{s=1} L(f₁₁ ⊗ χ_D, s) = 1` and weak BSD for the minimal models of the two
+twists (conductors `11·19² = 3971` and `11·43² = 20339`), is `Rung1.Twist11m19` and
+`Rung1.Twist11m43`.
 
 Sources: V. A. Kolyvagin, *Euler systems*, The Grothendieck Festschrift II, Progr. Math. 87
 (1990), 435–483; B. Gross, *Kolyvagin's work on modular elliptic curves*, L-functions and

@@ -47,6 +47,9 @@ have no common nontrivial zero modulo 5, and a descent on `D` follows).
 * `ord_139_eq_three_of_shimura`, `weakBSD_EQ_of_shimura`: **`ord_{s=1} L(E, s) = rank E(ℚ) = 3`**
   for `E = 37b1 ⊗ χ₋₁₃₉`, given `ShimuraReciprocity139` and `GrossZagier bridge37b`.
 
+Witness: `scripts/numerics/rank_ladder/trace139_line.py` (the points and the line numerically; `P`, `Q`
+and the absence of a nonzero common zero modulo 5 exactly).
+
 Sources: G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
 University Press (1971), Theorem 5.4 and §6.8; B. Gross, *Heegner points on `X₀(N)`*, Modular Forms
 (Durham, 1983), Ellis Horwood (1984), 87–105, §1; B. Gross and D. Zagier, *Heegner points and
