@@ -10930,3 +10930,41 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Coefficientwise modularity of `E^D`, so the Siegel datum is built from `twistChiD` and is not taken as given.
   - The split side in Lean.
 - **Interactions.** 1.251, 1.293, 1.332, 1.335, 1.338, 1.339; CORNERS-KEY-FACTS K15–K17; `docs/RANK-LADDER.md` §4.
+
+### 1.341 Strong BSD at conductor 99: three of Kolyvagin's four inputs, and the Heegner point as a twisted level-11 point (17 Dec 2026, lane `lane/bsd99-2`)
+
+- **Status.**
+  - Lean: `tau-track/TauTrack/Corners/BSD99/`, six new modules. Clean rebuild under an 8 GB cap, peak 6.0 GB.
+  - Axioms: all 146 theorems print only the standard axioms.
+  - Script: `scripts/numerics/corners/bsd99/bsd99_heegner.py` passes with exact assertions.
+  - Report: `docs/CORNERS-BSD99-2.md`. Strong BSD for `E₉₉` is **not** proved.
+- **Statement.**
+  1. **The residual image is surjective** (`rhoBarSurjective_E99`): `ρ̄_{E₉₉,p}` is surjective for every prime
+     `p ≠ 2, 5`, obtained by twisting 11a3. A quadratic twist of a surjective `ρ̄` stays surjective, given
+     `R ∈ GL₂` with `R² = −1` (`exists_smul_eq_of_twist`).
+  2. **The local conditions** (`descentClassesVanishAt_E99`): `c₃ = c₁₁ = 1`, and the reductions have 3 points
+     (a cusp) and 12 points (a nonsplit node). The local condition holds at every place of a quadratic `K` in which
+     3 and 11 split, for `p ≠ 2, 3, 11`.
+  3. **The Heegner point over ℚ(√−2)** (`HeegnerPoint99.lean`):
+     - `y_K = (−1/2, 3/2 + 7√−2/4)`, which corresponds to the generator `(−1, 7)` of `E^{(−8)}`.
+     - `(−1, 7)` is not `n·R` for any `n ≥ 3` (`nsmul_ne_pointT`), by a height bound and a kernel sieve.
+     - So Kolyvagin's non-divisibility `(h5)` holds at every odd `p`.
+  4. **The fit** (`kolyvagin_E99_of_heegnerPoints`): given a Heegner system for `E₉₉` over ℚ(√−2) with base point
+     `y_K`, rank 0 and `Ш[p] = 0` hold for `p ∉ {2, 3, 5, 11}`. The system is an argument; nothing here
+     constructs it.
+  5. **The geometry, computed** (`[script]`): the twisted level-11 difference
+     `(φ₁₁(τ + 1/3) − φ₁₁(τ + 2/3))/√−3` at `τ = (−116 + √−8)/198`, and the level-99 Eichler sum, both give `∓y_K`.
+     So the Heegner point of the twist is the `χ₋₃`-weighted sum of the base curve's CM values shifted by thirds.
+     `TwistedDescent99.lean` proves the Galois bookkeeping of that construction in general.
+- **Open (checked against the corpus, 17 Dec 2026).**
+  - **The Heegner system.** The level-11 construction it needs is `private` in `Heegner/Level11HeegnerSystem.lean`:
+    `yHeegner`, `artin_smul_yHeegner`, `sum_pow_smul_yHeegner`, `trace_yAtLevel`, the Frobenius and conjugation
+    lemmas, and `natCard_ker_mapPic_mul`. The construction also needs:
+    - `yHeegner` requires `f ≥ 13`; the base case `f = 3` is the explicit `y_K`;
+    - `√−3 ∈ K[3]` and `√−3 ∉ K[f]` for `3 ∤ f`;
+    - the dual 5-isogeny `11a1 → 11a3`, since `BSDLadder/Velu11.lean` goes only `11a3 → 11a1`.
+  - **p = 5.** `ρ̄₅` is reducible with kernel `ℤ/5 ⊗ χ₋₃`, which has no rational point; this needs the twisted descent
+    of T013.
+  - **p = 3 and p = 11.** No local lemma covers these: the corpus has only the split-node version
+    (`Kolyvagin/UnramifiedSplitNode.lean`), and nothing at the additive place 3 in residue characteristic 3.
+- **Interactions.** 1.293, 1.297, 1.338, 1.340; `docs/RANK-LADDER.md` §4; CORNERS-KEY-FACTS K17.
