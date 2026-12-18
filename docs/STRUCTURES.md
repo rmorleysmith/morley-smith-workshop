@@ -11967,3 +11967,52 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `ReadySource.midpoints_of_exchange`.
   **Classical links.** Subgroup indices and the geometric mean.
   **Interactions.** 1.389–1.390, 1.398.
+
+### 1.400 Transport of derivative gains (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Gain bounds](DERIVATIVE-RECORDS.md#1-transporting-a-gain).
+- **Statement.** A record's excess above a local bound transfers to
+  a nonzero opposite-sign subset whose order respects that bound.
+  Every odd jump is bounded by the singleton gain at positive bottom
+  order. Gains on a maximizing walk are nonincreasing. With a primitive
+  witness and the exchange criterion at positive depth m there is an
+  indivisible derivative at size 2m−1.
+- **Lean.** `compress_rise`, `odd_le_first`, `walk_antitone`, `early_primitive`.
+  **Classical links.** Local Tate duality, global reciprocity.
+  **Interactions.** 1.396–1.399.
+
+### 1.401 A record on either sign (18 Dec 2026)
+
+- **Status.** [Lean, branch] [The two signs](DERIVATIVE-RECORDS.md#3-two-witnesses-from-one-record).
+- **Statement.** A surviving opposite-sign subset gives two records
+  with full cross localizations. Odd records give square divisors in
+  rational kernels. Even records with surviving odd subsets give square
+  divisors in negative Selmer. At trace valuation one, a primitive witness
+  gives the exact rational count or one of two negative obstructions.
+- **Lean.** `record_pair`, `odd_record_lower`, `even_record_lower`,
+  `silent_record`, `first_rise`, `ReadySource.exact_or_negative`.
+  **Classical links.** Kolyvagin derivatives and eigenspaces.
+  **Interactions.** 1.397, 1.400.
+
+### 1.402 The arithmetic–harmonic iteration (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Kernel sizes](DERIVATIVE-RECORDS.md#4-the-arithmeticharmonic-iteration).
+- **Statement.** The drop in consecutive gains gives the exact
+  log-convexity ratio of three even kernel sizes. The arithmetic and
+  harmonic iterates from one sharp pair converge to its one-prime size.
+  The normalized error squares at each update.
+- **Lean.** `kernel_means`, `kernel_log_convex`, `kernel_iteration`.
+  **Classical links.** Means of two positive numbers.
+  **Interactions.** 1.399–1.400.
+
+### 1.403 From reduced forms to Gross squares (18 Dec 2026)
+
+- **Status.** [script] [Coefficient comparison](DERIVATIVE-RECORDS.md#5-from-class-numbers-to-gross-squares).
+- **Statement.** Exact reduced-form counts divided by the unit order
+  recover the divisor sums in Gross's prime-discriminant formula.
+  Four rank-one projections agree with the ternary amplitude squares
+  on 441 eligible pairs through q = 3000. This comparison loses the sign.
+- **Script.** `scripts/check-class-projections.py`.
+  **Classical links.** Gauss reduction, Dirichlet's class number formula,
+  Gross (1987) Proposition 6.4.
+  **Interactions.** 1.353, 1.397.

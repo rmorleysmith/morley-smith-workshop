@@ -163,6 +163,7 @@ import TauTrack.Corners.InertTwists.KernelSplit
 import TauTrack.Corners.InertTwists.SplitPath
 import TauTrack.Corners.InertTwists.RepeatPrimitive
 import TauTrack.Corners.InertTwists.FixedDetection
+import TauTrack.Corners.InertTwists.MeanIteration
 
 /-!
 # Axiom audit for the T022 review and the inert twist families
@@ -170,7 +171,7 @@ import TauTrack.Corners.InertTwists.FixedDetection
 Run under the workshop memory cap with `lake env lean ../scripts/check-derivative-kernels.lean`
 from tau-track after building the imported modules. Walk the .olean constants to include
 private theorems and compiler-generated declarations as well as the public statements.
-Extends check-derivative-lower.lean through global exchanges and intermediate kernels.
+Extends check-derivative-lower.lean through signed record comparisons and the mean iteration.
 -/
 
 open Lean
@@ -194,4 +195,4 @@ private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Com
 
 run_cmd do
   checkNamespace `TauTrack.Corners.Embeddings 21 1203
-  checkNamespace `TauTrack.Corners.InertTwists 173 2044
+  checkNamespace `TauTrack.Corners.InertTwists 188 2130

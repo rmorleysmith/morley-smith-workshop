@@ -279,10 +279,10 @@ conditions here are proved directly in this branch.
 From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.ChainMatching`, then
 `TauTrack.Corners.InertTwists.RepeatPrimitive` and finally
-`TauTrack.Corners.InertTwists.FixedDetection` separately under the
+`TauTrack.Corners.InertTwists.MeanIteration` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 2,815 declarations across 173 application modules
+cap. The audit checked 3,003 declarations across 188 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 675 public application theorems. Only `propext`,
+covered 703 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.

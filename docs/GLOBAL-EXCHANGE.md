@@ -6,6 +6,10 @@ in the direction of the exchange.** This gives a way to propagate
 maximality, with an exact test for what could stop it. Once a primitive
 derivative is reached, propagation is automatic at the same modulus.
 
+For the next step see [How fast can derivative orders grow?](DERIVATIVE-RECORDS.md).
+It bounds the gains, compares both conjugation signs and sharpens
+the obstruction at trace valuation one.
+
 Use the [higher derivative setup](DERIVATIVE-KERNELS.md) throughout.
 Fix the odd prime $p$ and coefficient depth $m+1$. Supports are finite
 sets of admissible Kolyvagin places. Write $s+r$ for insertion of a fresh

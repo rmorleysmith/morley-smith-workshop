@@ -424,6 +424,26 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.399.
   [Midpoint laws](GLOBAL-EXCHANGE.md#1-two-different-midpoint-laws).
 
+**K51. A jump can be transported to an earlier subset.**
+- An odd jump cannot exceed the singleton gain. On a maximizing walk,
+  the gains are nonincreasing. At positive depth m a primitive support
+  of size 2m−1 suffices under the walk hypotheses.
+- Status on this branch is `[Lean, branch]` 1.400.
+  [The gain sequence](DERIVATIVE-RECORDS.md#2-the-shape-of-a-maximizing-walk).
+
+**K52. A square divisor on either sign.**
+- A strict record with a nonzero smaller derivative of opposite sign
+  gives two crossed witnesses. At trace valuation one, a primitive
+  derivative gives the exact rational count or a negative obstruction.
+- Status on this branch is `[Lean, branch]` 1.401.
+  [The signed comparison](DERIVATIVE-RECORDS.md#3-two-witnesses-from-one-record).
+
+**K53. Log-convexity and the arithmetic–harmonic iteration.**
+- On a sharp maximizing walk the even kernel sizes are log-convex.
+  Iteration from the endpoints of one pair converges to the intermediate size.
+- Status on this branch is `[Lean, branch]` 1.402.
+  [The mean iteration](DERIVATIVE-RECORDS.md#4-the-arithmeticharmonic-iteration).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |
