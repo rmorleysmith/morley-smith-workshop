@@ -397,6 +397,33 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.395.
   [One increase](DERIVATIVE-KERNELS.md#one-increase-and-its-repetitions).
 
+**K47. A global derivative exchange.**
+- Comparing a positive even maximum with any target at the next odd
+  size gives a child matching or exceeding its order, or a two-way
+  swap. The best child order cannot decrease along a detected swap.
+- Status on this branch is `[Lean, branch]` 1.396.
+  [Comparing unrelated supports](GLOBAL-EXCHANGE.md#2-comparing-unrelated-supports).
+
+**K48. Two Selmer tests for a missed maximum.**
+- Missing the next even peak forces order-p negative classes Selmer
+  away from the old primes. At a strict rise, missing is equivalent
+  to joint detection on every bounded family of scaled fixed classes.
+- Status on this branch is `[Lean, branch]` 1.397.
+  [The tests](GLOBAL-EXCHANGE.md#3-tests-for-reaching-the-next-even-maximum).
+
+**K49. Primitive derivatives propagate indefinitely at fixed depth.**
+- Given an initial primitive point, each stage adds a fresh prime with
+  full local order. Starting from the empty support before primitivity
+  requires additional arithmetic.
+- Status on this branch is `[Lean, branch]` 1.398.
+  [Propagation](GLOBAL-EXCHANGE.md#4-propagation-through-the-tower).
+
+**K50. The two intermediate kernels have the same size.**
+- On a sharp maximizing walk each size is the geometric mean of the
+  two even kernel sizes. The odd derivative peak equals the upper even peak.
+- Status on this branch is `[Lean, branch]` 1.399.
+  [Midpoint laws](GLOBAL-EXCHANGE.md#1-two-different-midpoint-laws).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

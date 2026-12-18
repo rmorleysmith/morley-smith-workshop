@@ -11918,3 +11918,52 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Lean.** `jump_lower`, `ReadySource.partial_lower`, `repeat_jump`, `repeat_primitive`.
   **Classical links.** Chebotarev and local Tate duality.
   **Interactions.** 1.390–1.394.
+
+### 1.396 Comparing different derivative supports (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Global exchange](GLOBAL-EXCHANGE.md#2-comparing-unrelated-supports).
+- **Statement.** For a positive even maximum and any target of the next
+  odd size, simultaneous detection either matches or exceeds the target
+  on a child or gives a two-way exchange at the old size. Attainable
+  thresholds propagate along directed swaps. Missed targets also repeat.
+- **Lean.** `global_exchange`, `path_transfer`, `repeat_failure`, `peak_local`.
+  **Classical links.** Global reciprocity and Chebotarev.
+  **Interactions.** 1.394–1.395.
+
+### 1.397 A missed maximum and the two signs (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Selmer tests](GLOBAL-EXCHANGE.md#3-tests-for-reaching-the-next-even-maximum).
+- **Statement.** Failure at a positive even maximum is equivalent to
+  every closest maximum two sizes up giving an order-p negative class
+  Selmer away from the old support. At a strict rise it is also equivalent
+  to joint detection on the scaled positive classes for every common
+  exceptional set with the prescribed local bounds.
+- **Lean.** `exterior_iff`, `missed_iff_away`, `even_excess`, `miss_iff_detect`,
+  `exterior_iff_collision`, `obstruction_of_no_chain`.
+  **Classical links.** Selmer conditions and conjugation.
+  **Interactions.** 1.394, 1.396.
+
+### 1.398 Nested maxima at fixed depth (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Propagation](GLOBAL-EXCHANGE.md#4-propagation-through-the-tower).
+- **Statement.** One primitive derivative yields an infinite nested
+  sequence of primitive derivatives. For a walk from the empty support,
+  a primitive witness and the directed exchange criterion below its
+  size suffice at positive bottom order. At exact trace depth the
+  resulting finite prefix supplies the lower bound in the twist families.
+  Existence of the initial witness and the path condition stays open.
+- **Lean.** `primitive_tower`, `max_walk`, `walk_to_chain`, `ReadySource.exact_of_exchange`.
+  **Classical links.** Kolyvagin derivatives.
+  **Interactions.** 1.391–1.392, 1.396–1.397.
+
+### 1.399 Geometric mean of the intermediate kernel sizes (18 Dec 2026)
+
+- **Status.** [Lean, branch] [The two laws](GLOBAL-EXCHANGE.md#1-two-different-midpoint-laws).
+- **Statement.** The odd derivative peak in a maximizing pair equals
+  the next even peak. On a sharp walk a rise by d gives two successive
+  kernel indices p^d in either order. The intermediate kernel sizes
+  coincide and their square is the product of the two endpoint sizes.
+- **Lean.** `pair_peaks`, `derivative_midpoint`, `walk_midpoints`,
+  `ReadySource.midpoints_of_exchange`.
+  **Classical links.** Subgroup indices and the geometric mean.
+  **Interactions.** 1.389–1.390, 1.398.

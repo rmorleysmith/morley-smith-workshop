@@ -124,9 +124,12 @@ least the first child's order. The maximum assumption gives the reverse
 inequality. The next even index is therefore maximal, and induction
 terminates by comparison with $u$. This also handles flat steps.
 
-The local calculation below leaves this global maximum problem open.
-In particular, repeating a largest child does not compare its order
-with those on supports unrelated to $s$.
+[Global exchange](GLOBAL-EXCHANGE.md) now compares unrelated supports.
+It gives equivalent local and Selmer tests for reaching the next even
+maximum and a propagation rule along directed swaps. The general
+existence of the required witnesses is open. On a sharp maximizing
+walk both one-prime kernels have size equal to the geometric mean of
+the adjacent even kernel sizes.
 
 ### The local order identity
 
@@ -275,10 +278,11 @@ conditions here are proved directly in this branch.
 
 From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.ChainMatching`, then
-`TauTrack.Corners.InertTwists.RepeatPrimitive` separately under the
+`TauTrack.Corners.InertTwists.RepeatPrimitive` and finally
+`TauTrack.Corners.InertTwists.FixedDetection` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 2,521 declarations across 152 application modules
+cap. The audit checked 2,815 declarations across 173 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 621 public application theorems. Only `propext`,
+covered 675 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.
