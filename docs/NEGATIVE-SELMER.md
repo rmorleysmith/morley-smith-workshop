@@ -5,6 +5,11 @@ negative Selmer group over $K$. Here we can test that bound from the
 derivatives themselves. At exact trace valuation one there are two
 possible sizes, separated by a factor of $p^2$.
 
+[The quadratic count](QUADRATIC-LOWER.md#4-the-first-square-and-the-two-signs)
+now distinguishes the two possible rational outcomes when the negative
+group is a line. At depth one the rational primary order is then equal
+to the quadratic layer order, either one or the first square.
+
 ## 1. The decision on one pair
 
 Use the [four-family setup](DERIVATIVE-KERNELS.md) of 17a1, 73a1,

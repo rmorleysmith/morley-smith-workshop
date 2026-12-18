@@ -7,7 +7,11 @@ could such an even derivative occur over $K$?
 
 The [negative layer and the pair test](NEGATIVE-SELMER.md) now
 give an exact test for the bound and a two-prime decision at trace
-valuation one. The new test uses a prime detecting the bottom class.
+valuation one. That test uses a prime detecting the bottom class.
+[The quadratic argument](QUADRATIC-LOWER.md#3-a-test-requiring-no-global-maximum)
+also allows detection of any one singleton. If a primitive pair
+fails to give the full quadratic count, every singleton must vanish
+locally at both sites, even those defined using other primes.
 
 ## 1. The rational exponent
 

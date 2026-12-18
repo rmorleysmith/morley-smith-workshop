@@ -505,6 +505,21 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.414–1.415.
   [Quadratic test](PEAK-PROPAGATION.md#1-what-the-first-two-sizes-decide).
 
+**K62. Adjacent attainment counts both signs.**
+- At exact trace depth m and even size 2n at least 2m, the quadratic
+  Ш layer order equals p raised to twice the peak gain from the
+  bottom exactly when every earlier maximizer reaches the next peak.
+  Even one unit of slack in this lower bound forces equality.
+- Status on this branch is `[Lean, branch]` 1.416.
+  [Quadratic count](QUADRATIC-LOWER.md#1-the-sharp-count).
+
+**K63. A primitive pair and one local test suffice over K.**
+- At any depth a nonzero localization of a singleton at either site
+  suffices. A nonzero rational residual class with the two conditions
+  relaxed also works. The negative residual test is separate.
+- Status on this branch is `[Lean, branch]` 1.417–1.418.
+  [Visibility](QUADRATIC-LOWER.md#3-a-test-requiring-no-global-maximum).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

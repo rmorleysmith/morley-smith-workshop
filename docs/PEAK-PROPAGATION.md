@@ -227,10 +227,10 @@ these tests at every odd prime dividing $|B|$. The field may depend
 on $p$. This is a conditional equivalence. The trace lattice relation
 and a uniform proof of the arithmetic tests remain open.
 
-A useful next target is (K) independently of rational primary size.
-At depth one it asks for nontrivial quadratic Ш killed by $p^2$.
-An argument that starts by importing the predicted rational count
-would already assume the result on that prime. The advantage of the
-two-sign test is that the quadratic size can include contributions
-from either sign, and the first pair determines which conclusion
-passes to the rational group.
+[The quadratic lower bound](QUADRATIC-LOWER.md) now gives a converse
+at exact trace depth. A primitive point on any support $w$ reduces
+(K) to adjacent attainment before size $|w|$. For a primitive pair
+it suffices to detect a single first derivative at one of its primes.
+These criteria supply the count independently of the predicted
+rational size. The [three cases at depth one](QUADRATIC-LOWER.md#4-the-first-square-and-the-two-signs)
+record precisely what remains for the rational conclusion.

@@ -12160,3 +12160,38 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Lean.** `ReadySource.depth_of_quadratic`, `chain_iff_quadratic`,
   `LocalFamily.strong_iff_chains`, `LocalFamily.matches_iff_quadratic`.
   **Interactions.** 1.413–1.414.
+
+### 1.416 Two successive readings of each gain (18 Dec 2026)
+
+- **Statement.** At exact trace depth m, if each maximizing support
+  before size t has a maximizing child, the quadratic Ш layer order
+  is divisible by p raised to twice the peak gain through size t.
+  For even t at least 2m the corresponding equality is equivalent
+  to this extension property. A primitive point on any support sets
+  the depth needed for the full quadratic test.
+- **Lean.** `adjacent_readings`, `adjacent_tail`, `signed_peak_steps`,
+  `ReadySource.quadratic_walk`, `ReadySource.quadratic_sharp`,
+  `ReadySource.blocked_before`. **Interactions.** 1.412–1.415.
+
+### 1.417 Detecting a primitive pair (18 Dec 2026)
+
+- **Statement.** Failure of the full quadratic count in the presence
+  of a primitive pair forces every singleton to vanish locally at
+  both sites. The fixed group with both local conditions relaxed
+  vanishes too. A rational witness with coefficients in W[p] suffices
+  at every working depth where the primes remain admissible.
+- **Lean.** `shortfall_line`, `primitive_children`, `relaxed_zero`,
+  `silent_singletons`, `visible_of_residual`,
+  `ReadySource.quadratic_of_probe`. **Interactions.** 1.414–1.416.
+
+### 1.418 The first quadratic square (18 Dec 2026)
+
+- **Statement.** At exact depth a nontrivial quadratic layer has
+  order divisible by p². A pair rising above order p through any
+  prescribed maximizing singleton detects nontriviality outside
+  any finite exclusion list. At depth one the possible triples
+  (quadratic layer, rational primary, negative residual) are
+  (1,1,p), (p²,p²,p) and (p²,1,p³).
+- **Lean.** `ReadySource.quadratic_gap`, `ReadySource.quadratic_iff_pair`,
+  `ReadySource.quadratic_iff_visible`, `ReadySource.quadratic_cases`.
+  **Interactions.** 1.414, 1.417. See [Quadratic lower bound](QUADRATIC-LOWER.md).

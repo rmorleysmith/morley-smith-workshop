@@ -27,6 +27,13 @@ even support at earlier sizes. A lower bound for quadratic Ш forces
 adjacent attainment throughout the tower. Under that bound the first
 two peaks decide the entire pair condition.
 
+[The quadratic lower bound](QUADRATIC-LOWER.md) gives a converse.
+If all earlier maximizing supports admit adjacent extensions, the
+peak at any even size at least $2m$ determines the quadratic Ш
+count exactly. A second route needs only a primitive pair and a
+single successful visibility test. Neither proof uses the predicted
+rational count.
+
 As before, take 17a1, 73a1, 89b1 or 113a1 of level $N$ and a prime
 $q\equiv3\bmod4$ with $N$ a nonsquare modulo $q$. Write $W=E^{-q}$,
 $B=A/2$ for the signed half-amplitude and $m=v_p(|B|)$ at an odd prime $p$.
@@ -127,6 +134,10 @@ At later steps every prime of $s$ could contribute.
 The [two Selmer tests](PEAK-PROPAGATION.md#5-returning-to-the-four-families)
 are each equivalent to the derivative chain under the local family
 hypotheses. Proving one of them uniformly remains open.
+The [primitive point criterion](QUADRATIC-LOWER.md#1-the-sharp-count)
+reduces the quadratic size test at exact trace depth to adjacent
+attainment before any given primitive point. For passage to the
+rational group the negative residual line still matters.
 
 One can also exhibit the finite chain
 directly. Alternatively [MaxChain](../tau-track/TauTrack/Corners/InertTwists/MaxChain.lean)
@@ -310,12 +321,13 @@ From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.StrictInformation`,
 `TauTrack.Corners.InertTwists.PairingCharge`,
 `TauTrack.Corners.InertTwists.EtaZetaMoment`,
-`TauTrack.Corners.InertTwists.ThetaWave` and
-`TauTrack.Corners.InertTwists.QuadraticTest` separately under the
+`TauTrack.Corners.InertTwists.ThetaWave`,
+`TauTrack.Corners.InertTwists.QuadraticCases` and
+`TauTrack.Corners.InertTwists.PrimitiveHorizon` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 3,986 declarations including 2,488 theorems
-across 248 application modules
+cap. The audit checked 4,513 declarations including 2,620 theorems
+across 271 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 848 public application theorems. Only `propext`,
+covered 904 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.

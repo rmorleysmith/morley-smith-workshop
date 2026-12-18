@@ -224,6 +224,29 @@ import TauTrack.Corners.InertTwists.StrictCoordinate
 import TauTrack.Corners.InertTwists.StrictInterlace
 import TauTrack.Corners.InertTwists.TraceTower
 import TauTrack.Corners.InertTwists.UniversalSteps
+import TauTrack.Corners.InertTwists.AdjacentLower
+import TauTrack.Corners.InertTwists.AdjacentReadings
+import TauTrack.Corners.InertTwists.BoundedShadow
+import TauTrack.Corners.InertTwists.FirstSquare
+import TauTrack.Corners.InertTwists.JointLower
+import TauTrack.Corners.InertTwists.MinimalSigned
+import TauTrack.Corners.InertTwists.PointLower
+import TauTrack.Corners.InertTwists.PrimitiveChildren
+import TauTrack.Corners.InertTwists.PrimitiveHorizon
+import TauTrack.Corners.InertTwists.QuadraticCases
+import TauTrack.Corners.InertTwists.QuadraticGap
+import TauTrack.Corners.InertTwists.QuadraticLower
+import TauTrack.Corners.InertTwists.QuadraticWalk
+import TauTrack.Corners.InertTwists.RationalRelax
+import TauTrack.Corners.InertTwists.RelaxedZero
+import TauTrack.Corners.InertTwists.ResidualChild
+import TauTrack.Corners.InertTwists.ResidualProbe
+import TauTrack.Corners.InertTwists.RiseLine
+import TauTrack.Corners.InertTwists.SignedPeak
+import TauTrack.Corners.InertTwists.SilentSingletons
+import TauTrack.Corners.InertTwists.SingularResidue
+import TauTrack.Corners.InertTwists.TraceShortfall
+import TauTrack.Corners.InertTwists.VisibleSupport
 
 /-!
 # Axiom audit for the T022 review and the inert twist families
@@ -255,4 +278,4 @@ private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Com
 
 run_cmd do
   checkNamespace `TauTrack.Corners.Embeddings 21 1203
-  checkNamespace `TauTrack.Corners.InertTwists 248 2488
+  checkNamespace `TauTrack.Corners.InertTwists 271 2620
