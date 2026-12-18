@@ -31,6 +31,11 @@ Here $s+i$ means adjoining $i$. The second prime is available by
 simultaneous detection. The first requirement is global and remains
 open in general. Only the first $m$ steps are needed.
 
+[Peak propagation](PEAK-PROPAGATION.md) shows that **one** such walk
+forces this requirement at every maximizing even support of size
+below $2m$. It also gives a test for the entire tower using two
+Selmer signs, with no walk supplied.
+
 **[Lean]** With $a_m=a(f_m)$,
 [ReadySource.primary_of_walk](../tau-track/TauTrack/Corners/InertTwists/WalkPrimary.lean) proves
 

@@ -6,6 +6,12 @@ in the direction of the exchange.** This gives a way to propagate
 maximality, with an exact test for what could stop it. Once a primitive
 derivative is reached, propagation is automatic at the same modulus.
 
+[Peak propagation](PEAK-PROPAGATION.md) gives another route between
+unrelated supports. A successful prefix from the empty support
+determines the peak gains at all earlier sizes. The cyclic kernel
+inequality then forces the same gains for every maximizing even
+support of those sizes.
+
 For the next step see [How fast can derivative orders grow?](DERIVATIVE-RECORDS.md).
 It bounds the gains, compares both conjugation signs and sharpens
 the obstruction at trace valuation one.

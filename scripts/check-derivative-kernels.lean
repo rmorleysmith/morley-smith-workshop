@@ -205,6 +205,25 @@ import TauTrack.Corners.InertTwists.WalkCount
 import TauTrack.Corners.InertTwists.WalkPrimary
 import TauTrack.Corners.InertTwists.WalkSplit
 import TauTrack.Corners.InertTwists.WalkTerminal
+import TauTrack.Corners.InertTwists.FirstPairTest
+import TauTrack.Corners.InertTwists.JointSteps
+import TauTrack.Corners.InertTwists.LocalPeak
+import TauTrack.Corners.InertTwists.MissBudget
+import TauTrack.Corners.InertTwists.NegativeFactors
+import TauTrack.Corners.InertTwists.PairFactors
+import TauTrack.Corners.InertTwists.PeakAccount
+import TauTrack.Corners.InertTwists.PeakDefect
+import TauTrack.Corners.InertTwists.PeakMatching
+import TauTrack.Corners.InertTwists.PeakSaturation
+import TauTrack.Corners.InertTwists.PeakTower
+import TauTrack.Corners.InertTwists.PrefixFactors
+import TauTrack.Corners.InertTwists.QuadraticPeaks
+import TauTrack.Corners.InertTwists.QuadraticTest
+import TauTrack.Corners.InertTwists.SignedSize
+import TauTrack.Corners.InertTwists.StrictCoordinate
+import TauTrack.Corners.InertTwists.StrictInterlace
+import TauTrack.Corners.InertTwists.TraceTower
+import TauTrack.Corners.InertTwists.UniversalSteps
 
 /-!
 # Axiom audit for the T022 review and the inert twist families
@@ -236,4 +255,4 @@ private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Com
 
 run_cmd do
   checkNamespace `TauTrack.Corners.Embeddings 21 1203
-  checkNamespace `TauTrack.Corners.InertTwists 229 2368
+  checkNamespace `TauTrack.Corners.InertTwists 248 2488

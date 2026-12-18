@@ -21,7 +21,11 @@ negative bound.
 maximizing pairs are supplied. At exact trace depth $m$, the final
 order exponent $a_m$ gives primary size $p^{2(a_m-1)}$, including
 the case of a shortfall. This argument requires no initial primitive
-derivative. Existence of the required maximizing pairs is still open.
+derivative. [Peak propagation](PEAK-PROPAGATION.md) shows
+that one successful prefix forces the same gains on every maximizing
+even support at earlier sizes. A lower bound for quadratic Ш forces
+adjacent attainment throughout the tower. Under that bound the first
+two peaks decide the entire pair condition.
 
 As before, take 17a1, 73a1, 89b1 or 113a1 of level $N$ and a prime
 $q\equiv3\bmod4$ with $N$ a nonsquare modulo $q$. Write $W=E^{-q}$,
@@ -120,7 +124,11 @@ At later steps every prime of $s$ could contribute.
 
 ## 3. What is still required
 
-There are two ways to use the theorem. One can exhibit the finite chain
+The [two Selmer tests](PEAK-PROPAGATION.md#5-returning-to-the-four-families)
+are each equivalent to the derivative chain under the local family
+hypotheses. Proving one of them uniformly remains open.
+
+One can also exhibit the finite chain
 directly. Alternatively [MaxChain](../tau-track/TauTrack/Corners/InertTwists/MaxChain.lean)
 gives a uniform sufficient rule. Call $s$ maximal if $o(\kappa_s)$ is
 at least the order exponent of every derivative with at most $|s|$
@@ -301,12 +309,13 @@ From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.AuxiliaryShear`,
 `TauTrack.Corners.InertTwists.StrictInformation`,
 `TauTrack.Corners.InertTwists.PairingCharge`,
-`TauTrack.Corners.InertTwists.EtaZetaMoment` and
-`TauTrack.Corners.InertTwists.ThetaWave` separately under the
+`TauTrack.Corners.InertTwists.EtaZetaMoment`,
+`TauTrack.Corners.InertTwists.ThetaWave` and
+`TauTrack.Corners.InertTwists.QuadraticTest` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 3,528 declarations including 2,368 theorems
-across 229 application modules
+cap. The audit checked 3,986 declarations including 2,488 theorems
+across 248 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 792 public application theorems. Only `propext`,
+covered 848 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.

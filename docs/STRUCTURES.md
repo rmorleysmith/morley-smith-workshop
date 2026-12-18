@@ -12114,3 +12114,49 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Lean.** `pairingCharge_noether`, `reciprocity_charge`, `charge_balance`,
   `hasSum_etaSqEuler`, `thetaWave_schrodinger`, `norm_thetaWaveMode`.
   **Interactions.** 1.408, 1.409. No identification of the evolutions.
+
+### 1.412 Propagation between disjoint maximizing supports (18 Dec 2026)
+
+- **Statement.** Under the ring-class and local descent hypotheses,
+  a maximizing walk of N pairs from the empty support at exact trace
+  depth forces every maximizing even support of size below 2N to
+  admit a child reaching through the next even size. A finite list
+  of primes may be excluded. The reverse implication constructs a walk.
+- **Lean.** `strict_interlace`, `extension_peak`, `max_pair_factors`,
+  `prefix_universal`, `universal_iff_walk`. **Interactions.** 1.406,
+  1.409–1.410. [Proof](PEAK-PROPAGATION.md).
+
+### 1.413 Accounting for missed global peaks (18 Dec 2026)
+
+- **Statement.** Write c for the descending positive invariant exponents
+  and D(n) = P(2n+2) − P(2n) − c(2n). This bounds the extension
+  shortfall and is exact at the end of any successful prefix.
+  Every distinct failing size costs at least two units of length.
+  A rational Selmer lower bound of 2m−1 with a trace witness forces
+  universal pair attainment and a primitive chain.
+- **Lean.** `prefix_shortfall`, `universal_iff_defect`, `selmer_account`,
+  `failure_budget`, `ReadySource.tower_from_trace`, `chain_iff_trace_lower`.
+  **Interactions.** 1.410, 1.412.
+
+### 1.414 Two signs and the first pair (18 Dec 2026)
+
+- **Statement.** Under (K) in [Peak propagation](PEAK-PROPAGATION.md)
+  and the source and local hypotheses, each maximizing support extends
+  to the adjacent maximum. The gains alternate between the even-indexed
+  positive and odd-indexed negative invariant exponents. The first
+  negative gain decides whether all even maxima admit a child reaching
+  through the next even size.
+- **Lean.** `negative_le_defect`, `joint_steps`, `signed_size`,
+  `first_pair_decides`, `ReadySource.quadratic_peaks`.
+  **Interactions.** 1.407, 1.412–1.413.
+
+### 1.415 A quadratic criterion for the Gross primes (18 Dec 2026)
+
+- **Statement.** In the four families, a derivative chain is equivalent
+  to a complete trace witness with the quadratic lower bound at that
+  field and a negative residual line. Given the trace lattice relation,
+  these primewise tests characterize matching for a supplied datum.
+  The arithmetic tests remain open in general.
+- **Lean.** `ReadySource.depth_of_quadratic`, `chain_iff_quadratic`,
+  `LocalFamily.strong_iff_chains`, `LocalFamily.matches_iff_quadratic`.
+  **Interactions.** 1.413–1.414.

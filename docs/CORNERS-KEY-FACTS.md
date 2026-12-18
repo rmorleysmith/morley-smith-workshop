@@ -489,6 +489,22 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.410.
   [Finite walk formula](WALK-SIZE.md).
 
+**K60. One maximizing walk controls every branch at earlier sizes.**
+- At fixed modulus and exact trace depth, success for N pairs from
+  the empty support forces the same gains for every maximizing even
+  support of size below 2N. Each failing size costs at least two
+  powers of p in the rational count.
+- Status on this branch is `[Lean, branch]` 1.412–1.413.
+  [Propagation and counting](PEAK-PROPAGATION.md).
+
+**K61. The first pair decides the tower under a quadratic lower bound.**
+- With a trace witness at depth m+1 and the quadratic lower bound
+  in (K), every maximizer extends to the adjacent peak. The pair
+  condition at all sizes is then equivalent to equality of the first
+  two peaks, the negative residual line and the predicted rational count.
+- Status on this branch is `[Lean, branch]` 1.414–1.415.
+  [Quadratic test](PEAK-PROPAGATION.md#1-what-the-first-two-sizes-decide).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |
