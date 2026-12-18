@@ -110,13 +110,12 @@ at least the order exponent of every derivative with at most $|s|$
 primes. Start with an undoubled trace in $p^mW(K)$ outside
 $p^{m+1}W(K)$, and one primitive derivative point at any finite index $u$.
 For each maximal even $s$ of size less than $|u|$ that has yet to reach
-full order, `ExtensionRule` asks for two facts.
-
-* Some extension by one prime $\ell$ attains the maximum through size
-  $|s|+2$. This asks both for a maximizing extension of **this** $s$
-  and for no further increase at the following even size.
-* For every fresh prime, the order of each localization on the child's
-  support divides the order of the parent class.
+full order, [ReadySource.chain_of_max_extension](../tau-track/TauTrack/Corners/InertTwists/ExactSource.lean)
+asks for a single global comparison. Some extension by one prime $\ell$
+must attain the maximum through size $|s|+2$. This requires a maximizing
+extension of **this** $s$ and no further increase at the following
+even size. The full support bounds in `ExtensionRule` now follow by
+[extension_iff](../tau-track/TauTrack/Corners/InertTwists/EdgeOrder.lean).
 
 [EvenGrowth](../tau-track/TauTrack/Corners/InertTwists/EvenGrowth.lean)
 chooses $r$ preserving the orders of the parent and first child together.
@@ -125,19 +124,104 @@ least the first child's order. The maximum assumption gives the reverse
 inequality. The next even index is therefore maximal, and induction
 terminates by comparison with $u$. This also handles flat steps.
 
-Neither a primitive point somewhere in the tower nor monotonicity of
-Kolyvagin's order maxima alone supplies the rule. The finite–singular
-inequality used here controls the singular quotient from below.
-An upper bound on the **full** support localization remains a separate
-problem. A concrete next target is the inequality
+The local calculation below leaves this global maximum problem open.
+In particular, repeating a largest child does not compare its order
+with those on supports unrelated to $s$.
+
+### The local order identity
+
+Let $i\in v$, $u=v\setminus\{i\}$, $n=p^{m+1}$ and $U_i$ be the
+unramified subgroup. For the ring class system with its usual good
+reduction, residual image and odd prime hypotheses,
+[edge_order](../tau-track/TauTrack/Corners/InertTwists/EdgeOrder.lean)
+proves
 
 $$
-o(\mathrm{loc}_i\kappa_v)\le o(\kappa_{v\setminus\{i\}})
-\quad (i\in v,\ |v|\ \text{odd}).
+o(\mathrm{loc}_i\kappa_u)=
+o(\mathrm{loc}_i\kappa_v\bmod U_i)=o(\mathrm{loc}_i\kappa_v).
 $$
 
-If established at the relevant children, maximality immediately gives
-the second condition. The maximizing extension problem would remain.
+This holds for **both parities** and includes vanishing. In particular,
+if a power of $p$ makes the child's localization unramified, the same
+power kills it. This statement concerns the cyclic subgroup generated
+by this class. It does not identify the whole local cohomology with its
+singular quotient.
+
+The known finite–singular inequality gives the first inequality from
+left to right. Passing to a quotient gives the second. To close the
+loop, take any natural number $d$ killing the left-hand class.
+
+1. The parent splits locally. Its point $P$ is rational over the local
+   field and the Kummer criterion gives $dP=nZ$. Write $M=\ell+1$ for
+   the length of the new orbit, $a$ for the Frobenius trace, and $Y'$
+   for the derivative with the new operator omitted. Both $M$ and $a$
+   are divisible by $n$. For an inertia lift $g$ of the chosen generator
+   the descent correction is $Q(g)=(M/n)Y'-(a/n)P$.
+2. The Heegner congruence gives $\overline{Y'}=F\bar P$. Thus
+   $d\overline{Q(g)}=M F\bar Z-a\bar Z=0$. This is the characteristic
+   polynomial $F^2-aF+\ell=0$ applied to $F\bar Z$ with $F^2=1$
+   on the quadratic residue extension. See
+   [FrobMoment](../tau-track/TauTrack/Corners/InertTwists/FrobMoment.lean)
+   and [LocalAnnihilator](../tau-track/TauTrack/Corners/InertTwists/LocalAnnihilator.lean).
+3. The subtlety is the division point in the descent cocycle. Choose
+   $nV=Y'$ and take $R=\sum_{j=0}^{M-1}j g^j V$, a division point
+   of the full derivative. Inertia disappears upon reduction. For
+   **every** local Galois element $h$, the conjugates $hg^jh^{-1}$
+   are still inertia. Hence
+   $\overline{hR}=c\,\overline{hV}$ with $c=M(M-1)/2$.
+   Since $n$ is odd and divides $M$, $n\mid c$. The expression becomes
+   $(c/n)\overline{hY'}$. The local image on the child level is generated
+   by $g$ because the parent splits and the relative group is cyclic
+   with this generator. Thus $\overline{hY'}=\overline{Y'}$.
+   See [InertiaMoment](../tau-track/TauTrack/Corners/InertTwists/InertiaMoment.lean)
+   and [RingAnnihilator](../tau-track/TauTrack/Corners/InertTwists/RingAnnihilator.lean).
+4. The cocycle law extends the reduction of $dQ(g)$ to all powers and
+   then to all $h$ by that same cyclicity. Consequently
+   $d(hR-R-Q(h))$ reduces to zero. It is $n$-torsion, and the reduction
+   kernel has no such torsion away from $p$. This proves the reverse
+   bound on the **full** class. See
+   [ReductionKernel](../tau-track/TauTrack/Corners/InertTwists/ReductionKernel.lean)
+   and [MomentDescent](../tau-track/TauTrack/Corners/InertTwists/MomentDescent.lean).
+
+### One increase and its repetitions
+
+Assume the local descent hypotheses for the rational Selmer calculation.
+At a maximal even $s$ of positive order exponent $k+1$, take **any**
+child with order exponent $k+1+d$, $d>0$. Then
+
+$$
+p^{2d}\mid |J_s|.
+$$
+
+Indeed, the [largest one-prime increase](../tau-track/TauTrack/Corners/InertTwists/JumpLower.lean)
+exists since the possible orders form a finite set. Choose a child at
+that maximum, then a second prime detecting both it and the parent.
+Deleting any prime of either child leaves an index of size $|s|$.
+The local identity and maximality of $s$ supply both support bounds in
+section 1. The pair calculation gives at least the claimed divisor.
+No global extension rule enters this single step.
+
+For the four families, at exact trace depth $m$,
+[ReadySource.partial_lower](../tau-track/TauTrack/Corners/InertTwists/ExactSource.lean)
+therefore gives $p^{2\max(0,o(\kappa_{\{i\}})-1)}\mid
+|\operatorname{Sel}_{p^m}(W/\mathbb Q)|$ for every admissible $i$.
+A singleton of order $p^3$ already gives $p^4$, even at greater depth.
+
+There is a [repetition theorem](../tau-track/TauTrack/Corners/InertTwists/RepeatJump.lean).
+Fix a largest child at $\ell$ with a strict increase. Chebotarev can
+choose $r$ outside any finite set. Reciprocity gives the same full
+order for each child localized at the other's prime. The local identity
+then gives this order at **both** primes of the common two-prime
+extension. Its global order can be larger. At the top possible order
+this ambiguity disappears. In particular at exact positive bottom
+depth one primitive singleton gives
+[primitive points](../tau-track/TauTrack/Corners/InertTwists/RepeatPrimitive.lean)
+at $\{r\}$ and $\{\ell,r\}$ outside any finite list of choices for $r$.
+The existence of an initial primitive singleton is a strong condition,
+as the [exponent obstruction](DERIVATIVE-LOWER.md#4-why-higher-indices-matter) illustrates.
+
+For the symmetry comparison with all-genera Noether charges and the
+separate A₂ and Gross leads, see [Which moments survive?](MOMENTS-AND-PROJECTIONS.md).
 
 ## 4. Closing the count
 
@@ -190,10 +274,11 @@ to the trivial local action on torsion. The recursion and sufficient
 conditions here are proved directly in this branch.
 
 From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
-`TauTrack.Corners.InertTwists.ChainMatching` separately under the
+`TauTrack.Corners.InertTwists.ChainMatching`, then
+`TauTrack.Corners.InertTwists.RepeatPrimitive` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 2,397 declarations across 141 application modules
+cap. The audit checked 2,521 declarations across 152 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 590 public application theorems. Only `propext`,
+covered 621 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.

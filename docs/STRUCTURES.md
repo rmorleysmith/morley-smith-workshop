@@ -11863,7 +11863,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Status.** [Lean, branch] [The rule](DERIVATIVE-KERNELS.md#3-what-is-still-required).
 - **Statement.** Assume an exact bottom depth, a primitive point at
   some index, maximizing odd extensions through the following even size
-  and the local order bounds. Chebotarev gives each second prime and
+  and the local order bounds (now proved in 1.394). Chebotarev gives each second prime and
   the finite–singular inequality propagates maximality. Existence of
   the arithmetic inputs remains open.
 - **Lean.** `new_prime`, `grow_singular`, `chain_from_max`, `ReadySource.chain_of_rule`.
@@ -11882,3 +11882,39 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `ReadySource.split_path`, `TraceResult.strong_of_derivatives`.
   **Classical links.** Kolyvagin, Gross, Tate BSD.
   **Interactions.** 1.384, 1.388, 1.390, 1.391.
+
+### 1.393 The first inertia moment controls the division point (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Local proof](DERIVATIVE-KERNELS.md#the-local-order-identity).
+- **Statement.** Divide the partial derivative by the working modulus
+  before summing its inertia orbit. Reduction of the weighted sum, even
+  after translation, depends only on the partial derivative. The factor
+  is the triangular number divided by the modulus.
+- **Lean.** `red_moment_eq`, `kill_local_of_red_Q`, `frob_kills_divisible`.
+  **Classical links.** Kolyvagin's derivative, good reduction, Frobenius.
+  **Interactions.** 1.389–1.391.
+
+### 1.394 Equality of three local orders (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Local proof](DERIVATIVE-KERNELS.md#the-local-order-identity).
+- **Statement.** At every support prime the full local order equals
+  the singular order and the local order after deleting that prime.
+  This removes the local clause of the maximal extension rule. For a
+  singleton, divisibility of the bottom point by $p^m$ suffices for the
+  extra local test at depth $m+1$.
+- **Lean.** `deep_local_kill`, `edge_order`, `extension_iff`, `ReadySource.singleton_of_exact`.
+  **Classical links.** Ring class fields and the finite–singular comparison.
+  **Interactions.** 1.391, 1.393.
+
+### 1.395 One increase and its repetitions (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Order increases](DERIVATIVE-KERNELS.md#one-increase-and-its-repetitions).
+- **Statement.** From a positive even maximum, any increase by $d$
+  at one child gives a divisor $p^{2d}$ of the current rational kernel
+  order under the local descent hypotheses. A largest positive increase
+  repeats outside any finite set. At exact positive bottom depth,
+  one primitive singleton propagates to primitive singletons and pairs.
+  The first primitive derivative is still an input.
+- **Lean.** `jump_lower`, `ReadySource.partial_lower`, `repeat_jump`, `repeat_primitive`.
+  **Classical links.** Chebotarev and local Tate duality.
+  **Interactions.** 1.390–1.394.

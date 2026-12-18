@@ -378,9 +378,24 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - A chain from the empty index gives the exact primary order. At its
   terminal support the rational Selmer classes are jointly detected.
   A uniform sufficient rule prescribes maximizing extensions and full
-  local order bounds. Existence of these inputs remains open.
+  local order bounds. K45 discharges the latter.
 - Status on this branch is `[Lean, branch]` 1.391–1.392.
   [The remaining arithmetic](DERIVATIVE-KERNELS.md#3-what-is-still-required).
+
+**K45. The first inertia moment gives exact local orders.**
+- At a support prime, the parent local order, child singular order and
+  child full local order agree, at every depth. Divisibility of the
+  bottom trace supplies the local singleton test.
+- Status on this branch is `[Lean, branch]` 1.393–1.394.
+  [The local order identity](DERIVATIVE-KERNELS.md#the-local-order-identity).
+
+**K46. A largest positive increase repeats.**
+- Under the local descent hypotheses, at a maximal even index of positive
+  order exponent any one-prime increase by $d$ contributes $p^{2d}$ to the
+  current kernel order. A largest strict increase repeats outside any
+  finite set. A starting increase is still required.
+- Status on this branch is `[Lean, branch]` 1.395.
+  [One increase](DERIVATIVE-KERNELS.md#one-increase-and-its-repetitions).
 
 ## The chain from the configurations to BSD, link by link
 
