@@ -34,6 +34,10 @@ the same test. This leaves the order evaluation open.
 conditions for the order evaluation. It also explains why using a single
 derivative at each prime places an extra constraint on the exponent.
 
+[Higher derivatives](DERIVATIVE-KERNELS.md) allow the lower bound
+to come from several shorter pairs. The final index of a suitable chain
+both carries a primitive point and detects the rational Selmer group.
+
 ## 1. The two remaining tests
 
 [PrimitivePlace](../tau-track/TauTrack/Corners/InertTwists/PrimitivePlace.lean)

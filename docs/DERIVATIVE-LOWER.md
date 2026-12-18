@@ -126,9 +126,10 @@ $(\mathbb Z/p)^4$ both have order $p^4$ and paired factors. The latter
 has exponent $p$, ruling out the singleton input. This is a group
 example, with no assertion that a particular twist realizes it.
 A general argument should allow several pairs of lengths $d_i$ with
-$\sum d_i=m$. A next question is how to repeat the localization count
-on successive kernels using higher indices. The point test of §1 is
-already available for those indices.
+$\sum d_i=m$. [The successive kernel argument](DERIVATIVE-KERNELS.md)
+proves this recursion for a chain of higher derivatives with specified
+local orders. The new criterion allows several shorter pairs. Its
+arithmetic hypotheses remain open.
 
 ## Verification and sources
 

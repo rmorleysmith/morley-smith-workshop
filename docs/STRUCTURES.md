@@ -11835,3 +11835,50 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `FirstDerivatives.exponent_eq`.
   **Classical links.** Gross, Kolyvagin.
   **Interactions.** 1.382, 1.384, 1.387.
+
+### 1.389 Reciprocity with a shared even index (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Shared support](DERIVATIVE-KERNELS.md#2-why-the-old-primes-disappear).
+- **Statement.** At a Kolyvagin place, local classes at depth b+1 killed
+  by p^b are divisible by p. Lower two odd derivatives to depth b+1.
+  If p^(k+1) kills their localizations on the old support and k < b,
+  scaling one class by p^k removes the old terms from reciprocity.
+- **Lean.** `small_local_divisible`, `shared_reciprocity`, `second_order`.
+  **Classical links.** Local Euler characteristics, Tate duality.
+  **Interactions.** 1.386, 1.387.
+
+### 1.390 A pair of length b−k inside a localization kernel (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Step hypotheses](DERIVATIVE-KERNELS.md#1-the-recursion).
+- **Statement.** Under the two order tests and the support bounds,
+  descend both scaled derivatives. The earlier kernel order is divisible
+  by the next kernel order times p^(2(b−k)). Equality gives a splitting
+  with the actual inclusion of the next kernel on the second factor.
+- **Lean.** `kernel_pair`, `kernel_split`, `derivative_pair`.
+  **Classical links.** Kummer descent, finite abelian groups.
+  **Interactions.** 1.387, 1.389.
+
+### 1.391 A sufficient rule for extending maximal derivatives (18 Dec 2026)
+
+- **Status.** [Lean, branch] [The rule](DERIVATIVE-KERNELS.md#3-what-is-still-required).
+- **Statement.** Assume an exact bottom depth, a primitive point at
+  some index, maximizing odd extensions through the following even size
+  and the local order bounds. Chebotarev gives each second prime and
+  the finite–singular inequality propagates maximality. Existence of
+  the arithmetic inputs remains open.
+- **Lean.** `new_prime`, `grow_singular`, `chain_from_max`, `ReadySource.chain_of_rule`.
+  **Classical links.** Chebotarev, Kolyvagin's order invariants.
+  **Interactions.** 1.386, 1.390.
+
+### 1.392 Exact primary order from successive kernel splittings (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Closing the count](DERIVATIVE-KERNELS.md#4-closing-the-count).
+- **Statement.** A chain starting at the empty index gives the trace
+  witness and the square lower divisibility. The last kernel vanishes,
+  and the successive positive jumps split off pairs. At each Gross
+  prime the singleton or chain test suffices. Excess primes still
+  require ordinary trace witnesses.
+- **Lean.** `ChainInput.exact_primary`, `ReadySource.detect_terminal`,
+  `ReadySource.split_path`, `TraceResult.strong_of_derivatives`.
+  **Classical links.** Kolyvagin, Gross, Tate BSD.
+  **Interactions.** 1.384, 1.388, 1.390, 1.391.

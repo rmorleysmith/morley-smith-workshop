@@ -366,6 +366,22 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   this condition. Existence of suitable derivatives remains open.
 - Status on this branch is `[Lean, branch]` 1.388. [The restriction](DERIVATIVE-LOWER.md#4-why-higher-indices-matter).
 
+**K43. A derivative step splits off a pair inside the previous kernel.**
+- At an even index take two odd extensions satisfying the order and
+  localization conditions of `PairChain.step`. For a positive increase
+  d the two new primes give a factor p^(2d). Equality splits off
+  (ℤ/p^d)² with the next localization kernel as complement.
+- Status on this branch is `[Lean, branch]` 1.389–1.390.
+  [The kernel calculation](DERIVATIVE-KERNELS.md#1-the-recursion).
+
+**K44. A terminal primitive derivative and a trivial joint kernel.**
+- A chain from the empty index gives the exact primary order. At its
+  terminal support the rational Selmer classes are jointly detected.
+  A uniform sufficient rule prescribes maximizing extensions and full
+  local order bounds. Existence of these inputs remains open.
+- Status on this branch is `[Lean, branch]` 1.391–1.392.
+  [The remaining arithmetic](DERIVATIVE-KERNELS.md#3-what-is-still-required).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |
