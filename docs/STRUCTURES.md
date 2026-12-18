@@ -12080,3 +12080,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `shear_moment_reversal`, `even_trace_at`, `auxiliary_shear_three`.
   **Classical links.** Cyclic norms and the eta character.
   **Interactions.** 1.406–1.407, with no Selmer sign identification.
+
+### 1.409 Two full strict coordinates (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Two coordinates](WALK-SIZE.md#why-there-are-two-coordinates).
+- **Statement.** At a positive maximizing support of either sign, a
+  nonzero opposite strict group of exponent p^d splits off two copies
+  of ℤ/p^d. Two fresh primes can avoid any finite list. The enlarged
+  strict group is the complement. The uniform entropy drops by 2d log p.
+- **Lean.** `strict_reverse`, `strict_readings`, `strict_split`,
+  `strict_information`. **Interactions.** 1.406, 1.410.
+
+### 1.410 Finite walk formula for primary Ш (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Finite walk](WALK-SIZE.md).
+- **Statement.** With the local and source hypotheses, exact trace
+  depth m and m maximizing pair steps from the empty support, the
+  rational primary size is p^(2(a_m−1)). Equality with p^(2m) is
+  equivalent to primitivity at the final support. The walk is an input.
+- **Lean.** `max_pair_split`, `walk_count`, `walk_terminal`,
+  `ReadySource.primary_of_walk`, `walk_information`.
+  **Interactions.** 1.404, 1.409. No terminal witness assumed.
+
+### 1.411 Dilation, the eta moment and regularized theta evolution (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Charge](WALK-SIZE.md#what-a-conservation-law-supplies)
+  and [physics notes](PHYSICS-LINKS.md) A20 and A26.
+- **Statement.** The doubled pairing has a dilation symmetry and
+  an infinitesimal Noether identity. Reciprocity fixes the arithmetic
+  charge at zero. The normalized logarithmic derivative of η² is
+  −ζ(−1)E₂. The Jacobi theta wave at −t+iε solves the free circle
+  Schrödinger equation for ε positive.
+- **Lean.** `pairingCharge_noether`, `reciprocity_charge`, `charge_balance`,
+  `hasSum_etaSqEuler`, `thetaWave_schrodinger`, `norm_thetaWaveMode`.
+  **Interactions.** 1.408, 1.409. No identification of the evolutions.

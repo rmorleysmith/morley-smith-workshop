@@ -73,6 +73,10 @@ This uses the signed local duality and coefficient descent of the
 [record argument](DERIVATIVE-RECORDS.md). The empty parent recovers the
 singleton shift. At a singleton the opposite group is negative.
 
+[The two-coordinate calculation](WALK-SIZE.md#why-there-are-two-coordinates)
+now splits off a pair at the full strict exponent for either sign.
+The counting formula there also covers finite maximizing walks.
+
 ## 3. Why the order skips a dimension
 
 Every maximizing singleton detects the bottom. Otherwise the edge rule
@@ -163,6 +167,21 @@ $$
 
 At $z=1$ the moment is $66$. See
 [EtaMoment](../tau-track/TauTrack/Corners/InertTwists/EtaMoment.lean).
+
+[EtaZetaMoment](../tau-track/TauTrack/Corners/InertTwists/EtaZetaMoment.lean)
+checks the logarithmic derivative on the upper half-plane, including
+convergence of the expansion. With $q=e^{2\pi i\tau}$,
+
+$
+q\frac{d}{dq}\log(\eta^2)
+=-\zeta(-1)E_2(\tau)
+=\frac{1}{12}-2\sum_{n\ge1}\sigma_1(n)q^n.
+$
+
+Thus multiplying this derivative by the sum of the two opposite
+nontrivial shear moments gives $-E_2$. The constant uses the
+analytically continued zeta value. The ordinary positive-integer
+sum diverges.
 
 **An arithmetic restriction.** At auxiliary level $3^N$, $N\ge2$,
 the residue prime $\ell$ satisfies $9\mid\ell+1$ and $3\mid a_\ell$.

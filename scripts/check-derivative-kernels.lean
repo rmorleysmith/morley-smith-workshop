@@ -191,6 +191,20 @@ import TauTrack.Corners.InertTwists.StrictGain
 import TauTrack.Corners.InertTwists.StrictRise
 import TauTrack.Corners.InertTwists.TraceParity
 import TauTrack.Corners.InertTwists.VisiblePair
+import TauTrack.Corners.InertTwists.EtaZetaMoment
+import TauTrack.Corners.InertTwists.PairInformation
+import TauTrack.Corners.InertTwists.PairingCharge
+import TauTrack.Corners.InertTwists.StrictCross
+import TauTrack.Corners.InertTwists.StrictInformation
+import TauTrack.Corners.InertTwists.StrictKernel
+import TauTrack.Corners.InertTwists.StrictLine
+import TauTrack.Corners.InertTwists.StrictReadings
+import TauTrack.Corners.InertTwists.StrictSplit
+import TauTrack.Corners.InertTwists.ThetaWave
+import TauTrack.Corners.InertTwists.WalkCount
+import TauTrack.Corners.InertTwists.WalkPrimary
+import TauTrack.Corners.InertTwists.WalkSplit
+import TauTrack.Corners.InertTwists.WalkTerminal
 
 /-!
 # Axiom audit for the T022 review and the inert twist families
@@ -198,7 +212,7 @@ import TauTrack.Corners.InertTwists.VisiblePair
 Run under the workshop memory cap with `lake env lean ../scripts/check-derivative-kernels.lean`
 from tau-track after building the imported modules. Walk the .olean constants to include
 private theorems and compiler-generated declarations as well as the public statements.
-Extends check-derivative-lower.lean through the negative Selmer bound and the shear phase.
+Extends check-derivative-lower.lean through the finite walk formula and the pairing charge.
 -/
 
 open Lean
@@ -222,4 +236,4 @@ private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Com
 
 run_cmd do
   checkNamespace `TauTrack.Corners.Embeddings 21 1203
-  checkNamespace `TauTrack.Corners.InertTwists 215 2245
+  checkNamespace `TauTrack.Corners.InertTwists 229 2368

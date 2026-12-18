@@ -333,9 +333,17 @@ The physics column is an analogy unless it says otherwise.
 
 ### A20. Kolyvagin's derivative is a Green's function with the zero mode removed (Euler-system direction, 27 Nov 2026)
 
-- **Mathematics** (`[hand]`; checked at `m = 7` in a side session). In the group ring `ℤ[C_m]` with generator `σ`,
-  `D = Σ_{i<m} iσ^i` satisfies `(σ − 1)D = m − N`, `N = Σ_{i<m} σ^i`. So `D` inverts `σ − 1` off the invariants: on a
-  character `ω ≠ 1` it acts by `m/(ω − 1)`, and `N` projects onto the invariants.
+- **Mathematics.** In the group ring of a cycle of order m with generator σ,
+  D = Σᵢ iσⁱ (0 ≤ i < m) satisfies (σ − 1)D = m − N, where N = Σᵢ σⁱ.
+  Over ℂ the projector is N/m and D/m inverts σ − 1 off the invariants.
+  The integral identity survives at a Kolyvagin modulus where division by m can fail.
+  [NormDerivative](../tau-track/TauTrack/Corners/InertTwists/NormDerivative.lean)
+  checks the Euler derivative interpretation.
+- **[Lean]** [PairingCharge](../tau-track/TauTrack/Corners/InertTwists/PairingCharge.lean)
+  proves the infinitesimal Noether identity for opposite dilations of the two inputs.
+  Global reciprocity gives the zero value of the total charge. A fresh term has to
+  balance the sum on the old support. See [the two readings](WALK-SIZE.md)
+  for how this forces a second independent coordinate.
 - **Physics** (`[memory]`). On a compact space the Laplacian has no inverse; the Green's function solves
   `ΔG = δ − 1/Vol`, with the zero mode subtracted. `(σ − 1)D = m − N` is the discrete form on the cycle `C_m`, with
   `m·1` as the delta and `N` as the constant mode. Poitou–Tate duality plays the residue theorem: the derived class
@@ -466,11 +474,16 @@ do meet: the spinor of ten dimensions has 16 real components, and in four dimens
 
 ### A26. Theta is the free Schrödinger propagator on a circle; Gauss sums are quantum revivals (review, 30 Nov 2026)
 
-- **Mathematics** (`[Lean]` in part). `θ(z, τ) = Σ e^{πin²τ + 2πinz}` solves the heat equation
-  `4πi ∂_τθ = ∂_z²θ` (Mathlib `jacobiTheta₂_heat`). With `τ` real it is the free Schrödinger equation on a
-  circle with `τ` as time. At rational time `τ = a/q` the propagator is a finite sum of shifted deltas whose
-  weights are Gauss sums. Our closed forms of the Gauss sums (`S65/GenusVeronese.lean`) and the Siegel sums
-  `S_T(p)` are these weights.
+- **[Lean]** [ThetaHeat](../tau-track/TauTrack/Laplace/ThetaHeat.lean) proves
+  `4πi ∂_τθ = ∂_z²θ` on the upper half-plane. Set ψ(t,x) = θ(x,−t+iε) with ε > 0.
+  [ThetaWave](../tau-track/TauTrack/Corners/InertTwists/ThetaWave.lean) proves
+  `i ∂ₜψ = −∂ₓ²ψ/(4π)` with real derivatives, space period 1 and time period 2.
+  Translating by (s,y) multiplies mode n by exp(2πiny − πin²s).
+  Its magnitude stays exp(−πn²ε). The sign of the time parameter fixes the sign
+  of the Hamiltonian.
+- **Boundary question.** Passing to ε = 0 requires a separate argument.
+  The rational-time distributional revival formula and its comparison with the
+  Gauss sums of S65 remain targets here.
 - **Physics.** The Talbot effect and fractional revivals of a wave packet in a box or ring (Berry and Klein,
   *J. Mod. Opt.* 43, 1996). Genus two is a particle on a 2-torus with a matrix of times `Z ∈ ℍ₂`.
 - **Toy model, target [L, small to medium].** The revival formula at `τ = a/q` from `jacobiTheta₂_heat`, and at

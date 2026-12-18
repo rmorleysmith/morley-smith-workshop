@@ -17,6 +17,12 @@ valuation one a primitive pair with one prime detecting the bottom
 gives a decision from two singleton orders, without assuming the
 negative bound.
 
+[The finite walk formula](WALK-SIZE.md) goes further when the
+maximizing pairs are supplied. At exact trace depth $m$, the final
+order exponent $a_m$ gives primary size $p^{2(a_m-1)}$, including
+the case of a shortfall. This argument requires no initial primitive
+derivative. Existence of the required maximizing pairs is still open.
+
 As before, take 17a1, 73a1, 89b1 or 113a1 of level $N$ and a prime
 $q\equiv3\bmod4$ with $N$ a nonsquare modulo $q$. Write $W=E^{-q}$,
 $B=A/2$ for the signed half-amplitude and $m=v_p(|B|)$ at an odd prime $p$.
@@ -291,11 +297,16 @@ From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.ChainMatching`, then
 `TauTrack.Corners.InertTwists.RepeatPrimitive`,
 `TauTrack.Corners.InertTwists.MeanIteration`,
-`TauTrack.Corners.InertTwists.SilentSource` and finally
-`TauTrack.Corners.InertTwists.AuxiliaryShear` separately under the
+`TauTrack.Corners.InertTwists.SilentSource`,
+`TauTrack.Corners.InertTwists.AuxiliaryShear`,
+`TauTrack.Corners.InertTwists.StrictInformation`,
+`TauTrack.Corners.InertTwists.PairingCharge`,
+`TauTrack.Corners.InertTwists.EtaZetaMoment` and
+`TauTrack.Corners.InertTwists.ThetaWave` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 3,305 declarations across 215 application modules
+cap. The audit checked 3,528 declarations including 2,368 theorems
+across 229 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 754 public application theorems. Only `propext`,
+covered 792 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.

@@ -474,6 +474,21 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.407.
   [The pair decision](NEGATIVE-SELMER.md#1-the-decision-on-one-pair).
 
+**K58. A maximum gives two coordinates of the full strict exponent.**
+- At either sign, two fresh primes can remove exactly two cyclic
+  factors of order p^d from the opposite strict group. The enlarged
+  strict group is the remaining summand.
+- Status on this branch is `[Lean, branch]` 1.409.
+  [Two coordinates](WALK-SIZE.md#why-there-are-two-coordinates).
+
+**K59. A finite maximizing walk measures even a shortfall.**
+- At exact trace depth m under the source and local hypotheses,
+  given m maximizing pair steps from the empty support, the rational
+  primary order is p^(2(a_m−1)). Equality with p^(2m) is equivalent
+  to primitivity at the endpoint. Producing the walk remains open.
+- Status on this branch is `[Lean, branch]` 1.410.
+  [Finite walk formula](WALK-SIZE.md).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

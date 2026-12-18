@@ -25,6 +25,12 @@ with the real trace calculation gives no map of Noether charges to
 Galois cohomology. In particular a conserved angular momentum would
 require a specified continuous symmetry acting on the arithmetic data.
 
+There is also a checked algebraic statement on the doubled arithmetic
+module. [The pairing charge](WALK-SIZE.md#what-a-conservation-law-supplies)
+has a dilation symmetry. The first variation and the reciprocity sum
+are formalized separately. The arithmetic consequence comes from the
+two remaining local terms and cyclicity of the local images.
+
 ## A full-series test for the two nonzero A₂ branches
 
 Write $C$ for the coset of $(2,-1,-1)/3$ in the zero-sum lattice,
