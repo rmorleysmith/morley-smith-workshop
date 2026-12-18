@@ -298,6 +298,25 @@ import TauTrack.Corners.InertTwists.TransferPlace
 import TauTrack.Corners.InertTwists.TransferPoints
 import TauTrack.Corners.InertTwists.TransferSquare
 import TauTrack.Corners.InertTwists.TransferTrace
+import TauTrack.Corners.InertTwists.ArithmeticConductor
+import TauTrack.Corners.InertTwists.ArithmeticOrder
+import TauTrack.Corners.InertTwists.ArithmeticResidue
+import TauTrack.Corners.InertTwists.ArithmeticWeight
+import TauTrack.Corners.InertTwists.DepthThreeKernel
+import TauTrack.Corners.InertTwists.NormAction
+import TauTrack.Corners.InertTwists.NormBoundary
+import TauTrack.Corners.InertTwists.NormDepth
+import TauTrack.Corners.InertTwists.NormFactorial
+import TauTrack.Corners.InertTwists.NormFamily
+import TauTrack.Corners.InertTwists.NormKernel
+import TauTrack.Corners.InertTwists.NormLeading
+import TauTrack.Corners.InertTwists.NormOrbit
+import TauTrack.Corners.InertTwists.NormPartial
+import TauTrack.Corners.InertTwists.NormPeriod
+import TauTrack.Corners.InertTwists.NormPolynomial
+import TauTrack.Corners.InertTwists.NormRecurrence
+import TauTrack.Corners.InertTwists.PeriodCriterion
+import TauTrack.Corners.InertTwists.PeriodSplit
 import TauTrack.Corners.InertTwists.TetraVertices
 import TauTrack.Corners.InertTwists.RationalRelax
 import TauTrack.Corners.InertTwists.RelaxedZero
@@ -316,7 +335,7 @@ import TauTrack.Corners.InertTwists.VisibleSupport
 Run under the workshop memory cap with `lake env lean ../scripts/check-derivative-kernels.lean`
 from tau-track after building the imported modules. Walk the .olean constants to include
 private theorems and compiler-generated declarations as well as the public statements.
-Extends check-derivative-lower.lean through corestriction and the first three peaks.
+Extends check-derivative-lower.lean through the deformed norm and strict kernel.
 -/
 
 open Lean
@@ -340,4 +359,4 @@ private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Com
 
 run_cmd do
   checkNamespace `TauTrack.Corners.Embeddings 21 1203
-  checkNamespace `TauTrack.Corners.InertTwists 333 3037
+  checkNamespace `TauTrack.Corners.InertTwists 352 3147

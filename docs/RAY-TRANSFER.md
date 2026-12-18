@@ -223,7 +223,12 @@ $$
 So $p^{2(P_2-1)}\mid X_m$ at all depths $m\le2$.
 At $m=3$ the only possible shortfall profile through size three is
 $(P_0,P_1,P_2,P_3)=(1,2,3,4)$. This is a necessary pattern.
-We have no example of a shortfall realizing it. At any depth a
+In that case every maximizing pair avoids every maximizing
+singleton. Each such pair has [a fixed strict kernel of dimension two](DEFORMED-NORM.md#5-the-first-possible-pair-shortfall)
+over $\mathbb F_p$ and extends to a triple of full period outside
+any finite list. We have no example of a shortfall realizing it.
+
+At any depth a
 strictly smaller third jump also gives the divisor, by
 [ReadySource.pair_divisor](../tau-track/TauTrack/Corners/InertTwists/PairJump.lean).
 

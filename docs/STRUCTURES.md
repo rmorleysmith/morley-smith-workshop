@@ -12325,3 +12325,57 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `ReadySource.pair_jump`, `ReadySource.pair_divisor`.
   **Interactions.** 1.416–1.418, 1.426–1.427.
   See [When the first jump must repeat](RAY-TRANSFER.md#4-when-the-first-jump-must-repeat).
+
+### 1.429 The arithmetic derivative of a conductor (18 Dec 2026)
+
+- **Statement.** The prime weight 1/q defines a Dirichlet derivation
+  over the rationals via the normalized arithmetic derivative D(n)/n.
+  For r auxiliary prime factors with multiplicity it reduces to −r.
+  In the doubled deep system D of the conductor acts on the class
+  as r times conjugation. At r = pʲ this lowers the order exponent
+  by j, stopping at zero.
+- **Lean.** `primeLogWeight_additive`, `arithmeticDerivative_mul`,
+  `auxiliary_log`, `conductor_derivative_conj`, `conductor_derivative_order`.
+  **Interactions.** [Dictionary §14](DICTIONARY.md#14-key-fact-the-derivations-of-the-dirichlet-algebra-30-nov-2026),
+  [Arithmetic weights](DEFORMED-NORM.md#1-what-the-arithmetic-derivative-measures).
+
+### 1.430 A single deformation of the cyclic norms (18 Dec 2026)
+
+- **Statement.** In each norm replace the generator σ by (1−T)σ.
+  Acting on the Heegner point and summing over the transversal gives
+  zero below degree r modulo the working modulus, then the signed
+  derivative point at r. Ordinary differentiation multiplies it by r!.
+  At precision pᴺ the geometric sum recurrence first admits a correction
+  at r+p−1. The correction is a binomial multiple of a partial point
+  at the same conductor and is killed by p.
+- **Lean.** `normPoint_low`, `normPoint_leading`, `normPoint_factorial`,
+  `normPoint_step`, `normPoint_boundary`, `normPoint_boundary_killed`.
+  **Interactions.** 1.429, [the cyclic moment](NEGATIVE-SELMER.md#4-what-differentiation-does-to-a-cycle),
+  [the first correction](DEFORMED-NORM.md#the-first-possible-correction).
+
+### 1.431 Period and localization (18 Dec 2026)
+
+- **Statement.** For odd p each inverse generator translates coefficient
+  r+1 by minus coefficient r. The period is the order of the derivative
+  class. At a maximizing parent of positive exponent, bounds for the
+  opposite strict kernel exponent are equivalent to return tests on
+  all fresh children. With gap g > 0, a full-period child exists exactly
+  when the opposite strict group is a product of two cyclic groups of
+  order pᵍ. The prescribed child and a fresh partner give coordinates.
+- **Lean.** `ring_norm_depth`, `ring_norm_period`, `strict_norm_test`,
+  `strict_period_test`, `full_period_split`, `full_period_iff`,
+  `full_coefficient_iff`. **Interactions.** 1.408–1.409, 1.430.
+  See [Reading the localization kernel](DEFORMED-NORM.md#4-reading-the-localization-kernel).
+
+### 1.432 A cubic criterion and a depth-three obstruction (18 Dec 2026)
+
+- **Statement.** With exact trace depth m, a pair whose cubic coefficient
+  has full period gives quadratic size p²ᵐ. At m = 3, failure of the
+  pair divisor in 1.428 forces disjoint maximizing singleton and pair
+  supports. Every maximizing pair has fixed strict group of dimension
+  two over the residue field and admits full-period triples outside
+  any finite list.
+- **Lean.** `ReadySource.quadratic_of_cubic`, `ReadySource.chain_of_cubic`,
+  `ReadySource.small_of_missing_square`, `ReadySource.depth_three_kernel`.
+  **Interactions.** 1.427–1.428, 1.431.
+  See [The first possible pair shortfall](DEFORMED-NORM.md#5-the-first-possible-pair-shortfall).

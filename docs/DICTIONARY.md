@@ -1000,10 +1000,15 @@ Lean: `tau-track/TauTrack/CauchyDirichlet/LogDerivation.lean` (commit `056996a`)
   logarithmic derivative is a sum over primes.
 - `ℓ = Ω` (prime factors with multiplicity) gives a third derivation (`omegaDerivation`).
 
-Not the same object: Barbeau's arithmetic derivative `n′` (`p′ = 1`) is a derivation of multiplication
-on `ℕ`, not of the Dirichlet algebra. Mathlib, TauCeti and TauTrack had no derivation of the Dirichlet
-algebra before this: no Mathlib file mentions both `Derivation` and `ArithmeticFunction` (listing,
-30 Nov 2026).
+Barbeau's arithmetic derivative $D$ satisfies $D(p)=1$ on primes
+and the product rule on natural numbers. Dividing by $n>0$ gives
+a completely additive weight $D(n)/n=\sum_q v_q(n)/q$. The associated
+Dirichlet derivation sends $f(n)$ to $(D(n)/n)f(n)$.
+[ArithmeticWeight](../tau-track/TauTrack/Corners/InertTwists/ArithmeticWeight.lean)
+proves these statements over the rationals. On Kolyvagin conductors,
+the weight reduces to minus the number of prime factors at the
+working precision. See [One deformed norm](DEFORMED-NORM.md#1-what-the-arithmetic-derivative-measures)
+for the conjugation formula and the role of multiplicity.
 
 Classical: Dirichlet, von Mangoldt (`Λ = μ ⋆ log`), Cashwell–Everett (1959) for the power-series
 picture. The link stated here is the reading through the Bell map: `D_{v_p} = θ` at `p`.

@@ -578,6 +578,31 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.428.
   [The first possible exception](RAY-TRANSFER.md#the-first-possible-exception).
 
+**K71. One parameter recovers every higher derivative.**
+- At a support of size r the deformed norm on the Heegner point
+  vanishes below degree r modulo the working modulus. After the
+  transversal sum, coefficient r is the derivative point times (−1)ʳ.
+  The arithmetic derivative of the conductor acts on the class
+  as r times conjugation in the doubled system.
+- Status on this branch is `[Lean, branch]` 1.429–1.430.
+  [Why one parameter works](DEFORMED-NORM.md#2-why-one-parameter-works).
+
+**K72. A return time reads a global order.**
+- At odd p, on a nonempty support, coefficient r+1 returns after
+  exactly the order of the class. For a maximizing parent of positive
+  exponent with gap g > 0, a full-period child exists precisely when
+  the opposite strict group is a product of two cyclic groups of
+  order pᵍ.
+- Status on this branch is `[Lean, branch]` 1.431.
+  [When one child determines the group](DEFORMED-NORM.md#when-one-child-determines-the-group).
+
+**K73. Depth three separates two kinds of maxima if the pair divisor fails.**
+- In that event no maximizing pair contains a maximizing singleton.
+  Every maximizing pair has a fixed strict plane and admits triples
+  of full period outside any finite list.
+- Status on this branch is `[Lean, branch]` 1.432.
+  [The first possible pair shortfall](DEFORMED-NORM.md#5-the-first-possible-pair-shortfall).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

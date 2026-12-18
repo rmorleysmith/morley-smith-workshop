@@ -145,8 +145,7 @@ multiplies $f$ by $2\pi i/3$, while unit translation multiplies it by
 $\exp(2\pi i/3)$. Three translations return to $f$. Repeated ordinary
 differentiation also changes the magnitude.
 
-There is a literal finite polynomial calculation behind the arithmetic
-derivative. With $N_n(X)=\sum_{j=0}^{n-1}X^j$, put
+The Kolyvagin operator comes from a finite polynomial calculation. With $N_n(X)=\sum_{j=0}^{n-1}X^j$, put
 
 $$
 D_n(z)=(X N_n'(X))|_{X=z}=\sum_{j=0}^{n-1}jz^j.
@@ -160,6 +159,12 @@ Differentiate **before** imposing $X^n=1$. Otherwise the derivative of
 the defining relation would have to vanish too. The polynomial norm
 uses powers starting at zero. Tau Ceti's lifted norm starts at one,
 and the evaluations agree on a full cycle.
+
+[Barbeau's arithmetic derivative](DEFORMED-NORM.md#1-what-the-arithmetic-derivative-measures)
+supplies a different ingredient. Its logarithmic weight on each
+auxiliary prime reduces to $-1$. Using that weight to deform all
+the norms at once gives [a return time](DEFORMED-NORM.md#3-why-the-next-coefficient-translates)
+equal to the order of the derivative class.
 
 At a nontrivial $n$th root of unity $z$, the unweighted sum vanishes
 and $(z-1)D_n(z)=n$. For the selected [η² shear](../tau-track/TauTrack/Corners/InertTwists/EtaShear.lean),

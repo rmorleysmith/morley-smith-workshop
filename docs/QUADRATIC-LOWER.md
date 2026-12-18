@@ -118,6 +118,13 @@ attain the next peak. See [SignedPeak](../tau-track/TauTrack/Corners/InertTwists
 
 ## 3. A test requiring no global maximum
 
+There is a [test on the cubic coefficient](DEFORMED-NORM.md#5-the-first-possible-pair-shortfall)
+of the simultaneous norm for a pair. If one inverse generator moves
+this coefficient after $p^m$ steps modulo $p^{m+1}$, the pair is
+primitive. At a maximizing parent of either parity, the same
+[period test on extensions](DEFORMED-NORM.md#4-reading-the-localization-kernel)
+also detects the exponent of the opposite-sign strict group.
+
 Let $w$ be a pair whose derivative point is indivisible by $p$.
 Then [ReadySource.quadratic_of_primitive_pair](../tau-track/TauTrack/Corners/InertTwists/EveryRise.lean) gives
 $X_m=p^{2m}$. The proof goes through three alternatives. Each

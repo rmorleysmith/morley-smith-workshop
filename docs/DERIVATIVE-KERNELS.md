@@ -48,6 +48,15 @@ At all depths, a failure of the divisor predicted by the pair peak
 forces [exact repetition](RAY-TRANSFER.md#4-when-the-first-jump-must-repeat)
 of the positive singleton jump at the next odd size.
 
+[One deformed norm](DEFORMED-NORM.md) gives a point-level test for
+these gains. On a support of size $r>0$, each inverse generator
+moves coefficient $r+1$ by the same step. Its least return time is
+the order of the global derivative class. At a maximizing support
+with positive exponent below the ceiling, one full-period extension
+determines the entire opposite-sign localization kernel.
+[Depth three](DEFORMED-NORM.md#5-the-first-possible-pair-shortfall)
+illustrates how a missing square would constrain the maximizing pairs.
+
 As before, take 17a1, 73a1, 89b1 or 113a1 of level $N$ and a prime
 $q\equiv3\bmod4$ with $N$ a nonsquare modulo $q$. Write $W=E^{-q}$,
 $B=A/2$ for the signed half-amplitude and $m=v_p(|B|)$ at an odd prime $p$.
@@ -346,12 +355,15 @@ From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.RaySelmer`,
 `TauTrack.Corners.InertTwists.RayReturn`,
 `TauTrack.Corners.InertTwists.TetraQuarter`,
-`TauTrack.Corners.InertTwists.DepthOneRise` and
-`TauTrack.Corners.InertTwists.PairJump` separately under the
+`TauTrack.Corners.InertTwists.DepthOneRise`,
+`TauTrack.Corners.InertTwists.PairJump`,
+`TauTrack.Corners.InertTwists.ArithmeticOrder`,
+`TauTrack.Corners.InertTwists.NormFactorial` and
+`TauTrack.Corners.InertTwists.DepthThreeKernel` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 5,380 declarations including 3,037 theorems
-across 333 application modules
+cap. The audit checked 5,664 declarations including 3,147 theorems
+across 352 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 1,068 public application theorems. Only `propext`,
+covered 1,128 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.
