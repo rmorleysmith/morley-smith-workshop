@@ -380,13 +380,25 @@ import TauTrack.Corners.InertTwists.SingularResidue
 import TauTrack.Corners.InertTwists.TraceShortfall
 import TauTrack.Corners.InertTwists.VisibleSupport
 
+import TauTrack.Corners.InertTwists.BipartiteCore
+import TauTrack.Corners.InertTwists.BipartiteColumns
+import TauTrack.Corners.InertTwists.BipartiteRigidity
+import TauTrack.Corners.InertTwists.BipartiteProfile
+import TauTrack.Corners.InertTwists.BipartiteRoot
+import TauTrack.Corners.InertTwists.BipartiteDescent
+import TauTrack.Corners.InertTwists.BipartiteThree
+import TauTrack.Corners.InertTwists.BipartiteMatching
+import TauTrack.Corners.InertTwists.BipartiteLocal
+import TauTrack.Corners.InertTwists.BipartiteComparison
+import TauTrack.Corners.InertTwists.BipartiteScaling
+
 /-!
 # Axiom audit for the T022 review and the inert twist families
 
 Run under the workshop memory cap with `lake env lean ../scripts/check-derivative-kernels.lean`
 from tau-track after building the imported modules. Walk the .olean constants to include
 private theorems and compiler-generated declarations as well as the public statements.
-Extends check-derivative-lower.lean through the fifth peak and the iteration on odd supports.
+Extends check-derivative-lower.lean through the definite tower and its comparison with the odd peaks.
 -/
 
 open Lean
@@ -410,4 +422,4 @@ private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Com
 
 run_cmd do
   checkNamespace `TauTrack.Corners.Embeddings 21 1203
-  checkNamespace `TauTrack.Corners.InertTwists 403 3515
+  checkNamespace `TauTrack.Corners.InertTwists 414 3743

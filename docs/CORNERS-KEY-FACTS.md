@@ -676,6 +676,14 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.448–1.449.
   [The local test](FIFTH-PEAK.md#5-a-local-test-at-the-first-decrease).
 
+**K83. A common defect controls all definite minima.**
+- Assuming the bipartite local data, two fresh readings remove one
+  full row of paired factors. A normalized system of visible root
+  depth m has a unit somewhere exactly when it has one at size 2m.
+  A single arithmetic layer measures the entire rational primary group.
+- Status on this branch is `[Lean, conditional]` 1.450–1.453.
+  [The first definite unit](DEFINITE-TOWER.md).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

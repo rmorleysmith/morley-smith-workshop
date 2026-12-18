@@ -12591,3 +12591,60 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Lean.** `ReadySource.fifth_obstruction`, `ReadySource.full_singleton_shift`,
   `ReadySource.fifth_weak_triple`, `ReadySource.fifth_of_readings`.
   **Interactions.** 1.441, 1.448, [the local test](FIFTH-PEAK.md#5-a-local-test-at-the-first-decrease).
+
+### 1.450 Two sites remove one row (18 Dec 2026)
+
+- **Statement.** Under the finite local hypotheses, a single even
+  reading of maximal order and one full odd reading suffice to reduce
+  every positive column by one. Repeating from the smaller diagram
+  handles strict decreases. The column inequalities follow from a
+  common strict kernel, complementary image lengths and multiplication
+  by p on successive torsion layers.
+- **Lean.** `LocalEdge.columns`, `LocalEdge.generator_loss`,
+  `System.ofLocal`, `System.step`, `System.extend` in the
+  `InertTwists.Bipartite` namespace.
+- **Interactions.** 1.447–1.449, [local proof](DEFINITE-TOWER.md#2-why-a-single-detector-handles-strict-decreases).
+  The modified Selmer groups here differ from the auxiliary strict kernels.
+
+### 1.451 A single defect at every support (18 Dec 2026)
+
+- **Statement.** Local residual exchange propagates equality of core
+  depths by decreasing the symmetric difference. The depth elsewhere
+  is the core depth plus the paired half-length, clipped at precision.
+  For a visible root of depth m the successive even minima differ by
+  the row lengths. A definite unit anywhere is equivalent to one at
+  exactly 2m sites. Common rescaling preserves these differences while
+  the root remains visible and can destroy every unit.
+- **Lean.** `Residual.closer`, `core_const`, `System.rigidity`,
+  `System.minimum`, `System.successive`, `System.unit_through`,
+  `System.bounded_unit`, `System.scale_profile`, `System.no_unit_scale`.
+- **Interactions.** 1.450, [the finite form of Howard and Kim](DEFINITE-TOWER.md#3-why-the-defect-is-common).
+
+### 1.452 A normalized definite layer and the rational primary group (18 Dec 2026)
+
+- **Statement.** All four base curves have zero rational odd Selmer
+  group. A sign-reversing twist equivalence on quadratic Selmer groups
+  identifies the quadratic base group with the rational twist layer.
+  A normalized definite layer at p then gives primary order p^(2m−2δ).
+  At that prime the old odd peak criterion is equivalent to the unit
+  test together with the auxiliary trace witness. With layers at all
+  odd primes, strong BSD and matching of a supplied datum are each
+  equivalent to unit tests at divisors of the half-amplitude.
+- **Lean.** `oddBase17`, `oddBase73`, `oddBase89`, `oddBase113`,
+  `SelmerTwist.shaLayer`, `Layer.ofQuadratic`, `Layer.primary`,
+  `Layer.count`, `Layer.peaks_iff`, `FamilyData.definite`,
+  `FamilyData.matches_iff_definite`, `definite_of_arithmetic`.
+- **Interactions.** 1.451, [arithmetic inputs and open constructions](DEFINITE-TOWER.md#6-return-to-the-four-families).
+
+### 1.453 The signed lines at three (18 Dec 2026)
+
+- **Statement.** The usual admissibility exclusion of both signs
+  leaves no primes at three. The workshop's auxiliary places admit
+  both signed Frobenius bases at odd prime power depth. At |B| = 3,
+  given the definite 3-layer, a nonzero rational 3-Selmer class
+  suffices for the 3-part. This applies to the two amplitude −6 tests.
+- **Lean.** `no_standard_residue_three`, `auxiliary_signed_basis`,
+  `three_test_73_m31`, `three_test_89_m23`, `pair_iff_nine`,
+  `residual_iff_nine`.
+- **Interactions.** 1.452, [admissibility at three](DEFINITE-TOWER.md#5-what-happens-at-three).
+  The signed basis does not supply level raising or reciprocity.
