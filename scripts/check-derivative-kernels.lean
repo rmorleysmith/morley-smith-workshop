@@ -237,6 +237,24 @@ import TauTrack.Corners.InertTwists.QuadraticCases
 import TauTrack.Corners.InertTwists.QuadraticGap
 import TauTrack.Corners.InertTwists.QuadraticLower
 import TauTrack.Corners.InertTwists.QuadraticWalk
+import TauTrack.Corners.InertTwists.DetectDuality
+import TauTrack.Corners.InertTwists.FreshComparison
+import TauTrack.Corners.InertTwists.FrobeniusLine
+import TauTrack.Corners.InertTwists.GlobalAxis
+import TauTrack.Corners.InertTwists.OrthogonalBalance
+import TauTrack.Corners.InertTwists.PrescribedSites
+import TauTrack.Corners.InertTwists.RelaxSpace
+import TauTrack.Corners.InertTwists.RelaxedDescent
+import TauTrack.Corners.InertTwists.ResidualDuality
+import TauTrack.Corners.InertTwists.ResidualTransfer
+import TauTrack.Corners.InertTwists.ResidueMiss
+import TauTrack.Corners.InertTwists.ResidueSource
+import TauTrack.Corners.InertTwists.SiteAxes
+import TauTrack.Corners.InertTwists.SiteDuality
+import TauTrack.Corners.InertTwists.SitePlane
+import TauTrack.Corners.InertTwists.SupportCount
+import TauTrack.Corners.InertTwists.SupportedSites
+import TauTrack.Corners.InertTwists.TateSymmetry
 import TauTrack.Corners.InertTwists.RationalRelax
 import TauTrack.Corners.InertTwists.RelaxedZero
 import TauTrack.Corners.InertTwists.ResidualChild
@@ -278,4 +296,4 @@ private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Com
 
 run_cmd do
   checkNamespace `TauTrack.Corners.Embeddings 21 1203
-  checkNamespace `TauTrack.Corners.InertTwists 271 2620
+  checkNamespace `TauTrack.Corners.InertTwists 289 2742

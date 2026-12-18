@@ -520,6 +520,24 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.417–1.418.
   [Visibility](QUADRATIC-LOWER.md#3-a-test-requiring-no-global-maximum).
 
+**K64. The residual Tate plane has two null directions.**
+- At an admissible prime of good reduction the self-pairing is 2ab
+  in coordinates with Kummer axis b = 0. If ordinary rational
+  Selmer vanishes, the relaxed image is zero or the entire other
+  axis. The one-site comparison holds at infinitely many primes in
+  each of the four twist families for every odd p.
+- Status on this branch is `[Lean, branch]` 1.419–1.420.
+  [The two axes](RESIDUAL-DUALITY.md#1-the-plane-and-its-two-axes).
+
+**K65. Witnessed auxiliary primes contribute an exact factor.**
+- With trivial ordinary Selmer, removing n individually witnessed
+  local conditions multiplies the count by pⁿ. For a primitive pair
+  at exact depth m, more than pⁿ classes after also relaxing the
+  pair force the quadratic count p²ᵐ. The latter implication has no
+  hypothesis on ordinary Selmer.
+- Status on this branch is `[Lean, branch]` 1.421.
+  [Return to the pair](RESIDUAL-DUALITY.md#4-returning-to-the-derivative-pair).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

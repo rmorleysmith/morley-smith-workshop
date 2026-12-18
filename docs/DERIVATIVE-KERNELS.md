@@ -31,14 +31,21 @@ two peaks decide the entire pair condition.
 If all earlier maximizing supports admit adjacent extensions, the
 peak at any even size at least $2m$ determines the quadratic Ш
 count exactly. A second route needs only a primitive pair and a
-single successful visibility test. Neither proof uses the predicted
-rational count.
+single successful visibility test. Both arguments are independent of
+the predicted rational count.
+
+[The local plane and its global image](RESIDUAL-DUALITY.md) give a
+way to test that pair with auxiliary primes from other sources.
+Every odd prime admits arbitrarily many auxiliary sites, each with
+its own residual witness. A singular reading at either prescribed
+site survives removal of these auxiliaries.
 
 As before, take 17a1, 73a1, 89b1 or 113a1 of level $N$ and a prime
 $q\equiv3\bmod4$ with $N$ a nonsquare modulo $q$. Write $W=E^{-q}$,
 $B=A/2$ for the signed half-amplitude and $m=v_p(|B|)$ at an odd prime $p$.
 Use a complete source over one eligible imaginary quadratic field $K$,
-unramified at $q$, throughout the argument at $p$. The field may vary with $p$.
+unramified at $q$, for the derivative chain at $p$. The field may vary
+with $p$. Auxiliary residual witnesses may also use a different field.
 
 ## 1. The recursion
 
@@ -322,12 +329,15 @@ From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.PairingCharge`,
 `TauTrack.Corners.InertTwists.EtaZetaMoment`,
 `TauTrack.Corners.InertTwists.ThetaWave`,
-`TauTrack.Corners.InertTwists.QuadraticCases` and
-`TauTrack.Corners.InertTwists.PrimitiveHorizon` separately under the
+`TauTrack.Corners.InertTwists.QuadraticCases`,
+`TauTrack.Corners.InertTwists.PrimitiveHorizon`,
+`TauTrack.Corners.InertTwists.GlobalAxis`,
+`TauTrack.Corners.InertTwists.OrthogonalBalance` and
+`TauTrack.Corners.InertTwists.PrescribedSites` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 4,513 declarations including 2,620 theorems
-across 271 application modules
+cap. The audit checked 4,701 declarations including 2,742 theorems
+across 289 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 904 public application theorems. Only `propext`,
+covered 963 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.

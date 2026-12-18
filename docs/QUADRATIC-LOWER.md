@@ -218,16 +218,21 @@ Siegel–metaplectic datum. Uniform trace witnesses, a proof of the
 quadratic test and control of the negative sign remain arithmetic
 tasks. The third row above explains why the sign matters.
 
-**A precise next target, outside the checked argument.** Construct
-the relaxed residual class of §3. A nonzero ordinary rational Selmer
-class already suffices. If that group vanishes, compare its local
-conditions with those relaxed at one admissible prime. With
-self-dual Kummer conditions, the Poitou–Tate comparison would make
-the relaxed group surject onto the local quotient in this case.
-One would still have to prove nontriviality of that quotient and
-implement the comparison for these coefficients. The distinction
-is equality with the orthogonal complement, beyond the inclusion
-provided by reciprocity. See Mazur and Rubin,
+**Update on the relaxed class.** The [local plane](RESIDUAL-DUALITY.md)
+has a nontrivial singular quotient of order $p$. Lean proves the
+one-site comparison at infinitely many primes in each family.
+At a prescribed site we can use the comparison directly or a residue
+test from a different source. More generally add $n$ independently
+witnessed auxiliary sites disjoint from the pair. A single class
+singular at one original site gives the quadratic bound by
+[ReadySource.quadratic_of_repair](../tau-track/TauTrack/Corners/InertTwists/PrescribedSites.lean). A count exceeding
+$p^n$ on the union also works. With the negative test,
+[ReadySource.chain_of_gain](../tau-track/TauTrack/Corners/InertTwists/PrescribedSites.lean) then supplies the chain.
+
+**Open step.** Prove the comparison at a prescribed prime or construct
+the required class with controlled exceptions. The general
+Poitou–Tate comparison identifies the image with its orthogonal
+complement. See Mazur and Rubin,
 [Kolyvagin Systems, Theorem 2.3.4](https://citeseerx.ist.psu.edu/document?doi=a56ece1525910e859075c5286873e4ec4b6a0d4c&repid=rep1&type=pdf#page=23)
 and [Rubin's lectures, Theorem 1.10.2](https://www.math.uci.edu/~krubin/oldcourses/09.234/lectures.pdf#page=17).
 No such duality assertion has been added as an axiom.

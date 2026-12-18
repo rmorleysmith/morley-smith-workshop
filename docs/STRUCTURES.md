@@ -12195,3 +12195,43 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Lean.** `ReadySource.quadratic_gap`, `ReadySource.quadratic_iff_pair`,
   `ReadySource.quadratic_iff_visible`, `ReadySource.quadratic_cases`.
   **Interactions.** 1.414, 1.417. See [Quadratic lower bound](QUADRATIC-LOWER.md).
+
+### 1.419 The two axes of local duality (18 Dec 2026)
+
+- **Statement.** At a good admissible rational prime and odd p,
+  residual cohomology has order p² and p+1 projective directions.
+  The two sign reversals in the Tate pairing give a symmetric form.
+  In linear coordinates the self-pairing is 2ab. The Kummer line is
+  b = 0. If ordinary Selmer vanishes, the global relaxed image is
+  zero or a = 0. One nonzero reading forces equality with the
+  orthogonal complement.
+- **Lean.** `rational_site_plane`, `tate_symmetric`, `SitePlane.axes`,
+  `SitePlane.duality_iff`, `SitePlane.global_axis`.
+  **Interactions.** 1.417. See [Residual duality](RESIDUAL-DUALITY.md).
+
+### 1.420 Comparison at fresh primes (18 Dec 2026)
+
+- **Statement.** In the four twist families every odd p admits
+  infinitely many comparison sites. Any finite number can be chosen
+  outside a finite exclusion list at a common arbitrarily deep
+  admissibility level. The comparison remains mod p. A finite
+  residue test at each excess prime is equivalent to the trace
+  relation when the sources and places can be supplied.
+- **Lean.** `residual_of_singleton`, `TraceWitness.with_duality`,
+  `TraceResult.infinitely_many_comparisons`, `TraceResult.supported_sets`,
+  `TraceResult.residue_test`. **Interactions.** 1.419,
+  [Odd traces](ODD-TRACES.md).
+
+### 1.421 Removing auxiliary local exceptions (18 Dec 2026)
+
+- **Statement.** With zero ordinary rational Selmer and n separately
+  witnessed auxiliary sites, the relaxed count including one further
+  admissible site times its single-site orthogonal count equals
+  p^(n+2). Without any vanishing hypothesis, a class singular at a
+  prescribed site survives removal of auxiliary exceptions in the
+  sense that a nonzero relaxed class remains. For a primitive pair at
+  exact trace depth m this suffices for the quadratic count p^(2m).
+- **Lean.** `SupportedSites.orthogonal_balance`, `SupportedSites.singular`,
+  `ReadySource.shortfall_count`, `ReadySource.quadratic_of_repair`,
+  `ReadySource.chain_of_gain`. **Interactions.** 1.415, 1.417,
+  1.419–1.420. See [Return to the pair](RESIDUAL-DUALITY.md#4-returning-to-the-derivative-pair).
