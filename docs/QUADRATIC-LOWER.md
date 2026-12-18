@@ -47,8 +47,12 @@ p^{2(P_2-1)}\mid X_m\mid p^{2m}.
 $$
 
 If the pair peak reaches $m+1$ this determines the full count.
-Any first failure of adjacent attainment would have to start at
-a support of size at least two.
+**The third step also holds.** [Triple exchange](TRIPLE-EXCHANGE.md)
+gives $A(3)$, so $p^{2(P_3-1)}\mid X_m$ without a primitivity test.
+A first failure of adjacent attainment must start at a support of
+size at least three. Under $P_2=P_1$ it must start at an even size
+at least four. A [full quartic period](DEFORMED-NORM.md#a-full-quartic-period)
+determines both counts even when the first two peaks differ.
 
 * For any $t$, $A(t)$ implies $p^{2(P_t-1)}\mid X_m$.
 * For $n\ge m$, put $e=2(P_{2n}-1)$. Then $X_m\mid p^e$ and

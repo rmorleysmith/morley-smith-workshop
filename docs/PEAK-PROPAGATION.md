@@ -64,6 +64,11 @@ All even jumps are bounded by $P_2-P_1$. When this is zero,
 need further extension arguments.
 Items 1 and 4 in this comparison still use (K).
 
+[The third peak](TRIPLE-EXCHANGE.md) gives adjacent attainment from
+every maximizing pair as well. It proves $P_3=P_2+c^+_2$ and
+$c^+_2=c^+_3$ at exact depth, without (K). The same argument extracts
+two pairs of positive factors even when $P_2>P_1$.
+
 The bottom class is nonzero in $S^-[p]$, so item 3 says precisely
 that this space is a line. Item 2 concerns two **global** peaks.
 Comparing an arbitrary singleton with a single pair would not test it.

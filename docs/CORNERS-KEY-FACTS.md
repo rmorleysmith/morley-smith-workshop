@@ -638,6 +638,29 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.436–1.437.
   [The remaining odd steps](PAIR-EXCHANGE.md#6-the-remaining-odd-steps).
 
+**K78. Every maximizing pair reaches the triple peak.**
+- At every exact depth the new prime may avoid an arbitrary finite
+  set. The positive strict exponent at any maximizing pair is p
+  raised to P₃−P₂. The quadratic layer is divisible by p raised
+  to 2(P₃−1), independently of an initial plateau.
+- Status on this branch is `[Lean, branch]` 1.438–1.440.
+  [From a maximizing pair to a maximizing triple](TRIPLE-EXCHANGE.md).
+
+**K79. The first and third gains occur twice each.**
+- Write d = P₁−1, e = P₂−P₁ and g = P₃−P₂. The first four positive
+  invariant exponents are d, d, g, g. If the third peak reaches
+  m+1, the rational primary order is p raised to 2(m−e). A full
+  quartic period on one triple suffices.
+- Status on this branch is `[Lean, branch]` 1.441–1.442.
+  [Two pairs and the rational count](TRIPLE-EXCHANGE.md#5-two-pairs-and-the-rational-count).
+
+**K80. The first remaining extension test is from four sites to five.**
+- Given the first plateau and endpoint, compare each later odd
+  gain with the next unused positive invariant exponent. Through
+  depth two there are no further comparisons.
+- Status on this branch is `[Lean, branch]` 1.443.
+  [What remains for BSD](TRIPLE-EXCHANGE.md#6-what-remains-for-bsd).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

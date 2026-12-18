@@ -12452,3 +12452,78 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `LocalFamily.strong_iff_odd_peaks`, `LocalFamily.matches_iff_odd_peaks`.
   **Interactions.** 1.436,
   [the remaining odd steps](PAIR-EXCHANGE.md#6-the-remaining-odd-steps).
+
+### 1.438 An even bound from the preceding odd readings (18 Dec 2026)
+
+- **Statement.** Suppose every derivative at the preceding size
+  has local order exponent at most H ≥ 1 on a nonempty even support.
+  Its global order exponent is at most H + P₂ − P₁. If only a
+  bottom detector remains uncontrolled, reciprocity with the divided
+  trace bounds its reading too. This handles the replacement from
+  1.435 without requiring a global bound on the smaller derivatives.
+- **Lean.** `last_detector`, `negative_detected`,
+  `ReadySource.even_site_bound`. **Interactions.** 1.435–1.436,
+  [the trace at a detector](TRIPLE-EXCHANGE.md#2-how-the-trace-controls-an-even-support).
+
+### 1.439 A common parent for two odd records (18 Dec 2026)
+
+- **Statement.** Maximize the parent exponent among all even proper
+  subsets of all records at the chosen odd size. A replacement
+  yields two records with a common parent and independent crossed
+  readings. Both records satisfy the same local bound because the
+  parent was chosen across the whole level. Two cyclic measurements
+  make one of any three classes a combination of the other two
+  modulo the common kernel.
+- **Lean.** `odd_parents`, `two_coordinates`, `third_reading`,
+  `odd_readings`. **Interactions.** [Choosing a common parent](TRIPLE-EXCHANGE.md#3-choosing-a-common-parent),
+  [two coordinates](TRIPLE-EXCHANGE.md#4-why-two-coordinates-suffice).
+
+### 1.440 The global third peak (18 Dec 2026)
+
+- **Statement.** If two prescribed sites have positive strict group
+  killed by pʰ, a jump above h at odd n ≥ 3 forces
+  Pₙ + 1 ≤ Pₙ₋₃ + P₂ + h. At n = 3 this excludes a jump above h.
+  Every maximizing pair therefore extends to the third peak outside
+  any finite exclusion set. The gain is the third positive invariant
+  exponent. The quadratic layer is divisible by p raised to 2(P₃−1).
+- **Lean.** `ReadySource.odd_window`, `ReadySource.third_bound`,
+  `ReadySource.triple_order`, `ReadySource.triple_exchange`,
+  `ReadySource.adjacent_three`, `ReadySource.triple_lower`,
+  `ReadySource.third_factor`. **Interactions.** 1.438–1.439,
+  [what the peaks measure](TRIPLE-EXCHANGE.md#1-what-the-peaks-measure).
+
+### 1.441 Two positive pairs at unequal consecutive peaks (18 Dec 2026)
+
+- **Statement.** The second site only needs to detect the maximizing
+  child. A separate auxiliary site supplies the reverse coordinate.
+  The first four positive invariant exponents are d, d, g, g for
+  d = P₁−1 and g = P₃−P₂. The rational primary order is p raised to
+  2(d+g) times the order of a strict group on four sites. This group
+  has the entire tail of the invariant list and is killed by pᵍ.
+- **Lean.** `triangular_split`, `detected_split`,
+  `ReadySource.first_positive_block`, `ReadySource.second_positive_block`,
+  `ReadySource.triple_count`, `ReadySource.four_positive_factors`.
+  **Interactions.** 1.440,
+  [two pairs and the rational count](TRIPLE-EXCHANGE.md#5-two-pairs-and-the-rational-count).
+
+### 1.442 The quartic coefficient decides both counts at full period (18 Dec 2026)
+
+- **Statement.** A full third peak gives quadratic size p²ᵐ and
+  rational primary size p raised to 2(m−(P₂−P₁)). Failure to return
+  after pᵐ translations of the quartic coefficient on one triple
+  suffices. With the initial plateau it supplies the primewise chain.
+- **Lean.** `ReadySource.counts_of_third`, `ReadySource.counts_of_quartic`,
+  `ReadySource.chain_of_quartic`. **Interactions.** 1.431, 1.441,
+  [a full quartic period](DEFORMED-NORM.md#a-full-quartic-period).
+
+### 1.443 The first remaining odd comparison (18 Dec 2026)
+
+- **Statement.** For an exact source of depth m ≤ 2 the odd peak test
+  is equivalent to P₂ = P₁ and P₃ = m+1. In general, given the
+  plateau and endpoint, the remaining tests compare each odd gain
+  from size five through 2m−1 to the next unused positive invariant
+  exponent. At size five the needed inequality is P₅ ≤ P₄ + c₄.
+- **Lean.** `ReadySource.odd_peaks_after_three`,
+  `ReadySource.shallow_odd_peaks`, `ReadySource.odd_factor_test`.
+  **Interactions.** 1.437, 1.440,
+  [what remains for BSD](TRIPLE-EXCHANGE.md#6-what-remains-for-bsd).

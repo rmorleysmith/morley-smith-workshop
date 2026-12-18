@@ -240,6 +240,16 @@ generators to $p^a\kappa_{s+i}$ and $p^a\kappa_{s+j}$. Conversely,
 a group of this form survives multiplication by $p^{g-1}$, so
 the period test forces a full child even after finite exclusions.
 
+### A full quartic period
+
+For a triple the translating coefficient has degree four. At exact
+depth $m$, failure to return after $p^m$ translations by one inverse
+generator forces $P_3=m+1$. The [two positive pairs](TRIPLE-EXCHANGE.md#5-two-pairs-and-the-rational-count)
+then give quadratic layer size $p^{2m}$ and rational primary order
+$p^{2(m-(P_2-P_1))}$. With $P_2=P_1$ this yields the entire chain
+at that prime. See [QuarticTest](../tau-track/TauTrack/Corners/InertTwists/QuarticTest.lean)
+and [BeyondTriples](../tau-track/TauTrack/Corners/InertTwists/BeyondTriples.lean).
+
 ## 5. The first possible pair shortfall
 
 Return to the [four families with exact trace depth $m$](QUADRATIC-LOWER.md#1-the-sharp-count).

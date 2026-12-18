@@ -56,6 +56,13 @@ initial equality the [test for strong BSD and matching](PAIR-EXCHANGE.md#6-the-r
 only needs extensions at rising odd sizes, together with the
 endpoint and trace inputs.
 
+[Triple exchange](TRIPLE-EXCHANGE.md) proves the next extension for
+all maximizing pairs, even when the first two peaks differ. The
+first four positive invariant exponents are the first and third
+gains, each repeated twice. A full third peak determines both
+primary counts. Under the initial equality the first remaining
+extension check is from four sites to five.
+
 [One deformed norm](DEFORMED-NORM.md) gives a point-level test for
 these gains. On a support of size $r>0$, each inverse generator
 moves coefficient $r+1$ by the same step. Its least return time is
@@ -367,12 +374,14 @@ From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.PairJump`,
 `TauTrack.Corners.InertTwists.ArithmeticOrder`,
 `TauTrack.Corners.InertTwists.NormFactorial`,
-`TauTrack.Corners.InertTwists.DepthThreeKernel` and
-`TauTrack.Corners.InertTwists.OddMatching` separately under the
+`TauTrack.Corners.InertTwists.DepthThreeKernel`,
+`TauTrack.Corners.InertTwists.OddMatching`,
+`TauTrack.Corners.InertTwists.FourFactors` and
+`TauTrack.Corners.InertTwists.OddFactorTest` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 6,082 declarations including 3,296 theorems
-across 374 application modules
+cap. The audit checked 6,492 declarations including 3,372 theorems
+across 390 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 1,168 public application theorems. Only `propext`,
+covered 1,201 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.

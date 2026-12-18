@@ -296,10 +296,9 @@ family hypotheses and $2(A/2)$ in the trace lattice. They allow a
 different eligible field at each odd prime dividing the half-amplitude.
 Matching uses a supplied Siegel–metaplectic datum.
 
-The next open step in this argument is a rise from a prescribed
-maximizing pair to a triple. The parity has changed. The previous
-proof used the divided trace in the negative group and a fixed ray
-class in the positive group. Interchanging the signs would require
-justifying both roles again. The trace lattice, uniform exact
-witnesses, the initial plateau and attainment of the ceiling also
-remain arithmetic inputs.
+**Update.** [From pairs to triples](TRIPLE-EXCHANGE.md) now proves
+the first case of item 3 at every exact depth. The remaining checks
+start at size four. At depth three the only possible extension check
+is now from four sites to five. The [factor test](TRIPLE-EXCHANGE.md#6-what-remains-for-bsd)
+expresses it as $P_5\le P_4+c_4$. The trace lattice, uniform exact
+witnesses, initial equality and endpoint remain arithmetic inputs.
