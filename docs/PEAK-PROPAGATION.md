@@ -69,6 +69,10 @@ every maximizing pair as well. It proves $P_3=P_2+c^+_2$ and
 $c^+_2=c^+_3$ at exact depth, without (K). The same argument extracts
 two pairs of positive factors even when $P_2>P_1$.
 
+[Iteration inside a strict kernel](FIFTH-PEAK.md) bounds the whole
+odd tower by $P_1+j(P_3-P_1)$ at size $2j+1$. Under the first plateau
+this becomes equality as long as $c^+_{2j}=c^+_2$ for $j\ge1$.
+
 The bottom class is nonzero in $S^-[p]$, so item 3 says precisely
 that this space is a line. Item 2 concerns two **global** peaks.
 Comparing an arbitrary singleton with a single pair would not test it.

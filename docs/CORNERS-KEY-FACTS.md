@@ -661,6 +661,21 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.443.
   [What remains for BSD](TRIPLE-EXCHANGE.md#6-what-remains-for-bsd).
 
+**K81. The average gain after size one is bounded.**
+- For j ≥ 1, P₂ⱼ₊₁ ≤ P₁ + j(P₃−P₁). Under the initial plateau
+  this is exact while c₂ⱼ = c₂. In particular, repeating the third
+  factor at the fifth position forces every maximizing four-site
+  support to reach the fifth peak through size six.
+- Status on this branch is `[Lean, branch]` 1.444–1.447.
+  [The odd tower](FIFTH-PEAK.md).
+
+**K82. A strict decrease has a local test.**
+- If P₂ = P₁ but P₅ > P₄+c₄, a triple with a large reading on an
+  old site must have all singleton readings between its retained
+  sites below the first peak. There are at least two retained sites.
+- Status on this branch is `[Lean, branch]` 1.448–1.449.
+  [The local test](FIFTH-PEAK.md#5-a-local-test-at-the-first-decrease).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

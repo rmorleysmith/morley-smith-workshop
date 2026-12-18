@@ -12527,3 +12527,67 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `ReadySource.shallow_odd_peaks`, `ReadySource.odd_factor_test`.
   **Interactions.** 1.437, 1.440,
   [what remains for BSD](TRIPLE-EXCHANGE.md#6-what-remains-for-bsd).
+
+### 1.444 Elimination in every smaller strict kernel (18 Dec 2026)
+
+- **Statement.** At an odd rise take the common parent s of two
+  record children. Let u be the record exponent minus the parent
+  exponent. For t ⊆ s the two crossed classes belong to the
+  positive strict group J_t. On its subgroup killed by p^u every
+  reading at a site of s is killed by the third invariant factor
+  of J_t. The same s and u work for all t.
+- **Lean.** `leading_coordinates`, `strict_third_reading`,
+  `ReadySource.interior_parent`. **Interactions.** 1.439–1.440,
+  [the projections](FIFTH-PEAK.md#2-two-coordinates-inside-a-strict-kernel).
+
+### 1.445 One outside detector suffices (18 Dec 2026)
+
+- **Statement.** Subsets of the parent with at most one extra bottom
+  detector are closed under deletion. The divided trace handles the
+  extra detector when present. Starting at P₁−u the even bound
+  iterates on this collection. At the intermediate odd support v
+  one may use any t ⊆ s ∩ v for the third-factor bound.
+- **Lean.** `ReadySource.near_even_bound`, `ReadySource.interior_step`,
+  `ReadySource.interior_iteration`. **Interactions.** 1.438, 1.444,
+  [keeping the subtraction](FIFTH-PEAK.md#3-keeping-the-same-subtraction).
+
+### 1.446 A bound on average growth (18 Dec 2026)
+
+- **Statement.** P₂ⱼ₊₁ ≤ P₁ + j(P₃−P₁) at every exact depth,
+  even when P₂ > P₁. Under the first plateau the fifth jump lies
+  between the fifth and third positive invariant exponents.
+- **Lean.** `ReadySource.interior_obstruction`,
+  `ReadySource.odd_envelope`, `ReadySource.fifth_bound`.
+  **Interactions.** 1.440, 1.445, [the fifth jump](FIFTH-PEAK.md#1-what-the-fifth-jump-measures).
+
+### 1.447 Exact propagation through equal factors (18 Dec 2026)
+
+- **Statement.** For j ≥ 1 with P₂ = P₁ and c₂ⱼ = c₂ we have
+  P₂ⱼ₊₁ = P₁ + j c₂. Every earlier maximizer extends. The
+  quadratic divisor exponent is 2(P₁−1+j c₂). At the ceiling both
+  primary counts are p^(2m) and the primewise chain follows.
+- **Lean.** `ReadySource.run_factor`, `ReadySource.fifth_exchange`,
+  `ReadySource.run_peak`, `ReadySource.run_adjacent`,
+  `ReadySource.run_lower`, `ReadySource.run_complete`,
+  `ReadySource.counts_of_sextic`. **Interactions.** 1.442, 1.446,
+  [the sextic coefficient](DEFORMED-NORM.md#a-full-sextic-period).
+
+### 1.448 Testing the strict decreases (18 Dec 2026)
+
+- **Statement.** Under the first plateau, an odd jump above the
+  predicted factor forces a strict decrease c₂ᵢ₊₂ < c₂ᵢ for
+  some i ≥ 1. A parent of an odd maximizer has a 2i-site subset
+  v on which every t ⊆ v leaves c₂(J_t) > c₂ᵢ₊₂. Excluding this
+  alternative and supplying the endpoint suffices for the odd test.
+- **Lean.** `ReadySource.tail_drop`, `ReadySource.odd_peaks_of_drops`.
+  **Interactions.** 1.443, 1.445, [strict decreases](FIFTH-PEAK.md#4-where-the-sharp-induction-needs-help).
+
+### 1.449 A triple with weak singleton readings (18 Dec 2026)
+
+- **Statement.** Under the plateau a fifth jump above c₄ forces
+  a near triple with an old-site reading above P₃−u+c₄. No retained
+  site reads any retained singleton at full first-peak order. The
+  remaining issue is whether this combination can occur.
+- **Lean.** `ReadySource.fifth_obstruction`, `ReadySource.full_singleton_shift`,
+  `ReadySource.fifth_weak_triple`, `ReadySource.fifth_of_readings`.
+  **Interactions.** 1.441, 1.448, [the local test](FIFTH-PEAK.md#5-a-local-test-at-the-first-decrease).

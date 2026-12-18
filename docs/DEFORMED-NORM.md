@@ -250,6 +250,14 @@ $p^{2(m-(P_2-P_1))}$. With $P_2=P_1$ this yields the entire chain
 at that prime. See [QuarticTest](../tau-track/TauTrack/Corners/InertTwists/QuarticTest.lean)
 and [BeyondTriples](../tau-track/TauTrack/Corners/InertTwists/BeyondTriples.lean).
 
+### A full sextic period
+
+For a quintuple the corresponding coefficient has degree six.
+Assume $P_2=P_1$ and $c_4=c_2$ for the positive Selmer exponents.
+Then a full period under one inverse generator gives both counts
+and the primewise chain. See [the fifth peak](FIFTH-PEAK.md#6-return-to-the-arithmetic)
+and [SexticTest](../tau-track/TauTrack/Corners/InertTwists/SexticTest.lean).
+
 ## 5. The first possible pair shortfall
 
 Return to the [four families with exact trace depth $m$](QUADRATIC-LOWER.md#1-the-sharp-count).

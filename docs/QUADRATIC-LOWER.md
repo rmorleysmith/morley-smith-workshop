@@ -53,6 +53,10 @@ A first failure of adjacent attainment must start at a support of
 size at least three. Under $P_2=P_1$ it must start at an even size
 at least four. A [full quartic period](DEFORMED-NORM.md#a-full-quartic-period)
 determines both counts even when the first two peaks differ.
+[Iteration on a common parent](FIFTH-PEAK.md#6-return-to-the-arithmetic)
+gives $A(2j+1)$ under the initial plateau whenever $c_{2j}=c_2$
+for $j\ge1$. Each repeated pair then contributes $2c_2$ to the
+exponent of the lower divisor.
 
 * For any $t$, $A(t)$ implies $p^{2(P_t-1)}\mid X_m$.
 * For $n\ge m$, put $e=2(P_{2n}-1)$. Then $X_m\mid p^e$ and

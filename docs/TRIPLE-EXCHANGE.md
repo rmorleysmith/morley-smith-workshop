@@ -265,11 +265,16 @@ P_{2j+1}\le P_{2j}+c_{2j} \qquad (2\le j<m).
 $$
 
 The opposite inequality is [already proved](../tau-track/TauTrack/Corners/InertTwists/LocalPeak.lean).
-The first open comparison is $P_5\le P_4+c_4$. Under the initial
+The first comparison to make is $P_5\le P_4+c_4$. Under the initial
 equality $P_4=P_3$, so the four sites in §5 are maximizing. Their
 best child has exponent $P_4+c_4$. A proof that this one choice
 reaches $P_5$ would settle the step for every maximizing four-site
 support.
+
+[The fifth peak](FIFTH-PEAK.md) settles this when $c_4=c_2$.
+In general the two-coordinate argument iterates through all heights
+with an upper bound on average growth. Section 5 of that note isolates
+a necessary obstruction in the case $c_4<c_2$.
 
 [OddMatching](../tau-track/TauTrack/Corners/InertTwists/OddMatching.lean) links the test at the predicted
 half-amplitude valuations to strong BSD and matching for a supplied

@@ -302,3 +302,6 @@ start at size four. At depth three the only possible extension check
 is now from four sites to five. The [factor test](TRIPLE-EXCHANGE.md#6-what-remains-for-bsd)
 expresses it as $P_5\le P_4+c_4$. The trace lattice, uniform exact
 witnesses, initial equality and endpoint remain arithmetic inputs.
+
+[The odd tower](FIFTH-PEAK.md) now proves the fifth comparison when
+$c_4=c_2$ and identifies a sufficient test at strict decreases.

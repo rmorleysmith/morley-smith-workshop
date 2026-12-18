@@ -61,7 +61,13 @@ all maximizing pairs, even when the first two peaks differ. The
 first four positive invariant exponents are the first and third
 gains, each repeated twice. A full third peak determines both
 primary counts. Under the initial equality the first remaining
-extension check is from four sites to five.
+extension check is from four sites to five when the fifth factor drops.
+
+[The fifth peak and the odd tower](FIFTH-PEAK.md) give the uniform
+bound $P_{2j+1}\le P_1+j(P_3-P_1)$. Under the first plateau, every
+maximizer extends throughout the first run of equal factors starting
+at $c_2$. At a decrease the proof identifies a test inside a smaller
+strict kernel.
 
 [One deformed norm](DEFORMED-NORM.md) gives a point-level test for
 these gains. On a support of size $r>0$, each inverse generator
@@ -376,12 +382,13 @@ From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.NormFactorial`,
 `TauTrack.Corners.InertTwists.DepthThreeKernel`,
 `TauTrack.Corners.InertTwists.OddMatching`,
-`TauTrack.Corners.InertTwists.FourFactors` and
-`TauTrack.Corners.InertTwists.OddFactorTest` separately under the
+`TauTrack.Corners.InertTwists.FourFactors`,
+`TauTrack.Corners.InertTwists.OddFactorTest` and
+`TauTrack.Corners.InertTwists.SexticTest` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 6,492 declarations including 3,372 theorems
-across 390 application modules
+cap. The audit checked 6,994 declarations including 3,515 theorems
+across 403 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 1,201 public application theorems. Only `propext`,
+covered 1,227 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.
