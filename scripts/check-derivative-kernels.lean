@@ -255,6 +255,33 @@ import TauTrack.Corners.InertTwists.SitePlane
 import TauTrack.Corners.InertTwists.SupportCount
 import TauTrack.Corners.InertTwists.SupportedSites
 import TauTrack.Corners.InertTwists.TateSymmetry
+import TauTrack.Corners.InertTwists.RayChart
+import TauTrack.Corners.InertTwists.RayChoice
+import TauTrack.Corners.InertTwists.RayConductor
+import TauTrack.Corners.InertTwists.RayDepth
+import TauTrack.Corners.InertTwists.RayDetect
+import TauTrack.Corners.InertTwists.RayDivisor
+import TauTrack.Corners.InertTwists.RayField
+import TauTrack.Corners.InertTwists.RayGood
+import TauTrack.Corners.InertTwists.RayInertia
+import TauTrack.Corners.InertTwists.RayJoint
+import TauTrack.Corners.InertTwists.RayKummer
+import TauTrack.Corners.InertTwists.RayLocal
+import TauTrack.Corners.InertTwists.RayOrigin
+import TauTrack.Corners.InertTwists.RayPair
+import TauTrack.Corners.InertTwists.RayRealize
+import TauTrack.Corners.InertTwists.RayReturn
+import TauTrack.Corners.InertTwists.RaySeed
+import TauTrack.Corners.InertTwists.RaySelmer
+import TauTrack.Corners.InertTwists.RaySource
+import TauTrack.Corners.InertTwists.RaySplit
+import TauTrack.Corners.InertTwists.RaySupport
+import TauTrack.Corners.InertTwists.RayTransport
+import TauTrack.Corners.InertTwists.RayValue
+import TauTrack.Corners.InertTwists.TetraDirections
+import TauTrack.Corners.InertTwists.TetraQuarter
+import TauTrack.Corners.InertTwists.TetraTransfer
+import TauTrack.Corners.InertTwists.TetraVertices
 import TauTrack.Corners.InertTwists.RationalRelax
 import TauTrack.Corners.InertTwists.RelaxedZero
 import TauTrack.Corners.InertTwists.ResidualChild
@@ -272,7 +299,7 @@ import TauTrack.Corners.InertTwists.VisibleSupport
 Run under the workshop memory cap with `lake env lean ../scripts/check-derivative-kernels.lean`
 from tau-track after building the imported modules. Walk the .olean constants to include
 private theorems and compiler-generated declarations as well as the public statements.
-Extends check-derivative-lower.lean through the finite walk formula and the pairing charge.
+Extends check-derivative-lower.lean through the ray construction and tetrahedral comparison.
 -/
 
 open Lean
@@ -296,4 +323,4 @@ private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Com
 
 run_cmd do
   checkNamespace `TauTrack.Corners.Embeddings 21 1203
-  checkNamespace `TauTrack.Corners.InertTwists 289 2742
+  checkNamespace `TauTrack.Corners.InertTwists 316 2937

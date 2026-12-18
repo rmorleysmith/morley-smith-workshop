@@ -12235,3 +12235,43 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `ReadySource.shortfall_count`, `ReadySource.quadratic_of_repair`,
   `ReadySource.chain_of_gain`. **Interactions.** 1.415, 1.417,
   1.419–1.420. See [Return to the pair](RESIDUAL-DUALITY.md#4-returning-to-the-derivative-pair).
+
+### 1.422 Two opposite shifts and a principal ray (18 Dec 2026)
+
+- **Statement.** For a complete source and a nonzero bottom class at
+  odd p, fix an admissible prime v. The preimage of its two residual
+  Frobenius actions defines F and a lift w with F_w ≃ ℚ_v. For any
+  modulus avoiding w, choose two fresh degree-one primes r, s above
+  distinct individually witnessed rational sites. Their ray classes
+  multiply to [w]². The two shifts in the torsion kernel cancel
+  after passage to the ray group.
+- **Lean.** `opposite_readings`, `exists_ray_chart`, `ray_pair`,
+  `ray_generator`, `ReadySource.prescribed_ray`. **Interactions.**
+  1.420–1.421. See [Why two primes work](RAY-PAIR.md#1-why-two-primes-work).
+
+### 1.423 Exact point conditions over the auxiliary field (18 Dec 2026)
+
+- **Statement.** Pairing against a fixed vector identifies the
+  negative line with μₚ. The image of the Kummer class of the
+  generator of 2w − r − s is ramified at exactly w, r, s and fails
+  the local point condition precisely there. Vanishing can be
+  imposed at all other lifts of v and over any additional finite
+  avoidance set. The return to ℚ by corestriction remains open.
+- **Lean.** `RayChart.split`, `RaySplit.local_maps`,
+  `RaySplit.unramified`, `ReadySource.ray_seed`,
+  `ReadySource.ray_selmer`, `ReadySource.quadratic_of_ray`.
+  **Interactions.** 1.419, 1.421–1.422.
+  See [From rays to points](RAY-PAIR.md#2-from-the-ray-relation-to-a-class-on-the-curve).
+
+### 1.424 One edge of the local tetrahedron (18 Dec 2026)
+
+- **Statement.** At p = 3 the Kummer line and the quadratic reading
+  distinguish four vertices. The nonidentity rotation stabilizing
+  the null edge lifts to J with J² = −I and Q(Jx) = −Q(x).
+  For three exceptional rational primes the readings are all equal
+  or all distinct. Equal nonzero auxiliary readings or a unique zero
+  among the two auxiliaries force a singular target.
+- **Lean.** `tetraPoint_action`, `tetraEdge`,
+  `SitePlane.unique_tetrahedron`, `TateVertices.quarter_comparison`,
+  `tetraReading_triple`, `SupportedRay.tetra`. **Interactions.**
+  1.419–1.421, 1.423. See [Four directions](RAY-PAIR.md#4-four-directions-at-three).

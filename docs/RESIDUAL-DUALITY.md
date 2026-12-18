@@ -180,22 +180,22 @@ At the predicted depth the count criterion and the
 with the required readings, the negative test and the trace lattice
 relation are still arithmetic inputs.
 
-**Next construction to test.** Fix one original prime $v$ before
-choosing an auxiliary prime $r$. Seek a class singular at $v$ with
-exceptions confined to $\{v,r\}$. One candidate is to work over a
-field stabilizing an injection $\mu_p\hookrightarrow W[p]$, try to
-represent a prime over $v$ by a prime over $r$ in the same ray class,
-and transfer the resulting Kummer class. This would require compatible
-prime selection, a surviving singular component after transfer, and
-checks at $p$ and the bad primes. None of those steps is assumed
-in the results above.
+**The prescribed prime now has a lift.** The
+[two-prime construction](RAY-PAIR.md) produces an elliptic class over
+an auxiliary field $F$. It fails the local point condition precisely
+at one lift $w$ of the target and two primes over separately witnessed
+rational sites. All other lifts of the target have zero localization
+and $F_w\simeq\mathbb Q_v$. The remaining task is to transport the
+class and those local conditions back to $\mathbb Q$.
 
 ## 5. Geometric look-back
 
-At $p=3$ the four directions have the same cardinality as the vertices
-of the level-three [Platonic map](../tau-track/TauTrack/Corners/Integers/Platonic.lean).
-The pairing singles out two of them. A tetrahedral action preserving
-that distinguished pair cannot be transitive on all four. The
+At $p=3$ the four directions have an intrinsic
+[tetrahedral labelling](RAY-PAIR.md#4-four-directions-at-three).
+The rotation exchanging the two null directions lifts to a linear
+map $J$ with $J^2=-I$. This gives a four-step orbit on nonzero
+vectors and a three-place test via reciprocity.
+The
 [geodesic splitting](../tau-track/TauTrack/SiegelNoether/NoetherBlockSplitting.lean)
 concerns a real symmetric space. Here a line has $p$ points, and
 gluing means restoring local point conditions by taking kernels.

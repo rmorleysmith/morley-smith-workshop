@@ -538,6 +538,23 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.421.
   [Return to the pair](RESIDUAL-DUALITY.md#4-returning-to-the-derivative-pair).
 
+**K66. Two auxiliary primes cancel in the ray class group.**
+- With the source and nondivisibility hypotheses of the
+  [ray construction](RAY-PAIR.md), every prescribed admissible prime
+  has a degree-one lift w. Two fresh primes r, s above individually
+  witnessed rational sites satisfy [r][s] = [w]² in the chosen ray
+  group. The divisor 2w − r − s gives a relaxed elliptic class over
+  the auxiliary field with exactly those three local exceptions.
+  Transfer to the rational group remains open here.
+- Status on this branch is `[Lean, branch]` 1.422–1.423.
+
+**K67. The two null directions form a tetrahedral edge at three.**
+- The rotation swapping those endpoints lifts to J with J² = −I.
+  For a rational class with three possible exceptions the quadratic
+  readings are all equal or all distinct. This gives a
+  [sufficient test at two auxiliary places](RAY-PAIR.md#4-four-directions-at-three).
+- Status on this branch is `[Lean, branch]` 1.424.
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

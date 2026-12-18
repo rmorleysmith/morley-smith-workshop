@@ -40,6 +40,14 @@ Every odd prime admits arbitrarily many auxiliary sites, each with
 its own residual witness. A singular reading at either prescribed
 site survives removal of these auxiliaries.
 
+[The ray construction](RAY-PAIR.md) starts at the prescribed prime.
+It constructs the class over an auxiliary field with exactly three
+local exceptions. Its two auxiliary primes lie over individually
+witnessed rational sites. The remaining transfer problem is to
+retain the prescribed singular reading over $\mathbb Q$. At three,
+the [tetrahedron](RAY-PAIR.md#4-four-directions-at-three) gives a
+second test using only the two auxiliary readings of a rational class.
+
 As before, take 17a1, 73a1, 89b1 or 113a1 of level $N$ and a prime
 $q\equiv3\bmod4$ with $N$ a nonsquare modulo $q$. Write $W=E^{-q}$,
 $B=A/2$ for the signed half-amplitude and $m=v_p(|B|)$ at an odd prime $p$.
@@ -332,12 +340,15 @@ From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.QuadraticCases`,
 `TauTrack.Corners.InertTwists.PrimitiveHorizon`,
 `TauTrack.Corners.InertTwists.GlobalAxis`,
-`TauTrack.Corners.InertTwists.OrthogonalBalance` and
-`TauTrack.Corners.InertTwists.PrescribedSites` separately under the
+`TauTrack.Corners.InertTwists.OrthogonalBalance`,
+`TauTrack.Corners.InertTwists.PrescribedSites`,
+`TauTrack.Corners.InertTwists.RaySelmer`,
+`TauTrack.Corners.InertTwists.RayReturn` and
+`TauTrack.Corners.InertTwists.TetraQuarter` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 4,701 declarations including 2,742 theorems
-across 289 application modules
+cap. The audit checked 5,065 declarations including 2,937 theorems
+across 316 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 963 public application theorems. Only `propext`,
+covered 1,021 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.
