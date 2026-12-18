@@ -12044,3 +12044,39 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `exceptional_support`, `ReadySource.exact_of_visible`.
   **Classical links.** Kummer descent and the finite–singular relation.
   **Interactions.** 1.401, 1.404.
+
+### 1.406 Strict Selmer exponents and extension gains (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Strict gain](NEGATIVE-SELMER.md#2-repetition-at-every-maximizing-support).
+- **Statement.** At a nonzero maximizing support of either sign,
+  an annihilator p^d of the opposite strict Selmer group is equivalent
+  to a bound d on all one-prime gains, even outside a finite list.
+- **Lean.** `strict_rise`, `child_strict`, `strict_gain`.
+  **Classical links.** Local Tate duality and Kolyvagin derivatives.
+  **Interactions.** 1.399–1.401, 1.404.
+
+### 1.407 The negative layer and the pair test (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Negative Selmer](NEGATIVE-SELMER.md#1-the-decision-on-one-pair).
+- **Statement.** Under the family and exact trace hypotheses at
+  valuation one the negative subgroup killed by p over K has size p
+  or p³. A primitive pair with one prime detecting the bottom decides
+  the rational primary size by the two singleton orders. At any depth
+  the negative size bound fails exactly when a detecting pair rises
+  above both parents.
+- **Lean.** `large_iff_pair`, `negative_cube`, `ReadySource.negative_cases`,
+  `ReadySource.visible_pair`.
+  **Classical links.** Kummer descent and Selmer bounds over K.
+  **Interactions.** 1.404–1.406.
+
+### 1.408 Euler derivative and the shear phase (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Cyclic moments](NEGATIVE-SELMER.md#4-what-differentiation-does-to-a-cycle).
+- **Statement.** Evaluating the Euler derivative of the geometric
+  sum gives the group ring derivative. For the η² shear the nontrivial
+  opposite moments sum to −12. At auxiliary level 3^N with N ≥ 2,
+  good reduction and two rational points force phase ±1.
+- **Lean.** `normMoment_generator`, `shear_returns`,
+  `shear_moment_reversal`, `even_trace_at`, `auxiliary_shear_three`.
+  **Classical links.** Cyclic norms and the eta character.
+  **Interactions.** 1.406–1.407, with no Selmer sign identification.

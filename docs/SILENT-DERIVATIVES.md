@@ -5,6 +5,10 @@ left an even derivative with no surviving odd ancestor. Two questions
 separate here. What do the singletons measure over $\mathbb Q$? Where
 could such an even derivative occur over $K$?
 
+The [negative layer and the pair test](NEGATIVE-SELMER.md) now
+give an exact test for the bound and a two-prime decision at trace
+valuation one. The new test uses a prime detecting the bottom class.
+
 ## 1. The rational exponent
 
 Use the four families and hypotheses of the [proof guide](DERIVATIVE-KERNELS.md).

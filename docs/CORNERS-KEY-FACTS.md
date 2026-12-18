@@ -460,6 +460,20 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.405.
   [Local test](SILENT-DERIVATIVES.md#4-a-finite-local-test-at-valuation-one).
 
+**K56. The next gain measures a strict Selmer exponent.**
+- At any nonzero maximizing support, the largest one-prime gain equals
+  the order exponent of the opposite strict Selmer group. The same
+  gain occurs outside every finite list.
+- Status on this branch is `[Lean, branch]` 1.406.
+  [Strict gain](NEGATIVE-SELMER.md#2-repetition-at-every-maximizing-support).
+
+**K57. The negative layer has size p or p³ at trace valuation one.**
+- Under the local and source hypotheses, given a primitive pair with
+  one prime detecting the bottom, the two singleton orders decide
+  which case occurs and give the rational primary count.
+- Status on this branch is `[Lean, branch]` 1.407.
+  [The pair decision](NEGATIVE-SELMER.md#1-the-decision-on-one-pair).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |
