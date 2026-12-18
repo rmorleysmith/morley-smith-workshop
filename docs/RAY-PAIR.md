@@ -117,36 +117,21 @@ group is the local Kummer image. [ray_relaxed](../tau-track/TauTrack/Corners/Ine
 the archimedean places, where the image is killed by both $2$ and $p$.
 This proves the asserted relaxed Selmer statement.
 
-## 3. Which part still has to descend
+## 3. Returning to the rational curve
 
-The next target is $x=\operatorname{Cor}_{F/\mathbb Q}y$. At a rational
-place $\ell$ the proposed proof needs the local sum over $t\mid\ell$ of
-the corestrictions of $y_t$, with the curve and the embeddings identified.
-Over $v$ the other local classes vanish, and the chosen
-completion has degree one. Elsewhere one needs compatibility with
-the local point condition. A global multiplication by $[F:\mathbb Q]$
-would lose the single-place information.
+[Corestriction](RAY-TRANSFER.md) now takes the class back to
+$\mathbb Q$. The local point condition holds away from $v,R,S$.
+At $v$ just one embedding contributes to the obstruction. Its
+coefficient is one since $F_w\simeq\mathbb Q_v$. The other lifts
+could even have nonzero Kummer classes.
 
-Two existing Tau Ceti constructions suggest how to organize that check.
-`explicitCor1_mackey` expresses restriction of a corestriction as a
-sum over double cosets. The finite Galois theorem
-`doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure` identifies a
-corresponding double coset space with primes above a fixed prime.
-To combine them, pass to a common finite quotient for the action and
-the cocycle and compare the chosen localization embeddings. Check the
-decomposition group at the target and over the imposed modulus. At
-other good places away from $p$, restriction to inertia should suffice
-by [the local point criterion](../tau-track/TauTrack/Corners/InertTwists/RayGood.lean).
-This last observation may save a separate calculation of local norms.
-
-**The transfer step is open here.** [ReadySource.quadratic_of_ray](../tau-track/TauTrack/Corners/InertTwists/RayReturn.lean)
-takes a rational class satisfying the point condition away from
-$\{v,R,S\}$ and singular at $v$. The already witnessed auxiliaries
-can then be removed. Under exact trace depth $m$ and primitivity of a
-two-prime derivative containing the prescribed site, this gives
-$\#\mathrm{Ш}(W/K)[p^{m+1}]=p^{2m}$. The trace lattice, primitive
-derivative and remaining [primewise hypotheses](QUADRATIC-LOWER.md)
-are separate issues.
+[SupportedRay.descend](../tau-track/TauTrack/Corners/InertTwists/RayTransfer.lean) proves singularity at $v$.
+[SupportedRay.prescribed](../tau-track/TauTrack/Corners/InertTwists/RayTransfer.lean) then uses the witnesses at
+$R,S$ to obtain a nonzero rational class soluble away from $v$.
+If ordinary Selmer is nonzero it already supplies such a class.
+This proves [ReadySource.every_site](../tau-track/TauTrack/Corners/InertTwists/EverySite.lean). At exact depth
+$m$ any primitive pair now gives the
+[quadratic count](QUADRATIC-LOWER.md).
 
 ## 4. Four directions at three
 

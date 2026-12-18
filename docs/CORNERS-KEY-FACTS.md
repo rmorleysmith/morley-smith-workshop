@@ -545,7 +545,7 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   witnessed rational sites satisfy [r][s] = [w]² in the chosen ray
   group. The divisor 2w − r − s gives a relaxed elliptic class over
   the auxiliary field with exactly those three local exceptions.
-  Transfer to the rational group remains open here.
+  For the transfer to the rational group see K68.
 - Status on this branch is `[Lean, branch]` 1.422–1.423.
 
 **K67. The two null directions form a tetrahedral edge at three.**
@@ -554,6 +554,29 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   readings are all equal or all distinct. This gives a
   [sufficient test at two auxiliary places](RAY-PAIR.md#4-four-directions-at-three).
 - Status on this branch is `[Lean, branch]` 1.424.
+
+**K68. One lift survives corestriction.**
+- A compatible local degree-one lift preserves and reflects the
+  point condition if all other lifts satisfy it. Applied to K66
+  this gives a nonzero rational relaxed class at every admissible
+  prime of the source. K63 now needs only the primitive pair.
+- Status on this branch is `[Lean, branch]` 1.425–1.426.
+  [One fixed term](RAY-TRANSFER.md#1-one-fixed-term).
+
+**K69. A rise anywhere repeats at size two.**
+- At exact depth a rise above exponent one implies p² divides
+  the quadratic Ш count. It repeats through every maximizing
+  singleton outside any finite list. At depth one this converts
+  any primitive derivative into a primitive pair.
+- Status on this branch is `[Lean, branch]` 1.427.
+  [From any rise to a pair](RAY-TRANSFER.md#3-from-any-rise-to-a-pair).
+
+**K70. A missing pair divisor forces equal odd jumps.**
+- Write Pⱼ for the peak through size j. Failure of the quadratic
+  divisor p raised to 2(P₂−1) requires 1 < P₁ < P₂ and
+  P₃−P₂ = P₁−1. This needs trace depth at least three.
+- Status on this branch is `[Lean, branch]` 1.428.
+  [The first possible exception](RAY-TRANSFER.md#the-first-possible-exception).
 
 ## The chain from the configurations to BSD, link by link
 

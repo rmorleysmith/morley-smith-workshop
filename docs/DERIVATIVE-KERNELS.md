@@ -30,23 +30,23 @@ two peaks decide the entire pair condition.
 [The quadratic lower bound](QUADRATIC-LOWER.md) gives a converse.
 If all earlier maximizing supports admit adjacent extensions, the
 peak at any even size at least $2m$ determines the quadratic Ш
-count exactly. A second route needs only a primitive pair and a
-single successful visibility test. Both arguments are independent of
-the predicted rational count.
+count exactly. A second route needs only a primitive pair
+at exact trace depth. Both arguments are independent of the
+predicted rational count.
 
-[The local plane and its global image](RESIDUAL-DUALITY.md) give a
-way to test that pair with auxiliary primes from other sources.
-Every odd prime admits arbitrarily many auxiliary sites, each with
-its own residual witness. A singular reading at either prescribed
-site survives removal of these auxiliaries.
-
-[The ray construction](RAY-PAIR.md) starts at the prescribed prime.
-It constructs the class over an auxiliary field with exactly three
-local exceptions. Its two auxiliary primes lie over individually
-witnessed rational sites. The remaining transfer problem is to
-retain the prescribed singular reading over $\mathbb Q$. At three,
-the [tetrahedron](RAY-PAIR.md#4-four-directions-at-three) gives a
+[The ray construction](RAY-PAIR.md) starts at any prescribed
+admissible prime. The [transfer argument](RAY-TRANSFER.md) proves
+that the obstruction survives over $\mathbb Q$. Removing the two
+auxiliary exceptions then gives a nonzero relaxed witness. When
+ordinary Selmer vanishes, the image fills the second null line
+of the [local plane](RESIDUAL-DUALITY.md). At three, the
+[tetrahedron](RAY-PAIR.md#4-four-directions-at-three) gives a
 second test using only the two auxiliary readings of a rational class.
+
+At depth one, any primitive derivative now suffices over $K$.
+At all depths, a failure of the divisor predicted by the pair peak
+forces [exact repetition](RAY-TRANSFER.md#4-when-the-first-jump-must-repeat)
+of the positive singleton jump at the next odd size.
 
 As before, take 17a1, 73a1, 89b1 or 113a1 of level $N$ and a prime
 $q\equiv3\bmod4$ with $N$ a nonsquare modulo $q$. Write $W=E^{-q}$,
@@ -151,7 +151,8 @@ are each equivalent to the derivative chain under the local family
 hypotheses. Proving one of them uniformly remains open.
 The [primitive point criterion](QUADRATIC-LOWER.md#1-the-sharp-count)
 reduces the quadratic size test at exact trace depth to adjacent
-attainment before any given primitive point. For passage to the
+attainment before any given primitive point. A primitive pair
+supplies this attainment automatically. For passage to the
 rational group the negative residual line still matters.
 
 One can also exhibit the finite chain
@@ -343,12 +344,14 @@ From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.OrthogonalBalance`,
 `TauTrack.Corners.InertTwists.PrescribedSites`,
 `TauTrack.Corners.InertTwists.RaySelmer`,
-`TauTrack.Corners.InertTwists.RayReturn` and
-`TauTrack.Corners.InertTwists.TetraQuarter` separately under the
+`TauTrack.Corners.InertTwists.RayReturn`,
+`TauTrack.Corners.InertTwists.TetraQuarter`,
+`TauTrack.Corners.InertTwists.DepthOneRise` and
+`TauTrack.Corners.InertTwists.PairJump` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 5,065 declarations including 2,937 theorems
-across 316 application modules
+cap. The audit checked 5,380 declarations including 3,037 theorems
+across 333 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 1,021 public application theorems. Only `propext`,
+covered 1,068 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.

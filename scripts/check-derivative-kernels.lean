@@ -281,6 +281,23 @@ import TauTrack.Corners.InertTwists.RayValue
 import TauTrack.Corners.InertTwists.TetraDirections
 import TauTrack.Corners.InertTwists.TetraQuarter
 import TauTrack.Corners.InertTwists.TetraTransfer
+import TauTrack.Corners.InertTwists.DepthOneRise
+import TauTrack.Corners.InertTwists.EarlyJump
+import TauTrack.Corners.InertTwists.EarlyRepeat
+import TauTrack.Corners.InertTwists.EarlyShadow
+import TauTrack.Corners.InertTwists.EveryRise
+import TauTrack.Corners.InertTwists.EverySite
+import TauTrack.Corners.InertTwists.PairJump
+import TauTrack.Corners.InertTwists.RayTransfer
+import TauTrack.Corners.InertTwists.TransferClass
+import TauTrack.Corners.InertTwists.TransferGlobal
+import TauTrack.Corners.InertTwists.TransferLift
+import TauTrack.Corners.InertTwists.TransferLocal
+import TauTrack.Corners.InertTwists.TransferOrbit
+import TauTrack.Corners.InertTwists.TransferPlace
+import TauTrack.Corners.InertTwists.TransferPoints
+import TauTrack.Corners.InertTwists.TransferSquare
+import TauTrack.Corners.InertTwists.TransferTrace
 import TauTrack.Corners.InertTwists.TetraVertices
 import TauTrack.Corners.InertTwists.RationalRelax
 import TauTrack.Corners.InertTwists.RelaxedZero
@@ -299,7 +316,7 @@ import TauTrack.Corners.InertTwists.VisibleSupport
 Run under the workshop memory cap with `lake env lean ../scripts/check-derivative-kernels.lean`
 from tau-track after building the imported modules. Walk the .olean constants to include
 private theorems and compiler-generated declarations as well as the public statements.
-Extends check-derivative-lower.lean through the ray construction and tetrahedral comparison.
+Extends check-derivative-lower.lean through corestriction and the first three peaks.
 -/
 
 open Lean
@@ -323,4 +340,4 @@ private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Com
 
 run_cmd do
   checkNamespace `TauTrack.Corners.Embeddings 21 1203
-  checkNamespace `TauTrack.Corners.InertTwists 316 2937
+  checkNamespace `TauTrack.Corners.InertTwists 333 3037

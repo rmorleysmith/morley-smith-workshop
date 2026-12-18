@@ -3,9 +3,9 @@
 **Lean, conditional arithmetic application.** There are two ways to
 prove the quadratic lower bound without inserting a rational order.
 One counts consecutive gains of either sign. The other uses a
-primitive pair of primes and a single nonzero localization or
-cohomology class. At trace depth one the second test is also necessary
-in the existential sense of §3.
+primitive pair of primes. The [ray transfer](RAY-TRANSFER.md)
+supplies the needed cohomology class for either site. At trace
+depth one an indivisible derivative of any support size suffices.
 
 ## 1. The sharp count
 
@@ -119,7 +119,9 @@ attain the next peak. See [SignedPeak](../tau-track/TauTrack/Corners/InertTwists
 ## 3. A test requiring no global maximum
 
 Let $w$ be a pair whose derivative point is indivisible by $p$.
-Then $X_m=p^{2m}$ if **any one** of these holds.
+Then [ReadySource.quadratic_of_primitive_pair](../tau-track/TauTrack/Corners/InertTwists/EveryRise.lean) gives
+$X_m=p^{2m}$. The proof goes through three alternatives. Each
+suffices, and [corestriction](RAY-TRANSFER.md) now supplies the third.
 
 1. Some prime of $w$ detects $\kappa_\varnothing$.
 2. Some prime of $w$ detects $\kappa_{\{r\}}$ for some
@@ -182,20 +184,19 @@ The theorem [ReadySource.quadratic_iff_pair](../tau-track/TauTrack/Corners/Inert
 the list to be chosen in advance. It does not say that every pair
 through $i$ works.
 
-For a rise $a(u)>1$ on a larger support, it suffices for the first
-square that every inclusion-minimal even rise of size at least two
-inside $u$ be visible. In a putative shortfall the singletons are
-flat and $S^-[p]$ is a line. [RiseLine](../tau-track/TauTrack/Corners/InertTwists/RiseLine.lean) and
-[FirstSquare](../tau-track/TauTrack/Corners/InertTwists/FirstSquare.lean) then recover the same residual children
-by minimizing inside $u$. One finite sufficient test is to exhibit a
-singleton localization at each site of $u$ except possibly one.
-See [ReadySource.first_square_of_probes](../tau-track/TauTrack/Corners/InertTwists/PointLower.lean).
-Conversely flat pairs through $i$ leave just the trace by
-[MinimalSigned](../tau-track/TauTrack/Corners/InertTwists/MinimalSigned.lean).
+A rise $a(u)>1$ on **any** support forces the first square.
+In a putative shortfall the singletons are flat and $S^-[p]$ is a
+line. [RiseLine](../tau-track/TauTrack/Corners/InertTwists/RiseLine.lean) and [FirstSquare](../tau-track/TauTrack/Corners/InertTwists/FirstSquare.lean) recover
+the residual children by minimizing inside $u$. Every nonempty
+support is now visible. Thus [ReadySource.first_square](../tau-track/TauTrack/Corners/InertTwists/EveryRise.lean)
+needs no additional local test. By [ReadySource.rise_repeats](../tau-track/TauTrack/Corners/InertTwists/EveryRise.lean)
+the rise above one repeats through every maximizing singleton.
+For the larger divisor $p^{2(P_2-1)}$, see the
+[first three peaks](RAY-TRANSFER.md#the-first-possible-exception).
 
-At $m=1$, [ReadySource.quadratic_iff_visible](../tau-track/TauTrack/Corners/InertTwists/QuadraticCases.lean)
-identifies $X_1=p^2$ with the existence of a visible primitive pair.
-The full list of alternatives from [ReadySource.quadratic_cases](../tau-track/TauTrack/Corners/InertTwists/QuadraticCases.lean)
+At $m=1$, [ReadySource.quadratic_iff_primitive](../tau-track/TauTrack/Corners/InertTwists/DepthOneRise.lean)
+identifies $X_1=p^2$ with the existence of a primitive derivative
+anywhere. The full list of alternatives from [ReadySource.quadratic_cases](../tau-track/TauTrack/Corners/InertTwists/QuadraticCases.lean)
 is below. The table gives constraints, with no assertion that every
 row occurs.
 
@@ -209,7 +210,7 @@ row occurs.
 
 At the predicted depth $m=v_p(|A/2|)$, impose the
 [negative residual line](NEGATIVE-SELMER.md) over this same $K$.
-Either [ReadySource.chain_of_visible](../tau-track/TauTrack/Corners/InertTwists/PointLower.lean) or
+Either [ReadySource.chain_of_primitive_pair](../tau-track/TauTrack/Corners/InertTwists/EveryRise.lean) or
 [ReadySource.chain_of_adjacent](../tau-track/TauTrack/Corners/InertTwists/PrimitiveHorizon.lean) then produces the
 original derivative chain. [QuadraticTest](../tau-track/TauTrack/Corners/InertTwists/QuadraticTest.lean) connects
 the primewise chains, together with $2(A/2)$ in the trace lattice,
@@ -218,20 +219,11 @@ Siegel–metaplectic datum. Uniform trace witnesses, a proof of the
 quadratic test and control of the negative sign remain arithmetic
 tasks. The third row above explains why the sign matters.
 
-**Update on the relaxed class.** The [local plane](RESIDUAL-DUALITY.md)
-has a nontrivial singular quotient of order $p$. Lean proves the
-one-site comparison at infinitely many primes in each family.
-At a prescribed site we can use the comparison directly or a residue
-test from a different source. More generally add $n$ independently
-witnessed auxiliary sites disjoint from the pair. A single class
-singular at one original site gives the quadratic bound by
-[ReadySource.quadratic_of_repair](../tau-track/TauTrack/Corners/InertTwists/PrescribedSites.lean). A count exceeding
-$p^n$ on the union also works. With the negative test,
-[ReadySource.chain_of_gain](../tau-track/TauTrack/Corners/InertTwists/PrescribedSites.lean) then supplies the chain.
-
-**Open step.** Prove the comparison at a prescribed prime or construct
-the required class with controlled exceptions. The general
-Poitou–Tate comparison identifies the image with its orthogonal
+**The residual comparison.** [ReadySource.every_site](../tau-track/TauTrack/Corners/InertTwists/EverySite.lean)
+supplies a witness for every admissible prime under the source
+and nondivisibility hypotheses. With ordinary Selmer zero the
+[image](RESIDUAL-DUALITY.md) is its own orthogonal complement.
+The general Poitou–Tate comparison identifies the image with its orthogonal
 complement. See Mazur and Rubin,
 [Kolyvagin Systems, Theorem 2.3.4](https://citeseerx.ist.psu.edu/document?doi=a56ece1525910e859075c5286873e4ec4b6a0d4c&repid=rep1&type=pdf#page=23)
 and [Rubin's lectures, Theorem 1.10.2](https://www.math.uci.edu/~krubin/oldcourses/09.234/lectures.pdf#page=17).

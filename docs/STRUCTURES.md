@@ -12256,7 +12256,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   generator of 2w − r − s is ramified at exactly w, r, s and fails
   the local point condition precisely there. Vanishing can be
   imposed at all other lifts of v and over any additional finite
-  avoidance set. The return to ℚ by corestriction remains open.
+  avoidance set. For corestriction back to ℚ see 1.425–1.426.
 - **Lean.** `RayChart.split`, `RaySplit.local_maps`,
   `RaySplit.unramified`, `ReadySource.ray_seed`,
   `ReadySource.ray_selmer`, `ReadySource.quadratic_of_ray`.
@@ -12275,3 +12275,53 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `SitePlane.unique_tetrahedron`, `TateVertices.quarter_comparison`,
   `tetraReading_triple`, `SupportedRay.tetra`. **Interactions.**
   1.419–1.421, 1.423. See [Four directions](RAY-PAIR.md#4-four-directions-at-three).
+
+### 1.425 One fixed term of corestriction (18 Dec 2026)
+
+- **Statement.** For an elliptic curve over a number field, local
+  point coboundaries on stabilizers assemble into a coboundary on
+  a full orbit of embeddings. A single compatible degree-one lift
+  therefore controls local solubility below if all other lifts are
+  soluble. This works even when p divides the extension degree.
+- **Lean.** `orbit_origins`, `transfer_single`, `local_stabilizer`,
+  `origin_iff_point`, `curveCor_single`, `curveCor_away`.
+  **Interactions.** 1.419, 1.423.
+  See [One fixed term](RAY-TRANSFER.md#1-one-fixed-term).
+
+### 1.426 The prescribed rational witness (18 Dec 2026)
+
+- **Statement.** Under the hypotheses of 1.423, corestriction
+  preserves the obstruction at the chosen site. Removing the
+  auxiliary conditions supplies a nonzero relaxed class at every
+  admissible prime. When ordinary Selmer vanishes, the image is
+  self-orthogonal and n distinct admissible sites give pⁿ classes.
+- **Lean.** `SupportedRay.descend`, `SupportedRay.prescribed`,
+  `ReadySource.every_site`, `ReadySource.site_comparison`,
+  `ReadySource.supported_admissible`, `SupportedSites.total`.
+  **Interactions.** 1.419–1.421, 1.423, 1.425.
+  See [Three places to one](RAY-TRANSFER.md#2-from-three-exceptional-places-to-one).
+
+### 1.427 The first square at every depth (18 Dec 2026)
+
+- **Statement.** At exact depth m a rise anywhere above exponent
+  one gives a quadratic divisor p² and repeats on a pair through
+  each maximizing singleton outside any finite list. A primitive
+  pair gives quadratic size p²ᵐ and adjacent attainment throughout
+  the tower. At m = 1 any primitive derivative suffices.
+- **Lean.** `ReadySource.every_visible`, `ReadySource.first_square`,
+  `ReadySource.rise_repeats`, `ReadySource.quadratic_of_primitive_pair`,
+  `ReadySource.adjacent_of_primitive_pair`, `ReadySource.primitive_repeats`.
+  **Interactions.** 1.414, 1.417–1.418, 1.426.
+  See [From any rise to a pair](RAY-TRANSFER.md#3-from-any-rise-to-a-pair).
+
+### 1.428 A missing divisor forces repetition (18 Dec 2026)
+
+- **Statement.** Take an even maximum b+1 with all earlier peaks
+  bounded by the singleton peak d+1. If the quadratic count lacks
+  the divisor p raised to 2b, then 0 < d < b and the next odd jump
+  is exactly d through this maximum, with arbitrary finite avoidance.
+  At pair size this failure requires m ≥ 3.
+- **Lean.** `early_shadow`, `early_jump`, `ReadySource.early_repeat`,
+  `ReadySource.pair_jump`, `ReadySource.pair_divisor`.
+  **Interactions.** 1.416–1.418, 1.426–1.427.
+  See [When the first jump must repeat](RAY-TRANSFER.md#4-when-the-first-jump-must-repeat).

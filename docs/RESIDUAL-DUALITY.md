@@ -27,12 +27,13 @@ $$
 | Zero | $p^2$ | $p^n$ | No gain |
 | A null line | $p$ | $p^{n+1}$ | One new independent class |
 
-These are the alternatives left by the checked argument. The usual global
-duality theorem predicts the second row. The first row describes the
-precise obstruction still to exclude in Lean. For example at $p=3$
-with two auxiliary primes the candidates are 9 and 27. The respective
-orthogonal counts are 9 and 3. Both products are 81. Repeating the
-auxiliary construction alone can never distinguish them.
+These are the alternatives left by the plane calculation alone.
+For example at $p=3$ with two auxiliary primes the candidates
+are 9 and 27. The respective orthogonal counts are 9 and 3. Both
+products are 81. [Corestriction of the ray class](RAY-TRANSFER.md)
+selects the second row for every admissible prime of a complete
+source satisfying the hypotheses there. Thus in this example the
+relaxed count is 27.
 
 ## 1. The plane and its two axes
 
@@ -176,17 +177,17 @@ contrapositive of [ReadySource.shortfall_count](../tau-track/TauTrack/Corners/In
 At the predicted depth the count criterion and the
 [negative residual bound](NEGATIVE-SELMER.md) feed
 [ReadySource.chain_of_gain](../tau-track/TauTrack/Corners/InertTwists/PrescribedSites.lean) and the original
-[primewise criterion](../tau-track/TauTrack/Corners/InertTwists/QuadraticTest.lean). Existence of primitive pairs
-with the required readings, the negative test and the trace lattice
-relation are still arithmetic inputs.
+[primewise criterion](../tau-track/TauTrack/Corners/InertTwists/QuadraticTest.lean). The trace lattice,
+existence of the primitive derivatives and the negative test
+remain arithmetic inputs.
 
-**The prescribed prime now has a lift.** The
-[two-prime construction](RAY-PAIR.md) produces an elliptic class over
-an auxiliary field $F$. It fails the local point condition precisely
-at one lift $w$ of the target and two primes over separately witnessed
-rational sites. All other lifts of the target have zero localization
-and $F_w\simeq\mathbb Q_v$. The remaining task is to transport the
-class and those local conditions back to $\mathbb Q$.
+**Every prescribed site of the source.** The [ray pair](RAY-PAIR.md)
+and [local transfer calculation](RAY-TRANSFER.md#1-one-fixed-term)
+now supply item 2 under the source and nondivisibility hypotheses.
+With trivial ordinary Selmer, [ReadySource.site_comparison](../tau-track/TauTrack/Corners/InertTwists/EverySite.lean)
+gives the self-orthogonal line at each site. Without a vanishing
+assumption [ReadySource.every_visible](../tau-track/TauTrack/Corners/InertTwists/EverySite.lean) still gives
+visibility on every nonempty derivative support.
 
 ## 5. Geometric look-back
 
