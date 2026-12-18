@@ -571,7 +571,7 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.427.
   [From any rise to a pair](RAY-TRANSFER.md#3-from-any-rise-to-a-pair).
 
-**K70. A missing pair divisor forces equal odd jumps.**
+**K70. A missing pair divisor forces equal odd jumps (now excluded by K76).**
 - Write Pⱼ for the peak through size j. Failure of the quadratic
   divisor p raised to 2(P₂−1) requires 1 < P₁ < P₂ and
   P₃−P₂ = P₁−1. This needs trace depth at least three.
@@ -596,12 +596,47 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.431.
   [When one child determines the group](DEFORMED-NORM.md#when-one-child-determines-the-group).
 
-**K73. Depth three separates two kinds of maxima if the pair divisor fails.**
-- In that event no maximizing pair contains a maximizing singleton.
+**K73. A depth-three obstruction, now excluded by K76.**
+- If the pair divisor failed at depth three, no maximizing pair could
+  contain a maximizing singleton.
   Every maximizing pair has a fixed strict plane and admits triples
   of full period outside any finite list.
 - Status on this branch is `[Lean, branch]` 1.432.
   [The first possible pair shortfall](DEFORMED-NORM.md#5-the-first-possible-pair-shortfall).
+
+**K74. The ray construction can keep both detectors.**
+- Both auxiliary primes see the bottom class. When the corresponding
+  fixed lifts vanish at the prescribed prime, two corrections remove
+  the exceptions while preserving the nonzero reading there.
+- Status on this branch is `[Lean, branch]` 1.433.
+  [Preserving one reading](PAIR-EXCHANGE.md#3-preserving-one-local-reading).
+
+**K75. A finite descent forces replacement.**
+- A collection of such lifts at every remaining detector would
+  allow the same cancellation to be repeated. Each step removes
+  an element of a finite strict Selmer group. This contradiction
+  forces a replacement that preserves or increases the order.
+- Status on this branch is `[Lean, branch]` 1.434–1.435.
+  [Why the argument repeats](PAIR-EXCHANGE.md#4-removing-readings-in-a-finite-group).
+
+**K76. Every maximizing singleton reaches the pair peak.**
+- At every exact trace depth the new prime can avoid any finite set.
+  The quadratic layer is divisible by p raised to 2(P₂−1). The
+  difference P₂−P₁ gives the order exponent of the largest element
+  in the negative strict group at every maximizing singleton.
+  It is zero exactly when the negative residual group is a line.
+- Status on this branch is `[Lean, branch]` 1.436.
+  [The two consequences](PAIR-EXCHANGE.md#1-two-consequences).
+
+**K77. The first even jump bounds every even jump.**
+- For j ≥ 1, P₂ⱼ − P₂ⱼ₋₁ ≤ P₂ − P₁. If the first jump from a
+  singleton to a pair is zero, all rises occur at odd sizes.
+  In the four-family test this leaves the initial equality,
+  reaching the ceiling by size 2m−1 at positive depth m, and
+  extending all maximizing even supports at the strictly rising
+  odd steps. The trace inputs are still required.
+- Status on this branch is `[Lean, branch]` 1.436–1.437.
+  [The remaining odd steps](PAIR-EXCHANGE.md#6-the-remaining-odd-steps).
 
 ## The chain from the configurations to BSD, link by link
 

@@ -6,6 +6,8 @@ One counts consecutive gains of either sign. The other uses a
 primitive pair of primes. The [ray transfer](RAY-TRANSFER.md)
 supplies the needed cohomology class for either site. At trace
 depth one an indivisible derivative of any support size suffices.
+[Pair exchange](PAIR-EXCHANGE.md) gives a lower bound in terms of
+the first two peaks at every trace depth.
 
 ## 1. The sharp count
 
@@ -35,6 +37,18 @@ Write $A(t)$ for this extension property. For each $s$ of size
 $j<t$ with $a(s)=P_j$, some fresh $r$ gives $a(s+r)=P_{j+1}$.
 This quantifies over all maximizers at finitely many sizes. There
 can be infinitely many supports at any positive size.
+
+**The first two steps always work under the stated hypotheses.**
+[Pair exchange](PAIR-EXCHANGE.md) gives $A(2)$ with arbitrary finite
+avoidance at the second step. In particular
+
+$$
+p^{2(P_2-1)}\mid X_m\mid p^{2m}.
+$$
+
+If the pair peak reaches $m+1$ this determines the full count.
+Any first failure of adjacent attainment would have to start at
+a support of size at least two.
 
 * For any $t$, $A(t)$ implies $p^{2(P_t-1)}\mid X_m$.
 * For $n\ge m$, put $e=2(P_{2n}-1)$. Then $X_m\mid p^e$ and
@@ -198,8 +212,10 @@ the residual children by minimizing inside $u$. Every nonempty
 support is now visible. Thus [ReadySource.first_square](../tau-track/TauTrack/Corners/InertTwists/EveryRise.lean)
 needs no additional local test. By [ReadySource.rise_repeats](../tau-track/TauTrack/Corners/InertTwists/EveryRise.lean)
 the rise above one repeats through every maximizing singleton.
-For the larger divisor $p^{2(P_2-1)}$, see the
-[first three peaks](RAY-TRANSFER.md#the-first-possible-exception).
+The [descent with fixed classes](PAIR-EXCHANGE.md#4-removing-readings-in-a-finite-group)
+proves the larger divisor $p^{2(P_2-1)}$ even when the second rise
+adds several powers. The [earlier constraints](RAY-TRANSFER.md#the-first-possible-exception)
+explain why depth three was the first case to investigate.
 
 At $m=1$, [ReadySource.quadratic_iff_primitive](../tau-track/TauTrack/Corners/InertTwists/DepthOneRise.lean)
 identifies $X_1=p^2$ with the existence of a primitive derivative
@@ -214,6 +230,10 @@ row occurs.
 | $p^2$ | $1$ | $p^3$ |
 
 ## 5. Returning to the conjecture
+
+[The odd peak test](PAIR-EXCHANGE.md#6-the-remaining-odd-steps)
+reduces the extension checks to rises at odd sizes once the first
+two peaks agree. It retains both the endpoint and the trace inputs.
 
 At the predicted depth $m=v_p(|A/2|)$, impose the
 [negative residual line](NEGATIVE-SELMER.md) over this same $K$.

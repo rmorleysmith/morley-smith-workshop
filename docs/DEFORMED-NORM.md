@@ -256,7 +256,11 @@ The [negative Selmer test](NEGATIVE-SELMER.md) then suffices for
 [ReadySource.chain_of_cubic](../tau-track/TauTrack/Corners/InertTwists/NormFamily.lean). This criterion needs a
 witness to nonreturn. The coefficient identity alone does not supply it.
 
-Now suppose $m=3$ and $p^{2(P_2-1)}\nmid X_3$.
+**Update.** [Pair exchange](PAIR-EXCHANGE.md) now excludes this
+shortfall at every exact depth. The deductions below describe
+the constraints that led to the proof.
+
+For the earlier argument suppose $m=3$ and $p^{2(P_2-1)}\nmid X_3$.
 [The first possible exception](RAY-TRANSFER.md#the-first-possible-exception)
 forces the peak profile $(1,2,3,4)$.
 [ReadySource.depth_three_kernel](../tau-track/TauTrack/Corners/InertTwists/DepthThreeKernel.lean) gives more.
@@ -278,9 +282,8 @@ of the same support.
 | Ordinary third derivative at zero | $6C_3$, zero modulo three |
 | Coefficient extraction and translation | $C_3$ survives modulo three and $C_4$ has period $3^4=81$ |
 
-These are conditional deductions. We have no example of this
-shortfall. The question is whether the separation of the maximizing
-singletons from the maximizing pairs can persist together with all
-these fixed planes. A comparison under replacement of one prime
-would address that question. The [trace lattice and exact witnesses](DERIVATIVE-KERNELS.md#3-what-is-still-required)
+This table compares the three operations on a full-order triple.
+Such a triple could still occur. The hypothesis that the pair divisor
+fails contradicts [the descent](PAIR-EXCHANGE.md#4-removing-readings-in-a-finite-group).
+The [trace lattice and exact witnesses](DERIVATIVE-KERNELS.md#3-what-is-still-required)
 and the passage to the rational count remain separate inputs.

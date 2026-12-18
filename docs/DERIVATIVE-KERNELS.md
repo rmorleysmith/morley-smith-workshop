@@ -44,9 +44,17 @@ of the [local plane](RESIDUAL-DUALITY.md). At three, the
 second test using only the two auxiliary readings of a rational class.
 
 At depth one, any primitive derivative now suffices over $K$.
-At all depths, a failure of the divisor predicted by the pair peak
-forces [exact repetition](RAY-TRANSFER.md#4-when-the-first-jump-must-repeat)
-of the positive singleton jump at the next odd size.
+At every depth [pair exchange](PAIR-EXCHANGE.md) lets **any**
+maximizing singleton reach the global pair peak while avoiding
+any finite list of new primes. Consequently $p^{2(P_2-1)}\mid X_m$
+for the quadratic layer $X_m$ of [this count](QUADRATIC-LOWER.md#1-the-sharp-count).
+The negative residual group over $K$ is a line precisely when
+$P_2=P_1$. Neither assertion requires a primitive derivative.
+
+More generally, every even jump is at most $P_2-P_1$. Under the
+initial equality the [test for strong BSD and matching](PAIR-EXCHANGE.md#6-the-remaining-odd-steps)
+only needs extensions at rising odd sizes, together with the
+endpoint and trace inputs.
 
 [One deformed norm](DEFORMED-NORM.md) gives a point-level test for
 these gains. On a support of size $r>0$, each inverse generator
@@ -55,7 +63,7 @@ the order of the global derivative class. At a maximizing support
 with positive exponent below the ceiling, one full-period extension
 determines the entire opposite-sign localization kernel.
 [Depth three](DEFORMED-NORM.md#5-the-first-possible-pair-shortfall)
-illustrates how a missing square would constrain the maximizing pairs.
+records the constraints that led to the proof of pair exchange.
 
 As before, take 17a1, 73a1, 89b1 or 113a1 of level $N$ and a prime
 $q\equiv3\bmod4$ with $N$ a nonsquare modulo $q$. Write $W=E^{-q}$,
@@ -358,12 +366,13 @@ From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.DepthOneRise`,
 `TauTrack.Corners.InertTwists.PairJump`,
 `TauTrack.Corners.InertTwists.ArithmeticOrder`,
-`TauTrack.Corners.InertTwists.NormFactorial` and
-`TauTrack.Corners.InertTwists.DepthThreeKernel` separately under the
+`TauTrack.Corners.InertTwists.NormFactorial`,
+`TauTrack.Corners.InertTwists.DepthThreeKernel` and
+`TauTrack.Corners.InertTwists.OddMatching` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 5,664 declarations including 3,147 theorems
-across 352 application modules
+cap. The audit checked 6,082 declarations including 3,296 theorems
+across 374 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 1,128 public application theorems. Only `propext`,
+covered 1,168 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.

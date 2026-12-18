@@ -212,6 +212,10 @@ $a(w+r)\ge b+1+d$, attaining the upper bound. See [early_jump](../tau-track/TauT
 
 ### The first possible exception
 
+**Update.** [Replacing a prime](PAIR-EXCHANGE.md) now rules out
+the pair shortfall in this section at every exact depth. The argument
+below records how restrictive a failure would already have to be.
+
 For pairs, [ReadySource.pair_jump](../tau-track/TauTrack/Corners/InertTwists/PairJump.lean) forces
 
 $$
@@ -226,7 +230,7 @@ $(P_0,P_1,P_2,P_3)=(1,2,3,4)$. This is a necessary pattern.
 In that case every maximizing pair avoids every maximizing
 singleton. Each such pair has [a fixed strict kernel of dimension two](DEFORMED-NORM.md#5-the-first-possible-pair-shortfall)
 over $\mathbb F_p$ and extends to a triple of full period outside
-any finite list. We have no example of a shortfall realizing it.
+any finite list. The [descent](PAIR-EXCHANGE.md#4-removing-readings-in-a-finite-group) excludes this separation.
 
 At any depth a
 strictly smaller third jump also gives the divisor, by

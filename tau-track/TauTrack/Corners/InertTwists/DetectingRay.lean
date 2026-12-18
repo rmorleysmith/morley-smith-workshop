@@ -1,0 +1,80 @@
+/-
+Copyright (c) 2026 The TauTrack contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import TauTrack.Corners.InertTwists.DepthThreeKernel
+
+/-!
+# Keeping the two bottom detectors in the principal ray relation
+-/
+
+open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
+open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin
+open NumberField IsDedekindDomain
+open scoped NumberField Classical
+
+noncomputable section
+
+namespace TauTrack.Corners.InertTwists
+
+open TauCeti.ContCohomology TauTrack.LocalTamagawa TauTrack.KolyvaginDeep
+open scoped AdicCompletionExtension
+
+open ValuativeRel IsLocalRing
+
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 80000
+
+variable {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [IsTotallyComplex K]
+    {hK : Module.finrank ℚ K = 2} {hd : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3}
+    {W : WeierstrassCurve ℚ} [W.IsElliptic] {p : ℕ} [hp : Fact p.Prime] {m : ℕ}
+    {σ : K →ₐ[ℚ] SeparableClosure ℚ} {B : Set (HeightOneSpectrum (𝓞 ℚ))}
+    {good : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B → HasGoodReductionAt W v}
+    {Y : (W⁄K).toAffine.Point}
+    (pts : RingClassHeegnerPointsDeep hK hd σ W p B good (-1) Y)
+    (h2 : p ≠ 2) (hρ : RhoBarSurjective W p)
+
+local notation "P" => KolyvaginPlacePowAway K W p (m+1) B
+local notation "κ" => ringClassKappa (m := m) pts h2 hρ
+
+
+variable {F : Type} [Field F] [NumberField F] {ψ : F →ₐ[ℚ] SeparableClosure ℚ}
+    {w : HeightOneSpectrum (𝓞 F)} {g : AbsoluteGaloisGroup F}
+
+local notation "QPrime" => HeightOneSpectrum (𝓞 ℚ)
+
+/-- Retain the two detectors from the proof of supported_ray. -/
+theorem detecting_ray (hB : B.Finite)
+    (hv : ∀ t : HeightOneSpectrum (𝓞 K), DescentClassesVanishAt W (p^(m+1)) t)
+    (nz : κ ∅ ≠ 0) {i : KolyvaginPlacePow K W p (m+1)}
+    (chart : RayChart σ W i F ψ w g) (M : Modulus F) (hw : w ∉ M.support)
+    {C : Set QPrime} (hc : C.Finite) :
+    ∃ (r s : HeightOneSpectrum (𝓞 F)) (a : Fˣ),
+      r.under (𝓞 ℚ) ∉ C ∧ s.under (𝓞 ℚ) ∉ C ∧ SupportedRay W p w M r s a ∧
+      ∃ j l : P, r.under (𝓞 ℚ) = j.1.v ∧ s.under (𝓞 ℚ) = l.1.v ∧ j ≠ l ∧
+        locAtPow W p (m+1) j.1 (κ ∅) ≠ 0 ∧ locAtPow W p (m+1) l.1 (κ ∅) ≠ 0 := by
+  have eig : galoisConj ℚ K σ W (p^(m+1)) (overRat ψ g) (κ ∅) =
+      (-1 : ZMod (p^(m+1))) • κ ∅ := by
+    rw [neg_one_smul]
+    exact even_sign pts h2 hρ chart.outside (by simp)
+  obtain ⟨j,l,hj,hl,ne,dj,dl,a,b,⟨r,hr,er,fr,ar⟩,⟨s,hs,es,fs,as'⟩,eq⟩ :=
+    ray_pair σ W ψ M hK h2 hρ (Nat.succ_pos m) chart.lift_kernel g
+      chart.outside chart.square chart.nonscalar (κ ∅) (by simp : (-1 : ZMod (p^(m+1))) * -1 = 1)
+      eig nz ((hB.union hc).insert i.v)
+  rw [chart.artin M hw,← ar,← as'] at eq
+  obtain ⟨x,hx,div⟩ := ray_generator M eq
+  simp only [Set.mem_insert_iff,Set.mem_union,not_or] at hj hl
+  refine ⟨r,s,x,by rw [er]; exact hj.2.2,by rw [es]; exact hl.2.2,⟨⟨fr,fs⟩,?_,?_,hx,div⟩,
+    ⟨j,hj.2.1⟩,⟨l,hl.2.1⟩,er,es,fun e => ne (congrArg (fun u : P => u.1.v) e),dj,dl⟩
+  · rw [er,es,chart.place.1]
+    exact ⟨Ne.symm hj.1,Ne.symm hl.1,ne⟩
+  rw [er,es]
+  intro u hu
+  simp only [Finset.mem_insert,Finset.mem_singleton] at hu
+  rcases hu with rfl|rfl
+  · exact ⟨rational_site_plane p j (good _ hj.2.1),
+      residual_of_bottom pts h2 hρ hv (r := ⟨j,hj.2.1⟩) dj⟩
+  exact ⟨rational_site_plane p l (good _ hl.2.1),
+    residual_of_bottom pts h2 hρ hv (r := ⟨l,hl.2.1⟩) dl⟩
+
+end TauTrack.Corners.InertTwists

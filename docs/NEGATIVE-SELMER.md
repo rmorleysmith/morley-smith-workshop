@@ -111,6 +111,12 @@ certifies $p^2\mid\#A$. Such a pair exists whenever the bound fails
 and $r$ can avoid any finite list. This is
 [large_iff_pair](../tau-track/TauTrack/Corners/InertTwists/PairWitness.lean).
 
+[Pair exchange](PAIR-EXCHANGE.md#1-two-consequences) upgrades the
+local test to a comparison of two independently defined global peaks.
+Under the exact-depth hypotheses the residual negative group is a line
+exactly when $P_2=P_1$. No quadratic size assumption is needed for
+this equivalence.
+
 Why does $p^2\mid\# A$ imply $p^3\mid\# A$? Start at a maximizing
 singleton $i$. The three residual classes have the following
 localizations, with stars indicating values that are irrelevant.
@@ -182,11 +188,11 @@ At $z=1$ the moment is $66$. See
 checks the logarithmic derivative on the upper half-plane, including
 convergence of the expansion. With $q=e^{2\pi i\tau}$,
 
-$
+$$
 q\frac{d}{dq}\log(\eta^2)
 =-\zeta(-1)E_2(\tau)
 =\frac{1}{12}-2\sum_{n\ge1}\sigma_1(n)q^n.
-$
+$$
 
 Thus multiplying this derivative by the sum of the two opposite
 nontrivial shear moments gives $-E_2$. The constant uses the

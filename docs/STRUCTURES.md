@@ -12379,3 +12379,76 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `ReadySource.small_of_missing_square`, `ReadySource.depth_three_kernel`.
   **Interactions.** 1.427–1.428, 1.431.
   See [The first possible pair shortfall](DEFORMED-NORM.md#5-the-first-possible-pair-shortfall).
+
+### 1.433 Repairing a ray class without changing the target (18 Dec 2026)
+
+- **Statement.** The two auxiliary primes in the ray construction
+  both detect the bottom class. The singular reading at the target
+  survives coefficient inclusion and restriction to K. Given fixed
+  lifts singular at the auxiliary primes and zero at the target,
+  one subtraction at each auxiliary prime produces a fixed class
+  satisfying the Selmer conditions away from the target. The
+  retained local class has order p, even if the global order grew.
+- **Lean.** `detecting_ray`, `ReadySource.detector_probe`,
+  `probe_restriction`, `repair_scalar`, `probe_repair`.
+  **Interactions.** [The ray construction](RAY-PAIR.md),
+  [preserving one local reading](PAIR-EXCHANGE.md#3-preserving-one-local-reading).
+
+### 1.434 Descent in the fixed strict group (18 Dec 2026)
+
+- **Statement.** Keep one fixed class with the residual reading
+  from 1.433. Suppose every fresh detector supplies a fixed lift
+  singular there, zero at the target, with p times the lift in
+  the strict group. Simultaneous detection and reciprocity find
+  one or two coordinates that clear the selected sites while
+  preserving the target. On repetition an unramified correction
+  can enter the singular reading. The correction pairs to zero
+  against an unramified reading. Each step strictly decreases the
+  order of a finite group, giving a contradiction.
+- **Lean.** `lift_above`, `lift_term_zero`, `lift_sum`, `lift_cross`,
+  `lift_choice`, `LiftPair.clear`, `LiftPair.probe`, `LiftPair.next`,
+  `LiftPair.shrinks`, `no_lift_family`. **Interactions.** 1.433,
+  [the induction](PAIR-EXCHANGE.md#4-removing-readings-in-a-finite-group).
+
+### 1.435 Replacing a prime on an even support (18 Dec 2026)
+
+- **Statement.** Take a new even record. If a prescribed maximizing
+  singleton cannot match its gain over the preceding peak, the
+  last nonzero multiple of the record lies on the bottom line.
+  Replacing any old prime by a bottom detector must then lower
+  the record. The resulting derivatives supply the forbidden family
+  in 1.434. Hence every maximizing singleton can match or exceed
+  the gain with arbitrary finite avoidance.
+- **Lean.** `blocked_shadow`, `blocked_replacements`, `shadow_lift`,
+  `ReadySource.detector_exchange`, `ReadySource.even_exchange`.
+  **Interactions.** 1.433–1.434,
+  [what a blocked singleton would imply](PAIR-EXCHANGE.md#2-what-a-blocked-singleton-would-imply).
+
+### 1.436 The global pair divisor and the negative line (18 Dec 2026)
+
+- **Statement.** In the four families at exact source depth m, every
+  maximizing singleton extends to a maximizing pair. Thus p raised
+  to 2(P₂−1) divides the order of the quadratic Ш layer at precision
+  m+1. This excludes the failure considered in 1.428 and 1.432.
+  At any maximizing singleton the strict negative exponent is p
+  raised to P₂−P₁. The negative residual group is a line if and
+  only if P₂ = P₁. Every gain at an even size is at most P₂−P₁.
+- **Lean.** `ReadySource.pair_exchange`, `ReadySource.pair_lower`,
+  `ReadySource.pair_exponent`, `ReadySource.negative_iff_pair_plateau`,
+  `ReadySource.even_gain`. **Interactions.** 1.435,
+  [two consequences](PAIR-EXCHANGE.md#1-two-consequences),
+  [the full quadratic test](QUADRATIC-LOWER.md#1-the-sharp-count).
+
+### 1.437 Only the odd rises remain after a first plateau (18 Dec 2026)
+
+- **Statement.** Under P₂ = P₁ all even gains vanish. At exact
+  depth m > 0 the full quadratic test with its negative condition
+  reduces to that plateau, reaching m+1 by size 2m−1, and extending
+  every maximizing nonempty even support at each strictly rising
+  odd step up to 2m−1. At the predicted depths and given the trace
+  lattice relation this gives a criterion for strong BSD and matching
+  of a supplied Siegel–metaplectic datum in the four families.
+- **Lean.** `ReadySource.odd_peaks_iff`, `chain_iff_odd_peaks`,
+  `LocalFamily.strong_iff_odd_peaks`, `LocalFamily.matches_iff_odd_peaks`.
+  **Interactions.** 1.436,
+  [the remaining odd steps](PAIR-EXCHANGE.md#6-the-remaining-odd-steps).

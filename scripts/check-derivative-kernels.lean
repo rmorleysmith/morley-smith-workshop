@@ -298,6 +298,28 @@ import TauTrack.Corners.InertTwists.TransferPlace
 import TauTrack.Corners.InertTwists.TransferPoints
 import TauTrack.Corners.InertTwists.TransferSquare
 import TauTrack.Corners.InertTwists.TransferTrace
+import TauTrack.Corners.InertTwists.BlockedShadow
+import TauTrack.Corners.InertTwists.BlockedSwap
+import TauTrack.Corners.InertTwists.DetectingRay
+import TauTrack.Corners.InertTwists.DetectorExchange
+import TauTrack.Corners.InertTwists.DetectorProbe
+import TauTrack.Corners.InertTwists.EarlyExchange
+import TauTrack.Corners.InertTwists.LiftAdjust
+import TauTrack.Corners.InertTwists.LiftChoice
+import TauTrack.Corners.InertTwists.LiftCross
+import TauTrack.Corners.InertTwists.LiftDescent
+import TauTrack.Corners.InertTwists.LiftDetect
+import TauTrack.Corners.InertTwists.LiftReduce
+import TauTrack.Corners.InertTwists.LiftSum
+import TauTrack.Corners.InertTwists.LiftTerm
+import TauTrack.Corners.InertTwists.OddMatching
+import TauTrack.Corners.InertTwists.OddPeaks
+import TauTrack.Corners.InertTwists.PairExchange
+import TauTrack.Corners.InertTwists.PairOrder
+import TauTrack.Corners.InertTwists.ProbeRepair
+import TauTrack.Corners.InertTwists.ProbeRestriction
+import TauTrack.Corners.InertTwists.ShadowLift
+import TauTrack.Corners.InertTwists.SilentLift
 import TauTrack.Corners.InertTwists.ArithmeticConductor
 import TauTrack.Corners.InertTwists.ArithmeticOrder
 import TauTrack.Corners.InertTwists.ArithmeticResidue
@@ -335,7 +357,7 @@ import TauTrack.Corners.InertTwists.VisibleSupport
 Run under the workshop memory cap with `lake env lean ../scripts/check-derivative-kernels.lean`
 from tau-track after building the imported modules. Walk the .olean constants to include
 private theorems and compiler-generated declarations as well as the public statements.
-Extends check-derivative-lower.lean through the deformed norm and strict kernel.
+Extends check-derivative-lower.lean through detector exchange and the global pair divisor.
 -/
 
 open Lean
@@ -359,4 +381,4 @@ private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Com
 
 run_cmd do
   checkNamespace `TauTrack.Corners.Embeddings 21 1203
-  checkNamespace `TauTrack.Corners.InertTwists 352 3147
+  checkNamespace `TauTrack.Corners.InertTwists 374 3296

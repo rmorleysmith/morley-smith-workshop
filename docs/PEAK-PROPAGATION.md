@@ -56,6 +56,14 @@ by size $2m$. The following four statements are equivalent.
    Selmer group **over $K$ at modulus $p^{m+1}$**.
 4. $\#\text{Ш}(W/\mathbb Q)[p^\infty]=p^{2m}$.
 
+**Update at exact trace depth.** [Pair exchange](PAIR-EXCHANGE.md)
+proves the equivalence of items 2 and 3 without assuming (K).
+It also gives adjacent attainment from every maximizing singleton.
+All even jumps are bounded by $P_2-P_1$. When this is zero,
+[only rising odd steps](PAIR-EXCHANGE.md#6-the-remaining-odd-steps)
+need further extension arguments.
+Items 1 and 4 in this comparison still use (K).
+
 The bottom class is nonzero in $S^-[p]$, so item 3 says precisely
 that this space is a line. Item 2 concerns two **global** peaks.
 Comparing an arbitrary singleton with a single pair would not test it.
