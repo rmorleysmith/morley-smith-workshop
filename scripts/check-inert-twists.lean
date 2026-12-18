@@ -1,0 +1,66 @@
+import TauTrack.Corners.Embeddings.AmplitudeRule
+import TauTrack.Corners.Embeddings.BimoduleNorm
+import TauTrack.Corners.Embeddings.BimoduleSplit
+import TauTrack.Corners.Embeddings.EichlerTheorem
+import TauTrack.Corners.Embeddings.EichlerTransitivity
+import TauTrack.Corners.Embeddings.GeneralTrace
+import TauTrack.Corners.Embeddings.GrossLink
+import TauTrack.Corners.Embeddings.GrossProp64General
+import TauTrack.Corners.Embeddings.GrossProp64Trace
+import TauTrack.Corners.Embeddings.HasseMinkowski
+import TauTrack.Corners.Embeddings.LevelsEichler
+import TauTrack.Corners.Embeddings.LevelsGrossExtra
+import TauTrack.Corners.Embeddings.LevelsGrossLarge
+import TauTrack.Corners.Embeddings.LevelsGrossMed
+import TauTrack.Corners.Embeddings.LevelsGrossSmall
+import TauTrack.Corners.Embeddings.LevelsTrace
+import TauTrack.Corners.Embeddings.LocalGluing
+import TauTrack.Corners.Embeddings.MatrixLift
+import TauTrack.Corners.Embeddings.PicAction
+import TauTrack.Corners.Embeddings.RamifiedPrime
+import TauTrack.Corners.Embeddings.Saturation
+
+import TauTrack.Corners.InertTwists.ClassObstruction
+import TauTrack.Corners.InertTwists.Parity
+import TauTrack.Corners.InertTwists.RungFour
+import TauTrack.Corners.InertTwists.TateSquare
+import TauTrack.Corners.InertTwists.Corners
+import TauTrack.Corners.InertTwists.MixedQuartic
+import TauTrack.Corners.InertTwists.SharpDescent
+import TauTrack.Corners.InertTwists.TwistDescent
+import TauTrack.Corners.InertTwists.TwistModels
+import TauTrack.Corners.InertTwists.PrimeTwistBSD
+import TauTrack.Corners.InertTwists.Precision
+import TauTrack.Corners.InertTwists.Simultaneous
+
+/-!
+# Axiom audit for the T022 review and the inert twist families
+
+Run under the workshop memory cap with `lake env lean ../scripts/check-inert-twists.lean`
+from tau-track after building the imported modules. Walk the .olean constants to include
+private theorems and compiler-generated declarations as well as the public statements.
+The module and theorem counts give lower bounds for this batch.
+-/
+
+open Lean
+
+private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Command.CommandElabM Unit := do
+  let env ← getEnv
+  let mut total : Nat := 0
+  let mut nmods : Nat := 0
+  let mut nthms : Nat := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    unless pref.isPrefixOf mod do continue
+    nmods := nmods + 1
+    for decl in data.constants do
+      total := total + 1
+      if let .thmInfo _ := decl then nthms := nthms + 1
+      for ax in ← collectAxioms decl.name do
+        unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+          throwError "unexpected axiom {ax} in {decl.name}"
+  logInfo m!"{pref} — {nmods} modules, {total} constants including {nthms} theorems"
+  unless nmods ≥ minMods ∧ nthms ≥ minThms do throwError "incomplete audit"
+
+run_cmd do
+  checkNamespace `TauTrack.Corners.Embeddings 21 479
+  checkNamespace `TauTrack.Corners.InertTwists 12 87

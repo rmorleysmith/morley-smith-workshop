@@ -11395,3 +11395,443 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `8 | D` at 17 and 19, which needs a scaled model.
   - Even `D` other than `−4`, and corners outside the listed `D`. Both wait on Prop. 6.4 for composite `|D|` (T022).
 - **Interactions.** 1.340, 1.343, 1.347; CORNERS-KEY-FACTS K17.
+
+### 1.353 Eichler's optimal embeddings, Gross's Proposition 6.4 and the Brandt trace (17 Dec 2026, T022)
+
+- **Status.** Lean on main via PR 34. Gemini's T022 at `13a038fb` was rebuilt on
+  `023c5fed`. All 21 modules passed, all 479 public theorems and all 1,323 constants have only standard
+  axiom dependencies, and the exact E1/E2 calibration passed at 651 pairs over 13 levels.
+- **Statement.** For a supplied odd-prime class list, optimal embeddings of negative discriminant d
+  have total orbit count (1 − (d/p)) h(d) when p² ∤ d. When p² ∣ d the count is zero.
+  For fundamental D the optimal embeddings equal the ternary representation counts. At inert D the
+  Gross point gives the trace identity of Gross (1987), Proposition 6.4, coefficient by coefficient.
+  The Brandt trace equals the shape count at every positive m.
+- **Scope.** The 13 concrete lists give Proposition 6.4. The Hecke and eigenline inputs for the
+  central-value formula are supplied at ten levels, and the base central value is nonzero at eight.
+- **Lean.** `Corners/Embeddings/`, in particular `eichler_E1`, `eichler_E2`,
+  `classList_natCard_optEmb_eq_ncard_ternSet`, `grossProp64_of_classList` and
+  `trace_brandtMatrix_eq_shapeSide`.
+- **Classical links.** Eichler (1955), Gross (1987), Propositions 6.4 and 11.2.
+- **Interactions.** 1.315, 1.334, 1.342, 1.351, 1.352. [Review and scope](INERT-TWISTS.md#5-review-of-t022).
+
+### 1.354 Class numbers obstruct central vanishing in inert twist families (17 Dec 2026)
+
+- **Status.** Lean on review branch `codex/t022-review`. [Proof and scope](INERT-TWISTS.md).
+- **Statement.** For negative fundamental D inert at p, let U be the quadratic unit count.
+  Counting one orientation gives U eᵢ = 4 wᵢ nᵢ with Σ nᵢ = h(D). Hence wᵢ ψᵢ ≡ c mod m for all i
+  implies U t_D ≡ 4c h(D) mod 4m. For c coprime to m, vanishing forces m ∣ h(D).
+  The moduli are 5, 4, 3, 2, 2 and 2 at 11, 17, 19, 73, 89 and 113 respectively.
+  Genus theory gives analytic rank zero for every negative inert prime discriminant at 17, 73, 89 and 113.
+- **Applications.** Geometric parity for every negative fundamental D on any class list. At
+  17a1 twisted by −30199 the class number is 80, the rank is at least four and the analytic order
+  is at least two. The squared-amplitude BSD equivalences at seven levels lose their Gross premise
+  and the single-vertex comparisons use the actual class number. Rank zero, finiteness of Ш and
+  its exact order remain arithmetic obligations.
+- **Lean.** `Corners/InertTwists/`, especially `amplitude_congruence`,
+  `dvd_classNumber_of_zero_amplitude`, `ord_twist17_of_primeDiscriminant`, `parityBit_of_classList`,
+  `classNumber_m30199`, `rung4_unconditional`, `tateSquare17_prime` and `comparison_of_support`.
+- **Classical links.** Gauss's genus theory, Eichler's embedding count, Gross's central-value formula
+  and the Eisenstein congruence of 1.318 and 1.334.
+- **Interactions.** 1.339, 1.343, 1.347, 1.349, 1.351–1.353. See also RANK-BEYOND-THREE §5.2.
+
+### 1.355 Torsion and the full Eisenstein congruence (17 Dec 2026)
+
+- **Status.** [Lean, branch] `codex/torsion-families`. [Derivation](PRIME-TWIST-FAMILIES.md#1-what-torsion-measures).
+- **Statement.** At 11, 17, 19, 73, 89 and 113, the following have the same greatest modulus,
+  the base curve's rational torsion order. The weighted vector is constant, all degree-zero
+  integral pairings vanish, and aₘ(E) = σₚ(m) modulo that modulus for every positive m.
+- **Proof.** The integral row identity and a primitive pair of coordinates transfer any constant
+  congruence to all coefficients. The defect at 2, or at 3 for 113, bounds the modulus from above.
+  The lower congruence is checked on each vector.
+- **Lean.** `Corners/InertTwists/Precision`, especially `degree_zero_iff`, `row_transfer`,
+  `precision_of_row` and `precision{p}`.
+- **Classical links.** Mazur (1977), Gross (1987). **Interactions.** 1.318, 1.334, 1.354.
+
+### 1.356 Weak BSD simultaneously in four prime-twist families (17 Dec 2026)
+
+- **Status.** [Lean, branch] `codex/torsion-families`. [Proof and scope](PRIME-TWIST-FAMILIES.md).
+- **Statement.** Let p be the level of 17a1, 73a1, 89b1 or 113a1. For q prime, q ≡ 3 modulo 4
+  and (p/q) = −1, the twist by −q satisfies weak BSD, rank zero and Ш[2] = 0.
+  Infinitely many q work simultaneously, including all primes congruent to 159 modulo 49922948.
+  Strong BSD is equivalent to `#Ш · ∏c / #tors² = t_D² / 4`. The equality forces finiteness
+  since Nat.card is zero on infinite types. The equality itself remains to be proved.
+- **Arithmetic.** Rank zero and Ш[2] = 0 for both twisted Neumann–Setzer models whenever
+  p = (4k+1)² + 64 is prime and q satisfies those conditions. The two Kummer indices have product
+  4 · 2ʳ. Bounds 2 by 2 suffice here, and 4 by 1 at u = −15, u² + 64 = 17².
+- **Lean.** `Corners/InertTwists/`, especially `index_pair`, `sharp_descent`, `prime_twist_pair`,
+  `ns_twist_clean`, `prime_twist{p}`, `rK_scale` and `simultaneous_prime_twists`.
+- **Classical links.** Genus theory, Gross (1987), isogeny descent (Silverman X.4, X.6),
+  quadratic reciprocity and Dirichlet's theorem. **Interactions.** 1.334, 1.347, 1.352–1.355.
+
+### 1.357 Cancellation of the local and rational factors (17 Dec 2026)
+
+- **Status.** [Lean, branch] `codex/torsion-families`. [Proof](ODD-SELMER.md).
+- **Statement.** Under 1.356 the twist W has two rational points and full residual image at
+  every odd prime. The local factors are two at p and q and one elsewhere. The arithmetic
+  proof extends to every first Neumann–Setzer model of prime conductor with these twist conditions.
+  At the four levels the Gross amplitude A is 2 modulo 4. Strong BSD is equivalent to #Ш = (A/2)².
+- **Lean.** `Corners/InertTwists/` OddImage, TwistTorsion, TwistTamagawa, FamilyFactors,
+  HalfAmplitude and `OddBSD.FamilyData.strong_iff_card` (file and declaration).
+- **Classical links.** Serre (1972), Tate (1975), Gross (1987), Silverman III.2, X.4–5.
+  **Interactions.** 1.354–1.356.
+
+### 1.358 One Selmer depth per odd prime (17 Dec 2026)
+
+- **Status.** [Lean, branch] Equivalence and conditional upper bound. [Scope](ODD-SELMER.md).
+- **Statement.** For m = vℓ(|A/2|), strong BSD in 1.357 is equivalent to
+  #Sel_{ℓ^(2m+1)} = ℓ^(2m) for every odd prime ℓ. Upper divisibilities imply finiteness of Ш
+  and #Ш ∣ (A/2)². The lower divisibilities are then needed only for ℓ ∣ A/2.
+- **Local input.** For an integral curve with q ∤ Δ, q prime congruent to 3 modulo 4, the
+  −q twist satisfies the local descent condition at q at every odd modulus over a quadratic
+  field unramified at q. For 1.357 the remaining local input is above p. The ring class
+  system and the bound on divisibility of its trace are still required.
+- **Lean.** `Corners/InertTwists/` PrimaryTest, OddSelmer, OddBSD, DeepBounds and TwistLocal.
+  **Classical links.** Kummer theory, Tate's algorithm, Kolyvagin (1990), Gross (1991).
+  **Interactions.** 1.338, 1.356–1.357.
+
+### 1.359 Gaussian graph lattice and the short target at two (17 Dec 2026)
+
+- **Status.** [Lean, branch] Finite module comparison. [Scope](ODD-SELMER.md).
+- **Statement.** The graph pair H ± classD4 generates a lattice M of index two in their
+  integral coordinate plane. M/2M identifies equivariantly with the target's 2-torsion
+  via the points (D(u ± 8i),0). The invariant diagonal has no invariant complement
+  under conjugation. The sum and difference basis works in odd characteristic.
+- **Lean.** `Corners/InertTwists/GraphBridge`, especially `graph_index`, `lattice_comparison`,
+  `nonsplit_complex` and `oddChange_swap`. **Classical links.** Graph classes on CM products,
+  Silverman III.2. **Interactions.** S75, HodgeRho and 1.356–1.357.
+
+### 1.360 Local descent at arbitrary nodes and all finite places (17 Dec 2026)
+
+- **Status.** [Lean, branch] `codex/torsion-families`. [Proof](NODES-AND-SCALING.md).
+- **Statement.** For an integral V with gcd(c₄,Δ) = 1 and a prime q ≡ 3 modulo 4,
+  q ∤ Δ, twist by −q. Over any quadratic field unramified at q the local descent condition
+  holds at every finite place for every odd modulus coprime to all positive vₚ(Δ).
+  At Iₙ the index divides en after ramification of index e and subsequent unramified extension.
+  In particular both Neumann–Setzer models and 17a1 allow all odd moduli.
+- **Application.** The four families in 1.357 need a compatible global Heegner system
+  and the trace bound for the upper divisibilities. A multiplier prime to ℓ and an enlarged
+  finite exceptional set are allowed. The lower bounds remain separate.
+- **Lean.** NodeIndex, NodeDescent, SemistableTwist, GlobalInput in `Corners/InertTwists`.
+  **Classical links.** Tate (1975), Silverman IV.9, Kolyvagin (1990). **Interactions.** 1.338, 1.358.
+
+### 1.361 Van der Pol's identity and all six base-curve congruences (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Coefficient proof](NODES-AND-SCALING.md).
+- **Statement.** Put w(n) = 25n² + 36n. Then τ(n) ≡ w(n) σ₁(n) modulo 60. For
+  each t dividing 60 and r prime, τ(r²m) ≡ τ(m) for every m modulo t iff r ≡ −1 modulo t.
+  At the six levels N in 1.355, subtracting the term τ(m/N) when N divides m gives
+  w(m) aₘ(E) modulo the full rational torsion order.
+- **Lean.** `Corners/InertTwists/TauScaling`, especially `tau_square_scale_iff` and `six_tau`.
+  **Classical links.** Ramanujan, Hecke and van der Pol (1951). **Interactions.** 1.355–1.356.
+
+### 1.362 Simultaneous splitting and iterated square scaling (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Two discriminants](NODES-AND-SCALING.md#5-one-progression-two-quadratic-fields).
+- **Statement.** For q prime congruent to 3 modulo 4 and M positive, arbitrarily large primes
+  r ≡ −1 modulo 60qM are inert at −q. Every prime dividing 15qM splits at −r with the
+  two classes distinct at every conductor prime to that prime. The index change m ↦ r^(2j)m
+  preserves the ideal count at −q, τ modulo 60 and the coefficients of 1.361 at levels dividing M
+  modulo their torsion orders. The point systems required in 1.360 remain to be constructed.
+- **Lean.** `Corners/InertTwists/Auxiliary` and `CommonScale`, especially `exists_common_scale`.
+  **Classical links.** Dirichlet's theorem, Heegner splitting, Rankin–Selberg coefficients.
+  **Interactions.** 1.356, 1.360–1.361.
+
+### 1.363 A common root and the character sum on the twist (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Twist and trace](HEEGNER-TWISTS.md#2-why-the-order-of-operations-matters).
+- **Statement.** For q prime congruent to 3 modulo 4, every imaginary quadratic K has
+  √(−q) in K[q]. One choice defines the point map at all conductors divisible by q.
+  The base trace equals the twist of the integral signed sum over Gal(K[q]/K).
+- **Lean.** `Corners/InertTwists` modules GenusRoot, RelativeTrace, TwistMap and TwistedOrbit.
+  **Classical links.** Reciprocity, Bauer, quadratic twists. **Interactions.** 1.338, 1.362.
+
+### 1.364 Distribution of twisted Heegner points (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Conductor square](HEEGNER-TWISTS.md#3-the-conductor-square).
+- **Statement.** At 17a1, 73a1, 89b1 and 113a1, for every distinct twisting prime q ≡ 3
+  modulo 4, arbitrarily large auxiliary discriminants support the point tower. For every
+  T ⊆ S the trace from S to T is the lower point times the product of the twisted
+  Frobenius traces at S ∖ T. For level-pᵐ places with p odd, the scalar is divisible
+  by p^(m·|S ∖ T|).
+- **Lean.** CMChart, HeegnerNorm, TwistFrobenius, TwistedPoint, PrimeModels,
+  TwistedSystem, TwistedDescent. **Classical links.** CM and Hecke. **Interactions.** 1.362–1.363.
+
+### 1.365 The remaining inputs for twisted descent (17 Dec 2026)
+
+- **Status.** [Lean, branch, conditional] [Descent fields](HEEGNER-TWISTS.md#4-what-reaches-the-selmer-bound).
+- **Statement.** S1, S2 and S5 hold for the constructed points at every depth. Given
+  S3ₖ with k prime to the descent prime, sign −1 in S4 and the bottom trace bound,
+  the global input of 1.360 follows for a finite exceptional set containing N and q
+  and an auxiliary field unramified at q.
+- **Lean.** `ReadySource.deep` and `ReadySource.globalInput` in TwistedDescent.
+  **Classical links.** Kolyvagin. **Interactions.** 1.360, 1.363–1.364.
+
+### 1.366 Frobenius on every twisted Heegner conjugate (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Reduction through the conductor square](FROBENIUS-TWISTS.md).
+- **Statement.** In 1.363–1.365, away from N, q and the divisors of twice the chart
+  denominator, S3₂ holds for all four families at arbitrary depth. Restriction
+  bijects the vertical kernels. The sign of Frobenius on √(−q) cancels the
+  conductor sign change. Doubling kills the Fricke translation and is a unit
+  at every odd descent prime.
+- **Lean.** `conductorSquare`, `ReadySource.trace_frob`, `PrimeModel.frobenius`,
+  `PrimeModel.exists_frobenius_tower` and `ReadySource.global_of_conjugation`.
+  **Classical links.** Kronecker, Fricke, Kolyvagin. **Interactions.** 1.360, 1.363–1.365.
+
+### 1.367 Reversal and the sign at a gap (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Frobenius pencil](FROBENIUS-TWISTS.md#4-what-the-pencil-remembers).
+- **Statement.** At good unramified primes an odd fundamental twist preserves
+  the integral degree pencil up to a determinant-one shear. The normalized
+  point-count matrix is invariant under reversal. The twist acts by the sign
+  raised to the gap between indices, preserving every finite sample's
+  characteristic polynomial. For negative sign the full matrix is unchanged
+  exactly at trace zero.
+- **Lean.** `twist_degree_shear`, `countToeplitz_reverse`, `countBlock_twist_charpoly`
+  and `countToeplitz_twist_eq_iff`. **Classical links.** Hasse, Weil.
+  **Interactions.** Hub/FrobeniusPencil, Hub/RelativePencil, S75/WeilPencil.
+
+### 1.368 Realization and matching for the inert prime twists (17 Dec 2026)
+
+- **Status.** [Lean, branch, conditional] [Siegel–metaplectic BSD](FROBENIUS-TWISTS.md#3-the-siegelmetaplectic-bsd-conjecture).
+- **Statement.** For each of the four families with N nonsquare modulo q, the
+  twisted form gives a datum with rank zero and leading value Ω A²/4 given
+  its rank-zero tower witness at Nq². For any datum matching is equivalent
+  to the odd Selmer orders. Given S4 and the trace bound for each odd prime
+  on towers as in 1.366, only the reverse divisibilities at primes dividing A/2
+  remain in that equivalence.
+- **Lean.** `metaplectic_iff_realization_and_strong`, `squareDatum`, the four
+  `primeDatum` constructors, `FamilyData.matches_iff_selmer` and
+  `LocalFamily.tower_matching`. **Classical links.** Gross, Böcherer, Tate.
+  **Interactions.** 1.360, 1.366, GrossZagier/SiegelMetaplecticBSD.
+
+### 1.369 Reflection on CM classes and the sign on twisted points (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Three signs](CONJUGATION-TWISTS.md#2-three-signs-and-a-trace).
+- **Statement.** Conjugation inverts the CM class at every positive conductor.
+  For the inert families, conjugation and the opposite level prime both negate
+  √(−q). The Fricke sign −1 survives twisting and tracing. S4 holds on the
+  undoubled points, with a projected Artin translate and torsion correction.
+- **Lean.** `conj_jPic_inv`, `jPic_real_iff`, `artin_star_cls'_neg`,
+  `PrimeSource.conj_of_root`. **Classical links.** Complex multiplication,
+  Artin reciprocity, Fricke. **Interactions.** 1.363–1.366.
+
+### 1.370 Complete systems over one auxiliary field (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Conjugation and tower](CONJUGATION-TWISTS.md).
+- **Statement.** The doubled systems satisfy S1–S5 with sign −1, uniformly in
+  descent prime and depth. For any positive M a single auxiliary field works
+  for all eligible prime models at levels dividing M. In particular the four
+  twists from the common progression share a field and embedding.
+- **Lean.** `ReadySource.doubled`, `PrimeModel.exists_complete_tower`,
+  `exists_common_tower`, `four_complete`. **Classical links.** Dirichlet,
+  Heegner, Kolyvagin. **Interactions.** 1.365–1.366, 1.369.
+
+### 1.371 Integer combinations of the trace coordinates (17 Dec 2026)
+
+- **Status.** [Lean, branch, conditional] [Integral test](CONJUGATION-TWISTS.md#3-the-arithmetic-test-on-bottom-traces).
+- **Statement.** Every nonzero b in the subgroup of integral trace coordinates
+  yields finiteness of Ш and #Ш dividing b². Membership of 2ᵏ(A/2) for some k
+  gives all odd upper bounds. Only reverse divisibilities at primes dividing
+  A/2 then remain for strong BSD. Membership is open.
+- **Lean.** `LocalFamily.sha_dvd_coordinate`, `LocalFamily.finite_of_basePoint`,
+  `LocalFamily.matching_of_relation`. **Classical links.** Mordell–Weil,
+  Kolyvagin. **Interactions.** 1.360, 1.368, 1.370.
+
+### 1.372 Quaternary sums in every genus (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Criterion and level eleven](CONJUGATION-TWISTS.md#4-a-criterion-in-all-genera).
+- **Statement.** For finite rational combinations of positive even quaternary
+  lattices, a nonzero Fourier coefficient in genus r implies nonvanishing in
+  every genus ≥ r. Genus-one cancellation, an admissible nonzero fundamental
+  principal coefficient and Böcherer's identity suffice for the rank-zero
+  tower of a nonzero form. Verified for the existing lift at 11. The twisted
+  forms at Nq² still require these inputs.
+- **Lean.** `QuaternarySum.all_higher`, `QuaternarySum.Arithmetic.tower`,
+  `yoshidaCusp11_all_higher`, `matching_of_arithmetic`. **Classical links.**
+  Siegel, Yoshida, Gross, Böcherer. **Interactions.** 1.251, 1.368, 1.371.
+
+### 1.373 Trace coordinates and the normalized height subgroup (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Rank and regulator](HEIGHT-TWISTS.md#1-a-square-for-every-trace).
+- **Statement.** An infinite-order bottom trace forces rank one over K.
+  For every complete source unramified at q the height divided by the
+  regulator is the square of a generating integral coordinate, including
+  zero for torsion. If the coordinates generate dℤ the ratios generate d²ℤ.
+  Odd division of the coordinates is equivalent to division of the point.
+- **Lean.** `ReadySource.height_index`, `LocalFamily.height_lattice`,
+  `LocalFamily.odd_division`. **Classical links.** Néron–Tate, Mordell–Weil,
+  Kolyvagin. **Interactions.** 1.370, 1.371.
+
+### 1.374 Gross comparison and the finite list of trace witnesses (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Two squares](HEIGHT-TWISTS.md#2-comparing-the-two-squares).
+- **Statement.** For B = A/2 the central ratio C is B². Strong BSD implies
+  every trace is B times a point over its auxiliary field. Generating 4ᵏC
+  by normalized heights suffices for all odd upper bounds. Given a first
+  positive height ratio b², this last condition for some k is equivalent
+  to finding witnesses at the odd primes where vₚ(b) exceeds vₚ(B).
+  Nonvanishing, the witnesses and the reverse Selmer bounds remain open.
+- **Lean.** `grossCentral17` and companions, `ReadySource.division_of_strong`,
+  `GrossCentral.compare_lattices`, `GrossCentral.test_from_height`.
+  **Classical links.** Gross, Tate, Kolyvagin. **Interactions.** 1.371–1.373.
+
+### 1.375 The η² character of the twist shear (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Trace residues](HEIGHT-TWISTS.md#4-what-a-change-of-coordinates-remembers).
+- **Statement.** For negative twist sign the unique matching lower
+  unipotent shear is STᵃS⁻¹ for the original Frobenius trace a.
+  The weight-one η² multiplier reads a modulo twelve. Reversing the
+  twist preserves the phase exactly when six divides a.
+- **Lean.** `twist_degree_shear_iff`, `etaSq_slash_pencilShear_eq_iff`,
+  `twist_shear_phases_eq_iff`. **Classical links.** Dedekind, Weil.
+  **Interactions.** 1.31, 1.368.
+
+### 1.376 The two halves of a genus-character orbit (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Taking half](NONVANISHING-TWISTS.md#2-taking-half-without-dividing-an-arbitrary-point).
+- **Statement.** Choose an imaginary quadratic field with prime absolute
+  discriminant, q inert and prescribed levels split. The two halves R,S
+  of the conductor-q orbit each contain h(q+1)/2 terms. Their sum is a_q
+  times the lower trace P. For even a_q the point R−(a_q/2)P twists to a
+  K-rational half of the bottom trace.
+- **Lean.** `exists_splitAuxiliary_inert`, `ReadySource.trace_at_twist_prime`,
+  `ReadySource.half_descent`. **Classical links.** Dirichlet, Gauss, Hecke.
+  **Interactions.** 1.370, 1.373.
+
+### 1.377 The missing half of the Fricke translation (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Cusp orders](NONVANISHING-TWISTS.md#3-keeping-the-cusp-translation).
+- **Statement.** Reflection changes the untwisted half by h·#E(𝔽q)/2
+  times the cusp point. The 2-part of #E(𝔽q) matches its order, four at
+  17 and two at 73, 89 and 113. The difference is nonzero. Inertia and
+  the quadratic two-division calculation rule out a torsion half.
+- **Lean.** `ReadySource.half_defect`, `frob_eight17`, `frobeniusTrace_mod_four_ns`,
+  `ReadySource.infinite_of_defect`. **Classical links.** Fricke, Néron–Ogg–Shafarevich.
+  **Interactions.** 1.369, 1.376.
+
+### 1.378 Infinite-order traces and finite rational Ш (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Nonvanishing](NONVANISHING-TWISTS.md).
+- **Statement.** For every prime q congruent to 3 modulo 4 with level N
+  nonsquare modulo q in the four families, arbitrarily large auxiliary
+  prime discriminants give rank one over K and normalized height 4b²,
+  b odd. The rational twist has finite Ш of order dividing b². The common
+  progression admits simultaneous nonvanishing over the same field.
+- **Lean.** `ReadySource.height_primitive`, `CuspTest.nonvanishing`,
+  `nonvanishing17` and companions, `four_nonvanishing`, `simultaneous_finite_sha`.
+  **Classical links.** Kolyvagin, Néron–Tate. **Interactions.** 1.371, 1.373, 1.377.
+
+### 1.379 A single odd Selmer level and one factor of four (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Arithmetic comparison](NONVANISHING-TWISTS.md#5-what-remains-for-strong-bsd).
+- **Statement.** Every odd multiple of b² gives a Selmer group isomorphic
+  to Ш. Strong BSD and matching a supplied datum are each equivalent to
+  the order at b² being (A/2)². In the height subgroup test one may take
+  k = 1 whenever any k works. The exact order is open.
+- **Lean.** `TraceResult.one_level`, `TraceResult.four_suffices`.
+  **Classical links.** Kummer, Selmer, Tate. **Interactions.** 1.368, 1.374, 1.378.
+
+### 1.380 Minimum-shell recovery in every genus (17 Dec 2026)
+
+- **Status.** [Lean, branch] [The shifted theta boundary](THETA-BOUNDARY.md).
+- **Statement.** With last coset minimum m and multiplicity r the factor
+  exp(2πmt)/r recovers the parent on a block diagonal in every genus.
+  At each genus all components are simultaneously nonzero at some point.
+- **Lean.** `normalized_tower`, `tower_simultaneous_ne_zero`.
+  **Classical links.** Siegel boundary, Gaussian summation.
+  **Interactions.** 1.251, 1.372.
+
+### 1.381 The A₂ sign words and the transverse derivative (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Sign words](THETA-BOUNDARY.md).
+- **Statement.** A rank-one Gram target selects exactly a sign word and
+  its global negative, with multiplicity three each. The pinned coefficient
+  vectors are independent. The genus-two minimum-shell difference first
+  appears at the third transverse derivative, with value 36(2πi/3)³.
+- **Lean.** `TernaryShell.independent`, `TernaryShell.transverse_deriv`,
+  `TernaryShell.third_contact`. **Classical links.** Fourier–Jacobi expansion.
+  **Interactions.** 1.372, 1.380.
+
+### 1.382 The rational exponent and trace division (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Odd traces](ODD-TRACES.md).
+- **Statement.** The rational Ш exponent divides every trace coordinate
+  and each trace point over its auxiliary field, including any successive
+  half. For normalized height 4b² in the inert construction, level |b|
+  already captures the entire rational Ш.
+- **Lean.** `TraceWitness.structure_bound`, `LocalFamily.exponent_dvd_trace`,
+  `ReadySource.division_by_exponent`, `TraceResult.linear_level`.
+  **Classical links.** Kolyvagin's 1991 structure theorem, Kummer descent.
+  **Interactions.** 1.378, 1.379.
+
+### 1.383 Simultaneous local detection (17 Dec 2026)
+
+- **Status.** [Lean, branch] [The two classes](ODD-TRACES.md#2-how-one-inert-place-sees-two-classes).
+- **Statement.** For p odd and n positive, one Kolyvagin place outside
+  any finite set preserves the order of a prescribed restricted Selmer
+  class and all p-divisibilities through depth n for a prescribed point.
+- **Lean.** `kummer_anti`, `LocalFamily.one_place`, `TraceResult.local_test`.
+  **Classical links.** Chebotarev and the two conjugation eigenspaces.
+  **Interactions.** 1.379, 1.382.
+
+### 1.384 Normalize the point before testing primitivity (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Joint criterion](ODD-TRACES.md#1-the-two-remaining-tests).
+- **Statement.** B = A/2. The lower divisibility B² ∣ #Sel at |B| forces
+  division of every trace by B. Together with a depth-one witness for
+  each excess odd prime on the divided points it is equivalent to strong
+  BSD and 2B in the trace lattice. Both inputs remain open in general.
+- **Lean.** `ReadySource.division_of_lower`, `TraceResult.primitive_test`,
+  `LocalFamily.linear_lower`, `TraceResult.local_matching`.
+  **Classical links.** Kummer theory, Gross and Kolyvagin.
+  **Interactions.** 1.379, 1.382, 1.383.
+
+### 1.385 Two actions with square equal to negation (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Paired factors](ODD-TRACES.md#4-a-conditional-four-cycle)
+  and [A₂ projections](THETA-BOUNDARY.md#4-the-two-odd-residue-classes).
+- **Statement.** At equality in the primary bound, paired cyclic factors
+  admit a rotation of period four on nonzero elements. Independently the
+  A₂ gap has exact period four under z ↦ iz. The two projected first
+  nonzero derivatives are 36c³ and 180c⁵. No comparison map is known here.
+- **Lean.** `TraceWitness.primary_rotation`, `TernaryShell.gap_rotation_iff`,
+  `TernaryShell.quarterPart_leading`.
+  **Classical links.** Kolyvagin, cyclic character projections.
+  **Interactions.** 1.381, 1.382.
+
+### 1.386 Detecting primitivity on the derivative point (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Point test](DERIVATIVE-LOWER.md#1-the-three-tests).
+- **Statement.** In the doubled tower at depth m+1 and any finite
+  index, the class has order p^(m+1) exactly when its derivative point
+  is indivisible by p in the corresponding ring class field.
+- **Lean.** `derivative_zero_iff`, `derivative_primitive_iff`, `ring_primitive_iff`.
+  **Classical links.** Kummer theory, Kolyvagin derivatives.
+  **Interactions.** 1.382, 1.383.
+
+### 1.387 A second singleton by reciprocity (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Conditional lower bound](DERIVATIVE-LOWER.md#2-where-the-square-comes-from).
+- **Statement.** At depth m+1 take a nonzero bottom class and a full
+  order singleton whose localization at its own prime dies under p.
+  A second prime supplies a second class. After descent one localization
+  detects factors p^m in both the kernel and the image. In the four
+  families the earlier upper bound gives exact primary order p^(2m).
+- **Lean.** `fixed_selmer_lift`, `lower_of_singletons`, `strict_primitive_lower`,
+  `SingletonInput.exact_primary`.
+  **Classical links.** Chebotarev, Tate local duality, Kolyvagin.
+  **Interactions.** 1.383, 1.386.
+
+### 1.388 The singleton criterion for the Gross square (17 Dec 2026)
+
+- **Status.** [Lean, branch] [Sufficient criterion](DERIVATIVE-LOWER.md#3-returning-to-the-gross-square).
+- **Statement.** With B = A/2, the inputs of 1.387 at every prime
+  of B give the lower divisibility at |B| and force |B| to divide
+  the exponent of Ш. Ordinary trace witnesses at the remaining odd
+  primes of one nonzero trace coordinate then suffice for strong BSD.
+  Existence of the inputs remains open.
+- **Lean.** `FirstDerivatives.lower`, `TraceResult.strong_of_singletons`,
+  `FirstDerivatives.exponent_eq`.
+  **Classical links.** Gross, Kolyvagin.
+  **Interactions.** 1.382, 1.384, 1.387.

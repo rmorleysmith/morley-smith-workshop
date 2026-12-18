@@ -1,4 +1,4 @@
-# The corners: key facts and links (16 Dec 2026)
+# The corners: key facts and links (17 Dec 2026)
 
 This file is the fixed reference for the corners programme. For each fact it gives:
 - the statement;
@@ -7,14 +7,14 @@ This file is the fixed reference for the corners programme. For each fact it giv
 - the classical result it reaches.
 
 The argument is in `docs/CORNERS-PROGRAMME.md` and the survey of earlier material is in `docs/CORNERS-MAP.md`. The
-entries are STRUCTURES 1.324–1.334, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
+entries are STRUCTURES 1.324–1.362, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
 
 **Status tags**
 
 | Tag | Meaning |
 |---|---|
 | `[Lean]` | A theorem on this branch, printing only the standard axioms. |
-| `[Lean, lane]` | On a lane branch, awaiting review and merge. |
+| `[Lean, lane]` or `[Lean, branch]` | On a lane branch, awaiting review and merge. |
 | `[script]` | Exact and asserted. |
 | `[classical]` | A published theorem, recalled with its source. |
 | `[reading]` | An interpretation. |
@@ -116,7 +116,8 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - `ψ_E` is congruent to a constant vector modulo exactly `#E(ℚ)_tors`.
 - `#E(ℚ)_tors` divides `num((p − 1)/12)`.
 - Status: `[script]` 13 curves and 87 classes (1.327; first seen in 1.318); `[Lean]` at 11, 17, 19, 73, 89 and 113
-  (`torsion_precision{p}`, 1.334).
+  (`torsion_precision{p}`, 1.334). `[Lean, branch]` The same modulus is exact on all degree-zero
+  pairings and all positive-index Hecke coefficients (1.355).
 - Classical: Mazur (1977), the Eisenstein ideal.
 
 **K11. The two points at infinity carry the torsion.**
@@ -166,27 +167,32 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 **K16. Both sides are volumes.**
 - The lattice side is a Tamagawa number (Siegel; Weil).
 - The BSD side is a Tamagawa number (Bloch 1980; Bloch–Kato 1990).
-- The conjecture of 1.251 (`SiegelMetaplecticTateEquivalenceConjecture`) is equivalent to BSD as formalised, so the
-  content lies in the instances.
+- The conjecture of 1.251 requires a datum for every curve. Given a datum, matching it is equivalent to
+  BSD together with finiteness of `Ш` (`matchesTateBSD_iff_birchSwinnertonDyer_and_finite_sha`).
 - Status: `[Lean]` `GrossZagier/SiegelMetaplecticBSD`; `[reading]` the bridge is Waldspurger's theorem.
 
-**K17. `Ш` is a squared amplitude, and corners carry their symmetry into it.**
-- Through Gross's formula, `#Ш(E^D)·∏c/#tors²` is, for inert `D`, a fixed multiple of `t_D²/√|D|·Ω(E^D)^{−1}`.
-- At 11, `D = −3` and `D = −67` both land on the hexagonal class. The amplitudes are `−2` and `−6`, and the orders of
+**K17. The rank-zero BSD prediction for `Ш` involves a squared amplitude.**
+- For inert `D` with `t_D ≠ 0`, Gross's formula and rank-zero BSD predict that
+  `#Ш(E^D)·∏c/#tors²` is a fixed multiple of `t_D²/√|D|·Ω(E^D)^{−1}`.
+- At 11, `D = −3` and `D = −67` both land on the hexagonal class. The amplitudes are `−2` and `−6`, and the predicted orders of
   `Ш` are `1` and `9 = w_c²` (1.335).
 - Status: `[Lean]` both Gross formulas; `[Lean]` for `E₉₉ = 11a3 ⊗ χ₋₃`, `L/Ω = m₁₁(−3)²/4 = 1` with no hypotheses
   (1.338); `[Lean]` `L(f₁₁ ⊗ χ₋₆₇, 1) = 9·Ω` and, at 11, `4|u|·L(f ⊗ χ_D, 1) = Ω(E^D)·m(D)²` for every `D` (1.340);
-  `[script]` `#Ш·∏c/#tors² = κ_E t_D² λ(D)` at 3503 pairs over eight families (1.340).
-  `[Lean]` at 11a1, for every odd inert `D`: `BSD(E^D)` holds exactly when `#Ш·∏c/#tors² = m₁₁(D)²/4`, and the
-  conjecture's datum matches Tate's exactly then; at a hexagonal corner the quotient is `(3h(D)/u)²` (1.343).
+  `[script]` `#Ш_an·∏c/#tors² = κ_E t_D² λ(D)` at the 2949 nonvanishing pairs in the 3503-row table (1.340).
+  `[Lean]` at 11a1 for odd inert `D` with `m₁₁(D) ≠ 0`, BSD with finite `Ш` is equivalent to rank zero,
+  finite `Ш` and `#Ш·∏c/#tors² = m₁₁(D)²/4`. Given a datum, it matches Tate's exactly then.
+  Also, at a hexagonal corner the quotient is `(3h(D)/u)²` (1.343).
   At 17 and 19 the same equivalence holds, with `8π²⟨f, f⟩ = ΩΩ⁻` proved; at `17a1 ⊗ χ₋₆₄₃` the value is
   `81 = (w_c·h)²` (1.347). `[Lean]` The same equivalence at 67, 73, 89, 109 and 113, with Petersson identities
   proved by certified lattice index and 49 unconditional instances (1.352).
+  `[Lean, branch]` The seven comparisons at 17–113 now use T022 for Gross’s Proposition 6.4, including
+  the case `D = 4m` with `m` odd at 17 and 19. See [the precise hypotheses](INERT-TWISTS.md#4-the-precise-remaining-bsd-statement).
 
 **K18. The rank ladder.**
-- `ord L(f ⊗ χ_D, 1) = π_D + 2·[t_D = 0]`. The parity bit `π_D` records where the CM points of discriminant `D` live:
+- The rule `ord L(f ⊗ χ_D, 1) = π_D + 2·[t_D = 0]` uses the relevant Gross or Gross–Zagier input and,
+  when the amplitude vanishes, a nonvanishing certificate for the next permitted derivative. The parity bit `π_D` records where the CM points of discriminant `D` live:
   in the configurations at `N` when `N` is inert (Eichler's count `2h(D)`, `π_D = 0`), or on `X₀(N)` as Heegner points
-  when `N` splits (count `0`, `π_D = 1`). The amplitude is a lattice sum (inert) or a Heegner point (split).
+  when `N` splits (quaternion embedding count `0`, `π_D = 1`). The amplitude is a lattice sum (inert) or a Heegner point (split).
 - Status: `[Lean]` the rule and rungs 0–2 (1.337); the parity bit as `e(D) = 0` at nine levels, and
   `rank (37b1 ⊗ χ₋₁₃₉)(ℚ) = 3` unconditionally (1.342); rung 1 at `11a1 ⊗ χ₋₁₉`, `χ₋₄₃` with no hypotheses, and the
   three `−139` Heegner points on one line, their trace zero with no hypothesis, so `ord = 3` rests on Gross–Zagier
@@ -207,14 +213,167 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   vertex figure. `[Lean]` 1.345, 1.350: at 43–113 the equilibrium is the meet of every newform's hyperplane, and every
   orbit's theta series is a proved newform.
 
+**K20. The class number constrains the amplitude.**
+- For inert negative fundamental D, write U for the full number of quadratic units. If
+  `wᵢ ψᵢ ≡ c (mod m)` for all i, then `U t_D ≡ 4 c h(D) (mod 4m)`. A unit residue c
+  forces `m ∣ h(D)` whenever the amplitude vanishes.
+- Status on the review branch: `[Lean, branch]` 1.354. At 17, 73, 89 and 113 the modulus
+  is even, so every inert prime discriminant has analytic order zero by genus theory.
+  See [the proof and scope](INERT-TWISTS.md), including the arithmetic obligations in K17.
+
+**K21. The same inertness condition gives the two rank statements.**
+- At 17a1, 73a1, 89b1 and 113a1, twist by −q for q prime, q ≡ 3 modulo 4 and (p/q) = −1.
+  The odd class number gives nonvanishing, and the local quartics give rank zero and Ш[2] trivial.
+- The isogeny and its dual have composite [2]. Their rational image indices multiply to 4 · 2ʳ.
+  At the inert prime the Rankin–Selberg ideal counts satisfy r_K(p²m) = r_K(m).
+- Status on this branch is `[Lean, branch]` 1.356. Infinitely many prime twists satisfy weak BSD
+  at all four levels simultaneously. [Derivation and remaining equality](PRIME-TWIST-FAMILIES.md).
+
+**K22. The finite factors cancel in the four prime-twist families.**
+- Under K21, #W(ℚ) = 2 and c_p = c_q = 2. All other local factors are one. The amplitude
+  A is 2 modulo 4. Strong BSD is equivalent to #Ш = (A/2)², including finiteness.
+- Put m = vℓ(|A/2|). At every odd prime the exact test is #Sel_{ℓ^(2m+1)} = ℓ^(2m).
+  The upper divisibilities alone imply finiteness. These divisibilities remain open in general.
+- Status on this branch is `[Lean, branch]` 1.357–1.358. [Proof and hypotheses](ODD-SELMER.md).
+
+**K23. The graph lattice sees the target's two-torsion.**
+- The span M of the Gaussian conjugate graphs has index two in the plane with basis H and classD4.
+  The two classes coincide in the ambient reduction and form a basis in M/2M. They correspond
+  equivariantly to the two points with x = D(u ± 8i). Their sum is the rational point (0,0).
+- Status on this branch is `[Lean, branch]` 1.359. See [the comparison](ODD-SELMER.md#4-what-the-gaussian-graphs-detect).
+
+**K24. The nodal index scales with ramification.**
+- At Iₙ the index is n or gcd(2,n). Over a quadratic field it divides en with e = 1 or 2,
+  and continues to divide en over the unramified tower. This supplies the local condition
+  at p for all odd moduli when n is a power of two, including nonsplit reduction.
+- Status on this branch is `[Lean, branch]` 1.360. [All finite places](NODES-AND-SCALING.md#2-an-all-places-statement).
+
+**K25. A common progression preserves three coefficient calculations.**
+- For any divisor t of 60, τ(r²m) ≡ τ(m) modulo t for all m iff the prime r is −1 modulo t.
+  Taking r ≡ −1 modulo 60qM also preserves the ideal counts at −q and the base coefficients
+  modulo torsion at the six levels dividing M. The prescribed primes split at −r.
+- Status on this branch is `[Lean, branch]` 1.361–1.362. [Proof and scope](NODES-AND-SCALING.md).
+
+**K26. The Heegner trace repeats over every interval of conductors.**
+- Twist the original point at qf, trace down to f, then apply the Legendre sign of f.
+  Removing any set of fresh Kolyvagin primes multiplies the lower point by the product
+  of their twisted Frobenius traces. At level pᵐ each removed prime contributes at
+  least m powers of p. The trace to K is a single integral genus-character sum.
+- Status on this branch is `[Lean, branch]` 1.363–1.365. [Point construction and open inputs](HEEGNER-TWISTS.md).
+
+**K27. The conductor sign cancels the root sign under Frobenius.**
+- At every depth, each conjugate reduces after doubling to Frobenius of the
+  corresponding lower conjugate after doubling. The same multiplier works
+  at every odd descent prime. K30 supplies conjugation. Trace divisibility remains open.
+- Status on this branch is `[Lean, branch]` 1.366. [Conductor square](FROBENIUS-TWISTS.md).
+
+**K28. The sign survives in the gaps of the point-count matrix.**
+- Twisting preserves the proper class of the Frobenius degree pencil and the
+  characteristic polynomial of every finite sample of the point-count matrix.
+  A negative twist sign is visible at gap one exactly when the trace is nonzero.
+- Status on this branch is `[Lean, branch]` 1.367. [Pencil and reversal](FROBENIUS-TWISTS.md#4-what-the-pencil-remembers).
+
+**K29. The same odd Selmer tests decide metaplectic matching.**
+- At the four inert prime twists the analytic datum is constructed given
+  the rank-zero tower witness at the twisted level. For any datum the
+  matching condition is equivalent to the exact odd Selmer orders.
+- Status on this branch is `[Lean, branch]` 1.368. [Realization and matching](FROBENIUS-TWISTS.md#3-the-siegelmetaplectic-bsd-conjecture).
+
+**K30. Two root signs cancel, preserving the Fricke sign.**
+- The singular modulus of class a is real exactly when a² = 1. Conjugation
+  and the Artin translate of the opposite level prime both negate √(−q).
+  All five point relations hold for the doubled system. One auxiliary field
+  works across the four levels for the common progression.
+- Status on this branch is `[Lean, branch]` 1.369–1.370. [Reflection and signs](CONJUGATION-TWISTS.md).
+
+**K31. Coordinates of traces from different fields can be combined.**
+- For every nonzero integer b in the subgroup they generate, Ш is finite
+  and #Ш divides b². An infinite-order trace suffices for finiteness.
+  K35 now supplies such coordinates in the four families.
+- Status on this branch is `[Lean, branch, conditional]` 1.371. [Integral test](CONJUGATION-TWISTS.md#3-the-arithmetic-test-on-bottom-traces).
+
+**K32. A nonzero quaternary coefficient forces survival in all higher genera.**
+- Fourier uniqueness and the Siegel boundary limit work for any finite
+  rational combination of positive even quaternary lattices. The level-eleven
+  Yoshida sum survives in all genera from two upwards.
+- Status on this branch is `[Lean, branch]` 1.372. [Arithmetic criterion](CONJUGATION-TWISTS.md#4-a-criterion-in-all-genera).
+
+**K33. The normalized trace heights generate the square of the coordinate subgroup.**
+- If the coordinates generate dℤ, the heights divided by their respective
+  regulators generate d²ℤ. For the four families the central ratio is
+  (A/2)². Strong BSD implies each bottom point is divisible by A/2 over
+  its own field. In the opposite direction, generating the central ratio
+  up to a power of four suffices for the upper bound.
+- Status on this branch is `[Lean, branch]` 1.373–1.374. [Comparison and remaining tests](HEIGHT-TWISTS.md).
+
+**K34. The η² character of the sign-changing shear reads the trace modulo 12.**
+- Among lower unipotent shears the degree pencils determine the parameter.
+  The forward and reverse phases coincide precisely for traces divisible by six.
+- Status on this branch is `[Lean, branch]` 1.375. [The selected shear](HEIGHT-TWISTS.md#4-what-a-change-of-coordinates-remembers).
+
+**K35. The Fricke translation forces nonvanishing in the four families.**
+- Choose q inert in the auxiliary field, of odd class number h. The half
+  trace on E changes by h·#E(𝔽q)/2 times the rational cusp point under
+  conjugation. This point has order two. An infinite-order trace results,
+  with normalized height 4b² for odd b. The rational Ш is finite of order
+  dividing b². All four traces can use the same auxiliary field.
+- Status on this branch is `[Lean, branch]` 1.376–1.378. [The nonvanishing proof](NONVANISHING-TWISTS.md).
+
+**K36. One odd Selmer level captures the entire rational Ш.**
+- For b as in K35, every odd multiple of b² gives a Selmer group isomorphic
+  to Ш. Strong BSD is equivalent to the order at b² being (A/2)².
+  The order evaluation remains open. One factor of four suffices in K33.
+- Status on this branch is `[Lean, branch]` 1.379. [The single-level test](NONVANISHING-TWISTS.md#5-what-remains-for-strong-bsd).
+
+**K37. Every last coset recovers the parent after minimum-shell normalization.**
+- In every genus there is one point where all components are nonzero.
+  For A₂ the two nonzero labels separate at third order in the first
+  joint shell. Fixing one sign yields independent Gram coefficient vectors.
+- Status on this branch is `[Lean, branch]` 1.380–1.381. [The shifted boundary](THETA-BOUNDARY.md).
+
+**K38. The Sha exponent divides the integral trace coordinates.**
+- In K36 every odd multiple of |b| already suffices. The exponent divides
+  the trace point and each of its successive halves in the auxiliary field.
+- Status on this branch is `[Lean, branch]` 1.382. [The linear level](ODD-TRACES.md).
+
+**K39. One place detects both classes.**
+- A point and a rational odd prime-power Selmer class have opposite
+  conjugation signs in torsion cohomology over K. A single inert place
+  preserves the order of the restricted class and all point divisibilities
+  through the chosen depth. With the lower Selmer bound at |A/2|, testing
+  the trace inclusion reduces to local nondivision by p after normalization.
+- Status on this branch is `[Lean, branch]` 1.383–1.384. [The two tests](ODD-TRACES.md#1-the-two-remaining-tests).
+
+**K40. Two distinct rotations square to negation.**
+- Sharpness in the primary order bound gives a choice of paired cyclic
+  coordinates. Every nonzero element then has period four under rotation.
+  Independently, the two A₂ projections start at degrees three and five.
+  A comparison of the actions remains open.
+- Status on this branch is `[Lean, branch]` 1.385. [The two projections](THETA-BOUNDARY.md#4-the-two-odd-residue-classes).
+
+**K41. One suitable derivative gives two factors in the Selmer order.**
+- Full order of a Kolyvagin class at any finite index is detected by
+  nondivision of the derivative point by p in its own field. For a
+  singleton at depth m+1, add nondivision of the trace by p^(m+1)
+  and vanishing of p times the localization at its own prime.
+  Reciprocity then gives a second class and the lower factor p^(2m).
+- Status on this branch is `[Lean, branch]` 1.386–1.387. [The proof](DERIVATIVE-LOWER.md).
+
+**K42. The first derivative constrains the exponent.**
+- The singleton criterion at all primes of B = A/2 forces |B| to divide
+  the exponent of Ш. With 2B in the trace lattice this gives equality.
+  Several shorter pairs could give the predicted order without satisfying
+  this condition. Existence of suitable derivatives remains open.
+- Status on this branch is `[Lean, branch]` 1.388. [The restriction](DERIVATIVE-LOWER.md#4-why-higher-indices-matter).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |
 |---|---|---|---|
 | 1 | the configurations at `p` | equilibrium plus modes, one mode per curve (K7, K8) | `[Lean]` row 0 of the equilibrium; the rest is `[script]`, with the Lean lane running |
-| 2 | a mode | the central value: amplitude at a corner, squared, equals `L(E, 1)·L(E^D, 1)/c_D` (K15) | `[Lean]` at the `SmallD` levels |
+| 2 | a mode | the central value: amplitude at a corner, squared, equals `L(E, 1)·L(E^D, 1)/c_D` (K15) | `[Lean]` at the `SmallD` levels and `[Lean]` by T022 at ten levels for inert fundamental D |
 | 3 | the central value | Tate's BSD at rank 0: `L(E^D, 1)/Ω = #Ш·∏c_v/#tors²` | `[Lean]` at the strong-BSD instances (1.297, 1.326); in general, the conjecture |
-| 4 | `#tors` | the precision of the mode against the equilibrium, and the difference of the two cusps (K10, K11) | `[script]`; `[classical]` |
+| 4 | `#tors` | the precision of the mode against the equilibrium, and the difference of the two cusps (K10, K11) | `[Lean, branch]` for the six modes (1.355), `[classical]` for the cusps |
 | 5 | parity | the mirror at `p` decides whether the central value is forced to vanish; odd modes vanish at the corners (K13) | `[script]`; `[classical]` |
 | 6 | rank `> 0` | at split corners, the Heegner point replaces the squared amplitude by a height (Gross–Zagier), with the rank rule of 1.325 | `[Lean]` with Gross–Zagier as a named hypothesis |
 
@@ -238,8 +397,9 @@ In the tower of levels `(2, 3, N)`:
 
 ## Open, in order of value for BSD
 
-1. **The trace formula in general.** Done at 13 levels (1.334). The general case needs Eichler's optimal-embedding
-   theorem: Gemini task T022, with the identity checked at 651 pairs (1.335).
+1. **Construct the class list at arbitrary odd prime level.** Finite tables at 13 levels (1.334).
+   `[Lean]` T022 proves the trace formula for
+   every positive m on any supplied class list (1.353).
 2. **Strong BSD for a corner twist,** with `#Ш` read off `ψ_E(corner)²`. At conductor 99 the quotient
    `L/Ω = m₁₁(−3)²/4` and `Ш[2] = 0` are proved (1.338). What remains is `Ш[p] = 0` at odd `p`, through a level-99
    Heegner system. `lane/amplitude-sha` covers the family.
