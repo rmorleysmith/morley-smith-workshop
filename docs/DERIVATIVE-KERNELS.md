@@ -6,6 +6,11 @@ classes with the order and localization properties below.** Lean proves
 the count and the splittings, and gives a second criterion for producing
 such a chain. The supply of these arithmetic inputs remains open.
 
+[The exceptional even derivative](SILENT-DERIVATIVES.md) gives a
+separate route. The singleton orders determine the rational primary
+exponent. At valuation one a local condition on the supplied support
+suffices under a bound on the negative group over the quadratic field.
+
 As before, take 17a1, 73a1, 89b1 or 113a1 of level $N$ and a prime
 $q\equiv3\bmod4$ with $N$ a nonsquare modulo $q$. Write $W=E^{-q}$,
 $B=A/2$ for the signed half-amplitude and $m=v_p(|B|)$ at an odd prime $p$.
@@ -278,11 +283,12 @@ conditions here are proved directly in this branch.
 
 From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.ChainMatching`, then
-`TauTrack.Corners.InertTwists.RepeatPrimitive` and finally
-`TauTrack.Corners.InertTwists.MeanIteration` separately under the
+`TauTrack.Corners.InertTwists.RepeatPrimitive`,
+`TauTrack.Corners.InertTwists.MeanIteration` and finally
+`TauTrack.Corners.InertTwists.SilentSource` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 3,003 declarations across 188 application modules
+cap. The audit checked 3,148 declarations across 201 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 703 public application theorems. Only `propext`,
+covered 727 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.

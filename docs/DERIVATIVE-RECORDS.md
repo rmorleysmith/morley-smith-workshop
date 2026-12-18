@@ -142,6 +142,11 @@ Producing the primitive witness and excluding both negative alternatives
 remain open in general. In particular, rank one over $K$ alone does not
 exclude extra negative Selmer classes.
 
+The [exceptional support argument](SILENT-DERIVATIVES.md) now
+determines the rational exponent from the singletons and locates a
+minimal exceptional subset inside the given witness. It explains
+what all the primes of that subset have to do to Kummer classes.
+
 ## 4. The arithmetic–harmonic iteration
 
 On a sharp pair let $x,y$ denote the two endpoint kernel sizes, and

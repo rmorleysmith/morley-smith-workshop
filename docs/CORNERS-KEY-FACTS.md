@@ -444,6 +444,22 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, branch]` 1.402.
   [The mean iteration](DERIVATIVE-RECORDS.md#4-the-arithmeticharmonic-iteration).
 
+**K54. Singletons determine the rational primary exponent.**
+- At exact trace depth m, a singleton order bound of p^(k+1) for every
+  auxiliary prime is equivalent to annihilation of rational primary Ш
+  by p^k under the family hypotheses. At positive m one primary element
+  of order p^m suffices for the full paired count.
+- Status on this branch is `[Lean, branch]` 1.404.
+  [The rational exponent](SILENT-DERIVATIVES.md#1-the-rational-exponent).
+
+**K55. Where an exceptional even derivative can occur.**
+- At valuation one under the negative bound, a primitive witness with
+  trivial rational primary Ш contains at least two primes where every
+  K-point has zero local Kummer class modulo p². Detecting a K-point
+  at all but at most one witness prime forces the paired count.
+- Status on this branch is `[Lean, branch]` 1.405.
+  [Local test](SILENT-DERIVATIVES.md#4-a-finite-local-test-at-valuation-one).
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

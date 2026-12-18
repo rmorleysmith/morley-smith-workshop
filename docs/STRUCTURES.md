@@ -12016,3 +12016,31 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   **Classical links.** Gauss reduction, Dirichlet's class number formula,
   Gross (1987) Proposition 6.4.
   **Interactions.** 1.353, 1.397.
+
+### 1.404 The rational exponent from singletons (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Exponent comparison](SILENT-DERIVATIVES.md#1-the-rational-exponent).
+- **Statement.** At exact trace valuation m, the singleton orders at
+  modulus p^(m+1) are all at most p^(k+1) precisely when p^k kills
+  rational primary Ш, under the complete source and local hypotheses.
+  For m positive one primary element of order p^m forces the paired
+  count p^(2m). No negative bound is required.
+- **Lean.** `singleton_above_fixed`, `singleton_exponent`,
+  `ReadySource.primary_criterion`, `ReadySource.exact_of_order`.
+  **Classical links.** Kolyvagin derivatives, local Tate duality.
+  **Interactions.** 1.398–1.401.
+
+### 1.405 Minimal even support and Kummer comparison (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Exceptional support](SILENT-DERIVATIVES.md#2-inside-the-actual-witness).
+- **Statement.** Under flat singletons and small negative p-torsion,
+  a minimal rise to b+1 forces each of its primes to kill p^(m-b)
+  times every K-point's Kummer class at modulus p^(m+1). On any set
+  of primes killing the divided trace all derivatives lie on its line.
+  Odd derivatives vanish. At m = 1, local detection at all but at most
+  one prime of a primitive witness suffices for the paired count under
+  the negative bound, without assuming flatness.
+- **Lean.** `trace_support`, `silent_tower`, `derivative_kummer_iff`,
+  `exceptional_support`, `ReadySource.exact_of_visible`.
+  **Classical links.** Kummer descent and the finite–singular relation.
+  **Interactions.** 1.401, 1.404.
