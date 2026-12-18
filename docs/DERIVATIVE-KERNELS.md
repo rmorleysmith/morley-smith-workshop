@@ -73,6 +73,9 @@ strict kernel.
 of scalars and classes. At one prime with a normalized layer, the old
 odd peak test is equivalent to a definite unit and an auxiliary trace
 witness. The comparison passes through the rational primary group.
+[Arithmetic layers](ARITHMETIC-LAYERS.md) explains the synthetic
+countercheck, the geometric twist map and the normalized Gross period.
+[Source hypotheses](DEFINITE-SOURCES.md) separates the cases at three.
 
 [One deformed norm](DEFORMED-NORM.md) gives a point-level test for
 these gains. On a support of size $r>0$, each inverse generator
@@ -391,12 +394,22 @@ From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.OddFactorTest`,
 `TauTrack.Corners.InertTwists.SexticTest`,
 `TauTrack.Corners.InertTwists.BipartiteLocal`,
-`TauTrack.Corners.InertTwists.BipartiteScaling` and
-`TauTrack.Corners.InertTwists.BipartiteComparison` separately under the
+`TauTrack.Corners.InertTwists.BipartiteScaling`,
+`TauTrack.Corners.InertTwists.BipartiteComparison`,
+`TauTrack.Corners.InertTwists.BipartiteExistence`,
+`TauTrack.Corners.InertTwists.BipartiteRank`,
+`TauTrack.Corners.InertTwists.GeometricSelmer`,
+`TauTrack.Corners.InertTwists.GrossIntegralExamples`,
+`TauTrack.Corners.InertTwists.GrossIntegralFinite`,
+`TauTrack.Corners.InertTwists.GrossSimplex`,
+`TauTrack.Corners.InertTwists.DefiniteTraces`,
+`TauTrack.Corners.InertTwists.DefiniteInertia`,
+`TauTrack.Corners.InertTwists.DefiniteCharacters` and
+`TauTrack.Corners.InertTwists.DefinitePair` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 7,332 declarations including 3,743 theorems
-across 414 application modules
+cap. The audit checked 8,256 declarations including 4,455 theorems
+across 433 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 1,298 public application theorems. Only `propext`,
+covered 1,408 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.

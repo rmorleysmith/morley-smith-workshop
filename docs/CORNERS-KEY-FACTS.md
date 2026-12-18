@@ -684,6 +684,14 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - Status on this branch is `[Lean, conditional]` 1.450–1.453.
   [The first definite unit](DEFINITE-TOWER.md).
 
+**K84. Three values project the Gross simplex.**
+- In the four families a hexagonal corner contributes 3. Ordinary
+  corners contribute ±1. Except at discriminant −3, divisibility
+  of B by three is exactly balance of the two ordinary counts mod 3.
+  The twist isomorphism now respects all Selmer conditions.
+- Status on this branch is `[Lean]` 1.454–1.456.
+  [Arithmetic realizations](ARITHMETIC-LAYERS.md) in 1.457 remain conditional.
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

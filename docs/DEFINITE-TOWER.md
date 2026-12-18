@@ -8,11 +8,12 @@ the next operation removes the new, shorter row. A single integer
 survives this entire process. It measures the common divisibility of
 the coefficients at the cores.
 
-**Status in Lean.** The induction, the common defect, the finite-depth
-comparison and the four base-curve certificates are proved. The
-application to a twist takes a normalized finite system as input.
-Constructing these systems and proving their primitivity remain open.
-The separate [Siegel witness](#6-return-to-the-four-families) is also needed.
+**Status in Lean.** The [arithmetic layer test](ARITHMETIC-LAYERS.md)
+proves that existence of the old abstract layer already includes the
+paired upper bound. The geometric twist map and integral root comparison
+are proved. Arithmetic realizations, primitivity and the separate
+[Siegel witness](#6-return-to-the-four-families) remain open. See the
+[source hypotheses](DEFINITE-SOURCES.md) for the distinctions at three.
 
 ## 1. A diagram to read by columns
 
@@ -148,10 +149,10 @@ exhibits the two signed lines at the workshop's Kolyvagin places over the
 full coefficient ring. With the stated good reduction and Galois
 hypotheses, either sign $\epsilon$ gives diagonal entries
 $\epsilon,r\epsilon$ for residue cardinality $r$.
-Compare [Sweeting, Definition 3.1.2](https://arxiv.org/pdf/2012.11771#page=12).
+Compare [Sweeting, Definition 3.1.2](https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/7/2334/files/2026/06/kolyvagin-conj.pdf#page=20).
 This supplies finite local linear algebra only. The passage to patched
 primes, the level-raised forms and the two reciprocity laws still need
-proof. [Sweeting's Theorem D](https://arxiv.org/pdf/2012.11771#page=3)
+proof. [Sweeting's Theorem D](https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/7/2334/files/2026/06/kolyvagin-conj.pdf#page=4)
 uses first nonvanishing to measure coranks. The test here asks for a unit.
 
 ## 6. Return to the four families
@@ -161,10 +162,9 @@ is proved for all four original curves using the existing base BSD
 theorems. The rational odd Selmer group vanishes. Over an imaginary
 quadratic field conjugation acts by $-1$ on the entire odd Selmer group
 of the base curve. Indeed the trace of any class descends, hence vanishes.
-A supplied twist isomorphism on the two quadratic Selmer groups which
-reverses this sign then gives an isomorphism to the rational twist
-Selmer group. The geometric construction of this map, including its
-local conditions, is open.
+[The explicit twist](../tau-track/TauTrack/Corners/InertTwists/GeometricExplicit.lean)
+reverses this sign, including on the local Kummer conditions. Descent
+therefore identifies the quadratic group with the rational twist group.
 
 [Layer.ofQuadratic](../tau-track/TauTrack/Corners/InertTwists/BipartiteMatching.lean)
 uses this descent. A layer requires the finite system, a first coefficient
@@ -200,11 +200,8 @@ The theorem `definite_of_arithmetic` accepts the existing
 for constructing such a datum. Finding those quaternary sums at level
 $Nq^2$ remains a distinct construction.
 
-**Next arithmetic checks.** Construct the sign-reversing Selmer map from
-[the torsion isomorphism](../tau-track/TauTrack/Corners/InertTwists/OddImage.lean)
-and verify the Kummer conditions at completions. Compare the integral
-Gross scalar with $B$ including stabilizers, periods and local factors.
-Realize the residual exchange, duality, detection and reciprocity inputs
-for actual level-raised classes. Check the exceptional primes separately,
-including $3$ and primes dividing $Nq$. Finally one needs a primitive
-reading or an independent lower bound.
+**Next arithmetic checks.** Construct the [actual local and raised data](ARITHMETIC-LAYERS.md#4-what-an-arithmetic-realization-must-supply)
+and prove the two reciprocity laws, detection, residual exchange and
+duality. Treat primes dividing the level or field discriminant separately.
+At a genuinely raised core compare local factors and periods before
+using any [rank-zero input](DEFINITE-SOURCES.md#4-the-precise-role-of-rank-zero-bsd).

@@ -12648,3 +12648,43 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `residual_iff_nine`.
 - **Interactions.** 1.452, [admissibility at three](DEFINITE-TOWER.md#5-what-happens-at-three).
   The signed basis does not supply level raising or reciprocity.
+
+### 1.454 What the bare layer assumes (18 Dec 2026)
+
+- **Statement.** For nonzero B, existence of a layer is equivalent to
+  a paired group of half-length at most the valuation of B. For zero B
+  it requests only paired shape. An explicit synthetic system proves
+  the converse on natural-number sites.
+- **Lean.** `layer_nonempty_iff`, `layer_zero`, `Bipartite.Model.system`.
+- **Interactions.** 1.452, [the review test](ARITHMETIC-LAYERS.md#1-a-test-of-the-old-interface).
+
+### 1.455 The integral projection of the simplex (18 Dec 2026)
+
+- **Statement.** The weighted eigenfunction on the four positive CM
+  orbits takes values in {3, 1, −1}. With multiplicities x, y, z the
+  integral sum is 3x+y−z = uB. At q=3 the quadratic unit index u is 3.
+  The primitive finite eigenlines are certified at odd prime powers.
+- **Lean.** `orbitSum_units`, `period_eq`, `finite_period_eq`, `simplex`,
+  `ordinary_balance`, `three_digits`, `corner_three`, `period17_m227`.
+- **Interactions.** [Gross points](CONVEX-HULLS.md#2-gross-points-in-the-simplex),
+  [the mod-three test](ARITHMETIC-LAYERS.md#2-what-the-convex-hull-measures-at-three).
+
+### 1.456 Quadratic transport and residual characters (18 Dec 2026)
+
+- **Statement.** The twist coordinates preserve all local Kummer conditions
+  and negate conjugation. On the base curves two shears over every
+  quadratic field exclude a stable residual covector line at odd primes.
+- **Lean.** `SelmerTwist.ofDegreeOne`, `SelmerTwist.ofRoot`, `exists_moving`,
+  `Model.transport`, `Root.no_character`, `definite_inertia`.
+- **Interactions.** 1.452–1.453, [source hypotheses](DEFINITE-SOURCES.md).
+
+### 1.457 Arithmetic supports and first nonzero depth (18 Dec 2026)
+
+- **Statement.** With actual signed sites, modified groups, normalized
+  periods and compatible arithmetic data, root jump parity suffices
+  for the finite count. At a prime half-amplitude this gives the raised
+  pair test. At a clipped root with r full rows and a visible remaining
+  profile the first nonzero even reading occurs at size 2r.
+- **Lean.** `Realization.exact_count`, `Model.definite`, `Model.matches_iff`,
+  `Model.prime_pair`, `System.clipped_minimum`, `System.first_nonzero`.
+- **Interactions.** 1.454–1.456, [remaining inputs](ARITHMETIC-LAYERS.md#4-what-an-arithmetic-realization-must-supply).
