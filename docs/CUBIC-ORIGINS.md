@@ -1,5 +1,9 @@
 # The cubic coefficient remembers the origins
 
+[Ring class coefficients](RING-CLASS-COEFFICIENTS.md) identifies the ideal below
+with the content of a class-group element, recovers it from the relative
+augmentation square modulo the cube and records the control at $-167$.
+
 [Two passes](TWO-PASSES.md) · [Coefficients and descent](SECONDARY-DESCENT.md) · [Ledger](STRUCTURES.md) §§1.462, 1.466–1.469
 
 A test at level 17 produced a surprise. With $D=-199$ and conductor

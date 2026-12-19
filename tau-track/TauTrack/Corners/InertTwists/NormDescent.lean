@@ -67,11 +67,11 @@ theorem compare_direct (hg : ∀ g : Γ s, g • next H s - next H s ∈ nsmulRa
   rw [twice,orbit,← Finset.sum_const,← Finset.sum_sub_distrib]
   exact AddSubgroup.sum_mem _ (fun g _ => hg g)
 
-theorem secondary_zero :
-    secondary H s hp odd hd h hA hu = 0 ↔ twice H s ∈ nsmulRange (p^d) := by
-  let D := datum H s hp odd hd h hA
-  obtain ⟨R,hR⟩ := exists_nsmul_eq_of_isUnit (W := E) hu ((H.level s).incl (twice H s))
-  change D.kappa hu = 0 ↔ _
+/-- Applies to every iterated trace at the same level. -/
+theorem datum_zero {x : A s}
+    (D : DescentDatum (H.level s).N (p^d) ((H.level s).incl x)) :
+    D.kappa hu = 0 ↔ x ∈ nsmulRange (p^d) := by
+  obtain ⟨R,hR⟩ := exists_nsmul_eq_of_isUnit (W := E) hu ((H.level s).incl x)
   rw [D.kappa_eq_descentClass hu hR]
   constructor
   · intro hz
@@ -92,6 +92,10 @@ theorem secondary_zero :
     (T := (H.level s).incl a) (fun _ hn => (H.level s).smul_incl_of_mem a hn)
     (by rw [zero_smul, zero_add, ← map_nsmul]; exact congrArg (H.level s).incl ha.symm)
   rwa [zero_zsmul] at he
+
+theorem secondary_zero :
+    secondary H s hp odd hd h hA hu = 0 ↔ twice H s ∈ nsmulRange (p^d) :=
+  datum_zero H s hu (datum H s hp odd hd h hA)
 
 end SecondTrace
 end TauTrack.Corners.InertTwists

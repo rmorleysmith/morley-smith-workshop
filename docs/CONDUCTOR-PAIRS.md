@@ -1,5 +1,7 @@
 # The first conductor pair and the first raised pair
 
+[Fixed reciprocity for both pairs](FIRST-RECIPROCITY.md) · [Fibre coefficients and all 16 cubic checks](RING-CLASS-COEFFICIENTS.md)
+
 [Arithmetic layers](ARITHMETIC-LAYERS.md) · [Hypotheses at three](DEFINITE-SOURCES.md) · [Rank ladder](RANK-BEYOND-THREE.md) · [Ledger](STRUCTURES.md) §§1.114, 1.253, 1.316, 1.349, 1.372, 1.454–1.469
 
 [Two passes](TWO-PASSES.md) · [Cubic origins](CUBIC-ORIGINS.md) · [Secondary descent](SECONDARY-DESCENT.md)
@@ -111,24 +113,24 @@ at every residue origin. The table records exact computations outside Lean.
 The residue depends on the generator convention. Its being a unit does
 not.
 
-| $D$ | $B$ | $\ell,r$ | $a_\ell,a_r$ | $d$ | $L$ |
-|---:|---:|---:|---:|---:|---:|
-| −139 | −3 | 53, 59 | 6, −12 | 3 | 0 |
-| −139 | −3 | 179, 197 | 12, −18 | 3 | 2 |
-| −167 | −3 | 41, 53 | −6, 6 | 3 | 2 |
-| −199 | 3 | 41, 59 | −6, −12 | 3 | 2 |
-| −283 | −3 | 47, 359 | 0, 0 | 3 | 2 |
-| −227 | −5 | 149, 199 | −10, −20 | 5 | 4 |
-| −139 | −3 | 179, 227 | 12, −24 | 3 | 2 |
-| −167 | −3 | 41, 59 | −6, −12 | 3 | 1 |
-| −199 | 3 | 41, 137 | −6, −6 | 3 | 2 |
-| −283 | −3 | 53, 359 | 6, 0 | 3 | 2 |
-| −227 | −5 | 149, 499 | −10, −40 | 5 | 1 |
-| −139 | −3 | 197, 1061 | −18, −18 | 9 | 4 |
-| −139 | −3 | 197, 1187 | −18, 0 | 9 | 6 |
-| −199 | 3 | 197, 593 | −18, 18 | 9 | 0 |
-| −283 | −3 | 197, 359 | −18, 0 | 9 | 6 |
-| −283 | −3 | 197, 593 | −18, 18 | 9 | 3 |
+| $D$ | $B$ | $\ell,r$ | $a_\ell,a_r$ | $d$ | $L$ | $h$ | $p\mid h$ |
+|---:|---:|---:|---:|---:|---:|---:|:---:|
+| −139 | −3 | 53, 59 | 6, −12 | 3 | 0 | 3 | yes |
+| −139 | −3 | 179, 197 | 12, −18 | 3 | 2 | 3 | yes |
+| −167 | −3 | 41, 53 | −6, 6 | 3 | 2 | 11 | no |
+| −199 | 3 | 41, 59 | −6, −12 | 3 | 2 | 9 | yes |
+| −283 | −3 | 47, 359 | 0, 0 | 3 | 2 | 3 | yes |
+| −227 | −5 | 149, 199 | −10, −20 | 5 | 4 | 5 | yes |
+| −139 | −3 | 179, 227 | 12, −24 | 3 | 2 | 3 | yes |
+| −167 | −3 | 41, 59 | −6, −12 | 3 | 1 | 11 | no |
+| −199 | 3 | 41, 137 | −6, −6 | 3 | 2 | 9 | yes |
+| −283 | −3 | 53, 359 | 6, 0 | 3 | 2 | 3 | yes |
+| −227 | −5 | 149, 499 | −10, −40 | 5 | 1 | 5 | yes |
+| −139 | −3 | 197, 1061 | −18, −18 | 9 | 4 | 3 | yes |
+| −139 | −3 | 197, 1187 | −18, 0 | 9 | 6 | 3 | yes |
+| −199 | 3 | 197, 593 | −18, 18 | 9 | 0 | 9 | yes |
+| −283 | −3 | 197, 359 | −18, 0 | 9 | 6 | 3 | yes |
+| −283 | −3 | 197, 593 | −18, 18 | 9 | 3 | 3 | yes |
 
 ## 3. How a unit would force a lower bound
 

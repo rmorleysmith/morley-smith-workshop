@@ -1,5 +1,9 @@
 # Two passes from a conductor pair to the square divisor
 
+**Current lower bound.** [The fixed first law](FIRST-RECIPROCITY.md) gives the
+local identities required of both pairs in `Model.signed_lower`. The
+abstract comparisons below are consequences used in the proof.
+
 [Conductor pairs](CONDUCTOR-PAIRS.md) · [Which inputs carry arithmetic?](ARITHMETIC-LAYERS.md) · [At three](DEFINITE-SOURCES.md) · [Secondary descent](SECONDARY-DESCENT.md) · [Ledger](STRUCTURES.md) §§1.349, 1.454–1.460, 1.466–1.468
 
 **Why should a nonzero scalar give two factors of $p$?** A first pass
@@ -143,7 +147,7 @@ reciprocity, Kummer isotropy and the transverse condition at $x$.
 It does not require the reduced reciprocity sum as a field of the
 response.
 
-For the second pass, [Model.signed_lower](../tau-track/TauTrack/Corners/InertTwists/DefiniteSignedLower.lean)
+For the second pass, [Model.signed_lower_of_supply](../tau-track/TauTrack/Corners/InertTwists/DefiniteSignedLower.lean)
 assumes `OppositeSupply`. Outside a finite exceptional set, both signs
 must be available at the deep Kolyvagin places of depth one. The top
 has a signed singular representative $v$ modulo Kummer. The three
@@ -181,15 +185,17 @@ script's generator convention. The table orders the first pair so
 its first prime is fresh. Transposing a table with the same generators
 preserves the mixed sum by exchanging the two summation indices.
 
-| $D$ | $p$ | First pair | Residue | Second pair | Residue |
-|---:|---:|---:|---:|---:|---:|
-| −139 | 3 | 197, 179 | 2 | 179, 227 | 2 |
-| −167 | 3 | 53, 41 | 2 | 41, 59 | 1 |
-| −199 | 3 | 59, 41 | 2 | 41, 137 | 2 |
-| −283 | 3 | 47, 359 | 2 | 53, 359 | 2 |
-| −227 | 5 | 199, 149 | 4 | 149, 499 | 1 |
+| $D$ | $p$ | First pair | Residue | Second pair | Residue | $h$ | $p\mid h$ |
+|---:|---:|---:|---:|---:|---:|---:|:---:|
+| −139 | 3 | 197, 179 | 2 | 179, 227 | 2 | 3 | yes |
+| −167 | 3 | 53, 41 | 2 | 41, 59 | 1 | 11 | no |
+| −199 | 3 | 59, 41 | 2 | 41, 137 | 2 | 9 | yes |
+| −283 | 3 | 47, 359 | 2 | 53, 359 | 2 | 3 | yes |
+| −227 | 5 | 199, 149 | 4 | 149, 499 | 1 | 5 | yes |
 
-These are exact computations outside Lean. The next useful calculation
+These are exact computations outside Lean. At $-167$, where $3$ does
+not divide the class number, [the first calculation](FIRST-RECIPROCITY.md#5-first-calculation-at-level-17)
+uses the pair $(41,59)$ at 53. The corresponding calculation
 at $-139$ is to construct a response over 197 for the pair $(179,227)$
 and verify its comparisons. That would supply a relaxed class for the
 first pair. The detecting-site responses for that pair are a separate

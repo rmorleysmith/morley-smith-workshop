@@ -1,5 +1,7 @@
 # Higher Kolyvagin derivatives and successive localization kernels
 
+[Fixed local laws](FIRST-RECIPROCITY.md) · [Ring class coefficients](RING-CLASS-COEFFICIENTS.md) · [Iterated trace classes](TRACE-STAGES.md) · [Ledger](STRUCTURES.md) §§1.470–1.476
+
 [Conductor pairs](CONDUCTOR-PAIRS.md) · [STRUCTURES](STRUCTURES.md) §§1.114, 1.253, 1.316, 1.349, 1.372, 1.458–1.469
 
 [Two passes](TWO-PASSES.md) · [Cubic origins](CUBIC-ORIGINS.md) · [Secondary descent](SECONDARY-DESCENT.md)
@@ -421,12 +423,15 @@ From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.RaisedUniqueFree`,
 `TauTrack.Corners.InertTwists.DefiniteWitness` and
 `TauTrack.Corners.InertTwists.DefiniteWitnessGenus` separately under the
-workshop cap. For the next batch the top-level targets are
+workshop cap. The earlier coefficient targets are
 `DerivedSquarefree`, `DerivedCube`, `DerivedCubic`, `NormSelmer`,
-`NormMixedPoint` and `RationalWeight` in the same namespace. With the previous audit targets built, run
+`NormMixedPoint` and `RationalWeight` in the same namespace. Also build `DefiniteForget`,
+`DefiniteFirstLaw`, `DerivedContentDepth`, `DerivedPicAction`,
+`NormChoices`, `NormUnitTower`, `NormUnitDetector` and `NormUnitFresh`.
+With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 9,426 declarations including 5,149 theorems
-across 474 application modules
+cap. The audit checked 10,216 declarations including 5,569 theorems
+across 494 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 1,686 public application theorems. Only `propext`,
+covered 1,806 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.

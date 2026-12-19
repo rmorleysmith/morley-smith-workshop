@@ -48,7 +48,7 @@ def OppositeSupply (E : WeierstrassCurve ℚ) (x y : P) (z : ZMod p) : Prop :=
 variable [IsTotallyComplex K] {W : WeierstrassCurve ℚ} [W.IsElliptic]
   {q N : ℕ} [hq : Fact q.Prime] {A R : ℤ}
 
-theorem Model.signed_lower {x y : P} {z : ZMod p}
+theorem Model.signed_lower_of_supply {x y : P} {z : ZMod p}
     (M : Model K q N E W A R) (h2 : p ≠ 2)
     (h : OppositeSupply E x y z) (hu : IsUnit z)
     (s : ∃ d : G, Relaxed (Sum.inl x) d) : p^2 ∣ selmerSize W p := by

@@ -1,5 +1,8 @@
 # What survives after the first derivative vanishes?
 
+[Successive trace classes](TRACE-STAGES.md) gives the prime-to-class-number criterion,
+the fresh residue test and the induction past the boundary at three.
+
 [The deformed norm](DEFORMED-NORM.md) · [Two conductor pairs](TWO-PASSES.md) · [Successive kernels](DERIVATIVE-KERNELS.md) · [Ledger](STRUCTURES.md) §§1.349, 1.462–1.465
 
 Suppose the leading coefficient of a deformed Heegner norm is divisible

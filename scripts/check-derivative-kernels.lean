@@ -1,3 +1,23 @@
+import TauTrack.Corners.InertTwists.DefiniteBoundary
+import TauTrack.Corners.InertTwists.DefiniteComparison
+import TauTrack.Corners.InertTwists.DefiniteFirstLaw
+import TauTrack.Corners.InertTwists.DefiniteForget
+import TauTrack.Corners.InertTwists.DefiniteReciprocity
+import TauTrack.Corners.InertTwists.DerivedContent
+import TauTrack.Corners.InertTwists.DerivedContentDepth
+import TauTrack.Corners.InertTwists.DerivedContentInjective
+import TauTrack.Corners.InertTwists.DerivedContentPic
+import TauTrack.Corners.InertTwists.DerivedContentRelative
+import TauTrack.Corners.InertTwists.DerivedPic
+import TauTrack.Corners.InertTwists.DerivedPicAction
+import TauTrack.Corners.InertTwists.NormChoices
+import TauTrack.Corners.InertTwists.NormIterate
+import TauTrack.Corners.InertTwists.NormPrecision
+import TauTrack.Corners.InertTwists.NormUnit
+import TauTrack.Corners.InertTwists.NormUnitClass
+import TauTrack.Corners.InertTwists.NormUnitDetector
+import TauTrack.Corners.InertTwists.NormUnitFresh
+import TauTrack.Corners.InertTwists.NormUnitTower
 import TauTrack.Corners.InertTwists.DefiniteDouble
 import TauTrack.Corners.InertTwists.DefiniteRelax
 import TauTrack.Corners.InertTwists.DefiniteRelaxLocal
@@ -458,7 +478,7 @@ import TauTrack.Corners.InertTwists.DefiniteCharacters
 Run under the workshop memory cap with `lake env lean ../scripts/check-derivative-kernels.lean`
 from tau-track after building the imported modules. Walk the .olean constants to include
 private theorems and compiler-generated declarations as well as the public statements.
-Extends check-derivative-lower.lean through the geometric twist map, integral Gross periods, two-pass lower bounds and secondary descent.
+Extends check-derivative-lower.lean through the geometric twist map, integral Gross periods, fixed reciprocity laws, relative theta coefficients and iterated descent.
 -/
 
 open Lean
@@ -482,4 +502,4 @@ private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Com
 
 run_cmd do
   checkNamespace `TauTrack.Corners.Embeddings 21 1203
-  checkNamespace `TauTrack.Corners.InertTwists 474 5149
+  checkNamespace `TauTrack.Corners.InertTwists 494 5569

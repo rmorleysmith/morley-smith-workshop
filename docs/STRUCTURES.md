@@ -12809,3 +12809,77 @@ See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the 
 - **Lean.** `Jet.reflected_cubic`, `Pair.cubic_trace`, `Pair.rebase_coeff`,
   `Pair.cubic_range`, `Pair.cubic_dichotomy`.
 - **Interactions.** 1.462, 1.464, 1.466–1.467. [The −199 example](CUBIC-ORIGINS.md)
+
+### 1.470 What is left when local maps are forgotten (19 Dec 2026)
+
+- With both homomorphisms free, an edge exists precisely when a zero
+  predecessor forces the outgoing Kummer condition. At a unit the
+  abstract seed is equivalent to a nonzero relaxed class. Any unit can
+  replace another in the abstract square and its response predicate.
+- [DefiniteForget](../tau-track/TauTrack/Corners/InertTwists/DefiniteForget.lean) proves `comparison_iff`,
+  `seed_iff`, `Square.reunit` and `Responds.reunit`.
+- See [the two passes](TWO-PASSES.md) and §§1.454, 1.468, 1.471.
+
+### 1.471 Fixed local readings for the two pairs (19 Dec 2026)
+
+- A fixed tame character and inverse Frobenius give both parallel
+  comparisons at a conductor prime. At the raising prime a fixed
+  signed vector in the singular quotient reads all four classes.
+  The seed uses the same local equations. Constructing compatible
+  arithmetic sheets remains open, including at nonordinary three.
+- `Axis.closed_iff`, `Frame.read_eq`, `Model.realizes_unique`,
+  `Model.signed_lower` and `Pair.signed_lower`.
+- See [the finite first law and its sources](FIRST-RECIPROCITY.md)
+  and §§1.316, 1.349, 1.468, 1.470.
+
+### 1.472 Two Artin directions above the class group (19 Dec 2026)
+
+- Outside the exceptional unit discriminants the relative ring class
+  group at two distinct inert primes is the product of their two
+  cyclic directions. Each choice of origins is a section of sets.
+  Multiplication and inversion give translations and reflected charts.
+- `PicGrid.forget_surjective`, `Pair.picAxes`, `Pair.onPic_moment`,
+  `Pair.onPic_mul_moment`, `Pair.onPic_div_moment`.
+- See [the chart](RING-CLASS-COEFFICIENTS.md) and §§1.114, 1.253,
+  1.349, 1.466, 1.469.
+
+### 1.473 Two augmentation ideals (19 Dec 2026)
+
+- In the relative square modulo the cube the mixed term retains
+  each class coefficient, at every permitted precision. The ideal of
+  attainable cubics is the content of this vector. In the base class
+  group ring, reflection forces a zero-sum vector into the augmentation
+  square at odd modulus. At −199 the projected vector at 197·593 is
+  nonzero in degree two modulo three, by finite calculation.
+- `Pair.picTheta_actual`, `Pair.picTheta_project`, `Pair.picTheta_dvd_cubics`,
+  `Pair.classTheta_content` and `Pair.classTheta_square`.
+- See [the 16 pairs](RING-CLASS-COEFFICIENTS.md) and §§1.462, 1.469, 1.472.
+
+### 1.474 The class number in the second trace (19 Dec 2026)
+
+- The leading derivative is primitive modulo $p$ or the secondary
+  class exists. If $p\nmid h_K$, one powered transversal detects the
+  secondary class and its multiple by $h_K$ recovers the double trace.
+- `SecondTrace.card_deep`, `SecondTrace.primitive_or_secondary`,
+  `ReadySource.secondary_doubled`.
+- See [the split auxiliary examples](TRACE-STAGES.md) and §§1.464, 1.475.
+
+### 1.475 A residue test for the entire order (19 Dec 2026)
+
+- A fresh prime beyond any finite exclusion detects every annihilating
+  power of $p$ on the secondary class simultaneously. A nonzero
+  obstruction at the support instead rules out the Selmer condition.
+- `SecondTrace.fresh`, `SecondTrace.twice_nonzero_iff_fresh` and
+  `SecondTrace.detect_at`.
+- See [the local tests](SECONDARY-DESCENT.md) and §§1.464, 1.474.
+
+### 1.476 One trace per shift (19 Dec 2026)
+
+- With $b$ spare digits the shift to offset $n$ is valid through
+  $n=p^{b+1}-2$. Within range, vanishing at the previous stage allows
+  one more trace and Kummer descent. After all prior vanishings the
+  class is independent of each transversal separately. This controls
+  existence and choices, leaving nonvanishing and later local tests open.
+- `normPoint_precision`, `SecondTrace.stage_iff`, `afterZero_zero`,
+  `third_at_three_zero`, `afterZero_independent`.
+- See [the precision rule](TRACE-STAGES.md) and §§1.462–1.464, 1.474–1.475.

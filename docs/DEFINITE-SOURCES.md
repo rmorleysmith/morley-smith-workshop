@@ -1,5 +1,9 @@
 # Which hypotheses enter the definite tower?
 
+[First reciprocity at nonordinary three](FIRST-RECIPROCITY.md#4-what-is-available-at-nonordinary-three)
+matches the fixed local equations to the 94-page text, including the
+remaining distinction between finite and patched quantifiers.
+
 [Conductor pairs](CONDUCTOR-PAIRS.md) · [STRUCTURES](STRUCTURES.md) §§1.114, 1.253, 1.316, 1.349, 1.372, 1.458–1.469
 
 [Version concordance](CONDUCTOR-PAIRS.md#4-the-finite-and-patched-statements) gives the v3 and author-version numbers for the finite derivatives and distinguishes the patched reciprocity laws.
