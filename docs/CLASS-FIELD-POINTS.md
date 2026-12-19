@@ -1,14 +1,22 @@
 # Class-field points and the lower bound for Ш
 
-19 December 2026 · [Structures](STRUCTURES.md) §§1.477–1.482 · [Point tables](CLASS-FIELD-TABLES.md) · [Four families](PRIME-TWIST-FAMILIES.md)
+19 December 2026 · [Theta module and mass](THETA-MODULE.md) · [Cubic pairing](CYCLIC-PAIRING.md) · [Structures](STRUCTURES.md) §§1.477–1.482 · [Point tables](CLASS-FIELD-TABLES.md) · [Four families](PRIME-TWIST-FAMILIES.md)
 
 At level 17 and discriminant −643 the Gross vector is constant, with value −3 on
 three classes. The predicted order of Ш is 81. How many of those
 classes can the Hilbert class field explain? **Exactly nine.** Two
 independent cubic points give the lower bound. A certified calculation
 in a different field, of degree eight, gives the upper bound at the
-first 3-Selmer layer. This leaves a very specific question about
-division by three.
+first 3-Selmer layer. The [pairing calculation](CYCLIC-PAIRING.md)
+now shows that these classes lift to order nine. The resulting
+subgroup has order 81. An upper bound on the full group remains open.
+
+**Scope.** Exact points give a lower bound by the predicted source
+divisor in 38/38 nonempty rows. In 37/38 the two predicted numbers
+agree. Neither count proves equality for Ш. Among the 87 rows with
+$B^2>1$, the predicted Hilbert source covers the full target in 37,
+half the 3-adic valuation at −643, and none in 49. In 46 of those
+49 the target prime does not divide the class number.
 
 There are two lattices here. The first is the free module on quaternionic
 ideal classes. Projecting the CM orbit onto its primitive eigenline gives
@@ -182,6 +190,41 @@ derivative of order $10^{-39}$. The −23 control gives $L(E/F,1)\simeq
 1.370316$ and only $x=7,11/4$ in the original box. These decimals
 play no part in the certificates.
 
+### What remains to instantiate in Lean
+
+[At139.lower_of_cover](../tau-track/TauTrack/Corners/InertTwists/Class139.lean) is conditional. Its other
+arguments also fix the quadratic field, the root, embeddings and
+conjugation. The three substantial tasks are as follows.
+
+* **Cover.** Construct the continuous cubic character from the sextic
+  splitting field over $K$, lift a generator, prove its kernel fixes
+  $a$, prove the base points torsion and produce a common torsion
+  annihilator congruent to 1 modulo 3 upstairs. This needs field
+  descent and torsion control, a substantial separate formalization.
+* **Places.** Prove splitting at 17 and good integral reduction with
+  inertia in the kernel elsewhere. The discriminant and local field
+  comparison are the main costs. [ClassLocal](../tau-track/TauTrack/Corners/InertTwists/ClassLocal.lean)
+  already turns those statements into local triviality.
+* **Reductions.** Construct both additive maps on the actual lattice
+  with compatible primes and generator, identify the residue models
+  at 41 and 283 and check all eight readings after torsion clearing.
+  The finite arithmetic is short. Relating reduction of geometric
+  points to those explicit residue maps is a separate task.
+
+For the upper bound I searched TauTrack for `E17Q` with 139, 643,
+`1 35` and `1 161`, `upper_of_deep` and `Class139`, and inspected
+`Corners/ShaAmplitude/Package1719`, [OddBSD](../tau-track/TauTrack/Corners/InertTwists/OddBSD.lean),
+[PrimaryTest](../tau-track/TauTrack/Corners/InertTwists/PrimaryTest.lean), [DeepBounds](../tau-track/TauTrack/Corners/InertTwists/DeepBounds.lean)
+and [CompleteTower](../tau-track/TauTrack/Corners/InertTwists/CompleteTower.lean). I found no instantiation
+of `FamilyData.upper`'s `hb` at either twist. It requests all odd
+primes, including those away from $B$. Its default test order at
+three is 27 at −139 and 243 at −643. `DeepInput.bound` still needs
+the auxiliary system, bad-place conditions and the appropriate
+nondivisibility of its trace. The last comparison with $B$ remains
+a substantial arithmetic task independent of the three lower-bound
+inputs above. The external first-layer descent at −643 alone cannot
+supply this upper bound.
+
 ## 4. Why −643 separates the predictions
 
 Here $F=\mathbb Q[a]/(a^3-2a-5)$ and $\theta=-3(1+s+s^2)$.
@@ -193,6 +236,17 @@ $\mathrm{Ш}(W)[3]$.
 
 For the reverse inequality use [Schaefer and Stoll, Propositions 4.6
 and 6.4, §§5–7](https://www.mathe2.uni-bayreuth.de/stoll/papers/p-descent-long.pdf).
+More precisely, [Proposition 6.4 and Corollary 7.1](https://www.mathe2.uni-bayreuth.de/stoll/papers/p-descent-long.pdf#page=12)
+apply to a prime $p$, a Galois-stable spanning subset
+$X\subset E[p]\setminus\{0\}$ and $G=\mathrm{Gal}(K(E[p])/K)$.
+The sufficient condition is $p\nmid |G|$ **or** $p\nmid |X|$.
+Section 5(i) requires Weil evaluation on first cohomology to be
+“injective both globally and locally”. The target after Kummer
+identification is the multiplicative group of the étale algebra
+of $X$ modulo $p$-th powers. Proposition 4.6 controls ramification
+using places over $p$ and those with Tamagawa factor divisible by
+$p$ on either side of the isogeny. Here their base is $\mathbb Q$,
+the curve is $W$ and the isogeny is multiplication by three.
 Take the whole Galois set of eight nonzero 3-torsion points. It spans,
 and three does not divide eight, so Weil-pairing evaluation injects
 the Selmer group into the point field modulo cubes, unramified outside
@@ -226,11 +280,9 @@ It follows that $\operatorname{rank}E(F)=2$ exactly and the class-field
 source has order nine. The shape $(\mathbb Z/3)^4$ is excluded.
 [The Cassels–Tate pairing](https://klein.mit.edu/~poonen/papers/sha.pdf)
 is alternating and perfect on the finite group, so the 3-primary
-part consists of one pair of equal cyclic factors. **If** the order
-is 81 they are both of order nine. The calculation at depth one
-does not determine their exponent. The next test is whether the two
-classes lift through multiplication by three in Ш, followed by a bound
-on higher lifts. These deductions use external classical results and
+part consists of one pair of equal cyclic factors. The [cyclic pairing](CYCLIC-PAIRING.md)
+now gives exponent **at least nine**. To prove equality at three
+it remains to exclude order 27. These deductions use external classical results and
 exact PARI computations, with no conductor-moment or ordinarity assumption.
 
 ## 5. Which lattice quotient?
@@ -260,8 +312,8 @@ the unramified Hilbert class field cannot contribute 3-classes.
 At 149 every class from the cyclic cubic extension passes the local
 test. At 59 a genuine obstruction remains possible. Finding points
 at 149 would isolate the point-construction issue from that local
-question. At −643 a computation of divisibility in the 9-Selmer group
-would address a different issue, the extra factor in the index.
+question. At −643 the two order-nine lifts account for the extra
+factor in the lower bound.
 
 The parallel with the [principal ideal theorem](https://www.jmilne.org/math/CourseNotes/CFT310.pdf#page=134)
 is that the classes die after extension. Via restriction of scalars this

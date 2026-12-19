@@ -2,10 +2,11 @@
 
 import json
 import re
+from math import gcd
 from pathlib import Path
 
 from capitulation import CURVES, P, field, split_rows, trace_checks, witnesses
-from class_theta import characters
+from class_theta import characters, gross_data
 
 
 def polynomial(s):
@@ -17,6 +18,7 @@ def polynomial(s):
 
 def check(root):
     theta = {}
+    levels = {N: gross_data.Level(N) for N in (17, 73, 89, 113)}
     for line in (root / "theta.jsonl").read_text().splitlines():
         r = json.loads(line)
         N, q = r["N"], r["q"]
@@ -24,9 +26,21 @@ def check(root):
         assert r["theta"][1:] == r["theta"][:0:-1]
         assert sum(r["theta"]) == r["B"] * (3 if q == 3 else 1)
         decoded = dict(r, flags={int(k): v for k, v in r["flags"].items()})
-        assert json.loads(json.dumps(characters(decoded))) == r
+        replay = json.loads(json.dumps(characters(levels[N], decoded)))
+        # The scaled coefficient is descriptive only.
+        for version in (replay, r):
+            version["moment"].pop("scaled_abs_B")
+        assert replay == r
+        m = r["moment"]
+        if N == 17 and m["mass"]:
+            lo = min(m["x"], r["h"] - m["x"])
+            small = -3 if lo == m["x"] else 1
+            indices = [i for i, v in enumerate(r["theta"]) if v == small]
+            step = gcd(r["h"], *(i - indices[0] for i in indices))
+            assert (m["support"] * lo == r["h"] - lo) == (step * lo == r["h"])
         theta[N, q] = r
     assert len(theta) == 200
+    assert sum(r["moment"]["mass"] == 0 for r in theta.values()) == 42
     assert sum(r["agrees"] for r in theta.values()) == 150
     assert [(n, q) for (n, q), r in theta.items() if r["X"] and not r["agrees"]] == [
         (17, 643)

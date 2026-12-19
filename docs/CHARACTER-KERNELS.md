@@ -1,6 +1,6 @@
 # Which class fields can contribute?
 
-19 December 2026 · [Character and point tables](CLASS-FIELD-TABLES.md) · [The map into Ш](CLASS-FIELD-POINTS.md) · [Structures](STRUCTURES.md) §§1.481–1.482
+19 December 2026 · [Theta module and mass](THETA-MODULE.md) · [Cubic pairing](CYCLIC-PAIRING.md) · [Character and point tables](CLASS-FIELD-TABLES.md) · [The map into Ш](CLASS-FIELD-POINTS.md) · [Structures](STRUCTURES.md) §§1.481–1.482
 
 The level-17 twists at −199 and −419 have the same class group $C_9$,
 the same augmentation $-3$ and the same predicted order nine.

@@ -1,6 +1,6 @@
 # Class-field points, character tests and conductors
 
-19 December 2026 · [The map into Ш](CLASS-FIELD-POINTS.md) · [Structures](STRUCTURES.md) §§1.477–1.481 · [Earlier ring class coefficients](RING-CLASS-COEFFICIENTS.md)
+19 December 2026 · [Theta module and mass](THETA-MODULE.md) · [Cubic pairing](CYCLIC-PAIRING.md) · [The map into Ш](CLASS-FIELD-POINTS.md) · [Structures](STRUCTURES.md) §§1.477–1.481 · [Earlier ring class coefficients](RING-CLASS-COEFFICIENTS.md)
 
 ## Reading the evidence
 

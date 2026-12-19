@@ -2,12 +2,14 @@
 
 import json
 import sys
+from fractions import Fraction
 from itertools import product
-from math import isqrt, prod
+from math import gcd, isqrt, prod
 
 import cm_points
 import gross_data
 from capitulation import field
+from theta_module import module
 
 P = gross_data.pari
 gross_data.CURVES.update(
@@ -94,7 +96,47 @@ def row(L, q, counts):
     return data
 
 
-def characters(row):
+def moment(L, row, kernels):
+    """Counts are by type. Combine the reciprocal stabilizers within each type."""
+    h, q, f, n = row["h"], row["q"], row["weights"], row["counts"]
+    raw = sum(row["theta"])
+    u = 3 if q == 3 else 1
+    assert raw == u * row["B"] == sum(a * b for a, b in zip(f, n))
+    assert sum(n) == h
+    precision = gcd(*(a - f[0] for a in f))
+    assert precision == (4 if L.p == 17 else 2)
+    assert (raw - f[0] * h) % precision == 0
+    masses = [Fraction(int(m), int(w)) for m, w in zip(L.mult, L.w)]
+    assert sum(masses) == Fraction(L.p - 1, 12)
+    square = sum(a * a * b for a, b in zip(f, n))
+    assert square == sum(t * t for t in row["theta"])
+    mass = h * square - raw**2
+    support = h - 1 - sum(k["characters"] for k in kernels)
+    assert mass >= 0 and (mass == 0) == (support == 0) == row["norm"]
+    if support == h - 1:
+        assert row["module"]["character_product"] * u ** (2 * h) <= square**h
+    out = {
+        "mass": mass,
+        "squares": square,
+        "unit_index": u,
+        "support": support,
+        "fractions": [str(Fraction(a, h)) for a in n],
+        "equilibrium": [str(a / sum(masses)) for a in masses],
+        "scaled_abs_B": abs(row["B"]) / q**0.25,
+    }
+    if L.p == 17:
+        x = n[f.index(-3)]
+        assert raw == h - 4 * x
+        assert mass == 16 * x * (h - x) == (h - raw) * (3 * h + raw)
+        out.update(x=x, x_over_h=str(Fraction(x, h)))
+        if mass:
+            lo, hi = sorted([x, h - x])
+            assert support * lo >= hi
+            out["support_bound"] = str(Fraction(hi, lo))
+    return out
+
+
+def characters(L, row):
     """Cyclic range. S_d consists of all multiples of d in C_h."""
     h, theta, q, N = row["h"], row["theta"], row["q"], row["N"]
     if len(row["cyc"]) > 1:
@@ -130,13 +172,17 @@ def characters(row):
         assert (d in invariant) == all(k in zeros for k in ds if d % k)
         assert (d in constant) == all(k in zeros for k in ds if k > 1 and d % k == 0)
     e = P.ellinit(gross_data.CURVES[N])
+    info = module(row)
+    assert info["g1"] ** 2 == pred
+    if q == 3:
+        # The uncorrected projection also occurs in the raw group ring.
+        info["before_units"] = module(dict(row, q=None, B=sum(theta)))
     torsion = {}
     parts = {}
-    for p in map(int, P.factor(h * abs(row["B"]))[0]):
+    for p in sorted(set(info["local"]) | ({3} if q == 3 else set())):
         parts[p] = [part(pred, p), part(row["B"] ** 2, p)]
-        if h % p:
-            continue
-        assert (part(h, p) in constant) == row["flags"][p]["vanishes"]
+        if h % p == 0:
+            assert (part(h, p) in constant) == row["flags"][p]["vanishes"]
         # The principal prime (t) over inert t splits completely in H.
         for t in map(int, P.primes([2, 500])):
             if t in (N, p) or P.kronecker(-q, t) != -1:
@@ -152,8 +198,10 @@ def characters(row):
         assert invariant == [9] and constant == [1, 3]
     if N == 73 and q == 751:
         assert zeros == [3, 15]
+    row["module"] = info
     return dict(
         row,
+        moment=moment(L, row, kernels),
         X=kernels,
         invariant_indices=invariant,
         norm_push_indices=constant,
@@ -167,6 +215,13 @@ def characters(row):
 def main(limit):
     for N in [17, 73, 89, 113]:
         L = gross_data.Level(N)
+        E = P.ellinit(gross_data.CURVES[N])
+        assert E.elltors()[0] == (4 if N == 17 else 2)
+        if N == 17:
+            for n, an in enumerate(E.ellan(5000), 1):
+                if n % 17:
+                    delta = int(P.sigma(n) - an)
+                    assert delta >= 0 and delta % 4 == 0
         counts = L.theta_counts(limit)
         # At -3 the unit index is three. The unscaled theta has
         # augmentation 3 B. The unique CM class sits on the order with w=3.
@@ -178,6 +233,7 @@ def main(limit):
             print(
                 json.dumps(
                     characters(
+                        L,
                         {
                             "N": N,
                             "q": 3,
@@ -190,13 +246,13 @@ def main(limit):
                             "counts": [int(i == t) for i in range(L.T)],
                             "norm": True,
                             "flags": {},
-                        }
+                        },
                     )
                 )
             )
         for q in map(int, P.primes([7, limit - 1])):
             if q % 4 == 3 and P.kronecker(-q, N) == -1:
-                print(json.dumps(characters(row(L, q, counts))), flush=True)
+                print(json.dumps(characters(L, row(L, q, counts))), flush=True)
 
 
 if __name__ == "__main__":

@@ -12942,3 +12942,32 @@ See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the 
   $B^2$ in 50 rows. These are computations outside Lean.
 - [The character calculation](CHARACTER-KERNELS.md) and
   [point tables](CLASS-FIELD-TABLES.md).
+
+### 1.483 Theta coinvariants and Selmer control (19 Dec 2026)
+
+- [ThetaControl](../tau-track/TauTrack/Corners/InertTwists/ThetaControl.lean) computes the integral
+  coinvariants and transfers a finite dual comparison to primary
+  shape and order. [The three conjectural forms](THETA-MODULE.md)
+  explain the separate control, finiteness and reflection issues.
+  The tables include 200 integer Smith forms and odd-local parts.
+
+### 1.484 A common cyclic splitting field (19 Dec 2026)
+
+- [Divisor and local computation](CYCLIC-PAIRING.md) outside Lean.
+  The 241 and 631 terms cancel at −643. Together with §1.481 this
+  yields two independent lifts to order nine. The three control
+  pairings are nonzero. The order-27 exclusion remains open.
+
+### 1.485 The saved point lattices (19 Dec 2026)
+
+- [Orbit reductions and relations](CYCLIC-PAIRING.md#what-the-saved-points-generate)
+  give two generating orbits locally at primes dividing the class
+  number in the 37 matched spans. At level 73 and −751 the saved
+  span has rank 12 over the Hilbert field against 20 predicted.
+
+### 1.486 The mass outside the trivial character (19 Dec 2026)
+
+- [ThetaMass](../tau-track/TauTrack/Corners/InertTwists/ThetaMass.lean) proves finite Parseval, the
+  two-corner mass and its endpoints. The [Eisenstein comparison](THETA-MODULE.md#the-eisenstein-vector-and-the-missing-mass)
+  ties §§1.327, 1.334 and 1.355 to the new support test. Equality
+  occurs in 14 of the 39 nonconstant level-17 rows.
