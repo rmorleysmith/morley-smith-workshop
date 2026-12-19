@@ -1,5 +1,9 @@
 # Which hypotheses enter the definite tower?
 
+[Conductor pairs](CONDUCTOR-PAIRS.md) · [STRUCTURES](STRUCTURES.md) §§1.114, 1.253, 1.316, 1.349, 1.372, 1.458–1.461
+
+[Version concordance](CONDUCTOR-PAIRS.md#4-the-finite-and-patched-statements) gives the v3 and author-version numbers for the finite derivatives and distinguishes the patched reciprocity laws.
+
 [Arithmetic layers](ARITHMETIC-LAYERS.md) · [Finite tower](DEFINITE-TOWER.md) · [Conductor derivatives](RANK-BEYOND-THREE.md) · [Four families](PRIME-TWIST-FAMILIES.md)
 
 This is a literature map. The cited theorems have their own arithmetic

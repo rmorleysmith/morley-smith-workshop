@@ -11246,6 +11246,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
 ### 1.349 Ranks four and five in the twist families; depth corrected; Kolyvagin's derived amplitudes mod 3 separate the rungs (17 Dec 2026, probe `probe/rank-beyond-three`)
 
+See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the distinction between conductor derivatives and raised periods.
+
 - **Status.**
   - `[script]`: `docs/RANK-BEYOND-THREE.md`; `scripts/numerics/rank_ladder/{twist_rank_search, twist_rank_targeted,
     certify_examples, amplitude_statistics, second_rung, cm_points, odd_part_projection}.py`.
@@ -12688,3 +12690,46 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Lean.** `Realization.exact_count`, `Model.definite`, `Model.matches_iff`,
   `Model.prime_pair`, `System.clipped_minimum`, `System.first_nonzero`.
 - **Interactions.** 1.454–1.456, [remaining inputs](ARITHMETIC-LAYERS.md#4-what-an-arithmetic-realization-must-supply).
+
+### 1.458 Two primes on the original class list (19 Dec 2026)
+
+- **Statement.** Two coprime neighbour walks give product-conductor
+  intersections. Both Hecke margins hold over the integers. Tracing
+  the mixed moment is independent of origins and changes by a unit
+  under a common generator change. At three every adjacent square
+  of the compressed table reads the mixed moment.
+- **Lean.** `conductor_pair`, `apply_row`, `Pair.generators`, `Pair.every_square`.
+- **Interactions.** 1.114, 1.253, 1.316, 1.349, 1.455.
+  [Construction and eleven computations](CONDUCTOR-PAIRS.md).
+
+### 1.459 A conditional conductor-to-Selmer implication (19 Dec 2026)
+
+- **Statement.** Reflection kills the singleton derivatives at odd primes.
+  With zero root and a relaxed witness, finite reciprocity on the four
+  conductors at a detecting signed site converts a unit mixed moment
+  into a nonzero residual Selmer class. At valuation one a realization
+  with even root jumps then has a unit at a raised pair.
+- **Lean.** `single_zero`, `Square.residual`, `Model.residual_of_patch`,
+  `Pair.raised_of_unit`. Constructing `Patch` remains open.
+- **Interactions.** 1.349, 1.456–1.458.
+  [Two different prime indices](CONDUCTOR-PAIRS.md#3-how-a-unit-would-force-a-lower-bound).
+
+### 1.460 Signed detection, precision and multiplicity (19 Dec 2026)
+
+- **Statement.** One signed family detects every modified class at
+  arbitrarily large sites. For a visible root, one digit beyond the
+  valuation suffices under realization and parity. Residual multiplicity
+  one and a primitive lift fix the depth on aligned raised data.
+- **Lean.** `detect_modified`, `Model.definite_visible`, `Raised.cyclic_iff`,
+  `Raised.free_line`, `Raised.depth_unique`.
+- **Interactions.** 1.454–1.459, [raised inputs](CONDUCTOR-PAIRS.md#5-what-can-be-reused-at-raised-levels).
+
+### 1.461 Checking the stored Siegel witness (19 Dec 2026)
+
+- **Statement.** The original 11a1 and 37b1 data match Tate and the
+  specified quaternary towers. At level 11 the signed period at −15
+  factors through the Gross coordinate. Every constant reweighting
+  of the three lattices with zero boundary kills this period.
+- **Lean.** `QuaternarySum.matches_iff`, `datum11a1_matches`,
+  `datum37b1_matches`, `grossTheta11_eq_genus_neg15`.
+- **Interactions.** 1.253, 1.372, [genus test](CONDUCTOR-PAIRS.md#6-reading-tates-quotient-from-a-tower).

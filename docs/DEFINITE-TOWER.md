@@ -1,5 +1,9 @@
 # Gross amplitudes and the first definite unit
 
+[Conductor pairs](CONDUCTOR-PAIRS.md) · [STRUCTURES](STRUCTURES.md) §§1.114, 1.253, 1.316, 1.349, 1.372, 1.458–1.461
+
+**Precision update.** [Model.definite_visible](../tau-track/TauTrack/Corners/InertTwists/DefinitePrecision.lean) needs only $k=m+1$ at $m=v_p(B)$ under realization and even root jumps. The earlier larger precision below remains sufficient.
+
 [Four families](PRIME-TWIST-FAMILIES.md) · [Derivative kernels](DERIVATIVE-KERNELS.md) · [Rank and depth](RANK-BEYOND-THREE.md) · [The fifth jump](FIFTH-PEAK.md)
 
 **What repeats?** With each pair of auxiliary primes one can remove

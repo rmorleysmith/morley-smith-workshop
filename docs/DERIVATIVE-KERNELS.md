@@ -1,5 +1,7 @@
 # Higher Kolyvagin derivatives and successive localization kernels
 
+[Conductor pairs](CONDUCTOR-PAIRS.md) · [STRUCTURES](STRUCTURES.md) §§1.114, 1.253, 1.316, 1.349, 1.372, 1.458–1.461
+
 **Question.** Can a pair of length $m$ in the [singleton argument](DERIVATIVE-LOWER.md)
 be replaced by several shorter pairs? **Yes, given a chain of derivative
 classes with the order and localization properties below.** Lean proves
@@ -404,12 +406,17 @@ From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.GrossSimplex`,
 `TauTrack.Corners.InertTwists.DefiniteTraces`,
 `TauTrack.Corners.InertTwists.DefiniteInertia`,
-`TauTrack.Corners.InertTwists.DefiniteCharacters` and
-`TauTrack.Corners.InertTwists.DefinitePair` separately under the
+`TauTrack.Corners.InertTwists.DefiniteCharacters`,
+`TauTrack.Corners.InertTwists.DefinitePair`,
+`TauTrack.Corners.InertTwists.DerivedThree`,
+`TauTrack.Corners.InertTwists.DerivedLower`,
+`TauTrack.Corners.InertTwists.RaisedUniqueFree`,
+`TauTrack.Corners.InertTwists.DefiniteWitness` and
+`TauTrack.Corners.InertTwists.DefiniteWitnessGenus` separately under the
 workshop cap. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 8,256 declarations including 4,455 theorems
-across 433 application modules
+cap. The audit checked 8,790 declarations including 4,783 theorems
+across 452 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 1,408 public application theorems. Only `propext`,
+covered 1,513 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.

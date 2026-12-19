@@ -1,3 +1,22 @@
+import TauTrack.Corners.InertTwists.DefiniteLocal
+import TauTrack.Corners.InertTwists.DefiniteLocalCount
+import TauTrack.Corners.InertTwists.DefiniteLocalTower
+import TauTrack.Corners.InertTwists.DefinitePrecision
+import TauTrack.Corners.InertTwists.DefiniteWitness
+import TauTrack.Corners.InertTwists.DefiniteWitnessGenus
+import TauTrack.Corners.InertTwists.DerivedCycle
+import TauTrack.Corners.InertTwists.DerivedFamilies
+import TauTrack.Corners.InertTwists.DerivedHecke
+import TauTrack.Corners.InertTwists.DerivedIdeal
+import TauTrack.Corners.InertTwists.DerivedLower
+import TauTrack.Corners.InertTwists.DerivedMoment
+import TauTrack.Corners.InertTwists.DerivedPair
+import TauTrack.Corners.InertTwists.DerivedRow
+import TauTrack.Corners.InertTwists.DerivedThree
+import TauTrack.Corners.InertTwists.DerivedTrace
+import TauTrack.Corners.InertTwists.RaisedUnique
+import TauTrack.Corners.InertTwists.RaisedUniqueCyclic
+import TauTrack.Corners.InertTwists.RaisedUniqueFree
 import TauTrack.Corners.Embeddings.AmplitudeRule
 import TauTrack.Corners.Embeddings.BimoduleNorm
 import TauTrack.Corners.Embeddings.BimoduleSplit
@@ -417,7 +436,7 @@ import TauTrack.Corners.InertTwists.DefiniteCharacters
 Run under the workshop memory cap with `lake env lean ../scripts/check-derivative-kernels.lean`
 from tau-track after building the imported modules. Walk the .olean constants to include
 private theorems and compiler-generated declarations as well as the public statements.
-Extends check-derivative-lower.lean through the geometric twist map, integral Gross periods and arithmetic pair criterion.
+Extends check-derivative-lower.lean through the geometric twist map, integral Gross periods and conductor-pair reciprocity.
 -/
 
 open Lean
@@ -441,4 +460,4 @@ private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Com
 
 run_cmd do
   checkNamespace `TauTrack.Corners.Embeddings 21 1203
-  checkNamespace `TauTrack.Corners.InertTwists 433 4455
+  checkNamespace `TauTrack.Corners.InertTwists 452 4783
