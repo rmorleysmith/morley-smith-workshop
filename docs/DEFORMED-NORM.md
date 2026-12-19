@@ -1,5 +1,7 @@
 # One deformed norm and the period of a point
 
+[Two passes](TWO-PASSES.md) · [Cubic origins](CUBIC-ORIGINS.md) · [Secondary descent](SECONDARY-DESCENT.md)
+
 A finite set $s$ of Kolyvagin primes gives a derivative class
 $\kappa_s$. How could one read its order before passing to cohomology?
 Write $r=|s|$. In the [ring class system](DERIVATIVE-KERNELS.md)

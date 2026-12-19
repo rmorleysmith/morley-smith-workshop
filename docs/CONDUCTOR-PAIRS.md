@@ -1,6 +1,8 @@
 # The first conductor pair and the first raised pair
 
-[Arithmetic layers](ARITHMETIC-LAYERS.md) · [Hypotheses at three](DEFINITE-SOURCES.md) · [Rank ladder](RANK-BEYOND-THREE.md) · [Ledger](STRUCTURES.md) §§1.114, 1.253, 1.316, 1.349, 1.372, 1.454–1.461
+[Arithmetic layers](ARITHMETIC-LAYERS.md) · [Hypotheses at three](DEFINITE-SOURCES.md) · [Rank ladder](RANK-BEYOND-THREE.md) · [Ledger](STRUCTURES.md) §§1.114, 1.253, 1.316, 1.349, 1.372, 1.454–1.469
+
+[Two passes](TWO-PASSES.md) · [Cubic origins](CUBIC-ORIGINS.md) · [Secondary descent](SECONDARY-DESCENT.md)
 
 A pair of primes can change **two different orders**. Write $\lambda(m,Q)$
 with $m$ the conductor of the quadratic order and $NQ$ the discriminant
@@ -9,7 +11,7 @@ $D=-q<-4$ the chosen root normalization is $B=A/2$.
 
 | Quantity | Where to compute it | Status |
 |---|---|---|
-| $\lambda(\ell r,1)$ | New CM points on the original class list | Lean construction from two single-prime walks per CM class. Exact numerical tests at 17. |
+| $\lambda(\ell r,1)$ | New CM points on the original class list | Lean constructs the walks and proves reflection and invariance of the unit test. Exact numerical tests at 17. |
 | $\kappa(m,t)$ for $m=1,\ell,r,\ell r$ | Four classes at one auxiliary signed prime | Finite reciprocity conditions specified in Lean. Existence open. |
 | $\lambda(1,t_1t_2)$ | New quaternion order of discriminant $Nt_1t_2$ | A unit follows conditionally at root valuation one. No explicit raised order or eigenform constructed here. |
 
@@ -26,7 +28,7 @@ $J_\ell\cap J_r$ has index $(\ell r)^2$. Its label is obtained from the
 existing completeness theorem for the list.
 
 [DerivedCycle](../tau-track/TauTrack/Corners/InertTwists/DerivedCycle.lean)
-asks for $\ell+1$ distinct neighbours walked by right multiplication by
+uses $\ell+1$ distinct neighbours walked by right multiplication by
 $u+v\omega$ modulo $\ell I$. If $\omega$ preserved a neighbour the walk
 would stop. Thus $n\omega$ preserves it exactly when $\ell\mid n$.
 On the intersection the condition becomes $\ell r\mid n$. This gives the
@@ -58,10 +60,11 @@ $$
 is unchanged under independent shifts of the two origins over each class.
 Changing the generators uniformly across classes multiplies it by a unit.
 [Pair.derived](../tau-track/TauTrack/Corners/InertTwists/DerivedTrace.lean)
-takes this trace. Its input includes the cycles with common generators.
-Proving their general existence and identifying the walk with the Galois
-action on ring-class points remain arithmetic work. The case $D=-3$
-requires the extra unit quotient.
+takes this trace. [The walk construction](TWO-PASSES.md#1-the-walks-and-the-symmetry-are-now-theorems)
+now proves existence with common generators and independence of the
+unit test from all admissible choices. Identifying this walk with the
+Galois action on ring-class points remains arithmetic work. The case
+$D=-3$ requires the extra unit quotient.
 
 ## 2. Every square at three
 
@@ -78,7 +81,10 @@ Multiply the two such expressions and sum. All terms except $ij$
 disappear by the margins. This explains the repetition and its limit.
 A difference of two adjacent indicators is no longer affine over
 $\mathbb F_5$. The identity modulo three alone cannot determine a digit
-modulo nine.
+modulo nine. [Higher differences](TWO-PASSES.md#2-every-origin-every-prime)
+recover the mixed moment at every prime, with order $p-2$ on each
+axis. [The cubic coefficient](CUBIC-ORIGINS.md) has a different
+dependence on the origins.
 
 At 17, $F=(3,-1)$ is four times the exceptional-class indicator minus
 one. The constant contributes equally to every bin and $4=1\bmod 3$.
@@ -99,8 +105,9 @@ the workshop's [CM orbit implementation](../scripts/numerics/rank_ladder/cm_poin
 and follows the rank-ladder team's `derived_regulator.py` on
 `probe/rank-beyond-three-2`. It aligns the sign to the Lean model,
 checks the CM counts, primality, inertness, traces, both integral margins
-up to cyclic translation, both singleton reflections and moments, and
-the mixed moment. The table records exact computations outside Lean.
+up to cyclic translation, both singleton reflections and moments, simultaneous
+reflection of the full grids up to translations and the mixed moment
+at every residue origin. The table records exact computations outside Lean.
 The residue depends on the generator convention. Its being a unit does
 not.
 
@@ -112,6 +119,11 @@ not.
 | −199 | 3 | 41, 59 | −6, −12 | 3 | 2 |
 | −283 | −3 | 47, 359 | 0, 0 | 3 | 2 |
 | −227 | −5 | 149, 199 | −10, −20 | 5 | 4 |
+| −139 | −3 | 179, 227 | 12, −24 | 3 | 2 |
+| −167 | −3 | 41, 59 | −6, −12 | 3 | 1 |
+| −199 | 3 | 41, 137 | −6, −6 | 3 | 2 |
+| −283 | −3 | 53, 359 | 6, 0 | 3 | 2 |
+| −227 | −5 | 149, 499 | −10, −40 | 5 | 1 |
 | −139 | −3 | 197, 1061 | −18, −18 | 9 | 4 |
 | −139 | −3 | 197, 1187 | −18, 0 | 9 | 6 |
 | −199 | 3 | 197, 593 | −18, 18 | 9 | 0 |
@@ -126,6 +138,7 @@ The root is zero mod $p$. If conjugation permutes the CM classes and
 reflects each axis up to a shift, each singleton moment equals its own
 negative. The shift contributes zero by the one-axis Hecke sum.
 `single_zero` proves vanishing under this reflection hypothesis.
+`Positive.singles` now supplies it in all four families.
 
 The next argument is useful **before** assuming any raised realization.
 Work in $H^1(K,E[p])$. Supply a nonzero class $d_0$ satisfying the
@@ -159,6 +172,12 @@ With an arithmetic `Realization` at $k>1$ and even root jumps,
 `Model.lowerAt` supplies the predicted lower divisor $p^2$.
 This route bypasses the auxiliary-field `hpnt` question. It provides
 neither an unconditional class nor an equality of the two towers.
+
+[Two passes](TWO-PASSES.md) now gives a shorter route to the lower
+divisor. A second pair with a supplied seed can provide the relaxed
+class. Reusing the first survivor at another detecting site gives the
+second factor of $p$ directly. The version with actual Tate pairings
+still needs signed response classes.
 
 ## 4. The finite and patched statements
 

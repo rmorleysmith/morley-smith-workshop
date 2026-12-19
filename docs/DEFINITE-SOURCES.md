@@ -1,6 +1,6 @@
 # Which hypotheses enter the definite tower?
 
-[Conductor pairs](CONDUCTOR-PAIRS.md) · [STRUCTURES](STRUCTURES.md) §§1.114, 1.253, 1.316, 1.349, 1.372, 1.458–1.461
+[Conductor pairs](CONDUCTOR-PAIRS.md) · [STRUCTURES](STRUCTURES.md) §§1.114, 1.253, 1.316, 1.349, 1.372, 1.458–1.469
 
 [Version concordance](CONDUCTOR-PAIRS.md#4-the-finite-and-patched-statements) gives the v3 and author-version numbers for the finite derivatives and distinguishes the patched reciprocity laws.
 
@@ -10,6 +10,12 @@ This is a literature map. The cited theorems have their own arithmetic
 hypotheses. The workshop proves the finite implications from its stated
 inputs. In particular, an abstract system of indices and orders alone
 cannot certify that the indices label CM points.
+
+[Two passes](TWO-PASSES.md#which-reciprocity-is-proved) distinguishes
+the projected reciprocity hypothesis from the version using actual
+local Tate pairings. Neither version here asserts that an unconditional
+source supplies the finite classes. [Secondary descent](SECONDARY-DESCENT.md)
+uses the auxiliary split Heegner system.
 
 ## 1. Three different prime conditions
 

@@ -12700,7 +12700,7 @@ See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the 
   of the compressed table reads the mixed moment.
 - **Lean.** `conductor_pair`, `apply_row`, `Pair.generators`, `Pair.every_square`.
 - **Interactions.** 1.114, 1.253, 1.316, 1.349, 1.455.
-  [Construction and eleven computations](CONDUCTOR-PAIRS.md).
+  [Construction and exact computations](CONDUCTOR-PAIRS.md).
 
 ### 1.459 A conditional conductor-to-Selmer implication (19 Dec 2026)
 
@@ -12733,3 +12733,79 @@ See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the 
 - **Lean.** `QuaternarySum.matches_iff`, `datum11a1_matches`,
   `datum37b1_matches`, `grossTheta11_eq_genus_neg15`.
 - **Interactions.** 1.253, 1.372, [genus test](CONDUCTOR-PAIRS.md#6-reading-tates-quotient-from-a-tower).
+
+### 1.462 Coefficients in separate directions (19 Dec 2026)
+
+- **Statement.** The multi-index coefficient uses the product of binomial
+  weights. The all-ones term gives the Kolyvagin operator in the group
+  ring and the definite conductor moment in the other specialization.
+- **Lean.** `Jet.coeff_series`, `Jet.coeff_generators`, `Jet.diagonal`,
+  `Pair.coeff_polynomial`.
+- **Interactions.** 1.349, 1.430, 1.458. [Which field?](SECONDARY-DESCENT.md#1-one-coefficient-calculation-two-settings)
+
+### 1.463 Mixed shifts through the first correction (19 Dec 2026)
+
+- **Statement.** For $j<p-2$ any set of distinct inverse differences
+  takes $C_{r+j+|I|}$ to $C_{r+j}$ mod $p^N$. The raw divisibility
+  implication cannot be reversed by the cyclic algebra alone.
+- **Lean.** `reducedNorm_step`, `mixed_norm`, `mixedPoint_step`,
+  `mixedPoint_order`, `mixed_converse_obstruction`.
+- **Interactions.** 1.462. [The degree count](SECONDARY-DESCENT.md#2-any-subset-of-directions-including-at-three)
+
+### 1.464 A second trace and its local corrections (19 Dec 2026)
+
+- **Statement.** Leading divisibility gives conductor invariance of
+  the next coefficient. A second transversal sum gives a class
+  independent of both representative sets for nonempty support.
+  Under the deep hypotheses it is nonzero in Selmer exactly when the
+  twice-traced point survives and the unique corrections reduce to zero
+  on the support. The corrections agree modulo $p^{N-d}$.
+- **Lean.** `SecondTrace.invariant_iff`, `class_independent`,
+  `compare_direct`, `correction`, `ring_away`, `ring_at`, `nonzero_selmer_iff`.
+- **Interactions.** 1.462–1.463. [Point test](SECONDARY-DESCENT.md#4-a-test-entirely-at-the-original-level)
+
+### 1.465 The denominator of the rational derivative (19 Dec 2026)
+
+- **Statement.** Each prime failing $q\mid v_q(x)$ occurs exactly once
+  in the reduced denominator of $L(x)$. Integral levels count signed
+  powers of $q^q$. Equal weights give equal normalized trajectories.
+- **Lean.** `RationalWeight.denominator`, `level_iff`, `kernel_scale`, `normalized`.
+- **Interactions.** 1.429, 1.462. [Prime weights](SECONDARY-DESCENT.md#5-separate-check-on-the-rational-arithmetic-derivative)
+
+### 1.466 The two-prime grid on the four original lists (19 Dec 2026)
+
+- **Statement.** Distinct eligible conductor primes give actual uniform
+  neighbour walks. All permitted choices give associated moments.
+  Simultaneous reflection on the integral grid forces singleton
+  vanishing at odd primes in all four families.
+- **Lean.** `pair_nonempty`, `Pair.unit_iff`, `Positive.central`,
+  `Positive.singles`, `Pair.raised_of_positive`.
+- **Interactions.** 1.458–1.459. [The symmetry](TWO-PASSES.md#1-the-walks-and-the-symmetry-are-now-theorems)
+
+### 1.467 All origins and all primes (19 Dec 2026)
+
+- **Statement.** For an array with zero coordinate sums, $p-2$
+  differences in each direction give the mixed moment at every
+  residue origin, in any finite dimension.
+- **Lean.** `Cube.Balanced.affine`, `Cube.every_prime`, `Pair.difference`.
+- **Interactions.** 1.458, 1.462. [From three to five](TWO-PASSES.md#2-every-origin-every-prime)
+
+### 1.468 Detect the first survivor again (19 Dec 2026)
+
+- **Statement.** A relaxed class and the specified response family
+  at a unit pair give two independent residual Selmer classes.
+  At squarefree $|B|$ these divisors cover the predicted lower bound.
+  The finite responses and the upper tests are still arithmetic inputs.
+- **Lean.** `Seed.relaxed`, `Square.kernel`, `Model.square_lower`,
+  `Model.signed_lower`, `Pair.lower_of_second`, `FamilyData.squarefree_strong`.
+- **Interactions.** 1.452–1.459, 1.466. [Two passes](TWO-PASSES.md)
+
+### 1.469 The ideal of cubic coefficients (19 Dec 2026)
+
+- **Statement.** As first origins vary over the CM fibres with fixed
+  generators, the attainable $X^2Y$ coefficients form exactly the ideal
+  of individual mixed moments. This ideal can retain information lost
+  by summing over the fibres.
+- **Lean.** `Jet.reflected_cubic`, `Pair.cubic_trace`, `Pair.rebase_coeff`,
+  `Pair.cubic_range`, `Pair.cubic_dichotomy`.
+- **Interactions.** 1.462, 1.464, 1.466–1.467. [The −199 example](CUBIC-ORIGINS.md)

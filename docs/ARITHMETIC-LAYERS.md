@@ -2,6 +2,12 @@
 
 [Conductor pairs](CONDUCTOR-PAIRS.md) · [STRUCTURES](STRUCTURES.md) §§1.114, 1.253, 1.316, 1.349, 1.372, 1.458–1.461
 
+**Lower-bound update.** The [two-pass argument](TWO-PASSES.md) needs
+only a relaxed class and responses at the detecting sites for a unit
+pair with vanishing lower scalars. At squarefree Gross amplitude
+the resulting residual divisors suffice for the full lower bound.
+The response classes still need an arithmetic construction.
+
 **Precision update.** [Model.definite_visible](../tau-track/TauTrack/Corners/InertTwists/DefinitePrecision.lean) needs only $k=m+1$ at $m=v_p(B)$ under realization and even root jumps. The earlier larger precision below remains sufficient.
 
 [Finite tower](DEFINITE-TOWER.md) · [Source hypotheses](DEFINITE-SOURCES.md) · [Convex hulls](CONVEX-HULLS.md) · [Four families](PRIME-TWIST-FAMILIES.md)

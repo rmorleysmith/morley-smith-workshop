@@ -34,10 +34,41 @@ def reflected(rows):
     return True
 
 
-def check_squares(counts, value):
-    """At three F = 4*[exceptional] - 1. Every cyclic square reads the moment."""
-    diff = counts - np.roll(counts, -1, axis=0)
-    assert np.all((diff - np.roll(diff, -1, axis=1)) % 3 == value % 3)
+def grid_rotation(a, b):
+    """Try every translation matching the first row, then compare the whole grid."""
+    # Entries are bytes encoding the two labels, so matches are always aligned.
+    target = a[0].tobytes()
+    for i, row in enumerate(b):
+        doubled = row.tobytes() * 2
+        j = doubled.find(target)
+        while 0 <= j < len(row):
+            if np.array_equal(a, np.roll(b, (-i, -j), axis=(0, 1))):
+                return True
+            j = doubled.find(target, j + 1)
+    return False
+
+
+def centrally_reflected(grids):
+    """Check a bijection with simultaneous reflection up to two cyclic shifts."""
+    remaining = list(grids)
+    for grid in grids:
+        for i, other in enumerate(remaining):
+            if grid_rotation(grid[::-1, ::-1], other):
+                remaining.pop(i)
+                break
+        else:
+            return False
+    return True
+
+
+def check_differences(counts, value, p):
+    """The (p-2)nd difference on each axis reads the moment at every origin."""
+    diff = counts.copy()
+    for _ in range(p - 2):
+        for axis in (0, 1):
+            diff -= np.roll(diff, -1, axis=axis)
+    # The weighted function at 17 is four times the exceptional indicator minus one.
+    assert np.all((4 * diff - value) % p == 0)
 
 
 def test_pair(L, D, p, a, b, expected=None):
@@ -56,7 +87,7 @@ def test_pair(L, D, p, a, b, expected=None):
         modulus *= p
     assert modulus > 1
     gens = [orbit.generators(cs) for cs in ([a], [b], [a, b])]
-    rows, cols = [], []
+    rows, cols, grids = [], [], []
     moment = sx = sy = 0
     counts = np.zeros((p, p), dtype=np.int64)
     for pt, v in zip(orbit.points, orbit.F):
@@ -65,6 +96,7 @@ def test_pair(L, D, p, a, b, expected=None):
         assert x.sum() == L.a(a) * sign * v and y.sum() == L.a(b) * sign * v
         rows.append(x)
         cols.append(y)
+        grids.append(z == 3)
         sx += int(np.arange(a+1, dtype=object) @ x)
         sy += int(np.arange(b+1, dtype=object) @ y)
         assert rotation(z.sum(axis=1), L.a(b)*x)
@@ -75,10 +107,10 @@ def test_pair(L, D, p, a, b, expected=None):
     assert np.all(counts.sum(axis=0) % p == 0) and np.all(counts.sum(axis=1) % p == 0)
     assert (moment - 4 * np.arange(p) @ counts @ np.arange(p)) % p == 0
     assert reflected(rows) and reflected(cols)
+    assert centrally_reflected(grids)
     assert sx % modulus == sy % modulus == 0, (sx, sy)
     value = moment % modulus
-    if p == 3:
-        check_squares(counts, value)
+    check_differences(counts, value, p)
     print(D, B, a, b, L.a(a), L.a(b), modulus, value, moment, counts.tolist(), flush=True)
     if expected is not None:
         assert (B, modulus, value) == expected
@@ -98,6 +130,12 @@ if __name__ == "__main__":
         (-199, 3, 41, 59, (3, 3, 2)),
         (-283, 3, 47, 359, (-3, 3, 2)),
         (-227, 5, 149, 199, (-5, 5, 4)),
+        # Second unit pairs. Each uses a fresh prime and shares the other prime.
+        (-139, 3, 179, 227, (-3, 3, 2)),
+        (-167, 3, 41, 59, (-3, 3, 1)),
+        (-199, 3, 41, 137, (3, 3, 2)),
+        (-283, 3, 53, 359, (-3, 3, 2)),
+        (-227, 5, 149, 499, (-5, 5, 1)),
     ]
     if args.deep:
         cases.extend([

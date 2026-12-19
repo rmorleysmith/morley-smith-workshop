@@ -1,6 +1,14 @@
 # Higher Kolyvagin derivatives and successive localization kernels
 
-[Conductor pairs](CONDUCTOR-PAIRS.md) · [STRUCTURES](STRUCTURES.md) §§1.114, 1.253, 1.316, 1.349, 1.372, 1.458–1.461
+[Conductor pairs](CONDUCTOR-PAIRS.md) · [STRUCTURES](STRUCTURES.md) §§1.114, 1.253, 1.316, 1.349, 1.372, 1.458–1.469
+
+[Two passes](TWO-PASSES.md) · [Cubic origins](CUBIC-ORIGINS.md) · [Secondary descent](SECONDARY-DESCENT.md)
+
+The definite [two-pass proof](TWO-PASSES.md) obtains the residual
+square divisor from a relaxed class and local responses, without
+assuming a full raised tower. On the auxiliary Heegner side the
+[next coefficient](SECONDARY-DESCENT.md) gives a finite test for
+a nonzero secondary Selmer class under the deep hypotheses.
 
 **Question.** Can a pair of length $m$ in the [singleton argument](DERIVATIVE-LOWER.md)
 be replaced by several shorter pairs? **Yes, given a chain of derivative
@@ -413,10 +421,12 @@ From `tau-track/` build `TauTrack.Corners.InertTwists.SplitPath` and
 `TauTrack.Corners.InertTwists.RaisedUniqueFree`,
 `TauTrack.Corners.InertTwists.DefiniteWitness` and
 `TauTrack.Corners.InertTwists.DefiniteWitnessGenus` separately under the
-workshop cap. With the previous audit targets built, run
+workshop cap. For the next batch the top-level targets are
+`DerivedSquarefree`, `DerivedCube`, `DerivedCubic`, `NormSelmer`,
+`NormMixedPoint` and `RationalWeight` in the same namespace. With the previous audit targets built, run
 `lake env lean ../scripts/check-derivative-kernels.lean` under the same
-cap. The audit checked 8,790 declarations including 4,783 theorems
-across 452 application modules
+cap. The audit checked 9,426 declarations including 5,149 theorems
+across 474 application modules
 and 1,323 across 21 embedding modules. Separate `#print axioms` checks
-covered 1,513 public application theorems. Only `propext`,
+covered 1,686 public application theorems. Only `propext`,
 `Classical.choice` and `Quot.sound` occurred.
