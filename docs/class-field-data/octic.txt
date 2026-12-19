@@ -1,0 +1,2 @@
+Point field x^8 + 3*x^6 - 486*x^5 - 152148*x^4 - 158907*x^3 + 38102907*x^2 - 13452996*x - 2003172951 discriminant -31223987200690941627
+Certified class number 2. Anti-invariant unit dimension (2+3-1)-(2+1-1) = 2.

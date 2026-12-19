@@ -8,6 +8,11 @@ The workshop proves weak BSD for W, with both ranks zero and Ш(W)[2] trivial.
 The [nonvanishing argument](NONVANISHING-TWISTS.md) also proves finiteness of Ш.
 For any bound X there is a single q > X for which all four conclusions hold together.
 
+[Class-field points](CLASS-FIELD-POINTS.md) give a second route to the
+odd lower bound. The [character kernels](CHARACTER-KERNELS.md) predict
+which fields to test. See [the tables](CLASS-FIELD-TABLES.md) for
+the exact point certificates and the limits of this approach.
+
 See [odd trace divisibility](ODD-TRACES.md) for the single Selmer level and
 the remaining depth-one tests on normalized points.
 

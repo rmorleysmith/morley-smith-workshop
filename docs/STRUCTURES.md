@@ -12883,3 +12883,62 @@ See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the 
 - `normPoint_precision`, `SecondTrace.stage_iff`, `afterZero_zero`,
   `third_at_three_zero`, `afterZero_independent`.
 - See [the precision rule](TRACE-STAGES.md) and §§1.462–1.464, 1.474–1.475.
+
+### 1.477 The primitive eigenline as a group (19 Dec 2026)
+
+- For $B=A/2$, `CornerIndex A` is the integral line modulo $B$.
+  `FamilyData.LatticeShape` asks for an additive isomorphism from Ш to
+  two copies. Its `order` and `strong` theorems imply the cardinality
+  statement and strong BSD. This stronger conjecture depends on the
+  amplitude. It supplies no tower witness.
+- [The proposed group](CLASS-FIELD-POINTS.md#5-which-lattice-quotient)
+  and [LatticeShape](../tau-track/TauTrack/Corners/InertTwists/LatticeShape.lean).
+
+### 1.478 A cyclic lattice computes first cohomology (19 Dec 2026)
+
+- For a prime-order generator $s$ with no fixed vectors on a finite
+  free integral lattice $M$, the quotient by $1-s$ is elementary
+  abelian of dimension $\operatorname{rank}(M)/(p-1)$. The proof uses
+  the primitive-root product and the determinant of $1-s$.
+- `Capitulation.quotient_structure` and `Capitulation.cyclicHOne`.
+  [The cyclic calculation](CLASS-FIELD-POINTS.md#2-where-the-group-comes-from).
+
+### 1.479 From geometric points to locally trivial cocycles (19 Dec 2026)
+
+- A continuous cyclic character and a torsion multiplier define the
+  actual lattice $dE(H)$. Partial sums inflate to point cohomology
+  with kernel $(1-s)M$. At split places or good unramified places
+  the restriction vanishes. For imaginary quadratic $K$, the odd
+  base certificate and twist map transport the divisor to Ш of the twist.
+- `Cover.chart`, `Chart.kernel`, `Chart.intoSha_injective`,
+  `Chart.twist_dvd` and `Chart.rank_lower`.
+  [The local proof](../tau-track/TauTrack/Corners/InertTwists/ClassLocal.lean) builds on §1.288 at 17.
+
+### 1.480 Two cubic readings at −139 (19 Dec 2026)
+
+- Lean checks the level-17 amplitude $-6$ and four point equations.
+  At three the identity $(1-s)^2=-3s$ makes two residue differences
+  into maps on the quotient. The field, local conditions and readings
+  are hypotheses of `At139.lower_of_cover`. The separate arithmetic
+  checks use reductions at 41 and 283.
+- [Point and quotient witnesses](CLASS-FIELD-POINTS.md#3-two-checkable-witnesses-at-139)
+  and [Class139](../tau-track/TauTrack/Corners/InertTwists/Class139.lean).
+
+### 1.481 A depth-one distinction at −643 (19 Dec 2026)
+
+- Outside Lean, two independent cubic points and a certified octic
+  class group give 3-Selmer dimension two by Schaefer–Stoll descent.
+  The Hilbert source has order nine. Four elementary factors are
+  excluded. The predicted order 81 remains open.
+- [The two bounds](CLASS-FIELD-POINTS.md#4-why-643-separates-the-predictions)
+  and [the ramified control](CLASS-FIELD-TABLES.md#the-ramified-control).
+
+### 1.482 Character kernels separate rank and index (19 Dec 2026)
+
+- Among 200 orbits, 38 have nonempty character zero set. All 39
+  vanishing orbits were tested over their fixed fields. At level 73
+  and −751 a degree-15 component adds rank with determinant one.
+  The minimal-rank prediction for the Hilbert source differs from
+  $B^2$ in 50 rows. These are computations outside Lean.
+- [The character calculation](CHARACTER-KERNELS.md) and
+  [point tables](CLASS-FIELD-TABLES.md).

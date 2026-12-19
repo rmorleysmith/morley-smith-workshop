@@ -1,3 +1,5 @@
+import TauTrack.Corners.InertTwists.Class139
+import TauTrack.Corners.InertTwists.CyclicHOne
 import TauTrack.Corners.InertTwists.DefiniteBoundary
 import TauTrack.Corners.InertTwists.DefiniteComparison
 import TauTrack.Corners.InertTwists.DefiniteFirstLaw
@@ -478,7 +480,7 @@ import TauTrack.Corners.InertTwists.DefiniteCharacters
 Run under the workshop memory cap with `lake env lean ../scripts/check-derivative-kernels.lean`
 from tau-track after building the imported modules. Walk the .olean constants to include
 private theorems and compiler-generated declarations as well as the public statements.
-Extends check-derivative-lower.lean through the geometric twist map, integral Gross periods, fixed reciprocity laws, relative theta coefficients and iterated descent.
+Extends check-derivative-lower.lean through the geometric twist map, integral Gross periods, fixed reciprocity laws, relative theta coefficients, iterated descent and class-field capitulation.
 -/
 
 open Lean
@@ -502,4 +504,4 @@ private def checkNamespace (pref : Name) (minMods minThms : Nat) : Lean.Elab.Com
 
 run_cmd do
   checkNamespace `TauTrack.Corners.Embeddings 21 1203
-  checkNamespace `TauTrack.Corners.InertTwists 494 5569
+  checkNamespace `TauTrack.Corners.InertTwists 502 5701
