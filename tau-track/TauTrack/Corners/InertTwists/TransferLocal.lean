@@ -6,6 +6,9 @@ module
 
 public import TauTrack.Corners.InertTwists.TransferPlace
 public import TauTrack.Corners.InertTwists.TransferLift
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
 
 /-!
 # Preservation and reflection of the local point condition
