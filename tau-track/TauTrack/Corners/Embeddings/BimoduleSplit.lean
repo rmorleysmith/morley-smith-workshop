@@ -1,6 +1,38 @@
 module
 
 public import TauTrack.Corners.Embeddings.BimoduleNorm
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Algebra.Ring.Idempotent.Pair
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.FieldTheory.FunctionField.Divisor.Principal
+import all TauCeti.Geometry.Hodge.Decomposition
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.GroupTheory.Perm.OrbitCount.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Index
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import all TauCeti.Topology.PathComponent
+import all TauTrack.Corners.Embeddings.BimoduleNorm
+import all TauTrack.Corners.Embeddings.EichlerTransitivity
+import all TauTrack.Corners.Embeddings.MatrixLift
+import all TauTrack.Corners.Embeddings.PicAction
+import all TauTrack.Corners.Embeddings.RamifiedPrime
+import all TauTrack.Corners.Embeddings.Saturation
+import all TauTrack.GrossZagier.GrossHeightTunnellClK
+import all TauTrack.GrossZagier.QuadFieldConj
+import all TauTrack.MassFormula.ClassList
+import all TauTrack.MassFormula.Completeness
+import all TauTrack.MassFormula.ResidueAlgebra
+import all TauTrack.S54.Gauss32
+import all TauTrack.S73.OptimalEmbeddingsPic
+import all TauTrack.ShimuraKohnen.ThetaKernel
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import all TauTrack.TernarySplit.Algebra
+import Aesop.Search.Queue
 
 /-!
 # Bimodule splitting, intertwiner counts, and genus congruences for `CW`

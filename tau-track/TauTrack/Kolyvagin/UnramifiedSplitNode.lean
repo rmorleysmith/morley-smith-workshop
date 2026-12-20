@@ -2,6 +2,9 @@ module
 
 public import TauTrack.Kolyvagin.UnramifiedGood
 public import TauTrack.Unramified.CohomologySplitNode
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 
 /-!
 # Descent classes at unramified places of split multiplicative reduction
