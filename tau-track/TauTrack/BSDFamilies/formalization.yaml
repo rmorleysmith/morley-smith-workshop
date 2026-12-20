@@ -76,8 +76,8 @@ related_formalizations:
   - id: "tau-track/TauTrack/External/Headline.lean"
     relationship: builds-on
     note: >-
-      The substantive development is in this repository. The intended Solution
-      will transport its twelve results to the independent Challenge vocabulary.
+      The substantive development is in this repository. The Solution
+      transports its twelve results to the independent Challenge vocabulary.
   - id: "https://github.com/google-deepmind/formal-conjectures/tree/1888ddd409b7063999cf825847611f92f786f481"
     relationship: adapts
     note: >-
@@ -100,7 +100,7 @@ automation:
       prompting_notes: "Richard Morley-Smith directed the project, selected the scope and specified the comparison targets."
     - method: agent
       framework: "Codex"
-      prompting_notes: "Drafted the standalone statements, comparison plan, metadata and checks from the workshop results."
+      prompting_notes: "Drafted the statements and metadata, wrote the bridges and proofs, and checked them against the workshop."
       tool_setup: "Lean, local source inspection, Python import-graph and integer representation checks."
     - method: agent
       models: ["Claude", "Gemini"]
@@ -111,11 +111,10 @@ automation:
 
 status:
   scope: >-
-    Draft of twelve Comparator targets. The substantive theorem proofs are in
-    TauTrack.External.Headline. The draft has deliberate theorem holes only in
-    Challenge.lean. Solution.lean, full comparison and registry verification
-    remain pending. The four arithmetic propositions are explicit hypotheses.
-    No claim of a complete level-prime valuation or of novelty is made.
+    Twelve targets in Solution.lean apply their namesakes in TauTrack.External.Headline.
+    The deliberate comparison holes are confined to Challenge.lean. The four arithmetic
+    propositions are explicit hypotheses. The module port and full registry verification
+    remain pending. No claim of a complete level-prime valuation is made.
   axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 fidelity:
@@ -135,12 +134,14 @@ fidelity:
 review:
   status: "unchecked"
   notes: >-
-    Awaiting human review of the draft and the source interpretations.
-    A single-module check of the Challenge and isolated comparison tests
-    do not constitute verification of the future Solution.
+    An independent review of the draft prompted documentation corrections.
+    Proof review and review of the source interpretations remain pending.
+    Local comparison matched the twelve types and stopped on a private lemma
+    in the Galois action. See checks.md for the diagnostic and the build scope.
 
 alignment:
   challenge: "tau-track/TauTrack/BSDFamilies/Challenge.lean"
+  solution: "tau-track/TauTrack/BSDFamilies/Solution.lean"
   comparator: "tau-track/TauTrack/BSDFamilies/comparator.json"
   workshop: "tau-track/TauTrack/External/Headline.lean"
   correspondence: "Replace the namespace BSDFamilies by TauTrack.External and keep each theorem name."

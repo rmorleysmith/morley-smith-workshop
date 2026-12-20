@@ -1,10 +1,20 @@
 # Central values and a BSD criterion for four families of quadratic twists
 
-**Draft Palomar entry.** The workshop [proves the twelve statements](../External/Headline.lean)
-in its own vocabulary. [Challenge.lean](Challenge.lean) gives independent statements
-using Mathlib alone. Each compared theorem has a deliberate proof hole. The
-[comparison plan](bridges.md) describes the work required for a future Solution.
-This draft has no Comparator or registry verification result.
+**Draft Palomar entry.** [Challenge.lean](Challenge.lean) states the twelve comparison targets in
+Mathlib vocabulary. [Solution.lean](Solution.lean) proves each from its namesake
+in [Headline](../External/Headline.lean). The [bridges](bridges.md) identify the
+two vocabularies for arbitrary elliptic curves over ℚ before specializing to the
+four families. The [local verification record](checks.md) explains the temporary
+plain-file check required by the workshop's current module layout.
+
+**Comparison pending.** All twelve target types matched. Lake Comparator
+stopped at the identity proof for the Galois action. The private lemma
+`point_map_id'` has a different module-qualified name on each side.
+[The isolated check](checks.md#isolating-the-proposed-repair) tests a proposed
+visibility change. The entry has not passed Comparator.
+
+Relative links leaving this directory, including all links to `../External/`,
+resolve within the workshop repository. The entry has not been submitted.
 
 ## The families
 
@@ -32,7 +42,9 @@ $$
 
 Count every vector, including both signs. The matrix in this formula is the
 one printed in the file, with no extra factor of two. The workshop proves
-$A\equiv2\pmod4$, so the integer division in Lean is exact and B is positive and odd.
+$A\equiv2\pmod4$, so the integer division in Lean is exact. The field
+`Unconditional.odd` states that B is odd. Positivity follows because B is a
+natural number and zero is even.
 
 ## What is proved without literature hypotheses
 
@@ -52,8 +64,11 @@ rank. Strong BSD requires the same continuation to have the predicted leading
 coefficient and requires finite Ш. The Challenge explicitly includes finite
 generation modulo torsion to form the regulator. Mordell–Weil supplies that
 witness. At rank zero the regulator is one. Over ℚ the field discriminant
-factor is one. The Tamagawa product is four and the torsion order is two, so
-the finite local factor cancels the squared torsion denominator. This explains
+factor is one. For every member, the fields `ArithmeticFactors.tamagawa`
+and `ArithmeticFactors.torsion` in [FamilyFactors](../Corners/InertTwists/FamilyFactors.lean)
+give Tamagawa product four and torsion order two. The structure
+[`FamilyData`](../Corners/InertTwists/OddBSD.lean) extends `ArithmeticFactors`.
+Thus the finite local factor cancels the squared torsion denominator. This explains
 why the remaining equality involves just the integer square.
 
 ## What the four additional hypotheses give
@@ -198,33 +213,26 @@ The following map points to proofs in the workshop and its pinned dependencies.
   and Tamagawa product. [ShaBridge](../BSDBridge/ShaBridge.lean) identifies
   the two cohomological constructions of Ш.
 
-## Draft and verification status
+## Checks and attribution
 
 The selected Lake project is `tau-track`. The [comparator](comparator.json)
-and [metadata](formalization.yaml) are beside the Challenge. The module names
-are `TauTrack.BSDFamilies.Challenge` and the planned `TauTrack.BSDFamilies.Solution`.
-The only permitted axioms are `propext`, `Quot.sound` and `Classical.choice`.
-The [workshop verification record](../External/docs/verification.md) concerns
-the original theorem names. Its independent checks do not certify this new pair.
+and [metadata](formalization.yaml) are beside the Challenge. The compared
+modules are `TauTrack.BSDFamilies.Challenge` and `TauTrack.BSDFamilies.Solution`.
+The permitted axioms are `propext`, `Quot.sound` and `Classical.choice`.
+The [original verification record](../External/docs/verification.md) covers the
+workshop declarations. See [checks.md](checks.md) for this entry's commands,
+build costs and comparison status. The metadata was checked locally by the drafter
+against the formalization.yaml v0.4 schema.
 
-The standalone Challenge was checked with Lean 4.37.0-rc1, the project's options
-and pinned Mathlib artifacts, without any TauTrack or Tau Ceti artifacts on the
-search path. The standalone check took 1.86 seconds and
-peaked at 1,886,952 KiB RSS in an 8 GiB scope with swap disabled. This measurement
-used existing Mathlib artifacts and does not estimate a cold build. The
-[source inventory](inventory.md) records 3,421 transitive Mathlib sources including
-private dependencies. At 727 lines and 35,506 bytes, the file is within the hard
-limits and exceeds the [Palomar §2.2 advisory thresholds](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md#22-challenge-and-solution-modules).
-The 12 theorem signatures and their selected input subsets were checked against
-Headline. The draft metadata validates against the formalization.yaml v0.4 schema.
-A repository scan of the starting snapshot found Lean files without module
-headers, which [Palomar requires across the repository](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md#lean-source-requirements).
-The rendered-page check, Solution comparison and independent kernel checks
-remain pending.
+The [inventory](inventory.md) counts 3,421 transitive Mathlib sources for the
+Challenge and no project imports. The statement file fits the hard limits and
+exceeds the [Palomar §2.2 advisory thresholds](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md#22-challenge-and-solution-modules).
+[Repository-wide module conformance](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md#lean-source-requirements),
+the rendered page and the registry's own checks still need verification.
 The [submission guide](https://github.com/PalomarRegistry/PalomarServer/blob/main/public/llms.txt)
-describes the preflight procedure.
+describes preflight.
 
-Richard Morley-Smith directed the workshop. Codex drafted this entry, drawing
-on the existing workshop and its earlier work with Claude and Gemini. Human
-review of this draft is pending. Novelty has not been assessed. The repository
-uses [Apache-2.0](../../../LICENSE).
+Richard Morley-Smith directed the workshop. Codex drafted the entry and its
+proofs using the workshop's earlier work with Claude and Gemini. The documents
+incorporate an independent review of the draft. Review of the completed proof
+files is pending. The repository uses [Apache-2.0](../../../LICENSE).

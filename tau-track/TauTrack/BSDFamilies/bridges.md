@@ -1,268 +1,153 @@
-# From the Challenge to the workshop
+# Comparison lemmas for the four twist families
 
-A proof plan for the future `TauTrack.BSDFamilies.Solution`. The [Challenge](Challenge.lean)
-and Solution must be independent modules. Reproduce the exposed public declarations
-in the Solution under the **same names**, then supply the proofs in place of the
-twelve holes. Import [Headline](../External/Headline.lean) on the proof side. Avoid
-importing the Challenge into the Solution. The comparator selects theorems only.
+[Solution](Solution.lean) applies all twelve results of
+[Headline](../External/Headline.lean). This page indexes the Lean proofs of the
+comparisons, including those that require more than unfolding. For the exact
+scope of the build against the plain library see [checks.md](checks.md).
 
-## Reading the comparisons
+[Definitions](Definitions.lean) repeats the independent vocabulary in
+[Challenge](Challenge.lean), ending with `UnderCited`. The Solution has no import
+path to the Challenge. A change to a definition should be mirrored in Definitions
+and checked at its named lemma below before changing a downstream proof.
+[Discriminants](Discriminants.lean) proves the integer-to-rational cast
+identity and the three numerical identities that the Challenge uses in
+ellipticity witnesses. These four proofs appear in the theorem types.
+The [verification record](checks.md) explains how Lean names them and the
+separate issue with the private identity lemma in the Galois representation.
 
-Below `C` means `BSDFamilies`, `X` means `TauTrack.External`, `F` means
-`BSDFamilies.FormalConjectures`, `G` means `TauTrack.BSDBridge.FormalConjectures`
-and `B` means `TauTrack.BSDBridge`. These are abbreviations on this page.
-E and W range over elliptic equations over ℚ, p over primes, D over ℤ, t and n over
-ℚ unless cast from ℤ, and r over ℚ. Each displayed equality of functions can
-equally be used pointwise. The [inventory](inventory.md) gives defining modules.
+## Notation
 
-**Status.** A comparison mentioning C or F is new. “Unfold” means no additional
-mathematical lemma is needed **when bodies are visible**. “Existing” identifies
-a reusable library theorem. “Tested” means an isolated Lean check in one
-in-memory module, with no holes. It used the actual pinned Tau Ceti modules
-and, where indicated, the workshop definition bodies copied into a test namespace.
-It did not import or rebuild the port of Headline. Visibility must be checked again
-after that port. The C-to-X assembly below remains to be implemented.
+The tables use C for `BSDFamilies`, X for `TauTrack.External`, F for
+`BSDFamilies.FormalConjectures` and G for `TauTrack.BSDBridge.FormalConjectures`.
+All the entry's comparison declarations are in `BSDFamilies.Bridge`.
+E and W are equations over ℚ, with ellipticity whenever required. The general
+bridges have no assumptions about conductors or inertness. The
+[inventory](inventory.md) gives defining modules and dependency counts.
 
-## Equations and the integer amplitude
+## Models, continuations and local arithmetic
 
-The exact model comparisons are
+[LocalBridges](LocalBridges.lean) proves the comparisons to Tau Ceti.
+[Bridges](Bridges.lean) then identifies the specific workshop predicates.
+These declarations supersede the preliminary standalone checks.
 
-```text
-C.E17Q  = TauTrack.BSDLadder.Level17.E17Q
-C.E73Q  = TauTrack.Level73.E73Q
-C.E89Q  = TauTrack.Level89.E89Q
-C.E113Q = TauTrack.Level113.E113Q
-C.twist E t n = E.quadraticTwistOf t n
-```
+| Lemma | Comparison | Proof |
+|---|---|---|
+| `twist_eq` | `C.twist E t n = E.quadraticTwistOf t n` | All five coefficients agree by reduction for arbitrary rational parameters. |
+| `entire_iff` | `C.Entire E F ↔ LSeries.IsContinuationOn ((↑) ∘ E.LFunction) F Set.univ` | Restore openness, preconnectedness and membership in the whole plane. The witness to the right of the abscissa and all agreement conditions are retained. |
+| `place_eq`, `localRing_eq` | `C.place p = X.place p`, `C.localRing p = X.localRing p` | Same nonzero prime and localization. The inclusion into ℚ uses the same localization algebra. |
+| `good_iff`, `multiplicative_iff`, `additive_iff` | `C.J E p ↔ X.J E p` for `GoodAt`, `MultiplicativeAt`, `AdditiveAt` | Identical Mathlib tests on the minimal model. |
+| `ap_eq_frobeniusTrace`, `ap_eq` | `C.ap E p = X.ap E p` | Construct finiteness of the residue field via its equivalence with ℤ/p. Use `frobeniusTrace_def` and `pointCount_def`. Count infinity and all affine solutions, even on a singular fibre. |
+| `ordinary_iff` | `C.OrdinaryAt E p ↔ X.OrdinaryAt E p` | Rewrite goodness and the trace. The supersingular input separately uses trace zero, including at 3. |
+| `discVal_eq`, `minimalDiscVal_eq` | `C.minimalDiscVal E p = X.minimalDiscVal E p` | Apply `ENat.toNat` to `localMinimalDiscriminantValuation_eq_addVal`. The discriminant is nonzero on an elliptic equation. |
+| `semistable_iff` | `C.Semistable E ↔ WeierstrassCurve.IsSemistable ℤ E` | Apply `isSemistable_iff` at all finite places. |
+| `torsionEquiv`, `rho_iff_coeff`, `rho_iff` | `C.RhoBarSurjective E p ↔ TauTrack.Kolyvagin.RhoBarSurjective E p` | Restrict the point equivalence to the subgroup killed by p and transport the Galois action. |
 
-Unfold the base equations over ℤ and then base change to ℚ. At 89 and 113 the
-right sides use `nsE1 1` and `nsE1 (-2)`. The literal last coefficients 5 and −7
-agree by reduction with `4*k+1` (tested). No model isomorphism or normalization
-factor is involved. The equation comparison for the twist was tested with
-`import all TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic`. Use
-that visibility in a private proof. The two proofs of ellipticity agree by
-proof irrelevance after the model rewrite. The workshop's
-`TauTrack.Corners.InertTwists.twist_elliptic` already supplies the other instance.
+The last step compares the same points over a separable closure, with and without
+the discrete coefficient wrapper. Let e be `torsionEquiv E p`. For an automorphism
+A on the coefficient module, apply the geometric hypothesis to
+$e^{-1} A e$. The witness acts correctly on every coefficient point because e is
+surjective and `smul_pointCoeffEquiv` intertwines the actions. Conjugating the
+other way proves the converse. This avoids choosing an ordered basis of E[p].
 
-For each of **17, 73, 89, 113**, replace N in the following identifiers by the
-decimal level. The class index has type Fin 2, Fin 6, Fin 8, Fin 10 respectively.
+## Period, Ш and strong BSD
 
-```text
-C.tf                  = TauTrack.Siegel.LatticeCholesky.tf
-C.ternSet             = TauTrack.Siegel.LatticeCholesky.ternSet
-C.gramN               = TauTrack.TernarySplit.QN.SN
-C.psiN_0              = TauTrack.TernarySplit.QN.psiN_0
-C.embN D i            = TauTrack.GrossPrime.QN.embN D i
-C.ampN D              = TauTrack.Corners.ShaAmplitude.LevelN.ampN D
-(C.ampN D / 2).natAbs = (TauTrack.Corners.ShaAmplitude.LevelN.ampN D / 2).natAbs
-```
+The comparisons in [Bridges](Bridges.lean) first identify the copies of
+[Statements](../BSDBridge/Statements.lean). The following equalities hold by
+unfolding on the indicated arguments. Both copies use Mathlib's Hasse–Weil
+coefficients and series.
 
-Unfold the named vectors and the individual matrices. All four function
-equalities for the amplitudes passed `rfl` with the extracted library data and
-the shared coordinate formula. The sign, class order and use of **all** integral
-vectors matter. There is no division by automorphisms or by 2 in `embN`.
-The target is −D. Division by 2 takes place in ℤ before `natAbs`.
-`FamilyData.mod_four` supplies A ≡ 2 modulo 4 for the family.
-
-## Analytic and cohomological terms
-
-Mathlib's `WeierstrassCurve.LFunction` and `WeierstrassCurve.LSeries` are shared.
-Tested below, `Entire` drops only openness, preconnectedness and membership facts
-for the whole plane. Keep the existence of a point to the right of the abscissa.
-The meromorphic predicate in weak and strong BSD instead uses Re(s) > 3/2.
-
-For matching arguments in the [BSD source](../BSDBridge/Statements.lean), the
-following are the required equalities under the same field, place, curve,
-point, basis and instance binders as the definitions. J ranges over exactly the
-names on each row. They follow by unfolding.
-
-| Comparison | J |
+| Lemma | Compared expressions |
 |---|---|
-| `F.J E L ↔ G.J E L` | `HasMeromorphicContinuation` |
-| `F.J E v = G.J E v`, `F.J E = G.J E` respectively | `minimalDiscriminantExponent`, `minimalDiscriminant` |
-| `F.J V x = G.J V x` | `realPeriodIntegrand`, `complexPeriodIntegrand` over the matching archimedean field |
-| `F.J V = G.J V` | `realPeriod`, `complexPeriod`, `period` |
-| `F.J P = G.J P` | `canonicalHeight` on a point and `neronTateMatrix` on a family of points |
-| `F.J P Q = G.J P Q` | `neronTatePairing` |
-| `F.J V = G.J V` | `regulator` on an affine curve with the quotient finite-generation instance |
-| `F.J K V = G.J K V` | `nonsingularReduction`, `tamagawaNumber` for a projective equation over the local ring |
-| `F.J V = G.J V` | `tamagawaProduct` on a projective curve |
-| `F.J V = G.J V` | `galoisRepresentation`, `tateShafarevich` on an affine curve, after unfolding the coefficient representation |
-| `F.WeakBSD V ↔ G.WeakBSD V` | `WeakBSD` |
-| `F.bsdQuotient V = G.bsdQuotient V` | `bsdQuotient` with finite generation supplied by Mordell–Weil |
+| `meromorphic_iff` | `F.HasMeromorphicContinuation E L ↔ G.HasMeromorphicContinuation E L` on the half-plane Re(s) > 3/2 |
+| `weakBSD_iff` | `F.WeakBSD E.toAffine ↔ G.WeakBSD E.toAffine` |
+| `period_eq_library` | `F.period E = G.period E`, including the two minimal discriminant definitions and both archimedean integrals and integrands |
+| `tamagawa_eq_library` | `F.tamagawaProduct E.toProjective = G.tamagawaProduct E.toProjective`, including nonsingular reduction and its number of translates |
+| `shaCard_eq_library` | `Nat.card (F.tateShafarevich E.toAffine) = Nat.card (G.tateShafarevich E.toAffine)` |
+| `shaFinite_iff_library` | `Finite (F.tateShafarevich E.toAffine) ↔ Finite (G.tateShafarevich E.toAffine)` |
+| `regulator_eq` | `F.regulator E.toAffine = G.regulator E.toAffine`, including the canonical height, polarization and entrywise Gram matrix |
+| `quotient_eq` | `F.bsdQuotient E.toAffine = G.bsdQuotient E.toAffine` for the same curve with the quotient finite-generation instance |
 
-The Gram matrix here is written entrywise. `Matrix.gram_apply` gives the same
-entry if unfolding is unavailable. The Galois representation uses the same discrete
-topology and coordinate action in both copies. The local instances giving that
-topology are identical. Proof fields are immaterial. At V = E.toAffine the
-comparisons of weak BSD, Ш and the quotient were tested against the extracted
-definitions, as were the two products `period E` and `tamagawaProduct E.toProjective`.
+The two copies of the global-to-local kernel use the same discrete geometric
+representation over the algebraic closure and the same two families of
+completions. The **arithmetic inputs** use a second construction over the
+separable closure. Converting them requires the following existing results
+of [InvariantsBridge](../BSDBridge/InvariantsBridge.lean) and
+[ShaBridge](../BSDBridge/ShaBridge.lean) in `TauTrack.BSDBridge`.
 
-**One binder changes.** For `F.StrongBSD E.toAffine ↔ G.StrongBSD E.toAffine`,
-strip the witness of finite generation modulo torsion in the forward direction.
-In reverse use `⟨inferInstance, h⟩` with Tau Ceti's existing
+| Entry lemma | Target | Existing library result |
+|---|---|---|
+| `period_eq` | `F.period E = E.minimalRealPeriod` | `period_eq_minimalRealPeriod` |
+| `tamagawa_eq` | `F.tamagawaProduct E.toProjective = E.tamagawaProduct (R := ℤ)` | `tamagawaProduct_eq` |
+| `shaCard_eq` | `Nat.card (F.tateShafarevich E.toAffine) = Nat.card E.sha` | `natCard_tateShafarevich_eq_natCard_sha` |
+| `shaFinite_iff` | `Finite (F.tateShafarevich E.toAffine) ↔ Finite E.sha` | `finite_tateShafarevich_iff_finite_sha` |
+
+Both results for Ш come from `tateShafarevichEquivSha`. No identification
+of the two cohomology types by definitional equality is needed.
+
+The final comparison `strongBSD_iff` proves
+`F.StrongBSD E.toAffine ↔ G.StrongBSD E.toAffine`. In one direction it removes
+the explicit witness of finite generation modulo torsion. In the other,
+`finite_free_quotient` supplies it via Tau Ceti's Mordell–Weil instance
 `WeierstrassCurve.Affine.moduleFinite_point_of_numberField` and the quotient
-instance in scope. Both directions passed in the isolated check. The witness is
-part of the conclusion. No family parameter or assumption was added.
+instance. The proof transports the **same** meromorphic continuation, order,
+finiteness and complex leading coefficient. The real quotient equality is
+mapped to ℂ by `congrArg Complex.ofReal`.
 
-**Existing substantive identifications.** After the F-to-G comparisons, apply
-the following results in [InvariantsBridge](../BSDBridge/InvariantsBridge.lean)
-and [ShaBridge](../BSDBridge/ShaBridge.lean).
+## Base curves and amplitudes
 
-```text
-B.period_eq_minimalRealPeriod E :
-  G.period E = E.minimalRealPeriod
-B.tamagawaProduct_eq E :
-  G.tamagawaProduct E.toProjective = E.tamagawaProduct (R := ℤ)
-B.tateShafarevichEquivSha E :
-  G.tateShafarevich E.toAffine ≃+ E.sha
-B.finite_tateShafarevich_iff_finite_sha E :
-  Finite (G.tateShafarevich E.toAffine) ↔ Finite E.sha
-B.natCard_tateShafarevich_eq_natCard_sha E :
-  Nat.card (G.tateShafarevich E.toAffine) = Nat.card E.sha
-```
+The final section of [Bridges](Bridges.lean) gives these equation equalities.
 
-The period is the full minimal real period. The cohomology groups on the two
-sides of the equivalence use different closures and different cohomology APIs.
-Use the equivalence for the *inputs* in Sources. The conclusions of Headline
-already use G. The numerical comparisons need no choice of an isomorphism
-between the two Ш groups beyond the existing results.
-
-## Reduction, Frobenius and the residual action
-
-Unfold `C.place p = X.place p` and `C.localRing p = X.localRing p`. The local
-algebra is the only data-carrying localization instance. It specializes the same
-`IsLocalization.localizationAlgebraOfSubmonoidLe` as
-`Localization.AtPrime.algebraOfIsFractionRing`. Expose the latter on the proof
-side with `import all TauCeti.RingTheory.Localization.AtPrime.FractionRing`.
-The DVR, scalar tower and fraction field instances agree by proof irrelevance.
-The following are the new local comparisons.
-
-```text
-C.GoodAt E p           ↔ X.GoodAt E p
-C.MultiplicativeAt E p ↔ X.MultiplicativeAt E p
-C.AdditiveAt E p       ↔ X.AdditiveAt E p
-C.ap E p               = X.ap E p
-C.OrdinaryAt E p       ↔ X.OrdinaryAt E p
-C.minimalDiscVal E p   = X.minimalDiscVal E p
-C.Semistable E         ↔ WeierstrassCurve.IsSemistable ℤ E
-C.RhoBarSurjective E p ↔ TauTrack.Kolyvagin.RhoBarSurjective E p
-```
-
-Unfold the first three predicates. Use the trace equality and `GoodAt` for the
-ordinary test. For `ap`, the local finite residue field instance in
-[Vocabulary](../External/Vocabulary.lean) may be out of scope. Its construction
-is `Finite.of_equiv` from the inverse of the localization residue equivalence
-to `ZMod p`. The count includes infinity and even a singular solution on a bad
-fibre. Use `ap = 0` exactly where Sources does, including at 3.
-The Challenge's additive valuation is defined on all equations by `ENat.toNat`.
-Only use its comparison on elliptic curves, where the valuation is finite.
-The semistability comparison uses the existing `isSemistable_iff`.
-
-### Tested proof fragments for the Solution
-
-The following private declarations passed together with the Challenge definitions
-in scope, standard Tau Ceti imports from the inventory and the two `import all`
-lines above. They also show the precise transport from `torsionPoints` to
-`TorsionCoeff`. The last right-hand side is the body of the workshop's
-`RhoBarSurjective`. Conjugate each automorphism by the restricted equivalence.
-No choice of basis for E[p] or additional image hypothesis is needed.
-
-```lean
-variable (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : ℕ) [Fact p.Prime]
-
-omit [E.IsElliptic] in
-private theorem twist_check (t n : ℚ) : twist E t n = E.quadraticTwistOf t n := by rfl
-
-private theorem semistable_check : Semistable E ↔ IsSemistable ℤ E := by
-  rw [isSemistable_iff]
-  rfl
-
-private theorem val_check : minimalDiscVal E p = E.localMinimalDiscriminantValuation (localRing p) := by
-  have h := E.localMinimalDiscriminantValuation_eq_addVal (localRing p)
-  simpa only [minimalDiscVal, ENat.toNat_natCast] using (congrArg ENat.toNat h).symm
-
-omit [E.IsElliptic] in
-private theorem ap_check [Finite (ResidueField (localRing p))] :
-    ap E p = ((E.minimal (localRing p)).reduction (localRing p)).frobeniusTrace := by
-  rw [frobeniusTrace_def, pointCount_def]
-  rfl
-
-omit [E.IsElliptic] in
-private theorem continuation_check (F : ℂ → ℂ) :
-    Entire E F ↔ LSeries.IsContinuationOn ((↑) ∘ E.LFunction) F Set.univ := by
-  constructor
-  · rintro ⟨a, ⟨s,h⟩, e⟩
-    exact ⟨isOpen_univ, isPreconnected_univ, a, ⟨s, Set.mem_univ s, h⟩, fun {s} _ hs => e s hs⟩
-  · rintro ⟨_, _, a, ⟨s,_,h⟩, e⟩
-    exact ⟨a, ⟨s,h⟩, fun s hs => e (Set.mem_univ s) hs⟩
-
-private theorem fg_check :
-    Module.Finite ℤ (E.toAffine.Point ⧸ Submodule.torsion ℤ E.toAffine.Point) := by infer_instance
-
-open scoped Classical in
-private def torsionEquiv : torsionPoints E p ≃+ E.TorsionCoeff p where
-  toFun P := ⟨E.pointCoeffEquiv P.val, by
-    rw [AddSubgroup.torsionBy.nsmul_iff, ← map_nsmul, AddSubgroup.torsionBy.nsmul_iff.mp P.property, map_zero]⟩
-  invFun P := ⟨E.pointCoeffEquiv.symm P.val, by
-    rw [AddSubgroup.torsionBy.nsmul_iff, ← map_nsmul, AddSubgroup.torsionBy.nsmul_iff.mp P.property, map_zero]⟩
-  left_inv P := Subtype.ext (E.pointCoeffEquiv.symm_apply_apply _)
-  right_inv P := Subtype.ext (E.pointCoeffEquiv.apply_symm_apply _)
-  map_add' P Q := Subtype.ext (E.pointCoeffEquiv.map_add _ _)
-
-open scoped Classical in
-omit [E.IsElliptic] [Fact p.Prime] in
-private theorem rho_check : RhoBarSurjective E p ↔
-    ∀ A : E.TorsionCoeff p ≃+ E.TorsionCoeff p,
-      ∃ σ : TauCeti.AbsoluteGaloisGroup ℚ, ∀ P : E.TorsionCoeff p, σ • P = A P := by
-  let e := torsionEquiv E p
-  constructor
-  · intro h A
-    obtain ⟨σ, hσ⟩ := h ((e.trans A).trans e.symm)
-    refine ⟨σ, fun P => ?_⟩
-    obtain ⟨Q,rfl⟩ := e.surjective P
-    apply Subtype.ext
-    rw [E.coe_smul_torsionCoeff]
-    change σ • E.pointCoeffEquiv Q.val = (A (e Q)).val
-    rw [E.smul_pointCoeffEquiv, hσ Q]
-    exact congrArg Subtype.val (e.apply_symm_apply (A (e Q)))
-  · intro h A
-    obtain ⟨σ, hσ⟩ := h ((e.symm.trans A).trans e)
-    refine ⟨σ, fun P => ?_⟩
-    have H : σ • e P = e (A P) := by simpa using hσ (e P)
-    apply E.pointCoeffEquiv.injective
-    rw [← E.smul_pointCoeffEquiv]
-    exact (E.coe_smul_torsionCoeff σ (e P)).symm.trans (congrArg Subtype.val H)
-```
-
-## Assemble the predicates and results
-
-Each row below is a new equivalence. Start with the local comparisons and
-the period, continuation and Ш identifications above. All arguments are
-arbitrary within the binders of [Sources](../External/Sources.lean).
-
-| Required lemma | Construction |
+| Lemma | Library right side |
 |---|---|
-| `(F 1).re / BSDFamilies.FormalConjectures.period E = TauTrack.Corners.InertTwists.centralRatio E F` for a function F | Unfold the right side and rewrite the period |
-| `C.CentralValue E r ↔ X.CentralValue E r` | Transport the existence and the universal clause for continuations separately |
-| `C.torsionOrder E = X.torsionOrder E` | Unfold the same rational torsion subgroup |
-| `C.UpperAt E p r ↔ X.UpperAt E p r` | Rewrite Ш cardinality, Tamagawa product and torsion order |
-| `C.FormulaAt E p r ↔ X.FormulaAt E p r` | Same rewrites without a torsion term |
-| `C.FormulaTorsionAt E p r ↔ X.FormulaTorsionAt E p r` | Same rewrites with twice the torsion valuation |
-| `C.RamifiedMultiplicative E p ↔ X.RamifiedMultiplicative E p` | Keep the witness ℓ, transport reduction and valuation |
-| `C.TwistBy E W D ↔ X.TwistBy E W D` | Rebuild the three fields using the same integral witnesses and model equality |
-| `C.KatoBound ↔ X.KatoBound` | Rewrite central value, finiteness, additive test, residual image and upper inequality |
-| `C.OrdinaryFormula ↔ X.OrdinaryFormula` | Rewrite ordinary and ramification tests, image, central value, finiteness and formula |
-| `C.SupersingularFormula ↔ X.SupersingularFormula` | Rewrite semistability, goodness, trace, twist, goodness for all divisors of D, central value, finiteness and formula |
-| `C.AdditiveTwistFormula ↔ X.AdditiveTwistFormula` | As above with ordinarity of E, residual image of W and the formula with torsion |
-| `C.Cited ↔ X.Cited` | Transport the four fields individually |
-| `C.Unconditional W b ↔ X.Unconditional W b` | Rebuild eight fields for b : ℕ. Only continuation, period and BSD definitions require transport |
-| `C.UnderCited N W b ↔ X.UnderCited N W b` | Rebuild four fields for N b : ℕ, using the strong BSD comparison twice |
+| `E17_eq` | `TauTrack.BSDLadder.Level17.E17Q` |
+| `E73_eq` | `TauTrack.Level73.E73Q` |
+| `E89_eq` | `TauTrack.Level89.E89Q` |
+| `E113_eq` | `TauTrack.Level113.E113Q` |
 
-Finally apply the identically suffixed theorem in `TauTrack.External` for every
-name in [comparator.json](comparator.json). The inputs need the forward
-directions, the outputs the reverse directions. In `cited17_of_ordinary`
-also transport the separate ordinarity argument. For the three members use
-only their displayed two or three input conversions. No global `Cited`
-witness is available there. These steps translate the assumptions, leaving
-the truth of each literature proposition a separate mathematical question.
+All four proofs are `rfl`. The last two reduce the last coefficients
+$4k+1$ at k = 1 and −2 to 5 and −7. The lemmas `tf_eq` and `ternSet_eq`
+identify the form and its integral level set with the definitions in
+`TauTrack.Siegel.LatticeCholesky`. For each N in 17, 73, 89, 113 the following
+are whole-function equalities by `rfl`, without a restriction on D.
+
+| Lemma pattern | Equality |
+|---|---|
+| `gramN_eq` | `C.gramN = TauTrack.TernarySplit.QN.SN` |
+| `psiN_eq` | `C.psiN_0 = TauTrack.TernarySplit.QN.psiN_0` |
+| `embN_eq` | `C.embN = TauTrack.GrossPrime.QN.embN` |
+| `ampN_eq` | `C.ampN = TauTrack.Corners.ShaAmplitude.LevelN.ampN` |
+
+Thus the matrices, order, signs, multiplicities, and evaluation at −D agree
+before dividing the amplitude by two in ℤ and taking its natural absolute value.
+
+## Input and output transport
+
+[Inputs](Inputs.lean) supplies the following general equivalences. A lemma for
+a named predicate J compares `C.J` with `X.J` on all arguments of
+[Sources](../External/Sources.lean).
+
+| Lemma | Predicate or quantity | Ingredients |
+|---|---|---|
+| `ratio_eq` | Real central ratio equals `TauTrack.Corners.InertTwists.centralRatio E F` | Full minimal period |
+| `centralValue_iff` | `CentralValue` | Existence and universal continuation clauses, ratio |
+| `torsionOrder_eq` | `torsionOrder` | Identical rational torsion subgroup |
+| `upperAt_iff`, `formulaAt_iff`, `formulaTorsionAt_iff` | `UpperAt`, `FormulaAt`, `FormulaTorsionAt` | Rewrite group order, Tamagawa product and torsion where present |
+| `ramified_iff` | `RamifiedMultiplicative` | Keep the witness prime, transport the reduction and valuation |
+| `twistBy_iff` | `TwistBy` | Keep the same integral t,n, discriminant and equation |
+| `kato_iff` | `KatoBound` | Central value, finiteness, additive test, residual image and upper bound |
+| `ordinaryFormula_iff` | `OrdinaryFormula` | Ordinary and ramification tests, image, central value, finiteness and formula |
+| `supersingularFormula_iff` | `SupersingularFormula` | Semistability, trace zero, goodness, twist, all divisors of D, central value, finiteness and formula |
+| `additiveTwistFormula_iff` | `AdditiveTwistFormula` | Ordinarity on E, image on W, twist and divisor conditions, central value, finiteness and formula with torsion |
+| `cited_iff` | `Cited` | Rebuild the four fields in both directions |
+
+[Results](Results.lean) proves `central_iff`, `member_iff`, `unconditional_iff`
+and `underCited_iff`. The last two rebuild all eight and four fields respectively.
+The helpers `of_unconditional`, `of_underCited` and `of_member` transport these
+statements along the model and numerical equalities, with proof irrelevance
+for the ellipticity witnesses.
+
+[Solution](Solution.lean) uses `cited_iff.mp` only in the five family results
+under all four inputs. The general ordinary variant at 17 also uses
+`ordinary_iff`. Each of the three named members uses the two or three indicated
+individual conversions. These are implications from precisely the written
+hypotheses. The truth of the four cited arithmetic propositions remains external.
