@@ -289,11 +289,17 @@ by elaborating them against the compiled outputs, not by a full build.
 
 **OpenAI's release.** The statements of section 2 were read at the commit named there. The
 repository's comparator configurations permit the same three axioms and set
-`"enable_nanoda": false`, and its workflows contain no build. The pull request that added the
-Lean reports a comparison of theorem headers between challenges and solutions, without a local
-run of Lean or the comparator. The proofs were not built or replayed for this document. A web
-search on 20 December 2026 found no independent replay; the Lean Zulip was not searched. The
-manuscripts were not checked beyond the release's own summaries of them.
+`"enable_nanoda": false`, and its workflows contain no build. The proofs were not built or
+replayed for this document. They have been replayed independently. A. Sutherland's page
+[Lean exports of OpenAI's proofs of weak BSD and related results](https://math.mit.edu/~drew/openai-bsd/)
+reports that at this commit the three theorems of section 2, with two others, pass the
+comparator and four further kernels (Lean's paranoid checker, `nanoda`, `con-leche` and
+`con-ron`) on exported proofs: 40 checks of 40, completed by 04:57 UTC on 20 December 2026.
+The page also records that the weak BSD statement is word for word that of
+formal-conjectures. A second build of the BSD export, by J. McCarthy, has the same hash (Lean
+Zulip, #general, "New openAI results"). The manuscripts were not checked beyond the release's
+own summaries of them.
 
-The statements of section 5 hold whatever the outcome of that verification; what depends on it
-is whether their hypotheses R and S are theorems.
+Clauses R and S for every curve are therefore theorems of Lean at OpenAI's revision. They are
+not theorems of this workshop's build, for the reason given in section 6, and the statements
+of section 5 take them as hypotheses.
