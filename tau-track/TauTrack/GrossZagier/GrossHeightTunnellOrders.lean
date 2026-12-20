@@ -7,6 +7,23 @@ public import TauTrack.S73.HurwitzGauss
 public import TauTrack.S73.ThreeSquaresMod8
 public import TauTrack.S73.HurwitzEichler
 public import Mathlib.Tactic
+import all Mathlib.LinearAlgebra.StdBasis
+import all TauCeti.Algebra.Module.ZLattice.Shell
+import all TauCeti.Analysis.InnerProductSpace.HilbertBasis.Projection
+import all TauCeti.LinearAlgebra.IntegralLattice.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.IntegralLattice.Norm
+import all TauCeti.LinearAlgebra.IntegralLattice.PosDef.RepresentationNumber
+import all TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
+import all TauCeti.NumberTheory.BinaryQuadraticForm.PrimitiveReduced
+import all TauCeti.NumberTheory.HurwitzClassNumber
+import all TauTrack.GrossZagier.Embeddings
+import all TauTrack.GrossZagier.GrossTraceLocal
+import all TauTrack.GrossZagier.TunnellQuaternions
+import all TauTrack.S54.Gauss32
+import all TauTrack.S73.HurwitzClassOne
+import all TauTrack.S73.LatticeShells
+import all TauTrack.Siegel.PlusSpaceLevelFour
 
 /-!
 # Level-32 Pizer orders, bimodules, oriented embeddings, and `coeff32` expansion
@@ -1513,6 +1530,7 @@ lemma he2_half_ncard {n : ℕ} (hn8 : n % 8 = 3) :
         refine ⟨by split_ifs <;> omega, by split_ifs <;> omega, by split_ifs <;> omega,
           by split_ifs <;> omega⟩
 
+set_option maxHeartbeats 1000000 in
 lemma embPos1_ncard {n : ℕ} (hn8 : n % 8 = 3) :
     (EmbPos n 1).Finite ∧ 2 * (EmbPos n 1).ncard = e2 n := by
   let E2 : Set (ℤ × ℤ × ℤ) :=

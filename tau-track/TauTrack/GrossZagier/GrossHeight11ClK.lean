@@ -4,6 +4,8 @@ public import TauTrack.GrossZagier.GrossHeight11Orders
 public import TauTrack.GrossZagier.Brandt11
 public import TauTrack.GrossZagier.GrossPoints11
 public import TauTrack.GrossZagier.GrossTraceLocal
+import all TauTrack.GrossZagier.QuadFieldConj
+import Aesop.Search.Queue
 
 /-!
 # Optimal Embeddings, `Cl(K)`-Action, Eichler Embedding Count, and `m = 0` at Level 11
@@ -541,7 +543,7 @@ private lemma nrd_ne_eleven {D : ℤ} [NeZero D.natAbs] (hD_fund : Int.IsFundame
               ring
   exact hmain z.natAbs x y z rfl hz0 hint
 
-private lemma exists_base_emb_11 {D : ℤ} [NeZero D.natAbs] (hD_neg : D < 0)
+lemma exists_base_emb_11 {D : ℤ} [NeZero D.natAbs] (hD_neg : D < 0)
     (hD_fund : Int.IsFundamentalDiscr D)
     (hchi : TauTrack.S75.TwistFricke.chiD hD_fund 11 = -1) :
     ∃ (i₀ : Bool) (φ₀ : QuadraticAlgebra ℚ (D : ℚ) 0 →ₐ[ℚ] B11),

@@ -8,6 +8,59 @@ public import TauTrack.Siegel.SiegelPhiTower
 public import TauTrack.Siegel.FourierUnique
 public import TauTrack.Braiding.MetaplecticHoweBridge
 public import TauTrack.GrossZagier.QuaternionBrandtSystem
+import all Mathlib.Logic.Equiv.Defs
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.Algebra.Module.ZLattice.Shell
+import all TauCeti.Analysis.InnerProductSpace.HilbertBasis.Diagonal
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.Geometry.Hodge.Decomposition
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.PosDef.RepresentationNumber
+import all TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.MatrixModule
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import all TauCeti.NumberTheory.Supernatural
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.RepresentationTheory.RestrictScalars
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.Braiding.LatticeTheta
+import all TauTrack.Braiding.Metaplectic
+import all TauTrack.Braiding.MetaplecticHoweBridge
+import all TauTrack.GrossZagier.Brandt11
+import all TauTrack.GrossZagier.Embeddings
+import all TauTrack.GrossZagier.Orders37
+import all TauTrack.GrossZagier.QuaternionBrandtSystem
+import all TauTrack.GrossZagier.TunnellQuaternions
+import all TauTrack.S52.Cusp37
+import all TauTrack.S54.Gauss32
+import all TauTrack.S69.PairingWeight
+import all TauTrack.ShimuraKohnen.ThetaKernel
+import all TauTrack.Siegel.Basic
+import all TauTrack.Siegel.DegreeOne
+import all TauTrack.Siegel.FourierCoeff
+import all TauTrack.Siegel.LatticeCholesky
+import all TauTrack.Siegel.SiegelPhiN
+import all TauTrack.Siegel.Theta
+import all TauTrack.Siegel.ThetaFourier
+import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.On
+import TauCeti.Analysis.Contour.NullHomologous
+import TauCeti.Analysis.Contour.PwC1ImmersionOn
+import TauCeti.Analysis.Contour.Winding.Number.Reverse
+import TauCeti.LinearAlgebra.FreeModule.ModN
+import TauCeti.LinearAlgebra.LinearEquiv.Basic
+import TauCeti.MeasureTheory.Integral.Average
+import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import TauCeti.Topology.Homotopy.Path
 
 /-!
 # S87 Bridge 3b: Quaternary Euclidean Lattices, All-Genera Yoshida Lifts, and Genus-2 Birth
@@ -1300,7 +1353,7 @@ theorem tf_grossTernary37ConjCoordEquiv (y : Fin 3 → ℤ) :
   rw [happ, hconj, h1] at h2
   exact_mod_cast h2.symm
 
-private noncomputable def grossTernary37ConjLinearEquiv :
+noncomputable def grossTernary37ConjLinearEquiv :
     EuclideanSpace ℝ (Fin 3) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
   (ternaryCholeskyBasis (grossTernaryMat37 1)).equiv
     (ternaryCholeskyBasis (grossTernaryMat37 2)) (Equiv.refl (Fin 3))

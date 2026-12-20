@@ -5,6 +5,7 @@ public import TauTrack.BSDLadder.ShaTwoCremona
 public import TauTrack.S52.Isogeny11
 public import TauTrack.S52.Selmer11
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Coordinates
 
 /-!
 # Vélu's 5-isogeny `11a3 → 11a1`, of degree 5, and `Ш(11a1)[2] = 0`

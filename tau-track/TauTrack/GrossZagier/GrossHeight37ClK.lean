@@ -4,6 +4,28 @@ public import TauTrack.GrossZagier.GrossHeight37Orders
 public import TauTrack.GrossZagier.Brandt37
 public import TauTrack.GrossZagier.GrossPoints37
 public import TauTrack.GrossZagier.GrossTraceLocal
+import all Mathlib.LinearAlgebra.StdBasis
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.LinearAlgebra.IntegralLattice.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.IntegralLattice.Norm
+import all TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.ClassFieldTheory.Formation.Basic
+import all TauCeti.NumberTheory.DirichletCharacter.GeneralizedBernoulli
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.PathComponent
+import all TauTrack.GrossZagier.Brandt37
+import all TauTrack.GrossZagier.Embeddings
+import all TauTrack.GrossZagier.GrossHeight37Orders
+import all TauTrack.GrossZagier.GrossTraceLocal
+import all TauTrack.GrossZagier.Orders37
+import all TauTrack.GrossZagier.QuadFieldConj
+import all TauTrack.S52.Theta37
+import all TauTrack.S75.TwistFricke
+import all TauTrack.Siegel.EvenQuatGram
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import TauCeti.NumberTheory.ClassFieldTheory.Formation.Basic
 
 /-!
 # Optimal Embeddings, Free `Cl(K)`-Action, Eichler Count, and `coeff37` Sum

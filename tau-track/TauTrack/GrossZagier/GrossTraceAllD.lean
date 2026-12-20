@@ -3,6 +3,70 @@ module
 public import TauTrack.GrossZagier.GrossTraceLocal
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.LevelSubgroup
 public import TauCeti.NumberTheory.DirichletCharacter.GaussSum
+import all Mathlib.Algebra.Group.Subgroup.Map
+import all Mathlib.Algebra.GroupWithZero.Units.Basic
+import all Mathlib.Analysis.Complex.Periodic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.CategoryTheory.Functor.FullyFaithful
+import all Mathlib.Data.Finset.Range
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import all Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import all Mathlib.NumberTheory.ModularForms.Basic
+import all Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import all Mathlib.NumberTheory.SelbergSieve
+import all Mathlib.Topology.Algebra.InfiniteSum.Defs
+import all Mathlib.Topology.Homotopy.HSpaces
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Algebra.Module.Primitive.Basic
+import all TauCeti.Algebra.Module.ZLattice.Level
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.IntegralLattice.Level
+import all TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Convolution.Basic
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Content
+import all TauCeti.NumberTheory.ModularForms.Basic
+import all TauCeti.NumberTheory.ModularForms.Cusps.ConstantTerm
+import all TauCeti.NumberTheory.ModularForms.Degeneracy
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauCeti.NumberTheory.ModularForms.EisensteinSeries.Character
+import all TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightOne.Character
+import all TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightOne.Weighted
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Character
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
+import all TauCeti.RepresentationTheory.Subrepresentation
+import all TauCeti.Topology.PathComponent
+import all TauTrack.GrossZagier.GrossGenus
+import all TauTrack.GrossZagier.GrossTraceLocal
+import all TauTrack.GrossZagier.RankinSelbergOne
+import all TauTrack.S54.Gauss32
+import all TauTrack.S75.TwistFricke
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import Aesop.Search.Queue
+import TauCeti.Algebra.DirectSum.Internal
+import TauCeti.Analysis.Fourier.ZMod
+import TauCeti.Analysis.Normed.Algebra.Basic
+import TauCeti.Analysis.SpecificLimits.Normed
+import TauCeti.Data.Matrix.ZMod
+import TauCeti.Data.ZMod.Count
+import TauCeti.Data.ZMod.Eight
+import TauCeti.Data.ZMod.GCD
+import TauCeti.Data.ZMod.MulCastHom.Sum
+import TauCeti.Data.ZMod.Nilpotent
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.Data.ZMod.PrincipalUnits
+import TauCeti.Data.ZMod.ReductionFiber
+import TauCeti.Data.ZMod.Torsion
+import TauCeti.MeasureTheory.Group.Action
+import TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic
+import TauCeti.NumberTheory.ModularForms.CuspFormSubmodule
+import TauCeti.SetTheory.Cardinal.Finite
+import TauCeti.Topology.Algebra.InfiniteSum.PiProd
+import TauCeti.Topology.Algebra.InfiniteSum.Real
 
 /-!
 # Global trace identity for `Θ_K · V_N Θ_K` (Gross 1987, Prop. 8.3)
@@ -283,7 +347,7 @@ end StrongApprox
 
 section ThetaKProd
 
-private lemma gamma_mul_le_gamma1 {N q : ℕ} :
+lemma gamma_mul_le_gamma1 {N q : ℕ} :
     (CongruenceSubgroup.Gamma (N * q)).map (mapGL ℝ) ≤ (Gamma1 q).map (mapGL ℝ) := by
   refine Subgroup.map_mono fun γ hγ ↦ ?_
   rw [Gamma_mem] at hγ
@@ -304,7 +368,7 @@ private lemma gamma_mul_le_gamma1 {N q : ℕ} :
       ((ZMod.intCast_zmod_eq_zero_iff_dvd _ (N * q)).mp hγ.2.2.1)
   exact ⟨by simpa [sub_eq_zero] using h00', by simpa [sub_eq_zero] using h11', h10'⟩
 
-private def conjScaleSL (N : ℕ) {γ : SL(2, ℤ)} (hN : (N : ℤ) ∣ γ 1 0) : SL(2, ℤ) :=
+def conjScaleSL (N : ℕ) {γ : SL(2, ℤ)} (hN : (N : ℤ) ∣ γ 1 0) : SL(2, ℤ) :=
   ⟨!![γ 0 0, (N : ℤ) * γ 0 1; γ 1 0 / N, γ 1 1], by
     have hdet := γ.det_coe
     rw [Matrix.det_fin_two] at hdet ⊢
@@ -346,7 +410,7 @@ private lemma scaleGL_mul_mapGL_eq {N : ℕ} [NeZero N] {γ : SL(2, ℤ)} (hN : 
     simp [conjScaleSL, hdiv] <;>
     field_simp [hN0]
 
-private lemma gamma_mul_le_conj_gamma1 {N q : ℕ} [NeZero N] :
+lemma gamma_mul_le_conj_gamma1 {N q : ℕ} [NeZero N] :
     (CongruenceSubgroup.Gamma (N * q)).map (mapGL ℝ) ≤
       ConjAct.toConjAct (TauCeti.scaleGL N)⁻¹ • (Gamma1 q).map (mapGL ℝ) := by
   rintro g ⟨γ, hγ, rfl⟩
@@ -428,7 +492,7 @@ private lemma levelRaise_slash_eq {N : ℕ} [NeZero N] (f : ℍ → ℂ) {γ : S
           rw [slash_scaleGL_one]; rfl
 
 /-- The weight-`2` modular form `Θ_K(z) · Θ_K(N z)` on `Γ₀(N |D|)`. -/
-noncomputable def thetaKProd (N : ℕ) [NeZero N] {D : ℤ} [NeZero D.natAbs]
+@[no_expose] noncomputable def thetaKProd (N : ℕ) [NeZero N] {D : ℤ} [NeZero D.natAbs]
     (hD_fund : Int.IsFundamentalDiscr D) :
     ModularForm ((Gamma0 (N * D.natAbs)).map (mapGL ℝ)) 2 :=
   let f₀ : ModularForm ((CongruenceSubgroup.Gamma (N * D.natAbs)).map (mapGL ℝ)) 1 :=
