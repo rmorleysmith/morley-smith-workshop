@@ -13,6 +13,26 @@ public import TauCeti.RingTheory.LaurentSeries.Ramified
 public import TauCeti.RingTheory.LaurentSeries.Rescale
 public import TauCeti.RingTheory.Polynomial.Roots
 public import TauTrack.Szpiro.X0ElevenCurve
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Coordinate
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Laurent
+import all TauCeti.Analysis.Meromorphic.Germ
+import all TauCeti.Geometry.Hodge.Morphism
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Cyclic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.ModularForms.Cusps.ConstantTerm
+import all TauCeti.NumberTheory.ModularForms.Fricke.Matrix
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.MatrixModule
+import all TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
+import all TauCeti.RingTheory.HahnSeries.Map
+import all TauCeti.RingTheory.LaurentSeries.Ramified
+import all TauCeti.RingTheory.LaurentSeries.Rescale
+import all TauCeti.Topology.PathComponent
+import all TauTrack.CauchyDirichlet.Bell
+import all TauTrack.LevelEleven.Basic
+import all TauTrack.SerreDerivative.QExpansion
+import all TauTrack.Szpiro.X0ElevenCurve
 
 /-!
 # Level-11 Hecke Kronecker Congruence `Ψ_ℓ, Ψ_ℓ^Y ∈ ℤ[1/30][X, Y][T]`
@@ -93,7 +113,7 @@ private theorem ringHomToComplex_injective : Function.Injective ringHomToComplex
 private local instance nontrivial_R30 : Nontrivial R30 :=
   ⟨⟨0, 1, fun h ↦ zero_ne_one (α := ℂ) (by simpa using congrArg ringHomToComplex h)⟩⟩
 
-private theorem isUnit_thirty_of_charP (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓ13 : 13 ≤ ℓ)
+theorem isUnit_thirty_of_charP (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓ13 : 13 ≤ ℓ)
     (S : Type*) [CommRing S] [CharP S ℓ] : IsUnit ((Int.castRingHom S) 30) := by
   have hcop : Nat.Coprime 30 ℓ := by
     refine (hℓ.coprime_iff_not_dvd.mpr fun hdvd ↦ ?_).symm
@@ -2185,7 +2205,7 @@ private theorem normalForm_eq_zero_of_eval_laurent_eq_zero {R : Type*} [CommRing
 
 /-! ### Normal-form polynomials in `MvPolynomial (Fin 2) R` -/
 
-private noncomputable def normalToMv {R : Type*} [CommRing R] (A B : Polynomial R) :
+noncomputable def normalToMv {R : Type*} [CommRing R] (A B : Polynomial R) :
     MvPolynomial (Fin 2) R :=
   A.eval₂ MvPolynomial.C (MvPolynomial.X 0) +
     B.eval₂ MvPolynomial.C (MvPolynomial.X 0) * MvPolynomial.X 1
@@ -3021,7 +3041,7 @@ noncomputable def psiX (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓ13 : 13 ≤ ℓ) :
       Polynomial.C (normalToMv (coeffPairX ℓ hℓ hℓ13 i).1 (coeffPairX ℓ hℓ hℓ13 i).2) *
         Polynomial.X ^ i
 
-private noncomputable def psiY_nf (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓ13 : 13 ≤ ℓ) :
+noncomputable def psiY_nf (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓ13 : 13 ≤ ℓ) :
     Polynomial (MvPolynomial (Fin 2) R30) :=
   Polynomial.X ^ (ℓ + 1) +
     ∑ i ∈ Finset.range (ℓ + 1),

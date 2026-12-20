@@ -1,6 +1,8 @@
 module
 
 public import TauTrack.FontaineLaffaille.RankTwoNonsplitField
+public import TauCeti.Analysis.Normed.Group.Ultra
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Basic
 
 /-!
 # Fontaine–Laffaille in rank two: `T*(M)` does not split for `c ≠ 0`

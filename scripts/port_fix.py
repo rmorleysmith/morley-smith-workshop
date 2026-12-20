@@ -136,6 +136,31 @@ for b in blocks:
             if seen >= 2:
                 unres[f].append('exported rfl: no `:= rfl` found'); break
         continue
+    # (f) an exported definition body that needs an unexposed imported definition
+    if re.search(r'definitional|Type mismatch|not exposed|tactic failed|failed to synthesize', msg):
+        ln = int(re.match(r'error: (?:\./)*TauTrack/\S+?\.lean:(\d+):', b).group(1))
+        P = os.path.join(ROOT, f); src = open(P).read().split('\n')
+        for i in range(ln - 1, max(ln - 300, -1), -1):
+            l = src[i]
+            if re.match(r'^(@\[[^\]]*\]\s*)?(private\s+|protected\s+)?(noncomputable\s+)?(theorem|lemma|example)\b', l):
+                break
+            if re.match(r'^(@\[[^\]]*\]\s*)?(protected\s+)?(noncomputable\s+)?(def|abbrev|instance)\b', l):
+                if 'no_expose' in l or (i > 0 and 'no_expose' in src[i - 1]):
+                    break
+                if i > 0 and re.match(r'^@\[(.*)\]\s*$', src[i - 1]):
+                    src[i - 1] = src[i - 1].replace('@[', '@[no_expose, ', 1)
+                elif l.startswith('@['):
+                    src[i] = l.replace('@[', '@[no_expose, ', 1)
+                else:
+                    src[i] = '@[no_expose] ' + l
+                if not dry0:
+                    open(P, 'w').write('\n'.join(src))
+                print(f, 'no_expose line', i + 1)
+                break
+            if re.match(r'^(end|namespace|section)\b', l):
+                break
+    if re.search(r'definitional|tactic failed|Type mismatch', msg) and re.search(r'ℂ|Complex', msg):
+        need[f][1] |= {'Mathlib.Basic.Complex.Basic', 'Mathlib.Basic.Real.Basic', 'Mathlib.Data.Int.Cast.Lemmas'}
     if 'failed to synthesize' in msg:
         P = os.path.join(ROOT, f); src = open(P).read()
         if re.search(r'^private instance', src, re.M):

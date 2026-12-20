@@ -1115,7 +1115,7 @@ theorem norm_A2 (w : Fin 2 → ℤ) :
   simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, CartanMatrix.A]
   ring
 
-noncomputable abbrev eA2 : (Fin 2 → ℤ) ≃ₗ[ℤ] (typeARootLattice 2) :=
+@[no_expose] noncomputable abbrev eA2 : (Fin 2 → ℤ) ≃ₗ[ℤ] (typeARootLattice 2) :=
   ofGramMatrixBasisFunEquiv (CartanMatrix.A 2) (CartanMatrix.A_isSymm 2)
 
 theorem norm_eA2 (w : Fin 2 → ℤ) :

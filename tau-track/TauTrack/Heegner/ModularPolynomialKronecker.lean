@@ -707,6 +707,7 @@ import TauCeti.Topology.Separation.InvFunOn
 import TauCeti.Topology.UniformSpace.HeineCantor
 import TauCeti.Topology.VectorBundle.Smul
 import TauCeti.Topology.VectorBundle.Trivialization
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # The Modular Polynomial `Φ_p ∈ ℤ[X, Y]` and the Kronecker Congruence

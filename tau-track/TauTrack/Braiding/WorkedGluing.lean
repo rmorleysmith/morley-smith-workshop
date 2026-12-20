@@ -5,6 +5,33 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Plus
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.RankSixteen
 public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Basic
 public import TauTrack.Hub.CodeTheta
+import all TauCeti.Algebra.Module.ZLattice.Integral
+import all TauCeti.Algebra.Module.ZLattice.RationalModel
+import all TauCeti.Algebra.Module.ZLattice.RealModel
+import all TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
+import all TauCeti.InformationTheory.Coding.EuclideanDual
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Plus
+import all TauCeti.LinearAlgebra.IntegralLattice.Unimodular
+import all TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic
+import all TauTrack.Braiding.Gluing
+import all TauTrack.Braiding.LatticeTheta
+import all TauTrack.Hub.CodeTheta
+import Mathlib.Tactic.Basify.Attr
+import Mathlib.Tactic.Determinant.Bird.Cert
+import Mathlib.Tactic.Determinant.Echelon.Cert
+import Mathlib.Tactic.Echelon.Bareiss
+import Mathlib.Tactic.Echelon.Core
+import Mathlib.Tactic.Echelon.Rat
+import Mathlib.Tactic.Echelon.Reflection
+import Mathlib.Tactic.Matrix.Cert
+import Mathlib.Tactic.Matrix.ListMatrix
+import Mathlib.Tactic.Matrix.OfLists
+import Mathlib.Tactic.Matrix.Parsing
+import Mathlib.Tactic.Simproc.IsIndecomposable
 
 /-!
 # Worked gluings: `Dₙ ⊂ Dₙ⁺` (`E₈`, `D₁₆⁺`) and Construction A (S76)

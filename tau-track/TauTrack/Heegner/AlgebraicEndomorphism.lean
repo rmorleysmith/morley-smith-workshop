@@ -1110,6 +1110,8 @@ import TauCeti.Topology.Separation.InvFunOn
 import TauCeti.Topology.UniformSpace.HeineCantor
 import TauCeti.Topology.VectorBundle.Smul
 import TauCeti.Topology.VectorBundle.Trivialization
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # Algebraic endomorphisms of complex elliptic curves and integrality of `H_D`
@@ -1688,7 +1690,7 @@ theorem exists_hom_pointMap_eq_endRingHom (L : PeriodPair) (α : L.lattice.leftO
 
 /-- **The algebraic endomorphism homomorphism `L.lattice.leftOrder →+* End_alg(E_L)`**: sends a
 complex multiplier `α` to the unique algebraic endomorphism with point map `L.endRingHom α`. -/
-def algEndHom (L : PeriodPair) :
+@[no_expose] def algEndHom (L : PeriodPair) :
     L.lattice.leftOrder →+* Hom L.weierstrassCurve.toAffine L.weierstrassCurve.toAffine where
   toFun α := (exists_hom_pointMap_eq_endRingHom L α).choose
   map_one' := Hom.ext_pointMap fun P ↦ by
@@ -1956,7 +1958,7 @@ private lemma homCastRingEquiv_map_eq_self {F : Type*} [Field F] {W : Affine F} 
 
 /-- **Transport of endomorphism rings along a field isomorphism**: every `σ : F ≃+* K` induces a
 ring isomorphism `Hom W W ≃+* Hom (W.map σ) (W.map σ)`. -/
-def homMapRingEquiv {F K : Type*} [Field F] [Field K] (W : Affine F) [W.IsElliptic]
+@[no_expose] def homMapRingEquiv {F K : Type*} [Field F] [Field K] (W : Affine F) [W.IsElliptic]
     (σ : F ≃+* K) :
     Hom W W ≃+* Hom (W.map (σ : F →+* K)) (W.map (σ : F →+* K)) :=
   RingEquiv.ofBijective (Hom.mapRingHom (σ : F →+* K))

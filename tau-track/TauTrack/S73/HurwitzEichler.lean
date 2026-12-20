@@ -3,6 +3,9 @@ module
 public import TauTrack.S73.HurwitzCount
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.ClassNumber
 public import TauCeti.NumberTheory.NumberField.Global.Orders.RayClass
+import all Mathlib.RingTheory.ClassGroup.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Field
 
 /-!
 # Eichler's count of optimal embeddings into the Hurwitz order (S73 route B, B7)
