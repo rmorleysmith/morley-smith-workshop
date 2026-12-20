@@ -58,7 +58,7 @@ on 20 December 2026, with the first sixteen characters of each file's SHA-256:
    4159fc57bff3e8cd  FormalConjectures/Millennium/BSD.lean
    3a73749a2b247a1a  FormalConjecturesUtil.lean
 2a. upstream's copy of ContCohomology/Sha.lean against Mathlib's
-   identical from 'namespace ContinuousCohomology' to the end (23 lines)
+   same code: 23 lines after removing comments, docstrings and import lines
 2b. a reduced FormalConjecturesUtil.lean
    upstream's has 17 import lines
 3. compile the upstream files
