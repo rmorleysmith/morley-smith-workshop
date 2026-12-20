@@ -9,6 +9,7 @@ public import TauTrack.KolyvaginDeep.ModuleOrder
 public import TauTrack.Kolyvagin.SelmerSystem
 public import TauTrack.Kolyvagin.HeegnerSingular
 public import TauTrack.Kolyvagin.RingClassDihedral
+import all TauCeti.NumberTheory.LocalField.InertiaDegree
 
 /-!
 # Level-`p^N` Kolyvagin places, local duality, and automatic `p^N`-divisibility

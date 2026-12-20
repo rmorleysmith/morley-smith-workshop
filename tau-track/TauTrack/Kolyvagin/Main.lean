@@ -20,6 +20,149 @@ public import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
 public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
 public import TauCeti.NumberTheory.NumberField.RamifiedPrimes
 public import TauCeti.NumberTheory.NumberField.Quadratic.DecompositionLaw
+public import TauTrack.BSDLadder.Curve19a1
+import all Mathlib.Algebra.Algebra.Subalgebra.Basic
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Field.Subfield.Basic
+import all Mathlib.Algebra.Group.Equiv.Defs
+import all Mathlib.Algebra.Group.Units.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.CategoryTheory.Conj
+import all Mathlib.CategoryTheory.Monoidal.DayConvolution
+import all Mathlib.CategoryTheory.Sites.NonabelianCohomology.H1
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.Data.Set.Defs
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.FieldTheory.Galois.Basic
+import all Mathlib.FieldTheory.IntermediateField.Basic
+import all Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.FieldTheory.Normal.Defs
+import all Mathlib.FieldTheory.PolynomialGaloisGroup
+import all Mathlib.FieldTheory.SeparableClosure
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import all Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+import all Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all Mathlib.SetTheory.Cardinal.Finite
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Galois
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product
+import all TauCeti.AlgebraicGeometry.EllipticCurve.WorkedExamples
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.CategoryTheory.Exact.Abelian
+import all TauCeti.CategoryTheory.Exact.Equivalence
+import all TauCeti.CategoryTheory.Exact.Projective
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.FieldTheory.GaloisCohomology.Kummer
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import all TauCeti.GroupTheory.Abelianization.Transfer
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.ClassFieldTheory.Formation.Basic
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosure
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Character
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.Transgression
+import all TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Basic
+import all TauCeti.RepresentationTheory.Subrepresentation
+import all TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import all TauCeti.RingTheory.Spectrum.Prime.Point
+import all TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import all TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
+import all TauCeti.Topology.Algebra.Group.TopologicalAbelianization
+import all TauCeti.Topology.PathComponent
+import all TauTrack.Index11.Saturation
+import all TauTrack.Kolyvagin.ChebotarevStep
+import all TauTrack.Kolyvagin.Conjugation
+import all TauTrack.Kolyvagin.ConjugationAction
+import all TauTrack.Kolyvagin.DerivativeInvariance
+import all TauTrack.Kolyvagin.DescentClass
+import all TauTrack.Kolyvagin.DescentConj
+import all TauTrack.Kolyvagin.FiniteSingular
+import all TauTrack.Kolyvagin.HeegnerSigns
+import all TauTrack.Kolyvagin.HeegnerSingular
+import all TauTrack.Kolyvagin.HeegnerSystem
+import all TauTrack.Kolyvagin.KolyvaginPrime
+import all TauTrack.Kolyvagin.KolyvaginSystem
+import all TauTrack.Kolyvagin.RhoBar
+import all TauTrack.Kolyvagin.RingClassDihedral
+import all TauTrack.Kolyvagin.RingClassTower
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Kolyvagin.SelmerSystem
+import all TauTrack.Kolyvagin.UnramifiedEvaluation
+import all TauTrack.S48.Tamagawa11
+import all TauTrack.S54.Gauss32
+import all TauTrack.S56.Sha27ThreeMuLocal
+import all TauTrack.S62.WeilFrobenius
+import all TauTrack.Szpiro.Places11
+import all TauTrack.Szpiro.ShaThree11
+import all TauTrack.Zeta12.JacobiHecke
+import TauCeti.Algebra.Prime.Basic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.TorsionDivisor
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.LocalField
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Real
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Singular
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.AlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Translation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Points
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Data.Nat.Pow
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Cyclotomic.Basic
+import TauCeti.NumberTheory.Cyclotomic.PrimePower
+import TauCeti.NumberTheory.EffectiveBounds.Discriminant.Basic
+import TauCeti.NumberTheory.Height.NumberField
+import TauCeti.NumberTheory.LcmUpto
+import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.SignCut
+import TauCeti.NumberTheory.NumberField.Discriminant.Stickelberger
+import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import TauCeti.NumberTheory.NumberField.Global.Places.Height
+import TauCeti.NumberTheory.NumberField.Global.Places.Rat
+import TauCeti.NumberTheory.NumberField.Quadratic.Splitting
+import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
+import TauCeti.NumberTheory.NumberField.SUnits.Rat.Basic
+import TauCeti.NumberTheory.NumberField.Units.Basic
+import TauCeti.NumberTheory.PrimeCounting
+import TauCeti.RingTheory.LocalRing.Basic
+import TauCeti.RingTheory.Multiplicity
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.BaseChange
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.NonsingularReduction
 
 /-!
 # Kolyvagin's Theorem K1 over the ring class tower, descent to `ℚ`, and `11a1` / `37a1`
@@ -91,12 +234,12 @@ noncomputable def frobeniusTraceAt (W : WeierstrassCurve ℚ) (v : HeightOneSpec
     (hv : HasGoodReductionAt W v) : ℤ :=
   (reducedCurveAt W v hv).frobeniusTrace
 
-private theorem isIntegral_valExt_local {L M : Type*} [Field L] [ValuativeRel L]
+theorem isIntegral_valExt_local {L M : Type*} [Field L] [ValuativeRel L]
     [Field M] [ValuativeRel M] [Algebra L M] [ValuativeExtension L M]
     (E : WeierstrassCurve L) [IsIntegral 𝒪[L] E] : IsIntegral 𝒪[M] (E⁄M) :=
   isIntegral_valuationSubring_baseChange E
 
-private theorem isElliptic_integralModel_valExt_local {L M : Type*} [Field L] [ValuativeRel L]
+theorem isElliptic_integralModel_valExt_local {L M : Type*} [Field L] [ValuativeRel L]
     [Field M] [ValuativeRel M] [Algebra L M] [ValuativeExtension L M]
     (E : WeierstrassCurve L) [IsIntegral 𝒪[L] E] [(integralModel 𝒪[L] E).IsElliptic] :
     (integralModel (valuation M).valuationSubring (E⁄M).toAffine).IsElliptic := by
@@ -107,14 +250,14 @@ private theorem isElliptic_integralModel_valExt_local {L M : Type*} [Field L] [V
   have : (integralModel 𝒪[M] (E⁄M)).IsElliptic := by rw [h]; infer_instance
   exact inferInstanceAs ((integralModel 𝒪[M] (E⁄M)).IsElliptic)
 
-private theorem isElliptic_integralModel_eq_local {L : Type*} [Field L] [ValuativeRel L]
+theorem isElliptic_integralModel_eq_local {L : Type*} [Field L] [ValuativeRel L]
     {E₁ E₂ : WeierstrassCurve L} (h : E₁ = E₂)
     [IsIntegral 𝒪[L] E₁] [IsIntegral 𝒪[L] E₂]
     (hE₁ : (integralModel 𝒪[L] E₁).IsElliptic) :
     (integralModel 𝒪[L] E₂).IsElliptic := by
   subst h; exact hE₁
 
-private theorem integralModel_map_residue_valExt_local {L M : Type*} [Field L] [ValuativeRel L]
+theorem integralModel_map_residue_valExt_local {L M : Type*} [Field L] [ValuativeRel L]
     [Field M] [ValuativeRel M] [Algebra L M] [ValuativeExtension L M]
     (E : WeierstrassCurve L) [IsIntegral 𝒪[L] E] :
     (integralModel (valuation M).valuationSubring (E⁄M).toAffine).map
@@ -128,7 +271,7 @@ private theorem integralModel_map_residue_valExt_local {L M : Type*} [Field L] [
   rw [h, WeierstrassCurve.baseChange, WeierstrassCurve.map_map, WeierstrassCurve.map_map]
   exact congrArg _ (RingHom.ext fun x => (ResidueField.algebraMap_residue x).symm)
 
-private theorem integralModel_map_residue_congr_local {L : Type*} [Field L] [ValuativeRel L]
+theorem integralModel_map_residue_congr_local {L : Type*} [Field L] [ValuativeRel L]
     {E₁ E₂ : WeierstrassCurve L} (h : E₁ = E₂)
     [IsIntegral 𝒪[L] E₁] [IsIntegral 𝒪[L] E₂] :
     (integralModel (valuation L).valuationSubring E₁.toAffine).map
@@ -138,7 +281,7 @@ private theorem integralModel_map_residue_congr_local {L : Type*} [Field L] [Val
   subst h; rfl
 
 /-- Bundled local embedding data for `K[f]` above a finite place `w` of `K`. -/
-private structure RingClassLocalData (K : Type) [Field K] [NumberField K]
+structure RingClassLocalData (K : Type) [Field K] [NumberField K]
     (w : HeightOneSpectrum (𝓞 K)) (f : ℕ) [NeZero f] where
   W : HeightOneSpectrum (𝓞 (ringClassFieldOf K f))
   liesOver : W.asIdeal.LiesOver w.asIdeal
@@ -150,7 +293,7 @@ private structure RingClassLocalData (K : Type) [Field K] [NumberField K]
     (localization w) ((ringClassFieldOf K f).val x) =
       emb (algebraMap (ringClassFieldOf K f) (W.adicCompletion (ringClassFieldOf K f)) x)
 
-private noncomputable def ringClassLocalData (K : Type) [Field K] [NumberField K]
+noncomputable def ringClassLocalData (K : Type) [Field K] [NumberField K]
     (w : HeightOneSpectrum (𝓞 K)) (f : ℕ) [NeZero f] : RingClassLocalData K w f := by
   let L := ringClassFieldOf K f
   have h := exists_algHom_adicCompletion_eq L w ((localization w).comp L.val)
@@ -172,7 +315,7 @@ noncomputable def ringClassLocalField (K : Type) [Field K] [NumberField K]
     (separableClosure (w.adicCompletion K) (AlgebraicClosure (w.adicCompletion K))).val
   (iSep.comp d.emb).fieldRange
 
-instance finiteDimensional_ringClassLocalField (K : Type) [Field K] [NumberField K]
+@[no_expose] instance finiteDimensional_ringClassLocalField (K : Type) [Field K] [NumberField K]
     (w : HeightOneSpectrum (𝓞 K)) (f : ℕ) [NeZero f] :
     FiniteDimensional (w.adicCompletion K) (ringClassLocalField K w f) := by
   let d := ringClassLocalData K w f
@@ -257,7 +400,7 @@ theorem map_val_ringClassLocalPoint (K : Type) [Field K] [NumberField K]
       Affine.Point.map_some]
     congr 1
 
-private theorem mem_range_algebraMap_of_split (K : Type) [Field K] [NumberField K]
+theorem mem_range_algebraMap_of_split (K : Type) [Field K] [NumberField K]
     (w : HeightOneSpectrum (𝓞 K)) (f : ℕ) [NeZero f]
     (hsplit : ∀ g : AbsoluteGaloisGroup (w.adicCompletion K),
       absoluteGaloisGroupMap (localization w) g ∈ (ringClassFieldOf K f).fixingSubgroup)
@@ -676,7 +819,7 @@ open scoped Classical
 
 /-- Any torsion point in a `p`-torsion-free abelian group has order coprime to `p` (for prime `p`).
 -/
-private theorem exists_coprime_nsmul_eq_zero_of_torsion_free {A : Type*} [AddCommGroup A]
+theorem exists_coprime_nsmul_eq_zero_of_torsion_free {A : Type*} [AddCommGroup A]
     {p : ℕ} (hp : p.Prime) (hfree : ∀ a : A, p • a = 0 → a = 0)
     {t : A} (ht : IsOfFinAddOrder t) :
     ∃ n : ℕ, n.Coprime p ∧ n • t = 0 := by
@@ -697,7 +840,7 @@ private theorem exists_coprime_nsmul_eq_zero_of_torsion_free {A : Type*} [AddCom
   nlinarith
 
 /-- Transfer of (S4) from any `τ₀ ∈ G_ℚ \ G_K` to any other `τ ∈ G_ℚ \ G_K`. -/
-private theorem conjPoint_transfer {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
+theorem conjPoint_transfer {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
     (hK : Module.finrank ℚ K = 2) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (W : WeierstrassCurve ℚ) (f : ℕ) [NeZero f]
     {τ₀ τ : AbsoluteGaloisGroup ℚ}
