@@ -11,6 +11,10 @@ public import TauCeti.RingTheory.Polynomial.Monic.Irreducible
 public import Mathlib.RingTheory.Polynomial.GaussLemma
 public import Mathlib.Algebra.Polynomial.SpecificDegree
 public import Mathlib.Tactic
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.RingTheory.DedekindDomain.PrimesAbove
+import all TauTrack.S51.Rank37
 
 /-!
 # The curve 389a1 has rank exactly 2, and `E(ℚ) ≅ ℤ²`

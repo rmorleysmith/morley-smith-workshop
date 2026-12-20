@@ -7,7 +7,6 @@ public import TauCeti.Algebra.Module.ZLattice.RealModel
 public import TauCeti.InformationTheory.Coding.Binary.TypeII
 import all TauCeti.InformationTheory.Coding.Binary.TypeII
 import all TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic
-import all TauTrack.S73.PrincipalPolarisation
 
 /-!
 # Theta series of Construction A lattices as weight enumerators

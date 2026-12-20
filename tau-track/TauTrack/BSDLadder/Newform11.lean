@@ -19,6 +19,37 @@ import all Mathlib.NumberTheory.ModularForms.Basic
 import all Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import all Mathlib.SetTheory.ZFC.PSet
 import all TauTrack.LevelEleven.CuspForm
+import Aesop.Search.Queue
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Prime.Factorial
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.NumberTheory.Primorial
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.RingTheory.Prime
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.CategoryTheory.BicategoricalComp
+import Mathlib.Tactic.DuplicateDecls
+import Mathlib.Tactic.Echelon.Cert
+import Mathlib.Tactic.Explode.Datatypes
+import Mathlib.Tactic.Inclusion.Core.Extensions
+import Mathlib.Tactic.Inclusion.Core.Types
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.Primality.Producers
+import Mathlib.Tactic.ProdAssoc
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Tactic.Replace
+import Mathlib.Tactic.Simproc.IsIndecomposable
+import Mathlib.Tactic.Simproc.VecPerm
+import TauCeti.Data.Nat.Prime.IntCast
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import TauCeti.NumberTheory.ModularForms.FiniteDimensional
+import TauCeti.NumberTheory.ModularForms.LevelOne.PeriodPolynomial.LValue
+import TauCeti.NumberTheory.ModularForms.Twist.Hecke
+import TauCeti.RingTheory.LocalRing.Basic
+import TauCeti.RingTheory.Multiplicity
+import TauCeti.RingTheory.QuotSMulTop
 
 /-!
 # `η(z)²η(11z)²` as a TauCeti `Newform 11 2`, of analytic rank 0

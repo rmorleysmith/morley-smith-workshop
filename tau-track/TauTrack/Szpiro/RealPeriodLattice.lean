@@ -10,7 +10,6 @@ import all Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 import all Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 import all TauCeti.Analysis.SpecialFunctions.Elliptic.Uniformization
-import all TauTrack.S73.PrincipalPolarisation
 
 /-!
 # The real period of a curve with `Δ < 0` is the least positive real period

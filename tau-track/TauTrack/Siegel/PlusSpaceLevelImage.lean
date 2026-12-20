@@ -2,6 +2,7 @@ module
 
 public import TauTrack.Siegel.PlusSpaceLevelSqfree
 public import TauTrack.Siegel.PlusSpaceLevelCusps
+public import TauCeti.Analysis.Complex.Sqrt
 
 /-!
 # The image at squarefree index: `S⁺_{k−½}(Γ₀(4N)) → J^cusp_{k,N}`

@@ -2,6 +2,8 @@ module
 
 public import TauTrack.S54.GaussSeries
 public import Mathlib.Data.Int.Interval
+import all Mathlib.Combinatorics.Enumerative.Pentagonal.Basic
+import all Mathlib.Computability.Reduce
 
 /-!
 # Power series of lattice sums

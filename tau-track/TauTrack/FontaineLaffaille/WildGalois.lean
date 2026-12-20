@@ -3,6 +3,12 @@ module
 public import TauTrack.FontaineLaffaille.RankOneWild
 import all Mathlib.SetTheory.ZFC.PSet
 import all TauCeti.Topology.Algebra.Valued.Integer
+import all Mathlib.Tactic.ITauto
+import all TauTrack.Corners.InertTwists.BipartiteCore
+import all TauTrack.Corners.InertTwists.SelmerRestriction
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.LayerTateModule.Basic
 
 /-!
 # `G_{ℚ_p}` on the wild period and on `T*(M_j(u))`

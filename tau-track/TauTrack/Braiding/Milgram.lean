@@ -4,6 +4,7 @@ public import TauTrack.Braiding.Discriminant
 public import TauTrack.Braiding.Semion
 public import TauCeti.LinearAlgebra.IntegralLattice.Milgram
 import all Mathlib.NumberTheory.GaussSum
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
 
 /-!
 # Milgram's formula as the central charge of a braiding (S76)

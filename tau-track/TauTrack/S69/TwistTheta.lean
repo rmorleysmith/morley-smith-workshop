@@ -8,6 +8,18 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import all Mathlib.Data.ZMod.Basic
 import all Mathlib.Data.ZMod.Defs
 import all Mathlib.Order.Defs.Unbundled
+import Mathlib.Analysis.Convex.Between
+import Mathlib.Data.ZMod.Coprime
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.RingTheory.Fintype
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Factorization
+import Mathlib.RingTheory.ZMod.UnitsCyclic
+import Mathlib.Topology.Homotopy.HomotopyGroup
+import Mathlib.Topology.Homotopy.Lifting
+import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.On
+import TauCeti.Data.ZMod.FinEquiv
+import TauCeti.Data.ZMod.Units
+import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
 
 /-!
 # The theta function of the weight-one Eisenstein series, and its inversion

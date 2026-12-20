@@ -17,6 +17,71 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Local
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product
 public import TauTrack.BSDBridge.Statements
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Nonsingular
+public import TauCeti.LinearAlgebra.Unimodular
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Group.Equiv.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.NumberTheory.Height.Basic
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+import all TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.DiscriminantIdeal
+import all TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic
+import all TauTrack.BSDBridge.Statements
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.Data.PNat.Prime
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.LinearAlgebra.SpecialLinearGroup
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.RepresentationTheory.Homological.FiniteCyclic
+import Mathlib.RingTheory.Extension.Presentation.Submersive
+import Mathlib.RingTheory.Prime
+import Mathlib.RingTheory.Smooth.StandardSmooth
+import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.CategoryTheory.BicategoricalComp
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Corecursion
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Defs
+import Mathlib.Tactic.Determinant.Echelon.Cert
+import Mathlib.Tactic.DuplicateDecls
+import Mathlib.Tactic.Echelon.Cert
+import Mathlib.Tactic.Explode.Datatypes
+import Mathlib.Tactic.ITauto
+import Mathlib.Tactic.Inclusion.Core.Extensions
+import Mathlib.Tactic.Inclusion.Core.Types
+import Mathlib.Tactic.Primality.Producers
+import Mathlib.Tactic.ProdAssoc
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Tactic.Replace
+import Mathlib.Tactic.Simproc.IsIndecomposable
+import Mathlib.Tactic.Simproc.VecPerm
+import Mathlib.Topology.ShrinkingLemma
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Place
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.LocalField
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Inertia
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Real
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Singular
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TorsionReduction
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TwoTorsion
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Integral
+import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Frobenius
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Inertia
+import TauCeti.Data.Nat.Prime.Basic
+import TauCeti.FieldTheory.FunctionField.Elliptic.Weierstrass.Equation
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension
+import TauCeti.RingTheory.LocalRing.Basic
+import TauCeti.RingTheory.QuotSMulTop
 
 /-!
 # Bridge for the arithmetic BSD invariants (period, regulator, Tamagawa product, discriminant)

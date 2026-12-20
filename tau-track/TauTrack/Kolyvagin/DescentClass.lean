@@ -8,7 +8,6 @@ import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
 import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
 import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 import all TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
-import all TauTrack.S73.PrincipalPolarisation
 
 /-!
 # The descent class of a point invariant modulo `p`

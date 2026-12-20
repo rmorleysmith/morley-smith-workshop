@@ -18,6 +18,10 @@ import all Mathlib.Data.Int.Cast.Lemmas
 import all Mathlib.SetTheory.ZFC.PSet
 import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
 import all TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.RingTheory.IsAdjoinRoot
+import Mathlib.RingTheory.Polynomial.IsIntegral
+import TauCeti.Analysis.Contour.PolarPart.Decomposition
 
 /-!
 # The Modular Polynomial `Φ_p ∈ ℤ[X, Y]` and the Kronecker Congruence
@@ -848,7 +852,7 @@ private lemma laurentQExpansion_p_eq_expand_one_coeff_cyclicIsogenyPolynomial
 
 /-- Each coefficient `τ ↦ (cyclicIsogenyPolynomial p j τ).coeff k` is a polynomial in `j(τ)`
 with rational integer coefficients `ℤ`. -/
-private lemma exists_int_poly_coeff_cyclicIsogenyPolynomial
+lemma exists_int_poly_coeff_cyclicIsogenyPolynomial
     {p : ℕ} [NeZero p] (hp : p.Prime) (k : ℕ) :
     ∃ P : ℤ[X], ∀ τ : ℍ, aeval (j τ) P = (cyclicIsogenyPolynomial p j τ).coeff k := by
   obtain ⟨G, hG⟩ := exists_int_laurent_coeff_qModularPoly hp k

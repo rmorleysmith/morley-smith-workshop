@@ -12,6 +12,90 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Map.Degree
 public import TauTrack.BSDBridge.LocalApprox
 public import TauTrack.BSDBridge.Statements
 public import TauTrack.Unramified.H1Torsion
+import all Mathlib.Algebra.Algebra.Equiv
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Group.Defs
+import all Mathlib.Algebra.Group.Hom.Defs
+import all Mathlib.Algebra.GroupWithZero.Action.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.CategoryTheory.ConcreteCategory.Basic
+import all Mathlib.FieldTheory.AbsoluteGaloisGroup
+import all Mathlib.FieldTheory.Galois.Basic
+import all Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import all Mathlib.FieldTheory.IsAlgClosed.Basic
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.Logic.Function.Defs
+import all Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+import all Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+import all Mathlib.Order.Defs.Unbundled
+import all Mathlib.RepresentationTheory.Continuous.TopRep
+import all Mathlib.RepresentationTheory.Homological.ContCohomology.Functoriality
+import all Mathlib.SetTheory.Cardinal.Finite
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Defs.Basic
+import all Mathlib.Topology.Order
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import Mathlib.Algebra.FiniteSupport.Basic
+import Mathlib.Algebra.Lie.Basic
+import Mathlib.Algebra.Order.Archimedean.Class
+import Mathlib.CategoryTheory.Bicategory.Free
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.CategoryTheory.Monoidal.Free.Basic
+import Mathlib.Data.PNat.Prime
+import Mathlib.Data.Seq.Computation
+import Mathlib.FieldTheory.Minpoly.IsConjRoot
+import Mathlib.GroupTheory.Commensurable
+import Mathlib.GroupTheory.GroupExtension.Basic
+import Mathlib.GroupTheory.GroupExtension.Defs
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
+import Mathlib.LinearAlgebra.SpecialLinearGroup
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import Mathlib.RepresentationTheory.Homological.FiniteCyclic
+import Mathlib.RingTheory.Extension.Presentation.Submersive
+import Mathlib.RingTheory.Smooth.StandardSmooth
+import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
+import Mathlib.Tactic.CategoryTheory.BicategoricalComp
+import Mathlib.Tactic.CategoryTheory.Coherence
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Corecursion
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Defs
+import Mathlib.Tactic.DuplicateDecls
+import Mathlib.Tactic.Explode.Datatypes
+import Mathlib.Tactic.ITauto
+import Mathlib.Tactic.Inclusion.Core.Extensions
+import Mathlib.Tactic.Inclusion.Core.ToSet
+import Mathlib.Tactic.Inclusion.Core.Types
+import Mathlib.Tactic.ProdAssoc
+import Mathlib.Tactic.Replace
+import Mathlib.Tactic.Simproc.IsIndecomposable
+import Mathlib.Topology.Homotopy.Basic
+import Mathlib.Topology.Homotopy.Equiv
+import Mathlib.Topology.Homotopy.Path
+import TauCeti.Algebra.Colimit.DirectLimit
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Inertia
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TwoTorsion
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Integral
+import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Tower
+import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Translation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Legendre
+import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Semistable
+import TauCeti.FieldTheory.FunctionField.Elliptic.Weierstrass.Equation
+import TauCeti.FieldTheory.Galois.Basic
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import TauCeti.NumberTheory.Padics.InverseLimit
+import TauCeti.RepresentationTheory.Homological.ContCohomology.FiveTerm
+import TauCeti.Topology.Algebra.Group.Profinite.MaximalProP
+import TauCeti.Topology.Algebra.Group.Profinite.ZHat.PadicInt
+import TauCeti.Topology.Algebra.IsUniformGroup.Defs
 
 /-!
 # Bridging the Tate–Shafarevich group of `formal-conjectures` and Tau Ceti
@@ -82,7 +166,7 @@ universe u
 /-! ### Abstract continuous-cohomology transport helpers -/
 
 /-- Underlying continuous monoid homomorphism of a `ContinuousMulEquiv`. -/
-private def continuousMulEquivToHom {G H : Type*} [Monoid G] [TopologicalSpace G]
+def continuousMulEquivToHom {G H : Type*} [Monoid G] [TopologicalSpace G]
     [Monoid H] [TopologicalSpace H] (e : G ≃ₜ* H) : G →ₜ* H where
   toMonoidHom := e.toMulEquiv.toMonoidHom
   continuous_toFun := e.continuous
@@ -94,14 +178,14 @@ private theorem continuousMulEquivToHom_apply {G H : Type*} [Monoid G] [Topologi
 
 /-- Discreteness of a restricted `TopRep` (kept as a theorem, not a global instance, to avoid
 typeclass search loops since `(TopRep.res ψ X).V` is definitionally `X.V`). -/
-private theorem discreteTopology_topRep_res {G H : Type u} [Group G] [TopologicalSpace G]
+theorem discreteTopology_topRep_res {G H : Type u} [Group G] [TopologicalSpace G]
     [Group H] [TopologicalSpace H] (X : TopRep.{u} ℤ G) [DiscreteTopology X.V]
     (ψ : H →ₜ* G) :
     DiscreteTopology (TopRep.res (ψ : H →* G) X).V :=
   inferInstanceAs (DiscreteTopology X.V)
 
 /-- Continuity of the restricted `TopRep` action along a continuous homomorphism `ψ : H →ₜ* G`. -/
-private theorem continuousSMul_topRep_res {G H : Type u} [Group G] [TopologicalSpace G]
+theorem continuousSMul_topRep_res {G H : Type u} [Group G] [TopologicalSpace G]
     [Group H] [TopologicalSpace H] (X : TopRep.{u} ℤ G) [ContinuousSMul G X.V]
     (ψ : H →ₜ* G) :
     ContinuousSMul H (TopRep.res (ψ : H →* G) X).V := by
@@ -113,7 +197,7 @@ private theorem continuousSMul_topRep_res {G H : Type u} [Group G] [TopologicalS
 
 /-- Abstract comparison between an explicit `H1 G₁ M` and `continuousCohomology 1 X` for a discrete
 `TopRep ℤ G₂`. -/
-private def abstractGlobalCohomologyEquiv
+def abstractGlobalCohomologyEquiv
     {G₁ G₂ : Type u} [Group G₁] [TopologicalSpace G₁] [IsTopologicalGroup G₁]
     [Group G₂] [TopologicalSpace G₂] [IsTopologicalGroup G₂]
     {M : Type u} [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
@@ -310,7 +394,7 @@ def globalCohomologyEquiv {K : Type u} [Field K] [CharZero K] (E : WeierstrassCu
 
 /-- The raw ring homomorphism `AlgebraicClosure K →+* AlgebraicClosure L` chosen by
 `Field.absoluteGaloisGroup.map f`. -/
-private def algClosureEmbedRingHom {K L : Type u} [Field K] [Field L] (f : K →+* L) :
+def algClosureEmbedRingHom {K L : Type u} [Field K] [Field L] (f : K →+* L) :
     AlgebraicClosure K →+* AlgebraicClosure L :=
   letI : Algebra K L := f.toAlgebra
   (IsAlgClosed.lift : AlgebraicClosure K →ₐ[K] AlgebraicClosure L).toRingHom

@@ -37,7 +37,6 @@ import all TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
 import all TauCeti.Analysis.SpecialFunctions.Elliptic.AdditionTheorem
 import all TauCeti.Analysis.SpecialFunctions.Elliptic.Uniformization
 import all TauCeti.NumberTheory.BinaryQuadraticForm.HilbertClassPolynomial
-import all TauTrack.S73.PrincipalPolarisation
 
 /-!
 # Algebraic endomorphisms of complex elliptic curves and integrality of `H_D`

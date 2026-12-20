@@ -6,7 +6,6 @@ public import Mathlib.Tactic.Group
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.Data.ZMod.Basic
 import all TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
-import all TauTrack.S73.PrincipalPolarisation
 
 /-!
 # Kolyvagin derivatives are invariant modulo `p`

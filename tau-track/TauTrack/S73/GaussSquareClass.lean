@@ -2,6 +2,8 @@ module
 
 public import TauTrack.S73.PallCount
 public import TauTrack.Hub.TauTermByTerm
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Character
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
 
 /-!
 # Gauss's three-squares formula on square classes (S73 §22)

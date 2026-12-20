@@ -33,12 +33,17 @@ for line in open(sys.argv[1]):
 
 DECL = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|public|noncomputable|nonrec|partial|unsafe)\s+)*'
                   r'(?:def|abbrev|theorem|lemma|structure|class|instance|inductive|opaque)\s+([^\s:({\[]+)')
+CLOSURE = None
+if os.environ.get('PORT_LAYERS'):
+    CLOSURE = {l.split()[1] for l in open(os.environ['PORT_LAYERS']) if l.strip()}
 for dp, _, fs in os.walk(os.path.join(ROOT, 'TauTrack')):
     for f in fs:
         if not f.endswith('.lean'):
             continue
         p = os.path.join(dp, f)
         mod = os.path.relpath(p, ROOT)[:-5].replace('/', '.')
+        if CLOSURE is not None and mod not in CLOSURE:
+            continue
         ns = []
         for l in open(p, errors='ignore'):
             mm = re.match(r'^\s*namespace\s+(\S+)', l)
@@ -55,9 +60,8 @@ for dp, _, fs in os.walk(os.path.join(ROOT, 'TauTrack')):
 
 def resolve(x, uniq=True):
     x = re.sub(r'\.(mp|mpr|1|2|symm|le|ge|trans|elim|out)$', '', x)
-    for cand in (x, x.split('.', 1)[-1] if '.' in x else None):
-        if cand and cand in decls:
-            return decls[cand]
+    if x in decls:
+        return decls[x]
     if x in suffix and (len(suffix[x]) == 1 or not uniq):
         return suffix[x]
     return set()
@@ -65,7 +69,20 @@ def resolve(x, uniq=True):
 
 log = open(sys.argv[2], errors='ignore').read()
 blocks = re.split(r'\n(?=error: |warning: |✖ |⚠ |info: )', log)
-need = collections.defaultdict(lambda: [set(), set()])  # file -> [public imports, import all]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import port_closure_gap as G
+bymod_tok = collections.defaultdict(set)   # module -> name components
+for n, ms in decls.items():
+    for m in ms:
+        for c in n.split('.'):
+            bymod_tok[m].add(c)
+_gap = {}
+def gap_of(f):
+    if f not in _gap:
+        direct = [mm.group(4) for l in open(os.path.join(ROOT, f)) for mm in [G.IMP.match(l)] if mm]
+        _gap[f] = G.full(direct) - G.visible(direct)
+    return _gap[f]
+need = collections.defaultdict(lambda: [set(), set(), set()])  # file -> [public imports, import all]
 unres = collections.defaultdict(list)
 for b in blocks:
     mm = re.match(r'error: (?:\./)*(TauTrack/\S+?\.lean):\d+:\d+: (.*)', b, re.S)
@@ -107,13 +124,22 @@ for b in blocks:
                 if m.startswith(('Init', 'Lean', 'Std')):
                     continue
                 need[f][1].add(m); got = True
+        # lemmas / simp sets / tactic extensions that used to arrive through a private import
+        if re.search(r'unsolved goals|made no progress|failed|Type mismatch|definitional', msg):
+            toks2 = {t.split('.')[-1] for t in toks if len(t.split('.')[-1]) >= 4}
+            if 'Prime' in msg:
+                toks2.add('isNat_prime_2')
+            cands = [m for m in gap_of(f) if bymod_tok[m] & toks2 and not m.startswith(('Lean', 'Init', 'Std'))]
+            cands.sort(key=lambda m: -len(bymod_tok[m] & toks2))
+            for m in cands[:12]:
+                need[f][2].add(m); got = True
         if not got:
             unres[f].append(msg.split('\n')[0][:160])
         continue
     unres[f].append(msg.split('\n')[0][:160])
 
 dry = '--dry' in sys.argv
-for f, (pub, al) in sorted(need.items()):
+for f, (pub, al, priv) in sorted(need.items()):
     p = os.path.join(ROOT, f)
     lines = open(p).read().split('\n')
     have = set()
@@ -124,6 +150,7 @@ for f, (pub, al) in sorted(need.items()):
             have.add((bool(mm.group(3)), mm.group(4))); last = i
     new = [f'public import {m}' for m in sorted(pub) if (False, m) not in have and (True, m) not in have]
     new += [f'import all {m}' for m in sorted(al) if (True, m) not in have]
+    new += [f'import {m}' for m in sorted(priv) if (False, m) not in have and (True, m) not in have]
     if not new:
         unres[f].append('(no new imports; previous fix insufficient)')
         continue

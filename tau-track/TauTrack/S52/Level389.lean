@@ -2,6 +2,14 @@ module
 
 public import TauTrack.S52.ManinSystem
 import all Mathlib.Data.Nat.Prime.Defs
+import Aesop.Search.Queue
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Prime.Factorial
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Tactic.NormNum.Prime
+import TauCeti.Data.Nat.Prime.Basic
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.RingTheory.LocalRing.Basic
 
 /-!
 # Level 389: the integral from `0` to `i∞` vanishes for the eigenvalue `−2`

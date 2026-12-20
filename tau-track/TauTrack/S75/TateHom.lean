@@ -13,6 +13,23 @@ import all TauCeti.Algebra.Module.Torsion.TateModule
 import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.BaseChange
 import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
 import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
+import all Mathlib.Tactic.ITauto
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.BaseChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.PointPlace
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.DegreeOneReduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Add
+import all TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
+import all TauTrack.Corners.InertTwists.BipartiteCore
+import all TauTrack.Corners.InertTwists.SelmerRestriction
+import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.On
+import TauCeti.Analysis.Contour.PwC1ImmersionOn
+import TauCeti.Analysis.Contour.Winding.Number.Reverse
+import TauCeti.LinearAlgebra.QuadraticForm.FiniteField
+import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.LayerTateModule.Basic
 
 /-!
 # `T_ℓ` of a morphism of elliptic curves

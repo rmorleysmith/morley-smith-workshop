@@ -6,6 +6,14 @@ import all Mathlib.Data.Nat.Prime.Defs
 import all Mathlib.SetTheory.ZFC.PSet
 import all TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
 import all TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient
+import Aesop.Search.Queue
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Prime.Factorial
+import Mathlib.NumberTheory.Primorial
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Tactic.NormNum.Prime
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.RingTheory.LocalRing.Basic
 
 /-!
 # `η(z)ᵃη(pz)ᵃ` is a cusp form of weight `a` and level `p` when `a(p + 1) = 24`
