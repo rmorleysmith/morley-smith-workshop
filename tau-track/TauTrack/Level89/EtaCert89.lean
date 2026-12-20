@@ -8,6 +8,13 @@ module
 public import TauTrack.Level89.EtaCert89_Raw
 public import TauTrack.HeegnerDenom.DeltaFormN
 public import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
+import all Mathlib.Combinatorics.Enumerative.Pentagonal.Basic
+import all Mathlib.Order.Interval.Finset.Defs
+import all TauTrack.Level89.EtaCert89_Raw
+import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
+import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import TauCeti.NumberTheory.LocalField.Unramified.Basic
+import TauCeti.RingTheory.Valuation.ValuativeRel.Extension
 
 /-!
 # Certified `q^150` tables for `pent`, `E₄`, `E₆` and their level-89 expansions

@@ -2,6 +2,18 @@ module
 
 public import TauTrack.ShimuraKohnen.AdjointFourier
 public import TauCeti.NumberTheory.BinaryQuadraticForm.Split.Classes
+import all TauCeti.Geometry.Hodge.Decomposition
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Basic
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Split.Classes
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauTrack.S54.Gauss32
+import all TauTrack.ShimuraKohnen.ThetaKernel
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
 
 /-!
 # Stage (d2) of Kohnen–Zagier at `D = −4`: the forms of discriminant `16` and the unfolding
@@ -175,7 +187,7 @@ section Orbits
 /-- `[0, 4, c] = Y(4X + cY)`. -/
 def sixteenForm (c : ℤ) : BQF := ⟨0, 4, c⟩
 
-theorem sixteenForm_eq (c : ℤ) : sixteenForm c = splitTriangularForm 4 c := rfl
+theorem sixteenForm_eq (c : ℤ) : sixteenForm c = splitTriangularForm 4 c := by rfl
 
 theorem discrim_sixteenForm (c : ℤ) : (sixteenForm c).discrim = 16 := by
   rw [sixteenForm_eq, TauCeti.BinaryQuadraticForm.discrim_splitTriangularForm]

@@ -2,6 +2,28 @@ module
 
 public import TauTrack.HodgeRho.PsiCrossHecke
 public import TauTrack.HodgeRho.AlphaBeta
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.PointPlace
+import all TauCeti.FieldTheory.FunctionField.Divisor.Principal
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Cancellation
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Data
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.NormCoeff
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.Order.Northcott.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.HodgeRho.AlphaBeta
+import all TauTrack.HodgeRho.CrossEdge
+import all TauTrack.HodgeRho.PairWeight
+import all TauTrack.HodgeRho.PsiCross
+import all TauTrack.HodgeRho.PsiCrossCancel
+import all TauTrack.HodgeRho.PsiCrossCone
+import all TauTrack.HodgeRho.PsiCrossDictionary
+import all TauTrack.S54.Gauss32
+import all TauTrack.Siegel.Hodge
 
 /-!
 # The edge for `α²`, `β²` and `Ψ²`: Hecke cancellation for the fourfold's characters

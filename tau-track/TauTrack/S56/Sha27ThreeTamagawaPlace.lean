@@ -2,6 +2,58 @@ module
 
 public import TauTrack.S56.Sha27ThreeLocal
 public import TauTrack.S56.Sha27ThreeAdic
+import all Mathlib.Algebra.Algebra.Defs
+import all Mathlib.Algebra.Group.Irreducible.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import all Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Finite.Defs
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
+import all Mathlib.RingTheory.DedekindDomain.Basic
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all Mathlib.RingTheory.Henselian
+import all Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
+import all Mathlib.RingTheory.Ideal.Span
+import all Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+import all Mathlib.RingTheory.LocalRing.ResidueField.Defs
+import all Mathlib.RingTheory.Localization.FractionRing
+import all Mathlib.RingTheory.Valuation.ValuationSubring
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Tactic.Hint
+import all Mathlib.Tactic.ITauto
+import all Mathlib.Tactic.Inclusion.Core.ToSet
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.InvariantDifferential
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.LocalIndex
+import all TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Terminal
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.S52.Rank27
+import all TauTrack.S56.BSD27Local
+import all TauTrack.S56.Sha27ThreeAdic
+import all TauTrack.S56.Sha27ThreeTamagawa
+import all TauTrack.S56.Sha27ThreeVelu
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.VariableChange
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import TauCeti.NumberTheory.NumberField.LocalGlobal.Completion
+import TauCeti.RingTheory.DedekindDomain.AdicValuation.FieldNorm
+import TauCeti.RingTheory.DedekindDomain.AdicValuation.Localization
+import TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport
+import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeExtension
+import TauCeti.RingTheory.DedekindDomain.Overring
+import TauCeti.RingTheory.DedekindDomain.Prufer
+import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import TauCeti.RingTheory.Ideal.PrimesOver
+import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import TauCeti.RingTheory.Polynomial.HeightOneSpectrum
+import TauCeti.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 
 /-!
 # The Kummer ratio of `φ : 27a3 → 27a1` at the place 3 of `𝓞 ℚ`

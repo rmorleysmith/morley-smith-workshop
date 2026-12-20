@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.Kolyvagin.LocalInvolution
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
 
 /-!
 # Localization commutes with the Galois action

@@ -3,6 +3,17 @@ module
 public import TauTrack.Kolyvagin.LocalInvolution
 public import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Extension
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Unramified
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
+import all TauCeti.NumberTheory.LocalField.InertiaDegree
+import all TauCeti.NumberTheory.LocalField.RamificationIndex
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosure
+import all TauCeti.RepresentationTheory.Continuous.Subrepresentation
+import all TauTrack.Kolyvagin.LocalAtKolyvaginPrime
+import all TauTrack.Kolyvagin.LocalInvolution
 
 /-!
 # Frobenius and inertia at a Kolyvagin prime

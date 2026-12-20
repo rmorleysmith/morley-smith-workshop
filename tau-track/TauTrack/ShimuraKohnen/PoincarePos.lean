@@ -3,6 +3,30 @@ module
 public import TauTrack.ShimuraKohnen.PosPlusSpace
 public import TauTrack.ShimuraKohnen.PoincareJacobi
 public import TauTrack.ShimuraKohnen.LiftFourier
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Algebra.DirectSum.Internal
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Coordinate
+import all TauCeti.Analysis.Meromorphic.Germ
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.Modular.Generators
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.RepresentationTheory.Subrepresentation
+import all TauCeti.Topology.PathComponent
+import all TauTrack.Braiding.Metaplectic
+import all TauTrack.Braiding.RankOneCondense
+import all TauTrack.Braiding.RankOnePlus
+import all TauTrack.Haberland.PeterssonPlane
+import all TauTrack.RankinSelberg.CosetSum
+import all TauTrack.RankinSelberg.Unfolding
+import all TauTrack.S54.Gauss32
+import all TauTrack.S73.RotationAverage
+import all TauTrack.ShimuraKohnen.PoincareJacobi
+import all TauTrack.ShimuraKohnen.PosPlusSpace
+import all TauTrack.Siegel.LevelOneSeries
+import TauCeti.Data.Multiset.Rel
+import TauCeti.MeasureTheory.Function.Lp.LinearIsometry
+import TauCeti.Topology.MetricSpace.Antilipschitz
 
 /-!
 # Direct `Mp₂(ℤ)` vector-valued Poincaré series `P_{λ, D}` for `posRep 1`
@@ -705,7 +729,7 @@ theorem mslash_poincarePosVec {lam : ℕ} (hlam : 4 ≤ lam) (heven : Even lam) 
   rw [poincarePosVec]
   exact (pairsEquiv (toSL h)).tsum_eq fun v ↦ termPos lam D v τ μ
 
-private noncomputable def sThree : ℝ := ∑' v : Pairs, ‖(v : Fin 2 → ℤ)‖ ^ (-(3 : ℝ))
+noncomputable def sThree : ℝ := ∑' v : Pairs, ‖(v : Fin 2 → ℤ)‖ ^ (-(3 : ℝ))
 
 private theorem summable_sThree : Summable fun v : Pairs ↦ ‖(v : Fin 2 → ℤ)‖ ^ (-(3 : ℝ)) :=
   (EisensteinSeries.summable_one_div_norm_rpow (by norm_num : (2 : ℝ) < 3)).subtype
@@ -897,10 +921,10 @@ private theorem periodic_poincarePosVec_one {lam : ℕ} (hlam : 4 ≤ lam) (heve
   rw [h4, h1, h1, h1, h1, ← mul_assoc, ← mul_assoc, ← mul_assoc,
     show I * I * I * I = I ^ 4 by ring, I_pow_four, one_mul]
 
-private noncomputable def poincareA0 (lam D m : ℕ) : ℂ :=
+noncomputable def poincareA0 (lam D m : ℕ) : ℂ :=
   (UpperHalfPlane.qExpansion 1 (fun τ : ℍ ↦ poincarePosVec lam D τ 0)).coeff m
 
-private noncomputable def poincareA1 (lam D N : ℕ) : ℂ :=
+noncomputable def poincareA1 (lam D N : ℕ) : ℂ :=
   (UpperHalfPlane.qExpansion 4 (fun τ : ℍ ↦ poincarePosVec lam D τ 1)).coeff N
 
 private theorem hasSum_poincareA0 {lam : ℕ} (hlam : 4 ≤ lam) (heven : Even lam) {D : ℕ}
@@ -1076,12 +1100,12 @@ private theorem poincareA1_eq_zero_of_mod_ne_one {lam : ℕ} (hlam : 4 ≤ lam) 
     simp at this
     norm_num at this
 
-private noncomputable def poincareCoeff (lam D N : ℕ) : ℂ :=
+noncomputable def poincareCoeff (lam D N : ℕ) : ℂ :=
   if N % 4 = 0 then poincareA0 lam D (N / 4)
   else if N % 4 = 1 then poincareA1 lam D N
   else 0
 
-private theorem qsummable_poincareCoeff {lam : ℕ} (hlam : 4 ≤ lam) (heven : Even lam) {D : ℕ}
+theorem qsummable_poincareCoeff {lam : ℕ} (hlam : 4 ≤ lam) (heven : Even lam) {D : ℕ}
     (hDpos : 0 < D) (hD : D % 4 = 0 ∨ D % 4 = 1) (y : ℝ) (hy : 0 < y) :
     Summable fun N : ℕ ↦ ‖poincareCoeff lam D N‖ * Real.exp (-(2 * π * (N : ℝ) * y)) := by
   have hs0_m : Summable fun m : ℕ ↦

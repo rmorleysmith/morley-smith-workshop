@@ -1,6 +1,24 @@
 module
 
 public import TauTrack.S56.Sha27ThreeDualKernel
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Isogeny
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.GaloisCohomology.Coefficients
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.RingTheory.FormalGroup.Hom.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauCeti.Topology.Algebra.GroupAction.InternalHom.Basic
+import Mathlib.Analysis.Convex.Quasiconvex
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.LinearAlgebra.Dual.BaseChange
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Naturality
+import TauCeti.RepresentationTheory.Intertwining
 
 /-!
 # `E'[φ̂] ≅ μ₃` as Galois modules, and on `H¹`
@@ -79,7 +97,7 @@ theorem weilDualAt_bijective (hgen : AddSubgroup.zmultiples P = ⊤) :
   rw [natCard_kummerCoeff hn, φ.natCard_kerCoeff_dual hn, natCard_kerCoeff_eq_degree]
 
 /-- **`H¹(K, E₂[φ̂]) ≅ H¹(K, μ_n)`**, induced by `ε_P`. -/
-noncomputable def h1WeilDualAt (hgen : AddSubgroup.zmultiples P = ⊤) :
+@[no_expose] noncomputable def h1WeilDualAt (hgen : AddSubgroup.zmultiples P = ⊤) :
     H1 (AbsoluteGaloisGroup K) (Hom.ofIsogeny φ.dual).KerCoeff ≃+
       H1 (AbsoluteGaloisGroup K) (KummerCoeff K φ.degree) :=
   explicitCoeff1Equiv _ _ (AddEquiv.ofBijective (weilDualAt φ hn P hP).toAddMonoidHom
@@ -92,7 +110,7 @@ theorem h1WeilDualAt_apply (hgen : AddSubgroup.zmultiples P = ⊤)
     (c : H1 (AbsoluteGaloisGroup K) (Hom.ofIsogeny φ.dual).KerCoeff) :
     h1WeilDualAt φ hn P hP hgen c =
       explicitCoeff1 _ _ (weilDualAt φ hn P hP) continuous_of_discreteTopology c :=
-  rfl
+  by rfl
 
 end Generic
 

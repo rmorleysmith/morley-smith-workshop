@@ -5,6 +5,51 @@ public import TauTrack.ShimuraKohnen.AdjointD
 public import TauTrack.ShimuraKohnen.LiftUnfoldD
 public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factorization
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.BinaryForm
+import all Mathlib.Computability.TuringMachine.Config
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.RingTheory.Coprime.Basic
+import all Mathlib.Tactic.Linter.Style
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.Geometry.Hodge.Decomposition
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Basic
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Character
+import all TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Basic
+import all TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Even
+import all TauCeti.NumberTheory.Multiquadratic.Prime.Discriminants
+import all TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.Basic
+import all TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.BinaryForm
+import all TauTrack.S54.Gauss32
+import all TauTrack.ShimuraKohnen.AdjointD
+import all TauTrack.ShimuraKohnen.GaussSign
+import all TauTrack.ShimuraKohnen.LiftIntegral
+import all TauTrack.ShimuraKohnen.LiftIntegralD
+import all TauTrack.ShimuraKohnen.PoincarePairing
+import all TauTrack.ShimuraKohnen.TwistGeneral
+import all TauTrack.ShimuraKohnen.TwistKernelD
+import all TauTrack.ShimuraKohnen.TwistLocal
+import all TauTrack.Siegel.PlusSpaceCusps
+import all TauTrack.Siegel.PlusSpaceLevelRank
+import TauCeti.Algebra.Group.Coprime
+import TauCeti.Algebra.Prime.Basic
+import TauCeti.Analysis.Complex.Fuchsian.TriangleOrder.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Data.Int.Progression
+import TauCeti.Data.ZMod.BinaryQuadraticForm
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
+import TauCeti.LinearAlgebra.RootSystem.DynkinType
+import TauCeti.NumberTheory.LcmUpto
+import TauCeti.NumberTheory.PrimeCounting
+import TauCeti.RingTheory.Ideal.Quotient.DedekindDomain
+import TauCeti.RingTheory.LocalRing.Basic
+import TauCeti.RingTheory.Polynomial.DegreeLT
+import TauCeti.RingTheory.QuotSMulTop
+import TauCeti.RingTheory.StableRange.Commutative
 
 /-!
 # Uniform Kohnen–Zagier datum `kdD` for every fundamental discriminant `D < 0`
