@@ -2,6 +2,13 @@ module
 
 public import TauTrack.BSDLadder.Newform43
 public import TauTrack.S56.EulerCoeffBad
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all TauTrack.BSDLadder.Newform43
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 
 /-!
 # The curve 43a1, its Euler factors, and modularity from the traces

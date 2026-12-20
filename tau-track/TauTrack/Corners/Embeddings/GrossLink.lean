@@ -2,6 +2,8 @@ module
 
 public import TauTrack.Corners.Embeddings.Saturation
 public import TauTrack.MassFormula.ClassList
+import all TauTrack.Corners.Embeddings.Saturation
+import all TauTrack.MassFormula.ResidueAlgebra
 
 /-!
 # Gross's ternary lattice `S(O)` equals `⊕ ℤ τ₁` for every quaternion gluing
@@ -523,7 +525,7 @@ noncomputable def rootsEquivTernSet (Q : QuatGlue q c₁ c₃) (hn : Q.n = 1)
         (2 : ℚ) • (x.1 : ℍ[ℚ, c₁, 0, c₃]) - ((d : ℚ) : ℍ[ℚ, c₁, 0, c₃]) := by
       dsimp only [toFun]
       have hx_spec := (exists_ofTau1_eq_two_mul_sub_trd Q hn hQ hO x.1).choose_spec.trans
-        (by rw [x.2.1])
+        (show (2 : ℚ) • (x.1 : ℍ[ℚ, c₁, 0, c₃]) - ((trdZ x.1 : ℚ) : ℍ[ℚ, c₁, 0, c₃]) = (2 : ℚ) • (x.1 : ℍ[ℚ, c₁, 0, c₃]) - ((d : ℚ) : ℍ[ℚ, c₁, 0, c₃]) by rw [x.2.1])
       simpa [ofTau1] using hx_spec
     have h3 : (2 : ℚ) • ((invFun (toFun x)).1 : ℍ[ℚ, c₁, 0, c₃]) =
         (2 : ℚ) • (x.1 : ℍ[ℚ, c₁, 0, c₃]) := sub_left_inj.mp (h1.trans h2)
@@ -534,7 +536,7 @@ noncomputable def rootsEquivTernSet (Q : QuatGlue q c₁ c₃) (hn : Q.n = 1)
     have h1 : ofTau1 Q ![(toFun (invFun t)).1.1, (toFun (invFun t)).1.2.1,
         (toFun (invFun t)).1.2.2] = ofTau1 Q ![t.1.1, t.1.2.1, t.1.2.2] := by
       have hspec := (exists_ofTau1_eq_two_mul_sub_trd Q hn hQ hO (invFun t).1).choose_spec.trans
-        (by rw [(invFun t).2.1])
+        (show (2 : ℚ) • ((invFun t).1 : ℍ[ℚ, c₁, 0, c₃]) - ((trdZ (invFun t).1 : ℚ) : ℍ[ℚ, c₁, 0, c₃]) = (2 : ℚ) • ((invFun t).1 : ℍ[ℚ, c₁, 0, c₃]) - ((d : ℚ) : ℍ[ℚ, c₁, 0, c₃]) by rw [(invFun t).2.1])
       calc ofTau1 Q ![(toFun (invFun t)).1.1, (toFun (invFun t)).1.2.1, (toFun (invFun t)).1.2.2]
           = ofTau1 Q (exists_ofTau1_eq_two_mul_sub_trd Q hn hQ hO (invFun t).1).choose := by
             simp [toFun, ofTau1]
