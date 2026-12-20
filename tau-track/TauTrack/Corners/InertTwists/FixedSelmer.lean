@@ -5,6 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.FixedDescent
+import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
+import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
+import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.FixingSubgroup
 
 /-!
 # Odd Selmer descent over a quadratic field
