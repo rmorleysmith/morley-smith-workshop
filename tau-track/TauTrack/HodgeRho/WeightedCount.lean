@@ -25,6 +25,7 @@ import all Mathlib.Topology.EMetricSpace.Lipschitz
 import all Mathlib.Topology.Order
 import all TauCeti.Topology.MetricSpace.Lipschitz.Parametrizable
 import Mathlib.Tactic.Basify.Attr
+public import TauCeti.Topology.Frontier
 
 /-!
 # Weighted lattice-point counts: `Σ_{v ∈ cD ∩ (ξ + L)} P(v) = c^{n+d} ∫_D P / covol + O(c^{n+d−1})`

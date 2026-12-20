@@ -151,7 +151,7 @@ theorem sqrt_abs_discr_rat : |(NumberField.discr ℚ : ℝ)|.sqrt = 1 := by
 `WeierstrassCurve.Affine.Point.canonicalHeight`. -/
 theorem canonicalHeight_eq {K : Type*} [DecidableEq K] [Field K] [Height.AdmissibleAbsValues K]
     {W : WeierstrassCurve.Affine K} (P : W.Point) :
-    FormalConjectures.canonicalHeight P = P.canonicalHeight := rfl
+    FormalConjectures.canonicalHeight P = P.canonicalHeight := by rfl
 
 /-- The Néron–Tate pairing of `formal-conjectures` equals Tau Ceti's `neronTatePairing`. -/
 theorem neronTatePairing_eq {K : Type*} [DecidableEq K] [Field K] [Height.AdmissibleAbsValues K]

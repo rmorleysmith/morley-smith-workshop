@@ -2,6 +2,7 @@ module
 
 public import TauTrack.S56.Descent27Local
 public import TauTrack.S51.ShaTwo
+public import TauCeti.NumberTheory.Padics.HeightOneSpectrum
 
 /-!
 # `Ш(27a3)[2] = 0`

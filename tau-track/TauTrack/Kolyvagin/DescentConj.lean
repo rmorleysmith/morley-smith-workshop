@@ -73,7 +73,7 @@ variable (p : ℕ)
 
 theorem coe_torsionEquiv (t : W.TorsionCoeff p) :
     (torsionEquiv k K σ₀ W p t : (W⁄K).PointCoeff) = pointEquiv k K σ₀ W t :=
-  rfl
+  by rfl
 
 theorem coe_torsionEquiv_symm (t : (W⁄K).TorsionCoeff p) :
     ((torsionEquiv k K σ₀ W p).symm t : W.PointCoeff) = (pointEquiv k K σ₀ W).symm t := by

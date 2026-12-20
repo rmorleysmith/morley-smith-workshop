@@ -4,6 +4,86 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TorsionReduct
 public import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralReduction
 public import TauTrack.S48.BSD11
 public import TauTrack.S52.Rank27
+import all Mathlib.Algebra.Group.Irreducible.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import all Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Finite.Defs
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
+import all Mathlib.RingTheory.Henselian
+import all Mathlib.RingTheory.Ideal.Span
+import all Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+import all Mathlib.RingTheory.LocalRing.ResidueField.Defs
+import all Mathlib.RingTheory.Valuation.ValuationSubring
+import all Mathlib.SetTheory.Cardinal.Finite
+import all Mathlib.Tactic.Hint
+import all Mathlib.Tactic.ITauto
+import all Mathlib.Tactic.Inclusion.Core.ToSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Terminal
+import all TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.WorkedExamples
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.S52.Rank27
+import Aesop.Search.Queue
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.Data.Fin.Tuple.Sort
+import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.RingTheory.Polynomial.IsIntegral
+import TauCeti.Algebra.Group.Action.MulDistribMulAction
+import TauCeti.Algebra.Polynomial.SpecificDegree
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Galois.Place
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Place
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.IsAlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.LocalField
+import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.VariableChange
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Invariance
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Inertia
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.PotentialGoodReduction
+import TauCeti.Analysis.Normed.Ring.Ultra
+import TauCeti.Data.ZMod.Divisibility
+import TauCeti.Data.ZMod.GCD
+import TauCeti.Data.ZMod.MulCastHom
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import TauCeti.RingTheory.DiscreteValuationRing.Basic
+import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import TauCeti.RingTheory.RootsOfUnity.ZMod
+import TauCeti.RingTheory.Subring.Torsion
+import TauCeti.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
+import TauCeti.RingTheory.Valuation.ValuationRing.Basic
+import TauCeti.Topology.Algebra.Group.Profinite.ZHat.ZMod
+import TauCeti.Topology.Algebra.Valued.DiscreteValuationRing
+import Mathlib.Data.Set.Card.Arithmetic
+import Mathlib.RingTheory.ZMod.UnitsCyclic
+import TauCeti.Algebra.Module.Submodule.Finite
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Lift
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Collinear
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Fixed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Node
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Unramified
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.NonsplitReduction
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.UnramifiedTorsion
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Coprimality
+import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.FixingSubgroup
+import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel.ValuativeExtension
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Translation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Nonsingular
+import TauCeti.Data.Set.Finite
+import TauCeti.Data.ZMod.ExactDivisor
+import TauCeti.Data.ZMod.Nilpotent
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.Data.ZMod.Torsion
+import TauCeti.Data.ZMod.Two
+import TauCeti.RingTheory.TensorProduct.Finite
+import TauCeti.RingTheory.TensorProduct.MvPolynomial
 
 /-!
 # The local data of `y² + y = x³` (Cremona 27a3, LMFDB 27.a4): Tamagawa product 1, torsion of order 3

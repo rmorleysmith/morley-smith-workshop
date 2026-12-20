@@ -5,6 +5,8 @@ public import TauTrack.LevelEleven.Hecke
 public import TauTrack.S52.EtaPairEigen
 import all Mathlib.NumberTheory.ModularForms.OrderAtInfty
 import all TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient
+import all Mathlib.Analysis.Asymptotics.Defs
+import all Mathlib.Basic.Complex.Basic
 
 /-!
 # `f = h + √3·g²` is a Hecke eigenform: it is 11.4.a.a

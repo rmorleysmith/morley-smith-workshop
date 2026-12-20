@@ -62,7 +62,7 @@ noncomputable def galInteger : 𝒪[PadicAlgCl p] →+* 𝒪[PadicAlgCl p] :=
   RingHom.integerRestrict (σ : PadicAlgCl p →+* PadicAlgCl p) fun x ↦ (AlgEquiv.norm_apply σ x).le
 
 @[simp]
-theorem coe_galInteger_apply (x : 𝒪[PadicAlgCl p]) : (galInteger σ x : PadicAlgCl p) = σ x := rfl
+theorem coe_galInteger_apply (x : 𝒪[PadicAlgCl p]) : (galInteger σ x : PadicAlgCl p) = σ x := by rfl
 
 theorem pIdeal_le_comap_galInteger : pIdeal p ≤ (pIdeal p).comap (galInteger σ) := by
   rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.mem_comap, map_natCast]

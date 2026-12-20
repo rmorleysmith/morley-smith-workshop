@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.S52.Rank27
+import all TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT
 
 /-!
 # `y² = x³ − 9x` has rank 0: complete 2-descent over `ℚ³`

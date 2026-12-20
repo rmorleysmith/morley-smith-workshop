@@ -2,6 +2,18 @@ module
 
 public import TauTrack.S73.HurwitzOrbits
 public import TauCeti.NumberTheory.QuadraticOrder.Field
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Field
+import all TauTrack.S73.HurwitzClassOne
+import all TauTrack.S73.HurwitzOrbits
+import all TauTrack.S73.OptimalEmbeddingsPic
+import all TauTrack.Siegel.Form
 
 /-!
 # The Hurwitz orbit count for the quadratic orders `O_D` (S73 route B, B5)

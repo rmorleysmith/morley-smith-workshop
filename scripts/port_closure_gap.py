@@ -14,7 +14,7 @@ PK = os.path.join(ROOT, '.lake', 'packages')
 SRC = [ROOT, os.path.join(PK, 'mathlib'), os.path.join(PK, 'TauCeti'), os.path.join(PK, 'batteries'),
        os.path.join(PK, 'aesop'), os.path.join(PK, 'Qq'), os.path.join(PK, 'proofwidgets'),
        os.path.join(PK, 'plausible'), os.path.join(PK, 'importGraph'), os.path.join(PK, 'LeanSearchClient')]
-IMP = re.compile(r'^\s*(public\s+)?(meta\s+)?import\s+(all\s+)?(\S+)')
+IMP = re.compile(r'^\s*(public\s+)?(meta\s+)?import\s+(all\s+)?([A-Za-z_][A-Za-z0-9_.]*)\s*(?:--.*)?$')
 
 
 @functools.lru_cache(None)
@@ -37,6 +37,11 @@ def header(mod):
         elif re.match(r'^\s*(namespace|section|theorem|def|/--|open|@\[expose\]|public section|noncomputable)', l):
             break
     return (ismod, out)
+
+
+def exists(mod):
+    rel = mod.replace('.', '/') + '.lean'
+    return any(os.path.exists(os.path.join(s, rel)) for s in SRC)
 
 
 def full(mods):
@@ -73,7 +78,7 @@ def main():
           if m:
               direct.append(m.group(4)); last = i
       gap = sorted(full(direct) - visible(direct))
-      gap = [g for g in gap if not g.startswith(('Lean', 'Init', 'Std', 'Lake'))]
+      gap = [g for g in gap if not g.startswith(('Lean', 'Init', 'Std', 'Lake')) and exists(g)]
       # minimise: add the largest gap modules first, skip any already made visible
       vis = visible(direct)
       gap.sort(key=lambda g: -len(visible([g])))

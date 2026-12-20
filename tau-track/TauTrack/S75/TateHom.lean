@@ -125,7 +125,7 @@ theorem tateHom_apply (f : Hom W₁ W₂) (x : TateModule ℓ W₁.Point) :
 /-- On the level `E[ℓⁿ]`, `T_ℓ f` is the action of `f` on torsion points. -/
 theorem coe_proj_tateHom (f : Hom W₁ W₂) (x : TateModule ℓ W₁.Point) (n : ℕ) :
     (TateModule.proj n (tateHom ℓ f x) : W₂.Point) = f.pointMap (TateModule.proj n x) :=
-  rfl
+  by rfl
 
 /-- `T_ℓ` of the identity is the identity. -/
 theorem tateHom_id : tateHom ℓ (Hom.id W₁) = LinearMap.id := by

@@ -4,6 +4,7 @@ public import TauTrack.S52.Rank11
 public import TauTrack.S51.ShaTwo
 public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 public import Mathlib.NumberTheory.Padics.RingHoms
+import all TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT
 
 /-!
 # The 2-Selmer group of 11a3 is trivial, and `Ш(11a3)[2] = 0`

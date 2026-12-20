@@ -141,7 +141,7 @@ namespace TauTrack.BSDLadder.Newform11
 def f11χ : cuspFormCharSpace (N := 11) 2 (1 : (ZMod 11)ˣ →* ℂˣ) :=
   (cuspFormCharSpaceOneEquiv 11 2).symm eta11Form
 
-theorem coe_f11χ : ⇑(f11χ : CuspForm ((Gamma1 11).map (mapGL ℝ)) 2) = ⇑eta11Form := rfl
+theorem coe_f11χ : ⇑(f11χ : CuspForm ((Gamma1 11).map (mapGL ℝ)) 2) = ⇑eta11Form := by rfl
 
 /-- **The trivial-character space of level 11 and weight 2 is the line `ℂ f`.** -/
 theorem charSpace_eq_smul_f11χ (y : cuspFormCharSpace (N := 11) 2 (1 : (ZMod 11)ˣ →* ℂˣ)) :
@@ -204,7 +204,7 @@ def newform11TC : Newform 11 2 where
   isNew := f11χ_mem_cuspFormsNew
   isNorm := coeff_f11χ_one
 
-theorem coe_newform11TC : ⇑newform11TC.toCuspForm = ⇑eta11Form := rfl
+theorem coe_newform11TC : ⇑newform11TC.toCuspForm = ⇑eta11Form := by rfl
 
 theorem newform11TC_χ : newform11TC.χ = 1 := rfl
 

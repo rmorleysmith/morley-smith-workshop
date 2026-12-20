@@ -4,6 +4,46 @@ public import TauCeti.NumberTheory.ModularForms.ThetaSeries.A2
 public import TauCeti.NumberTheory.ModularForms.Degeneracy
 public import TauTrack.S54.Eta27Form
 public import TauTrack.S54.Hodge27
+import all TauCeti.Algebra.Module.ZLattice.Shell
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.LinearAlgebra.IntegralLattice.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Norm
+import all TauCeti.LinearAlgebra.IntegralLattice.PosDef.RepresentationNumber
+import all TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
+import all TauCeti.NumberTheory.ModularForms.Degeneracy
+import all TauCeti.NumberTheory.ModularForms.ThetaSeries.A2
+import all TauCeti.RingTheory.LaurentSeries.Ramified
+import all TauTrack.S54.CubicCount
+import all TauTrack.S54.Eta27Form
+import all TauTrack.S54.Hodge27
+import all TauTrack.S54.Modularity27
+import Mathlib.Probability.Process.Adapted
+import Mathlib.Tactic.AddGroup
+import Mathlib.Tactic.CategoryTheory.Bicategory.Normalize
+import Mathlib.Tactic.CategoryTheory.Bicategory.PureCoherence
+import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
+import Mathlib.Tactic.Clean
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Corecursion
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Defs
+import Mathlib.Tactic.Determinant.Bird.Cert
+import Mathlib.Tactic.Echelon.Zsqrtd
+import Mathlib.Tactic.Primality
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
+import Mathlib.Tactic.CategoryTheory.CancelIso
+import Mathlib.Tactic.CategoryTheory.Coherence
+import Mathlib.Tactic.CategoryTheory.Monoidal.Datatypes
+import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
+import Mathlib.Tactic.Echelon.Cert
+import Mathlib.Tactic.Have
+import Mathlib.Tactic.ITauto
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Tactic.Ring.NamePolyVars
+import Mathlib.Topology.Algebra.InfiniteSum.Field
 
 /-!
 # The weight-3 cusp form `η(3z)²η(9z)²·Θ_{A₂}(3z)` on `Γ₁(27)`

@@ -83,13 +83,13 @@ theorem isNondegenerate_latticeModule (hL : IsEven L) : (latticeModule hL).IsNon
 /-- TauCeti's quadratic phase is `e` of the quadratic map of `latticeModule`. -/
 theorem discriminantQuadraticChar_eq (hL : IsEven L) (γ : DiscriminantGroup L) :
     hL.discriminantQuadraticChar γ =
-      expCircle ((latticeModule hL).quadratic (latticeEquiv hL γ)) := rfl
+      expCircle ((latticeModule hL).quadratic (latticeEquiv hL γ)) := by rfl
 
 /-- TauCeti's pairing phase is `e` of the pairing of `latticeModule`. -/
 theorem discriminantPairingChar_eq (hL : IsEven L) (γ δ : DiscriminantGroup L) :
     hL.isIntegral.discriminantPairingChar γ δ =
       expCircle ((latticeModule hL).toFiniteBilinearModule.pairing (latticeEquiv hL γ)
-        (latticeEquiv hL δ)) := rfl
+        (latticeEquiv hL δ)) := by rfl
 
 theorem natCard_latticeModule (hL : IsEven L) :
     Nat.card (latticeModule hL) = Nat.card (DiscriminantGroup L) :=

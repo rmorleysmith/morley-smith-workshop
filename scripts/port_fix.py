@@ -119,6 +119,22 @@ for b in blocks:
         else:
             unres[f].append(msg.split('\n')[0][:160])
         continue
+    if 'exported from the current module' in msg and 'definitional equality' in msg:
+        ln = int(re.match(r'error: (?:\./)*TauTrack/\S+?\.lean:(\d+):', b).group(1))
+        P = os.path.join(ROOT, f); src = open(P).read().split('\n')
+        seen = 0
+        for i in range(ln - 1, min(ln + 40, len(src))):
+            if re.match(r'^(theorem|lemma|def|instance|@\[|/--|noncomputable)', src[i]) and not src[i].startswith('/--'):
+                seen += 1
+            if re.search(r':=\s*rfl\s*$', src[i]) or (re.match(r'^\s*rfl\s*$', src[i]) and src[i-1].rstrip().endswith(':=')):
+                if '--dry' not in sys.argv:
+                    src[i] = re.sub(r':=\s*rfl\s*$', ':= by rfl', src[i])
+                    src[i] = re.sub(r'^(\s*)rfl\s*$', r'\1by rfl', src[i]); open(P, 'w').write('\n'.join(src))
+                print(f, 'by-rfl line', i + 1)
+                break
+            if seen >= 2:
+                unres[f].append('exported rfl: no `:= rfl` found'); break
+        continue
     nx = re.search(r'not exposed:\n((?:\s+\S+ ↦ \d+\n?)+)', msg)
     if nx:
         for nm in re.findall(r'^\s+(\S+) ↦', nx.group(1), re.M):
@@ -128,6 +144,11 @@ for b in blocks:
     fld = re.search(r'does not contain `([^`]+)`', msg)
     if fld:
         ms = resolve(fld.group(1)) - {mod}
+        if not ms:
+            fn = re.search(r'Invalid field `([^`]+)`', msg)
+            if fn:
+                ms = {m for m in resolve(fn.group(1), uniq=False) & full_of(f) if m != mod}
+                ms = set(sorted(ms)[:1]) if len(ms) <= 3 else set()
         if ms:
             need[f][0].add(sorted(ms)[0]); continue
     if re.search(r'exposed body|Invalid rewrite argument|not an inductive type|definitional equality|'
