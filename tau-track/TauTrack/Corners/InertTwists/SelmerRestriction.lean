@@ -6,6 +6,48 @@ module
 
 public import TauTrack.Corners.InertTwists.TraceStability
 public import TauTrack.KolyvaginDeep.StructureArith
+import all Mathlib.Algebra.Algebra.Subalgebra.Basic
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Field.Subfield.Basic
+import all Mathlib.Algebra.Group.Equiv.Defs
+import all Mathlib.Algebra.Group.Units.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.FieldTheory.Galois.Basic
+import all Mathlib.FieldTheory.IntermediateField.Basic
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.FieldTheory.Normal.Defs
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.SetTheory.Cardinal.Finite
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Galois
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.RingTheory.Spectrum.Prime.Point
+import all TauTrack.GrossZagier.TunnellClassesOrders
+import all TauTrack.Kolyvagin.Conjugation
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Kolyvagin.SelmerSystem
+import all TauTrack.Szpiro.SelmerDual11
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Collinear
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Complex
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Node
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.LocalField
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Line
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.UnramifiedTorsion
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.AlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Translation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Unimodular
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Points
 
 /-!
 # An odd rational Selmer group injects into the quadratic Sha layer
@@ -64,7 +106,7 @@ theorem kummer_anti {K : Type} [Field K] [NumberField K]
     rcases yQ' with _ | ⟨a, b, hab⟩
     · change W.toAffine.pointMap K (AddEquiv.cast _ 0) = _
       rw [map_zero, map_zero, ← Affine.Point.zero_def, map_zero]
-    · simp only [yQ, AddEquiv.cast_apply, Affine.Point.cast_some hWself]; rfl
+    · simp only [yQ, AddEquiv.cast_apply, Affine.Point.cast_some hWself, Affine.pointMap_some]; rfl
   have hyQ_div : ∃ Q : W.toAffine.Point, p ^ n • Q = yQ := by
     refine ⟨yQ, ?_⟩
     have hy : (2 : ℕ) • yQ = 0 :=

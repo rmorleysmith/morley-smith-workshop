@@ -7,6 +7,10 @@ module
 
 public import TauTrack.NeumannSetzer.Family
 public import TauTrack.Level113.Saturation113
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
+import all TauTrack.NeumannSetzer.Descent
+import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 
 /-!
 # Unconditional Strong Birch–Swinnerton-Dyer for `113a1` and `113a2`
@@ -25,9 +29,9 @@ open TauTrack.HeegnerBridge.Instances TauTrack.Kolyvagin
 namespace TauTrack.Level113
 
 attribute [local instance] TauTrack.Index11.fact_neg7 TauTrack.Kolyvagin.isGalois_Kneg7 TauTrack.Kolyvagin.isTotallyComplex_Kneg7
-private theorem fact_prime_113_bsd : Fact (Nat.Prime 113) := ⟨prime_113⟩
-private theorem isElliptic_nsE1_113 : (nsE1 (-2)).IsElliptic := isElliptic_nsE1 (-2)
-private theorem isElliptic_nsE2_113 : (nsE2 (-2)).IsElliptic := isElliptic_nsE2 (-2)
+theorem fact_prime_113_bsd : Fact (Nat.Prime 113) := ⟨prime_113⟩
+theorem isElliptic_nsE1_113 : (nsE1 (-2)).IsElliptic := isElliptic_nsE1 (-2)
+theorem isElliptic_nsE2_113 : (nsE2 (-2)).IsElliptic := isElliptic_nsE2 (-2)
 attribute [local instance] fact_prime_113_bsd isElliptic_nsE1_113 isElliptic_nsE2_113
 
 /-- **Unconditional Strong BSD for `nsE1 (-2)` and `nsE2 (-2)` (`N = 113`)**,

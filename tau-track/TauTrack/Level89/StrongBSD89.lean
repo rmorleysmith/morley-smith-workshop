@@ -7,6 +7,10 @@ module
 
 public import TauTrack.NeumannSetzer.Family
 public import TauTrack.Level89.Saturation89
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
+import all TauTrack.NeumannSetzer.Descent
+import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 
 /-!
 # Unconditional Strong Birch–Swinnerton-Dyer for `89b1` and `89b2`
@@ -25,9 +29,9 @@ open TauTrack.HeegnerBridge.Instances TauTrack.Kolyvagin
 namespace TauTrack.Level89
 
 attribute [local instance] TauTrack.Index11.fact_neg2 TauTrack.Kolyvagin.isGalois_Kneg2 TauTrack.Kolyvagin.isTotallyComplex_Kneg2
-private theorem fact_prime_89_bsd : Fact (Nat.Prime 89) := ⟨prime_89⟩
-private theorem isElliptic_nsE1_89 : (nsE1 1).IsElliptic := isElliptic_nsE1 1
-private theorem isElliptic_nsE2_89 : (nsE2 1).IsElliptic := isElliptic_nsE2 1
+theorem fact_prime_89_bsd : Fact (Nat.Prime 89) := ⟨prime_89⟩
+theorem isElliptic_nsE1_89 : (nsE1 1).IsElliptic := isElliptic_nsE1 1
+theorem isElliptic_nsE2_89 : (nsE2 1).IsElliptic := isElliptic_nsE2 1
 attribute [local instance] fact_prime_89_bsd isElliptic_nsE1_89 isElliptic_nsE2_89
 
 /-- **Unconditional Strong BSD for `nsE1 1` and `nsE2 1` (`N = 89`)**,
