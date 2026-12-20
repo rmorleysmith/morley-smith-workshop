@@ -2,6 +2,18 @@ module
 
 public import TauTrack.Kolyvagin.Conjugation
 public import TauTrack.Kolyvagin.DescentClass
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauTrack.Kolyvagin.Conjugation
+import all TauTrack.Kolyvagin.DescentClass
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.Tactic.CategoryTheory.BicategoricalComp
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import TauCeti.Topology.Algebra.Group.TopologicalAbelianization
 
 /-!
 # Galois conjugation of descent classes

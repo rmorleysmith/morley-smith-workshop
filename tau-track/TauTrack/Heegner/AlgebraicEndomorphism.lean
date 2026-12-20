@@ -37,6 +37,13 @@ import all TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
 import all TauCeti.Analysis.SpecialFunctions.Elliptic.AdditionTheorem
 import all TauCeti.Analysis.SpecialFunctions.Elliptic.Uniformization
 import all TauCeti.NumberTheory.BinaryQuadraticForm.HilbertClassPolynomial
+import all Mathlib.CategoryTheory.Localization.CalculusOfFractions
+import all Mathlib.Combinatorics.SimpleGraph.Maps
+import Mathlib.Data.Set.Card.Arithmetic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TwoTorsion
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.AlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.IsSepClosed
 
 /-!
 # Algebraic endomorphisms of complex elliptic curves and integrality of `H_D`

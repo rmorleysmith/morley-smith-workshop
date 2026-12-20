@@ -106,6 +106,12 @@ for b in blocks:
         else:
             unres[f].append(msg.split('\n')[0][:160])
         continue
+    nx = re.search(r'not exposed:\n((?:\s+\S+ ↦ \d+\n?)+)', msg)
+    if nx:
+        for nm in re.findall(r'^\s+(\S+) ↦', nx.group(1), re.M):
+            for m in resolve(nm, uniq=False) - {mod}:
+                need[f][1].add(m)
+        continue
     fld = re.search(r'does not contain `([^`]+)`', msg)
     if fld:
         ms = resolve(fld.group(1)) - {mod}
@@ -148,6 +154,9 @@ for f, (pub, al, priv) in sorted(need.items()):
         mm = re.match(r'\s*(public\s+)?(meta\s+)?import\s+(all\s+)?(\S+)', l)
         if mm:
             have.add((bool(mm.group(3)), mm.group(4))); last = i
+    oldfull = G.full([mm.group(4) for l in lines for mm in [G.IMP.match(l)] if mm and mm.group(1)])
+    ok = lambda m: not m.startswith('TauTrack') or m in oldfull
+    pub, al, priv = {m for m in pub if ok(m)}, {m for m in al if ok(m)}, {m for m in priv if ok(m)}
     new = [f'public import {m}' for m in sorted(pub) if (False, m) not in have and (True, m) not in have]
     new += [f'import all {m}' for m in sorted(al) if (True, m) not in have]
     new += [f'import {m}' for m in sorted(priv) if (False, m) not in have and (True, m) not in have]

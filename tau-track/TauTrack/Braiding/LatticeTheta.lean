@@ -4,6 +4,14 @@ public import TauTrack.Braiding.Weil
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.DiscriminantGroup
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Milgram
+import all Mathlib.Basic.FunLike.Basic
+import all TauCeti.Algebra.Module.ZLattice.DiscriminantCharacter
+import all TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.LinearAlgebra.RootSystem.Hom
 
 /-!
 # The theta series of an even lattice carry the Weil representation of its braiding (S76)

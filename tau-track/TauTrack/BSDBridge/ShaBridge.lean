@@ -96,6 +96,18 @@ import TauCeti.RepresentationTheory.Homological.ContCohomology.FiveTerm
 import TauCeti.Topology.Algebra.Group.Profinite.MaximalProP
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.PadicInt
 import TauCeti.Topology.Algebra.IsUniformGroup.Defs
+import Mathlib.Algebra.QuadraticAlgebra.Basic
+import Mathlib.Data.Sym.Card
+import Mathlib.FieldTheory.Finite.GaloisField
+import Mathlib.LinearAlgebra.PiTensorProduct.Basic
+import Mathlib.LinearAlgebra.Projectivization.Basic
+import Mathlib.RingTheory.FreeRing
+import Mathlib.RingTheory.IsAdjoinRoot
+import Mathlib.RingTheory.Perfection
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Basic
+import TauCeti.FieldTheory.FunctionField.Place.Completion.Basic
+import TauCeti.FieldTheory.Separable.GeometricallyReduced
+import TauCeti.RingTheory.TensorProduct.DirectLimit
 
 /-!
 # Bridging the Tate–Shafarevich group of `formal-conjectures` and Tau Ceti

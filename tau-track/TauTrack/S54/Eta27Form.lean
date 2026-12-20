@@ -3,6 +3,7 @@ module
 public import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
 public import TauTrack.S52.EtaPairForm
 public import TauTrack.S54.Modularity27
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient
 
 /-!
 # `y² + y = x³` is modular: the cusp form `η(3z)²η(9z)²` of level 27

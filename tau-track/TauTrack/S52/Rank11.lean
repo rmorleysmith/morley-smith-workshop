@@ -4,6 +4,9 @@ public import TauTrack.S52.Cubic44
 public import TauTrack.S52.ParityObstruction
 public import TauTrack.S51.Rank389Exact
 public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.WorkedExamples
+public import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
+import all TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT
+import all TauCeti.RingTheory.DedekindDomain.PrimesAbove
 
 /-!
 # The curve 11a3 has rank 0: the descent image is trivial

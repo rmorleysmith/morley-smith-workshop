@@ -14,6 +14,38 @@ public import TauCeti.NumberTheory.NumberField.LocalGlobal.RamificationGroup
 public import TauCeti.NumberTheory.NumberField.Quadratic.DecompositionLaw
 public import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
 public import TauCeti.RingTheory.RamificationInertia.Bijective
+public import TauCeti.NumberTheory.NumberField.Frobenius.FixedField.Inertia
+public import TauCeti.NumberTheory.NumberField.Global.RayClass.Integral
+public import TauCeti.NumberTheory.NumberField.RingOfIntegers.IntCast
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.FieldTheory.Galois.Basic
+import all Mathlib.FieldTheory.IntermediateField.Basic
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.GroupTheory.GroupAction.FixingSubgroup
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all Mathlib.RingTheory.Ideal.Defs
+import all Mathlib.RingTheory.Ideal.Span
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.NumberTheory.LocalField.RamificationGroup
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import all TauCeti.RingTheory.DedekindDomain.Ideal.Away
+import all TauCeti.RingTheory.LocalRing.RamificationGroup.Basic
+import Mathlib.Algebra.Lie.Basic
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import Mathlib.Geometry.Manifold.IsManifold.Basic
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import Mathlib.Topology.FiberBundle.Constructions
+import TauCeti.FieldTheory.Galois.IsGaloisGroup
+import TauCeti.FieldTheory.IntermediateField.Adjoin.Basic
+import TauCeti.NumberTheory.ClassFieldTheory.Global.SemilocalUnits
+import TauCeti.NumberTheory.Height.NumberField
+import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import TauCeti.NumberTheory.NumberField.FixedField
+import TauCeti.NumberTheory.NumberField.Global.Places.Height
 
 /-!
 # Ring class field tower (B1) and torsion vanishing in abelian extensions (B3)

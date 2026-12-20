@@ -82,6 +82,8 @@ import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 import TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension
 import TauCeti.RingTheory.LocalRing.Basic
 import TauCeti.RingTheory.QuotSMulTop
+import all Mathlib.Tactic.ITauto
+import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
 
 /-!
 # Bridge for the arithmetic BSD invariants (period, regulator, Tamagawa product, discriminant)

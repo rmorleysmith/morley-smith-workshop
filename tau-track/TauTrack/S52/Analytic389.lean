@@ -5,6 +5,7 @@ public import TauTrack.S51.AnalyticHalf37
 public import TauTrack.S51.Rank389Exact
 public import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 public import TauCeti.NumberTheory.ModularForms.LFunction.Period
+import all TauCeti.NumberTheory.ModularForms.TrivialNebentypus
 
 /-!
 # The analytic half for 389a1: order of vanishing at least 2, with modularity as the input

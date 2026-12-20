@@ -1,6 +1,20 @@
 module
 
 public import TauTrack.Braiding.Weil
+import all Mathlib.Algebra.Group.Subgroup.Defs
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import Mathlib.Algebra.Group.Subgroup.Even
+import Mathlib.Algebra.Group.Subgroup.Finsupp
+import Mathlib.Algebra.Ring.Subgroup
+import Mathlib.FieldTheory.Extension
+import Mathlib.Geometry.Convex.Cone.Basic
+import Mathlib.MeasureTheory.Group.Measure
+import Mathlib.Order.Ideal
+import Mathlib.Topology.Sets.Compacts
+import TauCeti.Algebra.Ring.Subgroup
+import TauCeti.GroupTheory.Index.Basic
+import TauCeti.MeasureTheory.Group.Measure
+import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
 
 /-!
 # Condensation: the Weil operators of `H^⊥/H` from those of `A` (S76)

@@ -4,6 +4,11 @@ public import TauTrack.S52.EtaPairForm
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Recurrence
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.LevelSupported
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Basic
+import all Mathlib.Combinatorics.Enumerative.Pentagonal.Basic
+import all Mathlib.NumberTheory.ModularForms.OrderAtInfty
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
 
 /-!
 # The cusp forms of weight `a` on `Γ₁(p)` form a line when `a(p + 1) = 24`

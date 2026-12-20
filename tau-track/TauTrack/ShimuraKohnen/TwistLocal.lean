@@ -2,6 +2,22 @@ module
 
 public import TauTrack.ShimuraKohnen.GaussSign
 public import TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Character
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Character
+import all TauTrack.ShimuraKohnen.GaussSign
+import Lake.Build.Trace
+import Mathlib.Analysis.BoxIntegral.Partition.Filter
+import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
+import Mathlib.Tactic.Basify.Attr
+import Mathlib.Tactic.CategoryTheory.ToApp
+import Mathlib.Tactic.Determinant.Bird.Meta
+import Mathlib.Tactic.Echelon.Core
+import Mathlib.Tactic.Echelon.Reflection
+import Mathlib.Tactic.Matrix.Cert
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Topology.Homotopy.Path
+import Mathlib.Topology.WithTopology
+import TauCeti.LinearAlgebra.RootSystem.DynkinType
 
 /-!
 # Local Weil-representation intertwining at odd primes and at `2`

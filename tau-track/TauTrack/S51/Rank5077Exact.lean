@@ -11,6 +11,7 @@ public import TauCeti.RingTheory.Polynomial.Monic.Irreducible
 public import Mathlib.RingTheory.Polynomial.GaussLemma
 public import Mathlib.Algebra.Polynomial.SpecificDegree
 public import Mathlib.Tactic
+import all TauCeti.RingTheory.DedekindDomain.PrimesAbove
 
 /-!
 # The curve 5077a1 has rank exactly 3, and `E(ℚ) ≅ ℤ³`

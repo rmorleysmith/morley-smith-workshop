@@ -19,8 +19,6 @@ import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.PointPla
 import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.DegreeOneReduction
 import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Add
 import all TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
-import all TauTrack.Corners.InertTwists.BipartiteCore
-import all TauTrack.Corners.InertTwists.SelmerRestriction
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex

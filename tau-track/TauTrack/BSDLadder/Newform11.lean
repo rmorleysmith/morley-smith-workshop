@@ -50,6 +50,18 @@ import TauCeti.NumberTheory.ModularForms.Twist.Hecke
 import TauCeti.RingTheory.LocalRing.Basic
 import TauCeti.RingTheory.Multiplicity
 import TauCeti.RingTheory.QuotSMulTop
+import Mathlib.Tactic.AddGroup
+import Mathlib.Tactic.CategoryTheory.Bicategory.PureCoherence
+import Mathlib.Tactic.CategoryTheory.Coherence
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Basic
+import Mathlib.Tactic.Determinant.Bird.Meta
+import Mathlib.Tactic.Echelon.Zsqrtd
+import Mathlib.Tactic.ITauto
+import Mathlib.Tactic.Linarith.Oracle.FourierMotzkin
+import Mathlib.Tactic.Linter.FindDeprecations
+import Mathlib.Tactic.ModCases
+import Mathlib.Tactic.NormMatMul
+import Mathlib.Tactic.Widget.CommDiag
 
 /-!
 # `η(z)²η(11z)²` as a TauCeti `Newform 11 2`, of analytic rank 0

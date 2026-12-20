@@ -2,6 +2,7 @@ module
 
 public import TauTrack.S54.LambertGauss
 public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
+import all Mathlib.Combinatorics.Enumerative.Pentagonal.Basic
 
 /-!
 # Sums of two squares: `r₂(N) = 4·Σ_{d ∣ N} χ₋₄(d)`

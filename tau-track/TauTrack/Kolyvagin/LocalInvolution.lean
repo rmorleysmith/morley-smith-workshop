@@ -4,6 +4,35 @@ public import TauTrack.Kolyvagin.Conjugation
 public import TauTrack.Kolyvagin.RhoBar
 public import TauCeti.NumberTheory.LocalField.Unramified.Cohomology
 public import TauCeti.NumberTheory.LocalField.InertiaDegree
+import all Mathlib.Algebra.Ring.Action.Submonoid
+import all Mathlib.Probability.Kernel.Basic
+import all Mathlib.Tactic.Simproc.IsIndecomposable
+import all Mathlib.Topology.Algebra.MulAction
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosure
+import all TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import Mathlib.Algebra.Order.Archimedean.Class
+import Mathlib.CategoryTheory.Limits.ConeCategory
+import Mathlib.CategoryTheory.Limits.Over
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.RingTheory.MvPowerSeries.Restricted
+import Mathlib.RingTheory.PowerSeries.Restricted
+import Mathlib.Tactic.AddGroup
+import Mathlib.Tactic.Basify.Attr
+import Mathlib.Tactic.CategoryTheory.Bicategory.PureCoherence
+import Mathlib.Tactic.CategoryTheory.Coherence
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Basic
+import Mathlib.Tactic.DuplicateDecls
+import Mathlib.Tactic.Echelon.Zsqrtd
+import Mathlib.Tactic.ITauto
+import Mathlib.Tactic.Inclusion.Core.ToSet
+import Mathlib.Tactic.Linarith.Oracle.FourierMotzkin
+import Mathlib.Tactic.Linter.FindDeprecations
+import Mathlib.Tactic.Matrix.Cert
+import Mathlib.Tactic.ModCases
+import Mathlib.Tactic.Simproc.IsIndecomposable
+import Mathlib.Tactic.Widget.CommDiag
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Unramified
 
 /-!
 # The local involution at a Kolyvagin prime
