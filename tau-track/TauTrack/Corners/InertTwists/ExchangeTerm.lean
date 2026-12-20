@@ -40,7 +40,6 @@ set_option maxRecDepth 5000
 set_option synthInstance.maxHeartbeats 80000
 
 
-open private pairing_eq bilinear_zero from TauTrack.Corners.InertTwists.OldPrimes
 
 omit [W.IsElliptic] [Fact p.Prime] in
 private theorem left_divisible {V : Type*} [AddCommGroup V] [Module (ZMod (p^(b+1))) V]
@@ -49,7 +48,7 @@ private theorem left_divisible {V : Type*} [AddCommGroup V] [Module (ZMod (p^(b+
   obtain ⟨u,rfl⟩ := hx
   rw [map_nsmul, LinearMap.smul_apply, ← map_nsmul, hy, map_zero]
 
-private theorem term_left (hb : b ≤ m) {x y : UpperH K W p b} (i : P)
+theorem term_left (hb : b ≤ m) {x y : UpperH K W p b} (i : P)
     (hx : p^(k+1) • locAtPow W p (b+1) i.1 x = 0)
     (hy : p^b • locAtPow W p (b+1) i.1 y = 0) : crossTerm (p^k • x) y i = 0 := by
   unfold crossTerm

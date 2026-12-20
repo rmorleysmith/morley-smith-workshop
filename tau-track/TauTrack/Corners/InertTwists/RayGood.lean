@@ -37,8 +37,6 @@ variable {F : Type} [Field F] [NumberField F]
 
 variable {W : WeierstrassCurve ℚ} {p : ℕ} [hp : Fact p.Prime]
 
-open private good_over_completion from TauTrack.Corners.InertTwists.TraceInertia
-open private zero_of_coprime from TauTrack.Corners.InertTwists.FixedSelmer
 
 local notation "down" => HeightOneSpectrum.under (B := 𝓞 F) (𝓞 ℚ)
 local notation "H" => H1 (AbsoluteGaloisGroup F) (TorsionCoeff (W⁄F) p)

@@ -36,7 +36,6 @@ set_option maxRecDepth 5000
 set_option synthInstance.maxHeartbeats 80000
 
 
-open private forward_ne fixed_deeper from TauTrack.Corners.InertTwists.CrossFull
 
 variable [IsGalois ℚ K] {σ : K →ₐ[ℚ] SeparableClosure ℚ} {g : AbsoluteGaloisGroup ℚ}
 

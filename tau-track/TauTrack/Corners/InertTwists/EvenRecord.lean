@@ -43,7 +43,6 @@ set_option maxRecDepth 5000
 set_option synthInstance.maxHeartbeats 80000
 
 
-open private neg_multiple from TauTrack.Corners.InertTwists.ExchangeObstruction
 
 /-- The negative part killed by p^d inside the depth m+1 Selmer group over K. -/
 def negSlice (σ : K →ₐ[ℚ] SeparableClosure ℚ) (W : WeierstrassCurve ℚ)

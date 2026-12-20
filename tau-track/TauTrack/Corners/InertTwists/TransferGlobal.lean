@@ -40,7 +40,6 @@ local notation "V" => W.TorsionCoeff p
 local notation "Z" => Z1 U V
 local notation "HF" => H1 (AbsoluteGaloisGroup F) ((W⁄F).TorsionCoeff p)
 
-open private zero_of_coprime from TauTrack.Corners.InertTwists.FixedSelmer
 
 /-- For odd coefficients corestriction preserves the relaxed Selmer
 condition after projecting the exceptional set. -/

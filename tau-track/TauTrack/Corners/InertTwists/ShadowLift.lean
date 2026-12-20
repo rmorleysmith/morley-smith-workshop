@@ -47,7 +47,6 @@ local notation "H" => UpperH K W p m
 variable {F : Finset (KolyvaginPlacePowAway K W p (m+1) B)}
     {t i j r : KolyvaginPlacePowAway K W p (m+1) B} {x y z : UpperH K W p m}
 
-open private restrict_away from TauTrack.Corners.InertTwists.ExchangeObstruction
 
 /-- A failed exchange at every old prime clears all the old localizations
 of this multiple, without requiring the multiple to be globally killed by p. -/

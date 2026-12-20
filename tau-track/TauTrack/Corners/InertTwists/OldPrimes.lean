@@ -48,7 +48,7 @@ theorem scaled_zero {V : Type*} [AddCommGroup V] {v : V} (h : p^(k+1) • v = 0)
     p • (p^k • v) = 0 := by rwa [← mul_smul, ← pow_succ']
 
 omit [W.IsElliptic] [Fact p.Prime] in
-private theorem bilinear_zero {V : Type*} [AddCommGroup V] [Module (ZMod (p^(b+1))) V]
+theorem bilinear_zero {V : Type*} [AddCommGroup V] [Module (ZMod (p^(b+1))) V]
     (L : V →ₗ[ZMod (p^(b+1))] V →ₗ[ZMod (p^(b+1))] ZMod (p^(b+1)))
     {x y : V} (hx : p • x = 0) (hy : ∃ u, p • u = y) : L x y = 0 := by
   obtain ⟨u,rfl⟩ := hy
@@ -79,7 +79,7 @@ theorem AwayAt.mono {x : UpperH K W p b} {s t : Finset P} (h : AwayAt s x)
   unfold toPointH1 at hz ⊢
   rw [map_nsmul, map_nsmul, hz, nsmul_zero]
 
-private theorem pairing_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
+theorem pairing_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
     {M N : ℕ} (ℓ : KolyvaginPlacePow K W p N)
     (c κ' : H1 (AbsoluteGaloisGroup K) ((W⁄K).TorsionCoeff (p ^ M))) :
     localPairingAtPow W p M ℓ (locAtPow W p M ℓ c) (locAtPow W p M ℓ κ') =

@@ -74,7 +74,6 @@ private theorem cyclic_coordinate {A V : Type*} [AddCommGroup A] [AddCommGroup V
   refine ⟨gHom, fun x ↦ ⟨fun h0 ↦ by change g x = 0 at h0; rw [hg x, h0, zero_smul],
     fun h0 ↦ hunique (g x) 0 (by rw [zero_smul, ← hg x, h0])⟩⟩
 
-open private local_signed from TauTrack.Corners.InertTwists.SignedRise
 
 include hK in
 theorem strict_coordinate (h2 : p ≠ 2) (i : P) (hi : HasGoodReductionAt W i.1.v)

@@ -30,7 +30,7 @@ open scoped AdicCompletionExtension
 
 open IntermediateField ValuativeRel IsLocalRing MonoidAlgebra TauCeti.Isogeny
 
-open private isIntegral_valExt_fs isElliptic_integralModel_valExt_fs
+open TauTrack.KolyvaginDeep (isIntegral_valExt_fs isElliptic_integralModel_valExt_fs)
   isElliptic_integralModel_eq_fs integralModel_map_residue_valExt_fs
   integralModel_map_residue_congr_fs integralModel_map_residue_baseChange_tower_fs
   cast_reductionHom_mapAlong_fs map_P0_F_eq_fs from TauTrack.KolyvaginDeep.FiniteSingularDeep

@@ -50,7 +50,7 @@ local notation "G₀" => strictGroup σ (∅ : Finset P) 1
 
 open ValuativeRel
 open scoped Pointwise
-open private eq_zero_of_subsingleton_group from TauTrack.KolyvaginDeep.SelmerConjPow
+open TauTrack.KolyvaginDeep (eq_zero_of_subsingleton_group)
 
 omit [IsTotallyComplex K] [W.IsElliptic] in
 /-- Each admissible rational prime has a single lift in the quadratic field. -/

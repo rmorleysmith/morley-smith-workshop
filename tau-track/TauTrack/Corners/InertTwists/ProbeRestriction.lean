@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.SilentLift
+import all TauTrack.Corners.InertTwists.RationalRelax
 
 /-!
 # A prescribed rational singularity survives at working depth
@@ -47,7 +48,6 @@ local notation "H" => UpperH K W p m
 variable {F : Finset (KolyvaginPlacePowAway K W p (m+1) B)}
     {t i j r : KolyvaginPlacePowAway K W p (m+1) B} {x y z : UpperH K W p m}
 
-open private restrict_away from TauTrack.Corners.InertTwists.RationalRelax
 
 
 

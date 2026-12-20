@@ -28,7 +28,7 @@ namespace TauTrack.Corners.InertTwists
 open TauCeti.ContCohomology TauTrack.LocalTamagawa TauTrack.KolyvaginDeep
 open scoped AdicCompletionExtension
 
-private theorem natCard_dvd_of_injective_hom {A B : Type*} [AddCommGroup A] [AddCommGroup B]
+theorem natCard_dvd_of_injective_hom {A B : Type*} [AddCommGroup A] [AddCommGroup B]
     (f : A →+ B) (hf : Function.Injective f) : Nat.card A ∣ Nat.card B := by
   have h1 : Nat.card A = Nat.card f.range :=
     Nat.card_congr (Equiv.ofBijective (fun x ↦ ⟨f x, ⟨x, rfl⟩⟩)

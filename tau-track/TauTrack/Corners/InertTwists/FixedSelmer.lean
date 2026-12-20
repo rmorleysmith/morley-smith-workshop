@@ -31,14 +31,14 @@ namespace TauTrack.Corners.InertTwists
 open TauCeti.ContCohomology TauTrack.LocalTamagawa TauTrack.KolyvaginDeep
 open scoped AdicCompletionExtension
 
-private theorem zero_of_coprime {G : Type*} [AddCommGroup G] {x : G} {d m : ℕ}
+theorem zero_of_coprime {G : Type*} [AddCommGroup G] {x : G} {d m : ℕ}
     (hc : d.Coprime m) (hd : d • x = 0) (hm : m • x = 0) : x = 0 := by
   have he := Nat.dvd_gcd (addOrderOf_dvd_of_nsmul_eq_zero hd)
     (addOrderOf_dvd_of_nsmul_eq_zero hm)
   rw [hc, Nat.dvd_one, AddMonoid.addOrderOf_eq_one_iff] at he
   exact he
 
-private theorem reflect_point {k K : Type*} [Field k] [Field K] [Algebra k K]
+theorem reflect_point {k K : Type*} [Field k] [Field K] [Algebra k K]
     [FiniteDimensional k K] [CharZero k] (E : WeierstrassCurve k)
     (τ : SeparableClosure k →ₐ[k] SeparableClosure K)
     (hd : Module.finrank k K ≤ 2) {m : ℕ} (hm : Odd m)

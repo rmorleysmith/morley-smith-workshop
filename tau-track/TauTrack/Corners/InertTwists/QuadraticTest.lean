@@ -31,7 +31,6 @@ variable {N q : ℕ} [Fact N.Prime] [NeZero N] [Fact q.Prime]
 
 open TauTrack.GrossZagier.SiegelMetaplecticBSD TauTrack.BSDBridge
 
-open private natCard_dvd_of_injective_hom from TauTrack.Corners.InertTwists.TraceStructure
 
 /-- The quadratic lower bound forces the missing divisibility of the trace. -/
 theorem ReadySource.depth_of_quadratic {K : Type} [Field K] [NumberField K]

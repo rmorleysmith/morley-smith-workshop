@@ -63,7 +63,7 @@ private theorem inertia_moves_root {F : Type} [Field F] [ValuativeRel F] [Topolo
   have hx : x^2 = -(r : L) := by apply Subtype.ext; simpa [x] using hz
   exact nonsquare_uniformizer hi hx
 
-private theorem good_over_completion (E : WeierstrassCurve ℚ) (w : HeightOneSpectrum (𝓞 K))
+theorem good_over_completion (E : WeierstrassCurve ℚ) (w : HeightOneSpectrum (𝓞 K))
     (h : HasGoodReductionAt E (w.under (𝓞 ℚ))) :
     ∃ _ : IsIntegral 𝒪[w.adicCompletion K] ((E⁄K)⁄(w.adicCompletion K)),
       (integralModel 𝒪[w.adicCompletion K] ((E⁄K)⁄(w.adicCompletion K))).IsElliptic := by

@@ -519,7 +519,7 @@ private theorem integralModel_map_residue_congr_main {L : Type*} [Field L] [Valu
         (residue (valuation L).valuationSubring) := by
   subst h; rfl
 
-private theorem eq_of_ringClassRedAt_eq_ringClassFrobRedAt_deep {K : Type} [Field K] [NumberField K]
+theorem eq_of_ringClassRedAt_eq_ringClassFrobRedAt_deep {K : Type} [Field K] [NumberField K]
     [IsGalois ℚ K] (W : WeierstrassCurve ℚ) {p N : ℕ} [Fact p.Prime] (hN : 1 ≤ N)
     (ℓ : KolyvaginPlacePow K W p N)
     (hgood : HasGoodReductionAt W ℓ.v) (f f₀ : ℕ) [NeZero f] [NeZero f₀]

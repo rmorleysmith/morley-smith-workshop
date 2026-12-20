@@ -60,7 +60,6 @@ theorem minimal_rise {u : Finset P} (hu : 1 < ordExp p (κ u)) :
   exact (Finset.card_lt_card ht).not_ge (hmin t (Finset.mem_filter.mpr
     ⟨Finset.mem_powerset.mpr (Finset.Subset.trans ht.1 sw),hn⟩))
 
-open private neg_multiple from TauTrack.Corners.InertTwists.ExchangeObstruction
 
 /-- The last nonzero multiple of a minimal rise and the bottom
 class detect exactly the same primes. Compare support_rise. -/

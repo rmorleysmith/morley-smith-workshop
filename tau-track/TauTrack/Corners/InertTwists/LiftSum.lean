@@ -38,8 +38,6 @@ set_option synthInstance.maxHeartbeats 80000
 
 
 
-open private pairing_eq from TauTrack.Corners.InertTwists.OldPrimes
-open private term_left from TauTrack.Corners.InertTwists.ExchangeTerm
 
 
 theorem lift_sum (hb : b ≤ m) (pos : 0 < b) {F : Finset P} {i j : P}

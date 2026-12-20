@@ -47,7 +47,6 @@ local notation "H" => UpperH K W p m
 variable {F : Finset (KolyvaginPlacePowAway K W p (m+1) B)}
     {t i j r : KolyvaginPlacePowAway K W p (m+1) B} {x y z : UpperH K W p m}
 
-open private local_signed from TauTrack.Corners.InertTwists.SignedRise
 
 include hK h2 in
 omit [IsTotallyComplex K] in

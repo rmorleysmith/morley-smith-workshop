@@ -27,7 +27,6 @@ open scoped AdicCompletionExtension
 
 open TauCeti.Multiquadratic MonoidAlgebra IsLocalRing ValuativeRel
 
-open private good_over_completion from TauTrack.Corners.InertTwists.TraceInertia
 
 namespace SecondTrace
 variable {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [IsTotallyComplex K]

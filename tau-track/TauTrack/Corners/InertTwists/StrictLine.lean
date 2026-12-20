@@ -86,7 +86,6 @@ def strictGroup (σ : K →ₐ[ℚ] SeparableClosure ℚ) (s : Finset P) (δ : �
 def strictLoc (σ : K →ₐ[ℚ] SeparableClosure ℚ) (s : Finset P) (δ : ℤ) (i : P) :=
   (L i.1).toAddMonoidHom.comp (strictGroup σ s δ).subtype
 
-open private local_signed from TauTrack.Corners.InertTwists.SignedRise
 
 include hK in
 theorem strict_span (h2 : p ≠ 2) (i : P) (hi : HasGoodReductionAt W i.1.v)

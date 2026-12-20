@@ -44,7 +44,6 @@ set_option synthInstance.maxHeartbeats 80000
 local notation "L" => locAtPow W p (m+1)
 
 
-open private restrict_away from TauTrack.Corners.InertTwists.ExchangeObstruction
 
 /-- Across every prime which sees the bottom, the scaled child
 is singular only at that prime and vanishes on the old support. -/

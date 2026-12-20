@@ -64,7 +64,7 @@ theorem lower_signed (hK : Module.finrank ℚ K = 2) (h2 : p ≠ 2)
     exact hx t ht'
 
 omit [W.IsElliptic] in
-private theorem local_signed (hK : Module.finrank ℚ K = 2) (hg : g ∉ σ.fieldRange.fixingSubgroup)
+theorem local_signed (hK : Module.finrank ℚ K = 2) (hg : g ∉ σ.fieldRange.fixingSubgroup)
     (r : P) {x : UpperH K W p b} {δ : ℤ}
     (hx : galoisConj ℚ K σ W (p^(b+1)) g x = δ • x) :
     localConjAtPow W p (b+1) r.1 (locAtPow W p (b+1) r.1 x) =

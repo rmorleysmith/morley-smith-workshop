@@ -31,7 +31,6 @@ open ValuativeRel IsLocalRing
 set_option maxHeartbeats 1500000
 set_option synthInstance.maxHeartbeats 80000
 
-open private good_over_completion from TauTrack.Corners.InertTwists.TraceInertia
 variable {K : Type} [Field K] [NumberField K]
     {W : WeierstrassCurve ℚ} [W.IsElliptic] {p : ℕ} [hp : Fact p.Prime] {m : ℕ}
 

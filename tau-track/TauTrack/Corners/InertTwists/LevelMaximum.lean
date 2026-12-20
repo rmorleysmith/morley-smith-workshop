@@ -73,7 +73,7 @@ theorem pad_order (hB : B.Finite) {s : Finset P} {n : ℕ} (hn : s.card ≤ n) :
       ho.trans (he.symm.le.trans (grow_singular pts h2 hρ hrt).1)⟩
 
 /-- Maximize a bounded score on a possibly infinite set of supports. -/
-private theorem bounded_max {α : Type*} (f : α → ℕ) (S : Set α) (a : α) (ha : a ∈ S)
+theorem bounded_max {α : Type*} (f : α → ℕ) (S : Set α) (a : α) (ha : a ∈ S)
     (n : ℕ) (h : ∀ t, f t ≤ n) : ∃ t ∈ S, ∀ u ∈ S, f u ≤ f t := by
   have hf : (f '' S).Finite := (Set.finite_Iic n).subset (by
     rintro _ ⟨u, -, rfl⟩

@@ -53,7 +53,6 @@ set_option quotPrecheck false
 local notation "S" => (W⁄K).selmerGroup (placeEmb (K := K)) (p^(m+1))
 
 
-open private restrict_away from TauTrack.Corners.InertTwists.ExchangeObstruction
 
 /-- The singleton gives a fixed class of order p^d. The scaled child
 can pair with it at just one prime. Reciprocity forces the child

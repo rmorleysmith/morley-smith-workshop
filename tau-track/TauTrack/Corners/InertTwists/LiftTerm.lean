@@ -47,8 +47,6 @@ local notation "H" => UpperH K W p m
 variable {F : Finset (KolyvaginPlacePowAway K W p (m+1) B)}
     {t i j r : KolyvaginPlacePowAway K W p (m+1) B} {x y z : UpperH K W p m}
 
-open private small_lift from TauTrack.Corners.InertTwists.SmallLocal
-open private bilinear_zero from TauTrack.Corners.InertTwists.OldPrimes
 
 omit [IsGalois ℚ K] [IsTotallyComplex K] in
 theorem lift_term_zero (hb : b ≤ m) (i : P)

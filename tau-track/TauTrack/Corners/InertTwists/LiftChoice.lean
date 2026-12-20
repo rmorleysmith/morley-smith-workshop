@@ -52,7 +52,6 @@ def LiftFamily (σ : K →ₐ[ℚ] SeparableClosure ℚ) (t : P) (F : Finset P)
     (u : H) : Prop :=
   ∀ r ∉ insert t F, L r.1 u ≠ 0 → ∃ y, SilentLift σ t F r y
 
-open private bounded_max from TauTrack.Corners.InertTwists.LevelMaximum
 
 theorem lift_choice (hB : B.Finite) (he : ordExp p (κ ∅) = 1)
     (hx : FixedProbe σ t F x) (fam : LiftFamily σ t F (κ ∅)) :

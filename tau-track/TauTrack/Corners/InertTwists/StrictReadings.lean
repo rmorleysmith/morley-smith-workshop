@@ -74,7 +74,6 @@ theorem strict_readings (hB : B.Finite)
   exact ⟨i,hi,r,hr,ei,le_antisymm (bound r hrs) orr,hrx,
     strict_reverse pts h2 hρ hv fs es ms his hri er ei.le (bound r hrs) hrx⟩
 
-open private bounded_max from TauTrack.Corners.InertTwists.LevelMaximum
 
 omit [W.IsElliptic] [IsTotallyComplex K] in
 /-- No finiteness assumption on the group is needed to find its exponent. -/

@@ -57,7 +57,7 @@ theorem ring_away (hv : ∀ w : HeightOneSpectrum (𝓞 K), DescentClassesVanish
   deepHeegnerSystem_isSelmerAway hK hd h2 (show 1 ≤ m+1 from Nat.succ_pos m) hρ hv pts s
 
 omit [IsTotallyComplex K] [IsGalois ℚ K] [W.IsElliptic] in
-private theorem count_local {s : Finset P} {r ℓ : P}
+theorem count_local {s : Finset P} {r ℓ : P}
     {x y : W.selmerGroup (placeEmb (K := ℚ)) (p^m)} {d : ℕ}
     (hx : ∀ t ∈ insert ℓ s, localMap σ t x = 0)
     (hy : ∀ t ∈ insert r s, localMap σ t y = 0)

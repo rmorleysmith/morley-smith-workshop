@@ -62,7 +62,7 @@ theorem local_order_card (ℓ : KolyvaginPlacePow K W p N) (h : M ≤ N) :
     E.natCard_torsionCoeff hu, ← pow_mul]
 
 omit [W.IsElliptic] in
-private theorem small_lift (ℓ : KolyvaginPlacePow K W p N) (hMN : M ≤ N)
+theorem small_lift (ℓ : KolyvaginPlacePow K W p N) (hMN : M ≤ N)
     {c : LocalH1Pow W p N ℓ} (hc : p^M • c = 0) :
     ∃ c' : LocalH1Pow W p M ℓ, h1PowIncl ((W⁄K)⁄(ℓ.w.adicCompletion K)) hMN c' = c := by
   let F := ℓ.w.adicCompletion K

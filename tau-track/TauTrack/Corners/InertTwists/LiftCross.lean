@@ -86,7 +86,6 @@ theorem lift_cross (u : SilentLift σ t F i y) (v : SilentLift σ t F j z)
   have eq := lift_term_zero hb i ea u.part (ac.unramified hii (good _ i.2) hb) hc
   exact nz eq
 
-open private local_signed from TauTrack.Corners.InertTwists.SignedRise
 
 include hK h2 in
 /-- The cyclic line calculation needs the point condition only at i. -/

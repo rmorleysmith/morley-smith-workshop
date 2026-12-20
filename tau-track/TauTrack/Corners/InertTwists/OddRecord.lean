@@ -43,7 +43,6 @@ set_option maxRecDepth 5000
 set_option synthInstance.maxHeartbeats 80000
 
 
-open private count_local from TauTrack.Corners.InertTwists.DerivativePair
 
 theorem record_bounded {w : Finset P} (ha : ∀ t : Finset P, t.card < w.card → ordExp p (κ t) ≤ k+1) :
     BoundedAt k w (κ w) := by

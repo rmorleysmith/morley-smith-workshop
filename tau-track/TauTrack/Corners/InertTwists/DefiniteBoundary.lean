@@ -37,7 +37,6 @@ set_option maxRecDepth 4500
 
 namespace Fixed
 
-open private good_over_completion from TauTrack.Corners.InertTwists.TraceInertia
 open IsLocalRing
 
 variable {t : KolyvaginPlacePow K E p 1} {δ : ZMod (p^1)}

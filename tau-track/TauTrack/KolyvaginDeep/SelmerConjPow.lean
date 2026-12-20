@@ -234,7 +234,7 @@ end LocalVanishingPow
 section SelmerConjugation
 
 /-- Any continuous `1`-cocycle on a subsingleton group is trivial in `H¹`. -/
-private theorem eq_zero_of_subsingleton_group {G M : Type*} [Group G] [TopologicalSpace G]
+theorem eq_zero_of_subsingleton_group {G M : Type*} [Group G] [TopologicalSpace G]
     [Subsingleton G] [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
     [DistribMulAction G M] [ContinuousSMul G M] (y : H1 G M) : y = 0 := by
   induction y using QuotientAddGroup.induction_on with

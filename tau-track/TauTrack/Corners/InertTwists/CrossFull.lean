@@ -45,7 +45,7 @@ theorem AwayAt.unramified {s : Finset P} {t : P} {x : UpperH K W p b}
   exact ht ((show a = t from Subtype.ext (KolyvaginPlacePow.w_injective e)) ▸ ha)
 
 omit [W.IsElliptic] in
-private theorem fixed_deeper (hK : Module.finrank ℚ K = 2) (hg : g ∉ σ.fieldRange.fixingSubgroup)
+theorem fixed_deeper (hK : Module.finrank ℚ K = 2) (hg : g ∉ σ.fieldRange.fixingSubgroup)
     (ℓ : KolyvaginPlacePow K W p (m+1)) {x : UpperH K W p b}
     (hx : galoisConj ℚ K σ W (p^(b+1)) g x = x) :
     localConjAtPow W p (b+1) ℓ (locAtPow W p (b+1) ℓ x) =
@@ -78,7 +78,7 @@ set_option maxHeartbeats 1600000
 set_option maxRecDepth 5000
 set_option synthInstance.maxHeartbeats 80000
 
-private theorem forward_ne {n N : ℕ} (h2 : p ≠ 2) (hn : 1 ≤ n) (h : n ≤ N)
+theorem forward_ne {n N : ℕ} (h2 : p ≠ 2) (hn : 1 ≤ n) (h : n ≤ N)
     (r : KolyvaginPlacePow K W p N)
     {x y : H1 (AbsoluteGaloisGroup K) ((W⁄K).TorsionCoeff (p^n))}
     (hu : locAtPow W p n r x ∈ unramifiedAtPow W p n r)

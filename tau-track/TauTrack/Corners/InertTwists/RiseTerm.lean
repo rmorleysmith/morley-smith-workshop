@@ -38,8 +38,6 @@ set_option synthInstance.maxHeartbeats 80000
 
 
 
-open private pairing_eq from TauTrack.Corners.InertTwists.OldPrimes
-open private term_left from TauTrack.Corners.InertTwists.ExchangeTerm
 
 /-- On a nested support a nonzero fresh term forces a full localization
 of y somewhere on w. The local order of x there reaches the bound. -/

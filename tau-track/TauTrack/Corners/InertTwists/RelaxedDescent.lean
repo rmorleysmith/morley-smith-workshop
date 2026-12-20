@@ -27,7 +27,6 @@ namespace TauTrack.Corners.InertTwists
 open TauCeti.ContCohomology TauTrack.LocalTamagawa TauTrack.KolyvaginDeep
 open scoped AdicCompletionExtension
 
-open private reflect_point zero_of_coprime from TauTrack.Corners.InertTwists.FixedSelmer
 
 theorem reflect_away {k K : Type} [Field k] [NumberField k] [Field K] [NumberField K]
     [Algebra k K] [IsGalois k K] (hK : Module.finrank k K = 2)

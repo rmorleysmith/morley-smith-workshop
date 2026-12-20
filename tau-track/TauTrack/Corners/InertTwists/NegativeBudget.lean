@@ -25,7 +25,6 @@ open TauCeti.ContCohomology TauTrack.LocalTamagawa TauTrack.KolyvaginDeep
 open scoped AdicCompletionExtension
 
 
-open private natCard_dvd_of_injective_hom from TauTrack.Corners.InertTwists.TraceStructure
 
 /-- The trace accounts for at least p^m elements in the image of
 multiplication by p. Count their contribution before bounding the kernel. -/

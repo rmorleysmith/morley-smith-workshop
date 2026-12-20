@@ -45,7 +45,6 @@ variable {s t w : Finset (KolyvaginPlacePowAway K W p (m+1) B)}
     {i j r : KolyvaginPlacePowAway K W p (m+1) B} {x y z : UpperH K W p m} {u e : ℕ}
 
 
-open private bounded_max from TauTrack.Corners.InertTwists.LevelMaximum
 
 /-- Maximize over the even proper subsets of *all* records at this
 level. Thus after replacing one prime, the same local bound still holds.

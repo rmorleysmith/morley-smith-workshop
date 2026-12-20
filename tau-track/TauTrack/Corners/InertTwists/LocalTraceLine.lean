@@ -66,7 +66,6 @@ set_option synthInstance.maxHeartbeats 80000
 
 local notation "L" => locAtPow W p (m+1)
 
-open private local_signed from TauTrack.Corners.InertTwists.SignedRise
 
 omit [IsTotallyComplex K] in
 include hK in

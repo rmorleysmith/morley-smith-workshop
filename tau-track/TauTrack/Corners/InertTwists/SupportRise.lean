@@ -44,7 +44,6 @@ set_option synthInstance.maxHeartbeats 80000
 
 local notation "L" => locAtPow W p (m+1)
 
-open private neg_multiple from TauTrack.Corners.InertTwists.ExchangeObstruction
 
 theorem bottom_residual (he : ordExp p (κ ∅) = 1) :
     κ ∅ ∈ negSlice σ W p m 1 ∧ κ ∅ ≠ 0 := by
