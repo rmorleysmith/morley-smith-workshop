@@ -12998,10 +12998,11 @@ See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the 
   (`familyData_sha`, `familyData_leadingTerm_iff`). Under the rank statement Tunnell's
   criterion decides every squarefree n (`isCongruentNumber_iff_tunnellCoeff`).
 - **Classical link.** The three clauses are those of the Birch–Swinnerton-Dyer conjecture in
-  Tate's form; Tunnell (1983) for the congruent number criterion. The two hypotheses are the
-  statements of the comparator challenges `BSD.lean` and `ShaFiniteness.lean` of
+  Tate's form; Tunnell (1983) for the congruent number criterion. The two hypotheses have the
+  definition texts of the comparator challenges `BSD.lean` and `ShaFiniteness.lean` of
   [openai/math](https://github.com/openai/math) at commit `25d68c07`, which use the
-  formal-conjectures definitions restated in `BSDBridge/Statements.lean`;
+  formal-conjectures definitions restated in `BSDBridge/Statements.lean`, elaborated there
+  against another Mathlib revision;
   `tateShafarevichEquivSha` carries finiteness to Tau Ceti's `E.sha`.
 - **Open.** The leading-term identity outside the twenty-five curves listed in
   [BSD-COMBINED.md](BSD-COMBINED.md) §3.2; the conversion of an entire Euler-product continuation to

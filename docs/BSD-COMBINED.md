@@ -31,7 +31,8 @@ the L-series of E for Re s > 3/2, such that
 | **S** (finiteness) | the Tate–Shafarevich group Ш(E/ℚ) is finite |
 | **L** (leading term) | the leading coefficient of L at s = 1 is Ω · Reg · #Ш · ∏ c_p / #E(ℚ)_tors² |
 
-`WeakBSD E` is clause R alone. Tau Ceti's statement `WeierstrassCurve.BirchSwinnertonDyer`
+`WeakBSD E` is clause R alone. The general statement divides by √|disc K|, which is 1 over ℚ.
+Tau Ceti's statement `WeierstrassCurve.BirchSwinnertonDyer`
 has the same content with its own definitions of the period, the regulator, the Tamagawa
 numbers and the group `E.sha`.
 
@@ -53,13 +54,19 @@ fields*, both dated 19 December 2026. The release's guide `lean/docs/386.md` giv
 the Lean, and adds that for each prime p the p-primary Selmer corank is proved equal to the
 Mordell–Weil rank.
 
-**The statements coincide with ours.** The definitions in the first two challenge files
-(`HasMeromorphicContinuation`, `WeakBSD`, `galoisRepresentation`, `tateShafarevich`) are those
-of formal-conjectures, which `BSDBridge/Statements.lean` restates. The L-series in both is
-Mathlib's `WeierstrassCurve.LSeries`; the Mathlib file defining it,
-`Mathlib/AlgebraicGeometry/EllipticCurve/LFunction.lean`, is byte-identical at the two Mathlib
-revisions. The other Mathlib definitions the statements elaborate against (continuous
-cohomology, the absolute Galois group, completions) were not compared between the revisions.
+**The statements are textually those of formal-conjectures.** The definitions in the first two
+challenge files (`HasMeromorphicContinuation`, `WeakBSD`, `galoisRepresentation`,
+`tateShafarevich`) have the same bodies as the restatements in `BSDBridge/Statements.lean`.
+They differ in namespace, in explicit universe annotations, and in the proofs of the two
+monoid-homomorphism fields of `galoisRepresentation`, which do not affect the definition. The
+challenge file `ShaFiniteness.lean` carries its own copy of
+`ContinuousCohomology.tateShafarevich`; `Statements.lean` uses Mathlib's, whose body is the
+same. The L-series in both is Mathlib's `WeierstrassCurve.LSeries`, and the Mathlib file
+defining it, `Mathlib/AlgebraicGeometry/EllipticCurve/LFunction.lean`, is byte-identical at
+the two Mathlib revisions. The other Mathlib definitions the statements elaborate against were
+not compared between the revisions: continuous cohomology, the absolute Galois group, the
+completions, the group law on points, `Meromorphic`, `meromorphicOrderAt`, `Module.finrank`
+and `IsElliptic`.
 
 **Two internal statements matter for what follows.** Neither is a comparator statement.
 
@@ -71,11 +78,13 @@ cohomology, the absolute Galois group, completions) were not compared between th
   described in its docstring as a weight-two cusp form on some Γ₀(N) whose q-expansion matches
   the Euler product at every prime.
 
-**Clause L is not in OpenAI's Lean.** The index `lean/formalization.yaml` lists no declaration
-for a leading coefficient over ℚ. The rank manuscript does not determine the leading
-coefficient in general, and refers to an earlier manuscript, *Exact Birch–Swinnerton-Dyer
-Formula from Low Selmer Corank* (7 October 2026 edition), for the full formula in Selmer
-coranks zero and one; that manuscript has no Lean counterpart.
+**Clause L over ℚ is not in OpenAI's Lean.** The index `lean/formalization.yaml` lists no
+declaration for a leading coefficient over ℚ. (Over global function fields the release states
+the full formula, with comparator challenge `FunctionFieldBSD.lean`.) The release's summary of
+the rank manuscript says that the rank equality leaves the leading coefficient undetermined in
+general, and points to an earlier manuscript, *Exact Birch–Swinnerton-Dyer Formula from Low
+Selmer Corank* (7 October 2026 edition), for the full formula in Selmer coranks zero and one;
+that manuscript has no Lean counterpart.
 
 ## 3. What is proved here
 
@@ -95,8 +104,10 @@ Every item is in Lean and depends only on `propext`, `Classical.choice` and `Quo
 **3.2 All three clauses for twenty-five curves.** `StrongBSD` with no hypotheses for 11a1–3,
 17a1–4, 19a1–3, 37b1, 67a1, 73a1–2, 89b1–2, 109a1, 113a1–2, 139a1, 179a1, 233a1–2 and
 353a1–2 (`strongBSD_curve11a1`, `strongBSD_conductor_11_17_19`, `strongBSD_curve37b1`, and the
-`Level*/StrongBSD*.lean` files). The prime-level rule `strongBSD_of_primeLevelCertificate`
-derives the statement for a curve of prime conductor from a finite certificate.
+`Level*/StrongBSD*.lean` files). Labels are Cremona's; Tau Ceti's `curve11a2` is Cremona's
+11a1. The prime-level rule `strongBSD_of_primeLevelCertificate` derives the statement for a
+curve of prime conductor from a finite certificate, and gives second proofs for 73a1, 109a1
+and 113a1.
 
 **3.3 Clause R at ranks zero, one and two.** `WeakBSD` with no hypotheses for 27a3, 32a2 and
 288a1 (rank 0), 37a1 (rank 1) and 389a1 (rank 2), in
@@ -104,7 +115,8 @@ derives the statement for a curve of prime conductor from a finite certificate.
 
 **3.3a Tunnell's formula for every squarefree n.** For the congruent number curve
 E_n : y² = x³ − n²x, `L_congruentCurve_one_eq_tunnellCoeff` gives
-L(E_n, 1) = c(n)² · ϖ / (κ(n) √n) with Tunnell's coefficient c(n), with no hypotheses
+L(E_n, 1) = c(n)² · ϖ / (κ(n) √n) with Tunnell's coefficient c(n), the lemniscate constant ϖ
+and κ(n) = 4 or 2 for n odd or even, with no hypotheses
 (J. Tunnell, *A classical Diophantine problem and modular forms of weight 3/2*, 1983; account
 [`TUNNELL-ALL-N.md`](TUNNELL-ALL-N.md)). The criterion itself,
 `tunnell_congruent_number_iff_of_rankClause_all`, takes clause R for E_n as a hypothesis.
@@ -115,8 +127,10 @@ theorems `odd_twist17`, `odd_twist73`, `odd_twist89` and `odd_twist113` of
 [`Corners/InertTwists/OddBSD.lean`](../tau-track/TauTrack/Corners/InertTwists/OddBSD.lean)
 give, for every such q and with no bound on q:
 
-* clause R: `WeakBSD W`, with rank 0 and L(W, 1) ≠ 0;
-* the factors of the quotient other than #Ш: #W(ℚ)_tors = 2, ∏ c_p = 4, Ш(W)[2] = 0;
+* clause R: `WeakBSD W` and rank 0, so that L(W, 1) ≠ 0;
+* the factors of the quotient other than #Ш: #W(ℚ)_tors = 2, ∏ c_p = 4 (Tau Ceti's Tamagawa
+  product) and Ш(W)[2] = 0, together with the surjectivity of the odd Galois images
+  (`FullOddImage`) that the Selmer form below uses;
 * `FamilyData.strong_iff_card`: `StrongBSD W ↔ #Ш(W) = (A/2)²`, where A is the amplitude of a
   ternary theta series on the definite quaternion lattices of level N, an explicit integer
   with A ≡ 2 (mod 4);
@@ -146,15 +160,15 @@ that it is equivalent to `StrongBSD`.
 | Clause R for the congruent number curves, the hypothesis of Tunnell's criterion in 3.3a. | The same declaration. | Tunnell's criterion decides every squarefree n (5.4). |
 | Clause S for every curve. Here: the twenty-five curves, infinitely many twists in each family, and otherwise a hypothesis. | `WeierstrassCurve.Affine.Rat.finite_tateShafarevich`, Lean. | Finite for every curve, and through `tateShafarevichEquivSha` finite for Tau Ceti's `E.sha` as well. |
 | An entire continuation for every curve. Here: one curve at a time, from a q-expansion certificate. | Inside the proof of clause R (`MainStatement`); not a comparator statement. | Available as an internal statement of OpenAI's development; the conversion to Tau Ceti's `LSeries.IsContinuationOn` is not written. |
-| Clause L for every curve. Here: twenty-five curves; in the families, equivalent to #Ш = (A/2)². | Not in Lean. On paper for Selmer corank at most one (October 2026). | Open in Lean. Section 5.3 gives what the manuscript would imply. |
-| The odd upper bound `#Ш(W) ∣ (A/2)²` in the families. | Not addressed in Lean; implied by the October manuscript. | Open in Lean. |
+| Clause L for every curve. Here: twenty-five curves; in the families, equivalent to #Ш = (A/2)². | Not in Lean over ℚ. A manuscript for Selmer corank at most one (October 2026). | Open in Lean. Section 5.3 gives what the manuscript would imply if its hypotheses hold in the families. |
+| The odd Selmer bounds in the families (the hypothesis of `FamilyData.upper`), which give #Ш(W) ∣ (A/2)². | Not addressed in Lean. | Open in Lean. |
 | The structure of Ш as a module over the class group ring ([`THETA-MODULE.md`](THETA-MODULE.md), a conjecture with computed cases). | Not addressed. | Open. |
 | A datum for every curve (the realization statement), and the leading term in rank at least two. | Not addressed. The rank manuscript leaves the leading coefficient undetermined in general. | Open. |
 
 | Gap in OpenAI's Lean | Addressed here |
 |---|---|
 | Clause S is stated for the formal-conjectures group; Tau Ceti's Birch–Swinnerton-Dyer statement uses `E.sha`. | `tateShafarevichEquivSha` identifies the two groups over every number field. |
-| No statement of clause L. | The full statement `StrongBSD` is proved for twenty-five curves, and `bsdQuotient_eq` identifies the two quotients for every curve over ℚ. |
+| No statement of clause L over ℚ. | The full statement `StrongBSD` is proved for twenty-five curves, and `bsdQuotient_eq` identifies the two quotients for every curve over ℚ with Ш finite. |
 | No explicit values. | In the families, L(W, 1) and every factor of the quotient except #Ш are evaluated, so clause L is one equation between integers. |
 | No link from R and S to the full statement. | Section 5. |
 
@@ -163,8 +177,10 @@ that it is equivalent to `StrongBSD`.
 The theorems of this section are in
 [`BSDReduction/LeadingTerm.lean`](../tau-track/TauTrack/BSDReduction/LeadingTerm.lean) and
 [`BSDReduction/CongruentNumbers.lean`](../tau-track/TauTrack/BSDReduction/CongruentNumbers.lean).
-They are implications: the hypotheses are clauses R and S for the curve in question, in exactly the
-form of the two comparator statements of section 2, and no theorem asserts them. Write
+They are implications. The hypotheses are clauses R and S for the curve in question, given by
+the same definition texts as the two comparator statements of section 2 (up to namespace, the
+curve written as `E.toAffine`, and universe annotations) and elaborated against this
+workshop's Mathlib revision. No theorem asserts them. Write
 
 * `RankStatement` for clause R for every elliptic curve over ℚ,
 * `ShaFinitenessStatement` for clause S for every elliptic curve over ℚ,
@@ -204,9 +220,11 @@ Clause R is a theorem in these families, so only S is used. For every prime q �
 N inert, the strong statement for W is the single equation #Ш(W) = (A/2)² between a finite odd
 group order and an explicit square.
 
-The October manuscript's formula applies to these twists, which have rank 0 and hence Selmer
-corank 0 once Ш is finite. Combined with the evaluation of 3.4 it would give
-#Ш(W) = (A/2)² for every such q: the order of Ш read from a ternary theta series. At level 17
+The October manuscript is described in the release as giving the full formula in Selmer
+coranks zero and one. These twists have rank 0, hence Selmer corank 0 once Ш is finite. Its
+hypotheses were not read against these families; if they hold here, combining it with the
+evaluation of 3.4 would give #Ш(W) = (A/2)² for every such q: the order of Ш read from a
+ternary theta series. At level 17
 and q > 3 the amplitude is A/2 = 4x − h, where h is the class number of ℚ(√−q) and x is the
 number of ideal classes whose optimal embeddings land in the maximal order with six units, so
 the order of Ш would be (4x − h)². This consequence rests on a manuscript with no Lean
@@ -228,8 +246,8 @@ n by counting representations by two ternary quadratic forms.
 * **One kernel.** OpenAI's development is pinned to Lean 4.34.1 and Mathlib `d13f23b7`; this
   workshop to Lean 4.37.0-rc1, Mathlib `31ce06ea` and Tau Ceti `0ebf08ec`. The two cannot be
   imported into one build. The combination above is at the level of statements: the hypotheses
-  of section 5 are the conclusions of section 2. A single development needs one side ported to
-  the other's revision.
+  of section 5 have the definition texts of the conclusions of section 2. A single development
+  needs one side ported to the other's revision.
 * **Clause L in general**, and in particular in rank at least two.
 * **The exact order of Ш in Lean**, even in rank zero, outside the twenty-five curves.
 * **The structure of Ш**, beyond its order.
@@ -239,14 +257,17 @@ n by counting representations by two ternary quadratic forms.
 
 **This workshop.** The Lean in `tau-track/` is built locally; the repository's continuous
 integration builds `Workshop/` only, and none of the theorems of section 3 is registered with a
-comparator challenge. On 20 December 2026 an axiom audit (`#print axioms`) was run on 67
-declarations against compiled outputs of the same sources: the theorems for the 23 curves of
-3.2 other than 353a1 and 353a2, the bridges of 3.1, the five curves and the Tunnell theorems
-of 3.3, the family theorems and the four Gross formulas of 3.4, the equivalences of 3.5 and
-the 16 theorems of the two `BSDReduction` files. Each depends on `propext`,
-`Classical.choice` and `Quot.sound` only. The theorems for 353a1 and 353a2 and the prime-level
-rule were not in that audit. The two `BSDReduction` files were checked by elaborating them
-against those compiled outputs.
+comparator challenge. On 20 December 2026 an axiom audit (`#print axioms`) was run on 70
+declarations. Sixty-seven were audited against compiled outputs of the same sources: the
+theorems for the 23 curves of 3.2 other than 353a1 and 353a2 (those of `BSDBridge/`,
+`Linkups/`, `IsogenyBSD/`, `HeegnerDenom/` and the `Level*/StrongBSD*.lean` files), the
+bridges of 3.1, the five curves and the Tunnell theorems of 3.3, the family theorems and the
+four Gross formulas of 3.4, the equivalences of 3.5 and the 16 theorems of the two
+`BSDReduction` files. The theorems for 353a1 and 353a2 and the prime-level rule were audited
+against compiled outputs of an earlier commit, whose Lean sources differ from the current ones
+in the `private` modifier of twenty declarations in two files. Each of the 70 depends on
+`propext`, `Classical.choice` and `Quot.sound` only. The two `BSDReduction` files were checked
+by elaborating them against the compiled outputs, not by a full build.
 
 **OpenAI's release.** The statements of section 2 were read at the commit named there. The
 repository's comparator configurations permit the same three axioms and set
@@ -254,7 +275,7 @@ repository's comparator configurations permit the same three axioms and set
 Lean reports a comparison of theorem headers between challenges and solutions, without a local
 run of Lean or the comparator. The proofs were not built or replayed for this document. A web
 search on 20 December 2026 found no independent replay; the Lean Zulip was not searched. The
-manuscripts were not checked.
+manuscripts were not checked beyond the release's own summaries of them.
 
 The statements of section 5 hold whatever the outcome of that verification; what depends on it
 is whether their hypotheses R and S are theorems.
