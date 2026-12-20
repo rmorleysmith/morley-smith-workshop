@@ -565,5 +565,5 @@ Credits:
 - Deligne (1974), Saito–Kurokawa, Weissauer (2009), Mordell (1917) and Katz for G11;
 - TauCeti for the degree form and the Hasse bound in Lean.
 
-No novelty is claimed. The links named G1–G11 are the routes by which our constructions reach these
+The links named G1–G11 are the routes by which our constructions reach these
 results.

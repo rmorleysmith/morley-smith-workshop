@@ -136,7 +136,7 @@ X × X stay as statements in the progress file.
   `docs/NUMERICS.md`. Scripts are standard-library Python unless a dependency is recorded there.
   Record failures; never hide them. If a "known input" above fails to reproduce, stop and report it.
 - **Grading.** Every claim in the progress file is tagged: proved in Lean, asserted by script, from a
-  checked source, or from memory. No claim of novelty anywhere; stage 0's findings are reported as found.
+  checked source, or from memory. Stage 0's findings are reported as found.
 - **Hard lemmas.** If a lemma resists two iterations, write `docs/hard-lemmas/<name>.md`: the full
   statement, the definitions it needs and what was tried, self-contained (no references to other
   files). List it in `S42-PROGRESS.md` as "parked for /math-proof:solo" and move to the next stage. If

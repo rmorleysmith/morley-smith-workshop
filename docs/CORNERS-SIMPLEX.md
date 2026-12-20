@@ -370,5 +370,3 @@ certificate pipeline (`kerCert`, `heckeThetaRel89`) applied to `psi89_1` would d
   the large-`|D|` counterpart of the equilibrium statements here.
 - M. Eichler (1955), for Brandt matrices, unit counts and the mass formula.
 - H. S. M. Coxeter, *Regular Polytopes* (1948), for the 24-cell.
-
-No novelty is claimed.

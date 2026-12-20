@@ -7,7 +7,7 @@ commit `1830547`). Notes: `docs/S43-NOTES.md` (the objects, how they relate, the
 **Grading tags.** `[Lean]` proved in Lean, no `sorry`. `[script]` asserted by a script that has been
 run. `[source, P]` the paper's own text or abstract was read; `[source, S]` a later source states it.
 `[memory]` from memory, not yet checked. `[hand]` computed by hand in the notes, to be asserted. No
-statement here claims novelty or progress on the Hodge conjecture.
+statement here claims progress on the Hodge conjecture.
 
 ## Key fact: the split (theta sees the blocks, Hodge lives off the diagonal)
 Owner's flagged key fact, 25 Nov 2026 (late), alongside "Four curves give everything". On a direct sum

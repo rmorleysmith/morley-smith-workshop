@@ -245,11 +245,11 @@ From `scripts/numerics/rank_ladder` with PARI, cypari2, NumPy and
 SciPy installed, run the following commands with assertions enabled.
 
 ```sh
-python3 class_theta.py 1100 > /tmp/workshop-theta.txt
+python3 class_theta.py 1100 > theta-rows.txt
 python3 capitulation.py --analytic
-python3 capitulation.py --additional < /tmp/workshop-theta.txt
+python3 capitulation.py --additional < theta-rows.txt
 python3 class_orders.py
-python3 class_orders.py --additional < /tmp/workshop-theta.txt
+python3 class_orders.py --additional < theta-rows.txt
 python3 cubic_167.py
 python3 ramified_orders.py
 python3 octic_643.py

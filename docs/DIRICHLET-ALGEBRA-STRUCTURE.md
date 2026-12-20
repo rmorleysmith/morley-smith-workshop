@@ -114,7 +114,7 @@ Applied to `scripts/numerics/cauchy_dirichlet_linear_algebra.py`, Bonus C of Par
 
 The sieve and the Sturm bound are theorems. Two inputs are still needed: that the Brandt eigenvector gives an eigenform (Eichler), and that the curve gives an eigenform (modularity). Both are `[source]`. With them, agreement up to the bound proves the forms are equal.
 
-Credits: Bell series (E. T. Bell, 1915); the Dirichlet ring (Cashwell–Everett, 1959); Hecke's Euler products (1937); the formal Euler product API (Thomas Browning, Mathlib); the Sturm bound (Sturm, 1987; Lean port by Chris Birkbeck). No novelty is claimed.
+Credits: Bell series (E. T. Bell, 1915); the Dirichlet ring (Cashwell–Everett, 1959); Hecke's Euler products (1937); the formal Euler product API (Thomas Browning, Mathlib); the Sturm bound (Sturm, 1987; Lean port by Chris Birkbeck).
 
 ## 5. Connections to the rest of the work (speculative, 28 Nov 2026)
 
@@ -177,5 +177,4 @@ Items 1, 2, 3, 5, 6 and 7 of §5 now have Lean files in `tau-track/TauTrack/Cauc
 
    In ghost coordinates the Adams operation `ψ^j` (`w_m ↦ w_{mj}`) commutes with `V₂` for odd `j`. For `j = 2i` it gives `[βⁱ] + [βⁱ]`. So the ladder is `Ind_K(ψʲ)`, and it equals `ψ^j(Ind_K ψ)` exactly for odd `j`. The even case is the Witt identity `F₂V₂ = 2`.
 
-Credits: Witt (1937), Cartier, Hazewinkel's survey (2009) for the power-series model; Hecke (1937) for the operator identities; Redheffer (1977); Ramanujan (1916) for 691; Hecke characters and the induction formula are classical. No novelty is claimed.
-
+Credits: Witt (1937), Cartier, Hazewinkel's survey (2009) for the power-series model; Hecke (1937) for the operator identities; Redheffer (1977); Ramanujan (1916) for 691; Hecke characters and the induction formula are classical.

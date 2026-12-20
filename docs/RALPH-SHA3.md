@@ -57,8 +57,7 @@ model; transfer to `E27Q` at the end with `S56/ShaTransfer.lean`.
   `torsionBy_sha_eq_bot_of_variableChange`; and the BSD input of `birchSwinnertonDyer_27a3_of_sha` restated with
   `Ш[2] = Ш[3] = 0` proved (what remains is `Ш[p^∞] = 0` for `p ≥ 5` and finiteness).
 - **I. Records.** Entry in `docs/S56-PROGRESS.md` (tenth), outline in `docs/PROOF-OUTLINES.md`, `docs/CS-SHA3-27.md`
-  marked closed (or what is open), `docs/STATUS-2026-11-28.md` row updated, the memory file
-  `/home/rms/.claude/projects/-home-rms-Math/memory/s56-lattice-point-path.md` and its line in `MEMORY.md`.
+  marked closed (or what is open), `docs/STATUS-2026-11-28.md` row updated, and the session memory note for S56.
 
 Lean goes in `tau-track/TauTrack/S56/` (files `Sha27Three*.lean`). Each stage may be split into sub-stages in the
 progress file; one sub-stage per iteration.
@@ -79,7 +78,7 @@ progress file; one sub-stage per iteration.
   `Quot.sound`. Scripts: short checks only (under two minutes), labelled calibration, or to find a certificate Lean
   then verifies.
 - **Statements.** A named input must not contain its conclusion, must be true as Lean states it, and gets a witness
-  lemma. No novelty claims; credit TauCeti, Mathlib, Cassels, Silverman (X.4), Vélu.
+  lemma. Credit TauCeti, Mathlib, Cassels, Silverman (X.4), Vélu.
 - **Register.** Formal, plain, slightly curious; objects and maps defined first, then the result with its Lean
   names, one worked example with numbers, the picture in words. The owner's words verbatim only in
   `docs/private/OWNER-WORDS.md`; public and progress text paraphrases ("the author asked…"). Check

@@ -2763,7 +2763,7 @@ Geometric reading: `z ↦ ∫_{i∞}^z f` maps `X₀(11)` to `ℂ/Λ_f`, `∞ �
 (ElevenFive: 5 divides every one of these; `p = 2` gives exactly 5).
 **Not proved** `[S35(f)]`: `∫₀^{i∞} f ∉ Λ_f` (order exactly 5; needs Abel–Jacobi for the genus-1
 curve, or generators of `Γ₀(11)` with certified period numerics); `Λ_f` a lattice with
-`ℂ/Λ_f ≅ X₀(11) ≅ E` (Manin constant 1), turning this into `L(E, 1)/Ω_E = 1/5`. 
+`ℂ/Λ_f ≅ X₀(11) ≅ E` (Manin constant 1), turning this into `L(E, 1)/Ω_E = 1/5`.
 **Added the same day:** `eta_I_mul_re` (`η(iy)` real: conjugation commutes with the convergent
 product, Mathlib's `Multipliable.map_tprod`), `resToImagAxis_eta11Form_pos` (`f(iy) > 0`),
 **`L_one_eq_two_pi_integral`: `L(f, 1) = 2π∫₀^∞ f(iy) dy`, `L_one_pos`: this is `> 0`**, and
@@ -2877,7 +2877,7 @@ needed; the cyclic case is where `exp` makes the Abel–Jacobi integral single-v
 This replaces the planned `½ℤ` statement: with the lattice known, the intersections with the
 real and imaginary axes are cyclic and the values are integers. Numerically `n = 5` (even, `L ≠ 0`)
 and `n = 1` (odd). The Gauss-sum sign (`g = √m` or `i√m`) is not needed, only `|g| = √m`.
-Classical (Birch; Manin 1972; Mazur–Tate–Teitelbaum 1986, from memory); no novelty claimed.
+Classical (Birch; Manin 1972; Mazur–Tate–Teitelbaum 1986, from memory).
 **Not proved** `[S35(j)]`: the sign of `L(f ⊗ χ, 1)` (needs the Gauss sign); `n = 5`, `n = 1`
 in general; vanishing when `χ(−11) = −1` (root number, functional equation of the twist).
 

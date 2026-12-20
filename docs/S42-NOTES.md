@@ -132,7 +132,7 @@ Read as three parts:
    that are not Dirichlet (`D = −23`, `ψ`) and for `GL₂`.
 
 What could be ours is the combination, and the computations on our examples. The first stage of the
-brief is a prior-art check on exactly this, and nothing public claims novelty before it reports.
+brief is a prior-art check on exactly this.
 
 **Symmetry is not stability.** A functional equation alone does not put zeros on the line. For
 `D = −20`, `Z_{x²+5y²} = ζ(s)L(s, χ₋₂₀) + L(s, χ₋₄)L(s, χ₅)`: two terms, each satisfying GRH (now a

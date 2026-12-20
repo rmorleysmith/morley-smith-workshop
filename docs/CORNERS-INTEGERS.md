@@ -4,7 +4,7 @@ The modular triangle has angles `π/2`, `π/3`, `0` at `i`, `ρ` and the cusp, a
 package proves, in Lean, that several integers of the theory are an area plus corner defects
 (Gauss–Bonnet), and that the Platonic rotation groups are the modular triangle group reduced at
 levels `3`, `4`, `5`. It continues `docs/VOLUMES-PACKAGE.md` §12 and `docs/CORNERS-MAP.md`
-(sections B, F, L2, L3). All results are classical; no novelty is claimed.
+(sections B, F, L2, L3). All results are classical.
 
 Lean files: `tau-track/TauTrack/Corners/Integers/` (five modules). Script:
 `scripts/numerics/corners/integers/corner_integers.py` (exact assertions only).

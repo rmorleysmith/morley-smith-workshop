@@ -121,4 +121,4 @@ The script pairs the `B(p)` eigenvectors with Gross's ternary lattices `T_i = {2
 * The script sat in a scratch directory outside the repository. It is now `scripts/numerics/cauchy_dirichlet_linear_algebra.py`.
 * The draft said the bracket "reduces `F₃ = η(3z)⁸` to a short derivation", replacing `RungThree.lean`. It does not: §2B says what it adds.
 * The draft called the Brandt tables "certified". They are script data checked in Lean; §2C says what is proved.
-* Credits added: Brandt, Eichler, Gross, Rankin, Cohen, Borwein–Borwein–Garvan, Cashwell–Everett. No novelty is claimed.
+* Credits added: Brandt, Eichler, Gross, Rankin, Cohen, Borwein–Borwein–Garvan, Cashwell–Everett.

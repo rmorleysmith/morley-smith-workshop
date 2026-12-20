@@ -169,5 +169,3 @@ References:
 - H. Jacquet and R. Langlands, *Automorphic forms on GL(2)* (1970).
 - C. L. Siegel (1935) and A. Weil (1965), the Siegel–Weil formula.
 - J. Voight, *Quaternion Algebras* (2021).
-
-No novelty is claimed.

@@ -5,7 +5,7 @@ Started 25 Nov 2026. Notes: `docs/S42-NOTES.md`. Evidence: `docs/S42-EVIDENCE.md
 
 **Grading tags.** `[Lean]` proved in Lean, no `sorry`. `[script]` asserted by a script that has been
 run. `[source]` read in a source named in "Sources" (PRIMARY = the paper or its abstract; SECONDARY = a
-survey or later paper). `[memory]` from memory, not yet checked. No statement here claims novelty.
+survey or later paper). `[memory]` from memory, not yet checked.
 
 ## Stages
 | Stage | Status | Files | Commit |
@@ -905,7 +905,7 @@ which would give the whole line once `ψ²/|·|²` is presented as such a charac
 problems".
 
 The method (positivity of a theta function on the imaginary axis, used through the Mellin
-transform) is classical `[memory]`; no novelty is claimed. Outline: `docs/PROOF-OUTLINES.md`,
+transform) is classical `[memory]`. Outline: `docs/PROOF-OUTLINES.md`,
 "S42 stage 3(c)".
 
 ### Worked example: `t = 1` and `s = 3`
@@ -1045,7 +1045,7 @@ Fermat quartic, Hodge type `(2, 0) + (0, 2)`, `L(T, s) = L(η(4z)⁶, s)` (S41 s
   predicts with `c^± ∈ ℚ̄^×(ϖ/π)^{k−1}`.
 
 The values in result 3 are classical in kind (Hurwitz 1899, Damerell 1970 for algebraicity
-`[memory]`); no novelty is claimed. Several are in Rogers–Wan–Zucker `[source]`.
+`[memory]`). Several are in Rogers–Wan–Zucker `[source]`.
 
 ### Worked example: `L(η(4z)⁶, 2)` from four coefficients, and the constant at `z = i`
 
@@ -1165,7 +1165,7 @@ class-number factor `ψ_K(f)` (D). Two cautions, both found here: the **total** 
 all; the arithmetic sits in the split by class and conductor. And for a lattice of rank 2 the tower
 stops at degree 2 (C); to climb higher the lattice has to grow (`𝒪_K^m`, or rank-16 lattices in
 5(c)). Sublattice counting and the formula for `h(O_f)` are classical; the layer identity in this form
-was not looked up in print (`[memory]` that it is standard). No novelty is claimed.
+was not looked up in print (`[memory]` that it is standard).
 
 ### Worked example: index 2 and index 5
 
@@ -1232,7 +1232,7 @@ coefficient for even unimodular `L`. `ℤ[i]` is unimodular but odd, so the link
 
 Together, 3 and 5 are the known input of S42 ("degree-two theta of `ℤ[i]` = Gaussian divisor counts"),
 now proved; until this stage it was asserted by script only (`s42_evidence.py`, part A, and stage 5(a))
-and listed as an open problem. The argument is elementary, and no novelty is claimed: it is the
+and listed as an open problem. The argument is elementary: it is the
 classical correspondence between pairs of vectors and their Hermitian product (§0.3 lists what was
 and was not found in print). Outline: `docs/PROOF-OUTLINES.md`, "S42 stage 5(b)".
 
@@ -1435,7 +1435,7 @@ C. **The algebraic part.** For the 19 characters of level 2, `j(a) = p·u` with 
    **`#X(𝔽_p) = 1 + p² + p(5 + 3χ₋₄(p) + 6χ₈(p) + 6χ₋₈(p)) + a_p(η(4z)⁶)`.**
 
 The formulas are classical (Weil; the identification of the Jacobi sum with a primary prime goes back
-to Gauss and Jacobi, and TauCeti formalises it); no novelty is claimed.
+to Gauss and Jacobi, and TauCeti formalises it).
 
 ### Worked example: `p = 13`
 `g = 2`, `χ(2) = i`. `J(χ, χ) = 3 − 2i`, `χ(−1) = i⁶ = −1`, so `π = 3 − 2i`: norm 13, primary
@@ -1656,8 +1656,7 @@ B. **The Galois character from characters.** The 183 characters have levels 2, 3
    `46 = (142 + 42)/4` classes over `ℚ`, `92 = 1 + 91` over `ℚ(i)`, `142` over `ℚ(ζ₈)`.
 
 That the planes span all Hodge classes and the integral Hodge conjecture for Fermat varieties are in
-Aljovin–Movasati–Villaflor (§0.3, `[source]`); the derivations here are by standard tools, no
-novelty claimed. (§0.3 found no published statement of `(142, 0, 42, 0)` or the 46/92/142 table.)
+Aljovin–Movasati–Villaflor (§0.3, `[source]`); the derivations here are by standard tools. (§0.3 found no published statement of `(142, 0, 42, 0)` or the 46/92/142 table.)
 
 ### Worked example: one group and one character
 The four planes `{x₀ = ζ₈x₁, x₂ = ζ₈x₃, x₄ = zx₅}`, `z ∈ {ζ₈, ζ₈³, ζ₈⁵, ζ₈⁷}`, pairwise share the line
@@ -1719,8 +1718,7 @@ D. **The L-function.**
    those fields (stage 8(b)): the Tate conjecture for `Y`, which holds here because the planes span
    (`[source]`, Aljovin–Movasati–Villaflor, §0.3).
 
-The factorisation is the shape the Weil–Shioda theory of Fermat varieties predicts; no novelty is
-claimed. §0.3 found no published statement of these exponents.
+The factorisation is the shape the Weil–Shioda theory of Fermat varieties predicts. §0.3 found no published statement of these exponents.
 
 ### Worked example: `p = 5` and `p = 3`
 `p = 5 = 1² + 2²`. The primary prime (`a` odd, `b` even, `a + b ≡ 1 mod 4`) is `π = −1 + 2i`;

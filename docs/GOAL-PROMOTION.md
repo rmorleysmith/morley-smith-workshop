@@ -36,7 +36,7 @@ Promise for a Ralph loop: `PROMOTION READY`.
   forward. It is for him as much as for a second reader.
 - The documentation is valuable: the progress logs, the roadmap, the notes that explain the approaches taken. Keep
   them. State the results and how we came to them. Pass no judgement on them (no "trivial", "merely",
-  "disappointing", "impressive", no ranking of importance; no novelty claims either).
+  "disappointing", "impressive", no ranking of importance).
 - His verbatim comments stay private. Where they appear in text headed for the public, rephrase them so that they
   describe the concept he was reaching for. An exact quote may be kept, in quotation marks, only where it reads
   well.
@@ -108,8 +108,8 @@ results are labelled calibration.
   method, what is in Lean / by script / by hand;
 - `RESULTS.md`: every headline theorem, in words and in Lean, with its file, grouped by theme, graded
   Lean / script / hand, no adjectives.
-Register: formal, plain, slightly curious; results and how they were reached; no disclaimers, no judgement, no
-novelty claims; conjectures called conjectures; toy models called toy models; full credit. Session chatter
+Register: formal, plain, slightly curious; results and how they were reached; no disclaimers, no judgement, nothing
+about novelty in either direction; conjectures called conjectures; toy models called toy models; full credit. Session chatter
 ("main session", "fork", "the loop said") is rewritten as method ("three proofs were written in parallel and
 checked") or removed; one section of the README says how AI was used.
 

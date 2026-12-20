@@ -191,7 +191,7 @@ Lean, places the minimal class and the four curves on that picture, and writes t
    Ikeda lift of `Δ` (so S45's node and S44's Schottky form are one lift apart); the minimal class, Matsusaka–Ran
    and the ladder effective ⊂ algebraic ⊂ Hodge; the obstruction at 4 found at the boundary; the four curves as the
    base case; Weil classes at the boundary; what is proved, by whom, at which grade, and what is open. Every claim
-   graded; theorem and date first; no novelty claims. Dictionary (`docs/DICTIONARY.md` §8): Satake compactification,
+   graded; theorem and date first. Dictionary (`docs/DICTIONARY.md` §8): Satake compactification,
    cusp form, Klingen Eisenstein series, Ikeda lift, minimal class, Matsusaka–Ran criterion, integral Hodge
    conjecture, regular and cographic matroid, limiting mixed Hodge structure, Hodge locus, inverse limit and cone.
    Outlines in `docs/PROOF-OUTLINES.md`. ROADMAP row S46 done.
@@ -218,8 +218,7 @@ in one line how it relates to the four curves (`[E×0] + [0×E]` the minimal cla
   claim lives in an asserting script (standard library) that has been run and exits 0; add each script to
   `docs/NUMERICS.md`. Floating-point claims state their precision and margin. Record failures; never hide them.
 - **Grading.** Every claim tagged `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]` or `[hand]`. The
-  `[memory]` attributions in this file are checked in stage 0 and regraded. No claim of novelty and no claim of
-  progress on the Hodge conjecture or the Schottky problem; where a stage reaches an open case, say that it is open
+  `[memory]` attributions in this file are checked in stage 0 and regraded. No claim of progress on the Hodge conjecture or the Schottky problem; where a stage reaches an open case, say that it is open
   and stop there. Never present an unrefereed claim as proved: the OpenAI CM-abelian claim, and
   Engel–de Gaay Fortman–Schreieder (arXiv:2507.15704) until it is published; cite each as "claimed".
 - **The motif and the four curves.** Each stage says in one line where it sits ("up to 3 / at 4", the boundary row)

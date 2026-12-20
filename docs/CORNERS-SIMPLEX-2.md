@@ -380,5 +380,3 @@ Each depends on exactly `[propext, Classical.choice, Quot.sound]`. Peak RSS of t
   and Cor. 11.6.
 - G. Shimura (1977), for the Galois equivariance of central values.
 - J.-L. Waldspurger (1981).
-
-No novelty is claimed.

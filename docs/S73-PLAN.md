@@ -5126,7 +5126,7 @@ Leray's weak formulation with trigonometric test functions.
   `energy_antitone`, `hasDerivAt_energy`, and the cut-off field `G_A`. Compactness and dominated
   convergence are Mathlib's.
 
-**Links to classical results.** Our links reached these; no novelty is claimed.
+**Links to classical results.** Our links reached these.
 - Lee (1952) and Hopf (1952): Liouville's theorem for truncated Euler. Reached by Lee's
   observation (no diagonal blocks), Jacobi's formula and the change of variables.
 - Kraichnan (1973): absolute equilibria with energy and helicity.

@@ -117,7 +117,7 @@ the corpus took, the route usually taken and the Lean names that prove it.
   symbols, ball arithmetic. Floating-point values are never asserted ([`NUMERICS.md`](NUMERICS.md),
   `scripts/numerics/`).
 - **Records.**
-  - [`STRUCTURES.md`](STRUCTURES.md): each pivotal, novel or helpful observation, entered when it appears, with
+  - [`STRUCTURES.md`](STRUCTURES.md): each pivotal or helpful observation, entered when it appears, with
     its status, its classical link and where else the same shape might appear.
   - [`PROOF-OUTLINES.md`](PROOF-OUTLINES.md): the proofs at a glance.
   - [`DICTIONARY.md`](DICTIONARY.md): the vocabulary and the key facts.

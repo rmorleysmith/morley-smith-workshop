@@ -237,4 +237,4 @@ dependencies at 4.58 GB.
 
 The modules contain 407 declarations. Classical links (recalled): B. Gross (1987); D. Zagier
 (1985); J.-F. Mestre (1986); M. Eichler (1955); J. Cremona,
-*Algorithms for modular elliptic curves*, §2.13. No novelty is claimed.
+*Algorithms for modular elliptic curves*, §2.13.

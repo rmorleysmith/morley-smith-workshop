@@ -6,8 +6,7 @@ a time").
 
 **Grading tags.** `[Lean]` proved in Lean, no `sorry`; `[script]` asserted by a script that has been run;
 `[source, P]` the paper's own text was read, `[source, S]` a later source states it; `[memory]` not yet checked;
-`[hand]` computed by hand here, to be asserted; `[speculation]` a lead, claims nothing. No statement here claims
-novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited as "claimed".
+`[hand]` computed by hand here, to be asserted; `[speculation]` a lead, claims nothing. No statement here claims progress on the Hodge conjecture or BSD. Unrefereed claims are cited as "claimed".
 
 **Key facts carried forward.**
 - **Hom against Ext.** A Hodge class is a map `ℤ(−p) → H^{2p}`; a rational point is an extension of `ℤ` by `H₁(E)`.

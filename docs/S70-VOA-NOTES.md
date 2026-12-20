@@ -83,7 +83,7 @@ The `ℤ[√−3]` lattice is the lattice `a² + 3b² = n` that appears in S69's
 
 **Classical vs new.** That these frame shapes occur, and Mason's correspondence itself, are classical.
 The match between the fixed lattice and the CM order is observed here numerically for these two cases
-and not checked against the literature; it is a link worth naming, with no novelty claimed.
+and not checked against the literature; it is a link worth naming.
 
 **Not yet checked:**
 - the lifting phases;
@@ -130,8 +130,7 @@ lattice `II₂₅,₁`.
 
 **Classical vs new.** Frame shapes of `Co₀` and their eta products are classical (Kondo; the
 multiplicative eta products of Dummit–Kisilevsky–McKay; `[memory]`, not yet checked for `2³6³`
-specifically). What the corpus adds is the explicit witness and its reading as a twist of 3A. No
-novelty is claimed.
+specifically). What the corpus adds is the explicit witness and its reading as a twist of 3A.
 
 **Still open.**
 - Elements of `Co₀` outside `2¹²:M₂₄`, among them those of order 9, for `3²9²`.

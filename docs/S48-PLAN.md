@@ -3,7 +3,7 @@
 A proposal for the owner, after S47. The owner's direction (26 Nov 2026, evening): progress the Hodge conjecture and
 the Birch–Swinnerton-Dyer conjecture in tandem; the key theme is to create and show algebraic cycles explicitly; turn
 speculation and numerical tests into theorems one at a time; where a construction is stuck, state the objects and
-how they interact. Nothing here is agreed staging. Nothing here claims novelty or progress on either conjecture.
+how they interact. Nothing here is agreed staging. Nothing here claims progress on either conjecture.
 
 **Grades** as in `docs/S47-PROGRESS.md`: `[Lean]`, `[script]`, `[source, P]` (the paper's own text read),
 `[source, S]`, `[memory]` (not yet checked), `[hand]` (computed here, to be asserted), `[speculation]`. For Markman's

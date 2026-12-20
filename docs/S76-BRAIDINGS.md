@@ -998,7 +998,7 @@ of the lattice, `(n, r) ↦ (n + rl + l², r + 2l)` on coefficients, and its orb
 of `4n − r²` (the corpus's index-one theory). The pairing `jacobiPair` is §1q's condensation with
 `L` in place of `⟨2N⟩`: a vector-valued form for `ρ_{L(−1)}` paired with the theta vector of `L`.
 
-Classical links our route reached (no novelty claimed): the `S`-law of the lattice theta function
+Classical links our route reached: the `S`-law of the lattice theta function
 with an elliptic variable (Eichler and Zagier 1985, §5 for rank one; Borcherds 1998, Theorem 4.1
 `[memory]`; Gritsenko 2018, Jacobi forms of lattice index `[memory]`); `θ_{E₈}(τ, z)` as the
 weight-4 Jacobi form of index `E₈` (the standard example in Gritsenko's and Sakai's work on
@@ -1061,7 +1061,7 @@ counts agree for two different roots, and that `240·c(n, r)` is that Siegel coe
 calibration, not proof. The fibre is then: `E₈` → `θ_{E₈}(τ, z)` → `E_{4,1}` → `Θ⁽²⁾_{E₈}` →
 `H(3, N)` → `L(−2, χ_D)`, the weight-4 analogue of the Hub's `H(n₀f²) = L(0, χ)·((μχ) ⋆ σ₁)(f)`.
 
-Classical links our route reached (no novelty claimed): `dim J_{4,1} = 1` and `E_{4,1}` as the
+Classical links our route reached: `dim J_{4,1} = 1` and `E_{4,1}` as the
 `E₈` root line (Eichler and Zagier 1985, Theorem 3.5, §2 and §7 `[memory]`); `J_{k,1} = 0` for odd
 `k` (ibid., §2 `[memory]`); `dim J_{k,1} = dim M_k + dim S_{k+2}` (ibid., Theorem 3.5; the
 decomposition `J_{k,1} = M_{k−4}E_{4,1} ⊕ M_{k−6}E_{6,1}` is Theorem 3.5 there `[memory]`);
@@ -1127,7 +1127,7 @@ The script `scripts/numerics/e6_heat_operator_cohen.py` recounts `e₄` on `E₈
 `E₈` → `E_{4,1}` → (Serre derivative of the weight-`7/2` components) → `E_{6,1}` → `H(5, N)` →
 `L(−4, χ_D)`. The two generators of `J_{ev,1}` over `M_*` now both come from `E₈`.
 
-Classical links our route reached (no novelty claimed): the heat operator
+Classical links our route reached: the heat operator
 `L_m = 8πim∂_τ − ∂²_z`, its anomaly and its `E₂`-modification `J_{k,m} → J_{k+2,m}` (Eichler and
 Zagier 1985, §3 `[memory]`; index 1 here); `J_{6,1} = ℂE_{6,1}` and
 `dim J_{k,1} = dim M_k + dim S_{k+2}` for all even `k` (ibid., Theorem 3.5 `[memory]`);
@@ -1201,7 +1201,7 @@ Weil-representation components of §1p and §1q. The fibre of §1t,
 `E₈ → E_{4,1} → ϑ_{7/2} → E_{6,1}`, now has a Lean step for its middle arrow in every index, for
 cusp forms.
 
-Classical links our route reached (no novelty claimed): the heat operator `L_m`, its anomaly and
+Classical links our route reached: the heat operator `L_m`, its anomaly and
 `L_m + βE₂ : J_{k,m} → J_{k+2,m}` in every index (Eichler and Zagier 1985, §3 `[memory]`); the
 theta decomposition, with components vector-valued modular forms of weight `k − ½` for the dual
 Weil representation (ibid., §5 `[memory]`); the Serre derivative and its equivariance (Serre 1973
@@ -1256,7 +1256,7 @@ divisor sums `σ(i)` of `E₂`. In the plus-space variable the identity reads
 (not in Lean). The two cusp generators of `J_{ev,1}` over `M_*` are joined by one differential
 operator, as the two Eisenstein generators were in §1t.
 
-Classical links (no novelty claimed): `J^cusp_{10,1} = ℂφ_{10,1}`, `J^cusp_{12,1} = ℂφ_{12,1}`,
+Classical links: `J^cusp_{10,1} = ℂφ_{10,1}`, `J^cusp_{12,1} = ℂφ_{12,1}`,
 and the cusp generators of `J_{ev,1}` (Eichler and Zagier 1985, §3 and §9 `[memory]`); the heat
 operator (ibid., §3); the Maass lift (Maass 1979; ibid., §6 `[memory]`); `χ₁₀`, `χ₁₂` (Igusa
 1962 `[memory]`).
@@ -1338,7 +1338,7 @@ characters, and its monodromy is the Weil representation of `⟨2⟩`.
 `[memory]`); `h_1 = η¹⁸θ_{1,0}`, `h_0 = −η¹⁸θ_{1,1}`; and the equation for `θ_{1,0}`, `θ_{1,1}`
 to `q²²`. The identification `h = ±η¹⁸θ` and the equation for `θ` are in Lean in §1x.
 
-Classical links (no novelty claimed): the cusp generators of `J_{ev,1}` and `φ_{10,1} = η¹⁸ϑ₁²`
+Classical links: the cusp generators of `J_{ev,1}` and `φ_{10,1} = η¹⁸ϑ₁²`
 (Eichler and Zagier 1985, §3, §9, Theorem 3.6); Kohnen's plus space (Kohnen 1980 `[memory]`); the
 Maass lift and its Fourier–Jacobi form (Maass 1979; Eichler–Zagier §6 `[memory]`); the operator
 `det(∂)` on Siegel forms (classical, `[memory]`); modular linear differential equations
@@ -1402,7 +1402,7 @@ Proof route. No coefficient is compared one at a time: the regrouping is one app
 the line theta (absolute convergence by `summable_mul_of_summable_norm`). Holomorphy of
 `θ_{1,μ}` comes from the component it divides (`CompData.differentiableAt_comp`).
 
-Classical links (no novelty claimed): `φ_{10,1} = η¹⁸ϑ₁²` and its theta decomposition
+Classical links: `φ_{10,1} = η¹⁸ϑ₁²` and its theta decomposition
 (Eichler–Zagier 1985, Theorem 3.6 `[memory]`); `η′/η = (πi/12)E₂` (classical; Mathlib's
 `logDeriv_eta_eq_E2`), whose case `k = 24` of the Serre-flat factor is Mathlib's
 `serreDerivative_discriminant`; the `SU(2)₁` characters and their second-order equation (Mathur,
@@ -1470,7 +1470,7 @@ Proof route. The Leibniz rule is one `HasDerivAt.mul` in `τ`, with the `z`-deri
 Everything else is linear algebra over the corpus's rungs. The coefficient `c₁₀(4) = −2` comes from
 the rung, not from a separate expansion.
 
-Classical links (no novelty claimed): the free module of index-one Jacobi forms over `M_*`
+Classical links: the free module of index-one Jacobi forms over `M_*`
 (Eichler and Zagier 1985, Theorem 3.5 and §9; in the corpus as `jacobiPair_bijective`); the
 modified heat operator and its Leibniz rule (Eichler–Zagier §3 `[memory]`); Ramanujan's identities
 for `E₄`, `E₆` (Ramanujan 1916; Mathlib). The link of ours that reached the semion equation from
@@ -1564,7 +1564,7 @@ Cauchy product, through `coef_eq_of_hasSum_one`: no asymptotics at the cusp. `η
 the corpus expands `η¹⁸` (`PhiTenForm.eta_pow_eq`), with exponent 42. The calibration script
 checks `N = 12η⁴²` to `q^{20}` in exact arithmetic.
 
-Classical links (no novelty claimed): Abel's identity for the Wronskian (Abel 1827, Liouville
+Classical links: Abel's identity for the Wronskian (Abel 1827, Liouville
 `[memory]`); Wronskians of modular linear differential equations as powers of `η` and the
 classification of second-order MLDEs (Mathur, Mukhi and Sen 1988; Kaneko and Zagier; Kaneko and
 Koike `[memory]`); the `SU(2)₁` characters and their modular `S`, `T` (Kac and Peterson 1984;
@@ -1647,7 +1647,7 @@ Proof route. Abel and the eigenvalue law are §1z's with `λ` free. Dependence u
 the list, the equation for `χ`, `χ³ = q⁻¹ + 744 + 196884q + …` and the second solution to `q²³`,
 in exact arithmetic.
 
-Classical links (no novelty claimed): the second-order modular equations and their list
+Classical links: the second-order modular equations and their list
 `c ∈ {2/5, 1, 2, 14/5, 4, 26/5, 6, 7, 38/5, 8}` (Mathur, Mukhi and Sen 1988; Kaneko and Zagier,
 Kaneko and Koike for the equivalent equation on modular forms `[memory]`; Mason, Nagatomo and Sakai,
 arXiv:1803.11281, for the rigorous classification of vertex operator algebras with such
@@ -1791,7 +1791,7 @@ partner is `c = 13`: `Φ_{−5}χ₀ = −6q^{−13/24}(1 − 377q − 22126q² 
 negative coefficient says the `c = 13` partner is not a character; the list's pairing is the
 `8 − c` one.
 
-Classical links (no novelty claimed): the `(E₇)₁` characters and modular data, and the conformal
+Classical links: the `(E₇)₁` characters and modular data, and the conformal
 embedding `(A₁)₁ × (E₇)₁ ⊂ (E₈)₁` with `χ_{E₈} = Σ_μ χ^{A₁}_μχ^{E₇}_μ` (Kac and Peterson; Goddard,
 Kent and Olive for cosets `[memory]`); the pairing of the `ℓ = 0` two-character theories by
 `c̃ = 8 − c`, `h̃ = 1 − h` as cosets of `(E₈)₁` (`A₁`/`E₇`, `A₂`/`E₆`, `G₂`/`F₄`, `D₄` with itself:
@@ -1851,7 +1851,7 @@ and the lattice (`E₇` as the orthogonal complement of a root in `E₈`).
 | `compTwelve_eq`, `serreC_eta_nineteen`, `comp_compDelta_zero`, `comp_compDelta_one` | **`h^{ΔE}_μ = η³¹χ^{E₇}_μ`** |
 | `e41Comp`, `e41Comp_zero`, `e41Comp_one`, `e8Line_eq_sum`, `e8Line_eq_e7` | **`θ_{E₈}(τ, zα) = η⁷(χ^{E₇}₀θ_{1,0} + χ^{E₇}₁θ_{1,1})`** |
 
-Classical (no novelty claimed): the decomposition of `θ_{E₈}` along `A₁ ⊕ E₇ ⊂ E₈` and of the
+Classical: the decomposition of `θ_{E₈}` along `A₁ ⊕ E₇ ⊂ E₈` and of the
 `(E₈)₁` basic representation under `(A₁)₁ × (E₇)₁` (Kac and Peterson; Eichler and Zagier for
 `E_{4,1}` `[memory]`). The links of ours that reached it: §1y's basis of `J^cusp_{16,1}` (with
 `Δ` as the bridge from non-cusp to cusp), §1x's components, and §1ab's `Φ₁`. Build peak 5 GB;
@@ -1902,7 +1902,7 @@ discriminant form, by its isometry `typeADiscriminantQuadraticIsometry` from the
 
 ## 4. Classical results our links reached
 
-No claim of novelty is made. The statements are classical, and the Lean routes are our own.
+The statements are classical, and the Lean routes are our own.
 
 - **`rSymbolsEquivBichar`.** Over the trivial associator, braidings on `Vec_A` are bicharacters.
   This is the first case of Joyal–Street's classification (*Braided tensor categories*,

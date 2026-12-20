@@ -70,7 +70,7 @@ Lean goes in `tau-track/TauTrack/S56/`.
 - **The owner's words.** Any new message from him, direct or relayed, goes verbatim and dated under "The owner's
   words". Check `~/Math/private/ideas/IDEAS-LOG.md` and say if an idea was given before; never write to it.
 - **Credit and grading.** These results are classical (Hecke, Deuring; the eta-quotient list is Martin's): say so,
-  with the theorem and its date first, and attribute exactly. No claim of novelty or of being first; no claim of
+  with the theorem and its date first, and attribute exactly. No claim of
   progress on the Tate, Hodge or BSD conjectures. Sources are consulted, not cited from memory. Grades: `[Lean]`,
   `[script]`, `[source, P]`, `[source, S]`, `[memory]`, `[hand]`, `[speculation]`.
 - **Due diligence.** A named input must not contain its conclusion, must be true as Lean states it, and gets

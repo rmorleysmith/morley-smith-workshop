@@ -300,7 +300,7 @@ The two text hits are prose inside docstrings. The 53 seed-closure modules conta
 
 ## Appendix B. TauCeti modules imported by the closure (141)
 
-`ours` means the same path exists in `/home/rms/Math/formal-workshop/tau-track/.lake/packages/TauCeti` at `0ebf08ec`. "changed" is `git diff --numstat d91980bd HEAD`.
+`ours` means the same path exists in `tau-track/.lake/packages/TauCeti` at `0ebf08ec`. "changed" is `git diff --numstat d91980bd HEAD`.
 
 | TauCeti module (TauCeti.…) | at PaperLib pin d91980bd | same path in our 0ebf08ec | changed since pin (+/−) | needed by |
 |---|:-:|:-:|---|---|

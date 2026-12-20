@@ -6,7 +6,7 @@ Bisects [0, 1/2] x [0.86, 1.31] with exact rationals until each box is certified
 (exp >= cub(W/4)^4, pi and sqrt 3 bracketed), lies in the near-rho+1 region excluded by `hfar`, or
 lies below the arc x^2 + y^2 = 1. Prints the leaf counts (85 certified boxes) and writes the Lean
 case tree to OUT/parts.lean and OUT/main.lean (OUT = first argument, default '.').
-Usage: python scripts/numerics/szpiro_montgomery_boxes.py /tmp/out
+Usage: python scripts/numerics/szpiro_montgomery_boxes.py out
 """
 import sys
 from fractions import Fraction as F

@@ -121,7 +121,7 @@ pinching that produces products and the cusp, seen in its simplest case.
   `docs/NUMERICS.md`. Floating-point claims state their precision and margin. Record failures; never hide them.
 - **Grading.** Every claim tagged `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]` or `[hand]`. The
   `[memory]` attributions in this file (Akrout, Bavard, Schmutz Schaller, Jenni, Kerckhoff, Wolpert,
-  Picard–Lefschetz) are checked in stage 0 and regraded. No claim of novelty; where a stage reaches an open case,
+  Picard–Lefschetz) are checked in stage 0 and regraded. Where a stage reaches an open case,
   say that it is open and stop there.
 - **The motif.** Each stage says in one line where it sits in S44's table (the "boundary" row) and how it relates
   to the four-curve key fact (products of elliptic curves are where the separating pinch lands).

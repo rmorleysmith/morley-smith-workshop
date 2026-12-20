@@ -12,7 +12,7 @@ idea, until we reach a point we need to pivot, or conceive of a novel constructi
 - `[hand]`: computed by hand here, to be asserted.
 - `[speculation]`: a lead, claims nothing.
 
-No statement here claims novelty or progress on the Hodge conjecture or BSD. Unrefereed claims are cited as "claimed".
+No statement here claims progress on the Hodge conjecture or BSD. Unrefereed claims are cited as "claimed".
 
 **Key facts carried forward.**
 - **Four curves give everything** (S43): `E × 0`, `0 × E`, `Δ`, `Γ_i` span the Hodge classes of `E_i × E_i` over `ℤ`.
@@ -457,7 +457,7 @@ unchanged.
     - `τ(p) ≡ a_p(11a) (mod 11)`;
     - Wilton's rule is the weight-one form at `N = 23`;
     - `Δ ≡ η⁸(z)η⁸(2z) (mod 2)`, and so on.
-  - No novelty is claimed: it is a one-line Frobenius argument, and the mod-11 congruence between `Δ` and 11a is classical
+  - It is a one-line Frobenius argument, and the mod-11 congruence between `Δ` and 11a is classical
     (`[memory]`).
 - **A chain of two congruences** `[script]`: level 1 →(mod 11)→ level 11 →(mod 5)→ Eisenstein. `Δ` is congruent mod 11
   to the form of 11a, and that form is Eisenstein mod 5.

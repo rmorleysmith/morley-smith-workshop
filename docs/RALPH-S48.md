@@ -109,8 +109,7 @@ Lean goes in `tau-track/TauTrack/S48/`.
   numeric claim lives in an asserting script that exits 0, listed in `docs/NUMERICS.md`. Standard library where
   possible; mpmath is allowed for high precision (run with `~/Math/Fugue/04-verify/.venv/bin/python`), and any exact
   claim is checked in integer or rational arithmetic. Floating-point claims state precision and margin.
-- **Grading.** Every claim tagged `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]` or `[hand]`. No claim
-  of novelty; no claim of progress on the Hodge conjecture or on BSD. Unrefereed claims (the OpenAI CM-abelian claim,
+- **Grading.** Every claim tagged `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]` or `[hand]`. No claim of progress on the Hodge conjecture or on BSD. Unrefereed claims (the OpenAI CM-abelian claim,
   Engel–de Gaay Fortman–Schreieder, the Hexagon items) are cited as "claimed".
 - **Outlines.** An outline in `docs/PROOF-OUTLINES.md` for each theorem proved.
 - **Git.** Commit to formal-workshop only; `git add` only files you changed; end each commit message with the

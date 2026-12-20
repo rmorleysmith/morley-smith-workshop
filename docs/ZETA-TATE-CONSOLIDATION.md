@@ -1441,4 +1441,4 @@ Li (1978) for the Fricke eigenvalue of a twist; Weil (1967) for twists as averag
 functional equations; Weil (1952) for the explicit formula; Shimura (1973) for the lift and its rays; Waldspurger
 (1981) for central values.
 Our links reached Atkin–Li's root number `w(f)χ_D(−N)` and the class `t ≡ 7 (mod 8)` of the three-squares theorem
-as one statement. No novelty is claimed.
+as one statement.

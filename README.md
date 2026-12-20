@@ -13,8 +13,9 @@ timestamped in [hsln-archive](https://github.com/rmorleysmith/hsln-archive).
 ## How the work is done
 
 The questions, the links between areas and the choices of direction are Richard Morley-Smith's.
-**Claude** (Anthropic, through Claude Code) and **Gemini** (Google DeepMind, through Antigravity)
-author most of the Lean and the accounts in `docs/` under his direction. Lean checks every proof;
+**Claude** (Anthropic, through Claude Code), **Gemini** (Google DeepMind, through Antigravity) and, from
+17 December 2026, **ChatGPT** (OpenAI, through Codex) author most of the Lean and the accounts in `docs/`
+under his direction. Lean checks every proof;
 finished results are restated in short `Challenge.lean` files and checked by Lean's
 [Comparator](https://github.com/leanprover/comparator) when they are promoted. The git history, from
 27 October 2026, is the record of how the work developed; the owner's private notes are not included.
@@ -32,6 +33,10 @@ finished results are restated in short `Challenge.lean` files and checked by Lea
 | the latest review of where things stand | [`docs/REVIEW-2026-12-07.md`](docs/REVIEW-2026-12-07.md) |
 | what changed on 14–15 December 2026 (389a1; Tunnell's theorem for every `n`; strong BSD at conductors 11, 17, 19; 37b1) | [`docs/DEEP-RUN-2026-12-14.md`](docs/DEEP-RUN-2026-12-14.md) |
 | what the next curve costs, and the general theorems that remove the cost | [`docs/SCALING-UP.md`](docs/SCALING-UP.md) |
+| the state of the repository on 17 December 2026: what is proved, what is conditional, how the parts fit | [`docs/HANDOVER-2026-12-17.md`](docs/HANDOVER-2026-12-17.md) |
+| the conjecture relating the Siegel–metaplectic datum to the Birch–Swinnerton-Dyer formula, and its proved equivalence with BSD and finiteness of `Ш` | [`SiegelMetaplecticBSD.lean`](tau-track/TauTrack/GrossZagier/SiegelMetaplecticBSD.lean) |
+| the inert twists of 17a1, 73a1, 89b1 and 113a1: strong BSD as a statement about the order of `Ш` | [`docs/INERT-TWISTS.md`](docs/INERT-TWISTS.md) |
+| `Ш` over the Hilbert class field (17–20 December 2026): class-field points, the theta module, the cyclic pairing, transverse derivatives | [`docs/CLASS-FIELD-POINTS.md`](docs/CLASS-FIELD-POINTS.md), [`docs/THETA-MODULE.md`](docs/THETA-MODULE.md), [`docs/CYCLIC-PAIRING.md`](docs/CYCLIC-PAIRING.md), [`docs/A2-TRANSVERSE.md`](docs/A2-TRANSVERSE.md) |
 | the Lean | [`tau-track/TauTrack/`](tau-track/TauTrack/), one folder per stage or topic |
 
 ## Conventions
@@ -40,9 +45,9 @@ finished results are restated in short `Challenge.lean` files and checked by Lea
 - **Named inputs** are hypotheses stated as `Prop`s and cited in the docstring (for example the Riemann hypothesis,
   which is only ever a hypothesis here, or the Fontaine–Laffaille functor in higher rank). A named input never contains
   its conclusion, and each has a witness showing it is satisfiable.
-- **Classical links.** Each entry in `STRUCTURES.md` names the classical result its route reached. Most results here
-  are known mathematics reached by our own constructions, alongside explicit quaternary identities and conjectures whose
-  prior status is noted in [morley-smith-formal](https://github.com/rmorleysmith/morley-smith-formal).
+- **Classical links.** Each entry in `STRUCTURES.md` names the classical result its route reached, where there is
+  one. The prior status of the explicit quaternary identities and of the conjectures is noted in
+  [morley-smith-formal](https://github.com/rmorleysmith/morley-smith-formal).
 - **Stages** `S41`–`S90` are the working batches (`S41`–`S77` foundational framework, Siegel tower, Hodge/Weil classes,
   BSD ladders, and Galois/Ribet strand; `S78`–`S90` Montgomery's hexagonal minimum, Lerch's formula, Li's 1997
   derivative criterion, Barner–Weil positivity across `ζ`/`L(s,χ)`/`ζ_K`, Odlyzko–Poitou discriminant bounds,

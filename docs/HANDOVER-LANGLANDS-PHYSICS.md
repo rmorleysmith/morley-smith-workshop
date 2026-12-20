@@ -29,8 +29,8 @@ the badges all change. Do not rename without it.
 
 **Claims and credit.**
 - Toy models at a professional standard. Never overreach. Frame each link as a parallel or a toy model, with its
-  small proved part, and give full credit to others. Name which of our links reached a classical result. Make no
-  novelty claims.
+  small proved part, and give full credit to others. Name which of our links reached a classical result;
+  where no classical link is found, record what was searched.
 - Conjectures are stated as conjectures.
 - Grade every claim: Lean, exact script, numerics, source, or memory.
 - Floats are never asserted as theorems. Scripts assert exact arithmetic (ℚ, 𝔽_p, integer counts); floats are

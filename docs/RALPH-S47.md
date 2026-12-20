@@ -308,7 +308,7 @@ classes: `E × 0`, `0 × E`, `Δ`, `Γ_i`) and to the split (blocks against cros
   library) that has been run and exits 0; add each script to `docs/NUMERICS.md`. Floating-point claims state their
   precision and margin. Record failures; never hide them.
 - **Grading.** Every claim tagged `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]` or `[hand]`.
-  - No claim of novelty and no claim of progress on the Hodge conjecture.
+  - No claim of progress on the Hodge conjecture.
   - Where a stage reaches an open case, say that it is open, record it in the ledger, and continue.
   - Never present an unrefereed claim as proved: the OpenAI CM-abelian claim, and Engel–de Gaay Fortman–Schreieder
     (arXiv:2507.15704) until it is published; cite each as "claimed".

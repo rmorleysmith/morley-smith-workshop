@@ -5,7 +5,7 @@ Brief: `docs/RALPH-S46.md`. Notes, primer and the pre-loop source check: `docs/S
 
 **Grading tags.** `[Lean]` proved in Lean, no `sorry`. `[script]` asserted by a script that has been run.
 `[source, P]` the paper's own text or abstract was read; `[source, S]` a later source states it. `[memory]` not yet
-checked. `[hand]` computed by hand here, to be asserted. No statement here claims novelty or progress on the Hodge
+checked. `[hand]` computed by hand here, to be asserted. No statement here claims progress on the Hodge
 conjecture or the Schottky problem. Unrefereed claims are cited as "claimed".
 
 **Key fact (S43, owner's emphasis): "Four curves give everything."** On `E_i × E_i` the classes of `E×0`, `0×E`,

@@ -5,8 +5,7 @@ BSD, the same goal for Hodge, the eta quotient included, and no implication left
 
 **Grading tags.** `[Lean]` proved in Lean, no `sorry`; `[script]` asserted by a script that has been run;
 `[source, P]` the paper's own text was read, `[source, S]` a later source states it; `[memory]` not yet checked;
-`[hand]` computed by hand here, to be asserted; `[speculation]` a lead, claims nothing. No statement here claims
-novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited as "claimed".
+`[hand]` computed by hand here, to be asserted; `[speculation]` a lead, claims nothing. No statement here claims progress on the Hodge conjecture or BSD. Unrefereed claims are cited as "claimed".
 
 **Key facts carried forward.**
 - **Two columns of one diagram.** Points are extensions (`Ext¹`), cycles are Hodge classes (`Hom`); BSD counts the
@@ -2899,7 +2898,7 @@ equality if and only if Schneider's `p`-adic height pairing is non-degenerate an
 
 This is Stein and Wuthrich's method, and they prove more (2013, Thm 12.3, `[source, P]`): `Ш(389a1)[p] = 0` for
 every good ordinary `p < 48 859` except 16 231, from the leading coefficient against the `p`-adic regulator. Our five
-primes re-derive the weaker statement (finiteness) on our own modular symbols. No novelty is claimed.
+primes re-derive the weaker statement (finiteness) on our own modular symbols.
 
 **What is not claimed.** Finiteness of `Ш(389a1)` (all `p` at once); `Ш[p^∞] = 0` (that needs the leading
 coefficient against the `p`-adic regulator, sub-stage 12(C)(ii)); anything at 5077a1 (its symbols are out of reach,
@@ -2989,8 +2988,8 @@ kernel `nP` lands in; the twist by `χ₅`, `Σ_a χ₅(a)λ_E(a/5) = √5·L(E,
   The big-image hypothesis holds for `p ≥ 5`: `ρ̄_{E,p}` is irreducible (12(C)(i)'s witnesses), and for a
   semistable curve with `p ∤ v_389(Δ) = 1` irreducible implies surjective (Serre, `[memory]`), which lifts to
   `ℤ_p` for `p ≥ 5` (Stein–Wuthrich Prop. 7.2). At 3 the lift is not automatic, so `Ш[3^∞]` stays "finite"
-  (12(C)(i)). Stein and Wuthrich prove this and more (Thm 12.3, all good ordinary `p < 48 859` but one). No novelty
-  is claimed: this is their method, re-run on our symbols with our own regulator.
+  (12(C)(i)). Stein and Wuthrich prove this and more (Thm 12.3, all good ordinary `p < 48 859` but one).
+  This is their method, re-run on our symbols with our own regulator.
 
 **Worked example: 389a1 at `p = 5`.** `#E(𝔽₅) = 9`, and `9·(0, 0)` reduces to the identity (its `x` has denominator
 `246050721225 = 5²·…`). Kedlaya's matrix is `[[70, 96], [435, 552]] (mod 5⁴)`, with trace `622 ≡ −3 = a₅` and
@@ -3582,4 +3581,3 @@ name, a grade and a place where it stops.
 **Ledger rows.** None new; the 31 open rows were given final statuses in this stage.
 
 **Queue update.** Row 17 done. The queue is empty. The S52 candidates are in the package, §10.
-

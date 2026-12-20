@@ -7,8 +7,7 @@ Started 25 Nov 2026, night, on TauCeti `main` (`522d48f`, Lean v4.37.0-rc1, Math
 
 **Grading tags.** `[Lean]` proved in Lean, no `sorry`. `[script]` asserted by a script that has been run.
 `[source, P]` the paper's own text or abstract was read; `[source, S]` a later source states it.
-`[memory]` not yet checked. `[hand]` computed by hand here, to be asserted. No statement here claims
-novelty or progress on the Schottky problem or the Hodge conjecture.
+`[memory]` not yet checked. `[hand]` computed by hand here, to be asserted. No statement here claims progress on the Schottky problem or the Hodge conjecture.
 
 ## Key fact: the split (theta sees the blocks, Hodge lives off the diagonal)
 Owner's flagged key fact, 25 Nov 2026 (late), alongside "Four curves give everything". On a direct sum

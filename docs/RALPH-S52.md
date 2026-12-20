@@ -66,8 +66,7 @@ Lean goes in `tau-track/TauTrack/S52/`.
 - **Verification.** `lake build` passes in tau-track, run as
   `systemd-run --user --scope -q -p MemoryMax=24G -p MemorySwapMax=0 lake build`; no `sorry`, `axiom` or
   `native_decide` in `TauTrack/S52/`; `#print axioms` shows the standard three.
-- **Grading.** `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]`, `[hand]`, `[speculation]`. No claim of
-  novelty; no claim of progress on the Hodge conjecture or on BSD. Unrefereed claims are cited as "claimed".
+- **Grading.** `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]`, `[hand]`, `[speculation]`. No claim of progress on the Hodge conjecture or on BSD. Unrefereed claims are cited as "claimed".
 - **Outlines.** An outline in `docs/PROOF-OUTLINES.md` for each theorem proved.
 - **Git.** Commit to formal-workshop only; `git add` only files you changed; end each commit message with
   `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`. Do not push without the owner's word. Never push from

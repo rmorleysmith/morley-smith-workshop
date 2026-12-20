@@ -14,7 +14,7 @@ Written 16 Dec 2026. Reading only: no Lean written, no builds run.
   Coates–Liang–Sujatha; Katz; Ribet; Bellaïche–Chenevier; Mazur–Rubin; Kriz–Nordentoft; Hida; Bertolini–Darmon;
   Chida–Hsieh; Rubin (Gauss sums, Euler systems); Coates–Sinnott; Mazur–Wiles; Greither; Darmon–Diamond–Taylor;
   Wiles; Chowla–Selberg; Gross; Kronecker; Siegel; Weil; Borel.
-- **This map makes no novelty claims.** "Corpus has" means a Lean statement in our worktree. "Lacks" means a search
+- "Corpus has" means a Lean statement in our worktree. "Lacks" means a search
   found nothing; each search is recorded in §5.
 
 ## What was read
@@ -26,17 +26,17 @@ Written 16 Dec 2026. Reading only: no Lean written, no builds run.
     `Lib/GaloisRep`, `Lib/PadicHodge`, `Lib/CM`, `New/Derivatives`, `Lib/Adelic`, `Lib/DiscreteSeries`;
   - three statements in full: `exists_ne_zero_algPart_eq_mul_L`, `exists_anticyclotomic_twist` with `IsSmallTwist`,
     and the structures `SelmerDatum` and `IsKolyvaginSystem`.
-- **Our worktree:** `/home/rms/Math/.claude/worktrees/deep-run/formal-workshop` (HEAD `1da0213`).
+- **Our worktree:** the `deep-run` worktree of this repository (HEAD `1da0213`).
   - Docs: `docs/RH-ROUTE.md`, `docs/VOLUMES-PACKAGE.md`, `docs/S79-HEEGNER-PLAN.md`, STRUCTURES 1.285–1.314, and
     tasks T001, T002 and T018.
   - Heads of `GrossZagier/`, `GaloisSelmer/`, `Kolyvagin/`, `ShimuraKohnen/`, `TernarySplit/`, `Siegel/`, `S65/`.
 - **TauCeti at our pin** `0ebf08ec` (`main-2026-12-01`), in
-  `/home/rms/Math/formal-workshop/tau-track/.lake/packages/TauCeti`:
+  `tau-track/.lake/packages/TauCeti`:
   - all 38 modules of `NumberTheory/ThetaLift/`, and the list of the 92 modules in
     `NumberTheory/LFunctions/Zeros/OneSidedBound/`;
   - the heads of the ported files that matter for BSD (§2(e)).
-  - **868 TauCeti files cite `grh-lean`.** A script mapped each to the readable-edition files it names. The map is in
-    `/tmp/claude-1000/s/760307034185/scratchpad/tauceti_grh_map.txt`.
+  - **868 TauCeti files cite `grh-lean`.** A script mapped each to the readable-edition files it names. The map was a working file and is
+    not kept in the repository.
 
 ---
 

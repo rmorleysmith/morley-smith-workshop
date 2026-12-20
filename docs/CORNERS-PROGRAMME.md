@@ -97,7 +97,7 @@ numerator of the volume.
 | 89 | 2 | 22 |
 | 113 | 2 | 28 |
 
-In the owner's words, torsion measures how closely a fluctuation mode can sit on the equilibrium, and it is bounded
+In the working picture, torsion measures how closely a fluctuation mode can sit on the equilibrium, and it is bounded
 by the volume.
 
 ## 5. Corners, central values and Tate's BSD

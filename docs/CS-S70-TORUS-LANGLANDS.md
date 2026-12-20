@@ -1,6 +1,6 @@
 # CS-S70: the torus shadow of geometric Langlands, built from our lattices
 
-Construction sheet, 1 Dec 2026 (owner's request). No novelty is claimed. Every ingredient below is
+Construction sheet, 1 Dec 2026 (owner's request). Every ingredient below is
 classical: Frenkel–Lepowsky–Meurman, Borcherds, Mason, Laumon/Rothstein (Fourier–Mukai as geometric
 class field theory), Beilinson–Drinfeld, Frenkel–Ben-Zvi. The aim is the **derivation**: to wire the
 abelian case of geometric Langlands to the objects we already have in Lean and scripts, so that our own

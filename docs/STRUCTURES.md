@@ -1,6 +1,6 @@
-# Structures register: pivotal, novel and helpful observations
+# Structures register: pivotal and helpful observations
 
-Started 2 Dec 2026 at the owner's request. Every observation that is pivotal, or just novel or
+Started 2 Dec 2026 at the owner's request. Every observation that is pivotal, or just
 helpful, is recorded here as soon as it appears, whether or not it has been formalised yet.
 Further down the line, especially at higher levels of abstraction, we may find that one of these
 is exactly the structure we need to draw a parallel.
@@ -13,8 +13,8 @@ is exactly the structure we need to draw a parallel.
   - *by hand* (an argument not yet checked against the literature);
   - *numerical*;
   - *noted* (an idea only).
-- **Classical link**: no novelty claims, but if a link of ours reached a classical result, the
-  entry names that result.
+- **Classical link**: if a link of ours reached a classical result, the entry names that result;
+  where no classical link is found, the entry records what was searched.
 - **Could parallel**: where else the same shape might appear. This is speculation, kept so that it
   can be checked later.
 
@@ -3888,7 +3888,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   (1973), the weight `3/2 + ν` of harmonic theta series of `ℤ³` on `Γ₀(4)` (Schoeneberg 1939,
   Hecke 1940 `[memory]`), and the generators of `Γ₀(4)` (standard; Koblitz's text, Ch. IV
   `[memory]`). The route is S76's semion Weil representation (§1g, §1i), the factored slash, and
-  the order of `T`. No novelty is claimed.
+  the order of `T`.
 - **Could parallel.**
   - 1.119: the level `2` of `Θ_Q(0) + Θ_Q(h)` is the order of `T` on the `D₄` module. Here the
     level `4` is the order of `T` on a `2`-torsion module. The same rule should give level `4N`
@@ -3919,7 +3919,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Our links reached Atkin–Li's root number `w(f)χ_D(−N)` for twists (Atkin–Lehner 1970,
   Atkin–Li 1978; Weil 1967 for twists as averages of translates), and Weil's explicit formula (1952) for a newform
   and for a quotient of `L`-functions. The class `t ≡ 7 (mod 8)` is Legendre's three-squares condition on the lattice
-  side. Waldspurger's theorem (1981) ties `b(t)²` to `L(f₂ ⊗ χ_{−t}, 5)`; it is not used. No novelty is claimed.
+  side. Waldspurger's theorem (1981) ties `b(t)²` to `L(f₂ ⊗ χ_{−t}, 5)`; it is not used.
 - **Could parallel.**
   - 1.114: S73's log-periodic poles of the `r₃` rays on `Re s = 4` are the zeros of the Euler factor at `2` here.
     The other poles, at the zeros of `L(s − 4, χ_{−t})`, sit on `Re s = 9/2` under GRH, taken as a hypothesis only.
@@ -3948,8 +3948,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   vector-valued forms for the dual Weil representation (Eichler and Zagier 1985, Theorem 5.1),
   Kohnen's plus space (1980, 1982), and its vector-valued reading (Bruinier and Bundschuh 2003 at
   prime level `[memory]`). The route is the S-matrix of the `⟨2N⟩` braiding (1.87, 1.89), the
-  presented `Mp₂(ℤ)` and its factored slash (1.123), and one branch identity. No novelty is
-  claimed.
+  presented `Mp₂(ℤ)` and its factored slash (1.123), and one branch identity.
 - **Could parallel.**
   - 1.119, 1.123: the level is the order of `T` (`2` on `D₄`, `4` on `2`-torsion, `4N` here). Here
     `Γ₀(4N)` is reached through the theta decomposition, not through generators.
@@ -3985,8 +3984,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   dual vector-valued forms (Eichler and Zagier 1985, Theorem 5.1). The route is 1.94's
   condensation, the presented `Mp₂(ℤ)` (1.111), 1.125's dual representation, and the corpus's
   `sum_thetaIndex_S` inverted by `S_A S_{A(−1)} = 1`. PaperLib has the tensor intertwining for its
-  own `Mp₂(ℤ)` (`weilRep_prod_intertwine`); ours is proved on generators, not ported. No novelty
-  is claimed.
+  own `Mp₂(ℤ)` (`weilRep_prod_intertwine`); ours is proved on generators, not ported.
 - **Could parallel.**
   - At `N = 1`: semion ⊠ anti-semion is the double semion; the diagonal is its boson `ss̄`, and
     condensing it leaves the trivial theory. A Jacobi form of index `1` is that condensation
@@ -4030,7 +4028,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   1985 `[memory]`; identified in Lean in 1.128). The route is Mathlib's Fourier transform of a Gaussian
   with a linear phase, TauCeti's Poisson formula and coset splitting (1.90 at `z = 0`), 1.126's
   pairing, and the corpus's `jacobiThetaL` and `JacobiForm`. PaperLib has the unary index-`m`
-  theta series without an `S`-law and no lattice index. No novelty is claimed.
+  theta series without an `S`-law and no lattice index.
 - **Could parallel.**
   - `θ_L(τ, ·)` is a theta function on the abelian variety `(E ⊗ ℂ)/(L + τL)` polarised by the
     form of `L`: the index is the polarisation, and the elliptic law its factor of automorphy.
@@ -4073,7 +4071,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   the corpus's Taylor bound for cusp forms (`JacobiDimBound`), its Fourier–Jacobi formula for
   theta series (`ThetaJacobi`), its cusp dimension (`JacobiDimEq`) and S55's `E₄ᵃE₆ᵇ`. PaperLib
   has products of Jacobi-invariant functions and weak Jacobi series, and no `E_{4,1}` or
-  `dim J_{4,1}`. No novelty is claimed.
+  `dim J_{4,1}`.
 - **Could parallel.**
   - A modular form replaces a group: root-independence is usually the Weyl group's transitivity,
     here it is `dim J_{4,1} = 1`. The same move works wherever a Jacobi space is one-dimensional
@@ -4114,7 +4112,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `summable_norm_jc`, Mathlib's `E2_slash_action`, and `JacobiMul`'s Cauchy product, with
   termwise derivatives along lines `t ↦ (t, at + b)` in place of joint holomorphy. Mathlib, TauCeti
   and PaperLib have no heat operator on Jacobi forms (PaperLib has the heat equation of the theta
-  components). No novelty is claimed.
+  components).
 - **Could parallel.**
   - In `D = (2πi)⁻¹∂_τ`, `D_z = (2πi)⁻¹∂_z`: `L_k = −16π²(D − D_z²/4 − ((k − ½)/12)E₂)`.
     `D − D_z²/4` kills the theta functions `θ_μ` (S22's `jacobiTheta₂_heat`), and
@@ -4159,7 +4157,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   (theta components, their `S`-law, `toJacobiForm`, `ofJacobi`), Mathlib's `E2_slash_action`, and
   `summable_norm_iff` to pass between convergence and absolute convergence. Mathlib, TauCeti and
   PaperLib have no Serre derivative with a multiplier or in non-integral weight, and no heat
-  operator on Jacobi forms. No novelty is claimed.
+  operator on Jacobi forms.
 - **Could parallel.**
   - The heat equation of theta becomes a statement about exponents: on `qⁿζʳ` the operator
     `D − D_z²/4N` is multiplication by `(4Nn − r²)/4N`, the `q`-exponent of the component
@@ -4188,7 +4186,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   operator on `φ_{10,1}` (Eichler and Zagier 1985, §3, §9 `[memory]`) and the Maass lifts `χ₁₀`,
   `χ₁₂` (Maass 1979; Igusa 1962 `[memory]`). The route is 1.130 (`exists_heat_jacobiForm`,
   `modHeat_jc`), the corpus's `jacobi_twelve_one_eq`, `CompData.ofJacobi` and
-  `maassLiftOfCusp`. No novelty is claimed.
+  `maassLiftOfCusp`.
 - **Could parallel.**
   - In the plus-space variable: `g₁₂ = −24·((1/4)q d/dq − (19/24)E₂(4τ))g₁₀`, a Serre derivative on
     `Γ₀(4)` in weight `19/2`; in Lean in 1.132 (`serrePlus_ten`).
@@ -4229,7 +4227,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   (Eichler–Zagier Theorem 3.6); the `SU(2)₁` characters as solutions of a second-order modular
   differential equation (Mathur–Mukhi–Sen 1988; Kaneko–Zagier `[memory]`). The route is 1.130–1.131
   with the corpus's `jacobi_line_eq`, `PhiFourteen`, `maassLiftOfCusp`,
-  `posSemidef_of_coeff_ne_zero`, `hasSum_coeff₂` and HeatIndex's `hasDerivAt_tsum_exp_local`. No novelty is claimed.
+  `posSemidef_of_coeff_ne_zero`, `hasSum_coeff₂` and HeatIndex's `hasDerivAt_tsum_exp_local`.
 - **Could parallel.**
   - The semion (1.84, §1a) now appears three times: as a braiding (`q(x) = x²/4`), as the
     discriminant form of `⟨2⟩` whose Weil representation carries the theta components of
@@ -4257,7 +4255,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `SU(2)₁` characters (Mathur–Mukhi–Sen 1988 `[memory]`), through Eichler–Zagier's
   `φ_{10,1} = η¹⁸ϑ₁²` (Theorem 3.6 `[memory]`). `η′/η = (πi/12)E₂` is Mathlib's
   `logDeriv_eta_eq_E2`, and the case `k = 24` of the Serre-flat factor is Mathlib's
-  `serreDerivative_discriminant`. No novelty is claimed.
+  `serreDerivative_discriminant`.
 - **Could parallel.**
   - The semion now appears three times as theorems:
     - a braiding (1.84);
@@ -4287,7 +4285,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** The free module of index-one Jacobi forms (Eichler and Zagier 1985,
   Theorem 3.5 and §9; the corpus's `jacobiPair_bijective`), the modified heat operator
   (Eichler–Zagier §3 `[memory]`), Ramanujan's identities (Mathlib). Our heat ladder (1.131–1.132)
-  reached the semion's companion matrix through the free module. No novelty is claimed.
+  reached the semion's companion matrix through the free module.
 - **Could parallel.**
   - The heat operator is a connection on the rank-two bundle `M_*φ_{10,1} ⊕ M_*φ_{12,1}`; the
     semion equation is the equation of its flat sections (1.133, 1.135).
@@ -4313,8 +4311,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   linear differential equations as powers of `η` (Mathur–Mukhi–Sen 1988; Kaneko–Zagier,
   Kaneko–Koike `[memory]`); the modular data of `SU(2)₁` (Kac–Peterson 1984, Verlinde 1988
   `[memory]`). Our links that reached them: the heat ladder gives the equation (1.131–1.133), and
-  the rung coefficients `c₁₀(4) = −2`, `c₁₂(4) = 10` give the Wronskian constant. No novelty is
-  claimed.
+  the rung coefficients `c₁₀(4) = −2`, `c₁₂(4) = 10` give the Wronskian constant.
 - **Could parallel.**
   - The `S`, `T` here are 1.84's braiding of `ℤ/2` times `e(−1/24)`: the semion now appears as a
     braiding, a Weil representation, and the monodromy of a differential equation.
@@ -4346,7 +4343,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `c ∈ {2/5, 1, 2, 14/5, 4, 26/5, 6, 7, 38/5, 8}` (Kaneko–Zagier, Kaneko–Koike for the equivalent
   equation on modular forms `[memory]`); `θ_{E₈} = E₄`, `j^{1/3} = E₄/η⁸` (Hecke, Witt, Klein
   `[memory]`). Our links that reached them: §1z's Abel route with `λ` free, §1s's
-  `θ_{E₈}(τ, 0) = E₄`, §1x's Serre-flat `ηᵏ`. No novelty is claimed.
+  `θ_{E₈}(τ, 0) = E₄`, §1x's Serre-flat `ηᵏ`.
 - **Could parallel.**
   - The eigenvalue law is a statement about `e(x₀ + x₁) = e(1/6)`: the `T`-eigenvalues of a
     basis multiply to the character of `η⁴`. It is the determinant of the monodromy
@@ -4394,7 +4391,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `−4 − c` label the same equation). Our links that reached them: §1y's basis
   `J^cusp_{16,1} = ℂE₆φ_{10,1} ⊕ ℂE₄φ_{12,1}` (which gives `ΔE_{4,1} = (E₄φ_{12,1} −
   E₆φ_{10,1})/12` and suggested `Φ₁`), and 1.135's `W(χ₀, χ₁) = πiη⁴`, which is the coset
-  identity. No novelty is claimed.
+  identity.
 - **Could parallel.**
   - `Φ_c` is a first-order differential operator between rank-two local systems on the modular
     curve, with `Φ_{8−c}Φ_c` a scalar: an isomorphism of flat bundles twisted by the sign
@@ -4424,7 +4421,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** The branching of `θ_{E₈}` along `A₁ ⊕ E₇ ⊂ E₈` and of the `(E₈)₁` basic
   representation under `(A₁)₁ × (E₇)₁` (Kac and Peterson; Eichler and Zagier `[memory]`). Our
   links that reached it: 1.131's `J^cusp_{16,1}` basis with `Δ` as the bridge from non-cusp to cusp
-  forms, 1.133's components, 1.137's `Φ₁`. No novelty is claimed.
+  forms, 1.133's components, 1.137's `Φ₁`.
 - **Could parallel.**
   - Two routes to `E₇` agree: an operator on the semion's equation (`Φ₁`, 1.137) and the lattice
     (`E₇ = α^⊥ ⊂ E₈`). The duality `c ↔ 8 − c` is the orthogonal complement in `E₈`, on characters.
@@ -4450,7 +4447,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Migdal (1975), Witten (1991, 1992) and Verlinde (1988) `[memory]`: the weak-coupling limit is
   Witten's volume `2ζ(2g − 2)/(2π²)^{g−1}` of the moduli space of flat `SU(2)` connections, and the `m`-sum is the
   instanton expansion. Our links that reached them: S73's Mellin method (`mellin_heatMoment`), S73's theta inversion
-  (`jacobiTheta_I_inv`), and the semion as `SU(2)₁` (1.85). No novelty is claimed.
+  (`jacobiTheta_I_inv`), and the semion as `SU(2)₁` (1.85).
 - **Could parallel.**
   - Fibre: the theta inversion. It is the torus duality here, Hecke's inversion in 1.101, and the `S` of every Weil
     representation (1.89).
@@ -4472,7 +4469,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Weil classes are algebraic on `X × X` because they are products of divisors there; Markman's
   deformation argument carries them along the family (Weil 1977; van Geemen 1994; Markman `[memory]`). Our links
   that reached it: S47's seed member, S48's stage 6(a) square `(B − dA + √−d·π)²/2`, the Pfaffian through TauCeti's
-  `det_fin_four`. No novelty is claimed.
+  `det_fin_four`.
 - **Could parallel.**
   - Fibre: the Pfaffian. The top exterior power of a symplectic form is `k!·Pf(Ω)` times the volume form, so the
     Weil class `det_K` is a multiple of `Ω_ℂ^{∧k}`. In every `k` this would give the seed once `Λᵏ` is in Lean
@@ -4495,7 +4492,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - BSD for 27a3 is equivalent to `Finite Ш → #Ш = 1`.
 - **Classical link.** `φ̂ ∘ φ = [deg φ]` on Selmer and `Ш` (Cassels; Silverman ch. X `[memory]`); Vélu's formulas
   (1971); the BSD quotient of 27a3 with `#Ш = 1` (Rubin 1987, Cremona's tables `[memory]`). Our links that reached
-  them: TauCeti's `shaMap_dual_shaMap` and Vélu isogeny, S52's `veluX11`, S56's `L(f, 1) = Ω/9`. No novelty is claimed.
+  them: TauCeti's `shaMap_dual_shaMap` and Vélu isogeny, S52's `veluX11`, S56's `L(f, 1) = Ω/9`.
 - **Could parallel.**
   - Fibre: the degree. Information prime to the degree passes through an isogeny unchanged; at the degree it can
     change (`Ш(11a1)[5]` against `Ш(11a3)[5]`, review §1.1 item 6).
@@ -4524,7 +4521,6 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - the Faedo–Galerkin method (Leray 1934, Hopf 1951);
   - local well-posedness and blow-up of the inviscid dyadic model (Katz–Pavlović 2005,
     Kiselev–Zlatoš 2005, Cheskidov 2008).
-  No novelty is claimed.
 - **Could parallel.**
   - Fibre: the energy. Energy-neutrality of the nonlinearity gives both global Galerkin existence
     (`|E'| ≤ κE`) and the dyadic model's conserved energy. Blow-up happens in the stronger norm
@@ -4553,7 +4549,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   remainder. No convexity, no Bohr–Mollerup, no Stieltjes constants.
 - **Classical link.** Our route reached Lerch's formula (1894) `[memory]`, through Stirling's
   remainder in Stieltjes's form `[memory]` and the second-order Euler–Maclaurin continuation of
-  Hurwitz's zeta function. No novelty is claimed.
+  Hurwitz's zeta function.
 - **Could parallel.**
   - Fibre: the one periodic kernel `P`. The same `P` controls `log Γ` (Stirling) and `ζ(s, a)` near
     `s = 0` (Hurwitz), so a zeta-regularised product is a Stirling remainder:
@@ -4579,7 +4575,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `p = (ζ − 1)^{p−1} ∏_k (1 + ζ + ⋯ + ζ^k)`, the product is `≡ −1` (Wilson), so `π/(ζ − 1)` is a unit whose
   `(p − 1)`-th power is `≡ 1`, and `σπ/π ≡ σ(ζ − 1)/(ζ − 1) ≡ a` when `σζ = ζ^a`.
 - **Classical link.** Our route reached Fontaine–Laffaille's computation of rank-one objects (1982) and Serre's
-  fundamental character of level 1 (1972) `[memory]`. No novelty is claimed.
+  fundamental character of level 1 (1972) `[memory]`.
 - **Could parallel.**
   - Fibre: one uniformiser `π = (−p)^{1/(p−1)}` carries both the filtration (jumps) and the inertia character, so
     "jump `j` ↦ `ω^j`" is one fact seen twice.
@@ -4609,7 +4605,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   classical); the automorphisms of `j = 0` curves (Silverman, *AEC* III.10.1); the shape of Faltings's isogeny
   theorem on the `ℤ[ρ]` sublattice `[memory]`. Our links that reached them: the change of variables `(ζ², 0, 0, 0)`
   as the CM action (TauCeti has only the Gaussian `CMAction`), the conjugation of `T_ℓ[α]` through `σζ`, and the
-  Zeta12 ideal sums for `ψ²`. No novelty is claimed. The identification of the target with
+  Zeta12 ideal sums for `ψ²`. The identification of the target with
   `H²_ét(E × E, ℤ_ℓ(1))` (Künneth, Weil pairing) is not formalised, as in S75.
 - **Could parallel.**
   - Fibre: with S75's `E_i × E_i`, the two halves of `ℚ(ζ₁₂)` now carry the same theorem, ranks `3 → 4` over `ℚ` and
@@ -4653,7 +4649,6 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - the mild (Duhamel) formulation of Kato and Fujita–Kato;
   - viscous blow-up of the dyadic model for `α < 1/4` (Katz–Pavlović 2005);
   - the Galerkin flow of Leray (1934) and Hopf (1951), as a Mathlib `Flow`.
-  No novelty is claimed.
 - **Could parallel.**
   - Fibre: the energy again. Energy neutrality of the nonlinearity is what makes the Galerkin
     flow global and the inviscid flow live on spheres.
@@ -4688,7 +4683,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Theorem 5.4, cusp part); Shimura's lemma on `c(tn²)` and the formal correspondence (Shimura 1973); Cohen's numbers
   and relations (Cohen 1975) `[memory]`. Our links that reached them: the Maass lift with the Eichler–Zagier §6
   intertwining (S66 `Hub/`), and the Bell/Euler-product hub (`CauchyDirichlet/Bell`, `Hub/RamanujanEuler.cohenAF`
-  extended from `σ₁` to `σ_{2k−3}`). No novelty is claimed.
+  extended from `σ₁` to `σ_{2k−3}`).
 - **Not yet.** That `Σ λ(n)qⁿ` is a modular form in `S_{2k−2}`: the Shimura correspondence proper. Routes compared in
   `ShimuraPlus.lean`'s docstring: the Niwa–Shintani lift in Borcherds' form for `A₁ ⊕ U` (recommended: its theta
   kernel uses the Weil representation of `Braiding/RankOnePlus.lean`, so the work is the unfolding); Shimura's
@@ -4725,7 +4720,6 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   docstring, not formalised; Fontaine's truncation of the valuation ring (1993 §3.2; TauCeti's
   `Valuation.PeriodTruncation`); Fontaine–Laffaille's exactness on weights `[0, p − 2]` (1982); Serre's peu ramifié
   classes (1987) `[memory]`. Our links: the sign comparison with the wild period, and the Artin–Schreier root.
-  No novelty is claimed.
 - **What stays cited.** The comparison: a crystalline lattice gives an FL module `E` with `T*(E)` on this period equal to
   the given representation (essential image, full faithfulness). Not yet proved: exactness for general `E` of length
   two (dévissage); the inertia-only form of non-splitting (needs a `σ ∈ I` with `ω(σ)^j ≠ 1`); for `j = 1`, the
@@ -4764,7 +4758,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** The rapidly convergent series for `L′(f, 1)` at root number `−1` (Buhler–Gross–Zagier 1985;
   Cremona, *Algorithms*, §2.13) and `L′(37a1, 1) ≈ 0.3060` (calibration only); Eichler's theta series of quaternion
   orders for the newform; Mazur–Swinnerton-Dyer on 37a1 `[memory]`. Our links: the theta-series newform from S52, its
-  lattice box count as the coefficient bound, and the Fricke sign read off from `a₃₇`. No novelty is claimed.
+  lattice box count as the coefficient bound, and the Fricke sign read off from `a₃₇`.
 - **Could parallel.**
   - Fibre: the parity. The root number `−1` forces an odd order; the series makes it exactly 1; the descent of S51 makes
     the rank exactly 1. Three routes to one parity.
@@ -4811,7 +4805,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Surjectivity of the tame character on inertia (Serre, *Propriétés galoisiennes* 1972, §1.3);
   "très ramifié" for `c ≠ 0` (Serre 1987) `[memory]`; Frobenius acting through `unr(u)` (Fontaine–Laffaille 1982).
   Our links: the counting argument (`p²` against `p`) that puts one of the two split lines off the sub, and the
-  Frobenius lift on our own period. No novelty is claimed.
+  Frobenius lift on our own period.
 - **Not done.** The `j = 1` Kummer class (Serre's peu ramifié line) needs an explicit Kummer cocycle on `crisPeriod`;
   dévissage for general `E` of length two; the identification of the local group at `v` with `G_{ℚ_p}` (here `κ` is
   an input); the full residue-field Frobenius (`x ↦ x^p` on the residue field of `ℚ̄_p`).
@@ -4841,7 +4835,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Shimura (1973); Niwa (1975) and Shintani (1975) for the theta kernel; Kohnen (1980) for the
   plus space; Siegel's majorant for an indefinite lattice of signature `(2, 1)`; Cohen (1975) and Kohnen for the
   Eisenstein line `[memory]`. Our links: the eigen/ray equivalence on coefficient functions, and the `z`-side
-  modularity as a reindexing. No novelty is claimed.
+  modularity as a reindexing.
 - **Construction sheet (open).** (1) The `τ`-side: `v^{1/2}Θ` modular of weight `k − ½` on `Γ₀(4)` in the plus
   space, by Poisson summation; the cheaper route is Borcherds' Theorem 5.2, Poisson in one `U`-coordinate, leaving
   a one-variable Gaussian identity (Mathlib has 1-D Poisson and `fourierIntegral_gaussian_pi`). (2) Convergence
@@ -4880,7 +4874,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Deuring; Silverman, *AEC* III.9–10 and VI.5.5 (`End = ℤ[ρ]` for `j = 0` in characteristic 0,
   reached through the differential constant read algebraically), II.2.2 (`σ([α]) = [σα]`); Tate's conjecture for
   `E_i × E_ρ` (here conditional on the named input); Mackey's induction for the cross term, used as a shape
-  `[memory]`. No novelty is claimed.
+  `[memory]`.
 - **Could parallel.** Fibre: two CM fields that meet only in `ℚ` leave `Hom(E_i, E_ρ) = 0`, so the cross term adds
   no cycles and its `L`-function no pole: the table's off-diagonal entry is 2, the two "product" classes.
 ### 1.153 The inviscid Galerkin flow preserves Lebesgue measure and Kraichnan's absolute equilibria; the viscous Galerkin flows have Leray–Hopf weak limits in Fourier variables (8 Dec 2026)
@@ -4910,7 +4904,6 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - global weak solutions with the energy inequality (Leray 1934, Hopf 1951), in the
     Fourier–Galerkin form of Constantin–Foias, with compactness by Tychonoff on `ℤ³ × ℚ` and
     equicontinuity.
-  No novelty is claimed.
 - **Could parallel.**
   - Fibre: the energy. It fixes the spheres and the Gibbs densities of the inviscid flow, and its
     dissipation integral makes the tails of `B_k` uniformly small in the viscous limit.
@@ -4945,7 +4938,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** The rapidly convergent series for `L^{(r)}(1)` (Buhler–Gross–Zagier 1985; Cremona, *Algorithms*,
   §2.13); BSD's rank clause for 389a1 given modularity. Our links: the Fricke sign from TauCeti giving the
   functional equation of `ψ`, the second-derivative extension of 1.149's `L′` method, and the certified lower bound
-  by exact rational arithmetic on `K`. No novelty is claimed.
+  by exact rational arithmetic on `K`.
 - **Construction sheet (the newform at 389).** The quaternion algebra ramified at `{389, ∞}`, a maximal order and its
   33 right ideal classes; their norm forms give theta series in `M₂(Γ₀(389))`; Brandt matrices `B(n)`; the rational
   `a₂ = −2` eigenvector of `B(2)` gives `f`. Missing: theta transformation for these quaternary lattices; exact Gram
@@ -4974,7 +4967,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `σβ = ζ^bβ`, and `σg = a·g` whenever `σζ = ζ^a`: the extension class of `T*(M)` is the Kummer cocycle of `1 + pk`.
 - **Classical link.** Serre (1987), §2.4: peu ramifié classes are Kummer classes of units `[memory]`; Fontaine–Laffaille
   (1982). Our links: the truncated logarithm with the congruences `C(p − 1, i) ≡ (−1)^i`, `C(p, i + 1)/p ≡ (−1)^i/(i + 1)`,
-  and the count `#T*(M₁(1)) = p` that pins the Kummer multiple. No novelty is claimed.
+  and the count `#T*(M₁(1)) = p` that pins the Kummer multiple.
 - **Not done.** Dévissage for general `E` of length two; existence of `β` stated as a lemma (it is assumed);
   Kummer theory `H¹(μ_p) ≅ ℚ_p^×/p` as an isomorphism (here the explicit cocycle equality).
 - **Could parallel.** Fibre: the logarithm truncated at `p` is the Fontaine–Laffaille period map in weight one; the
@@ -5020,7 +5013,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   corpus's bilinear relation at level 11 read as a lattice covolume (giving Zagier's formula and
   `L(Sym² f, 2) = 2π·Area/11`); TauCeti's uniformisation with our covolume lemma (Silverman's formula); the corpus's
   `η(ρ)` (Deligne's constant); TauCeti's Kronecker limit formula (the maximum at `ρ` from Epstein minimality).
-  No novelty is claimed; Szpiro's conjecture itself is open and is not approached.
+  Szpiro's conjecture itself is open and is not approached.
 - **Open.** Discharge `EpsteinMinimalAtRho` (Montgomery's `θ(ρ, t) ≤ θ(τ, t)` then Mellin, or Cassels/Ennola; the
   corpus has the critical point at `ρ` for every `s` and the `s → ∞` limit, Hermite's systole); Eichler–Shimura at
   level 11 for `ModularParametrization11`.
@@ -5055,7 +5048,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Hasse; Mackey induction; Hecke (1918, 1920) and Landau for Hecke `L`-functions; the 3-4-1
   inequality (de la Vallée Poussin, Mertens); Deuring and Silverman *AEC* III.6 (`c(f̂)c(f) = deg f`) `[memory]`.
   Our links: the differential constant (1.152) carried to `Hom` and to the Gaussian curve; the comparison that rules
-  out S69's `ψ`. No novelty is claimed.
+  out S69's `ψ`.
 - **Open.** Build `Ψ₀` as a `UnitaryIdealWeight` on `𝓞(ℚ(ζ₁₂))` with the coefficient identity (S69's `PsiIdeal`,
   `PsiPrimes`, `HeckeSplit` as templates; the CM formulas for `a_p(32a)`, `a_p(27a)`); the two cancellation bounds
   for `Ψ₀`, `Ψ₀²` (lattice sums with a harmonic weight over a fundamental domain for the unit `2 + √3`).
@@ -5088,7 +5081,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Fontaine–Laffaille (1982): `T*` exact on weights `[0, p − 2]`, and the Ext groups of rank-one
   objects; Kummer theory for `ℚ_p^×/p` (Serre, *Corps locaux*) `[memory]`. Our links: dévissage by the explicit lift
   and the splitting of the filtration; the classification read off from where the lift can sit; Hensel through
-  Mathlib's `hensels_lemma`. No novelty is claimed.
+  Mathlib's `hensels_lemma`.
 - **Not done.** `H¹` as a quotient group (here cocycles modulo coboundaries, as relations); the line `{[1 + pk]}` as
   all of the unit part of `H¹`; non-splitting for `a = b`, `u = u′`, `c ≠ 0`.
 - **Could parallel.** Fibre: the order of the two jumps decides everything: below, the extension splits; above, it
@@ -5120,7 +5113,6 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Montgomery, *Minimal theta functions* (1988); Rankin (1953), Cassels (1959), Ennola and Diananda
   (1964); Kronecker's first limit formula (TauCeti `tendsto_epsteinZeta_sub`); Deligne (1984). Our links: the corpus's
   Mellin identity for the Epstein theta as the bridge; the hexagonal norm's gap at 2 as the cusp estimate.
-  No novelty is claimed.
 - **Open.** Montgomery's x-monotonicity from the Jacobi triple product (TauCeti `jacobiTheta_eq_tprod`,
   `hasSum_qTheta_mul_tprod_one_sub_pow`), with quantitative bounds on the factors; the y-monotonicity on `Re τ = ½`,
   where `Θ = θ₃(4ty)θ₃(t/y) + θ₂(4ty)θ₂(t/y)`.
@@ -5149,8 +5141,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `c(|D|)`: `D = −4` realises `t = 4`.
 - **Classical link.** Borcherds, *Automorphic forms with singularities on Grassmannians* (1998), Theorem 5.2 and §7;
   Niwa (1975); Shintani (1975); Kohnen (1980, 1985) for the twist by genus characters `[memory]`. Our links: the
-  plus-space theta laws of `PlusSpaceConverse` reused for the `(2, 1)` lattice; the parity obstruction. No novelty
-  is claimed.
+  plus-space theta laws of `PlusSpaceConverse` reused for the `(2, 1)` lattice; the parity obstruction.
 - **Construction sheet (open).** CS-1, the twist: Poisson in `c ≡ c₀ (mod |D|)` and a Gauss sum in `c₀` (for `D = −4`,
   S69's `gaussSum_chiFour = 2i`, `symplFT_chiWeight`, `hasSum_shift_phase`; for `D = −3`, `i√3`), with `χ_D` on forms
   from TauCeti's `genusChar`. CS-2, the `s^λ` Taylor coefficient. CS-3, integrability over `F₁` for the twisted
@@ -5187,7 +5178,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Eichler (1955), the basis problem and the commutation relation; Pizer (1980), Brandt matrices;
   Sturm (1987); Buhler–Gross–Zagier (1985), analytic rank 2 for 389a1. Our links: the level-37 route of 1.149
   carried to 389 (TauCeti's lattice theta on `Γ₀(N)`); the constant-`C` Mellin chain, which avoids Hasse/Deligne for
-  `f`. No novelty is claimed.
+  `f`.
 - **Open.** `Traces389` at all `p > 61` (Eichler–Shimura for `X₀(389)`, absent from the libraries); `|a_p| ≤ 2√p` for
   `f` (Deligne/Hasse), no longer needed for the rank.
 - **Update (14 Dec 2026).** No input remains: `coeffs389` (to `q⁶⁵⁰`), `traces389`, `coeff_eq_LFunction_389a1` and `analyticOrderNatAt_eq_two_389a1` are theorems (`BSDLadder/Coeffs389/Proof.lean`; entry 1.255).
@@ -5214,7 +5205,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Kohnen, *Fourier coefficients of modular forms of half-integral weight* (1985), the `D`-th
   Shimura kernel; Borcherds (1998), Theorems 4.1, 5.2, 7.1; Bruinier–Ono §4; Niwa; Shintani; Eichler–Zagier §5
   `[memory]`; Ireland–Rosen ch. 6 (Gauss sums). Our links: S69's `χ₋₄` Gauss sum reused as the finite Fourier
-  transform; the parity of 1.160 explained (the twist makes `T_μ` odd in `s`). No novelty is claimed.
+  transform; the parity of 1.160 explained (the twist makes `T_μ` odd in `s`).
 - **Construction sheet (open).** CS-3: exponential decay of plus cusp forms at the cusp (the bound of 1.160 is not
   integrable against a bounded kernel), the dictionary `H ↦ (h₀, h₁)`, measurability and `∫_{F₁} v^{−2} < ∞`. CS-4:
   the `SL₂(ℤ)` law termwise and unfolding (Borcherds 7.1), Fubini on the strip, the `u`-integral picking
@@ -5255,7 +5246,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   (`LatticePointCount`, `BoundaryCount`): unweighted; `git grep` on morley-smith-formal origin/main: nothing.
 - **Classical link.** Hecke (1918, 1920), Größencharaktere and their L-functions; Landau's lattice-point method;
   Mackey induction `[memory]`. Our links: the weighted count built on TauCeti's cells; the mean-zero integral by a
-  rotation. No novelty is claimed.
+  rotation.
 - **Open.** Discharge `CrossDictionary`: (a) class number one (S69's `psiCI_span`); (b) the sum over ideals as `1/12`
   of the sum over integers in the cone (Mathlib's `integerSet` equivalences); (c) `Ψ(α) = χ(α mod 12)·τ(α)²·τσ₅(α)·τσ₇(α)`
   with the embedding matched to the place; (d) the lattice `12𝒪` and its cosets; (e) the scaling `N ≤ x`.
@@ -5277,7 +5268,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `Φ(z) = ∫_𝒟 density`: `Φ(z + 1) = Φ(z)`, `Φ(−1/z) = z^{2k−2}Φ(z)`, so `Φ` is a `SlashInvariantForm` of weight
     `2k − 2` for `SL₂(ℤ)`. Termwise: `twTerm(τ + 1, (a, d)) = e(−μ/4)·twTerm(τ, (a, d + a))`, the second generator law.
 - **Classical link.** Shimura (1973), Niwa (1975), Shintani (1975), Kohnen (1985): the lift as a theta integral;
-  Eichler–Zagier Theorem 5.4 `[memory]`. No novelty is claimed. Not yet shown: that `Φ` is holomorphic, vanishes at
+  Eichler–Zagier Theorem 5.4 `[memory]`. Not yet shown: that `Φ` is holomorphic, vanishes at
   `i∞`, is nonzero, or equals `Σ_n Σ_{d|n} χ₋₄(d)d^{k−1}c(4n²/d²)qⁿ`.
 - **Construction sheet (open).** The kernel in Borcherds' form at the `s^λ` level; the termwise law for every `γ` and
   the split of `ℤ² ∖ 0` into multiples of primitive pairs (`RankinSelberg/CosetSum.cosetOfPair`); unfolding with
@@ -5316,7 +5307,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Montgomery, *Minimal theta functions* (1988), second step; Conway, *The sensual (quadratic)
   form* (1997), the topograph; Rankin–Cassels–Ennola–Diananda; Kronecker's first limit formula; Deligne (1984). Our
   links: the lattice inequality at `ρ` (vanishing linear terms by the units) as a single route that replaces
-  Montgomery's first step; the topograph relation as the estimate near `ρ + 1`. No novelty is claimed.
+  Montgomery's first step; the topograph relation as the estimate near `ρ + 1`.
 - **Open.** `SixTermFar` in Lean: either the 85 boxes (three Taylor bounds and one quadratic bound each, `norm_num`),
   or the equal-variable route (at fixed `s` the sum `Σ e^{−πb_i}` is least on the arc `|τ| = 1`, leaving one variable).
 - **Could parallel.** Fibre: the topograph relation `Σ b² = s²/2 + (2/√3)s` is the hexagonal lattice's Pythagoras;
@@ -5348,7 +5339,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Hecke (1918, 1920), Größencharaktere; Deuring (1953), `L`-functions of CM elliptic curves; Tate,
   *Algebraic cycles and poles of zeta functions* (1965). The pole statement is classical. Our links: the weighted
   transfer from ideals to the fundamental cone, for any PID ring of integers; the lattice-point route (1.163) to
-  Hecke cancellation in place of Hecke's functional equation. No novelty is claimed.
+  Hecke cancellation in place of Hecke's functional equation.
 - **Open.** None in this chain. With 1.145 (`E_ρ × E_ρ`) and S62 (`E_i × E_i`), all three products of the two CM
   curves now have Tate in `L`-function form for `H²`; `summatory_psi_pow` holds for every power `e`, which is what
   higher-degree pieces (`H⁴` of `E_i² × E_ρ²`) need.
@@ -5378,7 +5369,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Montgomery, *Minimal theta functions* (1988); Rankin (1953), Cassels (1959), Ennola and Diananda
   (1964); Kronecker's first limit formula and Chowla–Selberg at `ρ`; Deligne, *Preuves des conjectures de Tate et de
   Shafarevitch* (1984). Our links: the lattice inequality at `ρ` with Conway's topograph relation (1.165) in place of
-  Montgomery's first step; the box cover as the only numerical step, done exactly. No novelty is claimed.
+  Montgomery's first step; the box cover as the only numerical step, done exactly.
 - **Open.** None in this chain. Lane E's remaining input is `ModularParametrization11` (1.156).
 - **Could parallel.** Fibre: the hexagonal lattice is extremal for every Gaussian test function at once (Montgomery),
   hence for every completely monotone one (Epstein zeta, the height); Cohn–Kumar–Miller–Radchenko–Viazovska's universal
@@ -5404,7 +5395,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     square `−π(yn/2 + is/(πy))²/v`, and a Cauchy estimate on `|s| = πy²/16` bounds `∂^λ` by
     `λ!(16/(πy²))^λ·2e^{−πy²n²/(8v) + πy²/(64v)} Σ_j e^{−πj²v}`.
 - **Classical link.** Shintani (1975), Niwa (1975), Kohnen (1985) `[memory]`; the Rankin–Selberg unfolding (S69's
-  `integral_strip_eq_fdo_tsum` at level one, here with complex values). No novelty is claimed.
+  `integral_strip_eq_fdo_tsum` at level one, here with complex values).
 - **Open.** (3′) the domination: `Σ_n e^{−cn²/v}`, `Σ_j e^{−πj²v}` by geometric series, `|h₀|` by `exists_bound_petNorm`
   and `exists_norm_hMu_le_exp`, finiteness of `∫ B(v) dv/v²`, measurability via Cauchy's formula and
   `continuousOn_tsum`; (4) the `u`-integral picking `c(4j²)`; (5) the `v`-integral, which needs `K_{m+½}` in closed
@@ -5444,7 +5435,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Hecke (1918, 1920) and Landau: continuation and edge non-vanishing for Größencharaktere;
   Tate (1965); Murasaki (1969) and Imai (1976): the Hodge ring of a product of elliptic curves is generated by
   divisors; Pohlmann (1968): Tate for CM abelian varieties with that property `[secondary sources]`. Our links: the
-  lattice models on Mathlib's fundamental cone for every character needed. No novelty is claimed.
+  lattice models on Mathlib's fundamental cone for every character needed.
 - **Open.** A Galois model of the `H⁴` classes (as `MixedRho` for `H²`); `Λ⁴` of the Künneth factors as an identity
   of Dirichlet series in Lean; Artin formalism in Lean. (The second and third done, and the first as a sign model, in 1.175.)
 - **Could parallel.** Fibre: the `χ₁₂` class over `ℚ(√3)` is a product of two divisors neither of which is defined
@@ -5569,8 +5560,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   here as `aJ_{ν+1} = νJ_ν + bJ_{ν−1}` with no Bessel function defined; Krall and Frink (1949), Grosswald, *Bessel
   Polynomials* (1978) `[memory]`: the reverse Bessel polynomials; Shintani (1975), Niwa (1975) `[memory]`: the vanishing of
   one sign of `j` is the archimedean step that leaves only the `χ₋₄`-twisted Dirichlet series. Our link: the
-  `v`-integral reached the Bessel closed forms through real-variable recurrences and the operator `d/dX − 2`. No
-  novelty is claimed.
+  `v`-integral reached the Bessel closed forms through real-variable recurrences and the operator `d/dX − 2`.
 - **Open.** (5′) differentiation under the `v`-integral, `λ` times, with the `e^{−c/v}` absorption of `absorb_le`, and
   the chain rule from the `s`-coefficient to `∂_w`; (4) the `u`-integral, picking `c(4j²)` by orthogonality after
   swapping with the bounds above; (5) the exchange of `Σ_{n,j}` with `∫ dv/v²`; (6) the match
@@ -5608,7 +5598,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   the elliptic logarithm (Silverman, VI.3 `[memory]`); Manin's constant `1` for 11a1 (Manin 1972, Edixhoven 1991,
   Cremona's tables `[memory]`); Zagier (1985) at `deg φ = 1`; Ogg (1973): the cuspidal class `(0) − (∞)` has order 5.
   Our link: equality of the invariants `g₂`, `g₃` through a weight-0 modular function, with Fricke's functions built
-  from `E₄`, `E₂*` and the corpus's `η²(z)η²(11z)`; no covolume numerics. No novelty is claimed.
+  from `E₄`, `E₂*` and the corpus's `η²(z)η²(11z)`; no covolume numerics.
 - **Survey, 8 Dec 2026.** morley-smith-formal origin/main (git grep: modular parametri, manin constant, elliptic log,
   `X₀(11)`, periodLattice): only BirchSwinnertonDyer/{Curve11, Curve11ThreeInputs, ManinLattice11, GeodesicFive} and
   BirchSwinnertonDyerCM/Period27Lattice, which state Manin's constant as an input; the workshop has the same inputs
@@ -5651,7 +5641,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   modules; Serre (1987, §2.4) `[memory]`: for a Tate curve, `E_q[p]` is peu ramifié iff `p | v(q)`, with class the Kummer
   class of `q`; Kummer theory of `K̄ˣ/q^ℤ`. Our link: the comparison is the explicit bijection
   `ζ^i(βγ)^j ↔ i(π ≫ g_ζ) + j f_β` on the truncated crystalline period of 1.148, and the lane's `j = 1` extension
-  (1.155) is the Tate curve's `p`-torsion. No novelty is claimed.
+  (1.155) is the Tate curve's `p`-torsion.
 - **Open.** The comparison `Φ` of 1.150 is no longer an input for Tate curves with `p | v(q)`; it stays for good
   ordinary reduction (the Serre–Tate parameter in `1 + 𝔪_{W(𝔽̄_p)}` with a Frobenius twist; none of the libraries has
   Serre–Tate) and for the crystalline lattice of `ρ_f` in weight `k ≤ p − 1`. Not started: the irreducible rank-two
@@ -5701,7 +5691,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Hecke and Deuring: `L`-functions of CM curves; Murasaki (1969) and Imai (1976): divisors generate the Hodge ring of
   a product of elliptic curves; Tate (1965) `[secondary sources]`. Our links: the 19 subset types checked by kernel
   decision; Artin formalism as `normCoeff` identities of arithmetic functions over Mathlib's ideals; the Bell series
-  of a ten-fold convolution as the Euler factor. No novelty is claimed.
+  of a ten-fold convolution as the Euler factor.
 - **Open.** The genuine Galois action on `Λ⁴V_ℓ` and the classes `D₄`, `D₃` as divisors (graphs, as in
   the four curves of S43); `p = 2, 3`; the Rankin–Selberg object.
 - **Could parallel.** Fibre: a Tate class is a neutral state. With `uū = vv̄ = p` the monomials of weight `p²` are
@@ -5740,7 +5730,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   (1980, 1985): the plus space and the coefficient formula `Σ_{d | N} (D/d)d^{λ−1}c(|D|N²/d²)` at `D = −4`
   `[memory]`. Our links: the `v`-integral through 1.172's reverse Bessel polynomials and a holomorphic family in `w`;
   the cusp form built from its `q`-series and the `S`-law (`Siegel.cuspFormOfQSeries`) rather than from the
-  Petersson-adjoint characterisation. No novelty is claimed.
+  Petersson-adjoint characterisation.
 - **Open.** The witness `h = phiTenPlus` (`Siegel/PlusSpaceCusps.lean`, weight 19/2, `λ = 9`), lifting into
   `S₁₈ = ℂ·ΔE₆`; Hecke equivariance as operators; Waldspurger and Kohnen–Zagier.
 - **Could parallel.** Fibre: the only surviving terms are `j < 0`, one half of the lattice, and the lift reads off
@@ -5786,7 +5776,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   at 11; Manin (1972), Edixhoven (1991): Manin's constant; Silverman, *Advanced Topics* V.2, Cremona §3.7: the real
   period `[memory]`. Our links: Fricke's integral parametrization (1.173) in place of the Jacobian of `X₀(11)`; the
   Cartier operator only at `q⁰`; Hecke's `O(n)` and the recursion in place of a certified `sup y|f|`, so the finite
-  check is `p ≤ 5`. This is route (i)–(v) of 1.170 with step (iii) improved. No novelty is claimed.
+  check is `p ≤ 5`. This is route (i)–(v) of 1.170 with step (iii) improved.
 - **Literature, 8 Dec 2026** (`docs/LITERATURE-MODULARITY-ROUTES.md`). The Cartier step is Katz (1973), Lemmas
   3.6.1 and A3.3.3, and Honda (1968), Corollary 3; the closing combination (Hecke `O(n)`, Hasse, Mazur's congruence
   mod 5) was not found for 11a1. The FLT repository `anthropics/fermats-last-theorem` has the Cartier operator as
@@ -5829,7 +5819,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `J_{k,1} ≅ S⁺_{k−½}`; Maass, Andrianov, Zagier (1979–81): the Saito–Kurokawa lift, `λ_χ₁₀(p) = a_f(p) + p^{k−1} +
   p^{k−2}`; Kohnen and Zagier (1981) `[memory]`. Our links: the `D = −4` theta lift of 1.176 meets Mathlib's
   `S₁₈ = ℂ·ΔE₆` and TauCeti's level-one Hecke operator; S66's `chi10_two` (`Hub/SpinorFactor`), which took
-  `λ(2) = 240` and `τ₁₈(2) = −528` from a script, now has both from Lean. No novelty is claimed.
+  `λ(2) = 240` and `τ₁₈(2) = −528` from a script, now has both from Lean.
 - **Open.** Kohnen–Zagier in Lean (Petersson norms in half-integral weight on `Γ₀(4)`, the twisted central value,
   adjointness of the lift); `T(n)` for composite `n`; a second witness, so that the lift is seen to be injective.
 - **Could parallel.** Fibre: one coefficient `c(4) = −2` of a half-integral weight form fixes the whole weight-18
@@ -5869,7 +5859,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Serre (1972) §1: fundamental characters of level 2, `ω₂` on a supersingular `E[p]`; Tate
   (1959), Silverman *Advanced Topics* V: `E_q(K̄) ≅ K̄ˣ/q^ℤ`; Serre (1987) §2.4: peu and très ramifié; Fontaine and
   Laffaille (1982): sub-objects and extensions `[memory]`. Our links: `ω₂` counted on 1.148's truncated period by
-  a degree-`p²` root count; the uniformization descended from complete subfields to `ℚ̄_p`. No novelty is claimed.
+  a degree-`p²` root count; the uniformization descended from complete subfields to `ℚ̄_p`.
 - **Open.** Supersingular `E[p] ≅ T*(M(u))` through the formal group (`[p](T)` of height 2, Newton polygon slope
   `1/(p² − 1)`), first for `E_i` at `p ≡ 3 (mod 4)`; Serre–Tate for good ordinary reduction (connected–étale sequence
   from `kerReduction`, the unit root); Frobenius on `M(u)`.
@@ -5903,7 +5893,6 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Cremona, *Algorithms* §3.7; Silverman, *Advanced Topics* V.2: the real period; Silverman X.4,
   Schaefer and Stoll (2004): descent by isogenies `[memory]`. Our links: the lattice-to-integral bridge of 1.177
   extended to the outer branch; TauCeti's Selmer framework met with the corpus's Mordell–Weil groups at conductor 11.
-  No novelty is claimed.
 - **Open.** The Selmer bound (route above); `Ш[3]` (no rational 3-isogeny; a full 3-descent); `Ш[p]`, `p ≥ 7`;
   the Atkin–Swinnerton-Dyer congruences.
 - **Could parallel.** Fibre: for `Δ > 0` the lattice is rectangular, `ℤω ⊕ ℤω′` with `ω′` imaginary, and the two
@@ -5925,7 +5914,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `n = 0`.
 - **Classical link.** Cartier (1957), Manin (1961): `C(ω) = Hω`; Atkin and Swinnerton-Dyer (1971): the congruences;
   Honda (1968): their formal-group form `[memory]`. Our links: the power-series model of a formal point (1.177), the
-  extraction identity `C(F·G(q^p)) = C(F)G`, and the `ℤ⟦q⟧` lift for `C(A^{p−1}dA) = dA`. No novelty is claimed.
+  extraction identity `C(F·G(q^p)) = C(F)G`, and the `ℤ⟦q⟧` lift for `C(A^{p−1}dA) = dA`.
 - **Open.** The corollary for 11a1 through `relZ`; the Selmer bound of 1.180, whose missing pieces are (a) a rational
   kernel point of Vélu's isogeny as a point (TauCeti's `Isogeny.ker` is on the function field), (b) the Kummer
   identification `H¹(ℚ, E[φ̂]) ≅ ℚˣ/ℚˣ⁵` compatible with restriction to completions, (c) Schaefer's formula at
@@ -5968,8 +5957,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Deuring: the CM eigenline decomposition; Weil, Lang: `NS(E × E) = ℤ² ⊕ End(E)` through graphs;
   Tate (1965), Pohlmann (1968): Tate classes of CM abelian varieties; Serre and Tate (1968), Néron–Ogg–Shafarevich,
   SGA 7 IX: inertia invariants and the bad Euler factor `[memory]`. Our links: Mathlib's exterior-power basis with
-  block-monomial maps acting by signed permutations; S43's four curves and S75's cycle classes as the divisors. No
-  novelty is claimed.
+  block-monomial maps acting by signed permutations; S43's four curves and S75's cycle classes as the divisors.
 - **Open.** As in "Not in Lean"; the first is the step that makes the ranks the full Tate conjecture count.
 - **Could parallel.** Fibre: at a good prime all 70 monomial lines of `⋀⁴V` contribute to the Euler factor; at 2 and 3
   a finite group (`Q₈`, dicyclic of order 12) acts on the eight fermion modes of 1.175 by signed permutations, and
@@ -6009,7 +5997,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   isomorphism; Maass, Andrianov, Zagier: Saito–Kurokawa; Atkin and Li (1978): Fricke eigenvalues of twists;
   Cremona, Dokchitser (2004): central values as series; Kohnen and Zagier (1981) `[memory]`. Our links: the corpus's
   `T(p²)` chain with TauCeti's Hecke operators; S75's `TwistFricke`; the diagonal of 1.164's pairing as the
-  Petersson norm. No novelty is claimed.
+  Petersson norm.
 - **Open.** (c), (d) as above; then Kohnen–Zagier at `D = −4` for the witness, and the non-vanishing.
 - **Could parallel.** Fibre: the central value is a sum of `τ₁₈(j)` against one incomplete gamma kernel, the same
   shape as Lerch's formula (row 8) and the rank series for 37 and 389 (row 3): a rapidly convergent kernel sum
@@ -6044,7 +6032,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Hazewinkel: the functional-equation lemma; Mazur and Swinnerton-Dyer (1974): `X₀(37)`; Silverman V.2.3.1: the
   characteristic polynomial of Frobenius `[memory]`. Our links: the parametrization in theta series of S52's
   lattices; the Hecke recursion read as Hazewinkel's functional equation. This is 1.170's formal-group route; the
-  Hecke-bound route fails at 37 (`C = 2πe·sup y|f| ≈ 2.82 > 1`). No novelty is claimed.
+  Hecke-bound route fails at 37 (`C = 2πe·sup y|f| ≈ 2.82 > 1`).
 - **Open.** BSD's leading coefficient for 37a1 (`Ω = 2ω` from 1.180, the regulator of `(0, 0)`, `Ш` as input); the
   generic theorem at 389 once a parametrization's logarithm identity is proved; 11a1 by the same route as a check.
 - **Could parallel.** Fibre: 1.177 and 1.184 read the same object, an integral `q`-parametrization, two ways: mod
@@ -6077,7 +6065,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Serre (1972) Prop. 12 and §1.11: `ω₂` in supersingular reduction, `ω` on the connected part in
   ordinary reduction; Lubin and Tate (1966): the Newton polygon of `[p]`; Fontaine and Laffaille (1982); Deuring
   (1941) `[memory]`. Our links: 1.179's `ω₂` object and nearest-root comparison; 1.148's wild period for the rank-one
-  part. No novelty is claimed.
+  part.
 - **Open.** As in "Not in Lean". Lane E's `CartierHasse` (`a_p ≡ [T^{p−1}]` of the invariant differential) and
   lane D's `FormalEichlerShimura` (Frobenius on formal points, `π² − a_pπ + p = 0`) are the natural bridges for
   `ā = ā_p` and `ū = −1`.
@@ -6126,7 +6114,6 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - TauCeti's orthogonality bound, Tate algorithm and `finiteKummerRatio_eq_of_isMinimal`, fed by our `φ*ω₁ = ω₃`;
   - the Cartier/Hasse lane (1.177, 1.181) for the congruences.
 
-  No novelty is claimed.
 - **Open.**
   - `Ш(11a1)[3]` and `Ш[p]` for `p ≥ 7`. Classically these come from Kolyvagin's Euler system of Heegner points
     with Gross–Zagier, or a full 3-descent for `p = 3`. Whether to attempt them is the owner's question, together
@@ -6181,7 +6168,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
   Our links reaching classical results: TauCeti's `q`-expansions with exact convolution, for the `τ` table;
   the corpus's exact-`ℚ` tail technique (`finBoundQ`, as for 37a1's `L′`), for positivity; the corpus kernel
-  majorant (`majK`, `norm_twKer_le`) made uniform on `𝒟`, for adjointness. No novelty is claimed. Absence of a
+  majorant (`majK`, `norm_twKer_le`) made uniform on `𝒟`, for adjointness. Absence of a
   `τ(n)` table and of Poincaré series was checked on 8 Dec, by grep for `τ(5)`, `τ(7)` and `τ(11)` across Mathlib,
   TauCeti, the corpus and morley-smith-formal; TauCeti `NumberTheory/ModularForms` was listed (60 entries).
 - **Open.**
@@ -6259,7 +6246,6 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - the S54 Gauss-sum traces;
   - the `A² = a²` eigenspace formula, for the split.
 
-  No novelty is claimed.
 - **Open.**
   - (iv), by one of three routes:
     - (A) potential good reduction with Kraus's conditions at 2 and 3, to exclude good reduction over any
@@ -6315,8 +6301,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Vélu (1971); the Atkin–Swinnerton-Dyer congruences; Serre (1972) on irreducibility for semistable curves.
 
   Our links reaching classical results: Mathlib's power series of `℘` and TauCeti's lattice recovery, rather than
-  a model of the isogeny over `ℤ`; 1.173's `faltingsHeight_E11Q_eq`; the LevelEleven Hecke recursion. No novelty is
-  claimed.
+  a model of the isogeny over `ℤ`; 1.173's `faltingsHeight_E11Q_eq`; the LevelEleven Hecke recursion.
 - **Open.** The two local statements at 3 and 11; `GL₂(𝔽₃)` in Lean; `Ш(11a1)[3]` and `Ш[p]` for `p ≥ 7` through
   S79's Kolyvagin route (lane E's next stage).
 - **Could parallel.** Fibre: the class of 11 is a ladder of three lattices, each of index 5 in the next. The
@@ -6367,8 +6352,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
   Our links reaching classical results: the generic Honda theorem of 1.184 (`FormalES`), now parametrization-driven;
   lane E's Fricke set-up; the theta-series parametrization technique of `X0ThirtySevenCurve`, carried from four
-  lattices at 37 to fourteen of the 22 at 389; TauCeti's Tate algorithm, regulator and `eq_of_sturm_bound`. No novelty is
-  claimed.
+  lattices at 37 to fourteen of the 22 at 389; TauCeti's Tate algorithm, regulator and `eq_of_sturm_bound`.
 - **Open.** `Coeffs389` in the kernel. The four 37a1 pieces now belong to S79 (`docs/S79-HEEGNER-PLAN.md`, G and K).
 - **Update (14 Dec 2026).** No input remains: `coeffs389` (to `q⁶⁵⁰`), `traces389`, `coeff_eq_LFunction_389a1` and `analyticOrderNatAt_eq_two_389a1` are theorems (`BSDLadder/Coeffs389/Proof.lean`; entry 1.255).
 - **Literature, 8 Dec 2026** (`docs/LITERATURE-MODULARITY-ROUTES.md`). Route 1 is a known variant: Honda (1968)
@@ -6425,7 +6409,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - our Fontaine–Laffaille objects (1.179, 1.185), for the shapes.
 
   The searches of 8 Dec 2026 recorded no existing link between `[p]` and the trace: octo (scope everything, five
-  queries), TauCeti grep, and the corpus and morley-smith-formal at `origin/main`. No novelty is claimed.
+  queries), TauCeti grep, and the corpus and morley-smith-formal at `origin/main`.
 - **Open.** As in "Not in Lean". Next is the global use of these shapes: the irreducibility criterion for
   semistable curves that S79's K2 needs (`docs/S79-HEEGNER-PLAN.md`).
 - **Could parallel.** Fibre: `a_p` read three ways at once. It is the `T^p` coefficient of `[p]`, the `T^{p−1}`
@@ -6593,7 +6577,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
   Absence, 8 Dec 2026: `grep -rn` of TauCeti at pin 0ebf08e for `Tate conjecture`, `TateConjecture`,
   `Tate class` found only Tate cohomology in class field theory; `git grep` of morley-smith-formal at
-  `origin/main` found only `TatePoles/PoleCount.lean` (the pole count, no cycles). No novelty is claimed.
+  `origin/main` found only `TatePoles/PoleCount.lean` (the pole count, no cycles).
 - **Open.**
   - The étale cycle class comparison.
   - 1.188's (iv): proved in 1.201 by explicit twists; `det(1 − Xφ)` on `(⋀⁴V)^{I_p}` is done (1.188 with 1.201).
@@ -6646,7 +6630,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Our links reaching classical results: the corpus kernel majorant (`kerC` of 1.187) carried through Fubini;
   TauCeti's binary-quadratic-form classes for the orbit decomposition; S75's Fricke law for the decay of `F`
   at the cusp 0; the identity theorem on `ℍ` in place of contour shifting, which makes the ray integral
-  independent of the direction without estimates in sectors. No novelty is claimed. Absence of Poincaré series,
+  independent of the direction without estimates in sectors. Absence of Poincaré series,
   8 Dec 2026: octo (scope everything) found none; `grep -rli poincare` over Mathlib `NumberTheory` and TauCeti
   `NumberTheory` found only TauCeti's `normalizedPoincare` (GRH reduction); none in the corpus or in
   morley-smith-formal `origin/main`.
@@ -6706,8 +6690,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   the singular modulus; Fricke's coordinates and the parametrization of 1.177's lane (`X0ElevenParametrization`);
   the corpus's Sturm technique on `Γ₀(11)`. Absence, 8 Dec 2026: `grep -rli heegner` over TauCeti at pin
   0ebf08e finds class-number-one files only (`ClassNumberOne/SingularValue` covers `|D| = 3, 11, 19, 43, 67, 163`,
-  not 7); Mathlib only `Chudnovsky.lean`; morley-smith-formal `origin/main` only S48's points. No novelty is
-  claimed.
+  not 7); Mathlib only `Chudnovsky.lean`; morley-smith-formal `origin/main` only S48's points.
 - **Open.**
   - S79 K1 (abstract Kolyvagin), K3 (the index through canonical heights), H2.
   - `P_{−8}`, `P_{−19}`, `P_{−43}` by the same method.
@@ -6812,7 +6795,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
   Our links reaching them: S52's theta series of the maximal orders at 37 and the corpus's `eq_eta11Form_of_coeff`
   at 11, for the basis problem; TauCeti's `correctedE2` with a Sturm bound, for the mass formula; the generic
-  `root_iff`, for embeddings as ternary vectors. No novelty is claimed.
+  `root_iff`, for embeddings as ternary vectors.
 - **Open.**
   - G0(b) by either route.
   - S79 H1 at 37, now that `Heegner/CMPoints` exists; lane E's exact two-law method (1.196) should carry over.
@@ -6878,7 +6861,6 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Absence, 8 Dec 2026 (lane A's listing): octo (scope everything) found Mathlib transvections and `SL₂` generators,
   no irreducibility or large-image theorem; TauCeti `TateCurve/*` and `GaloisRepresentation/*` grep found no such
   theorem (`NonsolvableImage` and `ProjectiveImageSandwich` not yet read); morley-smith-formal `origin/main` none.
-  No novelty is claimed.
 - **Open.** Item 2: a transvection in `I_ℓ` when `p ∤ v_ℓ(Δ)`; irreducible + transvection ⇒ `SL₂(𝔽_p)`;
   `det = ω` ⇒ `GL₂(𝔽_p)`. Item 3: the corollaries for 11a1 and 37a1, checked against lane E's `ShaThree11`.
 - **Could parallel.** Fibre: inertia at each place sees `E[p]` through one object, the Tate parametrization at bad
@@ -6919,7 +6901,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
   Our links reaching it: explicit quartic and sextic twists to good models in place of the comparison with
   `Aut(Ẽ)`; an Eisenstein polynomial in place of computing the image of inertia; 1.188's `glob` to carry the local
-  element to `Gal(ℚ̄/ℚ)`. No novelty is claimed.
+  element to `Gal(ℚ̄/ℚ)`.
 - **Open.** The composed unconditional Euler factors; the `H²` analogue; Rankin–Selberg `L(f₁₆ ⊗ f₂₇)`.
 - **Could parallel.** Fibre: a twist that reaches good reduction tells inertia's action at once. Lane A's
   `exists_inertia_tateEquiv` (1.200) does the same at multiplicative places with the Tate curve: there the twist
@@ -6962,7 +6944,6 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Our links reaching classical results: the corpus's Siegel `JLaw` and `jLaw_of_S_T`; the corpus's
   `toPlusCuspForm` and Kohnen's isomorphism at `λ = 9` (1.183), which make `P₄ = β·h` immediate once `P^J` is a
   Jacobi form; Mathlib's `EisensteinSeries.summable_one_div_norm_rpow` for `S₈` and `jacobiTheta₂_term` for the seed.
-  No novelty is claimed.
 - **Open.**
   - (p5), the `SL₂` unfolding, then (p6)–(p7).
   - *Wall candidate in (p7), not declared.* Unfolding `P₄` against `A = Φ*f` needs
@@ -7019,7 +7000,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Our links reaching classical results: 1.200's trace congruence for irreducibility; our Tate-curve twist
   (`TateTwist`) for the transvection at both tame and wild multiplicative primes, by a coboundary argument rather
   than the tame Kummer character; TauCeti's Weil pairing for the determinant. All classical, by classical routes.
-  No novelty is claimed. Absence of a large-image theorem, 8 Dec 2026: TauCeti `GaloisRepresentation/`
+  Absence of a large-image theorem, 8 Dec 2026: TauCeti `GaloisRepresentation/`
   (`NonsolvableImage`, `ProjectiveImageSandwich` are not large-image results), `TateCurve/Torsion/WildInertia`
   (prime-to-`p` torsion only); `git grep` of morley-smith-formal `origin/main` for transvection, large image,
   `galRep` found no `E[p]` result.
@@ -7070,7 +7051,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Our links reaching classical results: S69's `LocalRankin` and `rsSeq` (the local identity), FourfoldEuler's
   `psiSqPS` and `localIdentityPsiSq`, AlphaBetaLocal's ramified factor, `Dedekind.Ramanujan`'s `sqLift`, and
   FourfoldEdge's `heckePsiSq`, whose lattice-point continuation replaces the unfolding; 1.201's explicit twists for
-  the Galois side. No novelty is claimed.
+  the Galois side.
 - **Open.** The functional equation of `L(f₁₆ ⊗ f₂₇)`; `(⋀²V_ℓ)^{I_2}`.
 - **Could parallel.** Fibre: for two CM forms the Rankin–Selberg series is a Hecke L-series of the compositum, so its
   analytic properties come from counting lattice points rather than from unfolding. The same applies to every pair
@@ -7125,7 +7106,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   used as given; the abstract `LagrangianInvolution`, which isolates the one linear-algebra fact the local step
   needs; the invariance of the local pairing through the surjectivity of `Br` restriction rather than
   corestriction; the "squares realised in `G_K`" form of large image, which gives Sah, Schur and the joint image
-  without computing the image of `G_K`. No novelty is claimed.
+  without computing the image of `G_K`.
 - **Open.** Step C (C1–C6) and the assembly; Layer B; K3.
 - **Could parallel.** Fibre: a Lagrangian involution with lines as eigenspaces kills any isotropic eigenvector paired
   to zero against a non-unramified one. The same structure is the local step of every Euler-system bound (Heegner
@@ -7164,8 +7145,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
   Our links reaching classical results: "`K ⊄ ℚ(μ_p)`" read through ramification, with our wild/tame
   `exists_inertia_move` in place of the Galois theory of `ℚ(μ_p)`; squares of transvections in place of the
-  commutator subgroup `SL₂(𝔽_p)`; TauCeti's separable-closure identifications for the transport. No novelty is
-  claimed.
+  commutator subgroup `SL₂(𝔽_p)`; TauCeti's separable-closure identifications for the transport.
 - **Open.** The excluded quadratic fields; the Kolyvagin pieces assigned to lane A next (Sah's lemma with
   inflation–restriction for C5, the complex-conjugation witness).
 - **Could parallel.** Fibre: a ramified prime of `K` away from `p` keeps both the transvection and the determinant;
@@ -7199,8 +7179,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   work on modular elliptic curves* (1991) `[memory]`; `det ρ̄(c) = −1` by the Weil pairing.
 
   Our links reaching classical results: TauCeti's Sah lemma and scalar-trick restriction (used as given), with our
-  odd-`p` bijectivity; our `det_galRep` and `sepTorsEquiv` for the determinant of complex conjugation. No novelty
-  is claimed.
+  odd-`p` bijectivity; our `det_galRep` and `sepTorsEquiv` for the determinant of complex conjugation.
 - **Open.** Nothing from these targets.
 - **Could parallel.** Fibre: any central element acting by a scalar `a` with `a − 1` invertible kills `H¹` of the
   quotient; the same lemma serves every Euler-system argument where the image contains a nontrivial homothety.
@@ -7247,7 +7226,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `S⁺_{19/2}`, so the adjoint's holomorphy is never proved; only its laws, continuity, growth and one Fourier
   coefficient enter. Lane B judges this close to Kohnen–Zagier's own unfolding. Other links: the corpus's
   `toPlusCuspForm` and Kohnen's isomorphism at `λ = 9`; 1.195's ray integral made constant by the identity
-  theorem; Mathlib's `qExpansion_coeff_eq_intervalIntegral` for the vanishing constant term. No novelty is claimed.
+  theorem; Mathlib's `qExpansion_coeff_eq_intervalIntegral` for the vanishing constant term.
 
   Absence check, 8 Dec 2026: `grep -rniE "kohnen|waldspurger"` over TauCeti (pin `0ebf08e`, `.lake/packages`)
   finds only citations of Kohnen–Zagier's *Modular forms with rational periods* and of Gross–Kohnen–Zagier;
@@ -7300,7 +7279,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
   Our links reaching classical results: the generic action is our own construction, with no localisation, only the
   ideal arithmetic of `R` and a principal `𝒪`. Tau Ceti's `PicAction` (on CM homothety classes in `ℂ`) is its
-  complex-lattice analogue. No novelty is claimed.
+  complex-lattice analogue.
 - **Open.** None in these files. B0, B6–B8 remain (S73-PLAN §23.2).
 - **Could parallel.** Fibre: one ideal `𝒪φ(𝔞)` carries the whole action. Class number one turns it into one
   quaternion `α`, and `[𝔞]φ` is conjugation by `α`. The same mechanism, with `ℂ` in place of `B`, is the CM action
@@ -7341,7 +7320,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
   Our links reaching it: the count is proved globally, with no completion. The inputs are class number one
   (1.209), the index formula from a determinant, and computations modulo `L` and modulo `π𝒪`. Tau Ceti supplies
-  `O_D`, its basis, and the integral-closure criterion. No novelty is claimed.
+  `O_D`, its basis, and the integral-closure criterion.
 - **Open.**
   - B0: existence of one embedding (Legendre's three squares, by Ankeny 1957).
   - B6: the stabiliser `φ(O_D^×)` and `|𝒪ˣ| = 24`.
@@ -7383,7 +7362,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   (`heegner_37a.py`, normalised by `b(3) = 1`) agrees up to the orientation of the parametrization.
 
   Our links reaching classical results: 1.184's theta-series parametrization of 37a1; 1.196's two-law method;
-  Sturm's bound for the identities; exact elimination in place of numerical enclosure. No novelty is claimed.
+  Sturm's bound for the identities; exact elimination in place of numerical enclosure.
 - **Open.** As above; then G1–G3.
 - **Could parallel.** Fibre: a CM point fixed by an element of `Γ₀(N)` is a zero of every odd form for that element,
   and the limit of `x` there is read off a subresultant; the same handles every Heegner point at an elliptic point.
@@ -7411,8 +7390,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     modulo `𝒪₂ˣ` (Eichler 1955; Vignéras Ch. II §3, Ch. III §5 `[memory]`).
 
   Our links reaching it: the lemma is used globally, on the Hurwitz order, with `ij = −ji` in place of the
-  local structure theory. The index formula `[𝒪 : 𝒪y] = nrd(y)²` (1.210) replaces the completion. No novelty is
-  claimed.
+  local structure theory. The index formula `[𝒪 : 𝒪y] = nrd(y)²` (1.210) replaces the completion.
 - **Open.** The analogue at an odd ramified prime `p`. It needs a pair `i, j` with `p ∣ c₁c₃` in the order, and
   the index formula for that order.
 - **Could parallel.** Fibre: noncommutativity measured by a ring map's kernel. An anticommuting pair forces
@@ -7526,8 +7504,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
   Our links reaching it: the local factor `1 − (D/2)` comes from the global char-2 lemma and the orientation
   modulo `π` (1.210, 1.212), not from local embedding theory. The class group is reached as the quotient by the
-  stabiliser of our generic ideal action, and `h(D)` through Tau Ceti's form–ideal bijection. No novelty is
-  claimed.
+  stabiliser of our generic ideal action, and `h(D)` through Tau Ceti's form–ideal bijection.
 - **Open.** The pairs `(I, φ)` version for orders of class number `> 1` (lane D at `37`, S73-PLAN §23.4), and the
   odd ramified primes (1.212 Open).
 - **Could parallel.** Fibre: orbit–stabiliser twice, once for `𝒪ˣ` (giving `w`) and once for the ideals (giving
@@ -7562,7 +7539,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
   Our links reaching it: the route is S73's own, through the generic `Pic` action (1.209), the orbit count at
   `2` (1.210, 1.212), the class-group count (1.215), and the coordinate bijection here. Only Legendre's
-  existence remains as an input. No novelty is claimed.
+  existence remains as an input.
 - **Open.** B0, Legendre's existence statement for squarefree `n ≢ 7 (mod 8)`: done in 1.219, by
   Davenport–Cassels with Tau Ceti's Hasse–Minkowski.
 - **Could parallel.** Fibre: integer points on a quadric correspond to ring maps. The same bijection works for
@@ -7686,7 +7663,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Our links reaching it: the count comes from S73's route B (1.209, 1.210, 1.212, 1.215, 1.216), through the
   `Pic` action on optimal embeddings into the Hurwitz order and the orbit count at `2`. Existence is the
   local–global principle as Tau Ceti states it, plus the descent. This reaches Gauss's formula for all `n` from
-  S73's reduction to squarefree `n` (round 18). No novelty is claimed.
+  S73's reduction to squarefree `n` (round 18).
 - **Corollaries** (`TauTrack/S73/GaussCorollaries.lean`, standard axioms):
   - **`legendre`**: `r₃(n) ≠ 0 ↔ n ≠ 4^a(8b + 7)`. Legendre's theorem in full: B0's
     `r3_ne_zero_of_mod_eight` needs only `n` modulo `8`, and `r₃(4n) = r₃(n)`.

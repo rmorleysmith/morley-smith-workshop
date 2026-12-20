@@ -139,7 +139,7 @@ Do not go beyond stage 10.
   `docs/NUMERICS.md`. Scripts are standard-library Python unless a dependency is recorded there.
   Record failures; never hide them. If a "known input" above fails to reproduce, stop and report it.
 - **Grading.** Every claim in the progress file is tagged: proved in Lean, asserted by script, from a
-  checked source, or from memory. No claim of novelty or of progress on the conjecture anywhere; where
+  checked source, or from memory. No claim of progress on the conjecture anywhere; where
   a stage reaches an open case, say that it is open and stop there.
 - **Hard lemmas.** If a lemma resists two iterations, write `docs/hard-lemmas/<name>.md`: the full
   statement, the definitions it needs and what was tried, self-contained (no references to other

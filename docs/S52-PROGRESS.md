@@ -6,7 +6,7 @@ verified and committed. **Complete, 27 November 2026**: every row of the queue i
 a sheet; the account for readers outside the project is `docs/S52-PACKAGE.md`.
 
 **Grading tags.** As in S51: `[Lean]` proved in Lean, no `sorry`, standard axioms; `[script]` asserted by a script;
-`[source, P]`, `[source, S]`, `[memory]`, `[hand]`, `[speculation]`. No statement here claims novelty, or progress on
+`[source, P]`, `[source, S]`, `[memory]`, `[hand]`, `[speculation]`. No statement here claims progress on
 the Hodge conjecture or on BSD. Script checks of published results are labelled *calibration*.
 
 ## The owner's words
@@ -2216,7 +2216,7 @@ Ours: `S51/ParityAtTwo.lean`, `S52/Cubic44.lean`, `S52/Rank11.lean`.
 
 | From | Implication | Status | Where |
 |---|---|---|---|
-| `fermatLastTheoremFor_three_of_descent` | Fermat's theorem for exponent 3 by a 2-descent | done; a second proof of a theorem Mathlib has; no claim of novelty | — |
+| `fermatLastTheoremFor_three_of_descent` | Fermat's theorem for exponent 3 by a 2-descent | done; a second proof of a theorem Mathlib has | — |
 | The substitution `y = r³/s³` | `r³ + s³ = n·t³` gives a point of `y² + y = n·x³`, that is of `Y² + nY = X³`: "`n` is a sum of two rational cubes" is a question about one curve for each `n`, with descent field `ℚ(∛(2n²))` | open: lead (Leads, "Sums of two cubes, one curve for each `n`"); `n = 13` and `n = 1729` have points of infinite order `[memory]`, so there the method can only bound | Leads |
 | `finrank_point_curve27a3` | rank 0 for the Fermat cubic 27a1 by the 3-isogeny | open, not needed for the theorem; would need a 3-isogeny in TauCeti's `Hom`, as step 1(b) built the 5-isogeny | — |
 | `ParityAtPrime.lean` | S51's `ParityAtTwo.lean` is its case `p = 2`; the removal of a prime from `S` works whenever there is one prime above `p` of residue degree 1 and `v_p(disc)` is the only obstruction | done as a separate file; S51's file is left as it is | — |

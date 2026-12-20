@@ -12,9 +12,8 @@ PaperLib import closure finds no `megatheorem`, `sorry` or `axiom`. No closure w
 and the TauCeti code inside a closure was not scanned. A **megatheorem** is PaperLib's name for a stated theorem
 whose proof is left as a hypothesis. We never import one silently: if we use one, it is recorded as a named cited input.
 
-Working files (listings, search results, fetched sources), in the session scratchpad:
-- `/tmp/claude-1000/-home-rms-Math/b52a6dd6-1791-4af0-b55a-7688ad5bb8d1/scratchpad/paperlib-hodge/`
-- `/tmp/claude-1000/-home-rms-Math/b52a6dd6-1791-4af0-b55a-7688ad5bb8d1/scratchpad/paperlib-arith/`
+Working files (listings, search results, fetched sources) were kept in the session scratchpad and are not part of
+the repository.
 
 ## 1. Pins
 

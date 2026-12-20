@@ -12,8 +12,7 @@ are graded in `docs/S47-SOURCES.md`.
 
 **Grades.** `[Lean]` proved, no `sorry`; `[script]` asserted by a script that has been run; `[source, P]` the paper's
 own text was read, `[source, S]` a later source states it; `[memory]` not yet checked; `[hand]` computed by hand here;
-`[speculation]` a lead, claiming nothing. Unrefereed results are cited as *claimed*. Nothing here claims novelty or
-progress on the Hodge conjecture.
+`[speculation]` a lead, claiming nothing. Unrefereed results are cited as *claimed*. Nothing here claims progress on the Hodge conjecture.
 
 ## 0. What S47 built
 

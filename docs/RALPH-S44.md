@@ -96,8 +96,7 @@ Do not go beyond stage 9.
 - **Verification.** `lake build` passes in tau-track; no `sorry` unless listed under open problems; every numeric
   claim lives in an asserting script that has been run and exits 0; add each script to `docs/NUMERICS.md`.
   Floating-point claims state their precision and margin. Record failures; never hide them.
-- **Grading.** Every claim tagged `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]` or `[hand]`. No claim of
-  novelty or of progress on the Schottky problem or the Hodge conjecture; where a stage reaches an open case, say
+- **Grading.** Every claim tagged `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]` or `[hand]`. No claim of progress on the Schottky problem or the Hodge conjecture; where a stage reaches an open case, say
   that it is open and stop there.
 - **The motif.** Each stage says in one line where its result sits in the motif table (up to 3, at 4, the formula,
   after 4), and how it relates to the four-curve key fact.

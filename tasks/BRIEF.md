@@ -30,7 +30,7 @@ protocol details are in `README.md`; the tasks are in `open/`.
   true and does not contain the conclusion; your report names it and says why it is true. A smaller theorem
   proved outright is worth more than a larger one under a hypothesis.
 - **Names and docstrings.** Lean names in Mathlib style. Module docstrings say what the file proves, in the formal
-  register of the existing files: plain statements, no disclaimers, no claims of novelty, classical sources cited
+  register of the existing files: plain statements, no disclaimers, classical sources cited where they exist
   with "recalled" when quoted from memory.
 - **Absence claims need evidence.** "Not in the libraries" means you grepped for it; say what you grepped, where,
   and on what date.
