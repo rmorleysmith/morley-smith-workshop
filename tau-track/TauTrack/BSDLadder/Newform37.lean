@@ -955,6 +955,8 @@ import TauCeti.Topology.UniformSpace.HeineCantor
 import TauCeti.Topology.UniformSpace.Pi
 import TauCeti.Topology.VectorBundle.Smul
 import TauCeti.Topology.VectorBundle.Trivialization
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
 
 /-!
 # `cusp37a = (θ_C − θ_D)/2` as a TauCeti `Newform 37 2`, with Fricke sign `+1`
@@ -1273,7 +1275,7 @@ theorem f37χ_mem_cuspFormsNew :
 
 /-- **`cusp37a = (θ_C − θ_D)/2` as a TauCeti newform of level 37, weight 2, trivial
 nebentypus.** -/
-def newform37 : Newform 37 2 where
+@[no_expose] def newform37 : Newform 37 2 where
   toEigenformAwayFromLevel := EigenformAwayFromLevel.ofForallPrime f37χ.property f37χ_ne_zero
     fun p _ _ ↦ heckeGen_f37χ_eq_smul p
   isNew := f37χ_mem_cuspFormsNew

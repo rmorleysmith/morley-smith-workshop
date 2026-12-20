@@ -7,6 +7,26 @@ public import TauTrack.S54.Hodge27Form
 public import TauTrack.S54.Eta32Form
 public import TauTrack.S56.RungFour
 public import TauTrack.S56.Ladder32Eta
+import all Mathlib.Tactic.ITauto
+import all Mathlib.Tactic.Inclusion.Core.ToSet
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient
+import all TauCeti.NumberTheory.ModularForms.Fricke.Normalized
+import all TauCeti.NumberTheory.ModularForms.LFunction.FunctionalEquation
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import all TauCeti.RingTheory.LaurentSeries.Ramified
+import all TauTrack.S54.Eta16Series
+import all TauTrack.S54.Eta27Form
+import all TauTrack.S54.Eta32Form
+import all TauTrack.S54.Eta32Series
+import all TauTrack.S54.Gauss32
+import all TauTrack.S54.GaussCount
+import all TauTrack.S54.GaussSeries
+import all TauTrack.S54.Hodge27
+import all TauTrack.S54.Hodge27Form
+import all TauTrack.S56.RungFour
+import all TauTrack.S56.RungThree
 
 /-!
 # The rungs as cusp forms, and their `L`-functions from the libraries

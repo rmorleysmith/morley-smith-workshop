@@ -17,6 +17,108 @@ public import TauCeti.NumberTheory.NumberField.Global.Orders.Lattice
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 public import TauCeti.NumberTheory.NumberField.ResidueDegree
+public import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Group.Units.Hom
+import all Mathlib.Algebra.Homology.ShortComplex.Basic
+import all Mathlib.Algebra.Homology.ShortComplex.SnakeLemma
+import all Mathlib.Algebra.LieRinehartAlgebra.Defs
+import all Mathlib.Algebra.Module.Submodule.RestrictScalars
+import all Mathlib.Algebra.MvPolynomial.Eval
+import all Mathlib.Algebra.Polynomial.Eval.Defs
+import all Mathlib.Algebra.Polynomial.Laurent
+import all Mathlib.AlgebraicTopology.SimplexCategory.Defs
+import all Mathlib.CategoryTheory.Action.Basic
+import all Mathlib.CategoryTheory.Bicategory.Free
+import all Mathlib.CategoryTheory.Category.Bipointed
+import all Mathlib.CategoryTheory.Category.Pointed
+import all Mathlib.CategoryTheory.DifferentialObject
+import all Mathlib.CategoryTheory.Endofunctor.Algebra
+import all Mathlib.CategoryTheory.Galois.Prorepresentability
+import all Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import all Mathlib.CategoryTheory.Limits.Shapes.Reflexive
+import all Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
+import all Mathlib.CategoryTheory.Localization.CalculusOfFractions
+import all Mathlib.CategoryTheory.Localization.Resolution
+import all Mathlib.CategoryTheory.Monad.Algebra
+import all Mathlib.CategoryTheory.Monoidal.Free.Basic
+import all Mathlib.CategoryTheory.MorphismProperty.Comma
+import all Mathlib.CategoryTheory.Preadditive.Mat
+import all Mathlib.CategoryTheory.Presentable.ColimitPresentation
+import all Mathlib.CategoryTheory.Shift.SingleFunctors
+import all Mathlib.CategoryTheory.Sites.Hypercover.One
+import all Mathlib.CategoryTheory.Sites.Hypercover.Zero
+import all Mathlib.CategoryTheory.Square
+import all Mathlib.Combinatorics.SimpleGraph.Maps
+import all Mathlib.FieldTheory.Fixed
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.LinearAlgebra.RootSystem.Hom
+import all Mathlib.ModelTheory.Basic
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.RingTheory.ClassGroup.Basic
+import all Mathlib.RingTheory.Extension.Basic
+import all Mathlib.RingTheory.Extension.Generators
+import all Mathlib.RingTheory.FractionalIdeal.Basic
+import all Mathlib.RingTheory.MvPolynomial.Homogeneous
+import all Mathlib.RingTheory.MvPowerSeries.Evaluation
+import all Mathlib.RingTheory.PowerSeries.Evaluation
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import all TauCeti.Analysis.Complex.UpperHalfPlane.FixedDetMatrices
+import all TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
+import all TauCeti.Analysis.Contour.Residue.Basic
+import all TauCeti.FieldTheory.Galois.Restriction
+import all TauCeti.Geometry.Hodge.Morphism
+import all TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import all TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Basic
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Content
+import all TauCeti.NumberTheory.BinaryQuadraticForm.HilbertClassPolynomial
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Class
+import all TauCeti.NumberTheory.Chebotarev.FrobeniusPrimeSet
+import all TauCeti.NumberTheory.Chebotarev.RamifiedPrimes
+import all TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RingClass.Field
+import all TauCeti.NumberTheory.NumberField.Global.Orders.AwayConductor.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Functoriality
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Hom
+import all TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
+import all TauCeti.NumberTheory.NumberField.Global.Orders.ProperIdeal
+import all TauCeti.NumberTheory.NumberField.Global.Orders.RayClass
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Basic
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Residue
+import all TauCeti.NumberTheory.NumberField.RamifiedPrimes
+import all TauCeti.NumberTheory.NumberField.ResidueDegree
+import all TauCeti.NumberTheory.Padics.RingHoms
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.ComplexEmbedding
+import all TauCeti.NumberTheory.QuadraticOrder.Embedding
+import all TauCeti.NumberTheory.QuadraticOrder.Field
+import all TauCeti.NumberTheory.Supernatural
+import all TauCeti.RepresentationTheory.Continuous.Subrepresentation
+import all TauCeti.RepresentationTheory.RestrictScalars
+import all TauCeti.RepresentationTheory.Subrepresentation
+import all TauCeti.Topology.Algebra.GroupAction.InternalHom.Basic
+import all TauCeti.Topology.PathComponent
+import all TauTrack.Heegner.AlgebraicEndomorphism
+import all TauTrack.Heegner.ModularPolynomialKronecker
+import all TauTrack.Kolyvagin.RingClassTower
+import Mathlib.Analysis.Convex.Between
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.LinearAlgebra.Matrix.ElementaryRowOperations
+import Mathlib.Probability.Independence.Basic
+import Mathlib.SetTheory.ZFC.PSet
+import Mathlib.Tactic.Echelon.Cert
+import TauCeti.Analysis.Normed.Operator.Banach
+import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.UnitAction
+import TauCeti.NumberTheory.NumberField.ClassNumber.RingEquiv
+import TauCeti.NumberTheory.NumberField.Global.Places.Height
+import TauCeti.NumberTheory.NumberField.Units.Log.Embedding
 
 /-!
 # Level-1 First Main Theorem of Complex Multiplication
@@ -288,7 +390,7 @@ private lemma exists_periodPair_lattice_eq (hK : Module.finrank ℚ K = 2) (ι :
     congrArg SetLike.coe (Submodule.map_span ι.toIntAlgHom.toLinearMap {b' 0, b' 1}).symm
 
 /-- Existence of a `PeriodPair` with lattice `ι(I)` for any invertible fractional ideal `I`. -/
-private lemma exists_periodPair_of_invertible (hK : Module.finrank ℚ K = 2) (ι : K →+* ℂ)
+lemma exists_periodPair_of_invertible (hK : Module.finrank ℚ K = 2) (ι : K →+* ℂ)
     {O : NumberFieldOrder K} (I : O.invertibleProperFractionalIdeals) :
     ∃ L : PeriodPair, (L.lattice : Set ℂ) =
       ι '' (I : FractionalIdeal (nonZeroDivisors O.toSubalgebra) K) :=
@@ -1626,7 +1728,7 @@ private lemma splits_map_hilbertClassPolynomialInt_sep (f : ℕ) [NeZero f] :
       (algebraMap K (SeparableClosure K))).Splits :=
   IsSepClosed.splits_codomain _ (separable_map_hilbertClassPolynomialInt f)
 
-private lemma exists_jSep (hK : Module.finrank ℚ K = 2) (ψ : SeparableClosure K →+* ℂ)
+lemma exists_jSep (hK : Module.finrank ℚ K = 2) (ψ : SeparableClosure K →+* ℂ)
     (f : ℕ) [NeZero f] (c : Pic (intAddMulOrder K f)) :
     ∃ a : SeparableClosure K,
       Polynomial.aeval a (hilbertClassPolynomialInt (orderDiscrNat K f)) = 0 ∧

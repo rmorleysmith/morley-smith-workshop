@@ -629,6 +629,7 @@ import TauCeti.Topology.Separation.InvFunOn
 import TauCeti.Topology.UniformSpace.HeineCantor
 import TauCeti.Topology.VectorBundle.Smul
 import TauCeti.Topology.VectorBundle.Trivialization
+import all TauCeti.NumberTheory.Modular.Generators
 
 /-!
 # The metaplectic group `Mp₂(ℤ)` and its Weil representations (S76)

@@ -970,6 +970,7 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Base
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.RootsOfUnity
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Frobenius
 import TauCeti.FieldTheory.FunctionField.Elliptic.Weierstrass.Equation
+import all TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.LocalIndex
 
 /-!
 # The local data of `y² + y = x³` (Cremona 27a3, LMFDB 27.a4): Tamagawa product 1, torsion of order 3

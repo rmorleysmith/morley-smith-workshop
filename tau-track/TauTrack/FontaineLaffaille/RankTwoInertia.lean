@@ -1,6 +1,18 @@
 module
 
 public import TauTrack.FontaineLaffaille.RankTwoNonsplit
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.NumberTheory.Padics.Complex
+import all Mathlib.RingTheory.Valuation.Discrete.Basic
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Basic
+import all TauCeti.NumberTheory.LocalField.Uniformizer
+import Aesop.Search.Queue
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Prime.Factorial
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Tactic.NormNum.Prime
+import TauCeti.RingTheory.LocalRing.Basic
+import TauCeti.RingTheory.QuotSMulTop
 
 /-!
 # Fontaine–Laffaille in rank two: `T*(M)` does not split on inertia

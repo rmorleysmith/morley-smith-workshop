@@ -2,6 +2,7 @@ module
 
 public import TauTrack.HeegnerBridge.Rationality
 public import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
+public import Mathlib.Algebra.Star.Basic
 
 /-!
 # Complex conjugation and the functions of the class `𝓕_N(ℚ)`

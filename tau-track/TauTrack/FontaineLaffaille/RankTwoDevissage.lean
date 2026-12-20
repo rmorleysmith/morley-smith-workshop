@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.FontaineLaffaille.RankTwoNonsplit
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Basic
 
 /-!
 # Dévissage in length two: `T*` on every strict extension of rank-one objects

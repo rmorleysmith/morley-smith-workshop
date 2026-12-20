@@ -3,6 +3,49 @@ module
 public import TauTrack.Braiding.WorkedGluing
 public import TauCeti.InformationTheory.Coding.Discriminant
 public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.CoordinateDiscriminant
+public import TauCeti.Algebra.Group.AddChar.Basic
+import all Mathlib.Algebra.Group.Subgroup.Defs
+import all Mathlib.Algebra.Module.Submodule.Defs
+import all Mathlib.Data.Fintype.Card
+import all Mathlib.Data.Fintype.Defs
+import all Mathlib.InformationTheory.Hamming
+import all TauCeti.Algebra.AddCircle
+import all TauCeti.Algebra.Module.ZLattice.Determinant
+import all TauCeti.Algebra.Module.ZLattice.Dual
+import all TauCeti.Algebra.Module.ZLattice.RealModel
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Coordinate
+import all TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
+import all TauCeti.InformationTheory.Coding.EuclideanDual
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.CoordinatePower
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Pi
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.ZMod.Standard
+import all TauCeti.LinearAlgebra.IntegralLattice.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.CoordinateDiscriminant
+import all TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Group
+import all TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Quadratic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.IntegralLattice.Signature
+import all TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic
+import all TauTrack.Braiding.LatticeTheta
+import all TauTrack.Braiding.Semion
+import all TauTrack.Braiding.WorkedGluing
+import all TauTrack.Hub.CodeTheta
+import Aesop.Search.Queue
+import Mathlib.Combinatorics.Quiver.SingleObj
+import Mathlib.Data.Fintype.Shrink
+import Mathlib.GroupTheory.Nilpotent.LowerCentralSeries
+import Mathlib.RingTheory.Unramified.Basic
+import Mathlib.Topology.Category.TopCat.Basic
+import Mathlib.Topology.ShrinkingLemma
+import TauCeti.Algebra.Group.AddSubgroup.CharacterAnnihilator
+import TauCeti.Algebra.Group.Subgroup.Pointwise
+import TauCeti.Algebra.Module.Torsion.Basic
+import TauCeti.Topology.Algebra.Group.CharacterAnnihilator
+import TauCeti.Topology.MetricSpace.DiscreteAddSubgroup
 
 /-!
 # Codes and MacWilliams: the Weil representation of `n` semions (S76)
