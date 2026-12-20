@@ -17,6 +17,7 @@ import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
 import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
 import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.BaseChange
 import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Restriction
+import all TauTrack.S56.Sha27ThreeMuEquiv
 import all Mathlib.Topology.Algebra.ContinuousMonoidHom
 
 /-!
