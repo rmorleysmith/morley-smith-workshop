@@ -11,6 +11,80 @@ public import TauTrack.Szpiro.RealPeriodPositive
 public import TauTrack.Siegel.EvenQuatGram
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.NumberTheory.ModularForms.Basic
+import all Mathlib.NumberTheory.ModularForms.QExpansion
+import all Mathlib.Tactic.TermCongr
+import all Mathlib.Topology.Defs.Basic
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
+import all TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.Geometry.Symplectic.AlmostComplex
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.LSeries.Continuation
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Operators
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.RingTheory.Polynomial.Factors
+import all TauCeti.Topology.PathComponent
+import all TauTrack.BSDBridge.Statements
+import all TauTrack.BSDLadder.NewformHalfDiff
+import all TauTrack.GenusOneBSD.CentralValuePeriod
+import all TauTrack.Heegner.MainTheoremCM
+import all TauTrack.HeegnerBridge.Instances.GenusOneFricke
+import all TauTrack.HeegnerBridge.SystemConj
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Manin.LevelN
+import all TauTrack.PeriodBridge.Basic
+import all TauTrack.PeriodBridge.EichlerFricke
+import all TauTrack.S51.ManinInput
+import all TauTrack.S54.Gauss32
+import all TauTrack.ShimuraKohnen.ThetaKernel
+import all TauTrack.Siegel.EvenQuatGram
+import all TauTrack.Siegel.Form
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import Aesop.Search.Queue
+import ImportGraph.Lean.List
+import TauCeti.Algebra.BigOperators.Fin
+import TauCeti.Algebra.BigOperators.Ring.List
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Descent
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.IsAlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Residue.Cubic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Residue.Quadratic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.SplitReduction
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.AlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Multiplicative
+import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Class
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.FormalPoint
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.LateDiscriminant
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.GoodReduction
+import TauCeti.Analysis.Analytic.OfScalars
+import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import TauCeti.Analysis.Complex.Fuchsian.LevelOne.Sphere
+import TauCeti.Analysis.Complex.ModularForms.LevelOne.ModularInvariantBound
+import TauCeti.Analysis.Contour.PolarPart.Decomposition
+import TauCeti.Analysis.Convex.Measure
+import TauCeti.Geometry.Manifold.ExtChartAt
+import TauCeti.GroupTheory.Perm.Fin
+import TauCeti.GroupTheory.Perm.OrbitCount.Basic
+import TauCeti.LinearAlgebra.Finsupp.LinearCombination
+import TauCeti.NumberTheory.ModularForms.CuspFormSubmodule
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.ExcisedIntegrability
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.LogDerivPV
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.NonCorner.Arc
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.Rho.Value
+import TauCeti.NumberTheory.ModularForms.LevelOne.PeriodPolynomial.LValue
+import TauCeti.NumberTheory.ModularForms.Twist.Hecke
+import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 
 /-!
 # Universal Prime-Level Period Bridge, `L(f, 1)` Fricke Bounds, and Real Period Bounds
@@ -59,7 +133,7 @@ open TauTrack.Bridge37b TauTrack.EichlerFricke TauTrack.HeegnerBridge
 open TauTrack.HeegnerBridge.Instances TauTrack.PeriodBridge TauTrack.Szpiro.RealPeriod
 open TauTrack.Siegel TauTrack.Manin.LevelN HeckeRing.GL2 HeckeRing.GLn
 
-private abbrev Γ0N (N : ℕ) : Subgroup (GL (Fin 2) ℝ) := (Gamma0 N).map (mapGL ℝ)
+abbrev Γ0N (N : ℕ) : Subgroup (GL (Fin 2) ℝ) := (Gamma0 N).map (mapGL ℝ)
 
 /-! ## 1. Universal `PeriodBridge` from a weight-`(4k + 4)` Weierstrass identity -/
 
@@ -120,11 +194,12 @@ theorem mem_U_dom_coe {F : ModularForm (Γ0N N) k} {φ : ModularForm (Γ0N N) 2}
   exact ⟨fun h ↦ ⟨h.2.1.1, h.2.1.2, h.2.2⟩, fun h ↦ ⟨τ.im_pos, ⟨h.1, h.2.1⟩, h.2.2⟩⟩
 
 omit [NeZero N] in
-private theorem analyticOnNhd_gU (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
+theorem analyticOnNhd_gU (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
     (h : ModularForm (Γ0N N) (2 * k + 2)) :
     AnalyticOnNhd ℂ (gU F φ h) {z : ℂ | 0 < z.im} := fun z hz ↦
   ((analyticOnNhd_mf F z hz).mul (analyticOnNhd_mf φ z hz)).mul (analyticOnNhd_mf h z hz)
 
+set_option maxHeartbeats 1000000 in
 theorem exists_mem_U_dom (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
     (h : ModularForm (Γ0N N) (2 * k + 2))
     (hF : qExpansion 1 F ≠ 0) (hφ : qExpansion 1 φ ≠ 0) (hh : qExpansion 1 h ≠ 0) :
@@ -215,7 +290,7 @@ private theorem qU_sq_of_weight_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
   field_simp [hF, hφ]
   linear_combination hw
 
-private theorem exists_lift_of_weight_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
+theorem exists_lift_of_weight_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
     (cusp : CuspForm (Γ0N N) 2)
     (F G : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
     (h : ModularForm (Γ0N N) (2 * k + 2))

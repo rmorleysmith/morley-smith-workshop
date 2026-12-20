@@ -5,6 +5,22 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.ShaAmplitude.Corner
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Quotient
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
+import all TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
+import all TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.WorkedExamples
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauTrack.BSDBridge.Statements
+import all TauTrack.Corners.ShaAmplitude.Package
+import all TauTrack.GrossZagier.GrossPoints11
+import all TauTrack.GrossZagier.RankinSelbergOne
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.LevelEleven.CuspForm
+import all TauTrack.Manin.LevelN
+import all TauTrack.Szpiro.SelmerDual11
 
 /-!
 # The 2-adic factor `|u_D| = 2` at `11a1` when `8 ∣ D`

@@ -7,6 +7,20 @@ module
 public import TauTrack.HeegnerBridge.Instances.GenusOneBridge
 public import TauTrack.Corners.ShaAmplitude.TwistOdd
 public import TauTrack.GrossPrime.PrimeD
+import all Mathlib.Data.ZMod.Defs
+import all TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
+import TauCeti.Analysis.SpecialFunctions.Gaussian.PoissonSummation
+import TauCeti.Data.ZMod.BinaryQuadraticForm
+import TauCeti.Data.ZMod.Eight
+import TauCeti.Data.ZMod.LocalRing
+import TauCeti.Data.ZMod.MulCastHom.Sum
+import TauCeti.Data.ZMod.PrincipalUnits
+import TauCeti.Data.ZMod.ReductionFiber
+import TauCeti.Data.ZMod.Torsion
+import TauCeti.Data.ZMod.UnitSquare
+import TauCeti.LinearAlgebra.RootSystem.DynkinType
+import TauCeti.NumberTheory.LegendreSymbol.QuadraticCongruence
+import TauCeti.NumberTheory.LegendreSymbol.ZModChar
 
 /-!
 # The Frobenius sign in the Heegner norm relation

@@ -11,6 +11,47 @@ public import TauTrack.Corners.ShaAmplitude.Minimal
 public import TauTrack.GrossPrime.Q17GrossPrimeD
 public import TauTrack.GrossPrime.Q19GrossPrimeD
 public import TauTrack.GrossPrime.Q19Gross
+import all Mathlib.Data.Fintype.Card
+import all TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
+import all TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.BinaryQuadraticForm.PrimitiveReduced
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.RingTheory.FormalGroup.Height.Basic
+import all TauTrack.BSDBridge.Statements
+import all TauTrack.BSDLadder.Curve17a1
+import all TauTrack.BSDLadder.Curve19a1
+import all TauTrack.Corners.ShaAmplitude.Corner
+import all TauTrack.Corners.ShaAmplitude.EveryD11
+import all TauTrack.Corners.ShaAmplitude.Package
+import all TauTrack.Corners.ShaAmplitude.TwistPeriod
+import all TauTrack.Corners.Twists.RankZero
+import all TauTrack.GrossPrime.Formula
+import all TauTrack.GrossZagier.RankinSelbergOne
+import all TauTrack.GrossZagier.TunnellClassesOrders
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Manin.LevelN
+import all TauTrack.RankinSelberg.EisensteinBound
+import all TauTrack.S54.Gauss32
+import all TauTrack.S62.WeilFrobenius
+import all TauTrack.S73.LevelTwoNewform
+import all TauTrack.ShimuraKohnen.ThetaKernel
+import all TauTrack.Siegel.Petersson
+import all TauTrack.Siegel.SiegelPhiN
+import all TauTrack.Szpiro.SelmerDual11
+import all TauTrack.TernarySplit.Q17Eigen
+import all TauTrack.TernarySplit.Q17Spec
+import all TauTrack.TernarySplit.Q19Eigen
+import all TauTrack.TernarySplit.Q19Spec
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.UnramifiedTorsion
+import TauCeti.Analysis.Complex.Fuchsian.TriangleOrder.Basic
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
+import TauCeti.LinearAlgebra.RootSystem.DynkinType
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Basic
 
 /-!
 # The squared-amplitude identity at levels 17 and 19

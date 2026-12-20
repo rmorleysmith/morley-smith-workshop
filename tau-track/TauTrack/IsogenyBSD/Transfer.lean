@@ -9,6 +9,58 @@ public import TauTrack.GenusOneBSD.PrimeLevelInvariants
 public import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Isogeny
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Isogeny.ProductFormula
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.BaseChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.InvariantDifferential
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Isogeny.Ratio
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Differential
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Differential
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product
+import all TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.LocalIndex
+import all TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Reduction.Symbol
+import all TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Terminal
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.Geometry.Symplectic.AlmostComplex
+import all TauCeti.GroupTheory.Abelianization.Transfer
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.NumberTheory.LSeries.Continuation
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.NumberTheory.NumberField.Global.Places.Basic
+import all TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Basic
+import all TauCeti.RingTheory.FormalGroup.Logarithm.Basic
+import all TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import all TauTrack.BSDBridge.ShaBridge
+import all TauTrack.BSDBridge.Statements
+import all TauTrack.GenusOneBSD.PrimeLevelInvariants
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.S54.Gauss32
+import all TauTrack.Szpiro.SelmerDual11
+import all TauTrack.Szpiro.ShaThree11
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Descent
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.IsAlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Residue.Cubic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Residue.Quadratic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.SplitReduction
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Coprimality
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.AlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Multiplicative
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.FormalPoint
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.LateDiscriminant
+import TauCeti.Logic.Function.Basic
 
 /-!
 # General rank-0 BSD transfer along an isogeny
@@ -273,7 +325,7 @@ theorem range_pointMapHom_real_eq_top_of_odd_degree [DecidableEq ℝ]
   have hdeg : Odd (Hom.ofIsogeny (φ.map (algebraMap ℚ ℝ))).degree := by
     simpa [Hom.degree_ofIsogeny, Isogeny.degree_map] using hodd
   have hsurj : Function.Surjective (Hom.ofIsogeny (φ.map (algebraMap ℚ ℝ))).pointMap :=
-    Hom.pointMap_surjective_of_odd_degree (Hom.ofIsogeny (φ.map (algebraMap ℚ ℝ))) hdeg
+    by convert Hom.pointMap_surjective_of_odd_degree (Hom.ofIsogeny (φ.map (algebraMap ℚ ℝ))) hdeg
   rw [eq_top_iff]
   rintro P -
   obtain ⟨Q, rfl⟩ := hsurj P

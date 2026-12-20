@@ -9,6 +9,20 @@ public import TauTrack.HeegnerBridge.Rationality
 public import TauTrack.HeegnerBridge.ConjJ
 public import TauTrack.HeegnerBridge.SystemConj
 public import TauTrack.HeegnerBridge.Congruence.AwayInt
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all TauTrack.HeegnerBridge.SystemConj
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Descent
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.IsAlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Residue.Cubic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Residue.Quadratic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.SplitReduction
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Coprimality
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.AlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Multiplicative
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.FormalPoint
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.LateDiscriminant
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.GoodReduction
 
 /-!
 # Modular parametrisations with a denominator in the upper half-plane

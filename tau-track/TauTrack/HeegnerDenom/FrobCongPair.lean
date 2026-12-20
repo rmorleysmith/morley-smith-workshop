@@ -5,6 +5,44 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.HeegnerBridge.Congruence.FrobCong
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
+import all TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauTrack.HeegnerBridge.CMValues
+import all TauTrack.HeegnerBridge.Congruence.AwayInt
+import all TauTrack.HeegnerBridge.Congruence.HeckeKronecker
+import all TauTrack.HeegnerBridge.Heegner
+import all TauTrack.HeegnerBridge.Points
+import all TauTrack.HeegnerBridge.Trace
+import all TauTrack.Kolyvagin.KolyvaginPrime
+import all TauTrack.Kolyvagin.KolyvaginSystem
+import all TauTrack.Kolyvagin.Main
+import all TauTrack.Kolyvagin.RingClassDihedral
+import all TauTrack.Kolyvagin.RingClassTower
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.S54.Gauss32
+import TauCeti.Algebra.Polynomial.AlgebraMap
+import TauCeti.Algebra.Polynomial.Eval.Nonarchimedean
+import TauCeti.Algebra.Polynomial.Lifts
+import TauCeti.Algebra.Polynomial.Reverse
+import TauCeti.Algebra.Polynomial.SpecificDegree
+import TauCeti.Analysis.Normed.Unbundled.RootBound
+import TauCeti.Analysis.Polynomial.Ultra
+import TauCeti.RingTheory.AdjoinRoot.Idempotent
+import TauCeti.RingTheory.Polynomial.FactorDegrees
+import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import TauCeti.RingTheory.Polynomial.RootEnumeration
+import TauCeti.RingTheory.PowerSeries.GaussNorm
 
 /-!
 # Arbitrary-class coordinatewise Frobenius congruence inside a ring-class extension

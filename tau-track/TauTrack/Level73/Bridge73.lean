@@ -11,6 +11,38 @@ public import TauTrack.PeriodBridge.CentralValue
 public import TauTrack.Szpiro.RealPeriodPositive
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Tactic.TermCongr
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
+import all TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
+import all TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.LSeries.Continuation
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.Padics.RingHoms
+import all TauCeti.Topology.Algebra.Group.Profinite.ZHat.Component
+import all TauCeti.Topology.PathComponent
+import all TauTrack.BSDBridge.Statements
+import all TauTrack.GenusOneBSD.CentralValuePeriod
+import all TauTrack.HeegnerBridge.Instances.GenusOneFricke
+import all TauTrack.HeegnerBridge.SystemConj
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Level73.Modularity73
+import all TauTrack.Level73.Newform73
+import all TauTrack.Level73.X0SeventyThree
+import all TauTrack.Manin.LevelN
+import all TauTrack.PeriodBridge.Basic
+import all TauTrack.PeriodBridge.EichlerFricke
+import all TauTrack.S51.ManinInput
+import all TauTrack.ShimuraKohnen.ThetaKernel
+import all TauTrack.Siegel.EvenQuatGram
+import all TauTrack.Siegel.Form
+import all TauTrack.Szpiro.CartierHasse
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
 
 /-!
 # The period bridge `X₀(73) → 73a1`, its Fricke relation, and `L(73a1, 1) = Ω / 2`

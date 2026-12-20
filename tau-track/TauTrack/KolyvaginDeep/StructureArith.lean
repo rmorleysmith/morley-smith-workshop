@@ -7,6 +7,35 @@ module
 
 public import TauTrack.KolyvaginDeep.Structure
 public import TauTrack.KolyvaginDeep.Main
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Galois
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.GaloisCohomology.Kummer
+import all TauCeti.Geometry.Hodge.Decomposition
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Cyclic
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import all TauCeti.NumberTheory.Supernatural
+import all TauTrack.Kolyvagin.Conjugation
+import all TauTrack.Kolyvagin.Main
+import all TauTrack.Kolyvagin.RhoBar
+import all TauTrack.Kolyvagin.RingClassTower
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Kolyvagin.SelmerSystem
+import all TauTrack.KolyvaginDeep.FiniteSingularDeep
+import all TauTrack.KolyvaginDeep.Induction
+import all TauTrack.KolyvaginDeep.Interface
+import all TauTrack.KolyvaginDeep.KolyvaginPlacePow
+import all TauTrack.KolyvaginDeep.Main
+import all TauTrack.KolyvaginDeep.ModuleOrder
+import all TauTrack.KolyvaginDeep.SelmerConjPow
+import all TauTrack.KolyvaginDeep.Structure
+import all TauTrack.S54.Gauss32
+import TauCeti.NumberTheory.NumberField.Kummer.SelmerGroup
 
 /-!
 # Arithmetic Kolyvagin structure theorem and `Ш(E/K)[p^∞]` exponent bound

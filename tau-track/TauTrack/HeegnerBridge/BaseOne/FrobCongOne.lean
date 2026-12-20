@@ -6,6 +6,53 @@ module
 
 public import TauTrack.HeegnerBridge.BaseOne.HeckeOrbitOne
 public import TauTrack.HeegnerBridge.Congruence.FrobCong
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+import all TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
+import all TauCeti.Analysis.Complex.UpperHalfPlane.Triangle
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.Geometry.Symplectic.AlmostComplex
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic
+import all TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
+import all TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauCeti.Topology.PathComponent
+import all TauTrack.Heegner.MainTheoremCM
+import all TauTrack.HeegnerBridge.BaseOne.HeckeOrbitOne
+import all TauTrack.HeegnerBridge.Bridge
+import all TauTrack.HeegnerBridge.CMValues
+import all TauTrack.HeegnerBridge.Congruence.AwayInt
+import all TauTrack.HeegnerBridge.Congruence.HeckeKronecker
+import all TauTrack.HeegnerBridge.Heegner
+import all TauTrack.HeegnerBridge.Points
+import all TauTrack.HeegnerBridge.Trace
+import all TauTrack.Kolyvagin.KolyvaginPrime
+import all TauTrack.Kolyvagin.KolyvaginSystem
+import all TauTrack.Kolyvagin.Main
+import all TauTrack.Kolyvagin.RingClassDihedral
+import all TauTrack.Kolyvagin.RingClassTower
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.S54.Gauss32
+import all TauTrack.Szpiro.ShaThree11
+import TauCeti.Algebra.Polynomial.AlgebraMap
+import TauCeti.Algebra.Polynomial.Eval.Nonarchimedean
+import TauCeti.Algebra.Polynomial.Lifts
+import TauCeti.Algebra.Polynomial.Reverse
+import TauCeti.Algebra.Polynomial.SpecificDegree
+import TauCeti.Analysis.Normed.Unbundled.RootBound
+import TauCeti.Analysis.Polynomial.Ultra
+import TauCeti.RingTheory.AdjoinRoot.Idempotent
+import TauCeti.RingTheory.Polynomial.FactorDegrees
+import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import TauCeti.RingTheory.Polynomial.RootEnumeration
+import TauCeti.RingTheory.PowerSeries.GaussNorm
 
 /-!
 # Level-free Frobenius congruence (S3) for class-number-one base data
@@ -196,6 +243,7 @@ end Helpers
 section NonemptyErase
 
 open scoped Classical in
+set_option maxHeartbeats 1000000 in
 /-- Coordinatewise Frobenius congruence when `f = kolyvaginConductor (s.erase q)` is directly
 known to be non-degenerate (`hnd : H.cls f ≠ H.cls' f`), without requiring `hnd1`. -/
 theorem heegnerValue_frob_cong_of_hnd {N : ℕ} [Fact N.Prime] [NeZero N] {M : ℤ} (hM : M ≠ 0)
@@ -709,6 +757,7 @@ private theorem local_bounds_base_one
   exact (valuation_algebraMap_lt_one_iff (A := F_loc) (B := Ω) Δ).mp hΔ_lt_Ω
 
 open scoped Classical in
+set_option maxHeartbeats 1000000 in
 /-- Auxiliary form of the conductor-1 coordinatewise Frobenius congruence specialized to
 `f = 1`, `f_s = ℓ`. -/
 private theorem heegnerValue_frob_cong_base_one_aux
