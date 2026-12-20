@@ -5,6 +5,21 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.TracePrimes
+import all Mathlib.Basic.Finite.Defs
+import all Mathlib.SetTheory.ZFC.PSet
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Fixed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Line
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.UnramifiedTorsion
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.AlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Translation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Unimodular
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Points
+import TauCeti.Order.Interval.Finite
+import TauCeti.RingTheory.MvPolynomial.Basic
+import TauCeti.RingTheory.TensorProduct.MvPolynomial
+import TauCeti.SetTheory.Cardinal.Finite
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FinitePoint
 
 /-!
 # The Frobenius trace modulo four on the Neumann–Setzer families

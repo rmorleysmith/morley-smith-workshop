@@ -13,6 +13,9 @@ public import TauTrack.Index11.IntegralPoints
 public import TauTrack.Index11.MinusPartFields
 public import TauTrack.Index11.Saturation
 public import TauTrack.GenusOneBSD.PrimeLevelInvariants
+import all Mathlib.Algebra.Group.Even
+import all TauTrack.Index11.HeightBound
+import Aesop.Search.Queue
 
 /-!
 # Kolyvagin non-divisibility `(h5)` for `113a1` over `Kneg7` at every odd prime
@@ -111,7 +114,7 @@ theorem G113_add_T2 :
       Affine.negAddY, map_a₁, map_a₂, map_a₃]
     norm_num
 
-private theorem nonsingular_equivEmin113_Pmin :
+theorem nonsingular_equivEmin113_Pmin :
     ((quadTwist curve113 (-7))⁄ℚ).toAffine.Nonsingular ((64 : ℤ) : ℚ) ((-904 : ℤ) : ℚ) := by
   rw [nonsingular_iff, equation_iff]
   simp only [WeierstrassCurve.baseChange, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆,
@@ -127,9 +130,9 @@ theorem equivEmin113_Pmin :
 
 /-! ## 3. Identification of the minus part of `yK113` -/
 
-private def sqrtNeg7K113 : Kneg7 := ⟨-1, 2⟩
+def sqrtNeg7K113 : Kneg7 := ⟨-1, 2⟩
 
-private theorem sqrtNeg7K113_sq : sqrtNeg7K113 ^ 2 = ((-7 : ℤ) : Kneg7) := by
+theorem sqrtNeg7K113_sq : sqrtNeg7K113 ^ 2 = ((-7 : ℤ) : Kneg7) := by
   ext <;> simp [sqrtNeg7K113, pow_two] <;> norm_num
 
 private theorem galConjKneg7_sqrtNeg7K113 : galConjKneg7 sqrtNeg7K113 = -sqrtNeg7K113 := by
@@ -351,7 +354,7 @@ theorem dupBounds_Emin113 : DupBounds Emin113 1502260081 7 33852 where
 
 /-! ## 6. Quadratic-residue sieve on `|X| ≤ 2610` -/
 
-private def cubic113 (x : ℤ) : ℤ := 4 * x ^ 3 + (1) * x ^ 2 + (584) * x + (6996)
+def cubic113 (x : ℤ) : ℤ := 4 * x ^ 3 + (1) * x ^ 2 + (584) * x + (6996)
 
 private def sieve113 (exc : List ℤ) : ℤ → ℕ → Bool
   | _, 0 => true
