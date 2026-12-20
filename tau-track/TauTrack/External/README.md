@@ -95,6 +95,17 @@ Notes.
   other than p of multiplicative reduction at which the mod p representation is ramified, and
   W has multiplicative reduction at N only. These are the sources read for this on 20 December
   2026. This is why the theorem gives the order of Ш(W) only when N ∤ B.
+* **A possible route at p = N**, not checked here and not stated in the papers concerned. The
+  proof of Theorem A in Skinner's paper (its Section 3.1) uses the second prime only to quote
+  the main conjecture for the members of a Hida family, which are forms of level prime to p and
+  weight greater than 2. A. Burungale, F. Castella, C. Skinner, *Base change and Iwasawa Main
+  Conjectures for GL₂*, arXiv:2405.00270v2, prove the main conjecture at a good ordinary prime
+  p > 3 without a second prime, for elliptic curves and forms of weight 2; R. Xu, *Zeta
+  elements for p-ordinary modular forms over imaginary quadratic fields and applications*,
+  arXiv:2609.38558v1 (a preprint of 29 September 2026), does so for ordinary forms of even
+  weight and level prime to p ≥ 5, under absolute irreducibility and an image condition. For W
+  at p = N those forms have level q². Whether Skinner's argument goes through with that
+  theorem in place of Skinner–Urban's, and so gives the formula at N for W, is the open point.
 * The last sentence of Corollary 10.2 is read as the corollary for the twisted form, with the
   hypothesis on the order of vanishing taken for the twist, as in case (4) of Banwait–Huang's
   Proposition 2.9. The base curves of the four families also have L(E, 1) ≠ 0.
