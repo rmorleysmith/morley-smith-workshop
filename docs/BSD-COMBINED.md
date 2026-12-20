@@ -178,7 +178,7 @@ that it is equivalent to `StrongBSD`.
 | Clause R for the congruent number curves, the hypothesis of Tunnell's criterion in 3.3a. | The same declaration. | Tunnell's criterion decides every squarefree n (5.4). |
 | Clause S for every curve. Here: the twenty-five curves, infinitely many twists in each family, and otherwise a hypothesis. | `WeierstrassCurve.Affine.Rat.finite_tateShafarevich`, Lean. | Finite for every curve, and through `tateShafarevichEquivSha` finite for Tau Ceti's `E.sha` as well. |
 | An entire continuation for every curve. Here: one curve at a time, from a q-expansion certificate. | Inside the proof of clause R (`MainStatement`); not a comparator statement. | Available as an internal statement of OpenAI's development; the conversion to Tau Ceti's `LSeries.IsContinuationOn` is not written. |
-| Clause L for every curve. Here: twenty-five curves; in the families, equivalent to #Ш = (A/2)². | Not in Lean over ℚ. A manuscript for Selmer corank at most one (October 2026). | Open in Lean. Section 5.3 gives what the manuscript would imply if its hypotheses hold in the families. |
+| Clause L for every curve. Here: twenty-five curves; in the families, equivalent to #Ш = (A/2)². | Not in Lean over ℚ. A manuscript for Selmer corank at most one (October 2026). | Open in Lean. Section 5.3 gives what the manuscript implies in the families if it is correct. |
 | The odd Selmer bounds in the families (the hypothesis of `FamilyData.upper`), which give #Ш(W) ∣ (A/2)². | Not addressed in Lean. | Open in Lean. |
 | The structure of Ш as a module over the class group ring ([`THETA-MODULE.md`](THETA-MODULE.md), a conjecture with computed cases). | Not addressed. | Open. |
 | A datum for every curve (the realization statement), and the leading term in rank at least two. | Not addressed. The rank manuscript leaves the leading coefficient undetermined in general. | Open. |
@@ -238,10 +238,12 @@ Clause R is a theorem in these families, so only S is used. For every prime q �
 N inert, the strong statement for W is the single equation #Ш(W) = (A/2)² between a finite odd
 group order and an explicit square.
 
-The October manuscript is described in the release as giving the full formula in Selmer
-coranks zero and one. These twists have rank 0, hence Selmer corank 0 once Ш is finite. Its
-hypotheses were not read against these families; if they hold here, combining it with the
-evaluation of 3.4 would give #Ш(W) = (A/2)² for every such q: the order of Ш read from a
+The abstract of the October manuscript states the full formula for every elliptic curve over ℚ
+whose ℓ-power Selmer group has corank zero or one at some prime ℓ, with no further condition on
+reduction, torsion, isogenies or Galois images. In these families the rank is 0 and Ш(W)[2] = 0
+(3.4), so the 2-power Selmer group is trivial and that hypothesis holds at ℓ = 2, without S.
+The manuscript was not read beyond its abstract. If it is correct, combining it with the
+evaluation of 3.4 gives #Ш(W) = (A/2)² for every such q: the order of Ш read from a
 ternary theta series. At level 17
 and q > 3 the amplitude is A/2 = 4x − h, where h is the class number of ℚ(√−q) and x is the
 number of ideal classes whose optimal embeddings land in the maximal order with six units, so
