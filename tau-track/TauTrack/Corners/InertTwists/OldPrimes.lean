@@ -79,7 +79,7 @@ theorem AwayAt.mono {x : UpperH K W p b} {s t : Finset P} (h : AwayAt s x)
   unfold toPointH1 at hz ⊢
   rw [map_nsmul, map_nsmul, hz, nsmul_zero]
 
-theorem pairing_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
+private theorem pairing_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
     {M N : ℕ} (ℓ : KolyvaginPlacePow K W p N)
     (c κ' : H1 (AbsoluteGaloisGroup K) ((W⁄K).TorsionCoeff (p ^ M))) :
     localPairingAtPow W p M ℓ (locAtPow W p M ℓ c) (locAtPow W p M ℓ κ') =

@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.EarlyShadow
+import all TauTrack.Corners.InertTwists.ExchangeObstruction
 
 /-!
 # A shortfall repeats the first jump above an even maximum

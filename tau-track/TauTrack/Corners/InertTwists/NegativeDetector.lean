@@ -47,6 +47,7 @@ variable {s t w : Finset (KolyvaginPlacePowAway K W p (m+1) B)}
     {i j r : KolyvaginPlacePowAway K W p (m+1) B} {x y z : UpperH K W p m} {u e : ℕ}
 
 
+open private restrict_away from TauTrack.Corners.InertTwists.ExchangeObstruction
 
 /-- A negative derivative already small at every other support prime
 must be small at a detector too. The divided trace tests its singular part. -/

@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.LiftTerm
+import all TauTrack.Corners.InertTwists.OldPrimes
 
 /-!
 # The two surviving terms after coefficient descent

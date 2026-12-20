@@ -48,7 +48,7 @@ theorem neg_multiple {G : Type*} [AddCommGroup G] (x : G) (d : ℕ) :
   rw [← add_eq_zero_iff_eq_neg, ← smul_add, neg_add_cancel, smul_zero]
 
 omit [IsTotallyComplex K] [IsGalois ℚ K] [W.IsElliptic] in
-theorem restrict_away (hgood : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B → HasGoodReductionAt W v)
+private theorem restrict_away (hgood : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B → HasGoodReductionAt W v)
     {s w : Finset P} {x : UpperH K W p m} (ax : AwayAt w x)
     (h : ∀ i ∈ w, i ∉ s → locAtPow W p (m+1) i.1 x = 0) :
     AwayAt s x := by

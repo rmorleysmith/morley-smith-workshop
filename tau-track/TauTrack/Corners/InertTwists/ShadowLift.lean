@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.SilentLift
+import all TauTrack.Corners.InertTwists.ExchangeObstruction
 
 /-!
 # The last layer of a derivative supplies a singular lift

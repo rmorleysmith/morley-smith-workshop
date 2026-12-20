@@ -77,6 +77,7 @@ theorem support_charge (s : Finset P) (x y : UpperH K W p b) :
       (supportForm (K := K) (W := W) (p := p) b s) (x,y) = ∑ i ∈ s, crossTerm x y i := by
   simp only [pairingCharge,supportForm,LinearMap.sum_apply,LinearMap.compl₁₂_apply,crossTerm]
 
+open private pairing_eq from TauTrack.Corners.InertTwists.OldPrimes
 
 /-- The value zero comes from global reciprocity, independently of
 the infinitesimal identity. -/
