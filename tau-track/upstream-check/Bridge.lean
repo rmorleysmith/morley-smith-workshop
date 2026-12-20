@@ -2,36 +2,32 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.GlobalPeriod
-import FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Regulator
-import FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Tamagawa
-import FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateShafarevich
+import FormalConjectures.Millennium.BSD
 import TauTrack.BSDBridge.Statements
 
 /-!
 # The BSD statements of this repository are those of `google-deepmind/formal-conjectures`
 
 `TauTrack/BSDBridge/Statements.lean` restates the definitions behind `WeakBSD` and `StrongBSD`
-in the namespace `TauTrack.BSDBridge.FormalConjectures`. This file imports the upstream
-definition files themselves and proves each restated definition equal to the upstream one.
+in the namespace `TauTrack.BSDBridge.FormalConjectures`. This file imports upstream's
+`FormalConjectures/Millennium/BSD.lean` itself, next to that restatement, and proves each
+restated definition equal to the upstream one. The last three theorems are
 
-It is not part of the `TauTrack` library and is not built by `lake build`: the upstream library
-and Tau Ceti both declare `WeierstrassCurve.realPeriod`, and the upstream library declares
-`ContinuousCohomology.tateShafarevich`, which Mathlib now has, so the two cannot be imported
-into the modules that prove the theorems. `check.sh` in this folder fetches the upstream files
-at a pinned commit, compiles them unchanged with this repository's toolchain and Mathlib, and
-compiles this file against them.
+* `weakBSD_iff : FormalConjectures.WeakBSD E ↔ WeierstrassCurve.Affine.NumberField.WeakBSD E`,
+* `bsdQuotient_eq`, for the two BSD quotients, and
+* `strongBSD_iff : FormalConjectures.StrongBSD E ↔ WeierstrassCurve.Affine.NumberField.StrongBSD E`,
 
-* The six definition files of `FormalConjecturesForMathlib` are imported, not copied. One of
-  them imports upstream's copy of `Mathlib.RepresentationTheory.Homological.ContCohomology.Sha`;
-  `check.sh` verifies that copy against Mathlib's file and lets the import resolve to Mathlib's.
-* `FormalConjectures/Wikipedia/HasseWeil.lean` and `FormalConjectures/Millennium/BSD.lean`
-  import the whole upstream library and all of Mathlib, so their four definitions are copied
-  between the markers below, and `check.sh` verifies that each copied declaration occurs in the
-  upstream file.
+each by reflexivity.
 
-The upstream `bsdQuotient` and `StrongBSD` take `[Module.Finite ℤ E.Point]` as an instance
-argument. Here it is supplied by Tau Ceti's Mordell–Weil theorem.
+This file is not part of the `TauTrack` library, and `lake build` does not compile it. The
+upstream library and Tau Ceti both declare `WeierstrassCurve.realPeriod`, so the upstream files
+cannot be imported into the modules that prove this repository's theorems. They can be imported
+next to `Statements.lean`, which is what this file does. `check.sh` in this folder fetches the
+upstream files at a pinned commit, compiles them with this repository's Lean and Mathlib, and
+compiles this file against them and against the compiled `Statements.lean` of the library.
+
+Upstream's `bsdQuotient` and `StrongBSD` take `[Module.Finite ℤ E.Point]` as an instance
+argument. Here Tau Ceti's proof of the Mordell–Weil theorem supplies it.
 -/
 
 open TauTrack.BSDBridge
@@ -39,11 +35,15 @@ open IsDedekindDomain NumberField
 
 namespace UpstreamCheck
 
-/-! ## The definition files, imported from upstream -/
+/-! ## The definitions behind the statements -/
 
-section Imported
+section Definitions
 
 variable {K : Type*} [Field K] [NumberField K]
+
+theorem hasMeromorphicContinuation_iff (E : WeierstrassCurve K) (L : ℂ → ℂ) :
+    FormalConjectures.HasMeromorphicContinuation E L ↔
+      HasseWeil.HasMeromorphicContinuation E L := Iff.rfl
 
 theorem minimalDiscriminant_eq (W : WeierstrassCurve K) :
     FormalConjectures.minimalDiscriminant W = W.minimalDiscriminant := rfl
@@ -73,56 +73,23 @@ theorem galoisRepresentation_eq (W : WeierstrassCurve.Affine K) :
 theorem tateShafarevich_eq (W : WeierstrassCurve.Affine K) :
     FormalConjectures.tateShafarevich W = W.tateShafarevich := rfl
 
-end Imported
+end Definitions
 
-/-! ## The statements, in upstream's text -/
-
-namespace Upstream
-
-open WeierstrassCurve WeierstrassCurve.Affine
-
-section
-
-variable {K : Type*} [Field K] [NumberField K] {E : WeierstrassCurve K}
-
--- BEGIN upstream FormalConjectures/Wikipedia/HasseWeil.lean
-def HasMeromorphicContinuation (E : WeierstrassCurve K) (L : ℂ → ℂ) : Prop :=
-  Meromorphic L ∧ ∀ s : ℂ, 3 / 2 < s.re → L s = E.LSeries s
--- END
-
-end
-
-variable {K : Type*} [Field K] [NumberField K] [DecidableEq K] (E : Affine K)
-
--- BEGIN upstream FormalConjectures/Millennium/BSD.lean
-def WeakBSD : Prop :=
-  ∃ L : ℂ → ℂ, HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = Module.finrank ℤ E.Point
-
-noncomputable def bsdQuotient [E.IsElliptic] [Module.Finite ℤ E.Point] : ℝ :=
-  E.period * Point.regulator E * Nat.card E.tateShafarevich * E.toProjective.tamagawaProduct /
-      (|(discr K : ℝ)|.sqrt * (Nat.card <| AddCommGroup.torsion E.Point) ^ 2 : ℝ)
-
-def StrongBSD [E.IsElliptic] [Module.Finite ℤ E.Point] : Prop := ∃ L : ℂ → ℂ,
-  HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = Module.finrank ℤ E.Point ∧
-    Finite E.tateShafarevich ∧ meromorphicTrailingCoeffAt L 1 = bsdQuotient E
--- END
-
-end Upstream
-
-/-! ## The comparison -/
+/-! ## The statements -/
 
 variable {K : Type*} [Field K] [NumberField K] [DecidableEq K] (E : WeierstrassCurve.Affine K)
 
 /-- The weak statement of this repository is upstream's. -/
-theorem weakBSD_iff : FormalConjectures.WeakBSD E ↔ Upstream.WeakBSD E := Iff.rfl
+theorem weakBSD_iff :
+    FormalConjectures.WeakBSD E ↔ WeierstrassCurve.Affine.NumberField.WeakBSD E := Iff.rfl
 
 /-- The BSD quotient of this repository is upstream's. -/
 theorem bsdQuotient_eq [E.IsElliptic] :
-    FormalConjectures.bsdQuotient E = Upstream.bsdQuotient E := rfl
+    FormalConjectures.bsdQuotient E = WeierstrassCurve.Affine.NumberField.bsdQuotient E := rfl
 
 /-- The strong statement of this repository is upstream's. -/
 theorem strongBSD_iff [E.IsElliptic] :
-    FormalConjectures.StrongBSD E ↔ Upstream.StrongBSD E := Iff.rfl
+    FormalConjectures.StrongBSD E ↔ WeierstrassCurve.Affine.NumberField.StrongBSD E := Iff.rfl
 
 end UpstreamCheck
 
