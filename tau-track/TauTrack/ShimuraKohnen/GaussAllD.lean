@@ -3,6 +3,27 @@ module
 public import TauTrack.ShimuraKohnen.TwistAllD
 public import TauTrack.S75.TwistFricke
 public import TauTrack.ShimuraKohnen.ShimuraPlus
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Basic
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Character
+import all TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Character
+import all TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Basic
+import all TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Even
+import all TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.BinaryForm
+import all TauTrack.S54.Gauss32
+import all TauTrack.ShimuraKohnen.GaussSign
+import all TauTrack.ShimuraKohnen.ShimuraPlus
+import all TauTrack.ShimuraKohnen.TwistAllD
+import all TauTrack.ShimuraKohnen.TwistLocal
+import all TauTrack.Siegel.MaassHecke
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import TauCeti.Analysis.Complex.Fuchsian.TriangleOrder.Basic
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
+import TauCeti.LinearAlgebra.RootSystem.DynkinType
 
 /-!
 # Shared Gauss-sum and `a = 0` Fourier evaluation for all fundamental `D < 0`

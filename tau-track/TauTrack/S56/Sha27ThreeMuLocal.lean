@@ -2,6 +2,25 @@ module
 
 public import TauTrack.S56.Sha27ThreeMuEquiv
 public import TauCeti.NumberTheory.LocalField.Unramified.Cohomology
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Restriction
+import all Mathlib.Algebra.Algebra.Defs
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.Logic.Function.Defs
+import all Mathlib.SetTheory.ZFC.PSet
+import Aesop.Search.Queue
+import Mathlib.NumberTheory.NumberField.Discriminant.Different
+import Mathlib.RingTheory.AlgebraicIndependent.RankAndCardinality
+import Mathlib.RingTheory.Complex
+import Mathlib.RingTheory.Flat.Rank
+import Mathlib.RingTheory.RingHom.StandardSmooth
+import Mathlib.RingTheory.Smooth.Field
+import Mathlib.RingTheory.TensorProduct.Pi
+import TauCeti.RingTheory.NormTrace.Pi
+import TauCeti.RingTheory.TensorProduct.DirectLimit
+import TauCeti.RingTheory.TensorProduct.LiftEquiv
+import TauCeti.RingTheory.TensorProduct.Maps
 
 /-!
 # Restriction and unramified classes across a coefficient map

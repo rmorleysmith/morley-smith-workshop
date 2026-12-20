@@ -38,6 +38,7 @@ import all Mathlib.Data.Vector.Basic
 import all Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
 import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Unramified
 import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Galois
 import all TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.Basic
 import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
@@ -885,9 +886,13 @@ theorem exists_mem_unramified_evalH1_eq (hp : 0 < p) (Φ : AbsoluteGaloisGroup k
       ((W⁄F).TorsionCoeff p) := fun i => hI i i.2 P
   have hfin : IsOfFinAddOrder (⟨P, hP⟩ : FixedPoints.addSubgroup _ _) :=
     isOfFinAddOrder_iff_nsmul_eq_zero.2 ⟨p, hp, Subtype.ext (AddSubgroup.torsionBy.nsmul P)⟩
-  obtain ⟨f, hf⟩ := exists_apply_unramifiedQuotientFrobenius_eq_of_isOfFinAddOrder F _ hfin
+  obtain ⟨f, hf⟩ := exists_apply_unramifiedQuotientFrobenius_eq_of_isOfFinAddOrder
+    (K := F) (M := (W⁄F).TorsionCoeff p) (m := ⟨P, hP⟩) hfin
   refine ⟨explicitInfl1 (AbsoluteGaloisGroup F) ((W⁄F).TorsionCoeff p)
-    (separableClosureInertiaSubgroup F) (f : H1 _ _), explicitInfl1_mem_unramifiedH1 _, ?_⟩
+    (separableClosureInertiaSubgroup F)
+      (f : H1 (AbsoluteGaloisGroup F ⧸ separableClosureInertiaSubgroup F)
+        (FixedPoints.addSubgroup (separableClosureInertiaSubgroup F) ((W⁄F).TorsionCoeff p))),
+    explicitInfl1_mem_unramifiedH1 (K := F) (M := (W⁄F).TorsionCoeff p) _, ?_⟩
   rw [explicitInfl1_mk, evalH1_mk, cocyclesMap1_apply]
   have hq : Subgroup.quotientMkContinuousMonoidHom (separableClosureInertiaSubgroup F)
       (frobSq σ₀ Φ hΦN) = unramifiedQuotientFrobenius F := hFrob

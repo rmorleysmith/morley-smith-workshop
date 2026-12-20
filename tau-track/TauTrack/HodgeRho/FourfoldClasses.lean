@@ -4,6 +4,7 @@ public import TauTrack.HodgeRho.FourfoldTate
 public import Mathlib.RepresentationTheory.Invariants
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Algebra.Module.Submodule.Bilinear
+import all Mathlib.RepresentationTheory.Basic
 
 /-!
 # The Tate classes of `E_i² × E_ρ²`: a Galois model on the eigenlines
@@ -321,7 +322,6 @@ theorem finrank_invariants (h : Stable 𝒯) (H : Subgroup (ZMod 12)ˣ) [Decidab
     invertibleOfNonzero (by exact_mod_cast Fintype.card_ne_zero)
   rw [← (Representation.isProj_averageMap ((signRep h).comp H.subtype)).trace]
   simp [GroupAlgebra.average]
-  rw [Representation.norm, map_sum]
   simp only [MonoidHom.comp_apply, Subgroup.coe_subtype, trace_signRep]
   exact (Finset.sum_subtype _ (fun x ↦ by simp) (fun a ↦ (traceZ 𝒯 (move a) : ℚ))).symm
 
