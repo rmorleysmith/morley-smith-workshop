@@ -96,6 +96,19 @@ that manuscript has no Lean counterpart.
 Every item is in Lean and depends only on `propext`, `Classical.choice` and `Quot.sound`
 (section 7 lists what was audited).
 
+**3.0 A registered result.** The entry
+[PALOMAR-2026-12-16-000006](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000006&version=1) of the Palomar registry, *Tunnell's congruent-number
+criterion (n ≡ 3 mod 8) and explicit quaternary theta and Gram-count identities at levels 32
+and 37*, was registered on 16 December 2026 from the companion repository
+[morley-smith-formal](https://github.com/rmorleysmith/morley-smith-formal) at commit
+`3960bf62`. Its nine theorems (`TunnellBochererBSD/Challenge.lean`) passed the registry's
+verification run on 13 December 2026 against the comparator challenge, with the kernels
+`con-ron` and `nanoda` and the three standard axioms. With no hypotheses they include the
+central value ratio and the ternary vanishing criterion for the congruent number curves E_n
+with squarefree n ≡ 3 (mod 8), and the rank clause for E₁ : y² = x³ − x; Tunnell's criterion
+for those n is derived from the rank clause for E_n alone. The work of 3.3a extends the central
+value formula to every squarefree n.
+
 **3.1 Bridges between the three vocabularies.** `BSDBridge/`.
 
 | Declaration | Statement |
@@ -261,8 +274,8 @@ n by counting representations by two ternary quadratic forms.
 ## 7. Verification status
 
 **This workshop.** The Lean in `tau-track/` is built locally; the repository's continuous
-integration builds `Workshop/` only, and none of the theorems of section 3 is registered with a
-comparator challenge. On 20 December 2026 an axiom audit (`#print axioms`) was run on 70
+integration builds `Workshop/` only. The entry of 3.0 is registered with a comparator
+challenge; the theorems of 3.1 to 3.5 are not. On 20 December 2026 an axiom audit (`#print axioms`) was run on 70
 declarations. Sixty-seven were audited against compiled outputs of the same sources: the
 theorems for the 23 curves of 3.2 other than 353a1 and 353a2 (those of `BSDBridge/`,
 `Linkups/`, `IsogenyBSD/`, `HeegnerDenom/` and the `Level*/StrongBSD*.lean` files), the

@@ -10,6 +10,14 @@ The framework, its central objects and the method by which it is checked are set
 [`docs/FRAMEWORK.md`](docs/FRAMEWORK.md). It began in Richard Morley-Smith's June 2026 files, kept unchanged and
 timestamped in [hsln-archive](https://github.com/rmorleysmith/hsln-archive).
 
+**A registered result.** [PALOMAR-2026-12-16-000006](https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000006&version=1), *Tunnell's congruent-number criterion
+(n ≡ 3 mod 8) and explicit quaternary theta and Gram-count identities at levels 32 and 37*, was registered in the
+Palomar registry on 16 December 2026 from morley-smith-formal: nine theorems, checked by the registry against a
+comparator challenge with two kernels. Its proofs rest on modules built in this workshop
+(`GrossZagier/TunnellCongruentNumber.lean`, `GrossZagier/OrbitalBocherer37.lean`), and
+[`docs/BSD-COMBINED.md`](docs/BSD-COMBINED.md) sets out where the Birch–Swinnerton-Dyer strand stood on
+20 December 2026.
+
 ## How the work is done
 
 The questions, the links between areas and the choices of direction are Richard Morley-Smith's.
