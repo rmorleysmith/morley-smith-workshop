@@ -22,11 +22,16 @@ Tooling
 | (c) private declaration referenced from an exposed body / public signature | `Unknown identifier `x`` where `x` is `private` in the same file; `failed to synthesize` where the instance is a `private instance` of the same file | drop `private` (name and statement unchanged) | 12 |
 | (d) exported `rfl` theorem | `Not a definitional equality ... Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.` (error at column 0 of the declaration) | proof `:= rfl` → `:= by rfl` (same statement; the proof is then elaborated privately, where `import all` applies). The theorem is no longer a `dsimp` rfl-lemma. | 8 |
 | (e) lemma / instance / simp set / tactic extension lost | `unsolved goals` (e.g. `⊢ Nat.Prime 37` — the `norm_num` prime extension), `simp made no progress`, `failed to synthesize`, `No goals` | private `import` of the gap modules whose constants match the goal tokens; if the file fails again, the whole minimised gap (`port_closure_gap.py --apply`, 300–1000 lines) | ~20 |
+| (f) exported definition body needs an unexposed imported definition | error inside a `def`/`abbrev`/`instance` in the `@[expose]` section: `Type mismatch` / `Application type mismatch` / "not unfolded because their definition is not exposed" even after `import all` (import all does not reach exported bodies) | `@[no_expose]` on that declaration (body becomes private, statement unchanged; dependents that unfold it then need `import all` of this module) — e.g. S54/Hodge27Form `eA2`, Heegner/AlgebraicEndomorphism `algEndHom`, `homMapRingEquiv`, S75/EtaleRealisation `isShortNF_curveX3SubX` | ~8 |
+| (g) `private instance` of a former plain file | a downstream file fails `failed to synthesize` / `rewrite ... did not find pattern` because an instance (e.g. `Fact (Nat.Prime 5)` from S51/Rank5077 `prime_five'`) was private: in plain files private instances still leaked to importers, in modules they do not | drop `private` on every `private instance` in the closure (37 instances, 20 files, round 15) | 20 |
+| (h) heartbeat timeouts after `import all` | `(deterministic) timeout at `whnf`/`isDefEq`` | `set_option maxHeartbeats 1000000 in` before the declaration | 3 |
 | build cycle | `build cycle detected` | caused by a bad `import all TauTrack.X` (regex index); fixed by allowing only TauTrack modules in the file's old closure | — |
 
 ## Rounds
 - Round 1: 35 failing files. Round 2: 24. Round 3: 635 listed (41 build cycles, fixed). Round 4: 22.
-  Round 5: 20. Round 6: 13.
+  Round 5: 20. Round 6: 13. Round 7: 11. Round 8: 11. Round 9: 13. Round 10: 11. Round 11: 16.
+  Round 12: 16. Round 13: 10. Round 14: 13 (764 of 1857 compiled, rest blocked). Round 15: 5 (777).
+- Count script: `/tmp/.../count.py failN.txt` = closure modules neither failing nor importing a failing one.
 
 ## Files left unfixed
 (none so far)

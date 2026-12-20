@@ -2,6 +2,7 @@ module
 
 public import TauTrack.S56.ShaTransfer
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Coordinates
 
 /-!
 # Vélu's 3-isogeny out of `27a3`, explicitly

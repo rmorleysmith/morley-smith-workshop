@@ -5,6 +5,20 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TorsionReduct
 public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ZSMul
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.AdicCompletion
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.SetTheory.ZFC.PSet
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.RepresentationTheory.Homological.ContCohomology.Basic
+import Mathlib.RepresentationTheory.Homological.FiniteCyclic
+import Mathlib.SetTheory.ZFC.PSet
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Node
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Inertia
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Singular
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Inertia
+import TauCeti.Data.ZMod.ExactDivisor
+import TauCeti.Data.ZMod.MulCastHom
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.Data.ZMod.Torsion
 
 /-!
 # Torsion over `ℚ_p` read on the reduction modulo `p`

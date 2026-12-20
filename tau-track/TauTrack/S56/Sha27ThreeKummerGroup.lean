@@ -4,6 +4,20 @@ public import TauTrack.S56.Sha27ThreeAdic
 public import TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Basic
 public import TauCeti.NumberTheory.NumberField.SUnits.Rat.Structure
 public import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+import all Mathlib.Geometry.Manifold.StructureGroupoid
+import all Mathlib.RingTheory.DedekindDomain.SelmerGroup
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Basic
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.RingTheory.ClassGroup.Basic
+import all TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.S56.Sha27ThreeAdic
+import Mathlib.SetTheory.ZFC.PSet
+import TauCeti.Data.Nat.ExactDivisor
 
 /-!
 # The Kummer group `ℚ({3}, 3) = {[1], [3], [9]}`

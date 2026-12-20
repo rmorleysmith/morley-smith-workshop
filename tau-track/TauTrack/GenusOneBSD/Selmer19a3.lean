@@ -7,6 +7,8 @@ public import TauTrack.S52.ParityObstruction
 public import TauTrack.S56.ShaTransfer
 public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 public import Mathlib.NumberTheory.Padics.RingHoms
+import all TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT
+import all TauCeti.RingTheory.DedekindDomain.PrimesAbove
 
 /-!
 # The 2-Selmer group of 19a3 is trivial, rank 0, and `Ш(19a3)[2] = 0`

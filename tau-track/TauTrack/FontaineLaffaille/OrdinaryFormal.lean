@@ -688,7 +688,7 @@ noncomputable abbrev ordModule (W : WeierstrassCurve ℤ) (p : ℕ) [Fact p.Prim
 theorem hom_one_add {u : ZMod p} {j : ℤ} {A : FilteredFrobeniusModule.{0} (RingHom.id (ZMod p))
     (0 : ZMod p)} (f g : concentrated (0 : ZMod p) (u • LinearMap.id : ZMod p →ₗ[ZMod p] ZMod p)
       j ⟶ A) : (f + g).hom 1 = f.hom 1 + g.hom 1 :=
-  rfl
+  by rfl
 
 theorem hom_one_nsmul {u : ZMod p} {j : ℤ} {A : FilteredFrobeniusModule.{0} (RingHom.id (ZMod p))
     (0 : ZMod p)} (k : ℕ) (f : concentrated (0 : ZMod p)

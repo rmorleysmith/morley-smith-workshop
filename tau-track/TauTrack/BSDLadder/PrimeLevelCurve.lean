@@ -3,6 +3,10 @@ module
 public import TauTrack.BSDLadder.HondaParamGeneral
 public import TauTrack.S56.EulerCoeffBad
 public import TauTrack.S51.AnalyticHalf37
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 
 /-!
 # Modularity of a curve of prime conductor from a weight-20 identity

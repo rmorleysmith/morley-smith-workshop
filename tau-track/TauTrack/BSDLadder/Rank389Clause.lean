@@ -3,6 +3,10 @@ module
 public import TauTrack.BSDLadder.Rank389Mellin
 public import TauTrack.S56.EulerCoeffBad
 public import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 
 /-!
 # Rank two for 389a1: `L″(E, 1) > 0` and the rank clause of BSD, under S52's modularity input

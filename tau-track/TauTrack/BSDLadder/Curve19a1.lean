@@ -2,6 +2,25 @@ module
 
 public import TauTrack.BSDLadder.X0Nineteen
 public import TauTrack.BSDLadder.GenusOneRankZero
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.LSeries.Continuation
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.BSDLadder.GenusOneHonda
+import all TauTrack.BSDLadder.GenusOnePositive
+import all TauTrack.BSDLadder.NewformHalfDiff
+import all TauTrack.S54.Gauss32
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 
 /-!
 # The curve 19a1: its newform, modularity, and `L(19a1, 1) > 0`

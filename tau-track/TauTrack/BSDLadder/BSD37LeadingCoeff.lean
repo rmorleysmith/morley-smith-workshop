@@ -7,6 +7,19 @@ public import TauTrack.Szpiro.RealPeriodPositive
 public import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.LocalIndex
+public import TauCeti.Data.Nat.Prime.IntCast
+import all Mathlib.Algebra.Group.Irreducible.Defs
+import all Mathlib.Data.Int.Cast.Lemmas
+import all TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Terminal
+import all TauCeti.AlgebraicGeometry.EllipticCurve.WorkedExamples
+import Aesop.Search.Queue
+import TauCeti.Algebra.Group.Action.MulDistribMulAction
+import TauCeti.Algebra.Polynomial.SpecificDegree
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Invariance
+import TauCeti.RingTheory.DiscreteValuationRing.Basic
+import TauCeti.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
+import TauCeti.RingTheory.Valuation.ValuationRing.Basic
+import TauCeti.Topology.Algebra.Valued.DiscreteValuationRing
 
 /-!
 # The leading coefficient of BSD for 37a1

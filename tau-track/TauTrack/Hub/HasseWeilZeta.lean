@@ -6,6 +6,34 @@ public import TauTrack.S56.Modularity32All
 public import TauTrack.S56.BSD27Two
 public import TauTrack.S56.BSD27Local
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Zeta
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Combinatorics.Configuration
+import all Mathlib.Combinatorics.Enumerative.Bell
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.FieldTheory.Finite.GaloisField
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.RingTheory.WittVector.Big.Basic
+import all TauTrack.CauchyDirichlet.Bell
+import all TauTrack.CauchyDirichlet.Witt
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GeneratedByY
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.InfinityPlace.BaseChange
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Map.Place
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.TorsionDivisor
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Node
+import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Assoc
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Translation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Galois
+import TauCeti.AlgebraicGeometry.EllipticCurve.Legendre
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.AdditionLaw.LocalRing
+import TauCeti.Data.Nat.Pow
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.FieldTheory.FunctionField.Elliptic.Weierstrass.Equation
+import TauCeti.RingTheory.Multiplicity
 
 /-!
 # Hub: the Hasse–Weil zeta function of an elliptic curve over `ℚ`
