@@ -7,6 +7,7 @@ module
 public import TauTrack.HeegnerDenom.FrobCongHecke
 public import TauTrack.HeegnerDenom.HeckeNonvanishing
 public import TauTrack.HeegnerBridge.Congruence.BoundedDenom
+import all TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
 
 /-!
 # General `RingClassHeegnerPointsMul` system in a Hecke chart

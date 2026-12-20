@@ -7,6 +7,7 @@ module
 public import TauTrack.HeegnerDenom.EtaUnitPoly
 public import TauTrack.Level73.Bridge73
 public import TauTrack.Level73.Cert73
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
 
 /-!
 # The `DenomBridge` and `FrickeBezout` certificate for `73a1`

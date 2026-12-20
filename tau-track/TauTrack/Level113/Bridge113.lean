@@ -214,7 +214,7 @@ theorem minimalRealPeriod_E113Q_ge : ((137 / 100) : ℝ) ≤ E113Q.minimalRealPe
 
 /-! ## 4. Manin lattice relation & `FrickeRelation (-1)` -/
 
-private theorem manin_113_mem : (2 : ℂ) * ModularForm.L two_pos bridge113.f 1 ∈ (E113Q.baseChange ℂ).periodLattice := by
+theorem manin_113_mem : (2 : ℂ) * ModularForm.L two_pos bridge113.f 1 ∈ (E113Q.baseChange ℂ).periodLattice := by
   have h1 := manin_mul_L_mem_periodLattice bridge113 (p := 2) (by norm_num) (by norm_num) (-1) (by
     have hT := heckeT_cusp113_prime (ℓ := 2) (by norm_num)
     have ha : an113.getD 2 0 = -1 := by decide

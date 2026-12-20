@@ -7,6 +7,9 @@ module
 public import TauTrack.Corners.InertTwists.OddImage
 public import TauTrack.Corners.InertTwists.PrimaryTest
 public import TauTrack.Kolyvagin.SelmerSystem
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
 
 /-!
 # Exact odd descent at rank zero
@@ -67,7 +70,7 @@ theorem selmerSha_bijective (hc : Nat.card W.toAffine.Point = 2) {m : ℕ} (hm :
       rw [add_smul, one_smul, mul_comm, mul_smul, h2, smul_zero, zero_add]
   rw [hx, map_zero]
 
-noncomputable def oddSelmerEquiv (hc : Nat.card W.toAffine.Point = 2) {m : ℕ} (hm : Odd m) :
+@[no_expose] noncomputable def oddSelmerEquiv (hc : Nat.card W.toAffine.Point = 2) {m : ℕ} (hm : Odd m) :
     W.selmerGroup (placeEmb (K := ℚ)) m ≃+ AddSubgroup.torsionBy W.sha m :=
   AddEquiv.ofBijective _ (selmerSha_bijective hc hm)
 

@@ -123,7 +123,7 @@ theorem three_nsmul_G19 : 3 • G19 = .some ((1 : ℤ) : ℚ) ((9 : ℤ) : ℚ) 
       Affine.negAddY, map_a₁, map_a₂, map_a₃]
     norm_num
 
-private theorem nonsingular_equivM19_Pm19 :
+theorem nonsingular_equivM19_Pm19 :
     ((quadTwist Level19.curve19a1 (-2))⁄ℚ).toAffine.Nonsingular (17 : ℚ) (19 : ℚ) := by
   rw [nonsingular_iff, equation_iff]
   simp only [WeierstrassCurve.baseChange, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆,

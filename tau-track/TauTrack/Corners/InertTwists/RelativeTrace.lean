@@ -6,6 +6,7 @@ module
 
 public import TauTrack.HeegnerBridge.System
 public import TauTrack.Corners.InertTwists.OddImage
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
 
 /-!
 # Relative traces of points in an abelian tower
@@ -57,7 +58,7 @@ scoped instance projKerFinite (h : L ≤ M) : Fintype (abelianGalProj h).ker :=
 def orbitSum (h : L ≤ M) (P : (V⁄M).toAffine.Point) :=
   ∑ g : (abelianGalProj h).ker, g.val • P
 
-private theorem trace_exists (h : L ≤ M) (P : (V⁄M).toAffine.Point) :
+theorem trace_exists (h : L ≤ M) (P : (V⁄M).toAffine.Point) :
     ∃ Q, (abelianGaloisLevel V L).incl Q = (abelianGaloisLevel V M).incl (orbitSum V h P) := by
   apply (abelianGaloisLevel V L).exists_incl_eq
   intro g hg

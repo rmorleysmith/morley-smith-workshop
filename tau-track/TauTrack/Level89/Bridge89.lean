@@ -210,7 +210,7 @@ theorem minimalRealPeriod_E89Q_ge : ((42 / 25) : ℝ) ≤ E89Q.minimalRealPeriod
 
 /-! ## 4. Manin lattice relation & `FrickeRelation (-1)` -/
 
-private theorem manin_89_mem : (2 : ℂ) * ModularForm.L two_pos bridge89.f 1 ∈ (E89Q.baseChange ℂ).periodLattice := by
+theorem manin_89_mem : (2 : ℂ) * ModularForm.L two_pos bridge89.f 1 ∈ (E89Q.baseChange ℂ).periodLattice := by
   have h1 := manin_mul_L_mem_periodLattice bridge89 (p := 2) (by norm_num) (by norm_num) (1) (by
     have hT := heckeT_cusp89_prime (ℓ := 2) (by norm_num)
     have ha : an89.getD 2 0 = 1 := by decide

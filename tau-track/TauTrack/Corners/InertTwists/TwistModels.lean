@@ -7,6 +7,15 @@ module
 public import TauTrack.Corners.InertTwists.TwistDescent
 public import TauTrack.NeumannSetzer.Descent
 public import TauTrack.BSDLadder.Curve17a1
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauTrack.Corners.InertTwists.SharpDescent
+import all TauTrack.IsogenyBSD.TwoIsogenyDescent
+import all TauTrack.S54.Gauss32
 
 /-!
 # From the two short models to the workshop curves
