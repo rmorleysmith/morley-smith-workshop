@@ -1,0 +1,23 @@
+{
+  "challenge_module": "TauTrack.BSDFamilies.Challenge",
+  "solution_module": "TauTrack.BSDFamilies.Solution",
+  "theorem_names": [
+    "BSDFamilies.unconditional17",
+    "BSDFamilies.unconditional73",
+    "BSDFamilies.unconditional89",
+    "BSDFamilies.unconditional113",
+    "BSDFamilies.cited17_of_ordinary",
+    "BSDFamilies.cited17",
+    "BSDFamilies.cited73",
+    "BSDFamilies.cited89",
+    "BSDFamilies.cited113",
+    "BSDFamilies.member17_7",
+    "BSDFamilies.member89_23",
+    "BSDFamilies.member17_139"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

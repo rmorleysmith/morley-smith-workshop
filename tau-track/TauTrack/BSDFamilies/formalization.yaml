@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Central values and a Birch–Swinnerton-Dyer criterion for four families of quadratic twists"
+  description: >-
+    Let E be 17a1, 73a1, 89b1 or 113a1 of prime conductor N. Take a prime q congruent
+    to 3 modulo 4 with N a nonsquare modulo q. Let W be the twist by −q and B the
+    absolute half of a signed sum of integral ternary representation counts.
+    The workshop proves that W has exactly two rational points, rank zero and weak BSD.
+    Its L-series continues to the whole plane with the real part at one divided by the
+    full minimal real period equal to B². Both B and the order of the finite
+    Tate–Shafarevich group are odd. Strong BSD is equivalent to #Ш(W) = B².
+    Assuming four explicitly stated arithmetic propositions (two from preprints),
+    for q ≥ 5 and, at level 17, ordinary reduction of E at q (automatic for q ≡ 7
+    modulo 8), B² = #Ш(W) · N^δ for some nonnegative integer δ. Strong BSD follows
+    when N does not divide B. The remaining exponent when N divides B is unresolved.
+    Three individual twists by −7, −23 and −139 give conditional orders 1, 9 and 9
+    and strong BSD using only the indicated subsets of the four inputs.
+  authors: ["Richard Morley-Smith"]
+  responsible_maintainers: ["Richard Morley-Smith"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11G40"]
+
+sources:
+  - title: "Heights and the special values of L-series"
+    authors: ["Benedict H. Gross"]
+    id: "MR0894322, CMS Conference Proceedings 7 (1987), 115–187"
+    type: paper
+    location: "Propositions 6.4 and 11.2"
+    relationship: adapts
+    note: >-
+      The workshop specializes the definite quaternion trace and central value
+      formulas, evaluates the eigenvector and period factors, and combines them with
+      descent and finiteness results for these four families. The family conclusions
+      and the conditional criterion are not attributed to Gross.
+  - title: "Algorithms for the arithmetic of elliptic curves using Iwasawa theory"
+    authors: ["William Stein", "Christian Wuthrich"]
+    id: "https://wstein.org/papers/shark/shark.pdf"
+    type: paper
+    location: "Math. Comp. 82 (2013), 1757–1792, Theorem 8.1"
+    relationship: other
+    note: >-
+      Published form of the Kato, Perrin-Riou and Schneider upper bound. KatoBound
+      is an explicit hypothesis, stated prime by prime outside the exceptional set.
+  - title: "The Iwasawa main conjectures for GL₂"
+    authors: ["Christopher Skinner", "Eric Urban"]
+    id: "https://www.math.columbia.edu/~urban/eurp/MC.pdf"
+    type: paper
+    location: "Invent. Math. 195 (2014), 1–277, Theorem 2(a) of the introduction"
+    relationship: other
+    note: "Published source for the explicit OrdinaryFormula hypothesis."
+  - title: "Zeta elements for elliptic curves and applications"
+    authors: ["Ashay Burungale", "Christopher Skinner", "Ye Tian", "Xin Wan"]
+    id: "https://arxiv.org/abs/2409.01350v2"
+    type: paper
+    location: "Corollary 10.2, final clause on quadratic twists, rank zero"
+    relationship: other
+    note: >-
+      Preprint. Source for the explicit SupersingularFormula hypothesis. The twist
+      clause is read for the twist's analytic rank and the given associated curve.
+  - title: "On the identification of elliptic curves that admit infinitely many twists satisfying the Birch–Swinnerton-Dyer conjecture"
+    authors: ["Barinder S. Banwait", "Xiaoyu Huang"]
+    id: "https://arxiv.org/abs/2601.16044v3"
+    type: paper
+    location: "Proposition 2.9, case (1), with Definition 2.3(4)"
+    relationship: other
+    note: >-
+      Preprint. Source for the explicit AdditiveTwistFormula hypothesis. Its
+      argument uses Burungale–Skinner–Tian–Wan and Kato's descent.
+
+related_formalizations:
+  - id: "tau-track/TauTrack/External/Headline.lean"
+    relationship: builds-on
+    note: >-
+      The substantive development is in this repository. The Solution
+      transports its twelve results to the independent Challenge vocabulary.
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/1888ddd409b7063999cf825847611f92f786f481"
+    relationship: adapts
+    note: >-
+      The BSD vocabulary follows this project's BSD and Hasse–Weil definitions
+      via TauTrack.BSDBridge.Statements. Finite generation modulo torsion is
+      explicit in the Challenge and proved in the library.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      Pinned proof dependency for Mordell–Weil, twists, continuation, arithmetic
+      invariants, cohomology and the workshop's proof infrastructure. The
+      statement file uses Mathlib alone and restates the local conventions.
+  - id: "https://github.com/rmorleysmith/morley-smith-formal"
+    relationship: other
+    note: "The TunnellBochererBSD entry was the model for the independent Challenge and Solution layout only."
+
+automation:
+  methods:
+    - method: manual
+      prompting_notes: "Richard Morley-Smith directed the project, selected the scope and specified the comparison targets."
+    - method: agent
+      framework: "ChatGPT (Codex)"
+      prompting_notes: "Drafted the statements and metadata, wrote the bridges and proofs, and checked them against the workshop."
+      tool_setup: "Lean, local source inspection, Python import-graph and integer representation checks."
+    - method: agent
+      models: ["Claude", "Gemini"]
+      prompting_notes: "Earlier workshop development also used these assistants under human direction."
+  notes: >-
+    This entry is an AI-assisted draft for maintainer review. The workshop
+    verification record concerns the original Lean statements.
+
+status:
+  scope: >-
+    Twelve targets in Solution.lean apply their namesakes in TauTrack.External.Headline.
+    The deliberate comparison holes are confined to Challenge.lean. The four arithmetic
+    propositions are explicit hypotheses. The module port and full registry verification
+    remain pending. No claim of a complete level-prime valuation is made.
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+fidelity:
+  divergences: >-
+    Central values mean the real part at one for every entire continuation,
+    divided by the full minimal real period. Strong BSD includes a witness of
+    finite generation modulo torsion to form the regulator. The three equality
+    hypotheses take finiteness of the full Tate–Shafarevich group. OrdinaryFormula
+    expresses residual ramification by a multiplicative prime away from p with
+    minimal discriminant valuation prime to p. SupersingularFormula requires
+    trace zero, including at 3. AdditiveTwistFormula requires surjectivity on
+    W[p] in place of irreducibility on E[p]. Both twist formulas use a nontrivial
+    fundamental discriminant D, an exact integral-parameter twist model and
+    good base reduction at every divisor prime of D. The proposed comparisons
+    to the four literature statements have not been separately formalized.
+
+review:
+  status: "unchecked"
+  notes: >-
+    An independent review of the draft prompted documentation corrections.
+    Proof review and review of the source interpretations remain pending.
+    The local declaration comparison matched all twelve target types and all
+    169 shared declarations after the four helpers became public. The full
+    module build and Comparator run are pending. See checks.md for scope.
+
+alignment:
+  challenge: "tau-track/TauTrack/BSDFamilies/Challenge.lean"
+  solution: "tau-track/TauTrack/BSDFamilies/Solution.lean"
+  comparator: "tau-track/TauTrack/BSDFamilies/comparator.json"
+  workshop: "tau-track/TauTrack/External/Headline.lean"
+  correspondence: "Replace the namespace BSDFamilies by TauTrack.External and keep each theorem name."
+  common_domain: "Prime q ≡ 3 mod 4, N a nonsquare mod q, integral t,n with t² − 4n = −q."
+  unconditional:
+    declarations: [unconditional17, unconditional73, unconditional89, unconditional113]
+    conclusion: "Unconditional W B, including the equivalence of strong BSD and #Ш(W) = B²."
+  conditional:
+    inputs: [KatoBound, OrdinaryFormula, SupersingularFormula, AdditiveTwistFormula]
+    domains:
+      cited17: "q ≡ 7 mod 8"
+      cited17_of_ordinary: "q ≥ 5, 17a1 ordinary at q"
+      cited73: "q ≥ 5"
+      cited89: "q ≥ 5"
+      cited113: "q ≥ 5"
+    conclusion: "UnderCited N W B, including the residual level-prime criterion and equality if N ∤ B."
+  members:
+    member17_7:
+      inputs: [KatoBound, AdditiveTwistFormula]
+      conclusion: "17a1 twisted by −7 has #Ш = 1 and satisfies strong BSD."
+    member89_23:
+      inputs: [KatoBound, AdditiveTwistFormula, OrdinaryFormula]
+      conclusion: "89b1 twisted by −23 has #Ш = 9 and satisfies strong BSD."
+    member17_139:
+      inputs: [KatoBound, AdditiveTwistFormula, SupersingularFormula]
+      conclusion: "17a1 twisted by −139 has #Ш = 9 and satisfies strong BSD."
