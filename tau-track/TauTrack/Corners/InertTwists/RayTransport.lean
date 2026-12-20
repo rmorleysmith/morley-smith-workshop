@@ -5,6 +5,31 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.RaySplit
+import all Mathlib.Basic.Denumerable
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.RingTheory.Morita.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.FieldTheory.GaloisCohomology.Coefficients
+import all TauCeti.FieldTheory.GaloisCohomology.Kummer
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauTrack.Corners.InertTwists.RaySplit
+import all TauTrack.GrossZagier.TunnellClassesOrders
+import all TauTrack.Kolyvagin.KolyvaginPrime
+import all TauTrack.S54.Gauss32
+import all TauTrack.S73.ThreeSquaresMod8
+import TauCeti.Algebra.Module.ProjectiveCover.Basic
+import TauCeti.Analysis.PositiveDefinite.Pullback
+import TauCeti.FieldTheory.Frobenius.PIndependent
+import TauCeti.Geometry.Manifold.LocallyFlat.Basic
+import TauCeti.MeasureTheory.Function.Lp.LinearIsometry
+import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import TauCeti.RingTheory.LambdaRing.Basic
+import TauCeti.Topology.EMetricSpace.Lipschitz
+import TauCeti.Topology.MetricSpace.Antilipschitz
 
 /-!
 # Transporting the supported Kummer class to elliptic torsion

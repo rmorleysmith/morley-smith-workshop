@@ -6,6 +6,28 @@ module
 
 public import TauCeti.NumberTheory.LocalField.UnitFiltration.Pow.Basic
 public import TauTrack.Corners.InertTwists.RayKummer
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Group.Hom.Basic
+import all Mathlib.Algebra.Group.Units.Hom
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.NumberTheory.LocalField.NatCastValuation
+import all TauCeti.NumberTheory.LocalField.UnitFiltration.Basic
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import TauCeti.GroupTheory.GroupAction.Hom
+import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.DedekindZeta.Basic
+import TauCeti.NumberTheory.NumberField.FractionalIdeal
+import TauCeti.NumberTheory.NumberField.Global.Adeles.LocallyCompact
+import TauCeti.NumberTheory.NumberField.Global.Places.Height
+import TauCeti.NumberTheory.NumberField.Global.Places.Rat
+import TauCeti.NumberTheory.NumberField.Global.Places.UnitPowerClasses
+import TauCeti.NumberTheory.NumberField.InfinitePlace.Transport
+import TauCeti.NumberTheory.NumberField.SUnits.Rat.Basic
+import TauCeti.NumberTheory.NumberField.Units.Regulator.Basic
+import TauCeti.NumberTheory.QuadraticForm.Global.ArchimedeanSymbol
+import TauCeti.RingTheory.LocalRing.Basic
 
 /-!
 # Switching off finitely many local Kummer classes by the modulus
