@@ -2,6 +2,33 @@ module
 
 public import TauTrack.Szpiro.SelmerDual11
 public import TauTrack.S56.Sha27ThreeStrictZero
+import all Mathlib.Algebra.Group.TypeTags.Basic
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosure
+import all TauCeti.NumberTheory.NumberField.Global.Places.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauTrack.BSDLadder.Velu11
+import all TauTrack.S56.Sha27ThreeStrict
+import all TauTrack.S56.Sha27ThreeStrictChar
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Unramified
+import TauCeti.FieldTheory.FunctionField.Consequences.PointSeparation
+import TauCeti.FieldTheory.FunctionField.Consequences.WeierstrassGaps
+import TauCeti.FieldTheory.FunctionField.Elliptic.Weierstrass.Equation
+import TauCeti.FieldTheory.FunctionField.Place.Completion.Basic
+import TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.ChangeOfUniformizer
+import TauCeti.NumberTheory.NumberField.Global.Places.UnitPowerClasses
+import TauCeti.NumberTheory.NumberField.ResidueDegree
+import TauCeti.RepresentationTheory.BaseChange
+import TauCeti.RingTheory.DedekindDomain.AdicValuation.FieldNorm
+import TauCeti.RingTheory.DedekindDomain.AdicValuation.Power
+import TauCeti.RingTheory.DedekindDomain.Overring
 
 /-!
 # The `φ`-Selmer group of 11a3 strict at `{5, 11}` vanishes

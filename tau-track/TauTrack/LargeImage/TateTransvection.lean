@@ -3,6 +3,8 @@ module
 public import TauTrack.LargeImage.TateTwist
 public import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
 public import TauCeti.NumberTheory.LocalField.Padic
+import all Mathlib.RingTheory.Valuation.RamificationGroup
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
 
 /-!
 # A transvection in inertia at multiplicative reduction
@@ -115,7 +117,7 @@ theorem exists_root_fixed {x : Kb} (hx0 : x ≠ 0) {a : ℚ_[ℓ]} (hx : x ^ p =
     (hcon : ∀ σ : Gal(Kb/ℚ_[ℓ]), σ ∈ inertiaSubgroup ℚ_[ℓ] →
       (∀ ζ : Kb, ζ ^ p = 1 → σ ζ = ζ) → σ x = x) :
     ∃ y : Kb, y ^ p = x ^ p ∧ ∀ σ : Gal(Kb/ℚ_[ℓ]), σ ∈ inertiaSubgroup ℚ_[ℓ] → σ y = y := by
-  by_cases hA : ∀ σ : Gal(Kb/ℚ_[ℓ]), σ ∈ inertiaSubgroup ℚ_[ℓ] → ∀ ζ : Kb, ζ ^ p = 1 → σ ζ = ζ
+  rcases Classical.em (∀ σ : Gal(Kb/ℚ_[ℓ]), σ ∈ inertiaSubgroup ℚ_[ℓ] → ∀ ζ : Kb, ζ ^ p = 1 → σ ζ = ζ) with hA | hA
   · exact ⟨x, rfl, fun σ hσ ↦ hcon σ hσ (hA σ hσ)⟩
   push Not at hA
   obtain ⟨σ₀, hσ₀, ζ₁, hζ₁, hσζ₁⟩ := hA

@@ -3,6 +3,40 @@ module
 public import TauTrack.MassFormula.ResidueAlgebra
 public import TauTrack.GrossZagier.QuadFieldConj
 public import TauCeti.NumberTheory.QuadraticOrder.Field
+import all Mathlib.Algebra.QuadraticAlgebra.Defs
+import all Mathlib.Algebra.Ring.Subring.Defs
+import all Mathlib.Tactic.Linarith.Frontend
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Algebra.Module.Primitive.Basic
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Content
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import all TauCeti.RingTheory.MvPowerSeries.Primitive.Basic
+import all TauCeti.RingTheory.PowerSeries.Primitive
+import all TauTrack.GrossZagier.QuadFieldConj
+import all TauTrack.MassFormula.ClassList
+import all TauTrack.MassFormula.Completeness
+import all TauTrack.MassFormula.ResidueAlgebra
+import all TauTrack.S54.Gauss32
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import TauCeti.Algebra.Polynomial.Lifts
+import TauCeti.Algebra.QuadraticAlgebra.Discriminant
+import TauCeti.Algebra.QuadraticAlgebra.Square
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Degree
+import TauCeti.Analysis.Normed.Ring.Ultra
+import TauCeti.FieldTheory.RealClosure.Complexification
+import TauCeti.FieldTheory.RealClosure.OrderExtension
+import TauCeti.RingTheory.Invariant.Basic
+import TauCeti.RingTheory.Subring.Basic
+import TauCeti.RingTheory.Subring.Torsion
+import TauCeti.RingTheory.Valuation.Pair
 
 /-!
 # Optimal embeddings and saturation in a definite quaternion order
@@ -903,21 +937,21 @@ theorem two_dvd_sub_mul_disc {s : ℤ} {m : ℕ} {f : ℕ} (hf : f ∈ ValidCond
       simp [pow_two, Int.mul_emod, Int.sub_emod, hs, hf2, hd2] at hsq ⊢
   exact Int.dvd_of_emod_eq_zero hmod2
 
-private lemma four_dvd_sq_sub_of_mod_four {d : ℤ} (hd : d % 4 = 0 ∨ d % 4 = 1) :
+lemma four_dvd_sq_sub_of_mod_four {d : ℤ} (hd : d % 4 = 0 ∨ d % 4 = 1) :
     (4 : ℤ) ∣ d ^ 2 - d := by
   obtain ⟨k, hk⟩ : ∃ k : ℤ, d = 4 * k ∨ d = 4 * k + 1 := ⟨d / 4, by omega⟩
   rcases hk with rfl | rfl
   · exact ⟨4 * k ^ 2 - k, by ring⟩
   · exact ⟨4 * k ^ 2 + k, by ring⟩
 
-private lemma two_dvd_elemDisc_sub_trdZ (y : O) : (2 : ℤ) ∣ elemDisc y - trdZ y := by
+lemma two_dvd_elemDisc_sub_trdZ (y : O) : (2 : ℤ) ∣ elemDisc y - trdZ y := by
   obtain ⟨k, hk⟩ : ∃ k : ℤ, trdZ y = 2 * k ∨ trdZ y = 2 * k + 1 := ⟨trdZ y / 2, by omega⟩
   unfold elemDisc
   rcases hk with h | h <;> rw [h]
   · exact ⟨2 * k ^ 2 - k - 2 * nrdZ y, by ring⟩
   · exact ⟨2 * k ^ 2 + k - 2 * nrdZ y, by ring⟩
 
-private noncomputable def traceNormToSigma (hO : IntOrder O) {s : ℤ} {m : ℕ}
+noncomputable def traceNormToSigma (hO : IntOrder O) {s : ℤ} {m : ℕ}
     (hs : s ^ 2 < 4 * (m : ℤ))
     (x : {x : O // trdZ x = s ∧ nrdZ x = (m : ℤ)}) :
     Σ f : ValidConductor s m, OptEmb O ((s ^ 2 - 4 * (m : ℤ)) / (f.1 : ℤ) ^ 2) f.2.2.2 :=
@@ -957,7 +991,7 @@ private noncomputable def traceNormToSigma (hO : IntOrder O) {s : ℤ} {m : ℕ}
   have hy'_prim : IsPrimitive O y' := (isPrimitive_add_intCast k).mpr hy_prim
   ⟨⟨f, hf_valid⟩, (optEmbEquivPrimitive hO hd_neg hf_valid.2.2).symm ⟨y', hy'_tr, hy'_nr, hy'_prim⟩⟩
 
-private noncomputable def sigmaToTraceNorm (hO : IntOrder O) {s : ℤ} {m : ℕ}
+noncomputable def sigmaToTraceNorm (hO : IntOrder O) {s : ℤ} {m : ℕ}
     (hs : s ^ 2 < 4 * (m : ℤ)) :
     (Σ f : ValidConductor s m,
       OptEmb O ((s ^ 2 - 4 * (m : ℤ)) / (f.1 : ℤ) ^ 2) f.2.2.2) →
@@ -984,7 +1018,7 @@ private noncomputable def sigmaToTraceNorm (hO : IntOrder O) {s : ℤ} {m : ℕ}
       linarith
     ⟨x, htr, hnr⟩
 
-private theorem sigmaToTraceNorm_left_inv (hO : IntOrder O) {s : ℤ} {m : ℕ}
+theorem sigmaToTraceNorm_left_inv (hO : IntOrder O) {s : ℤ} {m : ℕ}
     (hs : s ^ 2 < 4 * (m : ℤ)) (z : {x : O // trdZ x = s ∧ nrdZ x = (m : ℤ)}) :
     sigmaToTraceNorm hO hs (traceNormToSigma hO hs z) = z := by
   rcases z with ⟨x, htr, hnr⟩
@@ -1026,7 +1060,7 @@ private theorem sigmaToTraceNorm_left_inv (hO : IntOrder O) {s : ℤ} {m : ℕ}
     rw [this, hca]
   exact congrArg Subtype.val hx_eq.symm
 
-private theorem sigmaToTraceNorm_injective (hO : IntOrder O) {s : ℤ} {m : ℕ}
+theorem sigmaToTraceNorm_injective (hO : IntOrder O) {s : ℤ} {m : ℕ}
     (hs : s ^ 2 < 4 * (m : ℤ)) : Function.Injective (sigmaToTraceNorm hO hs) := by
   rintro ⟨⟨f₁, hf₁⟩, φ₁⟩ ⟨⟨f₂, hf₂⟩, φ₂⟩ heq
   have hx_eq : (sigmaToTraceNorm hO hs ⟨⟨f₁, hf₁⟩, φ₁⟩).1 =

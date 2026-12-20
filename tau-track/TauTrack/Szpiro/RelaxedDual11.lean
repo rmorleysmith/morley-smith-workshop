@@ -3,6 +3,52 @@ module
 public import TauTrack.Szpiro.SelmerDual11
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Comparison
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+import all Mathlib.Geometry.Manifold.StructureGroupoid
+import all Mathlib.RingTheory.DedekindDomain.SelmerGroup
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Tactic.ITauto
+import all Mathlib.Tactic.Inclusion.Core.ToSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.WorkedExamples
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Unramified
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.WorkedExamples
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.FieldTheory.GaloisCohomology.Coefficients
+import all TauCeti.FieldTheory.GaloisCohomology.Kummer
+import all TauCeti.NumberTheory.DedekindDomain.Kummer.SelmerGroup
+import all TauCeti.NumberTheory.NumberField.Global.Places.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Comparison
+import all TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Basic
+import all TauTrack.BSDLadder.ShaTwoCremona
+import all TauTrack.S54.Gauss32
+import all TauTrack.S56.Sha27ThreeRelaxed
+import all TauTrack.Szpiro.KummerDual11
+import all TauTrack.Szpiro.SelmerDual11
+import Mathlib.Analysis.Convex.Between
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.CategoryTheory.Localization.CalculusOfFractions.Fractions
+import Mathlib.Computability.Partrec
+import Mathlib.Computability.PartrecCode
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Control.ULiftable
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
+import Mathlib.MeasureTheory.VectorMeasure.Relations
+import Mathlib.Probability.Independence.Kernel.Indep
+import Mathlib.SetTheory.ZFC.PSet
+import Mathlib.Topology.Homotopy.HomotopyGroup
+import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic
+import TauCeti.Analysis.Contour.Winding.Number.Reverse
+import TauCeti.GroupTheory.AlmostConjugate
+import TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Radical
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauTrack.Szpiro.KummerDual11
+import all TauTrack.S56.Sha27ThreeMuEquiv
 
 /-!
 # The `φ̂`-Selmer group of 11a1 relaxed at `{5, 11}` has 25 classes
@@ -78,7 +124,7 @@ noncomputable def weilDualInv :
 
 theorem h1WeilDual_symm_apply (y : H1 (AbsoluteGaloisGroup ℚ) (KummerCoeff ℚ phi11.degree)) :
     h1WeilDual.symm y = explicitCoeff1 _ _ weilDualInv continuous_of_discreteTopology y :=
-  rfl
+  by rfl
 
 /-- **`x_{ij} = ε_*⁻¹ κ(5^i 11^j)`.** -/
 noncomputable def classOf (k : Fin 5 × Fin 5) :

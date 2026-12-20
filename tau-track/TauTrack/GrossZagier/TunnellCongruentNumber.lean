@@ -8,6 +8,49 @@ public import TauTrack.S48.BSD11
 public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ShortNagellLutz
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
 public import Mathlib.NumberTheory.PythagoreanTriples
+import all Mathlib.ModelTheory.Syntax
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass
+import all TauCeti.Analysis.Complex.Fuchsian.LevelOne.Triangle.Group
+import all TauCeti.Analysis.Complex.UpperHalfPlane.Triangle
+import all TauCeti.Data.Finset.Sort
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Basic
+import all TauCeti.NumberTheory.LSeries.Continuation
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Character
+import all TauCeti.RingTheory.Valuation.Discrete.Normalize
+import all TauTrack.GrossZagier.BochererBridge
+import all TauTrack.GrossZagier.RankinSelbergOne
+import all TauTrack.GrossZagier.TunnellQuaternions
+import all TauTrack.GrossZagier.YoshidaGenusTwo
+import all TauTrack.Hub.ConductorTower
+import all TauTrack.S54.Eta32Series
+import all TauTrack.S54.Gauss32
+import all TauTrack.S54.QuarticCount
+import all TauTrack.S56.EulerCoeff
+import all TauTrack.S69.PairingWeight
+import all TauTrack.S73.LatticeShells
+import all TauTrack.ShimuraKohnen.ThetaKernel
+import all TauTrack.Siegel.TunnellSeries
+import all TauTrack.Zeta12.Rank288
+import all TauTrack.Zeta12.Twists
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Fixed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Node
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Reduction
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.LocalField
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Unramified
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Inertia
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Real
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TwoTorsion
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Translation
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Frobenius
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Inertia
 
 /-!
 # Tunnell's (1983) Congruent-Number Equivalence (`n ≡ 3 (mod 8)`) and Fermat's Rank-0 Descent
@@ -294,7 +337,7 @@ private theorem int_dvd_and_eq_sq_of_rat_div_sq_eq_int {a b z : ℤ} (hb : b ≠
     rw [hint, Int.natAbs_sq]
   exact ⟨⟨q.num, ha_eq⟩, q.num.natAbs, hz_eq⟩
 
-private theorem variableChangeScale_smul {d m : ℕ} (hd : (d : ℚ) ≠ 0) :
+theorem variableChangeScale_smul {d m : ℕ} (hd : (d : ℚ) ≠ 0) :
     (⟨Units.mk0 (d : ℚ) hd, 0, 0, 0⟩ : VariableChange ℚ) •
       congruentCurve (d ^ 2 * m) = congruentCurve m := by
   have h1 : congruentCurve (d ^ 2 * m) = shortCurve (-(((d ^ 2 * m : ℕ) : ℚ) ^ 2)) 0 := by

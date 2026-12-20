@@ -3,6 +3,30 @@ module
 public import TauTrack.BSDLadder.Theta53
 public import TauTrack.BSDLadder.PrimeLevelNewform
 public import TauTrack.Siegel.EvenQuatGramCusp
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import all TauTrack.BSDLadder.PrimeLevelNewform
+import all TauTrack.Braiding.Parity
+import all TauTrack.Hub.ConductorTower
+import all TauTrack.S52.Theta37
+import all TauTrack.S54.Gauss32
+import all TauTrack.Siegel.EvenQuatGram
+import all TauTrack.Siegel.EvenQuatGramCusp
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 
 /-!
 # The newform of level 53 with sign `−1` as `(θ_1 − θ_2)/2`, a TauCeti `Newform 53 2`
@@ -109,9 +133,9 @@ def table53 : PrimeLevel.TableEigen 53 where
 /-- **`f₅₃ = (θ_1 − θ_2)/2` as a TauCeti newform of level 53, weight 2, trivial nebentypus.** -/
 def newform53 : Newform 53 2 := table53.newform
 
-theorem coe_newform53 : ⇑newform53.toCuspForm = ⇑cusp53 := rfl
+theorem coe_newform53 : ⇑newform53.toCuspForm = ⇑cusp53 := by rfl
 
-theorem newform53_χ : newform53.χ = 1 := rfl
+theorem newform53_χ : newform53.χ = 1 := by rfl
 
 /-- The coefficients of the newform are half-differences of representation numbers. -/
 theorem qExpansion_newform53_coeff (m : ℕ) :

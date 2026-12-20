@@ -5,6 +5,24 @@ public import TauTrack.GrossZagier.GrossDefiniteFormula
 public import TauTrack.ShimuraKohnen.GaussAllD
 public import TauTrack.Manin.Level11Bilinear
 public import TauTrack.Manin.Level11Integrality
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.ModularForms.Petersson.FiniteIndex
+import all TauTrack.GrossZagier.Gross37Twists
+import all TauTrack.GrossZagier.GrossPoints11
+import all TauTrack.GrossZagier.GrossPoints37
+import all TauTrack.GrossZagier.RankinSelbergOne
+import all TauTrack.Heegner.BirchManin
+import all TauTrack.LevelEleven.CuspForm
+import all TauTrack.Manin.LevelN
+import all TauTrack.S52.Cusp37
+import all TauTrack.S54.Gauss32
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 
 /-!
 # Gross's formula in two normalisations: Petersson norms as products of periods
@@ -178,7 +196,7 @@ open TauTrack.Manin (κ x)
 theorem peterssonInnerCosetsMF_eta11Form :
     peterssonInnerCosetsMF TauTrack.eta11Form (CuspForm.toModularFormₗ TauTrack.eta11Form) =
       CuspForm.peterssonInnerCosets TauTrack.eta11Form TauTrack.eta11Form :=
-  rfl
+  by rfl
 
 /-- **Riemann bilinear relation at level 11, with `L(f, 1)`**:
 `2π · ⟨f₁₁, f₁₁⟩ = 5 · L(f₁₁, 1) · Re w`, from `⟨f, f⟩ = 5κ Re w` and `L(f, 1) = 2πκ`. -/

@@ -3,6 +3,41 @@ module
 public import TauTrack.BSDLadder.Theta43
 public import TauTrack.Siegel.EvenQuatGramCusp
 public import TauTrack.S51.AnalyticHalf37
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.AtkinLehner
+import all TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.PrimePower
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Action
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Operators
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import all TauTrack.Braiding.Parity
+import all TauTrack.Hub.ConductorTower
+import all TauTrack.S52.Theta37
+import all TauTrack.S54.Gauss32
+import all TauTrack.Siegel.EvenQuatGram
+import all TauTrack.Siegel.EvenQuatGramCusp
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 
 /-!
 # The newform of level 43 with sign `−1` as `(θ_2 − θ_3)/2`, a TauCeti `Newform 43 2`
@@ -356,7 +391,7 @@ theorem f43χ_mem_cuspFormsNew :
 /-! ### The newform -/
 
 /-- **`f₄₃ = (θ_2 − θ_3)/2` as a TauCeti newform of level 43, weight 2, trivial nebentypus.** -/
-def newform43 : Newform 43 2 where
+@[no_expose] def newform43 : Newform 43 2 where
   toEigenformAwayFromLevel := EigenformAwayFromLevel.ofForallPrime f43χ.property f43χ_ne_zero
     fun p _ _ ↦ heckeGen_f43χ_eq_smul p
   isNew := f43χ_mem_cuspFormsNew
@@ -364,9 +399,9 @@ def newform43 : Newform 43 2 where
     rw [EigenformAwayFromLevel.ofForallPrime_toCuspForm]
     exact coeff_f43χ_one
 
-theorem coe_newform43 : ⇑newform43.toCuspForm = ⇑cusp43 := rfl
+theorem coe_newform43 : ⇑newform43.toCuspForm = ⇑cusp43 := by rfl
 
-theorem newform43_χ : newform43.χ = 1 := rfl
+theorem newform43_χ : newform43.χ = 1 := by rfl
 
 /-- The coefficients of the newform are half-differences of representation numbers. -/
 theorem qExpansion_newform43_coeff (m : ℕ) :
