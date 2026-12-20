@@ -374,7 +374,7 @@ variable {N : ℕ} [NeZero N] {k : ℤ} (F : CuspForm ((Gamma1 N).map (mapGL ℝ
 noncomputable def axisN (t : ℝ) : ℂ := resToImagAxis (⇑F) (t / Real.sqrt N)
 
 theorem frickeCompletedL_eq_mellin_axisN :
-    CuspForm.frickeCompletedL F (N.toPNat (NeZero.pos N)) = mellin (axisN F) := rfl
+    CuspForm.frickeCompletedL F (N.toPNat (NeZero.pos N)) = mellin (axisN F) := by rfl
 
 theorem axisN_eq_of_pos (hk : 0 < k) {t : ℝ} (ht : 0 < t) :
     axisN F t = (ModularForm.weakFEPair hk F).f (t / Real.sqrt N) := by

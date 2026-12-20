@@ -2,6 +2,39 @@ module
 
 public import TauTrack.S75.BadFibre
 public import TauTrack.Hub.RHPencil
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Tactic.Monotonicity.Attr
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.LinearAlgebra.BilinearForm.BaseChange
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.RingTheory.Henselian.Teichmuller.Basic
+import all TauCeti.RingTheory.WittVector.Big.Basic
+import all TauCeti.RingTheory.WittVector.Big.Ghost
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.CauchyDirichlet.Bell
+import all TauTrack.CauchyDirichlet.Witt
+import all TauTrack.Hub.HasseWeilZeta
+import all TauTrack.Hub.RHPencil
+import all TauTrack.S73.LambdaWitt
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Real
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Coprimality
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.RatFuncDegree
+import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Assoc
+import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Tower
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.DivisionPolynomialSeparable
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Galois
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.CoordinateRing
+import TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.LateDiscriminant
+import TauCeti.Analysis.Contour.PolarPart.Decomposition
+import TauCeti.FieldTheory.FunctionField.Elliptic.Weierstrass.Equation
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 
 /-!
 # S75: the Frobenius pencil is Weil's quadratic form, written in point counts

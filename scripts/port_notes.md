@@ -30,12 +30,28 @@ Tooling
 ## Rounds
 - Round 1: 35 failing files. Round 2: 24. Round 3: 635 listed (41 build cycles, fixed). Round 4: 22.
   Round 5: 20. Round 6: 13. Round 7: 11. Round 8: 11. Round 9: 13. Round 10: 11. Round 11: 16.
-  Round 12: 16. Round 13: 10. Round 14: 13 (764 of 1857 compiled, rest blocked). Round 15: 5 (777).
+  Round 12: 16. Round 13: 10. Round 14: 13 (764 of 1857 compiled, rest blocked). Round 15: 5 (777). Round 16: 15 (828). Round 17: 10 (840 compiled; fixes for its failures applied and committed, untested).
 - Count script: `/tmp/.../count.py failN.txt` = closure modules neither failing nor importing a failing one.
 
 ## Files left unfixed
-(none so far)
+- `TauTrack/Kolyvagin/LocalInvolution.lean` (blocks 577 closure modules): line ~890, theorem
+  `exists_mem_unramified_evalH1_eq`: `failed to synthesize ContinuousSMul (AbsoluteGaloisGroup ?F ⧸
+  separableClosureInertiaSubgroup ?F) ↥(FixedPoints.addSubgroup …)` (typeclass timeout, metavariable
+  `?F` not yet assigned). Tried: full closure gap, `import all` of LocalAtKolyvaginPrime and
+  Unramified.Cohomology, `synthInstance.maxHeartbeats 400000` (then `whnf` timeout). Suspect an
+  instance that used to be `private`/local in a former plain file or an elaboration-order change;
+  needs a look by hand (a proof repair giving `F` explicitly is probably enough).
+- Round 17 failures (fixes applied, not yet built): Kolyvagin/LocalTorsion, S56/Sha27ThreeTamagawa,
+  ShimuraKohnen/TwistCentral, BSDLadder/{Curve17a1, Curve19a1, PrimeLevelCurve, Rank389Clause},
+  HodgeRho/PsiCrossCancel (`No goals` — some tactic step now closes earlier; likely needs a
+  one-line proof repair), S75/WeilPencil.
 
 ## Proof repairs beyond imports / visibility
-- `:= rfl` → `:= by rfl` (class d) in: Braiding/LatticeTheta (2), BSDLadder/Newform11 (2),
-  FontaineLaffaille/WildGalois, BSDBridge/InvariantsBridge, Kolyvagin/DescentConj, S75/TateHom.
+- `:= rfl` → `:= by rfl` (class d), 24 proofs, e.g. Braiding/LatticeTheta, BSDLadder/{Newform11,
+  Newform37, Newform389, NewformHalfDiff, PrimeLevelNewform, Rank37Derivative, Rank389Mellin,
+  Curve17a1, Curve19a1}, FontaineLaffaille/{WildGalois, SupersingularFormal, OrdinaryFormal},
+  BSDBridge/InvariantsBridge, Kolyvagin/DescentConj, S75/TateHom, TwistFamily/DerivSeries
+  (`git diff da3a9a60 | grep 'by rfl'`).
+- `set_option maxHeartbeats 1000000 in` (class h): Heegner/MainTheoremCM, Heegner/Level11Kronecker,
+  HeegnerDenom/PhiTwo (2).
+- `@[no_expose]` (class f) and dropped `private` (classes c, g) are visibility-only.

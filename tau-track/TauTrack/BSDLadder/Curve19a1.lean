@@ -92,7 +92,7 @@ abbrev cusp19 : CuspForm ((CongruenceSubgroup.Gamma0 19).map (Matrix.SpecialLine
 /-- **The newform of level 19**, as a TauCeti newform. -/
 abbrev newform19 : Newform 19 2 := data19.newform
 
-theorem coe_newform19 : ⇑newform19.toCuspForm = ⇑cusp19 := rfl
+theorem coe_newform19 : ⇑newform19.toCuspForm = ⇑cusp19 := by rfl
 
 /-- **The coefficients `a₀, …, a₄₆` of `f₁₉`.** -/
 theorem qExpansion_cusp19_coeff_eq (m : ℕ) (hm : m ≤ 46) :

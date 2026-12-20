@@ -93,7 +93,7 @@ abbrev cusp17 : CuspForm ((CongruenceSubgroup.Gamma0 17).map (Matrix.SpecialLine
 /-- **The newform of level 17**, as a TauCeti newform. -/
 abbrev newform17 : Newform 17 2 := data17.newform
 
-theorem coe_newform17 : ⇑newform17.toCuspForm = ⇑cusp17 := rfl
+theorem coe_newform17 : ⇑newform17.toCuspForm = ⇑cusp17 := by rfl
 
 /-- **The coefficients `a₀, …, a₄₂` of `f₁₇`.** -/
 theorem qExpansion_cusp17_coeff_eq (m : ℕ) (hm : m ≤ 42) :

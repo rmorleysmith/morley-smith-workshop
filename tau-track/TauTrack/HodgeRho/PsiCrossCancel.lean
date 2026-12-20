@@ -3,6 +3,26 @@ module
 public import TauTrack.HodgeRho.PsiCrossLocal
 public import TauTrack.HodgeRho.WeightedCount
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.AbelSummation
+import all Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.Geometry.Manifold.ExtChartAt
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Cancellation
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Data
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.Order.Northcott.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauCeti.Topology.MetricSpace.Lipschitz.Parametrizable
+import all TauTrack.HodgeRho.CrossEdge
+import all TauTrack.HodgeRho.CrossTerm
+import all TauTrack.HodgeRho.PsiCross
+import all TauTrack.HodgeRho.PsiCrossLocal
+import all TauTrack.S41.PoleCount
+import all TauTrack.S54.Gauss32
+import all TauTrack.S62.WeilFrobenius
+import all TauTrack.Siegel.Hodge
 
 /-!
 # Cancellation for `Ψ₀` and `Ψ₀²` from a lattice model of `Σ_{N𝔞 ≤ x} Ψ(𝔞)`

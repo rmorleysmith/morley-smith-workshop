@@ -1,6 +1,28 @@
 module
 
 public import TauTrack.S56.Sha27ThreeVelu
+public import TauCeti.Data.Nat.Prime.IntCast
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Tactic.ITauto
+import all Mathlib.Tactic.Inclusion.Core.ToSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.LocalIndex
+import all TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Terminal
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.S56.BSD27Local
+import all TauTrack.S56.Sha27ThreeVelu
+import Aesop.Search.Queue
+import Mathlib.FieldTheory.Finite.Extension
+import TauCeti.Algebra.Group.Action.MulDistribMulAction
+import TauCeti.Algebra.Polynomial.SpecificDegree
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Invariance
+import TauCeti.RingTheory.DiscreteValuationRing.Basic
+import TauCeti.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
+import TauCeti.RingTheory.Valuation.ValuationRing.Basic
+import TauCeti.Topology.Algebra.Valued.DiscreteValuationRing
 
 /-!
 # The Tamagawa number of `27a1` at 3
