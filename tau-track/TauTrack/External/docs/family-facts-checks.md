@@ -7,17 +7,15 @@ inertness and ordinarity, leaving N ∤ A/2 as a separate condition.
 
 ## Verification
 
-The base was `61ecd5c7`. Each module compiled separately with Lean
-`v4.37.0-rc1` under `MemoryMax=8G`, `MemorySwapMax=0`, `-M 7200` and `-j2`.
-The builds used cached dependencies from `b0da4114` with unchanged imported
-sources. Tau Ceti's `MinimalModel.OrdinaryReduction` was compiled separately
-from the pinned revision. These were targeted module builds. A full repository
-build was not run.
+Each module was compiled separately with Lean `v4.37.0-rc1` under `MemoryMax=8G`,
+`MemorySwapMax=0`, `-M 7200` and `-j2`, against compiled outputs of the unchanged modules it
+imports. Tau Ceti's `MinimalModel.OrdinaryReduction` was compiled separately from the pinned
+revision. The final checks imported [Statement.lean](../Statement.lean),
+[Reduction.lean](../Reduction.lean) and [Progression.lean](../Progression.lean) together under
+the same cap.
 
-The final checks imported [Statement.lean](../Statement.lean),
-[Reduction.lean](../Reduction.lean) and [Progression.lean](../Progression.lean)
-together under the same cap. A separate in-memory check also elaborated the
-`6e3353ed` version of Statement with the two new imports.
+The five modules were afterwards built with `lake build`, together with the rest of the
+folder; see Checks in the [README](../README.md).
 
 Below are Lean's `#check` and `#print axioms` outputs for all 39 public theorems,
 grouped by module. In the printed types the numerals in each `¬IsSquare`
