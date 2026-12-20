@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.RayLocal
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
 
 /-!
 # Identifying the prescribed ray class at a degree-one prime
