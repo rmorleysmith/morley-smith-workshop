@@ -7,11 +7,10 @@ two vocabularies for arbitrary elliptic curves over ℚ before specializing to t
 four families. The [local verification record](checks.md) explains the temporary
 plain-file check required by the workshop's current module layout.
 
-**Comparison pending.** All twelve target types matched. Lake Comparator
-stopped at the identity proof for the Galois action. The private lemma
-`point_map_id'` has a different module-qualified name on each side.
-[The isolated check](checks.md#isolating-the-proposed-repair) tests a proposed
-visibility change. The entry has not passed Comparator.
+**Local declaration comparison passed.** All twelve target types and all
+169 shared declarations match after making the four Galois action helpers
+public. See the [declaration check](checks.md#declaration-comparison).
+The full module build and Lake Comparator run are pending on the integration branch.
 
 Relative links leaving this directory, including all links to `../External/`,
 resolve within the workshop repository. The entry has not been submitted.
@@ -232,7 +231,7 @@ the rendered page and the registry's own checks still need verification.
 The [submission guide](https://github.com/PalomarRegistry/PalomarServer/blob/main/public/llms.txt)
 describes preflight.
 
-Richard Morley-Smith directed the workshop. Codex drafted the entry and its
+Richard Morley-Smith directed the workshop. ChatGPT (Codex) drafted the entry and its
 proofs using the workshop's earlier work with Claude and Gemini. The documents
 incorporate an independent review of the draft. Review of the completed proof
 files is pending. The repository uses [Apache-2.0](../../../LICENSE).

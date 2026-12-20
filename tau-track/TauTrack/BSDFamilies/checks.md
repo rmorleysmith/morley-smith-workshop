@@ -23,11 +23,13 @@ Times and peak resident set sizes were checked locally by the drafter with
 warm dependency artifacts, for one file per invocation. They exclude building
 dependencies, export and comparison. The three source counts include each
 root and use the [inventory traversal](inventory.md) on the committed files.
+The first two rows reflect the rebuild after making the four helpers public.
+The remaining rows and the axiom audit record the preceding compatibility run.
 
 | File | Mode | Seconds | Peak KiB | Tau Ceti | TauTrack | Mathlib |
 |---|---|---:|---:|---:|---:|---:|
-| Challenge | module | 1.79 | 1,941,384 | 0 | 1 | 3,421 |
-| Definitions | module | 1.69 | 1,936,996 | 0 | 1 | 3,421 |
+| Challenge | module | 2.00 | 2,045,508 | 0 | 1 | 3,421 |
+| Definitions | module | 2.04 | 2,040,524 | 0 | 1 | 3,421 |
 | Discriminants | module | 1.34 | 1,877,984 | 0 | 2 | 3,421 |
 | LocalBridges | module | 1.27 | 1,937,128 | 679 | 2 | 4,125 |
 | Bridges | plain | 2.99 | 5,398,160 | 5,398 | 1,194 | 8,729 |
@@ -97,9 +99,9 @@ results, the five results under `Cited` and the three results with reduced
 inputs. The four literature propositions remain arguments wherever required.
 The audit took 2.46 seconds and peaked at 5,985,268 KiB.
 
-## Comparator
+## Earlier Comparator run
 
-The local command uses the two artifacts built above. These exports request
+This export-based run preceded the visibility change. These exports request
 the same declarations as the pinned Lake implementation in
 `src/lean/lake/Lake/CLI/Check.lean` (`compareIt` and `primitiveTargets`).
 The arguments in `names` come from the preceding script.
@@ -128,34 +130,12 @@ explicitly to those four independently proved identities. The auxiliary-name
 linter is disabled in just the two files using those names. Recheck the names
 if the toolchain or the statement layout changes.
 
-**Comparator stopped during comparison of dependencies** with the message
-
-```text
-error: Const does not match between challenge and target 'BSDFamilies.FormalConjectures.galoisRepresentation._proof_3'
-```
-
-The pinned Lake implementation first checks the twelve target types and then
-recursively compares referenced declarations, including the bodies of
-theorems used by definitions. The identity law for the Galois action uses
-`point_map_id'` in both [Challenge](Challenge.lean#L173) and
-[Definitions](Definitions.lean#L173). Lean qualifies a private lemma by the
-module in which it is defined. The two proofs therefore refer to different
-constants even though their source text agrees.
-
-```text
-_private.TauTrack.BSDFamilies.Challenge.0.BSDFamilies.FormalConjectures.point_map_id'
-_private.TauTrack.BSDFamilies.Definitions.0.BSDFamilies.FormalConjectures.point_map_id'
-```
-
-This blocks the comparator's later axiom and kernel replay stages. The
-`#print axioms` results above are independent. The library equivalences
-for the two descriptions of Ш are proved in Lean.
-
-**Proposed repair for review.** Make just `point_map_id'` a public lemma in
-both files, with a docstring explaining that the identity algebra map acts
-as the identity on geometric points. Both files already have a public section.
-No mathematical statement needs to change. The checked-in Challenge and the
-matching vocabulary retain the private lemma.
+The earlier run stopped after checking the twelve target types. The identity
+proof `BSDFamilies.FormalConjectures.galoisRepresentation._proof_3` referred
+to a private `point_map_id'` whose name depended on the enclosing module.
+Comparator exited 1 after 93.16 seconds with peak RSS 5,467,320 KiB, before
+the axiom and kernel replay stages. All four helpers are now public in
+[Challenge](Challenge.lean#L166) and [Definitions](Definitions.lean#L166).
 
 Every invocation, including the separate export jobs, used the systemd limits
 shown above. The Challenge and Solution exports were 538,509,619 and
@@ -166,14 +146,16 @@ exceed the memory charged to an 8 GiB scope. The export succeeded with
 `MemoryMax=8G` and swap disabled. The Solution compilation itself used the
 smaller peak in the build table.
 
-## Inspecting the comparison
+## Declaration comparison
 
-Comparator exited 1 after 93.16 seconds with peak RSS 5,467,320 KiB.
-The following additional read-only check of the local artifacts compared
-the twelve target types directly using Lean expression equality. All twelve
-matched. Comparing the other declarations in the `BSDFamilies` namespace of
-the Challenge with the corresponding Solution-side declarations reported
-only the differing proof above. This diagnostic does not replay the kernel.
+After the visibility change, the drafter rebuilt Challenge and Definitions
+separately. The check below compares their compiled declarations, using
+the existing Discriminants and Solution artifacts for the final statements.
+All 169 shared declarations matched, including the four helpers and their
+proofs. The seven other supporting declarations and all twelve target
+types also matched. A separate comparison with the saved pre-change
+Challenge artifact confirmed that all 184 existing declaration types under
+`BSDFamilies` were unchanged. This check does not replay the kernel.
 
 ```bash
 "${capped[@]}" lean "${flags[@]}" --stdin <<'LEAN'
@@ -193,70 +175,39 @@ def constantsOf (stem : String) : IO (Std.HashMap Name ConstantInfo) := do
 
 #eval show IO Unit from do
   let lhs ← constantsOf "Challenge"
-  let mut rhs ← constantsOf "Definitions"
+  let defs ← constantsOf "Definitions"
+  let mut rhs := defs
   for stem in ["Discriminants", "Solution"] do
     for (n, ci) in ← constantsOf stem do
       rhs := rhs.insert n ci
-  let mut matchesCount := 0
   let cfg ← IO.FS.readFile "TauTrack/BSDFamilies/comparator.json"
   let names ← IO.ofExcept <| (Json.parse cfg).bind (·.getObjValAs? (Array String) "theorem_names")
+  unless names.size == 12 do throw (IO.userError "Expected twelve targets")
   for name in names do
     let n := name.toName
     unless lhs[n]!.type == rhs[n]!.type do throw (IO.userError name)
-    matchesCount := matchesCount + 1
-  IO.println s!"Identical target types {matchesCount}"
+  IO.println s!"Identical target types {names.size}"
+  let mut common := 0
+  let mut other := 0
   for (n, ci) in lhs do
     if (`BSDFamilies).isPrefixOf n && !names.contains n.toString then
-      if let some cj := rhs[n]? then
-        if ci != cj then
-          IO.println s!"Different declaration {n}"
-          for info in [ci, cj] do
-            if let some v := info.value? (allowOpaque := true) then
-              IO.println (v.getUsedConstants.filter fun k => k.toString.startsWith "_private.")
-      else IO.println s!"Missing declaration {n}"
-LEAN
-```
-
-### Isolating the proposed repair
-
-In two disposable copies of **Definitions only**, changing the visibility
-of the one lemma made all 166 declarations under `BSDFamilies` identical
-between the two test modules, including proof bodies. The experiment
-leaves the entry files unchanged and does not run a revised Challenge.
-
-```bash
-for name in PublicLeft PublicRight; do
-  sed "s/^private lemma point_map_id'/lemma point_map_id'/" "$F/Definitions.lean" > "$R/$F/$name.lean"
-  "${capped[@]}" lean "${flags[@]}" -R "$R" -o "$R/$F/$name.olean" "$R/$F/$name.lean"
-done
-"${capped[@]}" lean "${flags[@]}" --stdin <<'LEAN'
-import Lean
-open Lean
-
-def publicProofs (stem : String) : IO (Std.HashMap Name ConstantInfo) := do
-  let path := ".lake/bsd-plain/TauTrack/BSDFamilies/" ++ stem ++ ".olean"
-  let files := #[path, path ++ ".server", path ++ ".private"]
-  let data ← readModuleDataParts (files.map System.FilePath.mk)
-  let mut result : Std.HashMap Name ConstantInfo := {}
-  for part in data do
-    for ci in part.1.constants do
-      if (`BSDFamilies).isPrefixOf ci.name then
-        result := result.insert ci.name ci
-  return result
-
-#eval show IO Unit from do
-  let lhs ← publicProofs "PublicLeft"
-  let rhs ← publicProofs "PublicRight"
-  unless lhs.size == rhs.size do throw (IO.userError "different counts")
-  for (n, ci) in lhs do
-    unless some ci == rhs[n]? do throw (IO.userError n.toString)
-  IO.println s!"Identical BSDFamilies declarations {lhs.size}"
+      unless some ci == rhs[n]? do throw (IO.userError n.toString)
+      if defs.contains n then common := common + 1 else other := other + 1
+  for (n, ci) in defs do
+    if (`BSDFamilies).isPrefixOf n then
+      unless some ci == lhs[n]? do throw (IO.userError n.toString)
+  for helper in [`absoluteGaloisGroup_one_toAlgHom, `absoluteGaloisGroup_mul_toAlgHom,
+      `point_map_id', `continuousLinearMap_mk_apply] do
+    let n := `BSDFamilies.FormalConjectures ++ helper
+    unless defs.contains n && lhs.contains n do throw (IO.userError n.toString)
+  IO.println s!"Identical vocabulary declarations {common}, including all four helpers"
+  IO.println s!"Identical other supporting declarations {other}"
 LEAN
 ```
 
 ## Clean comparison
 
-After the module port and the comparison fix, the clean check from
+After the module port, the clean check from
 `tau-track` in a fresh checkout with the pinned dependencies is
 
 ```bash

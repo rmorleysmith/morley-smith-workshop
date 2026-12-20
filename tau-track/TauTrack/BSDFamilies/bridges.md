@@ -12,8 +12,8 @@ and checked at its named lemma below before changing a downstream proof.
 [Discriminants](Discriminants.lean) proves the integer-to-rational cast
 identity and the three numerical identities that the Challenge uses in
 ellipticity witnesses. These four proofs appear in the theorem types.
-The [verification record](checks.md) explains how Lean names them and the
-separate issue with the private identity lemma in the Galois representation.
+The [verification record](checks.md) explains how Lean names them and
+checks the four public helpers used in the Galois action on geometric points.
 
 ## Notation
 

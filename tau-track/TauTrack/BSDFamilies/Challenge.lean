@@ -163,20 +163,24 @@ section TateShafarevich
 
 universe u
 
-private lemma absoluteGaloisGroup_one_toAlgHom {K : Type*} [Field K] :
+/-- The identity Galois automorphism induces the identity algebra map. -/
+lemma absoluteGaloisGroup_one_toAlgHom {K : Type*} [Field K] :
     (1 : Field.absoluteGaloisGroup K).toAlgHom = AlgHom.id K (AlgebraicClosure K) := rfl
 
-private lemma absoluteGaloisGroup_mul_toAlgHom {K : Type*} [Field K]
+/-- Multiplication of Galois automorphisms induces composition of their algebra maps. -/
+lemma absoluteGaloisGroup_mul_toAlgHom {K : Type*} [Field K]
     (σ τ : Field.absoluteGaloisGroup K) :
     (σ * τ).toAlgHom = σ.toAlgHom.comp τ.toAlgHom := rfl
 
-private lemma point_map_id' {R S F : Type*} [CommRing R] [CommRing S]
+/-- The identity algebra map fixes every point of the base-changed affine curve. -/
+lemma point_map_id' {R S F : Type*} [CommRing R] [CommRing S]
     [Field F] {W' : WeierstrassCurve.Affine R} [DecidableEq F] [Algebra R S] [Algebra R F]
     [Algebra S F] [IsScalarTower R S F] (P : (W'.baseChange F).Point) :
     WeierstrassCurve.Affine.Point.map (AlgHom.id S F) P = P := by
   cases P <;> rfl
 
-private lemma continuousLinearMap_mk_apply {R S M M₂ : Type*} [Semiring R] [Semiring S]
+/-- A continuous semilinear map acts by its underlying semilinear map. -/
+lemma continuousLinearMap_mk_apply {R S M M₂ : Type*} [Semiring R] [Semiring S]
     {σ : R →+* S} [TopologicalSpace M] [AddCommMonoid M] [TopologicalSpace M₂]
     [AddCommMonoid M₂] [Module R M] [Module S M₂] (toLinearMap : M →ₛₗ[σ] M₂)
     (cont : Continuous toLinearMap.toFun) (m : M) :
