@@ -2,13 +2,15 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Bridge37b.Connected
-import TauTrack.PeriodBridge.Manin
-import TauTrack.PeriodBridge.CentralValue
-import TauTrack.Szpiro.RealPeriodPositive
-import TauTrack.Siegel.EvenQuatGram
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import TauTrack.Bridge37b.Connected
+public import TauTrack.PeriodBridge.Manin
+public import TauTrack.PeriodBridge.CentralValue
+public import TauTrack.Szpiro.RealPeriodPositive
+public import TauTrack.Siegel.EvenQuatGram
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # Universal Prime-Level Period Bridge, `L(f, 1)` Fricke Bounds, and Real Period Bounds
@@ -38,6 +40,8 @@ T017 prime levels (`89, 113, 139, 179, 233`) into level- and weight-independent 
    * `frickeRelation_of_two_torsion` + `L_one_eq_period_div_two_of_two_torsion` (`89, 113, 233`).
    * `frickeRelation_of_trivial_torsion` + `L_one_eq_period_of_trivial_torsion` (`139, 179`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Real Set Filter Topology MeasureTheory CongruenceSubgroup Matrix.SpecialLinearGroup

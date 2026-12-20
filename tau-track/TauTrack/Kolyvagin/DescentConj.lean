@@ -1,5 +1,7 @@
-import TauTrack.Kolyvagin.Conjugation
-import TauTrack.Kolyvagin.DescentClass
+module
+
+public import TauTrack.Kolyvagin.Conjugation
+public import TauTrack.Kolyvagin.DescentClass
 
 /-!
 # Galois conjugation of descent classes
@@ -18,6 +20,8 @@ For `K` imaginary quadratic, `k = ℚ`, `τ` complex conjugation and `N = G_{K[n
 Galois, this turns the sign of `τ` on the derivative point modulo `p` into the eigenvalue of
 `τ` on `κ_n` (step B5 of the sheet `CS-KOLYVAGIN-K1`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

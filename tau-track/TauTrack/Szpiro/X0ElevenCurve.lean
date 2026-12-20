@@ -1,6 +1,8 @@
-import TauTrack.S73.ElevenFourFricke
-import TauTrack.SerreDerivative.QExpansion
-import Mathlib.NumberTheory.ModularForms.Derivative
+module
+
+public import TauTrack.S73.ElevenFourFricke
+public import TauTrack.SerreDerivative.QExpansion
+public import Mathlib.NumberTheory.ModularForms.Derivative
 
 /-!
 # `X₀(11)` is the curve `y² + y = x³ − x² − 10x − 20`: Fricke's functions
@@ -41,6 +43,8 @@ elliptischen Funktionen und ihre Anwendungen* II, 1922; see also Ligozat, *Courb
 genre 1*, Bull. SMF Mém. 43 (1975)), written with Eisenstein series and `η` instead of
 `℘`-functions. Numerical witness: `scripts/numerics/szpiro_x0_11_parametrization.py`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti.EisensteinSeries TauCeti TauCeti.ModularForm

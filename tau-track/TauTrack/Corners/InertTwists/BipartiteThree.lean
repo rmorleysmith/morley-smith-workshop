@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.OddBSD
-import TauTrack.KolyvaginDeep.KolyvaginPlacePow
+module
+
+public import TauTrack.Corners.InertTwists.OddBSD
+public import TauTrack.KolyvaginDeep.KolyvaginPlacePow
 
 /-!
 # Admissibility at three
@@ -14,6 +16,8 @@ of Frobenius sign can still distinguish two lines on the torsion of the
 curve. This local calculation does not construct level raising or a
 reciprocity law.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ContCohomology TauTrack.Kolyvagin TauTrack.KolyvaginDeep
 open TauTrack.BSDBridge

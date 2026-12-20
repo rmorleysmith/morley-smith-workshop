@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.NonzeroTower
+module
+
+public import TauTrack.Corners.InertTwists.NonzeroTower
 
 /-!
 # A single odd Selmer group captures the whole rational Sha
@@ -11,6 +13,8 @@ The normalized height is 4b². Every odd multiple of b² kills Sha, and
 the odd Kummer quotient of the rational point group is zero. In particular
 the matching test can be made at one level, with no assumed trace relation.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

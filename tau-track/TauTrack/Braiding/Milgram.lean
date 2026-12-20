@@ -1,6 +1,8 @@
-import TauTrack.Braiding.Discriminant
-import TauTrack.Braiding.Semion
-import TauCeti.LinearAlgebra.IntegralLattice.Milgram
+module
+
+public import TauTrack.Braiding.Discriminant
+public import TauTrack.Braiding.Semion
+public import TauCeti.LinearAlgebra.IntegralLattice.Milgram
 
 /-!
 # Milgram's formula as the central charge of a braiding (S76)
@@ -33,6 +35,8 @@ The signature of `Aₙ` modulo 8 is the Gauss-sum invariant of its discriminant 
   Appendix 4.
 * A. Joyal and R. Street, *Braided tensor categories*, Adv. Math. 102 (1993).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

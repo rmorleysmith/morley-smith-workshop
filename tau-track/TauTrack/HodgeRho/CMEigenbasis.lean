@@ -1,7 +1,9 @@
-import TauTrack.HodgeRho.WedgeMonomial
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Basis.Prod
+module
+
+public import TauTrack.HodgeRho.WedgeMonomial
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Basis.Prod
 
 /-!
 # Eigenbases of complex multiplication on a plane, and the basis of `V_i² × V_ρ²`
@@ -22,6 +24,8 @@ import Mathlib.LinearAlgebra.Basis.Prod
 Classical sources: Deuring (1941, 1953) for the splitting of `V_ℓ` of a CM curve into eigenlines;
 the linear algebra is elementary.
 -/
+
+@[expose] public section
 
 open Module
 

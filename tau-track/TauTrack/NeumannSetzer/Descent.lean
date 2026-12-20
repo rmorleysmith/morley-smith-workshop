@@ -2,11 +2,13 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
-import TauTrack.IsogenyBSD.TwoIsogenyDescent
-import TauTrack.CongruentDescent.ShaDescent
-import TauTrack.S56.ShaTransfer
-import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.Discriminant
+module
+
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+public import TauTrack.IsogenyBSD.TwoIsogenyDescent
+public import TauTrack.CongruentDescent.ShaDescent
+public import TauTrack.S56.ShaTransfer
+public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.Discriminant
 
 /-!
 # The Neumann–Setzer elliptic curve family `N = u² + 64`: uniform arithmetic, 2-descent, torsion, Tamagawa
@@ -32,6 +34,8 @@ For any integer `k` with `u = 4k + 1` and prime `N = u² + 64` (including `73, 8
 4. **Unimodular integral identifications** matching `73a1/73a2`, `89b1/89b2`, `113a1/113a2`,
    `233a1/233a2`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 open IsDedekindDomain

@@ -1,6 +1,8 @@
-import TauTrack.GrossZagier.Embeddings
-import TauTrack.GrossZagier.GrossGenus
-import Mathlib.MeasureTheory.Group.GeometryOfNumbers
+module
+
+public import TauTrack.GrossZagier.Embeddings
+public import TauTrack.GrossZagier.GrossGenus
+public import Mathlib.MeasureTheory.Group.GeometryOfNumbers
 
 /-!
 # Shared geometry-of-numbers, `M₂(𝔽_p)` left ideals, quaternion conjugation, and `ℚ(√D)` ideal conjugation
@@ -24,6 +26,8 @@ proofs at levels `N = 11` and `N = 37`:
    `conjIdeal_ne_bot`, `absNorm_conjIdeal`, `mul_conjIdeal_isPrincipal`,
    `classGroup_mk0_conjIdeal`, and `sum_idealClassCount_eq_rK`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.GrossZagier.QuadFieldConj
 

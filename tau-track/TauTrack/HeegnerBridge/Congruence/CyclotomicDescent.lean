@@ -2,12 +2,14 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.RingTheory.AdjoinRoot
-import TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
-import TauCeti.RingTheory.LaurentSeries.Ramified
-import TauCeti.RingTheory.LaurentSeries.Rescale
-import TauTrack.HeegnerBridge.Heegner
-import TauTrack.HeegnerBridge.Congruence.AwayInt
+module
+
+public import Mathlib.RingTheory.AdjoinRoot
+public import TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
+public import TauCeti.RingTheory.LaurentSeries.Ramified
+public import TauCeti.RingTheory.LaurentSeries.Rescale
+public import TauTrack.HeegnerBridge.Heegner
+public import TauTrack.HeegnerBridge.Congruence.AwayInt
 
 /-!
 # Generic cyclotomic descent and Laurent-series Kronecker congruence
@@ -30,6 +32,8 @@ This generalizes the level-11 cyclotomic descent of `Level11Kronecker.lean` §4 
 rings `R` (in particular `AwayInt M`) and all primes `q` (including `q = 2`), using only
 `1`-periodicity.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Matrix Polynomial Filter Topology

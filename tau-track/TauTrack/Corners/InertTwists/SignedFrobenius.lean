@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.ChartFrobenius
-import TauTrack.Corners.InertTwists.AffineFrobenius
-import TauTrack.Corners.InertTwists.TraceFrobenius
-import TauTrack.Corners.InertTwists.FrickeTwo
+module
+
+public import TauTrack.Corners.InertTwists.ChartFrobenius
+public import TauTrack.Corners.InertTwists.AffineFrobenius
+public import TauTrack.Corners.InertTwists.TraceFrobenius
+public import TauTrack.Corners.InertTwists.FrickeTwo
 
 /-!
 # The twisted Heegner congruence at every depth
@@ -15,6 +17,8 @@ then descend along the isomorphism of relative restriction kernels.
 The sign on the root cancels the change of conductor sign. The same
 multiplier 2 works independently of the number of places.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

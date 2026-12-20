@@ -1,5 +1,7 @@
-import TauTrack.Corners.Embeddings.EichlerTheorem
-import TauCeti.NumberTheory.NumberField.Global.Orders.Maximal
+module
+
+public import TauTrack.Corners.Embeddings.EichlerTheorem
+public import TauCeti.NumberTheory.NumberField.Global.Orders.Maximal
 
 /-!
 # Normalized quaternion bimodules and the `Cl(K)`-action on optimal embeddings
@@ -28,6 +30,8 @@ uniform foundations for Gross's Proposition 6.4:
 Classical (recalled): M. Eichler (1955); B. Gross, *Heights and the special values of L-series*
 (1987), §§1–6; J. Voight, *Quaternion Algebras*, §§16–17 and 30. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix NumberField IsDedekindDomain
 open scoped NumberField nonZeroDivisors

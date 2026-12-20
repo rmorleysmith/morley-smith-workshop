@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.InertValue
-import TauTrack.Corners.InertTwists.HeegnerNorm
+module
+
+public import TauTrack.Corners.InertTwists.InertValue
+public import TauTrack.Corners.InertTwists.HeegnerNorm
 
 /-!
 # Transport coordinate congruences through a change of CM chart
@@ -12,6 +14,8 @@ Adapt HeegnerDenom.FrobCongDenom to an arbitrary inert step and a pair
 of additive maps. The Bézout identity picks one chart at both levels.
 Doubling removes the rational translation on the Fricke chart.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -1,4 +1,6 @@
-import TauTrack.Corners.Embeddings.BimoduleSplit
+module
+
+public import TauTrack.Corners.Embeddings.BimoduleSplit
 
 /-!
 # Coordinate-free local gluing and ramified-prime sign-flip for Gross's Proposition 6.4
@@ -30,6 +32,8 @@ with no dependency on `GrossGenusTheory` or `RankinSelbergOne`:
 Classical (recalled): B. Gross, *Heights and the special values of L-series* (1987), §6.
 No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix NumberField IsDedekindDomain
 open scoped NumberField nonZeroDivisors

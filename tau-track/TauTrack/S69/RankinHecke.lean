@@ -1,4 +1,6 @@
-import TauTrack.S69.RankinEuler
+module
+
+public import TauTrack.S69.RankinEuler
 
 /-!
 # The local factors of `L(f₁ ⊗ f₂)` as local factors of `ψ`
@@ -27,6 +29,8 @@ Euler polynomial of `ψ` at `p`, and `L_RS = L(ψ)`, prime by prime.
 What is used about `K` itself (not formalised here): the decomposition of `p` in the biquadratic
 field `ℚ(i, ω)` (residue degree 1 if `p ≡ 1 (12)`, else 2) and the norm pairs in the last column.
 -/
+
+@[expose] public section
 
 open Finset
 

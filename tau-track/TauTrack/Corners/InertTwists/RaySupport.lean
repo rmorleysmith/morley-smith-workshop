@@ -2,13 +2,17 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.RayChart
-import TauTrack.Corners.InertTwists.RayPair
-import TauTrack.Corners.InertTwists.RayDivisor
+module
+
+public import TauTrack.Corners.InertTwists.RayChart
+public import TauTrack.Corners.InertTwists.RayPair
+public import TauTrack.Corners.InertTwists.RayDivisor
 
 /-!
 # A prescribed prime and two supported auxiliary primes
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

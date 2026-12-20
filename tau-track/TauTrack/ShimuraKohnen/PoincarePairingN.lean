@@ -1,4 +1,6 @@
-import TauTrack.ShimuraKohnen.PoincareSeedN
+module
+
+public import TauTrack.ShimuraKohnen.PoincareSeedN
 
 /-!
 # Round 15, phase A: `⟨P_N, Y⟩ = κ_N c̄_Y(N)` and `P_N = β_N h`
@@ -29,6 +31,8 @@ weight `k = 19/2` on Kohnen's plus space, for every discriminant `N ≥ 3`; roun
 Sources: Petersson (1932) `[memory]`; Kohnen, *Math. Ann.* 271 (1985), §§1–2 `[memory]`;
 Eichler–Zagier (1985), Thm. 2.3 `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory
 open scoped Real ComplexConjugate Interval MatrixGroups UpperHalfPlane

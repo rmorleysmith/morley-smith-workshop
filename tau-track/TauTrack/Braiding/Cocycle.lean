@@ -1,5 +1,7 @@
-import TauTrack.Braiding.Parity
-import Mathlib.Tactic.Abel
+module
+
+public import TauTrack.Braiding.Parity
+public import Mathlib.Tactic.Abel
 
 /-!
 # Pointed braided categories from abelian 3-cocycles (S76)
@@ -17,6 +19,8 @@ of order two the twist squared is the associator, `c(g, g)² = ω(g, g, g)`
 * S. Eilenberg, S. Mac Lane, abelian cohomology `H³_ab(A, M) ≅ Quad(A, M)` (1950s).
 * A. Joyal, R. Street, *Braided tensor categories*, Adv. Math. 102 (1993), 20–78.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

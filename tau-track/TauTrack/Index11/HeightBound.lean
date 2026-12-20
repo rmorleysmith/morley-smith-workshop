@@ -1,6 +1,8 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Basic
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.Tactic
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Basic
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.Tactic
 
 /-!
 # Explicit bounds between the naive and the canonical height on `E(ℚ)`
@@ -35,6 +37,8 @@ For an integral Weierstrass equation `W` the duplication map on `x`-coordinates 
 The canonical height is TauCeti's `Point.canonicalHeight` (the limit of `h(2ⁿP)/4ⁿ` for the naive
 height of the `x`-coordinate).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine Height
 

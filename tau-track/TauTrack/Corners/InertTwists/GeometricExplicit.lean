@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.BipartiteDescent
-import TauTrack.Corners.InertTwists.TwistMap
-import TauTrack.Corners.InertTwists.TwistConj
-import TauTrack.LargeImage.ComplexConj
+module
+
+public import TauTrack.Corners.InertTwists.BipartiteDescent
+public import TauTrack.Corners.InertTwists.TwistMap
+public import TauTrack.Corners.InertTwists.TwistConj
+public import TauTrack.LargeImage.ComplexConj
 
 /-!
 # Quadratic twisting over a field containing the root
@@ -14,6 +16,8 @@ The explicit change of variables commutes with arbitrary embeddings of
 separable closures. In particular this verifies the full local square,
 including the places above the twist and coefficient primes.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ContCohomology
 open TauTrack.Kolyvagin NumberField

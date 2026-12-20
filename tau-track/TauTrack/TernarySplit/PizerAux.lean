@@ -1,6 +1,8 @@
-import TauTrack.TernarySplit.Pizer
-import Mathlib.NumberTheory.LSeries.PrimesInAP
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+module
+
+public import TauTrack.TernarySplit.Pizer
+public import Mathlib.NumberTheory.LSeries.PrimesInAP
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 
 /-!
 # Pizer's maximal orders with an auxiliary prime, and the ternary split at every odd prime
@@ -29,6 +31,8 @@ two ternary lattices are its Gross lattice**, and the orbital sums
 Classical links (recalled): Pizer's orders; Dirichlet's theorem on primes in progressions and
 quadratic reciprocity (both from Mathlib).
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 open scoped BigOperators

@@ -1,4 +1,6 @@
-import TauTrack.FontaineLaffaille.RankTwoNonsplit
+module
+
+public import TauTrack.FontaineLaffaille.RankTwoNonsplit
 
 /-!
 # Fontaine–Laffaille in rank two: `T*(M)` does not split on inertia
@@ -25,6 +27,8 @@ For `1 ≤ j ≤ p − 2`, `u₀, u, c ∈ 𝔽_p^×`, inertia acts on `T*(M) = 
 Classical: inflation–restriction for `H^1(ℚ_p, 𝔽_p(ω^j))`, whose unramified part vanishes as
 `ω^j` is nontrivial on inertia; the surjectivity of the tame character (Serre 1972, §1).
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing
 open scoped Valued

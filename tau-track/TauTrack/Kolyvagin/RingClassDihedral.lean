@@ -1,12 +1,14 @@
-import TauTrack.Kolyvagin.RingClassTower
-import TauTrack.Kolyvagin.HeegnerSingular
-import TauTrack.LargeImage.ComplexConj
-import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
-import TauCeti.NumberTheory.ClassFieldTheory.Global.FrobeniusGeneration
-import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Norm.Basic
-import TauCeti.NumberTheory.NumberField.SplitsCompletely.GaloisClosure
-import TauCeti.NumberTheory.Padics.HeightOneSpectrum
-import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+module
+
+public import TauTrack.Kolyvagin.RingClassTower
+public import TauTrack.Kolyvagin.HeegnerSingular
+public import TauTrack.LargeImage.ComplexConj
+public import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
+public import TauCeti.NumberTheory.ClassFieldTheory.Global.FrobeniusGeneration
+public import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Norm.Basic
+public import TauCeti.NumberTheory.NumberField.SplitsCompletely.GaloisClosure
+public import TauCeti.NumberTheory.Padics.HeightOneSpectrum
+public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 
 /-!
 # Dihedrality, compatible tower generators, transversals, and automatic divisibility
@@ -47,6 +49,8 @@ arbitrary class number `h(K)`):
 Classical: Cox, *Primes of the Form x² + ny²*, §9; Gross, *Kolyvagin's work on modular elliptic
 curves* (1991), §§2–5.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

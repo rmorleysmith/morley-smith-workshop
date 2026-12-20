@@ -1,5 +1,7 @@
-import TauTrack.LargeImage.GaloisImage
-import TauTrack.Szpiro.ShaThree11
+module
+
+public import TauTrack.LargeImage.GaloisImage
+public import TauTrack.Szpiro.ShaThree11
 
 /-!
 # Large image for 11a1 and 37a1
@@ -26,6 +28,8 @@ The traces come from `frobeniusTrace_baseChange_zmod`, `a_ℓ = ℓ − #{affine
 
 Classical: Serre, Invent. Math. 15 (1972), §5.5 (conductor 11) and §5.4, Prop. 21.
 -/
+
+@[expose] public section
 
 open TauCeti WeierstrassCurve TauCeti.WorkedExamples
 open scoped Classical

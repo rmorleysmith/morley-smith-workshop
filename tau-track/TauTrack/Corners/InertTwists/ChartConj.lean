@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.PrimeModels
+module
+
+public import TauTrack.Corners.InertTwists.PrimeModels
 
 /-!
 # Conjugation of the original CM point at arbitrary conductor
@@ -11,6 +13,8 @@ Adapt HeegnerBridge.SystemConj and HeegnerDenom.SystemDenom. Reality of
 the principal j-value makes the translate explicit. It is the Artin class
 of the other level prime or its inverse, according to the CM convention.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

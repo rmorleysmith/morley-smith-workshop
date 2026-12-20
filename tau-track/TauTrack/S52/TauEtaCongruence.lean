@@ -1,5 +1,7 @@
-import TauTrack.S48.EtaCongruence
-import TauTrack.LevelEleven.Integral
+module
+
+public import TauTrack.S48.EtaCongruence
+public import TauTrack.LevelEleven.Integral
 
 /-!
 # `Δ ≡ η(z)ᵃη(pz)ᵃ (mod p)` for every prime `p` with `p + 1 ∣ 24`
@@ -21,6 +23,8 @@ for all six primes at once.
 
 S52 step 7(d) (`docs/S52-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries
 

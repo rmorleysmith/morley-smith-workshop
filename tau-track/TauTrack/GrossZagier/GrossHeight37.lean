@@ -1,4 +1,6 @@
-import TauTrack.GrossZagier.GrossHeight37Fiber
+module
+
+public import TauTrack.GrossZagier.GrossHeight37Fiber
 
 /-!
 # Gross Proposition 6.4 for Level 37 (`B₃₇`)
@@ -12,6 +14,8 @@ primes `p ∣ D` (odd and even, both `p ∣ n₁` and sign-flip at `P₀ ∉ T`)
 `grossTheta ((embA D : ℚ) / 2) ((embC D : ℚ) / 2) ((embC D : ℚ) / 2)` has `q^m`-coefficients
 equal to `GrossTraceLocal.grossTraceRHS 37 hD_fund m` for all `m : ℕ`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.GrossZagier.GrossHeight37
 

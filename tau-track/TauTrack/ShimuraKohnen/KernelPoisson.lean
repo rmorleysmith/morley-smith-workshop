@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.KernelParity
-import TauTrack.Siegel.PlusSpaceConverse
+module
+
+public import TauTrack.ShimuraKohnen.KernelParity
+public import TauTrack.Siegel.PlusSpaceConverse
 
 /-!
 # The generating Siegel theta of `A₁ ⊕ U`: Borcherds' Theorem 5.2 route (round 3, stage 1)
@@ -92,6 +94,8 @@ Classical: Borcherds, *Invent. Math.* 132 (1998), Thms 4.1, 5.2, 7.1; Niwa, *Nag
 (1975); Shintani, *Nagoya Math. J.* 58 (1975); Kohnen, *Math. Ann.* 271 (1985); Eichler–Zagier,
 *The Theory of Jacobi Forms* (1985), §5 `[memory]`. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex TauCeti TauCeti.BinaryQuadraticForm
 open scoped Real UpperHalfPlane

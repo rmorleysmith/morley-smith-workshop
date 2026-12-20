@@ -1,7 +1,9 @@
-import TauTrack.Braiding.HalfIntegralBridge
-import TauTrack.Braiding.RankOneJacobi
-import TauTrack.Braiding.RankOneSiegel
-import TauTrack.Siegel.PlusSpaceLevelFour
+module
+
+public import TauTrack.Braiding.HalfIntegralBridge
+public import TauTrack.Braiding.RankOneJacobi
+public import TauTrack.Braiding.RankOneSiegel
+public import TauTrack.Siegel.PlusSpaceLevelFour
 
 /-!
 # Levels `4N`: the plus space as `Mp₂(ℤ)`-invariant vectors of `⟨−2N⟩` (S76)
@@ -49,6 +51,8 @@ decomposition) and §5 (the plus space at level `4`); Kohnen, *Math. Ann.* 248 (
 angew. Math.* 333 (1982), for the plus space at level `4N`; Bruinier and Bundschuh (2003) for the
 vector-valued reading at prime level. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex TauCeti FiniteQuadraticModule
 open scoped Real UpperHalfPlane

@@ -1,10 +1,12 @@
-import TauTrack.GrossZagier.Orders11
-import TauTrack.GrossZagier.Orders37
-import TauTrack.S75.TwistFricke
-import TauCeti.NumberTheory.QuadraticForm.Global.Quaternary
-import TauCeti.NumberTheory.QuadraticForm.Global.Ternary.Basic
-import TauCeti.NumberTheory.QuadraticForm.Global.Localization
-import Mathlib.NumberTheory.Padics.Hensel
+module
+
+public import TauTrack.GrossZagier.Orders11
+public import TauTrack.GrossZagier.Orders37
+public import TauTrack.S75.TwistFricke
+public import TauCeti.NumberTheory.QuadraticForm.Global.Quaternary
+public import TauCeti.NumberTheory.QuadraticForm.Global.Ternary.Basic
+public import TauCeti.NumberTheory.QuadraticForm.Global.Localization
+public import Mathlib.NumberTheory.Padics.Hensel
 
 /-!
 # Hasse–Minkowski embeddings of `ℚ(√D)` into `B₁₁` and `B₃₇`
@@ -15,6 +17,8 @@ constructs a pure imaginary element `δ` in the definite quaternion algebra `B_N
 `ℓ ∉ {2, N}`, real isotropy from `D < 0`) and the Hasse–Minkowski theorem for quaternary
 quadratic forms over `ℚ`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.GrossZagier.HasseMinkowskiQuat
 

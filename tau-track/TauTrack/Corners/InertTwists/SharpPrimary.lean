@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.LinearSelmer
-import TauTrack.Corners.InertTwists.LocalWitness
+module
+
+public import TauTrack.Corners.InertTwists.LinearSelmer
+public import TauTrack.Corners.InertTwists.LocalWitness
 
 /-!
 # Sharp primary comparisons from local nondivision
@@ -12,6 +14,8 @@ Once a witness exists at depth m+1 the entire rational p-primary
 component is visible at depth m. Equality in the order bound
 transports paired factors from the quadratic structure theorem.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

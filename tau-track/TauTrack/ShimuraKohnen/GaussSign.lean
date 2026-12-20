@@ -1,6 +1,8 @@
-import TauTrack.Braiding.RankOne
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+module
+
+public import TauTrack.Braiding.RankOne
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 
 /-!
 # Quadratic Gauss sum sign for odd primes and squarefree reciprocity product
@@ -24,6 +26,8 @@ uniform Weil-representation intertwining (`TwistAllD`).
 Sources: C. F. Gauss, *Summatio quarumdam serierum singularium* (1811); K. Ireland and M. Rosen,
 *A Classical Introduction to Modern Number Theory*, Ch. 6.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

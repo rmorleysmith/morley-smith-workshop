@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level109.Newform109
-import TauTrack.BSDLadder.ThetaParam
+module
+
+public import TauTrack.Level109.Newform109
+public import TauTrack.BSDLadder.ThetaParam
 
 /-!
 # `X₀(109)` covers 109a1: weight-2 theta parametrization and weight-12 Weierstrass identity
@@ -23,6 +25,8 @@ With `θ = q d/dq`, `h₁₀₉ = F₁₀₉ · θG₁₀₉ − G₁₀₉ · �
   certificate up to Sturm's bound `⌊12 · 110 / 12⌋ = 110` at base `2¹⁹²`.
 * `rel109`: the same weight-12 identity in `ℤ⟦q⟧`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

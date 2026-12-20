@@ -1,5 +1,7 @@
-import Batteries.Tactic.OpenPrivate
-import TauTrack.LocalTamagawa.DescentVanishing
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import TauTrack.LocalTamagawa.DescentVanishing
 
 /-!
 # Kolyvagin's theorem with the local condition at every place
@@ -30,6 +32,8 @@ restricted Heegner systems of `Main.lean` (`restrictedHeegnerSystem`, `restricte
 * `kolyvagin_*_of_good_or_vanishing`: the same with the hypothesis at every `w` in the form
   "good reduction, or `w ∤ p` and `E(K_w)[p] = 0`, or `DescentClassesVanishAt W p w`".
 -/
+
+@[expose] public section
 
 namespace TauTrack.LocalTamagawa
 

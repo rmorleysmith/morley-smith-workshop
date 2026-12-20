@@ -1,6 +1,8 @@
-import TauTrack.LargeImage.TateTwist
-import TauTrack.FontaineLaffaille.SupersingularCurve
-import TauTrack.FontaineLaffaille.OrdinaryFormal
+module
+
+public import TauTrack.LargeImage.TateTwist
+public import TauTrack.FontaineLaffaille.SupersingularCurve
+public import TauTrack.FontaineLaffaille.OrdinaryFormal
 
 /-!
 # Stable lines at a prime `p` of good reduction
@@ -20,6 +22,8 @@ inertia `I_p`:
 
 Classical: Serre (1972, §1.11, Prop. 12); Mazur (1978).
 -/
+
+@[expose] public section
 
 open TauCeti WeierstrassCurve
 open scoped Classical

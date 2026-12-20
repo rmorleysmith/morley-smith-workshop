@@ -1,4 +1,6 @@
-import TauTrack.LargeImage.AtP
+module
+
+public import TauTrack.LargeImage.AtP
 
 /-!
 # The irreducibility criterion for semistable `E/ℚ`
@@ -26,6 +28,8 @@ both roots give `a_ℓ ≡ 1 + ℓ`. No Weil pairing is needed.
 
 Classical: Serre (1972, §5.4, Prop. 21); Mazur (1977, 1978).
 -/
+
+@[expose] public section
 
 open TauCeti WeierstrassCurve ValuativeRel
 open scoped Classical

@@ -1,12 +1,14 @@
-import TauTrack.GrossZagier.AllGeneraUnification
-import TauTrack.GrossZagier.FrameworkUnification
-import TauTrack.GrossZagier.OrbitalBocherer37
-import TauTrack.GrossZagier.TunnellCongruentNumber
-import TauTrack.BSDLadder.Level11BSDConsolidation
-import TauTrack.BSDLadder.BSD37LeadingCoeff
-import TauTrack.BSDLadder.ShaTwoCremona
-import TauTrack.BSDLadder.Rank389Factor
-import TauTrack.SiegelNoether.NoetherUnification
+module
+
+public import TauTrack.GrossZagier.AllGeneraUnification
+public import TauTrack.GrossZagier.FrameworkUnification
+public import TauTrack.GrossZagier.OrbitalBocherer37
+public import TauTrack.GrossZagier.TunnellCongruentNumber
+public import TauTrack.BSDLadder.Level11BSDConsolidation
+public import TauTrack.BSDLadder.BSD37LeadingCoeff
+public import TauTrack.BSDLadder.ShaTwoCremona
+public import TauTrack.BSDLadder.Rank389Factor
+public import TauTrack.SiegelNoether.NoetherUnification
 
 /-!
 # Flagship Capstone: Siegel–Metaplectic–Böcherer BSD Packages & The Tate Equivalence Conjecture
@@ -88,6 +90,8 @@ flagship channels (`11a1`, `32a2` & Tunnell's `congruentCurve n` including uncon
 statements below that list particular primes or keep a hypothesis on the remaining ones are earlier stages of
 that result.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Matrix ModularForm WeierstrassCurve
 open UpperHalfPlane hiding I

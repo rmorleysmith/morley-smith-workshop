@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level67.Newform67
-import TauTrack.BSDLadder.ThetaParam
+module
+
+public import TauTrack.Level67.Newform67
+public import TauTrack.BSDLadder.ThetaParam
 
 /-!
 # `X₀(67)` covers 67a1: weight-4 theta parametrization and weight-20 Weierstrass identity
@@ -24,6 +26,8 @@ With `θ = q d/dq`, `h₆₇ = F₆₇ · θG₆₇ − G₆₇ · θF₆₇` (w
   certificate up to Sturm's bound `⌊20 · 68 / 12⌋ = 113` at base `2¹⁶⁰`.
 * `rel67`: the same weight-20 identity in `ℤ⟦q⟧`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

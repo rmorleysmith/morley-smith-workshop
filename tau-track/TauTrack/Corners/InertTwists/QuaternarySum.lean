@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.GrossZagier.AllGeneraUnification
+module
+
+public import TauTrack.GrossZagier.AllGeneraUnification
 
 /-!
 # Rational combinations of quaternary lattices in every genus
@@ -12,6 +14,8 @@ A nonzero Fourier coefficient detects a nonzero lift. The pinch limit then
 propagates nonvanishing upwards one genus at a time. In genus one we can
 prove vanishing directly by cancellation of representation numbers.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Matrix ModularForm
 open UpperHalfPlane hiding I

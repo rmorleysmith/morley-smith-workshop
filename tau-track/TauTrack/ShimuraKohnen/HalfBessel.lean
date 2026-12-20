@@ -1,8 +1,10 @@
-import TauTrack.Zeros.BesselK
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+module
+
+public import TauTrack.Zeros.BesselK
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
 /-!
 # The `v`-integral of the `D = −4` lift: `K_{m+1/2}` and the one-sign observation (CS-4, step 5)
@@ -76,6 +78,8 @@ and Grosswald, *Bessel Polynomials*, LNM 698 (1978) for the reverse Bessel polyn
 `[memory]`; Shintani, *Nagoya Math. J.* 58 (1975) and Niwa, *Nagoya Math. J.* 56 (1975) for this
 `v`-integral in the theta lift `[memory]`.
 -/
+
+@[expose] public section
 
 open Real Set Filter MeasureTheory Polynomial
 open scoped Topology

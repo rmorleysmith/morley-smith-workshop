@@ -1,4 +1,6 @@
-import TauTrack.S75.TwistFricke
+module
+
+public import TauTrack.S75.TwistFricke
 
 /-!
 # Birch's twisting lemma at level `N`, weight `2`: the root number `w(f) ψ(−N)`
@@ -24,6 +26,8 @@ weight `10`) to every level and weight `2`.
 For a newform the root number is `w(f) = −c₀/N`, and the sign of the twist is `w(f) ψ(−N)`: the
 classical twisting rule (Birch; Atkin–Li 1978 for the pseudo-eigenvalue).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex ModularForm TauCeti CongruenceSubgroup Matrix.SpecialLinearGroup

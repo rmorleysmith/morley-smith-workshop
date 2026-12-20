@@ -1,4 +1,6 @@
-import TauTrack.MassFormula.LocalCount
+module
+
+public import TauTrack.MassFormula.LocalCount
 
 /-!
 # Local counts at `ℓ`-power indices: odd exponents and `ℓ⁴`
@@ -23,6 +25,8 @@ This is the local count `#{K} = σ₁(ℓ^a)` / `0` of `Completeness.lean` at `T
 Classical (recalled): Eichler (1955); Voight, *Quaternion Algebras*, §17.4, §41.2 and §42.2.
 No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion
 

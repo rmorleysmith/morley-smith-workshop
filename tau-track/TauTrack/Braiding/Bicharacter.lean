@@ -1,4 +1,6 @@
-import TauCeti.CategoryTheory.Monoidal.FSymbols.Basic
+module
+
+public import TauCeti.CategoryTheory.Monoidal.FSymbols.Basic
 
 /-!
 # Braidings over the trivial associator are bicharacters (S76)
@@ -14,6 +16,8 @@ hexagon in the first (`rSymbolsEquivBichar`).
 * A. Joyal, R. Street, *Braided tensor categories*, Adv. Math. 102 (1993), 20–78.
 * A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Physics 321 (2006), App. E.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

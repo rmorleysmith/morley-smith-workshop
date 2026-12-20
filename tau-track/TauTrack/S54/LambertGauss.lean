@@ -1,4 +1,6 @@
-import TauTrack.S54.LambertHex
+module
+
+public import TauTrack.S54.LambertHex
 
 /-!
 # The Lambert series of `χ₋₄`
@@ -14,6 +16,8 @@ With `T = Σ_k (−1)^k x^{k(2k−1)}`, `D₄ = Σ_k (−1)^k k x^{k(2k−1)}` a
 
 S56 direction 4 at `i` (`docs/S56-PLAN.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

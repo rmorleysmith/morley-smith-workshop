@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.MetaplecticTwists
-import TauTrack.Corners.ShaAmplitude.TwistDatum
+module
+
+public import TauTrack.Corners.InertTwists.MetaplecticTwists
+public import TauTrack.Corners.ShaAmplitude.TwistDatum
 
 /-!
 # Rank-zero Siegel–metaplectic data for the four families
@@ -14,6 +16,8 @@ The four constructors use the all-discriminant embedding counts for Gross
 (1987), Proposition 6.4. Their only additional input is the actual rank-zero
 tower at the twisted level. Apply FamilyData.matches_iff_selmer to the result.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.Multiquadratic
 open TauTrack.GrossPrime TauTrack.GrossZagier TauTrack.GrossZagier.SiegelMetaplecticBSD

@@ -1,5 +1,7 @@
-import TauTrack.S56.ShaTransfer
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
+module
+
+public import TauTrack.S56.ShaTransfer
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
 
 /-!
 # Vélu's 3-isogeny out of `27a3`, explicitly
@@ -22,6 +24,8 @@ and they satisfy `Y² + Y = X³ - 7`: the quotient curve is **`E' : y² + y = x�
 * `veluCurve_curve27`: `veluCurve E Φ = E'`.
 * `phi27`, `degree_phi27`, `pullbackDifferential_phi27`: `φ : E → E'` of degree 3 with `φ^*ω' = ω`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti
 

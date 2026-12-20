@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TetraVertices
+module
+
+public import TauTrack.Corners.InertTwists.TetraVertices
 
 /-!
 # Transport between exceptional primes at p = 3
@@ -11,6 +13,8 @@ Reciprocity pairs the two non-null vertices. Their readings are
 singular, so a witness at either prime suffices to repair the other.
 With three exceptions the three values are equal or all distinct.
 -/
+
+@[expose] public section
 
 noncomputable section
 

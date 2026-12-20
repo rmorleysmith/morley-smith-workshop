@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level73.Newform73
-import TauTrack.BSDLadder.ThetaParam
+module
+
+public import TauTrack.Level73.Newform73
+public import TauTrack.BSDLadder.ThetaParam
 
 /-!
 # `X₀(73)` covers 73a1: the parametrization by theta series and its weight-20 identity
@@ -25,6 +27,8 @@ With `θ = q d/dq`, `h₇₃ = F₇₃ · θG₇₃ − G₇₃ · θF₇₃` (w
 Classical sources: M. Eichler (1955), A. Pizer (1980), J. Sturm (1987), B. Mazur and
 H. P. F. Swinnerton-Dyer, *Arithmetic of Weil curves*, Invent. Math. 25 (1974) (recalled).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

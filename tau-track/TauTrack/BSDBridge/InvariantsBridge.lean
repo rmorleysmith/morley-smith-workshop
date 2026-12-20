@@ -1,20 +1,22 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import Mathlib.NumberTheory.Padics.RingHoms
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
-import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Quotient
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.AdicCompletion
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.DiscriminantIdeal
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Local
-import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product
-import TauTrack.BSDBridge.Statements
+module
+
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+public import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Quotient
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.AdicCompletion
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.DiscriminantIdeal
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Local
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product
+public import TauTrack.BSDBridge.Statements
 
 /-!
 # Bridge for the arithmetic BSD invariants (period, regulator, Tamagawa product, discriminant)
@@ -38,6 +40,8 @@ curve `E` over `ℚ`:
   and `FormalConjectures.tamagawaProduct E.toProjective = E.tamagawaProduct (R := ℤ)` for every
   elliptic curve `E / ℚ` (`tamagawaProduct_eq`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,11 @@
-import TauTrack.Index11.HeightBoundTwists
-import TauTrack.Index11.IntegralDescent
-import TauTrack.Index11.IntegralPoints
-import TauTrack.S51.RankLower
-import TauTrack.Kolyvagin.Main
-import TauTrack.LargeImage.GaloisImage
+module
+
+public import TauTrack.Index11.HeightBoundTwists
+public import TauTrack.Index11.IntegralDescent
+public import TauTrack.Index11.IntegralPoints
+public import TauTrack.S51.RankLower
+public import TauTrack.Kolyvagin.Main
+public import TauTrack.LargeImage.GaloisImage
 
 /-!
 # The twist of `E₉₉` by `ℚ(√−2)`: the point `(−1, 7)` is divisible by no `n ≥ 3`
@@ -25,6 +27,8 @@ Heegner point of `E₉₉` over `ℚ(√−2)` (`HeegnerPoint99.lean`).
 
 The constants and the forms are produced by `scripts/numerics/corners/bsd99/bsd99_heegner.py`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 

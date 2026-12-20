@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.KolyvaginDeep.ModuleOrder
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import TauTrack.KolyvaginDeep.ModuleOrder
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Removing one row of a paired Selmer group
@@ -12,6 +14,8 @@ Finite-precision version of the minimisation in Chan-Ho Kim, arXiv:2203.12161,
 Theorem 4.24. A column counts pairs surviving a given power of p. We isolate
 the local rank-change and detection inputs from the global minimum argument.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Corners.InertTwists.Bipartite
 

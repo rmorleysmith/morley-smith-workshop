@@ -1,5 +1,7 @@
-import TauTrack.GrossZagier.GrossHeight37ClK
-import TauTrack.GrossZagier.GrossGenusTheory
+module
+
+public import TauTrack.GrossZagier.GrossHeight37ClK
+public import TauTrack.GrossZagier.GrossGenusTheory
 
 /-!
 # Intertwining Bijection, `CW37`, Boundary Sums, and Level-37 Genus Theory
@@ -12,6 +14,8 @@ evaluates the `n₂ = 0` and `n₁ = 0` boundary sums, computes the genus charac
 (`genusChar_CW37_eq_chiD_neg37`), and delegates the class-pair rewriting of `grossTraceInterior 37`
 to `GrossGenusTheory.grossTraceInterior_eq_sum_classPairs`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.GrossZagier.GrossHeight37
 

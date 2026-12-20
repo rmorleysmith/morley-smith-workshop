@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Dynamics.PeriodicPts.Defs
-import TauTrack.Corners.InertTwists.SharpPrimary
+module
+
+public import Mathlib.Dynamics.PeriodicPts.Defs
+public import TauTrack.Corners.InertTwists.SharpPrimary
 
 /-!
 # Rotation on a sharp primary component
@@ -12,6 +14,8 @@ Choose paired cyclic coordinates, then rotate each pair. This is an
 existence statement about the additive group. The coordinates, and hence
 the automorphism, are not canonical.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

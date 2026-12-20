@@ -1,7 +1,9 @@
-import TauTrack.ShimuraKohnen.LiftFourierAllD
-import TauTrack.ShimuraKohnen.LiftWitness
-import TauTrack.ShimuraKohnen.LiftWitnessTwelve
-import TauTrack.ShimuraKohnen.TwistCentral
+module
+
+public import TauTrack.ShimuraKohnen.LiftFourierAllD
+public import TauTrack.ShimuraKohnen.LiftWitness
+public import TauTrack.ShimuraKohnen.LiftWitnessTwelve
+public import TauTrack.ShimuraKohnen.TwistCentral
 
 /-!
 # Phase C.3: the uniform `D < 0` theta lift is Shimura's lift at `t = |D|`, and witnesses
@@ -32,6 +34,8 @@ and plus-space cusp form `H : PlusCuspForm ((lam : ℤ) + 1)`.
 
 No named inputs.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory ArithmeticFunction ModularForm EisensteinSeries
 open UpperHalfPlane hiding I

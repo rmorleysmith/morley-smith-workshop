@@ -1,4 +1,6 @@
-import TauTrack.Index11.FieldsNeg19Neg43
+module
+
+public import TauTrack.Index11.FieldsNeg19Neg43
 
 /-!
 # The minus parts of the Heegner points of 11a1 over `ℚ(√−19)` and `ℚ(√−43)`
@@ -24,6 +26,8 @@ On `E^{(D)} = twistModel D` (`V² = U³ − 4DU² − 160D²U − 1264D³`), wit
 Witness: `scripts/numerics/heegner_level11_fields.py` (the minus parts) and
 `scripts/numerics/height_bound_11a1_fields.py` (`T = 2G`, the point counts).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti.WorkedExamples TauTrack.S48
 

@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TwistFrobenius
-import TauTrack.Hub.FrobeniusPencil
-import TauTrack.Hub.RelativePencil
-import TauTrack.S75.WeilPencil
+module
+
+public import TauTrack.Corners.InertTwists.TwistFrobenius
+public import TauTrack.Hub.FrobeniusPencil
+public import TauTrack.Hub.RelativePencil
+public import TauTrack.S75.WeilPencil
 
 /-!
 # Proper classes and reciprocity of the Frobenius pencil
@@ -16,6 +18,8 @@ by a shear of determinant one. In the Weil polynomial the sign is retained
 by substitution. In the point-count matrix the same sign acts on both axes.
 The reciprocal symmetry uses the real Weil polynomial in Hub/RelativePencil.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti.Isogeny TauCeti.Isogeny.Hom
 open TauTrack.Hub TauTrack.Siegel TauTrack.S75 TauTrack.Corners.ShaAmplitude

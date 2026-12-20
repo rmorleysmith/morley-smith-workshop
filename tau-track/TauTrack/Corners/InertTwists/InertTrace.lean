@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.GenusHalf
+module
+
+public import TauTrack.Corners.InertTwists.GenusHalf
 
 /-!
 # The first conductor step at an inert twisting prime
@@ -10,6 +12,8 @@ import TauTrack.Corners.InertTwists.GenusHalf
 Use the ordinary Hecke trace before twisting. Its scalar is a_q. The
 number of elements in either half of the upper orbit is h(q+1)/2.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

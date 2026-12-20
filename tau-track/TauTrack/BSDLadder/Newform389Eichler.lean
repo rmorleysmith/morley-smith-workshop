@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Eichler's commutation relation for quaternary lattices, by isotropic planes
@@ -34,6 +36,8 @@ Formen*, Arch. Math. 8 (1957) (neighbours).
 
 Lane D of the 8 Dec 2026 push (round 3).
 -/
+
+@[expose] public section
 
 open Matrix
 

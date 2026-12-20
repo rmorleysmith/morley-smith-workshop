@@ -3,12 +3,16 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level113.Modularity113
-import TauTrack.HeegnerDenom.PrimeLevelBridge
+module
+
+public import TauTrack.Level113.Modularity113
+public import TauTrack.HeegnerDenom.PrimeLevelBridge
 
 /-!
 # Period bridge, `FrickeRelation`, and `L(f_113, 1)` evaluation for `113a1`
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Real Set Filter Topology CongruenceSubgroup Matrix.SpecialLinearGroup

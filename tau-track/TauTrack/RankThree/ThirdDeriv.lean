@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankThree.K3
-import TauTrack.RankTwoTwist.SecondDeriv
+module
+
+public import TauTrack.RankThree.K3
+public import TauTrack.RankTwoTwist.SecondDeriv
 
 /-!
 # `L‴(F, 1) = 2x Σ aₘ K₃(m x)` for a weight-2 cusp form of root number `−1`
@@ -35,6 +37,8 @@ Birch and Swinnerton-Dyer for an elliptic curve of rank 3*, Math. Comp. 44 (1985
 J. Cremona, *Algorithms for modular elliptic curves*, §2.13: there `L‴(F, 1) = 6 Σ (aₘ/m) G₃(m x)`
 with `G₃(y) = ½ ∫₁^∞ e^{−yt} log² t dt/t`, and `y K₃(y) = 6 G₃(y)` by one integration by parts.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Real MeasureTheory Set Filter Topology Asymptotics

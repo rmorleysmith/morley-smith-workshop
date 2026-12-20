@@ -1,5 +1,7 @@
-import TauTrack.Kolyvagin.ChebotarevStep
-import TauTrack.Kolyvagin.KolyvaginArgument
+module
+
+public import TauTrack.Kolyvagin.ChebotarevStep
+public import TauTrack.Kolyvagin.KolyvaginArgument
 
 /-!
 # Kolyvagin's bound from a Kolyvagin system
@@ -30,6 +32,8 @@ singularity and reciprocity properties of the classes `κ₁`, `κ_ℓ`, `κ_{�
 
 Classical: Kolyvagin (1990); Gross, *Kolyvagin's work on modular elliptic curves* (1991).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

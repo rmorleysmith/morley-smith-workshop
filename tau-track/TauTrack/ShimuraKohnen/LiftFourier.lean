@@ -1,7 +1,9 @@
-import TauTrack.ShimuraKohnen.LiftDominate
-import TauTrack.ShimuraKohnen.VIntegral
-import TauTrack.S62.StripParseval
-import TauTrack.RankinSelberg.StripLIntegral
+module
+
+public import TauTrack.ShimuraKohnen.LiftDominate
+public import TauTrack.ShimuraKohnen.VIntegral
+public import TauTrack.S62.StripParseval
+public import TauTrack.RankinSelberg.StripLIntegral
 
 /-!
 # The `u`-integral and the strip integral of each term (round 8: CS-4, steps 4 and 5)
@@ -40,6 +42,8 @@ Classical: the unfolding of Rankin (1939) and Selberg (1940); the theta lift of 
 (*Nagoya Math. J.* 58 (1975)) and Niwa (*Nagoya Math. J.* 56 (1975)), in Kohnen's plus-space form
 (*Math. Ann.* 271 (1985)); orthogonality of `e(nx)` on `[0, 1)` `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

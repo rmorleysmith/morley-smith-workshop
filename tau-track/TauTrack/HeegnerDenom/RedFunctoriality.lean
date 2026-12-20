@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Kolyvagin.Main
+module
+
+public import TauTrack.Kolyvagin.Main
 
 /-!
 # Functoriality of `ringClassRedAt` and `ringClassFrobRedAt` along field extensions
@@ -17,6 +19,8 @@ Embeds `RingClassRedPoint W place hgood m` into the reduced elliptic curve over
   pulls back faithfully to
   `k • ringClassRedAt m₁ P = k • ringClassFrobRedAt m₁ n₁ Q`.
 -/
+
+@[expose] public section
 
 open NumberField IsDedekindDomain IsLocalRing ValuativeRel WeierstrassCurve
 open TauCeti TauCeti.ClassFieldTheory TauTrack.Kolyvagin

@@ -1,7 +1,9 @@
-import TauTrack.Siegel.KleinQuadric
-import TauTrack.Siegel.EvenQuatGram
-import TauTrack.GrossZagier.BochererBridge
-import TauCeti.NumberTheory.BinaryQuadraticForm.Reduction
+module
+
+public import TauTrack.Siegel.KleinQuadric
+public import TauTrack.Siegel.EvenQuatGram
+public import TauTrack.GrossZagier.BochererBridge
+public import TauCeti.NumberTheory.BinaryQuadraticForm.Reduction
 
 /-!
 # General `Λ²`-Isometry Orbital Böcherer Cancellation Theorem
@@ -33,6 +35,8 @@ General level-independent framework connecting Gauss-reduced genus-2 representat
      automorphism-weighted genus-2 orbital representation sums of `G₁` and `G₂` are equal for
      **every** negative discriminant `D < 0`.
 -/
+
+@[expose] public section
 
 open Matrix.SpecialLinearGroup TauCeti Finset MulAction
 open scoped MatrixGroups BigOperators Matrix

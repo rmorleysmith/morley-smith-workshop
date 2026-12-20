@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.StrictGain
-import TauTrack.Corners.InertTwists.LocalTraceLine
+module
+
+public import TauTrack.Corners.InertTwists.StrictGain
+public import TauTrack.Corners.InertTwists.LocalTraceLine
 
 /-!
 # Signed strict Selmer groups and their cyclic local images
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -1,9 +1,11 @@
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Module
 
 /-!
 # An irreducible group with a transvection contains `SL₂(𝔽_p)`
@@ -26,6 +28,8 @@ The proof is elementary.
 
 Classical (the step from irreducible to `SL₂` in Serre, Invent. Math. 15 (1972), §5.4).
 -/
+
+@[expose] public section
 
 namespace TauTrack.LargeImage
 

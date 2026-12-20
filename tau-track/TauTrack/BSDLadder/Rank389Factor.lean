@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.Rank37Derivative
+module
+
+public import TauTrack.BSDLadder.Rank37Derivative
 
 /-!
 # The level and gamma factor at `s = 1`, and the exact value `L′(37a1, 1) = 2·(2π/√37)·S`
@@ -27,6 +29,8 @@ Classical source: the factor `(√N/2π)^s Γ(s)` of the completed `L`-function 
 
 Lane D of the 8 Dec 2026 push (round 2).
 -/
+
+@[expose] public section
 
 open Real Filter Topology
 

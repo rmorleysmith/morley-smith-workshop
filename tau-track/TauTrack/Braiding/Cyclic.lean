@@ -1,6 +1,8 @@
-import TauTrack.Braiding.Cocycle
-import TauTrack.Braiding.Quadratic
-import Mathlib.Data.ZMod.Basic
+module
+
+public import TauTrack.Braiding.Cocycle
+public import TauTrack.Braiding.Quadratic
+public import Mathlib.Data.ZMod.Basic
 
 /-!
 # Braidings of `ℤ/n` over the carry cocycle (S76)
@@ -28,6 +30,8 @@ family is the `twoBraiding` family of `Semion.lean`.
   Proc. Natl. Acad. Sci. USA (1950–1954); the abelian cocycles of cyclic groups.
 * A. Joyal and R. Street, *Braided tensor categories*, Adv. Math. 102 (1993).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

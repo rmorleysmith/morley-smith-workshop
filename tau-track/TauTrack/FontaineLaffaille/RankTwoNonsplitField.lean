@@ -1,4 +1,6 @@
-import TauTrack.FontaineLaffaille.RankTwoGalois
+module
+
+public import TauTrack.FontaineLaffaille.RankTwoGalois
 
 /-!
 # The field `ℚ_p(ϖ)`, `ϖ^p = p`, inside `ℚ̄_p`: a gap in the norms
@@ -19,6 +21,8 @@ Lemmas for `RankTwoNonsplit`. Write `E = ℚ̄_p` (Mathlib's `PadicAlgCl p`) and
 Classical: the norm gap is the statement that `ℚ_p(p^{1/p})` is totally ramified of degree `p`
 with uniformiser `ϖ` (an Eisenstein extension; e.g. Serre, *Local Fields*, I §6).
 -/
+
+@[expose] public section
 
 open Polynomial
 open scoped Valued

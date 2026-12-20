@@ -1,8 +1,10 @@
-import TauTrack.BSDLadder.Velu11
-import TauTrack.Szpiro.EichlerShimura11
-import TauTrack.Szpiro.ManinLattice11
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Finite
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
+module
+
+public import TauTrack.BSDLadder.Velu11
+public import TauTrack.Szpiro.EichlerShimura11
+public import TauTrack.Szpiro.ManinLattice11
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Finite
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
 
 /-!
 # `Ш(11a1)[5]` through the 5-isogenies: the descent sequences
@@ -35,6 +37,8 @@ the unramified line (good ordinary reduction, étale kernel). Classical links re
 `m`-descent and isogeny-descent sequences (Silverman X.4; Schaefer–Stoll 2004) through TauCeti's
 Selmer framework and our Mordell–Weil groups at conductor 11.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti TauCeti.Isogeny TauCeti.GlobalNumberFields
 open TauCeti.WorkedExamples (curve11a2 curve11a3)

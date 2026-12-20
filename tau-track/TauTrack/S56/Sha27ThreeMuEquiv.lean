@@ -1,4 +1,6 @@
-import TauTrack.S56.Sha27ThreeDualKernel
+module
+
+public import TauTrack.S56.Sha27ThreeDualKernel
 
 /-!
 # `E'[φ̂] ≅ μ₃` as Galois modules, and on `H¹`
@@ -26,6 +28,8 @@ generates (`exists_zmultiples_eq_top_kerCoeff_phi27_map`).
 * `h1WeilDualAt`: the isomorphism `H¹(K, E₂[φ̂]) ≃+ H¹(K, μ_n)`.
 * `exists_zmultiples_eq_top_kerCoeff_phi27_map`: a generator of `E(Kˢ)[φ]` for `φ = phi27`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ContCohomology
 

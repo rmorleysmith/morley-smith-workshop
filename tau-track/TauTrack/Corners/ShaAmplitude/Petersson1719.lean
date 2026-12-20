@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.CentralBound
+module
+
+public import TauTrack.Corners.ShaAmplitude.CentralBound
 
 /-!
 # The Petersson identity at `17a1` and `19a1`, unconditionally
@@ -30,6 +32,8 @@ Every rational number here was checked first in exact arithmetic (the polynomial
 `sympy`, the sums with `fractions`); the Lean checks are `norm_num` and one `decide +kernel` per
 coefficient table.
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve TauCeti TauCeti.Multiquadratic
 open TauTrack.S75.TwistFricke (chiD)

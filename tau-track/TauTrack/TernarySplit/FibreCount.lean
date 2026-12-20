@@ -1,5 +1,7 @@
-import TauTrack.GrossZagier.PrimeLevelDuality.Basic
-import TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+module
+
+public import TauTrack.GrossZagier.PrimeLevelDuality.Basic
+public import TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
 
 /-!
 # Orbital sums as weighted counts on the Klein quadric
@@ -24,6 +26,8 @@ The count `σ₁(n)` of `SL(2, ℤ)\{det = n}` is Hermite's; the regrouping is t
 Eichler–Zagier and Maass relations `A(T) = ∑_{h ∣ cont T} h^{k−1} c(det T/h²)`. No novelty is
 claimed.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped MatrixGroups BigOperators

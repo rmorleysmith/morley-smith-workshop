@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.Rank37Integrals
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import TauTrack.BSDLadder.Rank37Integrals
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 /-!
 # The kernel `K(y) = ∫₁^∞ log² t · e^{−yt} dt` of the second derivative, with closed-form bounds
@@ -23,6 +25,8 @@ For a weight-2 newform `f` of level `N` with root number `+1`, `Λ_N″(1) = 2 �
 The comparison of `log` with its tangents and chords is classical; the closed forms are
 integration by parts. Lane D of the 8 Dec 2026 push (round 2).
 -/
+
+@[expose] public section
 
 open Real MeasureTheory Set Filter Topology
 

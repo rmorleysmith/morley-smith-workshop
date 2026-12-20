@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.Roots
-import TauTrack.HeegnerBridge.NonDegenerate
-import TauCeti.NumberTheory.NumberField.Quadratic.ResidueUnits
+module
+
+public import TauTrack.HeegnerBridge.Roots
+public import TauTrack.HeegnerBridge.NonDegenerate
+public import TauCeti.NumberTheory.NumberField.Quadratic.ResidueUnits
 
 /-!
 # General-prime Hecke orbits and upper-triangular Hecke commutation
@@ -22,6 +24,8 @@ Provides the two pure Hecke-orbit ingredients needed for Frobenius congruences i
    `4 (N ℓ)² < f² |discr K|`, every `T_ℓ`-neighbour `A • τ` of a Heegner point `τ` for
    `(f, c)` is a Heegner point of EITHER conductor `f` OR conductor `f * ℓ` (with `mapPic c' = c`).
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField
 open TauCeti TauCeti.ModularForm TauCeti.Multiquadratic FixedDetMatrices

@@ -1,6 +1,8 @@
-import TauTrack.BSDLadder.HondaParamGeneral
-import TauTrack.S56.EulerCoeffBad
-import TauTrack.S51.AnalyticHalf37
+module
+
+public import TauTrack.BSDLadder.HondaParamGeneral
+public import TauTrack.S56.EulerCoeffBad
+public import TauTrack.S51.AnalyticHalf37
 
 /-!
 # Modularity of a curve of prime conductor from a weight-20 identity
@@ -32,6 +34,8 @@ Classical sources: M. Eichler, Arch. Math. 5 (1954); G. Shimura, J. Math. Soc. J
 T. Honda, Osaka J. Math. 5 (1968) (`[memory]`). Templates: `Curve43a1.lean`,
 `Traces43Honda.lean`, `Analytic43.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open PowerSeries WeierstrassCurve TauCeti HeckeRing.GL2 ArithmeticFunction Filter

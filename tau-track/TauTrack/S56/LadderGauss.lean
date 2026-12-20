@@ -1,5 +1,7 @@
-import TauTrack.S56.RungEuler
-import TauTrack.S56.LadderMul
+module
+
+public import TauTrack.S56.RungEuler
+public import TauTrack.S56.LadderMul
 
 /-!
 # The rungs at `i` as an instance of `LadderMul`
@@ -17,6 +19,8 @@ are also instances of the uniform theorem that gives the rungs at `ρ`
 
 The two tori share one proof.
 -/
+
+@[expose] public section
 
 open Finset
 

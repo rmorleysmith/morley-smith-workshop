@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.Corner
+module
+
+public import TauTrack.Corners.ShaAmplitude.Corner
 
 /-!
 # The 2-adic factor `|u_D| = 2` at `11a1` when `8 ∣ D`
@@ -31,6 +33,8 @@ itself, are in `TwoAdicIff11` (through TauCeti's Step 11 of Tate's algorithm). F
 twist rule `LFunction_twist_odd` does not apply (the twist is additive at `2`), so the statements
 here are the value identity and the package, not the BSD equivalence of `EveryD11`.
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve TauCeti TauCeti.WorkedExamples TauCeti.Multiquadratic
 open TauTrack.S48

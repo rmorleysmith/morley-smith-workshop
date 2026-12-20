@@ -1,7 +1,9 @@
-import TauTrack.ShimuraKohnen.LiftDefsPosAllD
-import TauTrack.ShimuraKohnen.LiftZeroAllD
-import TauTrack.ShimuraKohnen.TwistPosAllD
-import TauTrack.ShimuraKohnen.HMuPosAllD
+module
+
+public import TauTrack.ShimuraKohnen.LiftDefsPosAllD
+public import TauTrack.ShimuraKohnen.LiftZeroAllD
+public import TauTrack.ShimuraKohnen.TwistPosAllD
+public import TauTrack.ShimuraKohnen.HMuPosAllD
 
 /-!
 # Positive-discriminant lift: the `(0, n)`-terms for every fundamental `D > 0`
@@ -17,6 +19,8 @@ Positive twin of `LiftZeroAllD.lean` for `kdDPos D hD hDpos` (including `D = 1`)
 
 No named inputs.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory TauCeti.Multiquadratic
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate

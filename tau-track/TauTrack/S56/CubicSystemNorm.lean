@@ -1,5 +1,7 @@
-import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
-import Mathlib.RingTheory.PowerSeries.Expand
+module
+
+public import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
+public import Mathlib.RingTheory.PowerSeries.Expand
 
 /-!
 # The norm of Euler's product over a cube root of unity
@@ -20,6 +22,8 @@ products over `n ≤ 3K`, and the passage to `P` is coefficient by coefficient
 
 Used for the cubic identity `a³ = b³ + c³` (`CubicSystem.lean`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

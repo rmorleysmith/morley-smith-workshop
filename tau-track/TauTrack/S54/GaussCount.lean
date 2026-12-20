@@ -1,5 +1,7 @@
-import TauTrack.S54.LambertGauss
-import Mathlib.NumberTheory.LegendreSymbol.ZModChar
+module
+
+public import TauTrack.S54.LambertGauss
+public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 
 /-!
 # Sums of two squares: `r₂(N) = 4·Σ_{d ∣ N} χ₋₄(d)`
@@ -22,6 +24,8 @@ here `T = Σ (−1)^k x^{k(2k−1)}` with its linear weight `D₄`:
 
 S56 direction 4 at `i` (`docs/S56-PLAN.md`); the author's request of 27 Nov 2026.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

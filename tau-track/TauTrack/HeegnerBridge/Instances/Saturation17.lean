@@ -2,14 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.BaseOne.QuadTwist
-import TauTrack.HeegnerBridge.Instances.HeegnerBase17
-import TauTrack.Index11.HeightBoundFields
-import TauTrack.Index11.IntegralDescent
-import TauTrack.Index11.IntegralPoints
-import TauTrack.Index11.MinusPartFields
-import TauTrack.Index11.Saturation
-import TauTrack.S48.Torsion11
+module
+
+public import TauTrack.HeegnerBridge.BaseOne.QuadTwist
+public import TauTrack.HeegnerBridge.Instances.HeegnerBase17
+public import TauTrack.Index11.HeightBoundFields
+public import TauTrack.Index11.IntegralDescent
+public import TauTrack.Index11.IntegralPoints
+public import TauTrack.Index11.MinusPartFields
+public import TauTrack.Index11.Saturation
+public import TauTrack.S48.Torsion11
 
 /-!
 # Kolyvagin non-divisibility (h5) for `17a1` over `Kneg2 = ℚ(√−2)` at every prime
@@ -40,6 +42,8 @@ odd prime `p ≥ 3`):
    by `Index11.nsmul_ne_some_of_card`.
 6. **Descent to `yK17`**: `ne_nsmul_of_twistEquiv_sub` transfers non-divisibility to `yK17`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine QuadraticAlgebra IsDedekindDomain
 open TauTrack.BSDLadder TauTrack.Kolyvagin TauTrack.Index11

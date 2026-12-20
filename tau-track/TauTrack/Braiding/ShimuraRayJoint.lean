@@ -1,5 +1,7 @@
-import TauTrack.S73.JointHecke
-import TauTrack.Braiding.ShimuraRay
+module
+
+public import TauTrack.S73.JointHecke
+public import TauTrack.Braiding.ShimuraRay
 
 /-!
 # Every square class of the cube's weight-`11/2` form, unconditionally
@@ -23,6 +25,8 @@ and `b(n) = ∑_{|y|² = n} P₄(y)`:
 Classical: Shimura (1973) for the correspondence and the ray identity; Pall (1940) and Venkov (1929)
 for the quaternion counts behind `λ_p`. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex Finset ArithmeticFunction
 open scoped Real UpperHalfPlane

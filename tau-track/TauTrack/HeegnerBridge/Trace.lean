@@ -1,7 +1,9 @@
-import TauTrack.Heegner.ModularPolynomialKronecker
-import TauTrack.Heegner.CMPoints
-import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
-import TauCeti.NumberTheory.ModularForms.QExpansion.Affine
+module
+
+public import TauTrack.Heegner.ModularPolynomialKronecker
+public import TauTrack.Heegner.CMPoints
+public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
+public import TauCeti.NumberTheory.ModularForms.QExpansion.Affine
 
 /-!
 # Modular functions on `Γ₀(N)` with coefficients in a ring, and their trace to level one
@@ -29,6 +31,8 @@ of `R`, the invariant `j` and `j(N·)`.
 Classical source: the trace from `Γ₀(N)` to `SL₂(ℤ)` and the level-one `q`-expansion principle
 (Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, §6.9; recalled).
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane Filter CongruenceSubgroup
 open TauCeti TauCeti.ModularForm FixedDetMatrices

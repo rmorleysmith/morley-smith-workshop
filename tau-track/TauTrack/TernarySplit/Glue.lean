@@ -1,4 +1,6 @@
-import TauTrack.TernarySplit.Count
+module
+
+public import TauTrack.TernarySplit.Count
 
 /-!
 # Building ternary gluings, their index, and the bilinear form of the count
@@ -20,6 +22,8 @@ consequences of `TernarySplit/Count.lean`.
   when one ternary combination vanishes. This is the shape of Böcherer–Schulze-Pillot's formula
   for the Fourier coefficients of Yoshida lifts; here it is an identity of lattice counts.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped BigOperators

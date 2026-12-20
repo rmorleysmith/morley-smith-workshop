@@ -1,4 +1,6 @@
-import TauTrack.ShimuraKohnen.ThetaKernel
+module
+
+public import TauTrack.ShimuraKohnen.ThetaKernel
 
 /-!
 # Absolute convergence of the theta kernel (stage 2, pointwise)
@@ -24,6 +26,8 @@ unfolding are the open steps (construction sheet in `ThetaKernel.lean`).
 
 Classical: Siegel's majorant (Siegel 1951); Niwa (1975), Kohnen (1980) `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex UpperHalfPlane TauCeti TauCeti.BinaryQuadraticForm
 open scoped MatrixGroups ComplexConjugate Nat

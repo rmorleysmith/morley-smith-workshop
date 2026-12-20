@@ -1,8 +1,10 @@
-import TauTrack.BSDLadder.Newform37Shells
-import TauTrack.BSDLadder.Newform11
-import TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
-import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Eigenvector
-import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.AtkinLehner
+module
+
+public import TauTrack.BSDLadder.Newform37Shells
+public import TauTrack.BSDLadder.Newform11
+public import TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
+public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Eigenvector
+public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.AtkinLehner
 
 /-!
 # `cusp37a = (θ_C − θ_D)/2` as a TauCeti `Newform 37 2`, with Fricke sign `+1`
@@ -40,6 +42,8 @@ Kongruenzzetafunktion* (1954) for the theta series of quaternion orders (`[memor
 
 Lane D of the 8 Dec 2026 push.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

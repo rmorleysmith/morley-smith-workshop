@@ -1,5 +1,7 @@
-import TauTrack.S73.RotationAverage
-import TauTrack.Braiding.HurwitzTheta
+module
+
+public import TauTrack.S73.RotationAverage
+public import TauTrack.Braiding.HurwitzTheta
 
 /-!
 # The joint statement: weight `11/2`, its Hecke relations, and the weight-`10` lift
@@ -30,6 +32,8 @@ and Shintani (1975) for theta lifts; Eichler (1955) and Ponomarev (1976) for the
 quaternion orders; Hurwitz (1919) for the order; Pall (1940) and Venkov (1929) for the
 neighbour counts. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex Finset
 open scoped Real UpperHalfPlane

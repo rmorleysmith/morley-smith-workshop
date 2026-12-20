@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.BSDLadder.Curve17a1
+module
+
+public import TauTrack.BSDLadder.Curve17a1
 
 /-!
 # Exact 2-part of the point count on 17a1
@@ -12,6 +14,8 @@ at every prime under consideration. The tangent duplication formula
 shows that dividing it again would make 17 a square. The only nonzero
 rational point killed by two is its double because −1 is nonsquare.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauTrack.BSDLadder.Level17
 

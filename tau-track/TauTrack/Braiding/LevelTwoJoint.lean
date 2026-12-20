@@ -1,5 +1,7 @@
-import TauTrack.Braiding.HurwitzGammaZero
-import TauTrack.S73.LevelTwoNewform
+module
+
+public import TauTrack.Braiding.HurwitzGammaZero
+public import TauTrack.S73.LevelTwoNewform
 
 /-!
 # The level-`2` weight-`10` newform, unconditionally (S76 with S73)
@@ -19,6 +21,8 @@ Shimura's map to the newform `2.10.a.a`, with every square class `t·□` giving
 (`ShimuraRayJoint.hasSum_twLift_P4Z`). Classical: Shimura (1973), Sturm (1987), Atkin–Lehner
 (1970). No novelty is claimed.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding.LevelTwoJoint
 

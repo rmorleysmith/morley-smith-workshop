@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.BSDBridge.InvariantsBridge
-import TauTrack.BSDBridge.LSeriesBridge
-import TauTrack.BSDBridge.ShaBridge
-import TauTrack.Index11.ShaTrivial
+module
+
+public import TauTrack.BSDBridge.InvariantsBridge
+public import TauTrack.BSDBridge.LSeriesBridge
+public import TauTrack.BSDBridge.ShaBridge
+public import TauTrack.Index11.ShaTrivial
 
 /-!
 # General BSD bridge and unconditional weak & strong BSD for `11a1`
@@ -32,6 +34,8 @@ unconditionally for `11a1` (`curve11a2.baseChange ℚ`).
 * `TauTrack.BSDBridge.strongBSD_curve11a1`: **unconditional `StrongBSD` for `11a1`** in the
   vocabulary of `google-deepmind/formal-conjectures`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

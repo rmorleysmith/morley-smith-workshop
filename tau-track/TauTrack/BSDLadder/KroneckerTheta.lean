@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.KroneckerCert
+module
+
+public import TauTrack.BSDLadder.KroneckerCert
 
 /-!
 # The integral theta series of a quaternary lattice of level `N`, from one packed histogram
@@ -12,6 +14,8 @@ histogram. This file states the same for every `c : EvenQuatGram N`.
   (`2M·Aᵢᵢ < N(bᵢ + 1)²`) and `B` exceeds the number of points of the box, then from
   `boxPow B M f … = pack B sh` (one kernel computation) follows `r_c(2m) = sh[m]` for all `m ≤ M`.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

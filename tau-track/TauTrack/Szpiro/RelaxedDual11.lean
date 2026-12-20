@@ -1,6 +1,8 @@
-import TauTrack.Szpiro.SelmerDual11
-import TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Comparison
-import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+module
+
+public import TauTrack.Szpiro.SelmerDual11
+public import TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Comparison
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 
 /-!
 # The `φ̂`-Selmer group of 11a1 relaxed at `{5, 11}` has 25 classes
@@ -28,6 +30,8 @@ import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 * `ℚ(S, 5)` is the `5`-Selmer group of the field `ℚ` with respect to `S` in the sense of
   Schaefer–Stoll; its order `5^{#S}` comes from `𝓞_{ℚ,S}ˣ ≅ ±1 × ℤ^{#S}` and `h(ℚ) = 1`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.ContCohomology
 open scoped NumberField

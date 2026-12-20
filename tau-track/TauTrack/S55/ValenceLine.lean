@@ -1,5 +1,7 @@
-import TauTrack.S55.LambdaLine
-import TauCeti.NumberTheory.ModularForms.LevelOne.ValenceFormula
+module
+
+public import TauTrack.S55.LambdaLine
+public import TauCeti.NumberTheory.ModularForms.LevelOne.ValenceFormula
 
 /-!
 # Bulk and boundary on the line `E₄³ − λE₆²`
@@ -21,6 +23,8 @@ formula on the line. `E₁₂` is the point `λ = −250/441` (`smul_lineForm_E_
 
 S55 step 8(ii) (`docs/S55-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane ModularForm ModularFormClass EisensteinSeries
 open scoped MatrixGroups

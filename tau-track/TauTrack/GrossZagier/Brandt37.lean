@@ -1,7 +1,9 @@
-import TauTrack.S52.ThetaRelation37
-import TauTrack.CauchyDirichlet.Brandt
-import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Basic
-import TauCeti.NumberTheory.ModularForms.SturmBound
+module
+
+public import TauTrack.S52.ThetaRelation37
+public import TauTrack.CauchyDirichlet.Brandt
+public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Basic
+public import TauCeti.NumberTheory.ModularForms.SturmBound
 
 /-!
 # The supersingular module at 37: Brandt matrices from four theta series
@@ -43,6 +45,8 @@ L-series*, 1987, §§ 2–4, `[memory]`). No novelty is claimed.
 
 S79 stage G0 (`docs/S79-HEEGNER-PLAN.md`, `GrossZagier/Sheet`).
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti
 open scoped MatrixGroups ArithmeticFunction.sigma Matrix

@@ -1,7 +1,9 @@
-import TauTrack.Braiding.HarmonicTheta
-import TauTrack.Braiding.MetaplecticExamples
-import TauTrack.Braiding.ShimuraLift
-import TauTrack.Siegel.HalfIntegralLaw
+module
+
+public import TauTrack.Braiding.HarmonicTheta
+public import TauTrack.Braiding.MetaplecticExamples
+public import TauTrack.Braiding.ShimuraLift
+public import TauTrack.Siegel.HalfIntegralLaw
 
 /-!
 # The odd-weight bridge: metaplectic forms as forms on `Γ₀(4)` (S76)
@@ -33,6 +35,8 @@ weight `3/2 + 4` on `Γ₀(4)` with Shimura's multiplier. Classical: Shimura (19
 half-integral weight; Hecke and Schoeneberg for harmonic theta series; the generators of `Γ₀(4)`
 are standard (Koblitz's text, Ch. IV). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex Module
 open scoped MatrixGroups Real UpperHalfPlane

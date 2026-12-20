@@ -3,15 +3,17 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level89.BasePoint89
-import TauTrack.HeegnerBridge.BaseOne.QuadTwist
-import TauTrack.Index11.HeightBoundFields
-import TauTrack.Index11.IntegralDescent
-import TauTrack.Index11.IntegralPoints
-import TauTrack.Index11.MinusPartFields
-import TauTrack.Index11.Saturation
-import TauTrack.HeegnerDenom.ScaledIntegralDescent
-import TauTrack.GenusOneBSD.PrimeLevelInvariants
+module
+
+public import TauTrack.Level89.BasePoint89
+public import TauTrack.HeegnerBridge.BaseOne.QuadTwist
+public import TauTrack.Index11.HeightBoundFields
+public import TauTrack.Index11.IntegralDescent
+public import TauTrack.Index11.IntegralPoints
+public import TauTrack.Index11.MinusPartFields
+public import TauTrack.Index11.Saturation
+public import TauTrack.HeegnerDenom.ScaledIntegralDescent
+public import TauTrack.GenusOneBSD.PrimeLevelInvariants
 
 /-!
 # Kolyvagin non-divisibility `(h5)` for `89b1` over `Kneg2` at every odd prime
@@ -19,6 +21,8 @@ import TauTrack.GenusOneBSD.PrimeLevelInvariants
 Establishes `yK89_not_mem_nsmul : ∀ {p : ℕ}, p.Prime → p ≠ 2 → ∀ Q, p • Q ≠ yK89`
 using minimal quadratic twist `Emin89 = [0, -1, 0, 223, -1855]` (`Δ = -2076442624`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine QuadraticAlgebra
 open TauTrack.Kolyvagin TauTrack.Index11 TauTrack.HeegnerBridge.BaseOne

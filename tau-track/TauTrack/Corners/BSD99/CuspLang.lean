@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Unramified.Node
-import TauCeti.FieldTheory.Finite.FrobeniusFixed
+module
+
+public import TauTrack.Unramified.Node
+public import TauCeti.FieldTheory.Finite.FrobeniusFixed
 
 /-!
 # Norm-zero points of a cuspidal cubic over a finite field
@@ -26,6 +28,8 @@ the norm of `a` being zero, `c` is fixed by `π^n`, and its coordinates lie in `
 
 * `TauTrack.Corners.BSD99.exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_isCusp`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Corners.BSD99
 

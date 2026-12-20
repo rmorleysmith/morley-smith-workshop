@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.Topology.Algebra.Valued.ValuativeRel
-import TauTrack.HeegnerBridge.Rationality
+module
+
+public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.Topology.Algebra.Valued.ValuativeRel
+public import TauTrack.HeegnerBridge.Rationality
 
 /-!
 # The localized integer ring `AwayInt M = ℤ[1/M]` for level-free congruence proofs
@@ -23,6 +25,8 @@ This module defines `AwayInt (M : ℤ)` as a dedicated wrapper around the subrin
   is a unit is a unit in `LaurentSeries R`;
 * `IsGamma0Fn` closure lemmas for `0`, `-`, `-`, and scalar multiplication.
 -/
+
+@[expose] public section
 
 open Polynomial UpperHalfPlane CongruenceSubgroup ValuativeRel IsLocalRing
 open TauCeti TauCeti.ModularForm

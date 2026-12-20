@@ -1,6 +1,8 @@
-import TauTrack.Braiding.RankOneCondense
-import TauTrack.Braiding.SemionMonodromy
-import TauTrack.ShimuraKohnen.PeterssonNorms
+module
+
+public import TauTrack.Braiding.RankOneCondense
+public import TauTrack.Braiding.SemionMonodromy
+public import TauTrack.ShimuraKohnen.PeterssonNorms
 
 /-!
 # Even-`λ` Kohnen plus spaces `S⁺_{λ + 1/2}` (`posRep 1`) and the 1D spaces `λ = 6, 8, 10`
@@ -37,6 +39,8 @@ that each of those three spaces is one-dimensional via pairing with `φ_{10,1}` 
   `h¹⁰₁ h¹²₀ − h¹⁰₀ h¹²₁ = 12 η⁴²` (`SemionMonodromy.nW_eq`) is nonvanishing on `ℍ`, forcing
   `F = F.coeff 1 • h_lam`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory ModularForm EisensteinSeries ArithmeticFunction
 open UpperHalfPlane hiding I σ

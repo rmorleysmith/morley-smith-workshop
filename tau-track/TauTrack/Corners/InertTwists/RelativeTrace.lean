@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.System
-import TauTrack.Corners.InertTwists.OddImage
+module
+
+public import TauTrack.HeegnerBridge.System
+public import TauTrack.Corners.InertTwists.OddImage
 
 /-!
 # Relative traces of points in an abelian tower
@@ -11,6 +13,8 @@ import TauTrack.Corners.InertTwists.OddImage
 Use the actual restriction kernels, including at split conductor primes.
 The section in the tower calculation is only a choice of coset representatives.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

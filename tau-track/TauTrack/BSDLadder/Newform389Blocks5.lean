@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.Newform389Brandt
+module
+
+public import TauTrack.BSDLadder.Newform389Brandt
 
 /-!
 # Brandt certificates of level 389 at p = 61
@@ -11,6 +13,8 @@ plane certificates (packed as in `Newform389Check.lean`), checked by the kernel
 
 Lane D of the 8 Dec 2026 push (round 3).
 -/
+
+@[expose] public section
 
 namespace TauTrack.BSDLadder.Newform389
 

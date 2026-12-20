@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level73.X0SeventyThree
-import TauTrack.BSDLadder.PrimeLevelCurve
+module
+
+public import TauTrack.Level73.X0SeventyThree
+public import TauTrack.BSDLadder.PrimeLevelCurve
 
 /-!
 # Eichler–Shimura and modularity for `73a1 = [1, −1, 0, 4, −3]`
@@ -20,6 +22,8 @@ attached newform `cusp73` / `newform73`:
 
 Classical sources: M. Eichler (1954), G. Shimura (1958), T. Honda (1968, 1970) (recalled).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open PowerSeries WeierstrassCurve TauCeti HeckeRing.GL2

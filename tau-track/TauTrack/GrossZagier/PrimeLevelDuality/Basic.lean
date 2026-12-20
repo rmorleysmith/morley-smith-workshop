@@ -1,4 +1,6 @@
-import TauTrack.GrossZagier.KleinDuality
+module
+
+public import TauTrack.GrossZagier.KleinDuality
 
 /-!
 # Duality of orbital sums along a family of quaternary lattices
@@ -28,6 +30,8 @@ sign of the functional equation of the newform of weight 2. The vanishing of
 `OrbitalBocherer37.orbitalRepSum_gramC_eq_gramD` at level 37 is the case `e = (0, 1, −1)`.
 The families at levels 37, 43, 53 and 61 are in `PrimeLevelDuality/Level*.lean`.
 -/
+
+@[expose] public section
 
 open Matrix
 

@@ -1,4 +1,6 @@
-import TauTrack.FontaineLaffaille.RankTwoInertia
+module
+
+public import TauTrack.FontaineLaffaille.RankTwoInertia
 
 /-!
 # The supersingular rank-two object: Serre's fundamental character of level two
@@ -36,6 +38,8 @@ it is the module of `E[p]` for an elliptic curve over `ℤ_p` with supersingular
 Classical: Serre (1972), §1 (fundamental characters of level `n`; the supersingular case of
 `E[p]`); Fontaine–Laffaille (1982).
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing Polynomial
 open scoped Valued

@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.GenusOneHonda
-import TauTrack.BSDLadder.GenusOnePositive
+module
+
+public import TauTrack.BSDLadder.GenusOneHonda
+public import TauTrack.BSDLadder.GenusOnePositive
 
 /-!
 # Analytic rank 0 for a curve `X₀(N)` of genus one parametrized by two theta series
@@ -17,6 +19,8 @@ Let `N` be a prime, `D : HalfDiffData N` with newform `f = (θ_a − θ_b)/2`, `
 
 No named inputs.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti HeckeRing.GL2 WeierstrassCurve

@@ -1,8 +1,10 @@
-import TauTrack.HodgeRho.LocalFrobenius
-import TauCeti.NumberTheory.ClassFieldTheory.Local.Cyclotomic
-import TauCeti.NumberTheory.ClassFieldTheory.Local.Unramified
-import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Inertia
-import TauCeti.NumberTheory.Cyclotomic.CyclotomicCharacter
+module
+
+public import TauTrack.HodgeRho.LocalFrobenius
+public import TauCeti.NumberTheory.ClassFieldTheory.Local.Cyclotomic
+public import TauCeti.NumberTheory.ClassFieldTheory.Local.Unramified
+public import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Inertia
+public import TauCeti.NumberTheory.Cyclotomic.CyclotomicCharacter
 
 /-!
 # The actual inertia groups at `2` and `3`
@@ -40,6 +42,8 @@ Classical sources: Serre–Tate, *Good reduction of abelian varieties* (1968); S
 Fields*, IV §4 (cyclotomic character and inertia); Lubin–Tate (1965) for `χ_p` of the Artin
 symbol of `p`.
 -/
+
+@[expose] public section
 
 open Module TauCeti WeierstrassCurve ValuativeRel IsLocalRing
 open scoped Classical TensorProduct

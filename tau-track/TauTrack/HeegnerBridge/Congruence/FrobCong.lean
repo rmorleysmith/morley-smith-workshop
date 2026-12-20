@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.SystemConj
-import TauTrack.HeegnerBridge.Congruence.HeckeKronecker
-import TauTrack.HeegnerBridge.Congruence.LocalReduction
+module
+
+public import TauTrack.HeegnerBridge.SystemConj
+public import TauTrack.HeegnerBridge.Congruence.HeckeKronecker
+public import TauTrack.HeegnerBridge.Congruence.LocalReduction
 
 /-!
 # Level-free Frobenius congruence (S3) for `ModularBridge`
@@ -50,6 +52,8 @@ This module proves the Eichler–Shimura Frobenius congruence `(S3)` — the `hf
   `RingClassHeegnerPoints` constructor from ANY `B : ModularBridge N W`, its `FrickeRelation`,
   and its Eichler–Shimura Hecke relation `hHecke`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField IsDedekindDomain
 open IsLocalRing ValuativeRel WeierstrassCurve

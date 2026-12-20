@@ -1,7 +1,9 @@
-import TauTrack.Siegel.SiegelPhiTower
-import TauTrack.Siegel.ThetaInversionLattice
-import TauTrack.Siegel.ThetaOrthogonal
-import TauTrack.Braiding.MetaplecticHoweBridge
+module
+
+public import TauTrack.Siegel.SiegelPhiTower
+public import TauTrack.Siegel.ThetaInversionLattice
+public import TauTrack.Siegel.ThetaOrthogonal
+public import TauTrack.Braiding.MetaplecticHoweBridge
 
 /-!
 # S87 Bridge 3a: All-Genera Vector-Valued Siegel–Metaplectic Tower & Howe Dual Pairs
@@ -54,6 +56,8 @@ modules and `(O(V), Mp₂(ℤ))` Howe dual pair (`TauTrack.Braiding.*`).
    * `howePiEquivN`, `howePiEquivN_siegelThetaVec`, and intertwining of `weilTSiegel`,
      `weilUSiegel`, `weilFSiegel`, and Siegel pinching across all genera `n`.
 -/
+
+@[expose] public section
 
 open Matrix Complex Module Filter Topology Function
 open UpperHalfPlane hiding I

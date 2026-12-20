@@ -1,7 +1,9 @@
-import TauTrack.SiegelNoether.NoetherAllGenera
-import TauTrack.SiegelNoether.NoetherSiegelCalculus
-import TauTrack.SiegelNoether.NoetherBlockSplitting
-import TauTrack.GrossZagier.YoshidaGenusTwo
+module
+
+public import TauTrack.SiegelNoether.NoetherAllGenera
+public import TauTrack.SiegelNoether.NoetherSiegelCalculus
+public import TauTrack.SiegelNoether.NoetherBlockSplitting
+public import TauTrack.GrossZagier.YoshidaGenusTwo
 
 /-!
 # S88 Capstone: All-Genera Symplectic Noether Moment Map, Kähler Geodesics, & Humbert Walls
@@ -43,6 +45,8 @@ and `NoetherOrbifold.lean` to all genera `n` and bridging them to the Siegel–M
      exact outer-product factorization of `yoshidaCusp11`, `yoshidaCusp32`, and `yoshidaDiag37a`
      along decoupled Humbert trajectories.
 -/
+
+@[expose] public section
 
 open Matrix Complex Polynomial
 open UpperHalfPlane hiding I

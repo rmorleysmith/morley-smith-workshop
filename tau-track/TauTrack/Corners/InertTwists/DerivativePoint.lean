@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.FixedSelmer
+module
+
+public import TauTrack.Corners.InertTwists.FixedSelmer
 
 /-!
 # Primitivity on the derivative point
@@ -11,6 +13,8 @@ Extend the empty-level test in Kolyvagin/HeegnerSystem to every index.
 Over the ring class field the descent cocycle is the Kummer cocycle.
 Lowering the modulus keeps the same derivative point.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.CentralNonvanishing
-import TauTrack.ShimuraKohnen.LiftWitnessTwelve
+module
+
+public import TauTrack.ShimuraKohnen.CentralNonvanishing
+public import TauTrack.ShimuraKohnen.LiftWitnessTwelve
 
 /-!
 # Stage (c) of Kohnen–Zagier at `D = −4`: the adjoint of the lift, and item 4 reduced to (d)
@@ -75,6 +77,8 @@ Niwa, *Nagoya Math. J.* 56 (1975); Kohnen, *Math. Ann.* 271 (1985); Zagier, *Mod
 associated to real quadratic fields*, *Invent. Math.* 30 (1975) (unfolding over forms of
 square discriminant) `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

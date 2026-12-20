@@ -1,10 +1,12 @@
-import TauTrack.BSDLadder.EichlerShimura37
-import TauTrack.S48.Tamagawa11
-import TauTrack.S51.Rank37
-import TauTrack.Szpiro.RealPeriodPositive
-import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.LocalIndex
+module
+
+public import TauTrack.BSDLadder.EichlerShimura37
+public import TauTrack.S48.Tamagawa11
+public import TauTrack.S51.Rank37
+public import TauTrack.Szpiro.RealPeriodPositive
+public import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.LocalIndex
 
 /-!
 # The leading coefficient of BSD for 37a1
@@ -95,6 +97,8 @@ with Kolyvagin. The question of a wall at piece 3 is the owner's.
 
 Lane D of the 8 Dec 2026 push, round 5.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.WorkedExamples
 open scoped WithZero

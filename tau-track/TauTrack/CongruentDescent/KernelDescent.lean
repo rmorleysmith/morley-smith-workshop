@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.IsogenyBSD.TwoIsogenyDescent
+module
+
+public import TauTrack.IsogenyBSD.TwoIsogenyDescent
 
 /-!
 # Descent along any 2-isogeny out of `y² = x(x² + ax + b)` that kills `(0, 0)`
@@ -32,6 +34,8 @@ generality is what the other half of a 2-isogeny descent needs: for `φ = twoIso
 This is the classical descent via 2-isogeny (Silverman, *The Arithmetic of Elliptic Curves*,
 X.4, Proposition 4.9, recalled).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine IsDedekindDomain
 open TauCeti TauCeti.Isogeny TauCeti.ContCohomology TauCeti.GlobalNumberFields

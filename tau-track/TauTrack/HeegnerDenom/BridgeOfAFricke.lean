@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.BridgeOfA
+module
+
+public import TauTrack.HeegnerDenom.BridgeOfA
 
 /-!
 # Constructing `DenomBridge` from `A = x · d²` alone for ANY rational `fr.T₀`
@@ -27,6 +29,8 @@ arbitrary rational point `fr.T₀ : W.toAffine.Point` (covering in particular th
 * `DenomBridge.ofA_of_rat_T0`: builds `DenomBridge N W` from `(d, A)` and a `q`-expansion model
   `C₀` of `C` at `i∞`, for any `fr : base.FrickeRelation (-1)` with arbitrary rational `fr.T₀`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Real Set Filter Topology CongruenceSubgroup Matrix.SpecialLinearGroup WeierstrassCurve

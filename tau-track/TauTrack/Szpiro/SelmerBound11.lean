@@ -1,7 +1,9 @@
-import TauTrack.Szpiro.RelaxedDual11
-import TauTrack.Szpiro.StrictSelmer11
-import TauTrack.Szpiro.ShaFive11
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Comparison
+module
+
+public import TauTrack.Szpiro.RelaxedDual11
+public import TauTrack.Szpiro.StrictSelmer11
+public import TauTrack.Szpiro.ShaFive11
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Comparison
 
 /-!
 # `Ш(11a1)[5] = 0` and BSD for 11a1 from `Ш[3] = 0` and `Ш[p] = 0` (`p ≥ 7`)
@@ -41,6 +43,8 @@ Hence `25 · #Sel_φ ≤ 125`. The descent sequences of `ShaFive11`
 * `Ш(11a1)[5] = 0` is the `5`-part of the BSD formula
   `L(E₁, 1)/Ω = 1/5 = #Ш · c₁₁ / #E₁(ℚ)² = #Ш · 5/25`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain TauCeti TauCeti.ContCohomology TauCeti.Isogeny
 open TauCeti.WorkedExamples (curve11a2 curve11a3)

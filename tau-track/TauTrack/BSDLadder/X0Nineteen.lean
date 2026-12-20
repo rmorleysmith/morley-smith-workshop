@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.GenusOneTheta
-import TauTrack.BSDLadder.Theta19
+module
+
+public import TauTrack.BSDLadder.GenusOneTheta
+public import TauTrack.BSDLadder.Theta19
 
 /-!
 # `X₀(19)` is the curve 19a1: the weight-28 identity among theta series
@@ -28,6 +30,8 @@ not formalised here: the identity alone is what the later files use).
 Classical sources: J. Sturm (1987); G. Ligozat, *Courbes modulaires de genre 1*, Bull. Soc.
 Math. France Mém. 43 (1975), for `X₀(19)` (`[memory]`).
 -/
+
+@[expose] public section
 
 open PowerSeries
 

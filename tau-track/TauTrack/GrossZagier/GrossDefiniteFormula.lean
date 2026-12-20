@@ -1,13 +1,15 @@
-import TauTrack.GrossZagier.GrossTraceAllD
-import TauTrack.GrossZagier.GrossHeightPrime
-import TauTrack.GrossZagier.GrossHeight37
-import TauTrack.GrossZagier.GrossProjections
-import TauTrack.GrossZagier.RankinSelbergOne
-import TauTrack.GrossZagier.GrossPoints11
-import TauTrack.GrossZagier.GrossPoints37
-import TauTrack.GrossZagier.Brandt11
-import TauTrack.GrossZagier.Brandt37
-import TauTrack.GrossZagier.TunnellWaldspurger
+module
+
+public import TauTrack.GrossZagier.GrossTraceAllD
+public import TauTrack.GrossZagier.GrossHeightPrime
+public import TauTrack.GrossZagier.GrossHeight37
+public import TauTrack.GrossZagier.GrossProjections
+public import TauTrack.GrossZagier.RankinSelbergOne
+public import TauTrack.GrossZagier.GrossPoints11
+public import TauTrack.GrossZagier.GrossPoints37
+public import TauTrack.GrossZagier.Brandt11
+public import TauTrack.GrossZagier.Brandt37
+public import TauTrack.GrossZagier.TunnellWaldspurger
 
 /-!
 # Gross's Definite Central L-Value Formulas at Levels 11 (`11a1`) and 37 (`37b1`)
@@ -35,6 +37,8 @@ For every negative fundamental discriminant `D < 0` with `χ_D(37) = -1`:
 * **`L_twist_cusp37b_one_eq_zero_iff`**: `L(f₃₇b ⊗ χ_D, 1) = 0 ↔ grossM D = 0`.
 * **`L_twist_cusp37b_ratio_eq`**: normalized rational ratio at basepoint `D = -8`.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   TauCeti PowerSeries

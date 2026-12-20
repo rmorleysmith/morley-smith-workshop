@@ -1,4 +1,6 @@
-import TauTrack.HeegnerBridge.Bridge
+module
+
+public import TauTrack.HeegnerBridge.Bridge
 
 /-!
 # Heegner points on the curve and the norm relation
@@ -19,6 +21,8 @@ For a modular bridge `B : ModularBridge N W` to an elliptic curve `W/ℚ`:
   the sum over the classes of `Pic(O_{fq})` above `c ∈ Pic(O_f)`, that is over a Galois orbit
   under `Gal(K[fq]/K[f])`. This is condition (S2) read in `W(ℂ)`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField WeierstrassCurve
 open TauCeti TauCeti.ModularForm FixedDetMatrices

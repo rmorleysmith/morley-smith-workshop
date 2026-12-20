@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauCeti.Analysis.Complex.Fuchsian.LevelOne.Sphere
-import TauTrack.HeegnerBridge.Bridge
-import TauTrack.HeegnerBridge.Congruence.AwayInt
+module
+
+public import TauCeti.Analysis.Complex.Fuchsian.LevelOne.Sphere
+public import TauTrack.HeegnerBridge.Bridge
+public import TauTrack.HeegnerBridge.Congruence.AwayInt
 
 /-!
 # Bounded denominators for rational functions on `X₀(N)`
@@ -30,6 +32,8 @@ separates the fibre above `2Ni`). Because `j` has `q`-expansion `q⁻¹ + ⋯` a
   `ModularBridge.isGamma0Fn_away_y`: a single nonzero integer denominator bound for both
   coordinates of any `ModularBridge N W`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup
 open TauCeti TauCeti.ModularForm FixedDetMatrices

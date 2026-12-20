@@ -1,9 +1,11 @@
-import TauTrack.Kolyvagin.HeegnerSystem
-import TauTrack.Kolyvagin.SelmerSystem
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Unramified
-import TauCeti.NumberTheory.ClassFieldTheory.Local.EulerCharacteristic.Theorem
-import TauCeti.NumberTheory.ClassFieldTheory.Local.Duality.Cardinality
-import TauCeti.NumberTheory.NumberField.LocalGlobal.FinitePadicExtension
+module
+
+public import TauTrack.Kolyvagin.HeegnerSystem
+public import TauTrack.Kolyvagin.SelmerSystem
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Unramified
+public import TauCeti.NumberTheory.ClassFieldTheory.Local.EulerCharacteristic.Theorem
+public import TauCeti.NumberTheory.ClassFieldTheory.Local.Duality.Cardinality
+public import TauCeti.NumberTheory.NumberField.LocalGlobal.FinitePadicExtension
 
 /-!
 # Local Selmer conditions for Kolyvagin descent classes (B6)
@@ -36,6 +38,8 @@ in each of the four regimes needed for step B6 of `docs/CS-KOLYVAGIN-K1.md`:
 Classical: Gross, *Kolyvagin's work on modular elliptic curves* (1991), Proposition 6.2;
 Kolyvagin, *Euler systems* (1990).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

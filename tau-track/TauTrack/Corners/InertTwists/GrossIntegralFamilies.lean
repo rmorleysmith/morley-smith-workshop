@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.GrossIntegral
+module
+
+public import TauTrack.Corners.InertTwists.GrossIntegral
 
 /-!
 # Four primitive Brandt eigenlines at the root
@@ -13,6 +15,8 @@ one coordinate nonzero mod p then gives the same normalized Gross period
 up to a unit. This argument uses no condition on p relative to the
 quaternion stabilizers.
 -/
+
+@[expose] public section
 
 open NumberField TauCeti TauCeti.Multiquadratic
 open scoped NumberField Classical

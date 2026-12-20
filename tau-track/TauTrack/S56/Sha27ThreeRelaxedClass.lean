@@ -1,4 +1,6 @@
-import TauTrack.S56.Sha27ThreeRelaxed
+module
+
+public import TauTrack.S56.Sha27ThreeRelaxed
 
 /-!
 # The class `ε_*⁻¹ κ(3)` at the primes `v ≠ 3`
@@ -22,6 +24,8 @@ S56, Ш[3] batch (`docs/RALPH-SHA3.md`, stage B2b). Let `κ(3) ∈ H¹(ℚ, μ�
 * `isElliptic_integralModel_E27Q_of_notMem`: good reduction of 27a3 at `v ∤ 3`.
 * `classThree`, `kerRes_classThree_mem_localKummerCondition`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.ContCohomology
 open scoped NumberField

@@ -1,5 +1,7 @@
-import TauTrack.Kolyvagin.Main
-import TauTrack.Kolyvagin.UnramifiedGood
+module
+
+public import TauTrack.Kolyvagin.Main
+public import TauTrack.Kolyvagin.UnramifiedGood
 
 /-!
 # Kolyvagin's theorem without the hypothesis that `p` is inert
@@ -19,6 +21,8 @@ coboundaries. So "`p` inert in `K`" can be replaced by "good reduction at the pl
 * `kolyvagin_rank_and_sha_over_K_of_good`, `kolyvagin_over_rat_of_sign_neg_one_of_good`,
   `kolyvagin_over_rat_of_sign_one_of_good`: the consequences over `K` and over `ℚ`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

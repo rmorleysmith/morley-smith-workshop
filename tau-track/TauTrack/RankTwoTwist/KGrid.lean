@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankTwoTwist.KCert
+module
+
+public import TauTrack.RankTwoTwist.KCert
 
 /-!
 # Two-sided bounds for `Σ aₘ K(m x)` from lines on a grid
@@ -29,6 +31,8 @@ for `cₘ < 0`, in terms of `H_s` at the grid points. The comparison of `log` wi
 tangents is concavity; the series is that of J. Buhler, B. Gross, D. Zagier (Math. Comp. 44
 (1985)) and J. Cremona (*Algorithms for modular elliptic curves*, §2.13).
 -/
+
+@[expose] public section
 
 open Real MeasureTheory Set Filter Topology
 open TauTrack.BSDLadder.Rank389 (K sqQ integrableOn_K K_nonneg log_sq_mul_exp_nonneg

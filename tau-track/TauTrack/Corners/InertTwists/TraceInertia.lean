@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TracePrimes
+module
+
+public import TauTrack.Corners.InertTwists.TracePrimes
 
 /-!
 # A uniform torsion test over auxiliary fields
@@ -12,6 +14,8 @@ The root of −q is ramified and the prime-to-q torsion of the original
 curve is unramified by good reduction. Residual surjectivity at q
 excludes q-torsion over every quadratic extension.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti IsDedekindDomain NumberField ValuativeRel IsLocalRing
 open TauTrack.Corners.BSD99 TauTrack.Kolyvagin TauTrack.KolyvaginDeep

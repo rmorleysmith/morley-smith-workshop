@@ -1,8 +1,10 @@
-import TauCeti.Analysis.Normed.Ring.InfiniteSum
-import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Even
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.Eisenstein
-import TauCeti.Algebra.Module.ZLattice.RealModel
-import TauCeti.InformationTheory.Coding.Binary.TypeII
+module
+
+public import TauCeti.Analysis.Normed.Ring.InfiniteSum
+public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Even
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Eisenstein
+public import TauCeti.Algebra.Module.ZLattice.RealModel
+public import TauCeti.InformationTheory.Coding.Binary.TypeII
 
 /-!
 # Theta series of Construction A lattices as weight enumerators
@@ -35,6 +37,8 @@ Ch. 7, Thm 3), and `E₈` is Construction A of the extended Hamming code (Conway
 link reaching a classical result: `E₄` as the Hamming weight enumerator in Jacobi theta functions,
 here a corollary of the general factorisation used for the Coxeter–Todd frame.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

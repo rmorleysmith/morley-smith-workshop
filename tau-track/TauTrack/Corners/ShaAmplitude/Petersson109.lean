@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.Certify
-import TauTrack.GrossPrime.Q109GrossPrimeD
-import TauTrack.Level109.Bridge109
+module
+
+public import TauTrack.Corners.ShaAmplitude.Certify
+public import TauTrack.GrossPrime.Q109GrossPrimeD
+public import TauTrack.Level109.Bridge109
 
 /-!
 # The Petersson identity at `109a1`, unconditionally
@@ -29,6 +31,8 @@ on rational numbers. The series is that of J. Cremona, *Algorithms for modular e
 §2.13; the formula is B. Gross, *Heights and the special values of L-series* (1987). No novelty is
 claimed.
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve TauCeti TauCeti.Multiquadratic
 open TauTrack.S75.TwistFricke (chiD)

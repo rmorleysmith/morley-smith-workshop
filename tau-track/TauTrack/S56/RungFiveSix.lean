@@ -1,4 +1,6 @@
-import TauTrack.S56.RungFour
+module
+
+public import TauTrack.S56.RungFour
 
 /-!
 # The fifth rung at `ρ` on the two planes of the curve, and `b = a(x³) − c(x³)`
@@ -19,6 +21,8 @@ Towards `Σ_{α ∈ 1 + 3ℤ[ω]} α⁵·q^{N(α)} = η(3z)²η(9z)²·(9E₄(9z
 
 S56 stage 1(c), `k = 5` (`docs/S56-PLAN.md`); the author's request of 28 Nov 2026.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

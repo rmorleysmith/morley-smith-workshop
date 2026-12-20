@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TraceIndex
+module
+
+public import TauTrack.Corners.InertTwists.TraceIndex
 
 /-!
 # Odd division on the actual point
@@ -11,6 +13,8 @@ The free coordinates detect odd divisibility over K because the residual
 image rules out odd torsion there. This step does not divide the points
 of a Heegner system compatibly, only the individual bottom sums.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

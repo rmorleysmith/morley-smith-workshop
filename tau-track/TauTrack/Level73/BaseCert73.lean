@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level73.Cert73
+module
+
+public import TauTrack.Level73.Cert73
 
 /-!
 # Certified level-73 CM evaluation identities (`E₄` relation and `2y + x` relation)
@@ -19,6 +21,8 @@ certificates (reusing the `q^222` theta and pentagonal tables from `Theta73` and
   cleared by `F₇₃⁴ · η_{6, 18}`. Combined with `Cert73.apply_PXt73`, algebraically determines
   `x(τ₁)` at `τ₁ = (−12 + √−2) / 73` via Bézout elimination.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

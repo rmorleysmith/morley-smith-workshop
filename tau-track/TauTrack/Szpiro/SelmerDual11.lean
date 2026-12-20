@@ -1,6 +1,8 @@
-import TauTrack.Szpiro.Reduction11
-import TauTrack.Szpiro.KummerDual11
-import TauCeti.NumberTheory.NumberField.SUnits.Rat.Structure
+module
+
+public import TauTrack.Szpiro.Reduction11
+public import TauTrack.Szpiro.KummerDual11
+public import TauCeti.NumberTheory.NumberField.SUnits.Rat.Structure
 
 /-!
 # `Sel_φ̂(11a1) = 0`
@@ -39,6 +41,8 @@ Hence `a = d⁵`, the Kummer class of `a` is trivial, and `c = 0`.
 * The arithmetic input "`5` is not a fifth power modulo `11`" is the statement that `11` does not
   split completely in `ℚ(ζ₅, 5^{1/5})`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.ContCohomology
 open scoped NumberField

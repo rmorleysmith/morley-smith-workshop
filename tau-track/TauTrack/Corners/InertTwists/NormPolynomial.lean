@@ -2,11 +2,15 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.NormDerivative
+module
+
+public import TauTrack.Corners.InertTwists.NormDerivative
 
 /-!
 # A single parameter for all cyclic norms
 -/
+
+@[expose] public section
 
 noncomputable section
 

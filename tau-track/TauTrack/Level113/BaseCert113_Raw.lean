@@ -3,12 +3,16 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level113.Theta113_Facts_Raw
-import TauTrack.Level113.EtaCert113_Raw
+module
+
+public import TauTrack.Level113.Theta113_Facts_Raw
+public import TauTrack.Level113.EtaCert113_Raw
 
 /-!
 # Zero-import weight-14 CM-ideal Kronecker certificates for `113a1` (Sturm 133)
 -/
+
+@[expose] public section
 
 namespace TauTrack.Level113
 

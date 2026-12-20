@@ -1,6 +1,8 @@
-import TauTrack.Szpiro.Places11
-import TauTrack.Szpiro.Differential11
-import TauTrack.S56.Sha27ThreeTamagawaPlace
+module
+
+public import TauTrack.Szpiro.Places11
+public import TauTrack.Szpiro.Differential11
+public import TauTrack.S56.Sha27ThreeTamagawaPlace
 
 /-!
 # Tamagawa numbers and local Kummer ratios of `φ : 11a3 → 11a1` at 5 and 11
@@ -38,6 +40,8 @@ of type `I₁`. The Kummer ratio is TauCeti's form of Cassels' formula
   `#E₃(ℚ)[φ]/#E₁(ℚ)[φ̂] = 5/1`; the formula gives `#Sel_φ/#Sel_φ̂ = 5`, as found in
   `SelmerBound11` (`#Sel_φ = 5`, `Sel_φ̂ = 0`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.WorkedExamples
 open scoped NumberField

@@ -1,6 +1,8 @@
-import TauTrack.Unramified.Approximation
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.GroupTheory.Index
+module
+
+public import TauTrack.Unramified.Approximation
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.GroupTheory.Index
 
 /-!
 # Additive Hilbert 90 for the Frobenius of a finite field, by counting
@@ -17,6 +19,8 @@ The two subgroups are therefore equal.
 
 * `TauTrack.Unramified.exists_pow_sub_eq_of_sum_pow_eq_zero`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Unramified
 

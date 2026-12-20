@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.PeakAccount
-import TauTrack.Corners.InertTwists.WalkTerminal
+module
+
+public import TauTrack.Corners.InertTwists.PeakAccount
+public import TauTrack.Corners.InertTwists.WalkTerminal
 
 /-!
 # When one more Selmer digit would be redundant
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -1,4 +1,6 @@
-import TauTrack.HodgeRho.FourfoldGalois
+module
+
+public import TauTrack.HodgeRho.FourfoldGalois
 
 /-!
 # Inertia invariants of `⋀⁴ V` at the bad primes `2` and `3`
@@ -40,6 +42,8 @@ Classical sources: Serre–Tate, *Good reduction of abelian varieties* (1968), f
 Néron–Ogg–Shafarevich and the inertia of CM abelian varieties; Deuring (1953) for the CM
 eigenlines; Grothendieck (SGA 7, exposé IX) for `det(1 − X Frob | V^I)` as the Euler factor.
 -/
+
+@[expose] public section
 
 open Module
 

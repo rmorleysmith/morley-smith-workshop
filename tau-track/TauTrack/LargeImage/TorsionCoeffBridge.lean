@@ -1,6 +1,8 @@
-import TauTrack.LargeImage.Curves
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
-import TauTrack.ElevenFive.Torsion
+module
+
+public import TauTrack.LargeImage.Curves
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+public import TauTrack.ElevenFive.Torsion
 
 /-!
 # From `E(ℚ̄)[p]` to TauCeti's `E(ℚˢ)[p]`
@@ -25,6 +27,8 @@ At `p = 5` the form fails for 11a1 (`not_torsionCoeff_surjective_11a1_five`): th
 `(5, 5)` of order 5 (`ElevenFive.P11`) is a nonzero vector of `E[5]` fixed by `G_ℚ`, and `−1`
 moves it. So the exclusion `p ≠ 5` is sharp.
 -/
+
+@[expose] public section
 
 open TauCeti WeierstrassCurve TauCeti.WorkedExamples
 open scoped Classical

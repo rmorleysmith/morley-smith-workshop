@@ -1,6 +1,8 @@
-import TauTrack.S56.RungEuler
-import Mathlib.NumberTheory.EulerProduct.Basic
-import Mathlib.NumberTheory.LSeries.Basic
+module
+
+public import TauTrack.S56.RungEuler
+public import Mathlib.NumberTheory.EulerProduct.Basic
+public import Mathlib.NumberTheory.LSeries.Basic
 
 /-!
 # The Euler product of the rungs at `i`
@@ -26,6 +28,8 @@ alone. The closed form of the local factor, `1/(1 − c_j(p)p^{−s} + χ₄(p)^
 derived from the recurrences in `RungBell.lean` (`bell_rungFun`, `rungFun_eq_eulerProduct`).
 S56 stage 4(d).
 -/
+
+@[expose] public section
 
 open Complex
 

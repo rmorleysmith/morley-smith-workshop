@@ -1,5 +1,7 @@
-import TauTrack.CentralValue32.ThetaTrace
-import TauTrack.CentralValue32.CentralValue
+module
+
+public import TauTrack.CentralValue32.ThetaTrace
+public import TauTrack.CentralValue32.CentralValue
 
 /-!
 # The Petersson norm of `η(4z)²η(8z)²`: `⟨f₃₂, f₃₂⟩ = ϖ²/(8π²)`
@@ -32,6 +34,8 @@ The integer tables: `thetaInt4 n = r₂(n)` (`4·Θ = Σ r₂(n) qⁿ`), and
 `traceInt4 k = 2·Σ_j r₂(k − 8j)·r₂(j)`, the coefficients of `32·Θ(z)·Θ(8z)`. The numerical checks
 are in `scripts/numerics/petersson_norm_32.py`.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane Matrix Matrix.SpecialLinearGroup CongruenceSubgroup
 open TauTrack.S75.TwistFricke (chiD)

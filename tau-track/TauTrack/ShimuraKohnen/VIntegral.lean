@@ -1,8 +1,10 @@
-import TauTrack.ShimuraKohnen.HalfBessel
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Analytic.IsolatedZeros
+module
+
+public import TauTrack.ShimuraKohnen.HalfBessel
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.Analytic.IsolatedZeros
 
 /-!
 # Differentiation under the `v`-integral (round 8: CS-4, step 5′)
@@ -42,6 +44,8 @@ Classical: Cauchy's estimates and the identity theorem; differentiation under th
 (Watson, *A Treatise on the Theory of Bessel Functions*, §3.71) with the Bessel polynomials of
 Krall–Frink (1949) and Grosswald (1978) `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Set Filter MeasureTheory Metric Polynomial
 open scoped Topology Real

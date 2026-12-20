@@ -1,5 +1,7 @@
-import TauTrack.Kolyvagin.LocalTorsion
-import TauTrack.Szpiro.Tamagawa11
+module
+
+public import TauTrack.Kolyvagin.LocalTorsion
+public import TauTrack.Szpiro.Tamagawa11
 
 /-!
 # `E(ℚ₃)[3] = 0` and `E(ℚ₁₁)[3] = 0` for 11a1
@@ -32,6 +34,8 @@ Both are instances of `TauTrack.Kolyvagin.LocalTorsion`, generic in the prime.
   `v₁₁(q) = 5`: the 3-torsion over `ℚ₁₁` would need a cube root of unity in `ℚ₁₁` or a cube root
   of `q`, and `3 ∤ 11 − 1`, `3 ∤ 5`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti.WorkedExamples IsDedekindDomain Polynomial
 open scoped NumberField

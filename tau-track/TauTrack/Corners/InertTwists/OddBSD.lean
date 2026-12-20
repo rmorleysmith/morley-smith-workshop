@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.FamilyFactors
+module
+
+public import TauTrack.Corners.InertTwists.FamilyFactors
 
 /-!
 # Strong BSD as a family of finite Selmer calculations
@@ -10,6 +12,8 @@ import TauTrack.Corners.InertTwists.FamilyFactors
 The test uses a single depth for each odd prime, including primes away
 from the predicted order. No global bound on the support is assumed.
 -/
+
+@[expose] public section
 
 open TauTrack.BSDBridge WeierstrassCurve TauCeti TauTrack.Corners.ShaAmplitude
 

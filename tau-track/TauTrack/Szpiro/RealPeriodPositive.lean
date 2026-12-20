@@ -1,9 +1,11 @@
-import TauTrack.Szpiro.RealPeriodLattice
-import TauTrack.S51.ManinInput
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Real
-import TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
-import TauCeti.AlgebraicGeometry.EllipticCurve.WorkedExamples
+module
+
+public import TauTrack.Szpiro.RealPeriodLattice
+public import TauTrack.S51.ManinInput
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Real
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
+public import TauCeti.AlgebraicGeometry.EllipticCurve.WorkedExamples
 
 /-!
 # The real period when `Δ > 0`: two real components, `Ω = 2ω`
@@ -41,6 +43,8 @@ Classical links reached: the rectangular-lattice description of the real period 
 (Cremona, *Algorithms for modular elliptic curves*, §3.7; Silverman, *Advanced topics*, V.2),
 through our lattice-to-integral bridge (`RealPeriodLattice`) and TauCeti's Möbius substitution.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory TauCeti TauCeti.WorkedExamples
 open scoped PeriodPair ComplexConjugate

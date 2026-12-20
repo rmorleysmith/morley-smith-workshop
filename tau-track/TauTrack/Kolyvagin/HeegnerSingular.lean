@@ -1,6 +1,8 @@
-import TauTrack.Kolyvagin.FiniteSingular
-import TauTrack.Kolyvagin.HeegnerSigns
-import TauCeti.NumberTheory.LocalField.GaloisAction
+module
+
+public import TauTrack.Kolyvagin.FiniteSingular
+public import TauTrack.Kolyvagin.HeegnerSigns
+public import TauCeti.NumberTheory.LocalField.GaloisAction
 
 /-!
 # The finite-singular relation (B7) and full Layer B assembly
@@ -35,6 +37,8 @@ This file completes Layer B of Kolyvagin's theorem (`docs/CS-KOLYVAGIN-K1.md`):
 Classical: Kolyvagin (1990); Gross, *Kolyvagin's work on modular elliptic curves* (1991),
 §§3–6, 10.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

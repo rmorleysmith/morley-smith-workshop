@@ -1,6 +1,8 @@
-import TauTrack.BSDLadder.Theta43
-import TauTrack.Siegel.EvenQuatGramCusp
-import TauTrack.S51.AnalyticHalf37
+module
+
+public import TauTrack.BSDLadder.Theta43
+public import TauTrack.Siegel.EvenQuatGramCusp
+public import TauTrack.S51.AnalyticHalf37
 
 /-!
 # The newform of level 43 with sign `−1` as `(θ_2 − θ_3)/2`, a TauCeti `Newform 43 2`
@@ -44,6 +46,8 @@ J. reine angew. Math. 195 (1955); A. Pizer, *An algorithm for computing modular 
 A. O. L. Atkin and J. Lehner, *Hecke operators on `Γ₀(m)`*, Math. Ann. 185 (1970) (`[memory]`).
 Templates: `Newform37.lean`, `Newform389.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

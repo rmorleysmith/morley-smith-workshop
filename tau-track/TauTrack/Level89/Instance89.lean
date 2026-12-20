@@ -3,13 +3,17 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level89.Bridge89
-import TauTrack.Level89.Bezout89
-import TauTrack.HeegnerDenom.WeightTwelveInstance
+module
+
+public import TauTrack.Level89.Bridge89
+public import TauTrack.Level89.Bezout89
+public import TauTrack.HeegnerDenom.WeightTwelveInstance
 
 /-!
 # `DenomBridge` and weight-12 Bézout chart for `89b1`
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm

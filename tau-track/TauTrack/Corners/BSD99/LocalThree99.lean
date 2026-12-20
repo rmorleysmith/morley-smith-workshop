@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.BSD99.LocalEleven99
-import TauTrack.Corners.BSD99.Invariants
+module
+
+public import TauTrack.Corners.BSD99.LocalEleven99
+public import TauTrack.Corners.BSD99.Invariants
 
 /-!
 # Kolyvagin's local condition for `E₉₉` at the places above `3`, for every odd `p`
@@ -41,6 +43,8 @@ Kolyvagin's theorem for `E₉₉` from a Heegner system covers every prime `p �
 * `TauTrack.Corners.BSD99.descentClassesVanishAt_E99_of_odd`.
 * `TauTrack.Corners.BSD99.kolyvagin_E99_of_heegnerPoints_of_ne_five`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

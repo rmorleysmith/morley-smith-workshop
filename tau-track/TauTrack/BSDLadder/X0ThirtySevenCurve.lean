@@ -1,9 +1,11 @@
-import TauTrack.BSDLadder.X0ThirtySevenShells
-import TauTrack.BSDLadder.Newform37
-import TauTrack.SerreDerivative.QExpansion
-import TauTrack.Szpiro.CartierHasse
-import TauCeti.NumberTheory.ModularForms.Cusps.ConstantTerm
-import Mathlib.NumberTheory.ModularForms.Derivative
+module
+
+public import TauTrack.BSDLadder.X0ThirtySevenShells
+public import TauTrack.BSDLadder.Newform37
+public import TauTrack.SerreDerivative.QExpansion
+public import TauTrack.Szpiro.CartierHasse
+public import TauCeti.NumberTheory.ModularForms.Cusps.ConstantTerm
+public import Mathlib.NumberTheory.ModularForms.Derivative
 
 /-!
 # `X₀(37)` covers `y² + y = x³ − x`: the weight-16 identity behind the parametrization
@@ -52,6 +54,8 @@ of level 37 instead of `℘`-functions. J. Sturm, *On the congruence of modular 
 the bound. Template: `Szpiro/X0ElevenCurve.lean` and `Szpiro/EichlerShimura11.lean` (level 11).
 Lane D of the 8 Dec 2026 push.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

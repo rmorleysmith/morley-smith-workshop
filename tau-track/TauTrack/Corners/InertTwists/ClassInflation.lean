@@ -2,9 +2,13 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.CyclicIndex
-import TauTrack.Corners.InertTwists.GeometricSelmer
-import TauTrack.Kolyvagin.UnramifiedGood
+module
+
+public import TauTrack.Corners.InertTwists.CyclicIndex
+public import TauTrack.Corners.InertTwists.GeometricSelmer
+public import TauTrack.Kolyvagin.UnramifiedGood
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ContCohomology TauTrack.Kolyvagin NumberField
 open scoped NumberField Classical

@@ -1,4 +1,6 @@
-import TauTrack.TernarySplit.General
+module
+
+public import TauTrack.TernarySplit.General
 
 /-!
 # Pizer's maximal orders: the ternary split with the prime as a variable
@@ -23,6 +25,8 @@ prime `p` and every `m > 0`, the genus-2 orbital sum of the norm form of `O` is
 Classical links (recalled): Pizer's orders; Gross's ternary lattices; Eichler's mass formula is
 not used. The orders agree with the corpus's `scripts/numerics/quaternion_dual.py`.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 open scoped BigOperators

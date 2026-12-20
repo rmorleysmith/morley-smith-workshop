@@ -1,7 +1,9 @@
-import TauTrack.Corners.ShaAmplitude.TwistPeriod
-import TauTrack.Szpiro.ManinLattice11
-import TauTrack.Linkups.GrossPeriods
-import TauTrack.GrossPrime.Q11GrossPrimeD
+module
+
+public import TauTrack.Corners.ShaAmplitude.TwistPeriod
+public import TauTrack.Szpiro.ManinLattice11
+public import TauTrack.Linkups.GrossPeriods
+public import TauTrack.GrossPrime.Q11GrossPrimeD
 
 /-!
 # The twisted central values of `11a1` in units of the real periods of the twists
@@ -36,6 +38,8 @@ level `11` carrying Gross's point (`docs/RANK-LADDER.md` §4); PARI gives `#Ш(E
 Classical links (recalled): B. Gross (1987), Prop. 11.2; Yu. Manin (1972) and B. Edixhoven (1991)
 for the Manin constant `1` of `11a1`; B. Birch (1971) for twisted modular symbols.
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve IsDedekindDomain TauCeti TauCeti.WorkedExamples
 open TauTrack.Manin TauTrack.S48 TauTrack.S51

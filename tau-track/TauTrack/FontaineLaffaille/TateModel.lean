@@ -1,8 +1,10 @@
-import TauTrack.FontaineLaffaille.TateComparison
-import TauTrack.FontaineLaffaille.RankTwoWitness
-import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Torsion.Basic
-import TauCeti.Topology.Algebra.UniformRing
-import TauCeti.Analysis.Normed.Unbundled.SpectralNorm.Basic
+module
+
+public import TauTrack.FontaineLaffaille.TateComparison
+public import TauTrack.FontaineLaffaille.RankTwoWitness
+public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Torsion.Basic
+public import TauCeti.Topology.Algebra.UniformRing
+public import TauCeti.Analysis.Normed.Unbundled.SpectralNorm.Basic
 
 /-!
 # The Tate model: `E_q(K̄) = K̄^×/q^ℤ`, and the comparison on the curve's own `p`-torsion
@@ -52,6 +54,8 @@ The split direction:
 Classical: Tate (1959, the uniformization `E_q(K̄) = K̄^×/q^ℤ`); Silverman, *Advanced Topics*,
 V.3–V.6; Serre (1987, §2.4); Fontaine–Laffaille (1982).
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule WeierstrassCurve
   WeierstrassCurve.Affine

@@ -1,5 +1,7 @@
-import TauTrack.TernarySplit.Q109Rows0
-import TauTrack.TernarySplit.Quat389Lemmas
+module
+
+public import TauTrack.TernarySplit.Q109Rows0
+public import TauTrack.TernarySplit.Quat389Lemmas
 
 /-!
 # Level 109: all 9 × 9 lattices `I_i⁻¹ I_j` as quaternion lattices
@@ -32,6 +34,8 @@ Classical links (recalled): Brandt's and Eichler's ideal classes of a definite q
 the lattices `I_i⁻¹ I_j` with the form `nrd / nrd(I_i⁻¹ I_j)` are those of Gross (1987), §1–§5, and
 of Pizer's algorithm (1980). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 

@@ -1,4 +1,6 @@
-import TauTrack.FontaineLaffaille.RankTwoInertia
+module
+
+public import TauTrack.FontaineLaffaille.RankTwoInertia
 
 /-!
 # Frobenius lifts on the crystalline period, without a residue-field hypothesis
@@ -20,6 +22,8 @@ field of `O = 𝒪[ℚ̄_p]`. Here the same conclusions hold for TauCeti's arith
 Classical: Frobenius acts on `T*(M_j(u)) = ω^j ⊗ unr(u)` through the unramified twist
 (Fontaine–Laffaille 1982).
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing
 open scoped Valued

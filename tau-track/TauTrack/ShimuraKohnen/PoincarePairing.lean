@@ -1,4 +1,6 @@
-import TauTrack.ShimuraKohnen.PoincareTheta
+module
+
+public import TauTrack.ShimuraKohnen.PoincareTheta
 
 /-!
 # Round 14, steps (p5)–(p6): `⟨P₄, H⟩` and the value of `β`
@@ -33,6 +35,8 @@ No named inputs. No novelty is claimed.
 Sources: Petersson (1932) `[memory]`; Kohnen, *Fourier coefficients of modular forms of
 half-integral weight*, Math. Ann. 271 (1985), §§1–2 `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory
 open scoped Real ComplexConjugate Interval MatrixGroups UpperHalfPlane

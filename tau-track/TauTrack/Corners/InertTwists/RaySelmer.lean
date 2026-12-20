@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.RayGood
-import TauTrack.Corners.InertTwists.RaySeed
+module
+
+public import TauTrack.Corners.InertTwists.RayGood
+public import TauTrack.Corners.InertTwists.RaySeed
 
 /-!
 # A relaxed Selmer class over the auxiliary field
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankTwoTwist.Rule
+module
+
+public import TauTrack.RankTwoTwist.Rule
 
 /-!
 # Birch's lemma on the Heegner side: `f ⊗ χ_D` has root number `−1` when `χ_D(−N) = −1`
@@ -25,6 +27,8 @@ This file records the other case.
 The twisting lemma is B. Birch's (*Elliptic curves and modular functions*, Symp. Math. 4 (1970));
 the sign `χ_D(−N)` of the twist is that of Gross–Zagier, Invent. Math. 84 (1986), §IV.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex TauCeti TauCeti.Multiquadratic ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankTwoTwist.KGrid
+module
+
+public import TauTrack.RankTwoTwist.KGrid
 
 /-!
 # Fixed-point enclosures of the power series `H_s(z) = Σ_{m ≤ M} wₘ m⁻ˢ zᵐ`
@@ -20,6 +22,8 @@ rounding is in the safe direction.
 * `H_le_add_geom`: `H_s` is the first `k` terms plus at most `A z^{k+1}/(1 − z)` when the weights
   are at most `A`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

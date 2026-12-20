@@ -1,9 +1,11 @@
-import TauTrack.GenusOneBSD.Selmer19a3
-import TauTrack.BSDLadder.Curve19a1
-import TauTrack.BSDLadder.ShaTwoCremona
-import TauTrack.BSDBridge.AnalyticCurves
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Isogeny
+module
+
+public import TauTrack.GenusOneBSD.Selmer19a3
+public import TauTrack.BSDLadder.Curve19a1
+public import TauTrack.BSDLadder.ShaTwoCremona
+public import TauTrack.BSDBridge.AnalyticCurves
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Isogeny
 
 /-!
 # Vélu's 3-isogeny `19a3 → 19a1`, rank 0, `Ш(19a1)[2] = 0`, and unconditional `WeakBSD`
@@ -25,6 +27,8 @@ which satisfy `Y′² + Y′ = X′³ + X′² − 9X′ − 15`, the equation o
   `gcd(2, 3) = 1`.
 * `weakBSD_curve19a1`: **unconditional `FormalConjectures.WeakBSD` for `19a1`.**
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti TauCeti.Isogeny Module
 open TauTrack.BSDLadder

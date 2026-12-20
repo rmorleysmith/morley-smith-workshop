@@ -1,7 +1,9 @@
-import TauCeti.NumberTheory.BinaryQuadraticForm.Root
-import TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
-import TauCeti.NumberTheory.ModularForms.Fricke.Operator
-import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
+module
+
+public import TauCeti.NumberTheory.BinaryQuadraticForm.Root
+public import TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+public import TauCeti.NumberTheory.ModularForms.Fricke.Operator
+public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 
 /-!
 # Heegner forms and Heegner points on `X₀(N)`
@@ -34,6 +36,8 @@ for which `τ_{γ•f} = γτ_f`.
   of the discriminant, read at level `N`; `w_N` is the reflection `b ↦ −b` composed with
   `a ↔ Nc`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex TauCeti TauCeti.BinaryQuadraticForm CongruenceSubgroup

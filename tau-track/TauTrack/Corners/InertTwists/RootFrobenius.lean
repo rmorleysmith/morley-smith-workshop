@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TwistMap
-import TauTrack.Kolyvagin.FiniteSingular
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+module
+
+public import TauTrack.Corners.InertTwists.TwistMap
+public import TauTrack.Kolyvagin.FiniteSingular
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 
 /-!
 # Frobenius on a reduced twist
@@ -13,6 +15,8 @@ Over a field of odd characteristic r, the r-power map sends a root of −q to
 (r/q) times itself. The same sign intertwines the two point Frobenius maps.
 This is the residue-field counterpart of TwistTransport.pointIso_map.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauTrack.Kolyvagin
 

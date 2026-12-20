@@ -1,13 +1,15 @@
-import TauTrack.S69.ShimuraUnfold
-import TauTrack.S69.ShimuraKernel
-import TauTrack.S69.ShimuraInputs
-import TauTrack.S69.RankinEuler
-import TauTrack.ShimuraKohnen.GaussAllD
-import TauCeti.NumberTheory.ModularForms.Petersson.Hecke
-import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightOne.ConstantTerm
-import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
-import TauCeti.NumberTheory.ModularForms.Twist.Basic
-import TauCeti.NumberTheory.ModularForms.LFunction.EulerProduct
+module
+
+public import TauTrack.S69.ShimuraUnfold
+public import TauTrack.S69.ShimuraKernel
+public import TauTrack.S69.ShimuraInputs
+public import TauTrack.S69.RankinEuler
+public import TauTrack.ShimuraKohnen.GaussAllD
+public import TauCeti.NumberTheory.ModularForms.Petersson.Hecke
+public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightOne.ConstantTerm
+public import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+public import TauCeti.NumberTheory.ModularForms.Twist.Basic
+public import TauCeti.NumberTheory.ModularForms.LFunction.EulerProduct
 
 /-!
 # Uniform analytic Rankin–Selberg theorem at `s = 1` (Gross 1987, §§7–8)
@@ -28,6 +30,8 @@ coefficients, and every negative fundamental discriminant `D < 0` with `gcd(N, |
 4. **Euler product matching and headline central value formula** (`IsWeightTwoHeckeSeq`,
    `rankinSelberg_eulerProduct_eq`, `twistChiD`, `petersson_trace_eq_central_L_product`).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Filter Asymptotics Set
 open UpperHalfPlane hiding I

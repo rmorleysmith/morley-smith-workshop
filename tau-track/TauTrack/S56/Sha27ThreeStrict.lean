@@ -1,4 +1,6 @@
-import TauTrack.S56.Sha27ThreeRelaxedClass
+module
+
+public import TauTrack.S56.Sha27ThreeRelaxedClass
 
 /-!
 # The strict `φ`-Selmer group at 3 is unramified everywhere
@@ -21,6 +23,8 @@ E3–E4 conclude with Minkowski's theorem that it is trivial.
 * `strictSelmer`: `Sel_φ,{3}`.
 * `kerRes_mem_unramifiedKerCohomology_of_mem_strictSelmer`: unramified at every prime.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.ContCohomology
 open scoped NumberField

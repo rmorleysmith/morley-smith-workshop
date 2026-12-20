@@ -2,12 +2,14 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.BSDLadder.GenusOneTheta
-import TauTrack.S52.EtaPairForm
-import TauTrack.LevelEleven.EtaSq
-import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
-import TauCeti.NumberTheory.ModularForms.Degeneracy
-import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+module
+
+public import TauTrack.BSDLadder.GenusOneTheta
+public import TauTrack.S52.EtaPairForm
+public import TauTrack.LevelEleven.EtaSq
+public import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
+public import TauCeti.NumberTheory.ModularForms.Degeneracy
+public import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
 
 /-!
 # Modular-form and Kronecker-certificate helpers for class-number-one CM evaluations
@@ -26,6 +28,8 @@ shared by `HeegnerBase19.lean` and `HeegnerBase17.lean`:
   `q⁴⁶`, computable `e4List`/`e6List`, and the generic Sturm equality lemma
   `modularForm_eq_of_cert`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm Complex CongruenceSubgroup Matrix.SpecialLinearGroup ModularGroup PowerSeries

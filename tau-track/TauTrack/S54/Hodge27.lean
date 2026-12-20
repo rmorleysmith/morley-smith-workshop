@@ -1,6 +1,8 @@
-import TauTrack.S54.Modularity27
-import TauTrack.S54.Hodge16
-import Mathlib.NumberTheory.LegendreSymbol.Basic
+module
+
+public import TauTrack.S54.Modularity27
+public import TauTrack.S54.Hodge16
+public import Mathlib.NumberTheory.LegendreSymbol.Basic
 
 /-!
 # Frobenius on `H²(E_ρ × E_ρ)` and the form `η(3z)²η(9z)²·Θ_hex(3z)`
@@ -31,6 +33,8 @@ multiplied by the theta series of the lattice of the curve.
 
 S54 strand C, stage 6 at level 27 (`docs/S54-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

@@ -2,11 +2,13 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.BaseOneCoord
-import TauTrack.HeegnerDenom.HeckeBezout
-import TauTrack.HeegnerDenom.HeckeOrbitGeneral
-import TauTrack.HeegnerDenom.RedFunctoriality
-import TauTrack.HeegnerDenom.FrobCongPair
+module
+
+public import TauTrack.HeegnerDenom.BaseOneCoord
+public import TauTrack.HeegnerDenom.HeckeBezout
+public import TauTrack.HeegnerDenom.HeckeOrbitGeneral
+public import TauTrack.HeegnerDenom.RedFunctoriality
+public import TauTrack.HeegnerDenom.FrobCongPair
 
 /-!
 # General Frobenius congruence `(S3_{a_ℓ})` in a Hecke chart
@@ -24,6 +26,8 @@ the bad-prime set `B₁` **FINITE**:
 * `frob_cong_hecke_nonempty`: `(S3_{a_ℓ})` when `(s.erase q).Nonempty`.
 * `frob_cong_hecke_singleton`: `(S3_{a_ℓ})` when `s = {q}` (`s.erase q = ∅`).
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField IsDedekindDomain
 open IsLocalRing ValuativeRel WeierstrassCurve

@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.CuspTest
-import TauTrack.Corners.InertTwists.TracePrimitive
-import TauTrack.Corners.InertTwists.InertAux
+module
+
+public import TauTrack.Corners.InertTwists.CuspTest
+public import TauTrack.Corners.InertTwists.TracePrimitive
+public import TauTrack.Corners.InertTwists.InertAux
 
 /-!
 # Nonvanishing, exact 2-part of the trace index, and finiteness of Sha
@@ -13,6 +15,8 @@ One cusp-order test on the original model supplies the missing infinite-order
 point. Use the undoubled sum. The previously constructed doubled system then
 gives rank one over K and bounds the rational Sha by the odd index squared.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

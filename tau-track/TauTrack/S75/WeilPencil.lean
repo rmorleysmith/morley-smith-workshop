@@ -1,5 +1,7 @@
-import TauTrack.S75.BadFibre
-import TauTrack.Hub.RHPencil
+module
+
+public import TauTrack.S75.BadFibre
+public import TauTrack.Hub.RHPencil
 
 /-!
 # S75: the Frobenius pencil is Weil's quadratic form, written in point counts
@@ -35,6 +37,8 @@ Classical: Weil (1952, *Sur les « formules explicites »*) for the explicit for
 criterion over number fields and function fields alike; Carathéodory and Toeplitz (1911) for
 positive Toeplitz forms. S75, the check of account §7 against our framework.
 -/
+
+@[expose] public section
 
 open Polynomial Complex ArithmeticFunction TauCeti TauCeti.BigWitt TauTrack TauTrack.CauchyDirichlet
 open TauTrack.Hub

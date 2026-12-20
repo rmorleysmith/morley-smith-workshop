@@ -1,8 +1,10 @@
-import TauTrack.FontaineLaffaille.SupersingularFormal
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Torsion.Structure
-import TauCeti.AlgebraicGeometry.EllipticCurve.CharacterSum
-import TauCeti.AlgebraicGeometry.EllipticCurve.CurveX3SubX
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Supersingular
+module
+
+public import TauTrack.FontaineLaffaille.SupersingularFormal
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Torsion.Structure
+public import TauCeti.AlgebraicGeometry.EllipticCurve.CharacterSum
+public import TauCeti.AlgebraicGeometry.EllipticCurve.CurveX3SubX
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Supersingular
 
 /-!
 # The supersingular comparison: `E[p] ≅ T*(M(ū))` as `G_{ℚ_p}`-modules
@@ -35,6 +37,8 @@ Classical: Serre (1972), Prop. 12 (supersingular reduction: `I_p` acts on `E[p]`
 of exact order `p² − 1`); Fontaine–Laffaille (1982); Deuring (1941) for `y² = x³ − x`
 supersingular at `p ≡ 3 mod 4`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve PowerSeries CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule
 open scoped Valued

@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.HeegnerValues
-import TauTrack.HeegnerBridge.BaseOne.FrobCongOne
+module
+
+public import TauTrack.HeegnerDenom.HeegnerValues
+public import TauTrack.HeegnerBridge.BaseOne.FrobCongOne
 
 /-!
 # General Frobenius congruence `(S3)` for modular parametrisations with denominators
@@ -30,6 +32,8 @@ ANY prime level `N` equipped with a `FrickeRelation ε` and a `FrickeBezout` cer
    to `ringClassRedAt = ringClassFrobRedAt` via `ringClassRedAt_eq_ringClassFrobRedAt_of_coords`
    and `ringClassRedAt_ratPointAt_eq_frob`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField IsDedekindDomain
 open IsLocalRing ValuativeRel WeierstrassCurve

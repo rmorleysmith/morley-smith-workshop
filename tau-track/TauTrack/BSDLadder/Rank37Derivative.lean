@@ -1,8 +1,10 @@
-import TauTrack.BSDLadder.Newform37
-import TauTrack.BSDLadder.Rank37Integrals
-import TauCeti.NumberTheory.ModularForms.LFunction.Order
-import TauCeti.NumberTheory.ModularForms.LFunction.Sign
-import Mathlib.Analysis.MellinTransform
+module
+
+public import TauTrack.BSDLadder.Newform37
+public import TauTrack.BSDLadder.Rank37Integrals
+public import TauCeti.NumberTheory.ModularForms.LFunction.Order
+public import TauCeti.NumberTheory.ModularForms.LFunction.Sign
+public import Mathlib.Analysis.MellinTransform
 
 /-!
 # `L′(f₃₇, 1) ≠ 0`: the analytic rank of `newform37` is one
@@ -33,6 +35,8 @@ the bound corresponds to `L′(f, 1) > 0.15`; the value is `0.3059997738…` (ca
 
 Lane D of the 8 Dec 2026 push.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Real MeasureTheory Set Filter Topology Asymptotics

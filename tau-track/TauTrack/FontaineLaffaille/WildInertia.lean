@@ -1,7 +1,9 @@
-import TauTrack.FontaineLaffaille.SerreOmega
-import TauCeti.NumberTheory.LocalField.Tame.Character
-import TauCeti.NumberTheory.LocalField.Padic
-import TauCeti.Algebra.CharP.LocalRing
+module
+
+public import TauTrack.FontaineLaffaille.SerreOmega
+public import TauCeti.NumberTheory.LocalField.Tame.Character
+public import TauCeti.NumberTheory.LocalField.Padic
+public import TauCeti.Algebra.CharP.LocalRing
 
 /-!
 # Inertia and Frobenius on `T*(M_j(u))` over `O_{ℚ̄_p}/p`: `ω^j ⊗ unr((−1)^j u)`
@@ -24,6 +26,8 @@ So on the genuine period, as on FLRankOne's tame model, the rank-one object of j
 
 Classical: Fontaine–Laffaille (1982); Serre (1972) for the fundamental character.
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing ValuativeRel
 

@@ -1,5 +1,7 @@
-import TauTrack.HeegnerBridge.Rationality
-import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
+module
+
+public import TauTrack.HeegnerBridge.Rationality
+public import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
 
 /-!
 # Complex conjugation and the functions of the class `𝓕_N(ℚ)`
@@ -18,6 +20,8 @@ Special cases: `j(−τ̄) = conj j(τ)` (TauCeti `TauCeti.ModularForm.j_J_smul`
 reuses as `j_J_smul'` for reference) and `j(N·(−τ̄)) = conj j(Nτ)` (`jN_J_smul`). The reflection
 commutes with the Fricke involution (`fricke_J_smul`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane Filter CongruenceSubgroup ComplexConjugate
 open TauCeti TauCeti.ModularForm

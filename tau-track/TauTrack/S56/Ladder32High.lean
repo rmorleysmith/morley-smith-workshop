@@ -1,6 +1,8 @@
-import TauTrack.S56.Ladder32
-import TauTrack.S56.SigmaThree
-import TauTrack.S54.LambertGauss
+module
+
+public import TauTrack.S56.Ladder32
+public import TauTrack.S56.SigmaThree
+public import TauTrack.S54.LambertGauss
 
 /-!
 # The ladder at `i`: rungs 3 and 4
@@ -22,6 +24,8 @@ The lattice points are `α = −m + 2k·i`, `m ≡ 2k − 1 (mod 4)`, of norm `N
 
 S56 stage 2 at `i` (`docs/S56-PLAN.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

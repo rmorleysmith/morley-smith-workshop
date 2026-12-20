@@ -1,6 +1,8 @@
-import TauTrack.ShimuraKohnen.AdjointPosAllD
-import TauTrack.ShimuraKohnen.PosPlusSpace
-import TauTrack.ShimuraKohnen.LiftUnfold
+module
+
+public import TauTrack.ShimuraKohnen.AdjointPosAllD
+public import TauTrack.ShimuraKohnen.PosPlusSpace
+public import TauTrack.ShimuraKohnen.LiftUnfold
 
 /-!
 # Positive-discriminant lift: shared definitions (`twKerTermPos`, `termDensityPos`)
@@ -8,6 +10,8 @@ import TauTrack.ShimuraKohnen.LiftUnfold
 Positive twin of `KDatum.twKerTerm` / `KDatum.termDensity` (`LiftUnfoldD.lean`), for
 `T : KDatumPos` and `H : PosPlusCuspForm lam`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate

@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankTwoTwist.SecondDeriv
-import TauTrack.GrossPrime.PrimeD
-import TauTrack.TwistFamily.TwistDeriv
+module
+
+public import TauTrack.RankTwoTwist.SecondDeriv
+public import TauTrack.GrossPrime.PrimeD
+public import TauTrack.TwistFamily.TwistDeriv
 
 /-!
 # The rank-two rule: weak BSD for `f ⊗ χ_D` from Gross's formula, an `L″` certificate and the rank
@@ -29,6 +31,8 @@ gives `L(f, 1) · L(f ⊗ χ_D, 1) = 0`, and at the eight levels of 1.315 anothe
 The second-derivative series is that of J. Buhler, B. Gross, D. Zagier (Math. Comp. 44 (1985)) and
 J. Cremona (*Algorithms for modular elliptic curves*, §2.13).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex TauCeti TauCeti.Multiquadratic ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

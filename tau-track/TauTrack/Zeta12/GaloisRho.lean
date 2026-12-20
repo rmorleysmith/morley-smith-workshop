@@ -1,6 +1,8 @@
-import TauTrack.S62.GaloisTate
-import TauTrack.S54.Hodge27Form
-import TauTrack.S56.KunnethTrace
+module
+
+public import TauTrack.S62.GaloisTate
+public import TauTrack.S54.Hodge27Form
+public import TauTrack.S56.KunnethTrace
 
 /-!
 # The Galois side for `E_ρ × E_ρ`: the `χ₋₃` row of the table
@@ -49,6 +51,8 @@ The reading of `frobClassRho p` as Frobenius on cohomology classes is the same r
 Credits: Deuring (CM reduction); Tate (1965) for the conjecture whose shape this is.
 ZETA12 task 1 (`docs/ZETA12-GALOIS-TABLE.md`).
 -/
+
+@[expose] public section
 
 open Polynomial
 

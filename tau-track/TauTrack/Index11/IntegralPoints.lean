@@ -1,5 +1,7 @@
-import TauTrack.S48.HeegnerInfiniteOrder
-import Mathlib.Tactic
+module
+
+public import TauTrack.S48.HeegnerInfiniteOrder
+public import Mathlib.Tactic
 
 /-!
 # Integral points of bounded height on the twists `E^{(−7)}`, `E^{(−8)}` of 11a1
@@ -21,6 +23,8 @@ the range the cubic is negative.
 The bounds `112944` and `151295` are those of `AllPrimes.lean`; the moduli and the lists were found
 by `scripts/numerics/height_bound_11a1_twists.py` and `scripts/numerics/integral_points_sieve.py`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 

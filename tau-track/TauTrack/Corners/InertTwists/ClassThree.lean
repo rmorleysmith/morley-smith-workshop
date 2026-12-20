@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.ClassLocal
+module
+
+public import TauTrack.Corners.InertTwists.ClassLocal
 
 /-!
 # Two residue tests on a cubic lattice
@@ -11,6 +13,8 @@ On a norm-zero lattice of period three, (1-s)² = -3s. Thus a
 mod-three reduction applied to the first difference factors through
 the coinvariants. Two reductions at split primes suffice below.
 -/
+
+@[expose] public section
 
 open Module WeierstrassCurve NumberField TauCeti
 noncomputable section

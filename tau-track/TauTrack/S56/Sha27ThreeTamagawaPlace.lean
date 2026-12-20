@@ -1,5 +1,7 @@
-import TauTrack.S56.Sha27ThreeLocal
-import TauTrack.S56.Sha27ThreeAdic
+module
+
+public import TauTrack.S56.Sha27ThreeLocal
+public import TauTrack.S56.Sha27ThreeAdic
 
 /-!
 # The Kummer ratio of `φ : 27a3 → 27a1` at the place 3 of `𝓞 ℚ`
@@ -25,6 +27,8 @@ specialised to `placeThree : HeightOneSpectrum (𝓞 ℚ)` (`Sha27ThreeAdic.lean
 The Tate algorithm and the Kummer-ratio formula are TauCeti's; the proofs here are those of
 `BSD27Local.lean` and `Sha27ThreeTamagawa.lean` with the prime made a parameter.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.WorkedExamples
 open scoped WithZero NumberField

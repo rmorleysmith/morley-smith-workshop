@@ -1,5 +1,7 @@
-import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
-import TauTrack.S69.CycloTwelve
+module
+
+public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
+public import TauTrack.S69.CycloTwelve
 
 /-!
 # Ideal sums as weighted sums over the lattice points of the fundamental cone
@@ -37,6 +39,8 @@ integer lattice divided by torsion order" returns only the counts; nothing in ou
 Classical sources: Hecke, *Eine neue Art von Zetafunktionen* (1918, 1920); Lang, *Algebraic
 Number Theory*, Ch. VI §3.
 -/
+
+@[expose] public section
 
 open NumberField NumberField.mixedEmbedding NumberField.mixedEmbedding.fundamentalCone
 open NumberField.Units Module

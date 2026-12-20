@@ -2,13 +2,15 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TwistedPoint
-import TauTrack.Corners.InertTwists.GlobalInput
+module
 
-import TauTrack.HeegnerBridge.Instances.Bridge17
-import TauTrack.Level73.System73
-import TauTrack.Level89.Instance89
-import TauTrack.Level113.Instance113
+public import TauTrack.Corners.InertTwists.TwistedPoint
+public import TauTrack.Corners.InertTwists.GlobalInput
+
+public import TauTrack.HeegnerBridge.Instances.Bridge17
+public import TauTrack.Level73.System73
+public import TauTrack.Level89.Instance89
+public import TauTrack.Level113.Instance113
 
 /-!
 # Prime-level inputs shared by every negative prime twist
@@ -17,6 +19,8 @@ Use the discriminant support and the Hecke relation of the original model.
 The integral trace comparison then supplies the coefficient of the twist.
 The two-chart calculation follows HeegnerDenom.Packaging.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

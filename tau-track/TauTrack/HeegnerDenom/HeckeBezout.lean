@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import TauTrack.HeegnerDenom.HeegnerValues
-import TauTrack.Heegner.ModularPolynomialKronecker
+module
+
+public import Mathlib.RingTheory.Polynomial.Resultant.Basic
+public import TauTrack.HeegnerDenom.HeegnerValues
+public import TauTrack.Heegner.ModularPolynomialKronecker
 
 /-!
 # Hecke–Bézout certificates for modular parametrisations with denominators
@@ -30,6 +32,8 @@ Hecke chart (`STRUCTURES 1.300`):
   `u, v, d, d_A` are local integers and `m` is a local unit, then either `d` is a unit or every
   neighbour `d_A` is a unit.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane Polynomial WeierstrassCurve
 open TauCeti TauCeti.ModularForm FixedDetMatrices

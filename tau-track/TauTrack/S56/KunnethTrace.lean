@@ -1,5 +1,7 @@
-import TauTrack.S56.Ladder32
-import TauTrack.S52.HodgeType
+module
+
+public import TauTrack.S56.Ladder32
+public import TauTrack.S52.HodgeType
 
 /-!
 # The traces on `Λᵏ(H¹(E)^{⊕n})` in the rungs, against the Hodge counts
@@ -44,6 +46,8 @@ classes of `H⁴` it is `+p²` on 21 and `−p²` on 15, and the 20 classes kill
 
 S56 stage 3 (`docs/S56-PLAN.md`).
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

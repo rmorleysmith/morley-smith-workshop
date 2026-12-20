@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.CrossPairing
-import TauTrack.Corners.InertTwists.SingletonLocal
-import TauTrack.Corners.InertTwists.LocalOrder
+module
+
+public import TauTrack.Corners.InertTwists.CrossPairing
+public import TauTrack.Corners.InertTwists.SingletonLocal
+public import TauTrack.Corners.InertTwists.LocalOrder
 
 /-!
 # A lower Selmer bound from one strict primitive class
@@ -12,6 +14,8 @@ import TauTrack.Corners.InertTwists.LocalOrder
 The first class may be arbitrary. A singleton derivative at a second
 prime will supply the other class. The two places are kept distinct.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.IsogenyBSD.TwoIsogenyDescent
-import TauTrack.BSDBridge.StrongBSDCurves
-import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.NagellLutz
-import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.Discriminant
+module
+
+public import TauTrack.IsogenyBSD.TwoIsogenyDescent
+public import TauTrack.BSDBridge.StrongBSDCurves
+public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.NagellLutz
+public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.Discriminant
 
 /-!
 # Unconditional Strong Birch–Swinnerton-Dyer for the isogeny class of `X₀(17)`
@@ -36,6 +38,8 @@ image index directly from `natCard_ker_eq_two_of_degree_eq_two`, and transferrin
 * `strongBSD_isogenyClass_X₀_17`: unconditional `FormalConjectures.StrongBSD` for all four curves
   in Cremona's isogeny class `17a`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine Polynomial
 open TauCeti TauCeti.Isogeny TauCeti.GlobalNumberFields

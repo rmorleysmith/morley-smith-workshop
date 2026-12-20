@@ -1,5 +1,7 @@
-import TauTrack.GrossZagier.TunnellClassesLocal
-import TauTrack.GrossZagier.TunnellClassesTwoPart
+module
+
+public import TauTrack.GrossZagier.TunnellClassesLocal
+public import TauTrack.GrossZagier.TunnellClassesTwoPart
 
 /-!
 # The trace over the odd part of the level: the coefficients of `Θ_K ∣ γ` for `γ ∈ Γ₀(32)`
@@ -18,6 +20,8 @@ coefficients of `Θ_K ∣ γ` (`GrossTraceAllD.thetaKCoeff`) factor as `χ_{D₂
 * `oddAvg_of_eq_zero`, `oddAvg_eq_genusTermTw`: the averages over `SL₂(ℤ/|D_o|)` of products of
   two coefficients, which are the boundary and the interior terms of formula (F).
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane Matrix Matrix.SpecialLinearGroup CongruenceSubgroup
 open TauTrack.S75.TwistFricke (chiD)

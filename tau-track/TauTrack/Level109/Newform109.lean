@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level109.Theta109
-import TauTrack.BSDLadder.PrimeLevelNewform
-import TauTrack.Siegel.EvenQuatGramCusp
+module
+
+public import TauTrack.Level109.Theta109
+public import TauTrack.BSDLadder.PrimeLevelNewform
+public import TauTrack.Siegel.EvenQuatGramCusp
 
 /-!
 # The rational newform `f₁₀₉` of level 109 and weight 2
@@ -16,6 +18,8 @@ on `Γ₀(109)` from the four quaternion lattices `g109_2, g109_3, g109_5, g109_
 promotes it to a TauCeti `Newform 109 2` via `PrimeLevel.TableEigen 109` (`S = 19`, `M = 324`,
 Sturm bound `⌊2·110/12⌋ = 18`), and proves its Fricke sign is `−1` (`a₁₀₉ = 1`, `f₁₀₉ ∣₂ W₁₀₉ = −f₁₀₉`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

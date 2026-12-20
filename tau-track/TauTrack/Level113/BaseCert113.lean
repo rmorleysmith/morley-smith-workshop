@@ -3,14 +3,18 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level113.X0113
-import TauTrack.Level113.EtaCert113
-import TauTrack.Level113.BaseCert113_Raw
-import TauTrack.HeegnerDenom.CmIdealFourteen
+module
+
+public import TauTrack.Level113.X0113
+public import TauTrack.Level113.EtaCert113
+public import TauTrack.Level113.BaseCert113_Raw
+public import TauTrack.HeegnerDenom.CmIdealFourteen
 
 /-!
 # Weight-14 CM ideal evaluations of `F, G, φ, h` for `113a1` (Sturm 133)
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

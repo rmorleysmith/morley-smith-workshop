@@ -1,4 +1,6 @@
-import TauTrack.GrossZagier.GrossHeightTunnellFiber
+module
+
+public import TauTrack.GrossZagier.GrossHeightTunnellFiber
 
 /-!
 # Gross Proposition 6.4 at level 32 and Tunnell's weight-3/2 coefficients
@@ -9,6 +11,8 @@ cardinality and local-to-global gluing over `Cl(K)`, evaluates the interior sum,
 Gross (1987), Proposition 6.4 for `B₂ = (−1, −1)` and Pizer's level-32 orders `R₁, R₂` across all
 squarefree `n : ℕ` with `n % 8 = 3`.
 -/
+
+@[expose] public section
 
 open Quaternion Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   TauCeti PowerSeries NumberField

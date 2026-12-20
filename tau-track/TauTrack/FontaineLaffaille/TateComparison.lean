@@ -1,6 +1,8 @@
-import TauTrack.FontaineLaffaille.RankTwoKummerClass
-import TauTrack.FontaineLaffaille.RankTwoDevissage
-import TauTrack.FontaineLaffaille.RankTwoBridge
+module
+
+public import TauTrack.FontaineLaffaille.RankTwoKummerClass
+public import TauTrack.FontaineLaffaille.RankTwoDevissage
+public import TauTrack.FontaineLaffaille.RankTwoBridge
 
 /-!
 # The comparison for the Tate curve: `T*(M) ≅ E_q[p]` as `G_{ℚ_p}`-modules
@@ -32,6 +34,8 @@ Coordinates: `kummerCoord` on `E_q[p]` (`(i, j) ↦ ζ^i β^j`, bijective by `ku
 Classical: Tate (1959, the uniformization); Serre (1987, §2.4: `E_q[p]` is finite flat iff
 `p ∣ v(q)`, and then it is peu ramifié); Fontaine–Laffaille (1982).
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing
 open scoped Matrix

@@ -1,5 +1,7 @@
-import TauTrack.GrossZagier.KleinOrbitalBocherer
-import TauTrack.GrossZagier.YoshidaGenusTwo
+module
+
+public import TauTrack.GrossZagier.KleinOrbitalBocherer
+public import TauTrack.GrossZagier.YoshidaGenusTwo
 
 /-!
 # Universal All-`D` Orbital Böcherer Vanishing for `37a1`, Heegner `L`-Values, & Dichotomy
@@ -46,6 +48,8 @@ the rank-1 orbital Böcherer dichotomy:
    - `orbitalBocherer37a_dichotomy`: universal untwisted vanishing (`∀ D < 0`) paired with
      non-vanishing genus-character (`D = -15`) and cubic-character (`D = -23`) twisted sums.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   TauCeti Finset MulAction

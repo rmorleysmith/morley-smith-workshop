@@ -1,5 +1,7 @@
-import TauTrack.S69.F1Form
-import TauTrack.S69.EisensteinDual
+module
+
+public import TauTrack.S69.F1Form
+public import TauTrack.S69.EisensteinDual
 
 /-!
 # The Fricke involution on the eta quotients of `f₁` and `f₂`
@@ -24,6 +26,8 @@ the other cusps of `Γ₀(144)`; the first symmetry needed to reach them is the 
 
 Standard axioms only.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup

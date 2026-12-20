@@ -1,5 +1,7 @@
-import TauTrack.S73.HurwitzOrbits
-import TauCeti.NumberTheory.QuadraticOrder.Field
+module
+
+public import TauTrack.S73.HurwitzOrbits
+public import TauCeti.NumberTheory.QuadraticOrder.Field
 
 /-!
 # The Hurwitz orbit count for the quadratic orders `O_D` (S73 route B, B5)
@@ -31,6 +33,8 @@ This is Eichler's local embedding number at the ramified prime `2` of the defini
 algebra of discriminant `2` (Eichler 1955; Vignéras 1980, Ch. III §5), for its maximal order,
 which has class number one (Hurwitz 1896).
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

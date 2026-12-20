@@ -1,9 +1,11 @@
-import TauTrack.ShimuraKohnen.PosPlusSpace
-import TauTrack.ShimuraKohnen.TwistPosAllD
-import TauTrack.ShimuraKohnen.AdjointPosAllD
-import TauTrack.ShimuraKohnen.PoincarePos
-import TauTrack.ShimuraKohnen.LiftPosAllD
-import TauTrack.Cohomology.DeltaLValues
+module
+
+public import TauTrack.ShimuraKohnen.PosPlusSpace
+public import TauTrack.ShimuraKohnen.TwistPosAllD
+public import TauTrack.ShimuraKohnen.AdjointPosAllD
+public import TauTrack.ShimuraKohnen.PoincarePos
+public import TauTrack.ShimuraKohnen.LiftPosAllD
+public import TauTrack.Cohomology.DeltaLValues
 
 /-!
 # Uniform Kohnen–Zagier for `D > 0` (`λ = 6, 8, 10`; `Δ`, `ΔE₄`, `ΔE₄²`) and `L(Δ, 2, 4, 6) > 0`
@@ -32,6 +34,8 @@ cusp spaces (`S₁₂, S₁₆, S₁₈, S₂₀, S₂₂, S₂₆`).
 
 Sources: Kohnen–Zagier, *Invent. Math.* 64 (1981), Theorem 1. No named inputs. No novelty claimed.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory ModularForm
 open UpperHalfPlane hiding I

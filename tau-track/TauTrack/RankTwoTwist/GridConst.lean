@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankTwoTwist.GridCert
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import TauTrack.RankTwoTwist.GridCert
+public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # The constants of a grid certificate
@@ -16,6 +18,8 @@ import Mathlib.Analysis.Real.Pi.Bounds
 * `logs_of_check`: `log r = −log(1 − y)`, `y = 1 − 1/r`, by the partial sums of `Σ yⁱ/i` with
   Mathlib's remainder bound (`Real.abs_log_sub_add_sum_range_le`).
 -/
+
+@[expose] public section
 
 open Real Finset
 open TauTrack.TwistFamily.DerivSeries (xN xN_pos)

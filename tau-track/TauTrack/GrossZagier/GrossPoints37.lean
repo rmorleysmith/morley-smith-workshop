@@ -1,5 +1,7 @@
-import TauTrack.GrossZagier.Brandt37
-import TauTrack.GrossZagier.Orders37
+module
+
+public import TauTrack.GrossZagier.Brandt37
+public import TauTrack.GrossZagier.Orders37
 
 /-!
 # Gross points at 37: optimal embeddings, ternary forms, and the height-pairing form
@@ -39,6 +41,8 @@ novelty is claimed.
 
 S79 stage G0 (`docs/S79-HEEGNER-PLAN.md`, `GrossZagier/Sheet`).
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti
 open scoped MatrixGroups

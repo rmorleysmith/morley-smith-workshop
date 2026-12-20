@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankTwoTwist.GridFixed
+module
+
+public import TauTrack.RankTwoTwist.GridFixed
 
 /-!
 # A two-sided certificate for `Σ aₘ K(m x) > 0`
@@ -23,6 +25,8 @@ octave, from `1` to `2^J`. Then `e^{−x gⱼ} = wᵉ` with `w = e^{−x/D}` and
 Each `checkPoint` and `checkFinal` is a computation on natural numbers and rationals, verified by
 the kernel.
 -/
+
+@[expose] public section
 
 open Real Finset
 open TauTrack.BSDLadder.Rank389 (K K_nonneg)

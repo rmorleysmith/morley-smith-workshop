@@ -2,11 +2,13 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.CentralValue32.TwistFrickeLevel
-import TauTrack.S56.EulerCoeffBad
-import TauTrack.BSDBridge.LSeriesBridge
-import TauTrack.BSDLadder.NewformHalfDiff
-import TauTrack.Zeta12.Twists
+module
+
+public import TauTrack.CentralValue32.TwistFrickeLevel
+public import TauTrack.S56.EulerCoeffBad
+public import TauTrack.BSDBridge.LSeriesBridge
+public import TauTrack.BSDLadder.NewformHalfDiff
+public import TauTrack.Zeta12.Twists
 
 /-!
 # The `L`-function of a twist by `χ₋₈` of a curve of prime conductor
@@ -30,6 +32,8 @@ The coefficient identity itself is `LFunction_eq_chi8_mul_of_traces`: for integr
 `a_p(M) = χ₋₈(p) a_p(E)` at the odd primes and `a_{2^k}(M) = 0` give `aₙ(M) = χ₋₈(n) aₙ(E)` for
 every `n` (multiplicativity, the Hecke recurrence at the good primes, `a(N^e) = a_N^e` at `N`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex WeierstrassCurve TauCeti TauCeti.Multiquadratic ModularForm CongruenceSubgroup

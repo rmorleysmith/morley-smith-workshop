@@ -1,8 +1,10 @@
-import TauTrack.GrossZagier.Orders37
-import TauTrack.GrossZagier.HasseMinkowskiQuat
-import TauTrack.GrossZagier.QuadFieldConj
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Algebra.Module.ZLattice.Basic
+module
+
+public import TauTrack.GrossZagier.Orders37
+public import TauTrack.GrossZagier.HasseMinkowskiQuat
+public import TauTrack.GrossZagier.QuadFieldConj
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.Algebra.Module.ZLattice.Basic
 
 /-!
 # Maximal Orders, Mod-`p` Matrix Representations, and `h(B₃₇) = 3`
@@ -14,6 +16,8 @@ quaternion arithmetic and `Orders37` connecting ideals to `B₃₇ = (-2, -37)`,
 and classifies all left `R₁`-ideals into the three classes `R₁, I₁₂, I₁₃`
 (`leftIdeal_R1_three_classes`, i.e., `h(B₃₇) = 3`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.GrossZagier.GrossHeight37
 

@@ -1,11 +1,13 @@
-import TauTrack.Kolyvagin.HeegnerLocal
-import TauTrack.Kolyvagin.UnramifiedEvaluation
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Trace
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.LocalField
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Inertia
-import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel.ValuativeExtension
-import Mathlib.FieldTheory.Normal.Closure
+module
+
+public import TauTrack.Kolyvagin.HeegnerLocal
+public import TauTrack.Kolyvagin.UnramifiedEvaluation
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Trace
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.LocalField
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Inertia
+public import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel.ValuativeExtension
+public import Mathlib.FieldTheory.Normal.Closure
 
 /-!
 # The finite-singular relation: group, finite-field, and local core (B7)
@@ -36,6 +38,8 @@ B7 of `docs/CS-KOLYVAGIN-K1.md`):
 Classical: Gross, *Kolyvagin's work on modular elliptic curves* (1991), Propositions 3.7 and 6.2;
 Kolyvagin, *Euler systems* (1990).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

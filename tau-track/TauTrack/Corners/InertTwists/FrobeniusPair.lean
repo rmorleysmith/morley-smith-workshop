@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.RootFrobenius
+module
 
-import TauTrack.HeegnerDenom.SystemDenom
+public import TauTrack.Corners.InertTwists.RootFrobenius
+
+public import TauTrack.HeegnerDenom.SystemDenom
 
 /-!
 # Integral coordinate pairs related by Frobenius
@@ -12,6 +14,8 @@ import TauTrack.HeegnerDenom.SystemDenom
 Record the two local lifts explicitly. The resulting arithmetic works for
 both charts, including the half in the change of Weierstrass coordinates.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

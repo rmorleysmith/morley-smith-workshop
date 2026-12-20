@@ -1,7 +1,9 @@
-import TauTrack.Unramified.Approximation
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Singular
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.FieldTheory.Finite.Extension
+module
+
+public import TauTrack.Unramified.Approximation
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Singular
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.FieldTheory.Finite.Extension
 
 /-!
 # Norm-zero points of a split nodal cubic over a finite extension of a finite field
@@ -20,6 +22,8 @@ element `u` of order dividing `(q^n - 1) / (q - 1)` is a `(q - 1)`-th power.
 * `TauTrack.Unramified.exists_pow_eq_mul_of_prod_pow_eq_one`: Hilbert 90 for `kˣ`.
 * `TauTrack.Unramified.exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_node`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Unramified
 

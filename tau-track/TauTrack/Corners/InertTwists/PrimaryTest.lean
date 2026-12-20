@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauCeti.Algebra.Group.Primary.Card
-import TauTrack.Unramified.H1Torsion
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
+module
+
+public import TauCeti.Algebra.Group.Primary.Card
+public import TauTrack.Unramified.H1Torsion
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
 
 /-!
 # One finite test per prime
@@ -15,6 +17,8 @@ order of a single element would give an element of order p^(v_p(N)+1)
 in the tested group. Once the order of G is bounded the same layers are
 its full primary components. This applies even before finiteness of Ш is known.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti
 namespace TauTrack.Corners.InertTwists

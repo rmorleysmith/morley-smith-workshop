@@ -3,9 +3,11 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level113.Theta113
-import TauTrack.BSDLadder.PrimeLevelNewform
-import TauTrack.Siegel.EvenQuatGramCusp
+module
+
+public import TauTrack.Level113.Theta113
+public import TauTrack.BSDLadder.PrimeLevelNewform
+public import TauTrack.Siegel.EvenQuatGramCusp
 
 /-!
 # The rational newform `f_113` of level 113 and weight 2
@@ -14,6 +16,8 @@ Constructs `cusp113` as a `ℤ`-linear combination of `halfDiffCusp`s, promotes 
 TauCeti `Newform 113 2` via `TableEigen 113` (`S = 20`, `M = 361`), and proves
 `frickeSign = -1` (`a_113 = 1`, `f_113 ∣₂ W_113 = -f_113`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

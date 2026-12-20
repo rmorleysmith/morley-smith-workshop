@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.ChartConj
-import TauCeti.NumberTheory.NumberField.Quadratic.Units
+module
+
+public import TauTrack.Corners.InertTwists.ChartConj
+public import TauCeti.NumberTheory.NumberField.Quadratic.Units
 
 /-!
 # The 2-torsion over a quadratic field away from discriminant −4
@@ -13,6 +15,8 @@ in the cubic obtained by completing the square. Over K the quadratic
 factor cannot vanish unless K contains a primitive fourth root of unity.
 Consequently every Galois action fixes all of E(K)[2].
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ContCohomology TauTrack.Kolyvagin
 open TauTrack.BSDLadder.Level17 TauTrack.Level73 TauTrack.Level89 TauTrack.Level113

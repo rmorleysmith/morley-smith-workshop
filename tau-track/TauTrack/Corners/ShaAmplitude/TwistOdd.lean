@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankTwoTwist.TwistRule
-import TauTrack.RankTwoTwist.PairRule
-import TauTrack.Corners.Twists.RankZero
-import TauTrack.Corners.ShaAmplitude.Minimal
+module
+
+public import TauTrack.RankTwoTwist.TwistRule
+public import TauTrack.RankTwoTwist.PairRule
+public import TauTrack.Corners.Twists.RankZero
+public import TauTrack.Corners.ShaAmplitude.Minimal
 
 /-!
 # `aₙ(E^D) = χ_D(n) aₙ(E)` for every odd squarefree `D`, and Tate's side at rank `0`
@@ -32,6 +34,8 @@ Tate's side for a curve whose `L`-series is a twist with `L(f ⊗ χ_D, 1) ≠ 0
   finite and `L(f ⊗ χ_D, 1) = bsdQuotient(E)`.** The analytic half (order of vanishing `0`,
   leading coefficient the value) is proved; nothing is assumed about `E` beyond its coefficients.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open WeierstrassCurve TauCeti TauCeti.Multiquadratic ArithmeticFunction ModularForm

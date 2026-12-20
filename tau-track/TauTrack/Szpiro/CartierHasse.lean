@@ -1,7 +1,9 @@
-import TauTrack.Szpiro.HasseInvariant
-import Mathlib.RingTheory.PowerSeries.Derivative
-import Mathlib.RingTheory.PowerSeries.Expand
-import Mathlib.Algebra.Polynomial.Homogenize
+module
+
+public import TauTrack.Szpiro.HasseInvariant
+public import Mathlib.RingTheory.PowerSeries.Derivative
+public import Mathlib.RingTheory.PowerSeries.Expand
+public import Mathlib.Algebra.Polynomial.Homogenize
 
 /-!
 # Cartier's identity for a formal point
@@ -43,6 +45,8 @@ Write `n = (p − 1)/2`, `θ = q d/dq` (`theta`), and `c_k` for the coefficients
 * T. Honda, *Formal groups and zeta-functions*, Osaka J. Math. 5 (1968).
 * N. M. Katz, *Crystalline cohomology, Dieudonné modules, and Jacobi sums*, Tata Inst. (1981).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

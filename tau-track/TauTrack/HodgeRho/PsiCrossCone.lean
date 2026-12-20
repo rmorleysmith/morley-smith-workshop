@@ -1,4 +1,6 @@
-import TauTrack.HodgeRho.PsiCrossDictionary
+module
+
+public import TauTrack.HodgeRho.PsiCrossDictionary
 
 /-!
 # `Ψ` in the cone: two complex places of `ℚ(ζ₁₂)` and a character mod `12`
@@ -35,6 +37,8 @@ Classical sources: Hecke (1918, 1920) for Grössencharaktere as a finite charact
 infinity type; Lang, *Algebraic Number Theory*, Ch. VI §3 for lattice points in the cone;
 Washington, *Introduction to Cyclotomic Fields*, Ch. 2 for the embeddings of `ℚ(ζₙ)`.
 -/
+
+@[expose] public section
 
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding Polynomial
 open scoped ComplexConjugate

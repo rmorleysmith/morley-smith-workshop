@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankTwoTwist.KCert
+module
+
+public import TauTrack.RankTwoTwist.KCert
 
 /-!
 # `L″(F, 1) = 2x Σ aₘ K(m x)` for any weight-2 cusp form of root number `+1`
@@ -30,6 +32,8 @@ The second-derivative series is the rank-two case of J. Buhler, B. Gross, D. Zag
 conjecture of Birch and Swinnerton-Dyer for an elliptic curve of rank 3*, Math. Comp. 44 (1985),
 and of J. Cremona, *Algorithms for modular elliptic curves*, §2.13, recalled.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Real MeasureTheory Set Filter Topology Asymptotics

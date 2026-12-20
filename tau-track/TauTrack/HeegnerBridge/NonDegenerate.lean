@@ -1,4 +1,6 @@
-import TauTrack.HeegnerBridge.Bridge
+module
+
+public import TauTrack.HeegnerBridge.Bridge
 
 /-!
 # Non-degeneracy of large conductors
@@ -21,6 +23,8 @@ and also `det(P)² · D` for the integer matrix `P` expressing `(1, β)` in an i
 Auxiliary: the complex conjugation automorphism `σ` of `K` (`ι ∘ σ = conj ∘ ι`,
 `exists_conjAut`), and `Tr x = x + σ x`, `N x = x · σ x`.
 -/
+
+@[expose] public section
 
 open Polynomial NumberField ComplexConjugate Module
 open TauCeti TauCeti.GlobalNumberFields TauCeti.GlobalNumberFields.NumberFieldOrder

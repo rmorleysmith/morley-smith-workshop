@@ -1,6 +1,8 @@
-import TauTrack.BSDBridge.StrongBSDCurves
-import TauTrack.LocalTamagawa.Kolyvagin
-import TauTrack.LocalTamagawa.PrimePower
+module
+
+public import TauTrack.BSDBridge.StrongBSDCurves
+public import TauTrack.LocalTamagawa.Kolyvagin
+public import TauTrack.LocalTamagawa.PrimePower
 
 /-!
 # Strong BSD at prime level through the Tamagawa number
@@ -28,6 +30,8 @@ of `Δ` (`|Δ| = N^m`).
 * `strongBSD_curve19a1_of_tamagawa`, `strongBSD_curve17a1_of_tamagawa`,
   `strongBSD_curve11a1_of_tamagawa`: the three genus-one prime levels from the new theorem.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine IsDedekindDomain NumberField TauCeti
 open TauCeti.WorkedExamples (curve11a2)

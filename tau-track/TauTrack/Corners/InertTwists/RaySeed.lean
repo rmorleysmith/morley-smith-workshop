@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.RayConductor
-import TauTrack.Corners.InertTwists.RaySource
+module
+
+public import TauTrack.Corners.InertTwists.RayConductor
+public import TauTrack.Corners.InertTwists.RaySource
 
 /-!
 # One ramified lift per rational prime, with both auxiliaries witnessed
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

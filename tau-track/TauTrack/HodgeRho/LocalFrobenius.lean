@@ -1,8 +1,10 @@
-import TauTrack.HodgeRho.IsotypicFrobenius
-import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Frobenius
-import TauCeti.NumberTheory.LocalField.Padic
-import TauTrack.S54.Gauss27
-import TauTrack.S54.Gauss32
+module
+
+public import TauTrack.HodgeRho.IsotypicFrobenius
+public import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Frobenius
+public import TauCeti.NumberTheory.LocalField.Padic
+public import TauTrack.S54.Gauss27
+public import TauTrack.S54.Gauss32
 
 /-!
 # A genuine split Frobenius, and the Tate count with no hypothesis
@@ -45,6 +47,8 @@ Classical sources: Tate (1965), Pohlmann (1968) for the Tate conjecture on CM ab
 Deuring (1953), Shimura–Taniyama (1961) for Frobenius as the CM element; Silverman, *AEC* V.2.3.1
 and VII.7.1 for the local Frobenius relation (TauCeti).
 -/
+
+@[expose] public section
 
 open Module TauCeti WeierstrassCurve ValuativeRel IsLocalRing
 open scoped Classical TensorProduct

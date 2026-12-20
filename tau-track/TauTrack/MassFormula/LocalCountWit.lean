@@ -1,4 +1,6 @@
-import TauTrack.MassFormula.LocalCountFour
+module
+
+public import TauTrack.MassFormula.LocalCountFour
 
 /-!
 # Local counts: coprime indices, and residue data from witness tables
@@ -14,6 +16,8 @@ import TauTrack.MassFormula.LocalCountFour
 Classical (recalled): Eichler (1955); Voight, *Quaternion Algebras*, §17.4 and §42.2.
 No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion
 

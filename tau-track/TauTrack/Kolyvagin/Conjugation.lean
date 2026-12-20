@@ -1,10 +1,12 @@
-import TauTrack.Kolyvagin.ConjugationAction
-import TauTrack.Kolyvagin.LocalAtKolyvaginPrime
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Local
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.BaseChange
-import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Invariant
-import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Restriction
-import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
+module
+
+public import TauTrack.Kolyvagin.ConjugationAction
+public import TauTrack.Kolyvagin.LocalAtKolyvaginPrime
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Local
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.BaseChange
+public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Invariant
+public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Restriction
+public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
 
 /-!
 # The action of `Gal(F/k)` on `H¹(F, E[p])`
@@ -32,6 +34,8 @@ identification of separable closures. So `⟨σ a, σ b⟩` is the local invaria
 (`conj2_transport_explicitRes2`), and every class of `Br F` is such a restriction
 (`brRes_surjective`). So `σ` fixes `Br F`, and the local invariant is unchanged.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

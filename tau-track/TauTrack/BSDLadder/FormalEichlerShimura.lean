@@ -1,12 +1,14 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Charpoly
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FormalSeries.Hom
-import TauCeti.RingTheory.FormalGroup.Logarithm.Basic
-import TauCeti.RingTheory.FormalGroup.BaseChange
-import TauCeti.RingTheory.FormalGroup.ZSMul
-import TauCeti.RingTheory.FormalGroup.TopNilpotentPoint.Basic
-import TauCeti.RingTheory.FormalGroup.FunctionalEquation
-import TauCeti.RingTheory.PowerSeries.SubstInv
-import Mathlib.NumberTheory.Padics.RingHoms
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Charpoly
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FormalSeries.Hom
+public import TauCeti.RingTheory.FormalGroup.Logarithm.Basic
+public import TauCeti.RingTheory.FormalGroup.BaseChange
+public import TauCeti.RingTheory.FormalGroup.ZSMul
+public import TauCeti.RingTheory.FormalGroup.TopNilpotentPoint.Basic
+public import TauCeti.RingTheory.FormalGroup.FunctionalEquation
+public import TauCeti.RingTheory.PowerSeries.SubstInv
+public import Mathlib.NumberTheory.Padics.RingHoms
 
 /-!
 # Eichler–Shimura from a formal logarithm
@@ -47,6 +49,8 @@ relations are a functional equation for `L`.
 
 Lane D of the 8 Dec 2026 push.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.Isogeny
 

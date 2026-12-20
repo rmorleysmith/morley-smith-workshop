@@ -1,5 +1,7 @@
-import TauTrack.HeegnerBridge.System
-import TauTrack.HeegnerBridge.CMConj
+module
+
+public import TauTrack.HeegnerBridge.System
+public import TauTrack.HeegnerBridge.CMConj
 
 /-!
 # Condition (S4) of the Heegner system of a modular bridge
@@ -33,6 +35,8 @@ with `σ'_s` the Artin automorphism carrying the trivial class to `[𝔫'] u_s` 
 with its Fricke relation and Hecke relations; its only argument that is a field of the structure is
 the Frobenius congruence (S3), `hfrob`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField WeierstrassCurve
 open TauCeti TauCeti.ModularForm FixedDetMatrices ComplexConjugate

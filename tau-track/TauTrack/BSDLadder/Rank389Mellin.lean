@@ -1,6 +1,8 @@
-import TauTrack.BSDLadder.Rank389Factor
-import TauTrack.BSDLadder.Rank389Integrals
-import TauTrack.S52.Analytic389
+module
+
+public import TauTrack.BSDLadder.Rank389Factor
+public import TauTrack.BSDLadder.Rank389Integrals
+public import TauTrack.S52.Analytic389
 
 /-!
 # `Λ″(1) = 2 Σ aₙ K(n x)` for a newform of level 389 with root number `+1`
@@ -28,6 +30,8 @@ and of J. Cremona, *Algorithms for modular elliptic curves*, §2.13 (there with 
 
 Lane D of the 8 Dec 2026 push (round 2).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Real MeasureTheory Set Filter Topology Asymptotics

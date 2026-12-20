@@ -1,4 +1,6 @@
-import TauTrack.ShimuraKohnen.KernelConvergence
+module
+
+public import TauTrack.ShimuraKohnen.KernelConvergence
 
 /-!
 # The parity of the kernel, the twisted profile and its `T`-law (round 3, stage 1)
@@ -44,6 +46,8 @@ Classical: Kohnen, *Math. Ann.* 271 (1985); Borcherds, *Invent. Math.* 132 (1998
 Bruinier–Ono, *Adv. Math.* 246 (2013), Prop. 3.2 (twisted Siegel thetas) `[memory]`.
 No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex UpperHalfPlane TauCeti TauCeti.BinaryQuadraticForm
 open scoped ComplexConjugate MatrixGroups

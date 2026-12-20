@@ -1,4 +1,6 @@
-import TauTrack.GrossZagier.Orders11
+module
+
+public import TauTrack.GrossZagier.Orders11
 
 /-!
 # Gross points at 11: optimal embeddings, ternary forms, and the height-pairing form
@@ -33,6 +35,8 @@ Gross points are Gross's (*Heights and special values of L-series*, CMS Conf. Pr
 
 S79 stage G0 (`docs/S79-HEEGNER-PLAN.md`, `GrossZagier/Sheet`).
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti
 open scoped MatrixGroups

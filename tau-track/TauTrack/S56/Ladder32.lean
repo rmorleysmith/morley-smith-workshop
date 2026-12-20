@@ -1,6 +1,8 @@
-import TauTrack.S54.GaussCount
-import TauTrack.S54.Hodge16
-import TauTrack.S56.Ladder27
+module
+
+public import TauTrack.S54.GaussCount
+public import TauTrack.S54.Hodge16
+public import TauTrack.S56.Ladder27
 
 /-!
 # The ladder at `i`: `Σ αᵏ·q^{N(α)}` over the lattice points of `y² = x³ − x`
@@ -24,6 +26,8 @@ twice the `N`-th coefficient of `F_k = Σ_α αᵏ q^{N(α)}`.
 The sorting of `a_pᵏ` by rung, `pow_eq_rungs`, holds for any trace and norm and applies here
 unchanged. S56 stage 2 (`docs/S56-PLAN.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

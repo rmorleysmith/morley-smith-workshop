@@ -1,4 +1,6 @@
-import TauTrack.Kolyvagin.LocalInvolution
+module
+
+public import TauTrack.Kolyvagin.LocalInvolution
 
 /-!
 # Localization commutes with the Galois action
@@ -29,6 +31,8 @@ the square; so conjugation by `Φ` on `G_F` and by `g` on `G_{F₀}` correspond.
 two ways `E(k₀ˢ)[p] → E(Fˢ)[p]` around the square agree up to the identification of curves
 (TauCeti's `torsionCoeffBaseChange_torsionCoeffBaseChange`), and `ι` is equivariant for `Φ ↦ g`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

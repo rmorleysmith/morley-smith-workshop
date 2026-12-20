@@ -1,10 +1,12 @@
-import TauTrack.GenusOneBSD.Cubic76
-import TauTrack.S51.Rank389Exact
-import TauTrack.S51.ShaTwo
-import TauTrack.S52.ParityObstruction
-import TauTrack.S56.ShaTransfer
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import Mathlib.NumberTheory.Padics.RingHoms
+module
+
+public import TauTrack.GenusOneBSD.Cubic76
+public import TauTrack.S51.Rank389Exact
+public import TauTrack.S51.ShaTwo
+public import TauTrack.S52.ParityObstruction
+public import TauTrack.S56.ShaTransfer
+public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+public import Mathlib.NumberTheory.Padics.RingHoms
 
 /-!
 # The 2-Selmer group of 19a3 is trivial, rank 0, and `Ш(19a3)[2] = 0`
@@ -26,6 +28,8 @@ so the étale algebra `A = ℚ[T]⧸(f)` of the 2-descent is the cubic field of 
 * `finrank_point_curve19a3Model`, `finrank_point_curve19a3`: **`rank 19a3(ℚ) = 0`**.
 * `sha_torsionBy_two_curve19a3Model`, `sha_torsionBy_two_curve19a3`: **`Ш(19a3)[2] = 0`**.
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open TauTrack.S51 (placesAboveTwo valuation_two_of_notMem NormClass)

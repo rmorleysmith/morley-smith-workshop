@@ -1,7 +1,9 @@
-import TauTrack.S56.Sha27ThreeSelmerBound
-import TauTrack.S56.Sha27ThreeKernel
-import TauTrack.S56.BSD27Local
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Finite
+module
+
+public import TauTrack.S56.Sha27ThreeSelmerBound
+public import TauTrack.S56.Sha27ThreeKernel
+public import TauTrack.S56.BSD27Local
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Finite
 
 /-!
 # `Ш(E)[φ] = 0`
@@ -30,6 +32,8 @@ With `#Sel_φ ≤ 3` (stage F), `3 · #Ш(E)[φ] ≤ 3`, so `Ш(E)[φ] = 0`, and
 * `three_le_natCard_point_E27Q'`: `#E'(ℚ) ≥ 3`.
 * `shafarevichTateGroupKer_phi27_eq_bot`: **`Ш(E)[φ] = 0`**.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine IsDedekindDomain TauCeti TauCeti.ContCohomology
 open scoped NumberField

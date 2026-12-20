@@ -1,9 +1,11 @@
-import TauTrack.GaloisSelmer.FLRankOne
-import Mathlib.NumberTheory.Padics.Complex
-import Mathlib.Algebra.CharP.Quotient
-import TauCeti.NumberTheory.Padics.AlgebraicClosure.Basic
-import TauCeti.NumberTheory.Padics.AlgebraicClosure.ResidueField
-import TauCeti.Topology.Algebra.Valued.Integer
+module
+
+public import TauTrack.GaloisSelmer.FLRankOne
+public import Mathlib.NumberTheory.Padics.Complex
+public import Mathlib.Algebra.CharP.Quotient
+public import TauCeti.NumberTheory.Padics.AlgebraicClosure.Basic
+public import TauCeti.NumberTheory.Padics.AlgebraicClosure.ResidueField
+public import TauCeti.Topology.Algebra.Valued.Integer
 
 /-!
 # The wild period `O_{ℚ̄_p}/p` for Fontaine–Laffaille
@@ -28,6 +30,8 @@ on `A` is the period object; FLRankOne computed on the tame model `k[π]/(π^{p�
 
 Classical: Fontaine–Laffaille (1982); Serre (1972) for the fundamental character.
 -/
+
+@[expose] public section
 
 open Polynomial IsLocalRing TauCeti
 open scoped Valued

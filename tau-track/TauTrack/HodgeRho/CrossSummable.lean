@@ -1,6 +1,8 @@
-import TauTrack.HodgeRho.CrossTerm
-import TauTrack.Hub.RHPencil
-import TauTrack.S69.PsiLSeries
+module
+
+public import TauTrack.HodgeRho.CrossTerm
+public import TauTrack.Hub.RHPencil
+public import TauTrack.S69.PsiLSeries
 
 /-!
 # The cross term converges on `Re s > 2` and does not vanish there
@@ -41,6 +43,8 @@ be nonzero on the whole half-plane.
 What remains of the named input `ContinuesToTwo crossFunC` is the edge `Re s = 2` itself:
 continuation to a neighbourhood of `s = 2`, and `L(2) ≠ 0` (`CrossEdge.lean`).
 -/
+
+@[expose] public section
 
 open ArithmeticFunction PowerSeries
 

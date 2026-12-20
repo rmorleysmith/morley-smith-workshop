@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.Traces389Honda
-import TauTrack.BSDLadder.X0ThirtySevenCurve
+module
+
+public import TauTrack.BSDLadder.Traces389Honda
+public import TauTrack.BSDLadder.X0ThirtySevenCurve
 
 /-!
 # `X₀(389)` covers 389a1: the weight-20 identity from 651 coefficients, by Sturm's bound
@@ -37,6 +39,8 @@ Shimura (1958) for the congruence relation; D. Zagier (1985) for the parametriza
 
 Lane D of the 8 Dec 2026 push, round 5.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

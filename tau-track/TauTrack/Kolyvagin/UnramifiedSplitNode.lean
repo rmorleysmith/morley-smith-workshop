@@ -1,5 +1,7 @@
-import TauTrack.Kolyvagin.UnramifiedGood
-import TauTrack.Unramified.CohomologySplitNode
+module
+
+public import TauTrack.Kolyvagin.UnramifiedGood
+public import TauTrack.Unramified.CohomologySplitNode
 
 /-!
 # Descent classes at unramified places of split multiplicative reduction
@@ -19,6 +21,8 @@ coboundary of `P`, because `p • D.Q g = g • P - P`. So
 
 * `DescentDatum.pointRes_classQ_eq_zero_of_unramified_splitNode`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

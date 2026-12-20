@@ -1,4 +1,6 @@
-import TauTrack.HodgeRho.PsiCrossDictionary
+module
+
+public import TauTrack.HodgeRho.PsiCrossDictionary
 
 /-!
 # Holomorphic weights at two complex places: `z₁^k z₂^l` on Mathlib's fundamental cone
@@ -21,6 +23,8 @@ import TauTrack.HodgeRho.PsiCrossDictionary
 Classical sources: Hecke, *Eine neue Art von Zetafunktionen …* II (1920), for Grössencharaktere
 of arbitrary infinity type; Lang, *Algebraic Number Theory*, Ch. VI §3.
 -/
+
+@[expose] public section
 
 open NumberField MeasureTheory Bornology Module NumberField.InfinitePlace
 open NumberField.mixedEmbedding NumberField.mixedEmbedding.fundamentalCone

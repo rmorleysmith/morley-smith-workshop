@@ -1,5 +1,7 @@
-import TauTrack.S69.PsiPrimes
-import TauTrack.S69.RankinTate
+module
+
+public import TauTrack.S69.PsiPrimes
+public import TauTrack.S69.RankinTate
 
 /-!
 # `L(ψ, s)` over the ideals of `ℤ[ζ₁₂]` is `L_RS`
@@ -25,6 +27,8 @@ Then `L(ψ, t) = L_RS(t)` (`LSeries_psi_eq`), `Λ_ψ` is the completion of the i
 (`completedRS_eq_psi`), and Hecke's functional equation with Tate's root number holds for it
 (`completedRS_four_sub_tateW`).
 -/
+
+@[expose] public section
 
 open NumberField Ideal TauCeti PowerSeries
 open scoped nonZeroDivisors LSeries.notation

@@ -1,6 +1,8 @@
-import TauTrack.HeegnerBridge.Trace
-import TauCeti.NumberTheory.ModularForms.Fricke.Conjugation
-import Mathlib.LinearAlgebra.Vandermonde
+module
+
+public import TauTrack.HeegnerBridge.Trace
+public import TauCeti.NumberTheory.ModularForms.Fricke.Conjugation
+public import Mathlib.LinearAlgebra.Vandermonde
 
 /-!
 # Every function on `X₀(N)` is rational in `j` and one separating function
@@ -28,6 +30,8 @@ are needed, so the statement holds over every coefficient ring.
 * `exists_rational_expression`: the displayed identity, for all points of the fibre.
 * `IsGamma0Fn.baseChange`: enlarging the coefficient ring.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane Filter CongruenceSubgroup
 open TauCeti TauCeti.ModularForm FixedDetMatrices

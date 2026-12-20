@@ -1,8 +1,10 @@
-import TauTrack.Siegel.JacobiSL2
-import TauTrack.RankinSelberg.CosetSum
-import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
-import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.UniformConvergence
+module
+
+public import TauTrack.Siegel.JacobiSL2
+public import TauTrack.RankinSelberg.CosetSum
+public import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.UniformConvergence
 
 /-!
 # Round 13, steps (p1)–(p2): the Jacobi Poincaré series of weight 10, index 1, at `(n, r) = (1, 0)`
@@ -40,6 +42,8 @@ series is in `PoincareFour` (8 Dec 2026).
 Sources: Eichler–Zagier, *The theory of Jacobi forms* (1985), §§1–2 (Poincaré series, Thm. 2.3)
 `[memory]`; Gross–Kohnen–Zagier, *Math. Ann.* 278 (1987), §II.2 `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set
 open scoped Real MatrixGroups

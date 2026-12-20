@@ -1,6 +1,8 @@
-import TauTrack.S73.HurwitzOrbitsQuadratic
-import TauTrack.S73.OptimalEmbeddingsCount
-import TauCeti.NumberTheory.QuadraticOrder.NormOne
+module
+
+public import TauTrack.S73.HurwitzOrbitsQuadratic
+public import TauTrack.S73.OptimalEmbeddingsCount
+public import TauCeti.NumberTheory.QuadraticOrder.NormOne
 
 /-!
 # Counting optimal embeddings into the Hurwitz order (S73 route B, B6)
@@ -17,6 +19,8 @@ For `D < 0` and Tau Ceti's order `O_D`:
 
 Classical: Eichler (1955); Vignéras (1980, Ch. III §5). No novelty is claimed.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

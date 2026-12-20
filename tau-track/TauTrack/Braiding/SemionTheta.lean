@@ -1,5 +1,7 @@
-import TauTrack.Braiding.HeatFourteen
-import TauTrack.Braiding.MetaplecticExamples
+module
+
+public import TauTrack.Braiding.HeatFourteen
+public import TauTrack.Braiding.MetaplecticExamples
 
 /-!
 # The theta components of `φ_{10,1}` are `±η¹⁸` times the semion thetas
@@ -21,6 +23,8 @@ With `ϑ_{9}(η¹⁸) = 0` (from Mathlib's `logDeriv_eta_eq_E2`), the second-ord
 the modular differential equation whose indicial roots for `θ/η` are `−1/24, 5/24`: central charge
 `c = 1` and conformal weights `0, 1/4`, the characters of `SU(2)₁` (the semion).
 -/
+
+@[expose] public section
 
 open Complex ModularForm
 open scoped Real

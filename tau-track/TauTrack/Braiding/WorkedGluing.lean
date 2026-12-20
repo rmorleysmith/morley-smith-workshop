@@ -1,8 +1,10 @@
-import TauTrack.Braiding.Gluing
-import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Plus
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.RankSixteen
-import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Basic
-import TauTrack.Hub.CodeTheta
+module
+
+public import TauTrack.Braiding.Gluing
+public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Plus
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.RankSixteen
+public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Basic
+public import TauTrack.Hub.CodeTheta
 
 /-!
 # Worked gluings: `Dₙ ⊂ Dₙ⁺` (`E₈`, `D₁₆⁺`) and Construction A (S76)
@@ -33,6 +35,8 @@ cosets give the weight enumerator (Conway–Sloane Ch. 7; Broué–Enguehard 197
 subgroups with Tau Ceti's `checkerboardSpinorSubgroup` and code subgroup through
 `ratModelDiscriminantGroupEquiv`, and the coset values `θ_{c̃ + A(0)} = A^{n − wt c} B^{wt c}`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

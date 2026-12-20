@@ -1,10 +1,12 @@
-import TauTrack.Heegner.Level37Tables
-import TauTrack.BSDLadder.X0ThirtySevenCurve
-import TauTrack.S52.EtaPairForm
-import TauTrack.S48.EtaCongruence
-import TauTrack.S51.EtaQuotientPrime
-import TauCeti.NumberTheory.ModularForms.Degeneracy
-import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+module
+
+public import TauTrack.Heegner.Level37Tables
+public import TauTrack.BSDLadder.X0ThirtySevenCurve
+public import TauTrack.S52.EtaPairForm
+public import TauTrack.S48.EtaCongruence
+public import TauTrack.S51.EtaQuotientPrime
+public import TauCeti.NumberTheory.ModularForms.Degeneracy
+public import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
 
 /-!
 # Eta products, `E₄(z)`, `E₄(37z)` and `θ_A − θ_B` as modular forms on `Γ₀(37)`
@@ -30,6 +32,8 @@ Classical sources: Euler's pentagonal number theorem; the eta-quotient criterion
 M. Newman (1957–59) and G. Ligozat (1975) as in K. Ono, *The web of modularity*, Thm. 1.64.
 Lane D, S79 (8 Dec 2026).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

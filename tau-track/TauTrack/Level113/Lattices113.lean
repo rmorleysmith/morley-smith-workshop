@@ -3,7 +3,9 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Siegel.EvenQuatGramCusp
+module
+
+public import TauTrack.Siegel.EvenQuatGramCusp
 
 /-!
 # 16 quaternary maximal-order Gram matrices of discriminant 113
@@ -11,6 +13,8 @@ import TauTrack.Siegel.EvenQuatGramCusp
 Fricke-closed family `g113_0, …, g113_15 : EvenQuatGram 113` of level 113
 and determinant `113²`, spanning `M₂(Γ₀(113))` (`dim = 10`).
 -/
+
+@[expose] public section
 
 open Matrix
 

@@ -1,5 +1,7 @@
-import Mathlib.Algebra.Quaternion
-import TauTrack.Siegel.KleinQuadric
+module
+
+public import Mathlib.Algebra.Quaternion
+public import TauTrack.Siegel.KleinQuadric
 
 /-!
 # The ternary split of `Λ²` of a quaternion algebra
@@ -34,6 +36,8 @@ The identities are classical: `Λ²` of a quaternary quadratic space splits thro
 spaces by `x ↦ g x ḡ` on the left and on the right. No novelty is claimed; the use made of them is
 the ternary factorisation of genus-2 orbital sums (`TernarySplit/Count.lean`, `Glue37.lean`).
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 open TauTrack.Siegel.KleinQuadric

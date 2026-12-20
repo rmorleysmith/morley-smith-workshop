@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.Level11BSDConsolidation
-import TauTrack.Index11.AllPrimes
+module
+
+public import TauTrack.BSDLadder.Level11BSDConsolidation
+public import TauTrack.Index11.AllPrimes
 
 /-!
 # `Ш(11a1/ℚ)[p] = 0` for every prime inert in `ℚ(√−7)` or in `ℚ(√−2)`
@@ -23,6 +25,8 @@ Kolyvagin's theorem for 11a1 (`kolyvagin_11a1_Kneg7_unconditional`,
   (`(−7/p) = (−8/p) = 1`); `birchSwinnertonDyer_curve11a2_of_sha_mod` is the congruence form,
   `p ≡ 1, 2, 4 (mod 7)` and `p ≡ 1, 3 (mod 8)`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti TauCeti.WorkedExamples
 

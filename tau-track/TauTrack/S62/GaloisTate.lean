@@ -1,5 +1,7 @@
-import TauTrack.S62.TatePole
-import TauTrack.S51.ProductEndomorphisms
+module
+
+public import TauTrack.S62.TatePole
+public import TauTrack.S51.ProductEndomorphisms
 
 
 /-!
@@ -66,6 +68,8 @@ fixes the graph of `[i]` when `p ≡ 1 (mod 4)` and sends it to the graph of `[�
 
 S62 stage (e″) (`docs/S62-PLAN.md`).
 -/
+
+@[expose] public section
 
 open Polynomial
 

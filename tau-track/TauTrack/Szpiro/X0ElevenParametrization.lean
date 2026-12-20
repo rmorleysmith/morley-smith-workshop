@@ -1,8 +1,10 @@
-import TauTrack.Szpiro.X0ElevenCurve
-import TauTrack.Szpiro.CurveLift
-import TauTrack.Szpiro.ModularDegree11
-import TauTrack.Manin.Level11Lattice
-import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
+module
+
+public import TauTrack.Szpiro.X0ElevenCurve
+public import TauTrack.Szpiro.CurveLift
+public import TauTrack.Szpiro.ModularDegree11
+public import TauTrack.Manin.Level11Lattice
+public import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
 
 /-!
 # The modular parametrization of 11a1, with Manin constant `1`
@@ -66,6 +68,8 @@ Witness: `scripts/numerics/szpiro_x0_11_parametrization.py` (exact `q`-series id
 * B. Edixhoven, *On the Manin constants of modular elliptic curves*, Progr. Math. 89 (1991).
 * J. E. Cremona, *Algorithms for Modular Elliptic Curves*, 2nd ed., §2.14 and the tables.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti CongruenceSubgroup Matrix.SpecialLinearGroup ModularGroup Complex Filter

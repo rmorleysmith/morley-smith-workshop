@@ -1,4 +1,6 @@
-import TauTrack.S52.Hecke37
+module
+
+public import TauTrack.S52.Hecke37
 
 /-!
 # The coefficients of `cusp37a` up to `q⁴⁰`, and a bound for all of them
@@ -22,6 +24,8 @@ the series for `L′(f, 1)` uses the first forty coefficients exactly.
 
 Lane D of the 8 Dec 2026 push (`docs/S52-PROGRESS.md`, sheet CS-L37, item (B)).
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti
 open scoped MatrixGroups

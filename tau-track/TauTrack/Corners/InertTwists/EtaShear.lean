@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.PencilTwists
-import TauTrack.Tones.EtaCharacter
-import TauTrack.LevelEleven.EtaSq
+module
+
+public import TauTrack.Corners.InertTwists.PencilTwists
+public import TauTrack.Tones.EtaCharacter
+public import TauTrack.LevelEleven.EtaSq
 
 /-!
 # The η² multiplier of the twist shear
@@ -14,6 +16,8 @@ For a negative twist sign there is a unique lower unipotent shear matching
 the two pencils. Its η² multiplier recovers the original trace modulo twelve.
 The choice of a lower unipotent matrix matters here.
 -/
+
+@[expose] public section
 
 open Complex ModularGroup Matrix.SpecialLinearGroup
 open scoped ModularForm MatrixGroups Real

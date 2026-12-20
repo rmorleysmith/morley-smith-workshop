@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankTwoTwist.TwistRule
+module
+
+public import TauTrack.RankTwoTwist.TwistRule
 
 /-!
 # Tables of `aₙ(E)` for a curve of prime conductor, checked by the kernel
@@ -20,6 +22,8 @@ They are computed here from a list `tbl`, checked entry by entry against a witne
 `table_sound` proves `aₙ(E) = tbl[n]` for `n ≤ M` from the checks, by strong induction.
 `twistList` multiplies the table by `χ₋q(n) = (n/q)` (`TwistRule.LFunction_twist`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve Finset ArithmeticFunction
 open TauTrack.GrossPrime (eulerChi legendreSym_eq_eulerChi)

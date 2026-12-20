@@ -1,7 +1,9 @@
-import TauTrack.ShimuraKohnen.LiftIntegralD
-import TauTrack.ShimuraKohnen.AdjointFourier
-import TauTrack.ShimuraKohnen.AdjointDecay
-import TauTrack.ShimuraKohnen.PoincarePairing
+module
+
+public import TauTrack.ShimuraKohnen.LiftIntegralD
+public import TauTrack.ShimuraKohnen.AdjointFourier
+public import TauTrack.ShimuraKohnen.AdjointDecay
+public import TauTrack.ShimuraKohnen.PoincarePairing
 
 /-!
 # Generic adjoint, decay at `i∞`, and `PlusPair` for any `KDatum`
@@ -24,6 +26,8 @@ uniformly to any `T : KDatum`, reusing `kerCv`, `kerCv_le`, `kerCv_mul_norm_le`,
 
 No named inputs. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

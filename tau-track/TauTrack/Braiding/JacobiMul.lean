@@ -1,6 +1,8 @@
-import TauTrack.Siegel.JacobiDimEq
-import TauTrack.Siegel.JacobiIndexOne
-import TauTrack.S55.EisensteinTable
+module
+
+public import TauTrack.Siegel.JacobiDimEq
+public import TauTrack.Siegel.JacobiIndexOne
+public import TauTrack.S55.EisensteinTable
 
 /-!
 # A Jacobi form times a level-one modular form, and the non-cusp part of `J_{k,1}`
@@ -33,6 +35,8 @@ splitting into an Eisenstein part and cusp forms by the constant term `c(0, 0)`)
 the module structure on the corpus `Siegel.JacobiForm` and the splitting off of the constant term
 in index one.
 -/
+
+@[expose] public section
 
 open Complex ModularForm
 open UpperHalfPlane hiding I

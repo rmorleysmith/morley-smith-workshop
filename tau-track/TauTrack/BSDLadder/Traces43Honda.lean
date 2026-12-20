@@ -1,7 +1,9 @@
-import TauTrack.BSDLadder.X0FortyThreeCurve
-import TauTrack.BSDLadder.Curve43a1
-import TauTrack.BSDLadder.HondaParametrization
-import TauTrack.BSDLadder.EichlerShimura37
+module
+
+public import TauTrack.BSDLadder.X0FortyThreeCurve
+public import TauTrack.BSDLadder.Curve43a1
+public import TauTrack.BSDLadder.HondaParametrization
+public import TauTrack.BSDLadder.EichlerShimura37
 
 /-!
 # Eichler–Shimura and modularity for 43a1, by Honda's route
@@ -49,6 +51,8 @@ No named inputs.
 
 Templates: `EichlerShimura37.lean`, `Traces389Honda.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open PowerSeries WeierstrassCurve TauCeti HeckeRing.GL2

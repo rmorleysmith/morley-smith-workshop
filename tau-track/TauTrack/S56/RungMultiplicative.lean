@@ -1,5 +1,7 @@
-import TauTrack.S56.Ladder32
-import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+module
+
+public import TauTrack.S56.Ladder32
+public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 
 /-!
 # The rungs at `i` are multiplicative on coprime norms
@@ -28,6 +30,8 @@ not proved here.
 The multiplicativity of the coefficients of a Hecke character is classical (Hecke); the statement
 here is for the lattice sums `rung4` of this corpus. S56 stage 4(d) (`docs/S56-PLAN.md`).
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,5 +1,7 @@
-import TauTrack.Braiding.Milgram
-import TauTrack.Braiding.Cyclic
+module
+
+public import TauTrack.Braiding.Milgram
+public import TauTrack.Braiding.Cyclic
 
 /-!
 # The rank-one lattice `⟨2N⟩`: its form, its braiding, its central charge (S76)
@@ -22,6 +24,8 @@ TauCeti's `rankOne (2N)` is the even lattice `ℤ` with `x ↦ 2Nx²`. Its discr
 `Braiding/RankOneSiegel.lean` identifies the same Gauss sum with `gauss4N N 1` of the plus-space
 files.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

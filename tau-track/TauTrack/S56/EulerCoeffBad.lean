@@ -1,4 +1,6 @@
-import TauTrack.S56.EulerCoeff
+module
+
+public import TauTrack.S56.EulerCoeff
 
 /-!
 # The Euler factor at a prime of bad reduction, and the factor of 11a2 at 11
@@ -28,6 +30,8 @@ TauCeti's `localPolynomial_eq_of_not_hasGoodReduction`: at bad reduction the loc
 The reduction types and the uniform formula are TauCeti's (`LocalPolynomial.lean`); Mathlib's
 `localPolynomial` is the definition. S75, task T2.2 (`docs/ZETA-TATE-CONSOLIDATION.md`).
 -/
+
+@[expose] public section
 
 open IsDedekindDomain NumberField ArithmeticFunction IsLocalRing Polynomial
 open Rat.HeightOneSpectrum

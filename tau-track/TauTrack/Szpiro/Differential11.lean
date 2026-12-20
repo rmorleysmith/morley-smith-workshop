@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.Velu11
+module
+
+public import TauTrack.BSDLadder.Velu11
 
 /-!
 # Vélu's isogeny `11a3 → 11a1` preserves the invariant differential
@@ -28,6 +30,8 @@ equation of the curve. Hence `dX/(2Y + 1) = r dx/((2y + 1) r) = dx/(2y + 1)`.
   that the pull-back of `ω₁` is the invariant differential of `X₁(11)` is Stevens' statement that
   `X₁(11)` is the optimal curve for the Manin constant in this isogeny class (Stevens 1989).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti Polynomial
 

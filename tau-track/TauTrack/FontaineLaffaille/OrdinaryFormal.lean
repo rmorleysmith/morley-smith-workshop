@@ -1,5 +1,7 @@
-import TauTrack.FontaineLaffaille.SupersingularCurve
-import TauTrack.FontaineLaffaille.PeriodFrob
+module
+
+public import TauTrack.FontaineLaffaille.SupersingularCurve
+public import TauTrack.FontaineLaffaille.PeriodFrob
 
 /-!
 # Good ordinary reduction: the connected part `Ê[p] ↪ T*(M_1(−ā⁻¹))`
@@ -34,6 +36,8 @@ So `Ê[p]`, when nonzero, is the line `ω ⊗ unr(ā⁻¹)`.
 Classical: Serre (1972), §1.11 (ordinary reduction: inertia acts on the connected part of
 `E[p]` by `ω`); Fontaine–Laffaille (1982); Lubin–Tate (1966) for the Newton polygon of `[p]`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve PowerSeries CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule
 open scoped Valued

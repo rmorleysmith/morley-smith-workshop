@@ -1,7 +1,9 @@
-import TauTrack.Index11.HeightBoundTwists
-import TauTrack.Index11.IntegralDescent
-import TauTrack.Index11.IntegralPoints
-import TauTrack.Index11.Saturation
+module
+
+public import TauTrack.Index11.HeightBoundTwists
+public import TauTrack.Index11.IntegralDescent
+public import TauTrack.Index11.IntegralPoints
+public import TauTrack.Index11.Saturation
 
 /-!
 # The minus parts of the Heegner points of 11a1 are divisible by no `n ≥ 3`
@@ -31,6 +33,8 @@ The proof, for `T` one of the two points and `n • R = T` with `n ≥ 3`:
 
 This is item 3 of `docs/CS-K3-INDEX-11.md` §4 (all primes at once).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 

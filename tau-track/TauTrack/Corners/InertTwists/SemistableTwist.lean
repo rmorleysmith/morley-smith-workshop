@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.NodeDescent
+module
+
+public import TauTrack.Corners.InertTwists.NodeDescent
 
 /-!
 # All finite places for prime twists of semistable integral equations
@@ -12,6 +14,8 @@ the original discriminant. There is no restriction on the number of nodes,
 their splitting, or ramification of the quadratic field at those nodes.
 Use Tate's algorithm at q and the multiplicative index at every old node.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti IsDedekindDomain NumberField ValuativeRel IsLocalRing
 open TauTrack.Corners.BSD99 TauTrack.Kolyvagin TauTrack.KolyvaginDeep

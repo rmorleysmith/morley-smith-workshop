@@ -1,10 +1,12 @@
-import TauTrack.Unramified.CohomologySplitNode
-import TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial
-import TauCeti.AlgebraicGeometry.EllipticCurve.NodePolynomial
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Unramified
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.TateAlgorithm
-import TauCeti.Algebra.Polynomial.QuadraticDiscriminant
-import TauCeti.NumberTheory.LocalField.Henselian
+module
+
+public import TauTrack.Unramified.CohomologySplitNode
+public import TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial
+public import TauCeti.AlgebraicGeometry.EllipticCurve.NodePolynomial
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Unramified
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.TateAlgorithm
+public import TauCeti.Algebra.Polynomial.QuadraticDiscriminant
+public import TauCeti.NumberTheory.LocalField.Henselian
 
 /-!
 # Unramified cocycles at split multiplicative reduction, through the Tamagawa number
@@ -36,6 +38,8 @@ Nothing relates `p` to the residue characteristic of `L`.
 * `TauTrack.LocalTamagawa.isCoboundary₁_of_unramified_of_splitMultiplicative`: an unramified
   cocycle `c` with `p • c` a coboundary is a coboundary when `p ∤ v_L(Δ_min)`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import TauTrack.S52.HodgeType
+module
+
+public import TauTrack.S52.HodgeType
 
 /-!
 # `E²`, `E³`, `E_i²`, `E_i³` through the bridge
@@ -16,6 +18,8 @@ same statements hold in Mathlib's exterior powers.
 
 S52 queue row 10 (`docs/S52-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open TauTrack.S51.CodimTwo Module
 

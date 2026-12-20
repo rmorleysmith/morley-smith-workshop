@@ -1,14 +1,16 @@
-import TauTrack.FontaineLaffaille.TateModel
-import TauTrack.FontaineLaffaille.OmegaTwo
-import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Hom
-import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Torsion.Free
-import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Torsion.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Height.Supersingular
-import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Order
-import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ZSMul
-import TauCeti.NumberTheory.Padics.Complex.Basic
-import TauCeti.RingTheory.Huber.Normed
-import TauCeti.Topology.Algebra.Valued.NormedValued
+module
+
+public import TauTrack.FontaineLaffaille.TateModel
+public import TauTrack.FontaineLaffaille.OmegaTwo
+public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Hom
+public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Torsion.Free
+public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Torsion.Basic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Height.Supersingular
+public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Order
+public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ZSMul
+public import TauCeti.NumberTheory.Padics.Complex.Basic
+public import TauCeti.RingTheory.Huber.Normed
+public import TauCeti.Topology.Algebra.Valued.NormedValued
 
 /-!
 # Supersingular reduction: `E[p] = Ê[p]` on the circle `‖t‖^{p²−1} = ‖p‖`
@@ -39,6 +41,8 @@ in `ℂ_p` through TauCeti's formal group of `E` over `𝓞_ℂ_p` with the `(ϖ
 Classical: Serre (1972), §1.10–1.11 (`E[p]` for supersingular reduction, the slope
 `1/(p² − 1)`); Lubin–Tate (1966) for formal groups; Silverman, *AEC* IV, VII.2.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve PowerSeries
 

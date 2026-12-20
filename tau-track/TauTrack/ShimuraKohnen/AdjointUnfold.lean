@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.AdjointFourier
-import TauCeti.NumberTheory.BinaryQuadraticForm.Split.Classes
+module
+
+public import TauTrack.ShimuraKohnen.AdjointFourier
+public import TauCeti.NumberTheory.BinaryQuadraticForm.Split.Classes
 
 /-!
 # Stage (d2) of Kohnen–Zagier at `D = −4`: the forms of discriminant `16` and the unfolding
@@ -31,6 +33,8 @@ discriminant; here it unfolds the Kohnen–Zagier adjoint at `D = 4`.
 Sources: Zagier, *Invent. Math.* 30 (1975), §§2–3; Kohnen–Zagier, *Invent. Math.* 64 (1981), §II
 `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

@@ -1,5 +1,7 @@
-import TauTrack.Braiding.Bicharacter
-import Mathlib.GroupTheory.OrderOfElement
+module
+
+public import TauTrack.Braiding.Bicharacter
+public import Mathlib.GroupTheory.OrderOfElement
 
 /-!
 # Quadratic forms of bicharacters; odd order (S76)
@@ -12,6 +14,8 @@ is the only symmetric one (`QuadForm.halfPolar_ofBichar`). On an element of orde
 squares to one (`bichar_diag_sq`), and a bicharacter with trivial symmetrisation has a character
 of order at most two on its diagonal (`diagHom_sq`): the parity.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

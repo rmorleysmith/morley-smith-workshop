@@ -3,15 +3,19 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level113.X0113
-import TauTrack.BSDLadder.PrimeLevelCurve
-import TauTrack.HeegnerDenom.HondaUnit
-import TauTrack.Manin.LevelN
-import TauTrack.NeumannSetzer.Descent
+module
+
+public import TauTrack.Level113.X0113
+public import TauTrack.BSDLadder.PrimeLevelCurve
+public import TauTrack.HeegnerDenom.HondaUnit
+public import TauTrack.Manin.LevelN
+public import TauTrack.NeumannSetzer.Descent
 
 /-!
 # Eichler–Shimura and modularity for `113a1` (working model `[1, -2, 0, 4, -7]`)
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open PowerSeries WeierstrassCurve TauCeti TauCeti.ModularForm FixedDetMatrices HeckeRing.GL2

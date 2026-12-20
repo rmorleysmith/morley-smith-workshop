@@ -1,6 +1,8 @@
-import TauTrack.HeegnerBridge.ConjJ
-import TauTrack.HeegnerBridge.Bridge
-import TauTrack.Kolyvagin.RingClassDihedral
+module
+
+public import TauTrack.HeegnerBridge.ConjJ
+public import TauTrack.HeegnerBridge.Bridge
+public import TauTrack.Kolyvagin.RingClassDihedral
 
 /-!
 # Complex conjugation on singular moduli and on Heegner points
@@ -27,6 +29,8 @@ main theorem of complex multiplication give
 a Heegner point for `(𝔫', u)` (`isHeegnerPoint_J_smul`): `j(−τ̄) = conj j(c) = j(u)` and
 `j(−Nτ̄) = conj j([𝔫]c) = j([𝔫]⁻¹u) = j([𝔫']u)`. No count of roots of `Φ_N` is needed.
 -/
+
+@[expose] public section
 
 open Polynomial UpperHalfPlane CongruenceSubgroup NumberField ComplexConjugate
 open TauCeti TauCeti.ModularForm

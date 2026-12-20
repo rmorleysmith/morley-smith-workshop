@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.LiftZeroM3
-import TauTrack.ShimuraKohnen.GaussAllD
+module
+
+public import TauTrack.ShimuraKohnen.LiftZeroM3
+public import TauTrack.ShimuraKohnen.GaussAllD
 
 /-!
 # Phase C.1: the `(0, n)`-terms of the uniform `D < 0` lift
@@ -26,6 +28,8 @@ form `H : PlusCuspForm ((lam : ℤ) + 1)`.
 
 No named inputs.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory TauCeti.Multiquadratic
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

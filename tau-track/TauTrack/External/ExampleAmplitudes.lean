@@ -2,14 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.Package1719
-import TauTrack.Corners.ShaAmplitude.Package73
-import TauTrack.Corners.ShaAmplitude.Package89
-import TauTrack.Corners.ShaAmplitude.Package113
-import TauTrack.GrossPrime.Q17GrossPrimeD
-import TauTrack.GrossPrime.Q89GrossPrimeD
-import TauTrack.GrossPrime.Q113GrossPrimeD
-import TauTrack.RankLadder.Rung4.Slices
+module
+
+public import TauTrack.Corners.ShaAmplitude.Package1719
+public import TauTrack.Corners.ShaAmplitude.Package73
+public import TauTrack.Corners.ShaAmplitude.Package89
+public import TauTrack.Corners.ShaAmplitude.Package113
+public import TauTrack.GrossPrime.Q17GrossPrimeD
+public import TauTrack.GrossPrime.Q89GrossPrimeD
+public import TauTrack.GrossPrime.Q113GrossPrimeD
+public import TauTrack.RankLadder.Rung4.Slices
 
 /-!
 # Ten twists, eight new amplitude evaluations
@@ -19,6 +21,8 @@ Three more embedding vectors are in the Gross tables. For the other five we use
 the same cofactor boxes as the tables. Completing the square in the first
 coordinate reduces each check to at most 165 lines through the box.
 -/
+
+@[expose] public section
 
 open TauTrack.Siegel.LatticeCholesky TauTrack.RankLadder.Rung4.Slices
 open TauTrack.RankLadder.Geometric (boxCheck)

@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.GrossPrime.PrimeD
-import TauTrack.TwistFamily.TwistLFunction
+module
+
+public import TauTrack.GrossPrime.PrimeD
+public import TauTrack.TwistFamily.TwistLFunction
 
 /-!
 # `aₙ(E^D) = χ_D(n) aₙ(E)` for a quadratic twist by `D = −q`, in general
@@ -25,6 +27,8 @@ with `χ₋q = (−q/·)` TauCeti's `fundamentalDiscriminantChar`. This is `Twis
 * `LFunction_twist`: the coefficients, prime power by prime power: the Hecke recurrence at the
   good primes, `a(Nᵉ) = a_Nᵉ` at `N`, `a(qᵉ⁺¹) = 0` at `q`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.Multiquadratic ArithmeticFunction
 

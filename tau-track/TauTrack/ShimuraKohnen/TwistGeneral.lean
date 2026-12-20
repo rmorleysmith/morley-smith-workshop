@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.TwistPoisson
-import TauTrack.Siegel.PlusSpaceLevelImage
+module
+
+public import TauTrack.ShimuraKohnen.TwistPoisson
+public import TauTrack.Siegel.PlusSpaceLevelImage
 
 /-!
 # Round 15, phase B: the twisted generating theta of a twist datum and its `S`-law
@@ -41,6 +43,8 @@ holds for `D = −3, −4, −7, −8, −11, −15, −20, −23, −24`.
 Sources: Borcherds, *Invent. Math.* 132 (1998), Thm 5.2; Bruinier–Ono, *Adv. Math.* 246 (2013),
 Prop. 3.2; Kohnen, *Math. Ann.* 271 (1985) `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex TauCeti TauCeti.BinaryQuadraticForm
 open scoped Real UpperHalfPlane

@@ -1,7 +1,9 @@
-import TauTrack.Corners.BSD99.MinusPart99
-import TauTrack.Corners.BSD99.LocalConditions99
-import TauTrack.Index11.Rank
-import TauTrack.Index11.Saturation
+module
+
+public import TauTrack.Corners.BSD99.MinusPart99
+public import TauTrack.Corners.BSD99.LocalConditions99
+public import TauTrack.Index11.Rank
+public import TauTrack.Index11.Saturation
 
 /-!
 # The Heegner point of `E₉₉` over `ℚ(√−2)` and Kolyvagin's hypothesis (h5)
@@ -32,6 +34,8 @@ evaluates the twisted sum `(φ₁₁(τ + 1/3) − φ₁₁(τ + 2/3))/√−3` 
 Both give `(1/2, −1/2 ∓ 7√−2/4)` on the minimal model `y² + y = x³ − 3x − 5`, which is `∓y_K`
 after `x ↦ x − 1`, `y ↦ y + 2`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 

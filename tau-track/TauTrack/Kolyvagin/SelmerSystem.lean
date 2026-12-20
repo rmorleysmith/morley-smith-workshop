@@ -1,8 +1,10 @@
-import TauTrack.Kolyvagin.KolyvaginSystem
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Reciprocity
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.EmbeddingIndependence
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.FiniteRamification
+module
+
+public import TauTrack.Kolyvagin.KolyvaginSystem
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Reciprocity
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.EmbeddingIndependence
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.FiniteRamification
 
 /-!
 # Kolyvagin systems for the `p`-Selmer group
@@ -37,6 +39,8 @@ In the setting of `TauTrack.Kolyvagin.IsKolyvaginSystem` (`K/k` quadratic, `E = 
 Classical: Kolyvagin (1990); Gross, *Kolyvagin's work on modular elliptic curves* (1991), §§6–10;
 Milne, *Arithmetic Duality Theorems*, I §§2–4.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

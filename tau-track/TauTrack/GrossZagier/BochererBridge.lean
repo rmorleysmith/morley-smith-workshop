@@ -1,6 +1,8 @@
-import TauTrack.GrossZagier.QuaternionBrandtSystem
-import TauTrack.GrossZagier.TunnellWaldspurger
-import TauTrack.GrossZagier.GrossDefiniteFormula
+module
+
+public import TauTrack.GrossZagier.QuaternionBrandtSystem
+public import TauTrack.GrossZagier.TunnellWaldspurger
+public import TauTrack.GrossZagier.GrossDefiniteFormula
 
 /-!
 # Quaternionic Böcherer Bridge: Genus-2 Representation Counts, Yoshida Coefficients, & `L`-Values
@@ -42,6 +44,8 @@ Yoshida–Böcherer correspondence at levels `11`, `32`, and `37`:
      Böcherer sums vanish (`L(37a1, 1) = 0`) while the genus-character and cubic-character sums
      are non-zero (`2` and `3/2`).
 -/
+
+@[expose] public section
 
 open Quaternion Complex ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   TauCeti PowerSeries Finset

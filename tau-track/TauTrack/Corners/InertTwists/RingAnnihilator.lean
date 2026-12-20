@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.LocalAnnihilator
+module
+
+public import TauTrack.Corners.InertTwists.LocalAnnihilator
 
 /-!
 # Local annihilators for ring class derivatives
@@ -11,6 +13,8 @@ We reuse the level maps and Frobenius comparison of
 KolyvaginDeep/Main.deepHeegnerSystem_singDiv_le, adding the cyclic
 decomposition calculation needed for full localization.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

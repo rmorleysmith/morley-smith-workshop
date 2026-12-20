@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.GenusOneTheta
-import TauTrack.S51.AnalyticHalf37
+module
+
+public import TauTrack.BSDLadder.GenusOneTheta
+public import TauTrack.S51.AnalyticHalf37
 
 /-!
 # The newform of a prime level of genus one as a half-difference of two theta series
@@ -34,6 +36,8 @@ Classical sources: M. Eichler, J. reine angew. Math. 195 (1955); A. Pizer, J. Al
 J. Sturm (1987); A. O. L. Atkin and J. Lehner, Math. Ann. 185 (1970) (`[memory]`).
 Template: `Newform43.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

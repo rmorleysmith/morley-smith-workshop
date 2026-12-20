@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.Newform389Eichler
+module
+
+public import TauTrack.BSDLadder.Newform389Eichler
 
 /-!
 # Checking Brandt-matrix certificates by evaluation
@@ -24,6 +26,8 @@ conditions back as equations.
 
 Lane D of the 8 Dec 2026 push (round 3).
 -/
+
+@[expose] public section
 
 open Matrix
 

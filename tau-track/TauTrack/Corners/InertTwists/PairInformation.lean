@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.KernelSplit
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+
+public import TauTrack.Corners.InertTwists.KernelSplit
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
 /-!
 # Two cyclic readings and the remaining uncertainty
@@ -16,6 +18,8 @@ For a finite source the uniform Shannon entropy splits accordingly, in nats.
 The uniform distribution here is on group elements. No distribution on the
 choice of primes or on the arithmetic data is assumed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.OddBSD
-import TauTrack.KolyvaginDeep.Main
+module
+
+public import TauTrack.Corners.InertTwists.OddBSD
+public import TauTrack.KolyvaginDeep.Main
 
 /-!
 # Kolyvagin upper bounds with the residual image and good places supplied
@@ -13,6 +15,8 @@ its trace, and local conditions above the level and the twisting prime.
 The auxiliary quadratic field can depend on the odd prime. This application
 uses the workshop's arbitrary-depth descent, following Kolyvagin and Gross.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.Multiquadratic IsDedekindDomain NumberField
 open TauTrack.Kolyvagin TauTrack.KolyvaginDeep TauTrack.BSDBridge

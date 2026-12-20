@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.DerivativeLower
-import TauTrack.Corners.InertTwists.PairedRotation
-import TauTrack.Corners.InertTwists.PrimitivePlace
+module
+
+public import TauTrack.Corners.InertTwists.DerivativeLower
+public import TauTrack.Corners.InertTwists.PairedRotation
+public import TauTrack.Corners.InertTwists.PrimitivePlace
 
 /-!
 # What a single derivative point certifies for a prime twist
@@ -13,6 +15,8 @@ Use the actual doubled tower of a complete source. The tests are on
 the undoubled trace, the derivative point in its ring class field and
 the localization of the derivative class at its own prime.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

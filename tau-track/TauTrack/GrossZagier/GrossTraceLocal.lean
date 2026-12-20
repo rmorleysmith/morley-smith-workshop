@@ -1,7 +1,9 @@
-import TauTrack.GrossZagier.RankinSelbergOne
-import TauTrack.GrossZagier.GrossGenus
-import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factorization
-import TauCeti.NumberTheory.DirichletCharacter.GaussSum
+module
+
+public import TauTrack.GrossZagier.RankinSelbergOne
+public import TauTrack.GrossZagier.GrossGenus
+public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factorization
+public import TauCeti.NumberTheory.DirichletCharacter.GaussSum
 
 /-!
 # Local `SL(2, ZMod q)` character sums and CRT factorization for Gross Prop. 8.3
@@ -13,6 +15,8 @@ and any `n₁, n₂ ≥ 1` with `n₁ + N n₂ = m |D|`, the average over `A ∈
 discriminants `D_p ∣ D` and evaluates at every prime discriminant (both odd `p*` and
 `D₀ ∈ {-4, -8, +8}`) to the exact genus-weighted divisor sum `grossTraceInterior`.
 -/
+
+@[expose] public section
 
 open Complex Finset
 open scoped BigOperators Matrix

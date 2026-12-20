@@ -1,14 +1,16 @@
-import TauTrack.S51.Cubic1556
-import TauTrack.S51.Rank37
-import TauTrack.S51.Rank389
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RankBound
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
-import TauCeti.NumberTheory.NumberField.IntegralClosure
-import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
-import TauCeti.RingTheory.Polynomial.Monic.Irreducible
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.Tactic
+module
+
+public import TauTrack.S51.Cubic1556
+public import TauTrack.S51.Rank37
+public import TauTrack.S51.Rank389
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RankBound
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
+public import TauCeti.NumberTheory.NumberField.IntegralClosure
+public import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+public import TauCeti.RingTheory.Polynomial.Monic.Irreducible
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import Mathlib.Tactic
 
 /-!
 # The curve 389a1 has rank exactly 2, and `E(ℚ) ≅ ℤ²`
@@ -36,6 +38,8 @@ not formalised). `Cubic1556`: class number 1, unit rank 2, and `(θ)` the only p
 
 S51 stage 9(d)(ii) (`docs/S51-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open scoped NumberField

@@ -1,5 +1,7 @@
-import TauTrack.Szpiro.X0ElevenCurve
-import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
+module
+
+public import TauTrack.Szpiro.X0ElevenCurve
+public import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 
 /-!
 # Three identities on `Γ₀(11)`: `E₂*`, `Δ` and `E₄(11z)` in Fricke's coordinates
@@ -36,6 +38,8 @@ Each is an identity in `M_k(Γ₀(11))` and holds by Sturm's bound (`k·12/12 = 
 
 Witness: `scripts/numerics/heegner_level11_identities.py` (exact `q`-series to `q⁴⁰`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti.EisensteinSeries TauCeti TauCeti.ModularForm

@@ -1,6 +1,8 @@
-import TauTrack.Siegel.PlusSpaceConverse
-import Mathlib.NumberTheory.ModularForms.Bounds
-import TauCeti.Analysis.Complex.Sqrt
+module
+
+public import TauTrack.Siegel.PlusSpaceConverse
+public import Mathlib.NumberTheory.ModularForms.Bounds
+public import TauCeti.Analysis.Complex.Sqrt
 
 /-!
 # The Petersson norm of a plus cusp form is bounded
@@ -27,6 +29,8 @@ This is the half-integral-weight form of the classical fact that `|f|² v^k` is 
 cusp form `f` of weight `k` (Hecke; Shimura, *Ann. of Math.* 97 (1973) §1 for half-integral
 weight; for the vector-valued `(h₀, h₁)`, Eichler–Zagier, *The Theory of Jacobi Forms*, §5).
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Asymptotics
 open scoped Real MatrixGroups UpperHalfPlane

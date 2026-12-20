@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.PrimeTwistBSD
-import Mathlib.NumberTheory.LSeries.PrimesInAP
+module
+
+public import TauTrack.Corners.InertTwists.PrimeTwistBSD
+public import Mathlib.NumberTheory.LSeries.PrimesInAP
 
 /-!
 # A common infinite subfamily
@@ -13,6 +15,8 @@ The residue 159 is 3 modulo 4 and a nonsquare modulo 17, 73, 89 and 113.
 Dirichlet's theorem and quadratic reciprocity give unboundedly many such primes.
 The Rankin–Selberg coefficient rK(p) is the local test for inertness.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauTrack.BSDLadder.Level17 TauTrack.Level73 TauTrack.Level89 TauTrack.Level113
 open TauTrack.Corners.ShaAmplitude.Level17 TauTrack.Corners.ShaAmplitude.Level73

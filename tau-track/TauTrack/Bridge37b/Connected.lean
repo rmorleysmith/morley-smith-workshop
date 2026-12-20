@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Topology.DiscreteSubset
-import TauTrack.HeegnerBridge.Instances.GenusOneBridge
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Topology.DiscreteSubset
+public import TauTrack.HeegnerBridge.Instances.GenusOneBridge
 
 /-!
 # The upper half-plane minus the zeros of a holomorphic function is connected
@@ -28,6 +30,8 @@ of `F`, and an identity proved near `i∞` extends to all of it.
 * `eventually_ne_zero_atImInfty`: a modular form of level `Γ₀(N)` with nonzero `q`-expansion does
   not vanish high in `ℍ`.
 -/
+
+@[expose] public section
 
 open Complex Set Filter Topology UpperHalfPlane
 open scoped MatrixGroups

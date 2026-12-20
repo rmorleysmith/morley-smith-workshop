@@ -1,7 +1,9 @@
-import TauTrack.S56.RungEuler
-import TauTrack.S56.RungMultiplicativeRho
-import TauTrack.CauchyDirichlet.Bell
-import Mathlib.NumberTheory.LegendreSymbol.ZModChar
+module
+
+public import TauTrack.S56.RungEuler
+public import TauTrack.S56.RungMultiplicativeRho
+public import TauTrack.CauchyDirichlet.Bell
+public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 
 /-!
 # The local factors of the rungs, and the rungs as formal Euler products
@@ -26,6 +28,8 @@ At `ρ`, the `j`-th rung `r_j(n)/2` (`rhoFun j`, over `ℚ`; `χ₋₃(p) = (p/3
 
 This supplies the closed form of the local factor that `RungEulerProduct.lean` left underived.
 -/
+
+@[expose] public section
 
 open ArithmeticFunction PowerSeries ZMod
 

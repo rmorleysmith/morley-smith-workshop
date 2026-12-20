@@ -1,4 +1,6 @@
-import TauTrack.GrossZagier.GrossHeightTunnellClK
+module
+
+public import TauTrack.GrossZagier.GrossHeightTunnellClK
 
 /-!
 # Atkin–Lehner `W₃₂` involution, fiber rewrite over `X(n) × X(n)`, and boundary sums
@@ -8,6 +10,8 @@ establishes the Atkin–Lehner involution `τ` on `X(n)` (`τ(g · x) = ḡ · �
 bimodule representation count over `X(n) × X(n)` fibers, computes the intertwining count, and
 evaluates the `n₁ = 0` and `n₂ = 0` boundary sums.
 -/
+
+@[expose] public section
 
 open Quaternion Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   TauCeti PowerSeries NumberField

@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TetraDirections
-import TauTrack.Corners.InertTwists.GlobalAxis
+module
+
+public import TauTrack.Corners.InertTwists.TetraDirections
+public import TauTrack.Corners.InertTwists.GlobalAxis
 
 /-!
 # The Tate pairing labels a tetrahedron
@@ -12,6 +14,8 @@ For p = 3 the self-pairing on each line is independent of the choice
 of nonzero representative. The values ±1 identify vertices 2 and 3.
 The Kummer condition distinguishes vertex 0 from the other null vertex 1.
 -/
+
+@[expose] public section
 
 noncomputable section
 

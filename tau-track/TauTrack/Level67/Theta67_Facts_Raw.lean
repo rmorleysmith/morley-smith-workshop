@@ -2,16 +2,20 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level67.Theta67_0_Raw
-import TauTrack.Level67.Theta67_1_Raw
-import TauTrack.Level67.Theta67_2_Raw
-import TauTrack.Level67.Theta67_3_Raw
-import TauTrack.Level67.Theta67_4_Raw
-import TauTrack.Level67.Theta67_5_Raw
+module
+
+public import TauTrack.Level67.Theta67_0_Raw
+public import TauTrack.Level67.Theta67_1_Raw
+public import TauTrack.Level67.Theta67_2_Raw
+public import TauTrack.Level67.Theta67_3_Raw
+public import TauTrack.Level67.Theta67_4_Raw
+public import TauTrack.Level67.Theta67_5_Raw
 
 /-!
 # Zero-import length, bound, and newform-combination checks for `sh67_0..5`
 -/
+
+@[expose] public section
 
 namespace TauTrack.Level67
 

@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.Newform43
+module
+
+public import TauTrack.BSDLadder.Newform43
 
 /-!
 # `X₀(43)` and 43a1: the integral series of the parametrization, and the identity to `q⁷³`
@@ -37,6 +39,8 @@ of level 43; B. Mazur and P. Swinnerton-Dyer, *Arithmetic of Weil curves*, Inven
 (1974), for parametrizations by `X₀(N)` (`[memory]`). Templates: `X0ThreeEightyNineShells.lean`,
 `Coeffs389/Proof.lean`.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

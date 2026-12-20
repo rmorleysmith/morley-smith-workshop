@@ -1,15 +1,17 @@
-import TauCeti.Analysis.SpecialFunctions.Elliptic.Endomorphism
-import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
-import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Exhaustive
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Place
-import TauCeti.FieldTheory.FunctionField.Place.Zeros
-import TauCeti.FieldTheory.IsAlgClosed.Automorphism
-import TauCeti.NumberTheory.BinaryQuadraticForm.ComplexMultiplication
-import TauCeti.NumberTheory.ModularForms.LevelOne.SingularModuli
-import Mathlib.LinearAlgebra.FreeModule.PID
+module
+
+public import TauCeti.Analysis.SpecialFunctions.Elliptic.Endomorphism
+public import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
+public import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Exhaustive
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Place
+public import TauCeti.FieldTheory.FunctionField.Place.Zeros
+public import TauCeti.FieldTheory.IsAlgClosed.Automorphism
+public import TauCeti.NumberTheory.BinaryQuadraticForm.ComplexMultiplication
+public import TauCeti.NumberTheory.ModularForms.LevelOne.SingularModuli
+public import Mathlib.LinearAlgebra.FreeModule.PID
 
 /-!
 # Algebraic endomorphisms of complex elliptic curves and integrality of `H_D`
@@ -48,6 +50,8 @@ coefficients.
    combining with `isIntegral_coeff_hilbertClassPolynomial` yields `hilbertClassPolynomialInt n`
    in `ℤ[X]`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

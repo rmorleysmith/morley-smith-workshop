@@ -1,6 +1,8 @@
-import TauTrack.Braiding.HarmonicTheta
-import TauTrack.Braiding.ShimuraLift
-import TauTrack.Braiding.ShimuraRay
+module
+
+public import TauTrack.Braiding.HarmonicTheta
+public import TauTrack.Braiding.ShimuraLift
+public import TauTrack.Braiding.ShimuraRay
 
 /-!
 # The Hurwitz theta series of weight ten
@@ -40,6 +42,8 @@ the Shimura and Shintani lifts; Ponomarev (1976) for ternary and quaternary thet
 quaternion algebras; Hurwitz (1919) for the order; Hopf (1931). The theta-vector transformation
 law is `HarmonicTheta.lean`, built on TauCeti's Weil representation.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding.HurwitzTheta
 

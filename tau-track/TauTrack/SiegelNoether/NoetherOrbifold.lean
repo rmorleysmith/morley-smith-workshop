@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Noether charges of a particle on `ℍ` and on the modular orbifold
@@ -36,6 +38,8 @@ reduction theory; the correspondence of closed geodesics on the modular surface 
 indefinite binary quadratic forms is in Sarnak, *Class numbers of indefinite binary quadratic
 forms*, J. Number Theory 15 (1982).
 -/
+
+@[expose] public section
 
 namespace TauTrack.SiegelNoether.NoetherOrbifold
 

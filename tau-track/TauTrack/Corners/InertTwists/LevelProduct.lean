@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.System
+module
+
+public import TauTrack.HeegnerBridge.System
 
 /-!
 # The product of the two level primes
@@ -10,6 +12,8 @@ import TauTrack.HeegnerBridge.System
 Distinct CM classes force distinct ideals. Both have norm N, so their
 product divides (N) with equal norm.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

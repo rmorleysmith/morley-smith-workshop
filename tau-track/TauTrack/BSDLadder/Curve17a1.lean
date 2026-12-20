@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.X0Seventeen
-import TauTrack.BSDLadder.GenusOneRankZero
+module
+
+public import TauTrack.BSDLadder.X0Seventeen
+public import TauTrack.BSDLadder.GenusOneRankZero
 
 /-!
 # The curve 17a1: its newform, modularity, and `L(17a1, 1) > 0`
@@ -32,6 +34,8 @@ level 17.
 Classical sources: M. Eichler (1954), G. Shimura (1958); G. Ligozat (1975) for `X₀(17)`
 (`[memory]`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open WeierstrassCurve TauCeti HeckeRing.GL2

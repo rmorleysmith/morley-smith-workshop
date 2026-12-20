@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.SystemConj
-import TauTrack.HeegnerBridge.NonDegenerate
-import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Basic
+module
+
+public import TauTrack.HeegnerBridge.SystemConj
+public import TauTrack.HeegnerBridge.NonDegenerate
+public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Basic
 
 /-!
 # Class-number-one Heegner base data and level-free conductor-1 Hecke-orbit theorem
@@ -32,6 +34,8 @@ construct a full `RingClassHeegnerPoints` system without `hnd1`:
   Hecke sum equals the sum over `Pic(O_q)`, and some `A ∈ primitiveReps q` lifts `τ₁` to a Heegner
   point of the trivial class `1 ∈ Pic(O_q)`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField WeierstrassCurve
 open IsDedekindDomain

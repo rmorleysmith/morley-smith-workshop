@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TwistedOrbit
-import TauTrack.Corners.InertTwists.CommonTower
+module
+
+public import TauTrack.Corners.InertTwists.TwistedOrbit
+public import TauTrack.Corners.InertTwists.CommonTower
 
 /-!
 # The half orbit at the twisting conductor
@@ -13,6 +15,8 @@ integral sum. Subtract half the even Hecke coefficient times the lower
 trace. The result is anti-invariant and its double is the genus sum.
 Complex conjugation detects the missing half of the Fricke translation.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -1,7 +1,9 @@
-import TauTrack.S56.Sha27Two
-import TauTrack.S56.BSD27Local
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Sha
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
+module
+
+public import TauTrack.S56.Sha27Two
+public import TauTrack.S56.BSD27Local
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Sha
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
 
 /-!
 # `Ш` under a change of variables; `Ш(27a3)[2] = 0` for the curve itself
@@ -18,6 +20,8 @@ groups (TauCeti's `shafarevichTateMap`) are then inverse to each other.
 
 S56 (`docs/S56-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.Isogeny
 

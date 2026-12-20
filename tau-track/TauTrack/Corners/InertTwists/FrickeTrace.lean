@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.HalfOrbit
+module
+
+public import TauTrack.Corners.InertTwists.HalfOrbit
 
 /-!
 # Keep the exact cusp translation on every orbit
@@ -10,6 +12,8 @@ import TauTrack.Corners.InertTwists.HalfOrbit
 Refine ChartConj.conj_point, retaining the specified rational point. The
 Hilbert trace sees the class number times that translation.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

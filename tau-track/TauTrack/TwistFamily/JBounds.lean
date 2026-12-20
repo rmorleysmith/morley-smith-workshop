@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.BSDLadder.Rank389Integrals
+module
+
+public import TauTrack.BSDLadder.Rank389Integrals
 
 /-!
 # Two-sided bounds for `J(y) = ∫₁^∞ log t · e^{−yt} dt` at small `y`
@@ -22,6 +24,8 @@ apart. This file compares `log` with its tangents and chords, as `Rank389Integra
 * `J_mul_le_of_bounds`, `le_J_of_bounds`: the same bounds in terms of rational enclosures
   `u ≤ 1/x ≤ u'`, `q ≤ e^{−x} ≤ q'`, `ℓ ≤ log 2 ≤ ℓ'`, ready for exact arithmetic.
 -/
+
+@[expose] public section
 
 open Real MeasureTheory Set Filter Topology
 open TauTrack.BSDLadder.Rank37 TauTrack.BSDLadder.Rank389

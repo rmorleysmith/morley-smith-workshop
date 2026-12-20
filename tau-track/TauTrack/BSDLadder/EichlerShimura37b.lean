@@ -1,7 +1,9 @@
-import TauTrack.BSDLadder.X0ThirtySevenBCurve
-import TauTrack.BSDLadder.HondaParametrization
-import TauTrack.GrossZagier.GrossProjections
-import TauTrack.S56.EulerCoeffBad
+module
+
+public import TauTrack.BSDLadder.X0ThirtySevenBCurve
+public import TauTrack.BSDLadder.HondaParametrization
+public import TauTrack.GrossZagier.GrossProjections
+public import TauTrack.S56.EulerCoeffBad
 
 /-!
 # Eichler–Shimura and modularity for 37b1
@@ -46,6 +48,8 @@ relations at `p` (`cb_prime_mul`, `cb_prime_mul_prime_mul`, from the newform `ne
 
 Templates: `EichlerShimura37.lean` (37a1), `Traces389Honda.lean` (389a1).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open PowerSeries WeierstrassCurve TauCeti HeckeRing.GL2

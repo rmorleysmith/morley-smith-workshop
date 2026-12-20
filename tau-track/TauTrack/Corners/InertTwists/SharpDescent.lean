@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.CongruentDescent.ShaDescent
-import TauTrack.IsogenyBSD.Transfer
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Cokernel
+module
+
+public import TauTrack.CongruentDescent.ShaDescent
+public import TauTrack.IsogenyBSD.Transfer
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Cokernel
 
 /-!
 # Sharp descent with both rational kernels
@@ -14,6 +16,8 @@ kernel/cokernel formula to the composite [2] and cancel the rational 2-torsion.
 The result uses 4 even when the source has only two rational 2-torsion points.
 The Kummer bounds and exact descent argument follow CongruentDescent/ShaDescent.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine IsDedekindDomain Module
 open TauCeti TauCeti.Isogeny TauCeti.ContCohomology TauCeti.GlobalNumberFields

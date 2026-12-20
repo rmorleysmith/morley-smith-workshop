@@ -1,7 +1,9 @@
-import TauTrack.ShimuraKohnen.TwistPoisson
-import TauTrack.ShimuraKohnen.PlusCuspBound
-import TauCeti.NumberTheory.Modular
-import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
+module
+
+public import TauTrack.ShimuraKohnen.TwistPoisson
+public import TauTrack.ShimuraKohnen.PlusCuspBound
+public import TauCeti.NumberTheory.Modular
+public import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
 
 /-!
 # The `D = −4` theta lift as an integral over `F₁` (round 5: CS-3, the `z`-laws, CS-4 seeds)
@@ -80,6 +82,8 @@ Classical: Borcherds, *Invent. Math.* 132 (1998), Thms 5.2, 7.1; Niwa, *Nagoya M
 `π/3` of the fundamental domain (Shimura, *Introduction to the Arithmetic Theory of Automorphic
 Functions*, §2.5 `[memory]`).
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Asymptotics MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

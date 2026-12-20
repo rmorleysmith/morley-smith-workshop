@@ -1,11 +1,13 @@
-import TauTrack.GrossZagier.Embeddings
-import TauTrack.S73.HurwitzClassOne
-import TauTrack.S54.Eta32Form
-import TauTrack.Siegel.TunnellSeries
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.GeneralLevel
-import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Independence
-import TauCeti.NumberTheory.ModularForms.SturmBound
-import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+module
+
+public import TauTrack.GrossZagier.Embeddings
+public import TauTrack.S73.HurwitzClassOne
+public import TauTrack.S54.Eta32Form
+public import TauTrack.Siegel.TunnellSeries
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.GeneralLevel
+public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Independence
+public import TauCeti.NumberTheory.ModularForms.SturmBound
+public import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
 
 /-!
 # Pizer orders of discriminant 32, Brandt theta series, and Tunnell's weight-3/2 coefficients
@@ -47,6 +49,8 @@ Inside Hamilton's quaternion algebra `B₂ = ℍ[ℚ, −1, 0, −1]` and the Hu
   - `grossTheta32_tunnell`: the `eta32FormGamma0`-component of Gross's height-pairing form at the
     Gross point `c_{-n}` has coefficient **`u² · (coeff n (tunnellSeries 1))² / 16`**.
 -/
+
+@[expose] public section
 
 open Quaternion Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   TauCeti PowerSeries

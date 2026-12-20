@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.RootFrobenius
-import TauTrack.HeegnerBridge.SystemConj
+module
+
+public import TauTrack.Corners.InertTwists.RootFrobenius
+public import TauTrack.HeegnerBridge.SystemConj
 
 /-!
 # The level ideal acts on the twisting root
@@ -13,6 +15,8 @@ is arithmetic Frobenius, so Euler's criterion and reciprocity determine
 its action on √(−q). Taking the inverse in the other CM convention
 does not change this quadratic character.
 -/
+
+@[expose] public section
 
 open NumberField IsDedekindDomain Polynomial
 open TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields

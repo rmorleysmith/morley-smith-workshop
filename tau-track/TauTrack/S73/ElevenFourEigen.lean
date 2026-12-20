@@ -1,6 +1,8 @@
-import TauTrack.S73.ElevenFourCongruence
-import TauTrack.LevelEleven.Hecke
-import TauTrack.S52.EtaPairEigen
+module
+
+public import TauTrack.S73.ElevenFourCongruence
+public import TauTrack.LevelEleven.Hecke
+public import TauTrack.S52.EtaPairEigen
 
 /-!
 # `f = h + √3·g²` is a Hecke eigenform: it is 11.4.a.a
@@ -21,6 +23,8 @@ S73 round 3, target 3, continued (`ElevenFourCongruence.lean` has the congruence
   of `T₂` (commutativity), which is the line `ℂf_s` because `f_s, f_{−s}` span `S₄(Γ₀(11))` and
   `1 + s ≠ 1 − s`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane ModularForm TauCeti.EisensteinSeries TauCeti TauCeti.ModularForm
 open CongruenceSubgroup Matrix.SpecialLinearGroup ConjAct Filter Asymptotics HeckeRing.GL2

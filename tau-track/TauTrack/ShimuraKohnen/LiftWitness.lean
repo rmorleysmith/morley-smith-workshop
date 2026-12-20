@@ -1,8 +1,10 @@
-import TauTrack.ShimuraKohnen.LiftCusp
-import TauTrack.Braiding.HeatSixteen
-import TauTrack.Siegel.KohnenTen
-import TauTrack.S55.EisensteinTable
-import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
+module
+
+public import TauTrack.ShimuraKohnen.LiftCusp
+public import TauTrack.Braiding.HeatSixteen
+public import TauTrack.Siegel.KohnenTen
+public import TauTrack.S55.EisensteinTable
+public import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 
 /-!
 # A non-zero lift: `φ_{10,1}` goes to `−4096·ΔE₆`, and the Saito–Kurokawa chain
@@ -41,6 +43,8 @@ Sources: Shimura, *Ann. of Math.* 97 (1973); Kohnen, *Math. Ann.* 248 (1980); Ei
 (1979); Andrianov, *Invent. Math.* 53 (1979); Zagier, Sém. Delange–Pisot–Poitou 1979/80 (1981), for
 the Saito–Kurokawa lift `[memory]`. No named inputs. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex ModularForm ArithmeticFunction EisensteinSeries
 open UpperHalfPlane hiding I

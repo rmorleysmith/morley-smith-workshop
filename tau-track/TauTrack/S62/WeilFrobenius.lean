@@ -1,9 +1,11 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Trace
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Zeta
-import TauTrack.S47.Intersections
-import TauTrack.S54.Modularity32
-import TauTrack.S54.Modularity27
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Trace
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Zeta
+public import TauTrack.S47.Intersections
+public import TauTrack.S54.Modularity32
+public import TauTrack.S54.Modularity27
 
 /-!
 # Weil's positivity on the four curves, over `𝔽_q`
@@ -37,6 +39,8 @@ All results carry the standard axioms only. The Gram entries are recorded as a m
 the intersection theory of `E × E` over `𝔽_q` behind them is the `ℂ`-side computation of S47
 (`Intersections.lean`) and is not redone in characteristic `p`.
 -/
+
+@[expose] public section
 
 open Matrix PowerSeries
 

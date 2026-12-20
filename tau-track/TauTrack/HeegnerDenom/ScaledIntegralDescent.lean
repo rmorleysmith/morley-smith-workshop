@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Index11.IntegralDescent
-import TauTrack.Index11.HeightBoundFields
-import TauTrack.Index11.IntegralPoints
+module
+
+public import TauTrack.Index11.IntegralDescent
+public import TauTrack.Index11.HeightBoundFields
+public import TauTrack.Index11.IntegralPoints
 
 /-!
 # Denominator-`q²` descent along multiplication by `n` on short Weierstrass models
@@ -20,6 +22,8 @@ with `q = 3`):
   2. `R = (X' / q², y)` with `X' ∈ ℤ`, `¬ q ∣ X'`, `X'.natAbs ≤ ptHeight R`, and
      `IsSquare (cubic (q² a₂) (q⁴ a₄) (q⁶ a₆) X')`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 open TauTrack.Index11 TauTrack.S48

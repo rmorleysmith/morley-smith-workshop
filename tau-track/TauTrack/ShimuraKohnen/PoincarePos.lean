@@ -1,6 +1,8 @@
-import TauTrack.ShimuraKohnen.PosPlusSpace
-import TauTrack.ShimuraKohnen.PoincareJacobi
-import TauTrack.ShimuraKohnen.LiftFourier
+module
+
+public import TauTrack.ShimuraKohnen.PosPlusSpace
+public import TauTrack.ShimuraKohnen.PoincareJacobi
+public import TauTrack.ShimuraKohnen.LiftFourier
 
 /-!
 # Direct `Mp₂(ℤ)` vector-valued Poincaré series `P_{λ, D}` for `posRep 1`
@@ -31,6 +33,8 @@ integral.
 * **Section 6 (One-dimensional specialization for `λ = 6, 8, 10`).** Explicit proportionality
   `poincarePos_eq_smul_hSix`, `poincarePos_eq_smul_hEight`, `poincarePos_eq_smul_hTenPos`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory
 open UpperHalfPlane hiding I

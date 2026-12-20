@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.Newform389Data
+module
+
+public import TauTrack.BSDLadder.Newform389Data
 
 /-!
 # A box bound for the shells: `r(n) ≤ S n²`
@@ -17,6 +19,8 @@ is all the second-derivative series for `L(f, s)` needs (`Rank389Poly.lean`).
 
 Lane D of the 8 Dec 2026 push (round 3).
 -/
+
+@[expose] public section
 
 namespace TauTrack.BSDLadder.Newform389
 

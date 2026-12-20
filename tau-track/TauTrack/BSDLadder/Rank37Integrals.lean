@@ -1,9 +1,11 @@
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Integral.ExpDecay
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.MeasureTheory.Integral.ExpDecay
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # The integrals `J(y) = ∫₁^∞ log t · e^{−yt} dt` and two-sided bounds
@@ -28,6 +30,8 @@ bounds, proved here by comparing integrands and the fundamental theorem of calcu
 
 Lane D of the 8 Dec 2026 push.
 -/
+
+@[expose] public section
 
 open Real MeasureTheory Set Filter Topology
 

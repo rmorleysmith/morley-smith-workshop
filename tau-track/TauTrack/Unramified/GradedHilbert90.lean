@@ -1,6 +1,8 @@
-import TauTrack.Unramified.FiniteField
-import TauCeti.NumberTheory.LocalField.ResidueCorrespondence
-import TauCeti.NumberTheory.LocalField.Unramified.Basic
+module
+
+public import TauTrack.Unramified.FiniteField
+public import TauCeti.NumberTheory.LocalField.ResidueCorrespondence
+public import TauCeti.NumberTheory.LocalField.Unramified.Basic
 
 /-!
 # Additive Hilbert 90 on the graded pieces of an unramified extension
@@ -20,6 +22,8 @@ residue field, where `σ` is the `q`-power map with `q` the cardinality of the r
   residue field.
 * `TauTrack.Unramified.exists_frobenius_smul_sub_mem`: the statement above.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Unramified
 

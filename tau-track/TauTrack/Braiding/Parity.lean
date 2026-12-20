@@ -1,6 +1,8 @@
-import TauTrack.Braiding.Classification
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Group.TypeTags.Finite
+module
+
+public import TauTrack.Braiding.Classification
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Group.TypeTags.Finite
 
 /-!
 # The parity: super vector spaces, and the semion obstruction (S76)
@@ -11,6 +13,8 @@ super vector spaces. It is symmetric, and its self-braiding is the character `(-
 square root of `1` (`R_sq_eq_one`), never by a square root of `-1` when `2 ≠ 0`
 (`R_ne_of_sq_eq_neg_one`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

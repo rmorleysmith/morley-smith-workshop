@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauCeti.NumberTheory.BinaryQuadraticForm.PrimitiveReduced
-import TauCeti.NumberTheory.HurwitzClassNumber
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+module
+
+public import TauCeti.NumberTheory.BinaryQuadraticForm.PrimitiveReduced
+public import TauCeti.NumberTheory.HurwitzClassNumber
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 
 /-!
 # The shape side of Eichler's trace formula at prime level
@@ -43,6 +45,8 @@ basis problem for modular forms and the traces of the Hecke operators* (1973); A
 the class number relations; B. Gross, *Heights and the special values of L-series* (1987), §1;
 J. Voight, *Quaternion Algebras* (2021). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Finset
 

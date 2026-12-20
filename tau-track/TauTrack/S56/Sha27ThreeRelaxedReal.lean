@@ -1,5 +1,7 @@
-import TauTrack.S56.Sha27ThreeRelaxedClass
-import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+module
+
+public import TauTrack.S56.Sha27ThreeRelaxedClass
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 
 /-!
 # `#Sel_φ̂^{3} = 3`
@@ -28,6 +30,8 @@ group must be relaxed at 3 to contain `x₃`.
 * `classThree_mem_relaxedSelmerDual`, `classThree_ne_zero`, `two_nsmul_classThree_ne_zero`.
 * `natCard_relaxedSelmerDual`: **`#Sel_φ̂^{3} = 3`**.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.ContCohomology
 open scoped NumberField

@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.TwistFamily.JBounds
-import TauTrack.BSDLadder.Rank389Factor
+module
+
+public import TauTrack.TwistFamily.JBounds
+public import TauTrack.BSDLadder.Rank389Factor
 
 /-!
 # `L′(F, 1) = 2x Σ aₘ J(m x)` for any weight-2 cusp form of root number `−1`, and a certificate
@@ -32,6 +34,8 @@ to `N^{s/2} (2π)^{−s} Γ(s) L(F, s)`) this file proves, generalising `BSDLadd
   `|aₘ| ≤ C m²` and `J(y) ≤ e^{−y}/y²`.
 * `deriv_L_ne_zero_of_certificate`: **`L′(F, 1) ≠ 0`** from such a certificate.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Real MeasureTheory Set Filter Topology Asymptotics

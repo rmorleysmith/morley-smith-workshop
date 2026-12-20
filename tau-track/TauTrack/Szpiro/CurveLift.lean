@@ -1,7 +1,9 @@
-import TauCeti.Analysis.SpecialFunctions.Elliptic.AdditionTheorem
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-import Mathlib.Analysis.Meromorphic.Order
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import TauCeti.Analysis.SpecialFunctions.Elliptic.AdditionTheorem
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+public import Mathlib.Analysis.Meromorphic.Order
+public import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
 # Lifting a solution of `y'² = 4y³ − g₂y − g₃` through `℘`
@@ -46,6 +48,8 @@ backwards: the inverse of `z ↦ (℘(z), ℘'(z))` is `∫ dX/Y`.
   H. A. Schwarz, 1893).
 * J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., VI.3 (the elliptic logarithm).
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set
 open scoped PeriodPair

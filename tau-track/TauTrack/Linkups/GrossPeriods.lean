@@ -1,8 +1,10 @@
-import TauTrack.GrossZagier.Gross37Twists
-import TauTrack.GrossZagier.GrossDefiniteFormula
-import TauTrack.ShimuraKohnen.GaussAllD
-import TauTrack.Manin.Level11Bilinear
-import TauTrack.Manin.Level11Integrality
+module
+
+public import TauTrack.GrossZagier.Gross37Twists
+public import TauTrack.GrossZagier.GrossDefiniteFormula
+public import TauTrack.ShimuraKohnen.GaussAllD
+public import TauTrack.Manin.Level11Bilinear
+public import TauTrack.Manin.Level11Integrality
 
 /-!
 # Gross's formula in two normalisations: Petersson norms as products of periods
@@ -39,6 +41,8 @@ the shape of Waldspurger's theorem in Gross's form (Gross, *Heights and the spec
 `Heegner.BirchManin.twistForm` on `Γ₁(N m m)` and the Rankin–Selberg twist
 `RankinSelbergOne.twistChiD` on `Γ₁(N |D|²)`), which have the same function on `ℍ`.
 -/
+
+@[expose] public section
 
 open Complex CongruenceSubgroup Matrix.SpecialLinearGroup
 open scoped Real

@@ -1,15 +1,17 @@
-import TauTrack.GrossZagier.RankinSelbergOne
-import TauTrack.GrossZagier.Brandt11
-import TauTrack.GrossZagier.Brandt37
-import TauTrack.GrossZagier.Gross37Twists
-import TauTrack.GrossZagier.TunnellQuaternions
-import TauTrack.LevelEleven.Hecke
-import TauTrack.S56.Modularity32All
-import TauTrack.BSDLadder.Newform37
-import TauTrack.BSDLadder.X0ThirtySevenShells
-import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Normalized
-import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Eigenvector
-import TauCeti.NumberTheory.ModularForms.SturmBound
+module
+
+public import TauTrack.GrossZagier.RankinSelbergOne
+public import TauTrack.GrossZagier.Brandt11
+public import TauTrack.GrossZagier.Brandt37
+public import TauTrack.GrossZagier.Gross37Twists
+public import TauTrack.GrossZagier.TunnellQuaternions
+public import TauTrack.LevelEleven.Hecke
+public import TauTrack.S56.Modularity32All
+public import TauTrack.BSDLadder.Newform37
+public import TauTrack.BSDLadder.X0ThirtySevenShells
+public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Normalized
+public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Eigenvector
+public import TauCeti.NumberTheory.ModularForms.SturmBound
 
 /-!
 # Petersson Positivity, Hecke Eigenforms, and Orthogonality for Gross–Zagier Projections
@@ -29,6 +31,8 @@ height-pairing forms onto the newforms of levels 11, 37, and 32:
 4. **Orthogonality** against the Eisenstein series `Brandt11.eis11`, `Brandt37.eis37`,
    `TunnellQuaternions.eis32`, and every modular form in `M₂(Γ₀(16))` against `eta32FormGamma0`.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Filter
 open UpperHalfPlane hiding I

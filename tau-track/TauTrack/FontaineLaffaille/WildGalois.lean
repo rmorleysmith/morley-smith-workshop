@@ -1,4 +1,6 @@
-import TauTrack.FontaineLaffaille.RankOneWild
+module
+
+public import TauTrack.FontaineLaffaille.RankOneWild
 
 /-!
 # `G_{ℚ_p}` on the wild period and on `T*(M_j(u))`
@@ -19,6 +21,8 @@ period object, and acts on `T*(M_j(u))` by postcomposition.
 
 Classical: Fontaine–Laffaille (1982); Serre (1972) for the fundamental character.
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing
 open scoped Valued

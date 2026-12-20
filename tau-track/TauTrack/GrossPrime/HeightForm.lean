@@ -1,4 +1,6 @@
-import TauTrack.TernarySplit.BrandtEigenline
+module
+
+public import TauTrack.TernarySplit.BrandtEigenline
 
 /-!
 # Gross's height form at a prime level
@@ -57,6 +59,8 @@ through `⟨ψ, ψ⟩`.
 Classical links (recalled): B. Gross (1987), Prop. 6.4 and Prop. 11.2; M. Eichler (1955);
 B. Gross and D. Zagier (1986); J.-L. Waldspurger (1981); A. Pizer (1980). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
 open scoped MatrixGroups

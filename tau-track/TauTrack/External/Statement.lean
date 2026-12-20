@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.FourNonvanishing
+module
+
+public import TauTrack.Corners.InertTwists.FourNonvanishing
 
 /-!
 # The order of `Ш` in the inert twist families: the statement
@@ -31,6 +33,8 @@ This file separates what is proved in the workshop from what is taken from outsi
 
 Nothing outside this folder imports it.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

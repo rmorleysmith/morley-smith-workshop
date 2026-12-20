@@ -1,8 +1,10 @@
-import TauTrack.S75.TateHom
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.ComplexMultiplication
-import TauCeti.AlgebraicGeometry.EllipticCurve.NormalForms
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.DegreeOneReduction
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Reduction
+module
+
+public import TauTrack.S75.TateHom
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.ComplexMultiplication
+public import TauCeti.AlgebraicGeometry.EllipticCurve.NormalForms
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.DegreeOneReduction
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Reduction
 
 /-!
 # The complex multiplication `[i]` on points and on `T_ℓ`, and its Galois conjugates
@@ -24,6 +26,8 @@ group moves it.
 * `tate_gaussCM_neg`: **`T_ℓ[α]_{−ι} = T_ℓ[ᾱ]_ι`**, so `σ` with `σι = −ι` conjugates `T_ℓ[α]` to
   `T_ℓ[ᾱ]`.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.Isogeny WeierstrassCurve WeierstrassCurve.Affine Polynomial
 open scoped WeierstrassCurve

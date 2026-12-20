@@ -1,4 +1,6 @@
-import TauTrack.GrossPrime.HeckeTheta
+module
+
+public import TauTrack.GrossPrime.HeckeTheta
 
 /-!
 # Orthogonality of the newform to the complement of its eigenline
@@ -24,6 +26,8 @@ Classical links (recalled): B. Gross, *Heights and the special values of L-serie
 §§4–5 (the Hecke equivariance of the height pairing); M. Eichler (1955); H. Petersson. No novelty
 is claimed.
 -/
+
+@[expose] public section
 
 open ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
 open HeckeRing.GL2

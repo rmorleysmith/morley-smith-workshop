@@ -1,4 +1,6 @@
-import TauTrack.Kolyvagin.Main
+module
+
+public import TauTrack.Kolyvagin.Main
 
 /-!
 # The fields `ℚ(√−19)` and `ℚ(√−43)` and their Heegner points on 11a1
@@ -15,6 +17,8 @@ used for `Kneg7` in `TauTrack.Kolyvagin.Main`.
   in terms of `s = 2ω − 1 = √D`, the points `(−7 + 2s, 37 + 2s)` and `(53 + 4s, −347 − 44s)` of
   `TauTrack.Heegner.Level11Neg19` and `TauTrack.Heegner.Level11Neg43`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti.WorkedExamples TauTrack.S48
 

@@ -1,8 +1,10 @@
-import TauTrack.S52.Level389
-import TauTrack.S51.AnalyticHalf37
-import TauTrack.S51.Rank389Exact
-import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
-import TauCeti.NumberTheory.ModularForms.LFunction.Period
+module
+
+public import TauTrack.S52.Level389
+public import TauTrack.S51.AnalyticHalf37
+public import TauTrack.S51.Rank389Exact
+public import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
+public import TauCeti.NumberTheory.ModularForms.LFunction.Period
 
 /-!
 # The analytic half for 389a1: order of vanishing at least 2, with modularity as the input
@@ -28,6 +30,8 @@ S52 step 2(e) (`docs/S52-PROGRESS.md`).
 `BSDLadder/Coeffs389/Proof.lean` (Kronecker certificate to `q⁶⁵⁰`). The conditional statements of this file
 are kept as stated; they are the steps of that proof.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup
 open UpperHalfPlane hiding I

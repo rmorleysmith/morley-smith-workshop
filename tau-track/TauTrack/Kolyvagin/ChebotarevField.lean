@@ -1,6 +1,8 @@
-import TauTrack.Kolyvagin.JointImage
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.FieldTheory.Normal.Closure
+module
+
+public import TauTrack.Kolyvagin.JointImage
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.FieldTheory.Normal.Closure
 
 /-!
 # The finite Galois extension cut out by two cocycles
@@ -20,6 +22,8 @@ chooses Frobenius elements in prescribed classes.
 separable closures, `E(Kˢ)[m] → E(Lˢ)[m]` is injective, hence bijective when `m` is invertible
 in both fields, since both sides have `m²` points.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

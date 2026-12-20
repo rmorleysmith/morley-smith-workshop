@@ -2,13 +2,17 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.NormLeading
-import TauTrack.Corners.InertTwists.NormRecurrence
-import TauTrack.Kolyvagin.HeegnerSingular
+module
+
+public import TauTrack.Corners.InertTwists.NormLeading
+public import TauTrack.Corners.InertTwists.NormRecurrence
+public import TauTrack.Kolyvagin.HeegnerSingular
 
 /-!
 # The first boundary term is the existing partial derivative point
 -/
+
+@[expose] public section
 
 noncomputable section
 

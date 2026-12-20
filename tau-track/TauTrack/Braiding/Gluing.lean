@@ -1,5 +1,7 @@
-import TauTrack.Braiding.LatticeTheta
-import TauTrack.Braiding.Condensation
+module
+
+public import TauTrack.Braiding.LatticeTheta
+public import TauTrack.Braiding.Condensation
 
 /-!
 # Gluing an even lattice is condensing its braiding (S76)
@@ -28,6 +30,8 @@ In anyon language: the lattice `M` glued from `L` along `H` is the theory obtain
 `L` by condensing the bosons `H`. Its characters are the orbit sums of those of `L`, and its
 modular data is the condensed modular data.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

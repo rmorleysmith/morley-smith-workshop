@@ -1,5 +1,7 @@
-import TauTrack.Szpiro.SelmerBound11
-import TauTrack.Heegner.Level11HeegnerSystem
+module
+
+public import TauTrack.Szpiro.SelmerBound11
+public import TauTrack.Heegner.Level11HeegnerSystem
 
 /-!
 # Level-11 Birch–Swinnerton-Dyer Consolidation (`11a1` / `curve11a2`)
@@ -39,6 +41,8 @@ directly on `(TauCeti.WorkedExamples.curve11a2.baseChange ℚ)`:
 statements below that list particular primes or keep a hypothesis on the remaining ones are earlier stages of
 that result.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti TauCeti.WorkedExamples
 

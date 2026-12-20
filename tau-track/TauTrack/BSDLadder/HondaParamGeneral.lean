@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.HondaParametrization
+module
+
+public import TauTrack.BSDLadder.HondaParametrization
 
 /-!
 # Honda's route for a general Weierstrass equation, and from a weight-20 identity
@@ -29,6 +31,8 @@ Classical sources: T. Honda, Osaka J. Math. 5 (1968), J. Math. Soc. Japan 22 (19
 Silverman, *The Arithmetic of Elliptic Curves*, III.1 (changes of variables) (`[memory]`).
 Templates: `HondaParametrization.lean`, `Traces43Honda.lean`.
 -/
+
+@[expose] public section
 
 open PowerSeries WeierstrassCurve TauCeti
 

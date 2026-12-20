@@ -1,5 +1,7 @@
-import TauTrack.Braiding.HeatIndex
-import TauTrack.Braiding.JacobiFourOne
+module
+
+public import TauTrack.Braiding.HeatIndex
+public import TauTrack.Braiding.JacobiFourOne
 
 /-!
 # The heat operator and `E_{6,1}` (S76)
@@ -26,6 +28,8 @@ Classical: Eichler–Zagier, *The theory of Jacobi forms* (1985), §3 (the heat 
 modified operator with `E₂`, Theorem 3.5) and §2 (`E_{k,1}` coefficients `H(k − 1, N)/ζ(3 − 2k)`,
 Cohen) `[memory]`. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

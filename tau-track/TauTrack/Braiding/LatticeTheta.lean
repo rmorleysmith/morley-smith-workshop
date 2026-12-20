@@ -1,7 +1,9 @@
-import TauTrack.Braiding.Weil
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.DiscriminantGroup
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.Milgram
+module
+
+public import TauTrack.Braiding.Weil
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.DiscriminantGroup
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Milgram
 
 /-!
 # The theta series of an even lattice carry the Weil representation of its braiding (S76)
@@ -29,6 +31,8 @@ discriminant quadratic module is taken as the finite quadratic module of `L`
 The theta series of `L` is the `0`-component (`thetaVec_zero`), so every `ZLattice.thetaSeries`
 of an even lattice in the corpus is a component of a vector transforming by a Weil representation.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

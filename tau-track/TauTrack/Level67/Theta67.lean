@@ -2,13 +2,17 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level67.Lattices67
-import TauTrack.HeegnerDenom.BoxSliceBridge
-import TauTrack.Level67.Theta67_Facts_Raw
+module
+
+public import TauTrack.Level67.Lattices67
+public import TauTrack.HeegnerDenom.BoxSliceBridge
+public import TauTrack.Level67.Theta67_Facts_Raw
 
 /-!
 # Assembled level-67 theta series and newform coefficients up to `q^328`
 -/
+
+@[expose] public section
 
 namespace TauTrack.Level67
 

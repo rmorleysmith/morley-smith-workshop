@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.External.BaseCurves
-import TauTrack.Corners.InertTwists.PrimeTwistBSD
+module
+
+public import TauTrack.External.BaseCurves
+public import TauTrack.Corners.InertTwists.PrimeTwistBSD
 
 /-!
 # Reduction after twisting by −q
@@ -13,6 +15,8 @@ and the new c₄ is q²c₄. Thus q is additive even for q = 3. At N the
 minimal discriminant valuation stays fixed, but the trace changes from
 1 to −1. The same character formula at good primes preserves ordinarity.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve
 open TauTrack.BSDLadder.Level17 TauTrack.Level73 TauTrack.Level89 TauTrack.Level113

@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TwistLocal
+module
+
+public import TauTrack.Corners.InertTwists.TwistLocal
 
 /-!
 # Multiplicative reduction in the unramified tower
@@ -13,6 +15,8 @@ In either case n kills the component quotient. The same proof works after
 any unramified extension. Combine with the Frobenius coboundary argument
 in Corners/BSD99/UnramifiedNode99 and the setup of LocalThree99.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti IsDedekindDomain NumberField ValuativeRel IsLocalRing
 open TauTrack.Corners.BSD99 TauTrack.Kolyvagin TauTrack.KolyvaginDeep

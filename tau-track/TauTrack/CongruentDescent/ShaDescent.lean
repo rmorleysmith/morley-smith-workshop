@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.CongruentDescent.RankBound
+module
+
+public import TauTrack.CongruentDescent.RankBound
 
 /-!
 # `Ш[φ]` and `Ш[φ̂]` from a sharp descent
@@ -27,6 +29,8 @@ images are as large as their bounds, so **`Ш(E)[φ] = 0` and `Ш(E')[φ̂] = 0`
 This is the classical bookkeeping of descent via 2-isogeny (Silverman, *The Arithmetic of
 Elliptic Curves*, X.4 and X.6, recalled).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine IsDedekindDomain Module
 open TauCeti TauCeti.Isogeny TauCeti.ContCohomology TauCeti.GlobalNumberFields

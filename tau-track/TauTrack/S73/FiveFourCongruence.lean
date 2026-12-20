@@ -1,5 +1,7 @@
-import TauTrack.S73.ElevenFourCongruence
-import TauTrack.S52.EtaPairEigen
+module
+
+public import TauTrack.S73.ElevenFourCongruence
+public import TauTrack.S52.EtaPairEigen
 
 /-!
 # `5.4.a.a ≡ E₄` modulo 13
@@ -22,6 +24,8 @@ needed, unlike level 11. The prime `13` is the numerator of `(5⁴ − 1)/240 = 
 `(p, k) = (5, 4)` of Dummigan–Fretwell, JNT 143 (2014), Theorem 1.1; `25 ≡ −1 (mod 13)` as
 `121 ≡ −1 (mod 61)` at level 11.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane ModularForm TauCeti.EisensteinSeries TauCeti TauCeti.ModularForm
 open CongruenceSubgroup Matrix.SpecialLinearGroup

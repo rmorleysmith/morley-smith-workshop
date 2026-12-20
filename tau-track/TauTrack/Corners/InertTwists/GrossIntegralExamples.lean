@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.GrossIntegralFamilies
-import TauTrack.Corners.InertTwists.BipartiteComparison
-import TauTrack.GrossPrime.Q17GrossSmall
+module
+
+public import TauTrack.Corners.InertTwists.GrossIntegralFamilies
+public import TauTrack.Corners.InertTwists.BipartiteComparison
+public import TauTrack.GrossPrime.Q17GrossSmall
 
 /-!
 # Discriminant −3 and the 5-primary test at discriminant −227
@@ -13,6 +15,8 @@ At −3, the three inert levels give 3 on the uncorrected class sum
 and 1 after division in ℤ. At −227, a direct ternary count gives
 the full predicted order 25 at level 17. No 5-layer is constructed.
 -/
+
+@[expose] public section
 
 open NumberField TauCeti TauCeti.Multiquadratic
 open scoped NumberField Classical

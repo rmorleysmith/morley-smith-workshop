@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Data.Finset.SymmDiff
-import Mathlib.Data.Finset.Card
-import Mathlib.Algebra.Ring.Parity
+module
+
+public import Mathlib.Data.Finset.SymmDiff
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Algebra.Ring.Parity
 
 /-!
 # Shortest paths between bipartite core vertices
@@ -15,6 +17,8 @@ class must violate some local condition of the target, since that target has
 zero residual Selmer group. Switching at that prime keeps us in the core.
 Thus a path within the core can shorten the symmetric difference at every step.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Corners.InertTwists.Bipartite
 

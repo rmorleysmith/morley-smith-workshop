@@ -1,5 +1,7 @@
-import TauTrack.HeegnerBridge.Points
-import TauTrack.Kolyvagin.Main
+module
+
+public import TauTrack.HeegnerBridge.Points
+public import TauTrack.Kolyvagin.Main
 
 /-!
 # Transport of points to `W(ℂ)`
@@ -17,6 +19,8 @@ This is the level-free form of the private transport of `Heegner/Level11HeegnerS
 The Heegner point `B.point … c ∈ W(K[f])` of a modular bridge is sent to the complex point
 `B.pointC τ` at a Heegner point `τ` for `c` (`mapPointToC_point`).
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField WeierstrassCurve
 open TauCeti TauCeti.ModularForm FixedDetMatrices

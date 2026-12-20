@@ -1,7 +1,9 @@
-import TauTrack.Corners.Embeddings.LevelsGrossSmall
-import TauTrack.GrossPrime.PrimeD
-import TauTrack.Corners.Embeddings.LevelsGrossMed
-import TauTrack.Corners.Embeddings.LevelsGrossLarge
+module
+
+public import TauTrack.Corners.Embeddings.LevelsGrossSmall
+public import TauTrack.GrossPrime.PrimeD
+public import TauTrack.Corners.Embeddings.LevelsGrossMed
+public import TauTrack.Corners.Embeddings.LevelsGrossLarge
 
 /-!
 # A class number obstruction to central vanishing
@@ -17,6 +19,8 @@ Classical ingredients are Eichler's embedding count, Gross (1987), Propositions 
 11.2, and Gauss's genus theory. The unit factor is retained on both sides, including
 at D = −3 and −4. No rank or BSD hypothesis is used.
 -/
+
+@[expose] public section
 
 open NumberField TauCeti TauCeti.Multiquadratic
 open scoped NumberField

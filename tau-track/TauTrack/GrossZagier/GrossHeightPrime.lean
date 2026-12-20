@@ -1,4 +1,6 @@
-import TauTrack.GrossZagier.GrossHeight11Fiber
+module
+
+public import TauTrack.GrossZagier.GrossHeight11Fiber
 
 /-!
 # Gross's Height-Pairing Identity for Level 11 (`GrossHeightPrime`)
@@ -14,6 +16,8 @@ All earlier parts of the proof are modularized into:
 - `GrossHeight11ClK` (`X11 D`, `Cl(K)`-action, `eichler_count_11_allD`, `m = 0`)
 - `GrossHeight11Fiber` (bimodules, orthogonal splitting, `CW11`, boundary sums, genus theory)
 -/
+
+@[expose] public section
 
 namespace TauTrack.GrossZagier.GrossHeightPrime
 

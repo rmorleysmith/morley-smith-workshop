@@ -1,9 +1,11 @@
-import TauTrack.BSDLadder.Newform389Blocks1
-import TauTrack.BSDLadder.Newform389Blocks2
-import TauTrack.BSDLadder.Newform389Blocks3
-import TauTrack.BSDLadder.Newform389Blocks4
-import TauTrack.BSDLadder.Newform389Blocks5
-import TauTrack.BSDLadder.Newform37
+module
+
+public import TauTrack.BSDLadder.Newform389Blocks1
+public import TauTrack.BSDLadder.Newform389Blocks2
+public import TauTrack.BSDLadder.Newform389Blocks3
+public import TauTrack.BSDLadder.Newform389Blocks4
+public import TauTrack.BSDLadder.Newform389Blocks5
+public import TauTrack.BSDLadder.Newform37
 
 /-!
 # The newform of level 389 as `½ Σ vₖ θₖ`, a TauCeti `Newform 389 2`
@@ -40,6 +42,8 @@ newforms (`[memory]`).
 
 Lane D of the 8 Dec 2026 push (round 3).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

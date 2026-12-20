@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.TwoAdicIff11
-import TauTrack.CentralValue32.CongruentCurveTwo
-import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Isogeny
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
+module
+
+public import TauTrack.Corners.ShaAmplitude.TwoAdicIff11
+public import TauTrack.CentralValue32.CongruentCurveTwo
+public import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Isogeny
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
 
 /-!
 # Even discriminants at `11a1`: the Euler factor at `2` and the Birch–Swinnerton-Dyer equivalence
@@ -43,6 +45,8 @@ There are two cases.
 * `birchSwinnertonDyer_m56_iff`, `birchSwinnertonDyer_m20_iff`: the instances `D = −56`
   (right side `2`) and `D = −20` (right side `1`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex WeierstrassCurve TauCeti TauCeti.WorkedExamples TauCeti.Multiquadratic

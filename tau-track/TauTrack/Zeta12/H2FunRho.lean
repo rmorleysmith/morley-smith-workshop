@@ -1,8 +1,10 @@
-import TauTrack.Zeta12.IdealSumRho
-import TauTrack.Hub.LocalRHBound
-import TauTrack.Dedekind.Twelve
-import TauTrack.S62.WeilFrobenius
-import TauTrack.S56.RungMultiplicativeRho
+module
+
+public import TauTrack.Zeta12.IdealSumRho
+public import TauTrack.Hub.LocalRHBound
+public import TauTrack.Dedekind.Twelve
+public import TauTrack.S62.WeilFrobenius
+public import TauTrack.S56.RungMultiplicativeRho
 
 /-!
 # The Hasse–Weil gluing of `L(H²(E_ρ × E_ρ), s)` at every `n`
@@ -43,6 +45,8 @@ whose Euler factors are the local zetas of `H²(E_ρ × E_ρ)` away from `3`. As
 Credits: Hecke (the CM form and its Euler product), Deuring (the zeta of a CM curve). S75, task
 T2.3 (`docs/ZETA-TATE-CONSOLIDATION.md`).
 -/
+
+@[expose] public section
 
 open Polynomial ArithmeticFunction PowerSeries
 

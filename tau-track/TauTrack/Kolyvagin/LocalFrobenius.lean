@@ -1,6 +1,8 @@
-import TauTrack.Kolyvagin.LocalInvolution
-import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Extension
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Unramified
+module
+
+public import TauTrack.Kolyvagin.LocalInvolution
+public import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Extension
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Unramified
 
 /-!
 # Frobenius and inertia at a Kolyvagin prime
@@ -30,6 +32,8 @@ quadratic extension `F/k` of nonarchimedean local fields embedded in `kˢ` by `�
 * `TauTrack.Kolyvagin.smul_torsionCoeff_eq_self_of_mem_inertia`: inertia fixes `E(Fˢ)[m]` at
   good reduction.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

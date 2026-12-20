@@ -1,7 +1,9 @@
-import TauTrack.Index11.Twist
-import TauTrack.S52.Isogeny11
-import TauTrack.LargeImage.TorsionCoeffBridge
-import Mathlib.LinearAlgebra.Dimension.Localization
+module
+
+public import TauTrack.Index11.Twist
+public import TauTrack.S52.Isogeny11
+public import TauTrack.LargeImage.TorsionCoeffBridge
+public import Mathlib.LinearAlgebra.Dimension.Localization
 
 /-!
 # `rank E(K) = rank E(ℚ) + rank E^D(ℚ)` for 11a1, and rank one over `ℚ(√−7)` from below
@@ -23,6 +25,8 @@ The upper bound `rank E^{(−7)}(ℚ) ≤ 1` is not here (`docs/CS-K3-INDEX-11.m
 
 S79 stage K3, lane A.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti.WorkedExamples TauTrack.S48 Module
 

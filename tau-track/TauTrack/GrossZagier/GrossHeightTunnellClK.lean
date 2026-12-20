@@ -1,4 +1,6 @@
-import TauTrack.GrossZagier.GrossHeightTunnellOrders
+module
+
+public import TauTrack.GrossZagier.GrossHeightTunnellOrders
 
 /-!
 # Free and transitive `Cl(K)`-action on level-32 oriented optimal embeddings
@@ -8,6 +10,8 @@ constructs the ideal-bimodule correspondence and proves that the ideal class gro
 `K = ℚ(√-n)` acts freely and transitively on the unit-conjugacy quotient `X(n)` of oriented
 optimal embeddings into Pizer's level-32 orders `R₁, R₂`.
 -/
+
+@[expose] public section
 
 open Quaternion Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   TauCeti PowerSeries NumberField

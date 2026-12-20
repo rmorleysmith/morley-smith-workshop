@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.BaseOne.HeckeOrbitOne
-import TauTrack.HeegnerBridge.Congruence.FrobCong
+module
+
+public import TauTrack.HeegnerBridge.BaseOne.HeckeOrbitOne
+public import TauTrack.HeegnerBridge.Congruence.FrobCong
 
 /-!
 # Level-free Frobenius congruence (S3) for class-number-one base data
@@ -39,6 +41,8 @@ at ANY prime level `N` and ANY `base : HeegnerBaseOne B F K hK`, with NO `hnd1` 
      conductor `ℓ`) yields `F̄₁ = F̄₀ ^ ℓ`, discharging `frob_cong_singleton_of_away` via
      `LocalReduction.ringClassRedAt_eq_ringClassFrobRedAt_of_coords`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField IsDedekindDomain
 open IsLocalRing ValuativeRel WeierstrassCurve

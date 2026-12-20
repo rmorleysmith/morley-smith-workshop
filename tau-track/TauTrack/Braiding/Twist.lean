@@ -1,5 +1,7 @@
-import TauTrack.Braiding.Cocycle
-import TauTrack.Braiding.Quadratic
+module
+
+public import TauTrack.Braiding.Cocycle
+public import TauTrack.Braiding.Quadratic
 
 /-!
 # The twist of an abelian 3-cocycle is a quadratic form (S76)
@@ -25,6 +27,8 @@ carries: Eilenberg and Mac Lane's trace map from abelian 3-cocycles to quadratic
   Proc. Natl. Acad. Sci. USA 36 (1950); the trace map.
 * A. Joyal and R. Street, *Braided tensor categories*, Adv. Math. 102 (1993), §3.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

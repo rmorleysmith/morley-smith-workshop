@@ -1,5 +1,7 @@
-import TauTrack.Braiding.Classification
-import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Basic
+module
+
+public import TauTrack.Braiding.Classification
+public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Basic
 
 /-!
 # Discriminant forms as braidings (S76)
@@ -16,6 +18,8 @@ on `ℤ/3` with twist `e(1/3)` (`a2QuadForm_gen`, `a2_braiding`).
 * V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, Izv. Akad.
   Nauk SSSR 43 (1979).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

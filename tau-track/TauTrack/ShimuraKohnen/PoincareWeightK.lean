@@ -1,6 +1,8 @@
-import TauTrack.ShimuraKohnen.PoincarePairingN
-import TauTrack.ShimuraKohnen.AdjointD
-import TauTrack.ShimuraKohnen.LiftWitnessTwelve
+module
+
+public import TauTrack.ShimuraKohnen.PoincarePairingN
+public import TauTrack.ShimuraKohnen.AdjointD
+public import TauTrack.ShimuraKohnen.LiftWitnessTwelve
 
 /-!
 # Weight-`2m` Jacobi Poincaré series, plus-space pairing, and adjoint `PlusPairK`
@@ -27,6 +29,8 @@ of the existing Poincaré files via `jslashK k = j^{10 − k} · jslash` and
 
 No named inputs.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory
 open scoped Real ComplexConjugate Interval MatrixGroups UpperHalfPlane ModularForm

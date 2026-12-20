@@ -1,6 +1,8 @@
-import TauTrack.Corners.Embeddings.MatrixLift
-import TauTrack.Corners.Embeddings.RamifiedPrime
-import TauTrack.GrossZagier.HasseMinkowskiQuat
+module
+
+public import TauTrack.Corners.Embeddings.MatrixLift
+public import TauTrack.Corners.Embeddings.RamifiedPrime
+public import TauTrack.GrossZagier.HasseMinkowskiQuat
 
 /-!
 # Hasse–Minkowski embeddings into any `ClassList p c₁ c₃ h`
@@ -30,6 +32,8 @@ Classical (recalled): Hasse–Minkowski theorem for quaternary forms over `ℚ`,
 for embeddings of quadratic fields into quaternion algebras (Voight, *Quaternion Algebras*,
 Thm. 14.6.7). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 open TauCeti IsDedekindDomain NumberField NumberField.InfinitePlace

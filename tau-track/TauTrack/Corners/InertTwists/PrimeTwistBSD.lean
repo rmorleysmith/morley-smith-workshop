@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TateSquare
-import TauTrack.Corners.InertTwists.TwistModels
-import TauTrack.BSDBridge.Main
+module
+
+public import TauTrack.Corners.InertTwists.TateSquare
+public import TauTrack.Corners.InertTwists.TwistModels
+public import TauTrack.BSDBridge.Main
 
 /-!
 # Weak BSD and the remaining strong BSD equality for four prime-twist families
@@ -14,6 +16,8 @@ The same residue condition is inertness on the analytic side and a local
 descent obstruction on the arithmetic side. There is no discriminant cutoff.
 The strong BSD equivalence uses Nat.card, which is zero for an infinite group.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.Multiquadratic
 open TauTrack.GrossPrime TauTrack.S75.TwistFricke TauTrack.BSDBridge

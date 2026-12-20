@@ -1,4 +1,6 @@
-import TauTrack.FontaineLaffaille.RankTwoNonsplitField
+module
+
+public import TauTrack.FontaineLaffaille.RankTwoNonsplitField
 
 /-!
 # Fontaine–Laffaille in rank two: `T*(M)` does not split for `c ≠ 0`
@@ -30,6 +32,8 @@ Classical: the `ω^j`-extensions of `1` coming from Fontaine–Laffaille modules
 (Fontaine–Laffaille 1982); for `j = 1` Serre's peu ramifié classes (1987). The argument via
 `ℚ_p(p^{1/p})` is ours.
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing Polynomial
 open scoped Valued

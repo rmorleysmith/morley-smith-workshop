@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.LowerMatching
+module
+
+public import TauTrack.Corners.InertTwists.LowerMatching
 
 /-!
 # The exponent detected by a first derivative
@@ -10,6 +12,8 @@ import TauTrack.Corners.InertTwists.LowerMatching
 The descended multiple alone forces a large exponent. This records a
 restriction on the use of singletons when the target is a higher power.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

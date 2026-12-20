@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TwistDescent
-import TauTrack.NeumannSetzer.Descent
-import TauTrack.BSDLadder.Curve17a1
+module
+
+public import TauTrack.Corners.InertTwists.TwistDescent
+public import TauTrack.NeumannSetzer.Descent
+public import TauTrack.BSDLadder.Curve17a1
 
 /-!
 # From the two short models to the workshop curves
@@ -13,6 +15,8 @@ Complete the square, translate a rational root to zero, and scale by 1/2.
 For 17a1 the same construction works with u = −15 after a translation by D.
 The changes below work for every presentation D = t² − 4n = −q.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.Isogeny
 open TauTrack.IsogenyBSD TauTrack.NeumannSetzer TauTrack.BSDLadder.Level17

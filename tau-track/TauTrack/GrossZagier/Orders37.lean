@@ -1,4 +1,6 @@
-import TauTrack.GrossZagier.Embeddings
+module
+
+public import TauTrack.GrossZagier.Embeddings
 
 /-!
 # The two maximal orders of the quaternion algebra `(−2, −37)`, and their `D`-embeddings
@@ -29,6 +31,8 @@ role are Eichler's and Gross's (*Heights and special values of L-series*, 1987, 
 
 S79 stage G0 (`docs/S79-HEEGNER-PLAN.md`, `GrossZagier/Sheet`).
 -/
+
+@[expose] public section
 
 open Quaternion
 

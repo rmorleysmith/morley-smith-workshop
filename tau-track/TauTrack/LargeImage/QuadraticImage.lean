@@ -1,8 +1,10 @@
-import TauTrack.LargeImage.TorsionCoeffBridge
-import Mathlib.LinearAlgebra.Transvection.Basic
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
-import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
+module
+
+public import TauTrack.LargeImage.TorsionCoeffBridge
+public import Mathlib.LinearAlgebra.Transvection.Basic
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
 
 /-!
 # Large image over a quadratic field
@@ -39,6 +41,8 @@ any `K` with `[K : ℚ] = 2` containing `√−7`, resp. `√−2`
 Classical: Serre (1972), §5; the route through inertia at `q` replaces the quadratic subfield of
 `ℚ(μ_p)`.
 -/
+
+@[expose] public section
 
 open Module TauCeti WeierstrassCurve TauCeti.WorkedExamples
 open scoped Classical

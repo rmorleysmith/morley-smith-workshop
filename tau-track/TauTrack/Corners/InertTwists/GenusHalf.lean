@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.FrickeTrace
+module
+
+public import TauTrack.Corners.InertTwists.FrickeTrace
 
 /-!
 # The signed genus sum has a canonical half when the ordinary trace is even
@@ -10,6 +12,8 @@ import TauTrack.Corners.InertTwists.FrickeTrace
 Here evenness comes with an invariant half, supplied later by the inert
 Hecke relation. We work on the original curve until the last step.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

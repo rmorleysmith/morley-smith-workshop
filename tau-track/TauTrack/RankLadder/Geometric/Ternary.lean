@@ -2,11 +2,13 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.GrossPrime.SmallD
-import TauCeti.NumberTheory.FundamentalDiscriminant
-import TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
-import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Character
-import Mathlib.Tactic.NormNum.LegendreSymbol
+module
+
+public import TauTrack.GrossPrime.SmallD
+public import TauCeti.NumberTheory.FundamentalDiscriminant
+public import TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
+public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Character
+public import Mathlib.Tactic.NormNum.LegendreSymbol
 
 /-!
 # Finite checks for the geometric parity: ternary boxes, the fundamental discriminants down to
@@ -20,6 +22,8 @@ import Mathlib.Tactic.NormNum.LegendreSymbol
 * `fundamentalDiscriminantChar_natCast_eq_jacobiSym`: `χ_D(p) = (D/p)` for odd `p`, so that the
   splitting of `p` in `ℚ(√D)` is decided by `norm_num`'s Jacobi-symbol evaluation.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.Multiquadratic
 open TauTrack.Siegel.LatticeCholesky TauTrack.GrossZagier

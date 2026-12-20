@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TwistedSystem
-import TauTrack.Corners.InertTwists.Auxiliary
+module
+
+public import TauTrack.Corners.InertTwists.TwistedSystem
+public import TauTrack.Corners.InertTwists.Auxiliary
 
 /-!
 # From the four point towers to the remaining global descent hypotheses
@@ -12,6 +14,8 @@ The traces between levels have a factor of p^m for each removed
 level-p^m Kolyvagin place. The arithmetic condition at the bottom is
 different: one must bound the divisibility of the trace to K itself.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

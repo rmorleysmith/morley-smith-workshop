@@ -1,5 +1,7 @@
-import TauTrack.S56.Ladder32Eta
-import TauTrack.S56.CubicSystem
+module
+
+public import TauTrack.S56.Ladder32Eta
+public import TauTrack.S56.CubicSystem
 
 /-!
 # Jacobi's quartic identity `φ(x)⁴ = φ(−x)⁴ + 16x·ψ(x²)⁴` and the lemniscatic derivative
@@ -25,6 +27,8 @@ With `φ = Σ_{t ∈ ℤ} x^{t²}` (`phi`), `φ(−x)` (`thetaS`), `ψ(x²) = Σ
 
 These are the series inputs of `L(η(4z)²η(8z)², 1) = ϖ/4` (`CentralValue32/CentralValue.lean`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

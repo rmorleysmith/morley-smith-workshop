@@ -1,9 +1,11 @@
-import TauTrack.Braiding.HalfIntegralBridge
-import TauTrack.Siegel.DualPair
-import TauTrack.Siegel.LatticeCholesky
-import TauTrack.Siegel.TunnellSeries
-import TauTrack.GrossZagier.GrossPoints11
-import TauTrack.GrossZagier.GrossPoints37
+module
+
+public import TauTrack.Braiding.HalfIntegralBridge
+public import TauTrack.Siegel.DualPair
+public import TauTrack.Siegel.LatticeCholesky
+public import TauTrack.Siegel.TunnellSeries
+public import TauTrack.GrossZagier.GrossPoints11
+public import TauTrack.GrossZagier.GrossPoints37
 
 /-!
 # S86 Bridge 2: Metaplectic-to-Shimura Factorization, Howe Dual Pairs, and Ternary Realizations
@@ -48,6 +50,8 @@ theta vectors.
      charge `gaussSign = 3 : ZMod 8`, exact `0`-component `q`-series, and weight-`3/2`
      transformation on `Γ₀(4)` via `rhoShimura`.
 -/
+
+@[expose] public section
 
 open Complex Module Function
 open UpperHalfPlane hiding I

@@ -1,10 +1,12 @@
-import TauTrack.Unramified.FormalFiltration
-import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Hom
-import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel.ValuativeExtension
-import TauCeti.Topology.Algebra.ValuativeRel.AdicTopology
-import TauCeti.NumberTheory.LocalField.Unramified.Basic
-import TauCeti.NumberTheory.LocalField.GaloisAction
-import TauCeti.NumberTheory.LocalField.Henselian
+module
+
+public import TauTrack.Unramified.FormalFiltration
+public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Hom
+public import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel.ValuativeExtension
+public import TauCeti.Topology.Algebra.ValuativeRel.AdicTopology
+public import TauCeti.NumberTheory.LocalField.Unramified.Basic
+public import TauCeti.NumberTheory.LocalField.GaloisAction
+public import TauCeti.NumberTheory.LocalField.Henselian
 
 /-!
 # The kernel of reduction under the Galois group of an unramified extension
@@ -22,6 +24,8 @@ with a pole in the `x`-coordinate are the points of the formal group of `C` over
 Good reduction is not used here: the statement concerns the kernel of reduction of any integral model, which is why
 it serves both `GoodReduction.lean` and `SplitNode.lean`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Unramified
 

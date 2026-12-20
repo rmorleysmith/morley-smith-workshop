@@ -2,12 +2,14 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.GenusOneBSD.PrimeLevelInvariants
-import TauTrack.GenusOneBSD.WeakBSD
-import TauTrack.Szpiro.RealPeriodPositive
-import TauCeti.NumberTheory.ModularForms.EichlerIntegral.Integral
-import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import TauTrack.GenusOneBSD.PrimeLevelInvariants
+public import TauTrack.GenusOneBSD.WeakBSD
+public import TauTrack.Szpiro.RealPeriodPositive
+public import TauCeti.NumberTheory.ModularForms.EichlerIntegral.Integral
+public import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 /-!
 # General prime-level central `L`-value, minimal real period, and BSD quotient for `19a1` and `17a1`
@@ -45,6 +47,8 @@ and instantiates it for `19a1` and `17a1`:
 * `bsdQuotient_E19Q`, `birchSwinnertonDyer_E19Q_iff`.
 * `bsdQuotient_E17Q`, `birchSwinnertonDyer_E17Q_iff`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Real MeasureTheory Set Filter Topology WeierstrassCurve Matrix

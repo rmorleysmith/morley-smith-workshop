@@ -1,5 +1,7 @@
-import TauTrack.S52.ManinHecke
-import TauTrack.Manin.Level11Order
+module
+
+public import TauTrack.S52.ManinHecke
+public import TauTrack.Manin.Level11Order
 
 /-!
 # `T₂` on Manin symbols
@@ -21,6 +23,8 @@ Among the three matrices each case occurs once, which gives the four terms.
 
 S52 step 2(b) (`docs/S52-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup
 open UpperHalfPlane hiding I

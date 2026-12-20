@@ -1,7 +1,9 @@
-import TauTrack.Kolyvagin.Conjugation
-import TauTrack.Kolyvagin.RhoBar
-import TauCeti.NumberTheory.LocalField.Unramified.Cohomology
-import TauCeti.NumberTheory.LocalField.InertiaDegree
+module
+
+public import TauTrack.Kolyvagin.Conjugation
+public import TauTrack.Kolyvagin.RhoBar
+public import TauCeti.NumberTheory.LocalField.Unramified.Cohomology
+public import TauCeti.NumberTheory.LocalField.InertiaDegree
 
 /-!
 # The local involution at a Kolyvagin prime
@@ -34,6 +36,8 @@ arithmetic Frobenius of `ℚ_ℓ`, these are the hypotheses that the sheet `CS-K
   (`exists_mem_unramified_evalH1_eq`). So `Φ = δ` on `U` would force `Φ = δ` on `E[p]`.
 * With the isometry `localTateWeilPairing_galoisConj`, `lagrangianInvolution_unramified` applies.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

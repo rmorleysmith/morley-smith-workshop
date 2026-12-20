@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.InertStep
+module
+
+public import TauTrack.Corners.InertTwists.InertStep
 
 /-!
 # Kronecker congruence at a fresh inert prime
@@ -12,6 +14,8 @@ an arbitrary lower conductor. Either root of the Kronecker relation
 gives the same residue since the r-power map squares to the identity
 on the upper CM value.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

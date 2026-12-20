@@ -3,14 +3,18 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level113.Instance113
-import TauTrack.Level113.BaseCert113
-import TauTrack.HeegnerDenom.SingularModuli
-import TauTrack.HeegnerDenom.SplitNeg7
+module
+
+public import TauTrack.Level113.Instance113
+public import TauTrack.Level113.BaseCert113
+public import TauTrack.HeegnerDenom.SingularModuli
+public import TauTrack.HeegnerDenom.SplitNeg7
 
 /-!
 # Conductor-1 CM base point `yK113` and `heckeBaseOne113` for `113a1` over `Kneg7`
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex NumberField QuadraticAlgebra Matrix Matrix.SpecialLinearGroup WeierstrassCurve

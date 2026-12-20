@@ -1,6 +1,8 @@
-import TauTrack.BSDLadder.Rank37Derivative
-import TauTrack.S51.AnalyticHalf37
-import TauTrack.S56.EulerCoeffBad
+module
+
+public import TauTrack.BSDLadder.Rank37Derivative
+public import TauTrack.S51.AnalyticHalf37
+public import TauTrack.S56.EulerCoeffBad
 
 /-!
 # The rank clause of BSD for 37a1, from the traces at the good primes
@@ -35,6 +37,8 @@ about `E(ℚ)`. Witness: `traces37_below_41`.
 
 Lane D of the 8 Dec 2026 push.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open WeierstrassCurve TauCeti TauCeti.WorkedExamples HeckeRing.GL2 ArithmeticFunction Filter

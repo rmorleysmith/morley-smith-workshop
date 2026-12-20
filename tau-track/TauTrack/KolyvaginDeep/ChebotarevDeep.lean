@@ -1,6 +1,8 @@
-import TauTrack.KolyvaginDeep.KolyvaginPlacePow
-import TauTrack.KolyvaginDeep.ModuleOrder
-import TauTrack.Kolyvagin.ChebotarevStep
+module
+
+public import TauTrack.KolyvaginDeep.KolyvaginPlacePow
+public import TauTrack.KolyvaginDeep.ModuleOrder
+public import TauTrack.Kolyvagin.ChebotarevStep
 
 /-!
 # Depth-`N` Chebotarev choice of auxiliary Kolyvagin places
@@ -44,6 +46,8 @@ of both classes:
 Classical: Kolyvagin (1990); Gross, *Kolyvagin's work on modular elliptic curves* (1991), §9;
 McCallum (1991).
 -/
+
+@[expose] public section
 
 namespace TauTrack.KolyvaginDeep
 

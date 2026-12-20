@@ -1,8 +1,10 @@
-import TauTrack.GrossZagier.QuaternionBrandtSystem
-import TauTrack.ShimuraKohnen.SquareClassAllD
-import TauTrack.Braiding.MetaplecticHoweBridge
-import TauTrack.GrossZagier.TunnellWaldspurger
-import TauTrack.GrossZagier.GrossDefiniteFormula
+module
+
+public import TauTrack.GrossZagier.QuaternionBrandtSystem
+public import TauTrack.ShimuraKohnen.SquareClassAllD
+public import TauTrack.Braiding.MetaplecticHoweBridge
+public import TauTrack.GrossZagier.TunnellWaldspurger
+public import TauTrack.GrossZagier.GrossDefiniteFormula
 
 /-!
 # S86 Capstone: Cauchy–Dirichlet × Metaplectic–Howe Framework Unification
@@ -42,6 +44,8 @@ Tunnell–Waldspurger, and Gross definite central `L`-value theorems:
      discriminant `|D| m²` (`m ≥ 1`) across all six 1D level-one cusp spaces
      (`S₁₂, S₁₆, S₁₈, S₂₀, S₂₂, S₂₆`).
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane PowerSeries Matrix
 open scoped MatrixGroups BigOperators

@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.SelmerRestriction
+module
+
+public import TauTrack.Corners.InertTwists.SelmerRestriction
 
 /-!
 # Descend a fixed class from a quadratic field
@@ -11,6 +13,8 @@ Adapt the private transport helpers in Kolyvagin/Main to transport
 arbitrary classes and the conjugation action in both directions. Use
 Tau Ceti's coprime-index cohomology descent on the fixing subgroup.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

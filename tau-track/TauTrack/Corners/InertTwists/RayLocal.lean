@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.RayJoint
-import TauTrack.Corners.InertTwists.RayValue
+module
+
+public import TauTrack.Corners.InertTwists.RayJoint
+public import TauTrack.Corners.InertTwists.RayValue
 
 /-!
 # A degree-one prime from an embedded decomposition group
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -1,8 +1,10 @@
-import TauTrack.Siegel.ThetaCoeff
-import TauTrack.Siegel.ThetaInversionLattice
-import TauTrack.Siegel.ThetaOrthogonal
-import TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
-import TauCeti.LinearAlgebra.IntegralLattice.Signature
+module
+
+public import TauTrack.Siegel.ThetaCoeff
+public import TauTrack.Siegel.ThetaInversionLattice
+public import TauTrack.Siegel.ThetaOrthogonal
+public import TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
+public import TauCeti.LinearAlgebra.IntegralLattice.Signature
 
 /-!
 # Explicit Cholesky Embeddings for Positive-Definite Ternary and Even Quaternary Lattices
@@ -28,6 +30,8 @@ Lightweight, `Braiding`-free Euclidean Cholesky engine shared across `Braiding/M
      `repNumber_evenQuaternaryLattice`, Fourier `HasSum` expansion, covolume `√(det G)`,
      Fricke / Poisson inversion, and degree-1 `IntegralLattice.realModel` bridge.
 -/
+
+@[expose] public section
 
 open Matrix Complex Filter Topology Module
 open UpperHalfPlane hiding I

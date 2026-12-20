@@ -1,5 +1,7 @@
-import Mathlib.Algebra.Quaternion
-import TauTrack.S52.Shells37
+module
+
+public import Mathlib.Algebra.Quaternion
+public import TauTrack.S52.Shells37
 
 /-!
 # Embeddings of imaginary quadratic orders in quaternion orders, counted by ternary forms
@@ -29,6 +31,8 @@ values of L-series*, CMS Conf. Proc. 7 (1987), §§ 1–3, `[memory]`). No novel
 S79 stage G0 (`docs/S79-HEEGNER-PLAN.md`, `GrossZagier/Sheet`); used at 37 (`Orders37`,
 `GrossPoints37`) and at 11 (`Orders11`, `GrossPoints11`).
 -/
+
+@[expose] public section
 
 open Quaternion
 

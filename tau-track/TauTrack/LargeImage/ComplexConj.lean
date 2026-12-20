@@ -1,8 +1,10 @@
-import TauTrack.LargeImage.QuadraticImage
-import TauTrack.Kolyvagin.RhoBar
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.Module
+module
+
+public import TauTrack.LargeImage.QuadraticImage
+public import TauTrack.Kolyvagin.RhoBar
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.Module
 
 /-!
 # Complex conjugation in `G_ℚ`
@@ -23,6 +25,8 @@ An embedding exists (`exists_complexConj_embedding`), so all hypotheses on `τ` 
 These are the hypotheses on `τ` in Kolyvagin's step C (lane E): `τ² = 1`, `τ ∉ G_K`, and `τ` neither
 `1` nor `−1` on `E[p]`. The scalar `δ • P` uses `TauTrack.Kolyvagin.torsionCoeffModule`.
 -/
+
+@[expose] public section
 
 open TauCeti WeierstrassCurve NumberField ComplexConjugate
 

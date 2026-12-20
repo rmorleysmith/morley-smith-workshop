@@ -1,5 +1,7 @@
-import TauTrack.S73.OptimalEmbeddingsPic
-import TauTrack.GrossZagier.Embeddings
+module
+
+public import TauTrack.S73.OptimalEmbeddingsPic
+public import TauTrack.GrossZagier.Embeddings
 
 /-!
 # Definite quaternion algebras over `ℚ`: Euclid, centralisers, Skolem–Noether (S73 route B)
@@ -17,6 +19,8 @@ For `B = ℍ[ℚ, c₁, 0, c₃]` with `c₁, c₃ < 0` (lane D's convention; `n
 * **`exists_intertwiner`** (Skolem–Noether, by hand): if `x² = y² = d < 0`, then `εx = yε` for a
   unit `ε`; take `ε = −d − yx`, or a commutator `xv − vx` when that vanishes.
 -/
+
+@[expose] public section
 
 open Quaternion Submodule
 

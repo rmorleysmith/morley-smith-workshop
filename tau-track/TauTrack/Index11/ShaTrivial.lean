@@ -1,5 +1,7 @@
-import TauTrack.Index11.ShaEleven
-import TauTrack.Unramified.H1Torsion
+module
+
+public import TauTrack.Index11.ShaEleven
+public import TauTrack.Unramified.H1Torsion
 
 /-!
 # `Ш(11a1/ℚ) = 0`
@@ -25,6 +27,8 @@ with no finiteness hypothesis.
   `L_curve11a2_one_eq_bsdQuotient`: the quotient is `Ω(11a1) / 5`, the order of vanishing is `0`,
   and `L(11a1, 1) = Ω(11a1) / 5` is the Birch–Swinnerton-Dyer quotient.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti TauCeti.WorkedExamples
 

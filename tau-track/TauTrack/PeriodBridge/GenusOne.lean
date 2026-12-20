@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.PeriodBridge.CentralValue
+module
+
+public import TauTrack.PeriodBridge.CentralValue
 
 /-!
 # The period bridge of a genus-one theta curve, and `L(E, 1)/Ω` for 19a1 and 17a1 through it
@@ -26,6 +28,8 @@ bridge `modularBridge H …` (`HeegnerBridge/Instances/GenusOneBridge.lean`) has
 
 This checks that the abstraction loses nothing at genus one.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Real WeierstrassCurve Matrix

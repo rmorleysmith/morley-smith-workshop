@@ -1,7 +1,9 @@
-import TauTrack.Unramified.Approximation
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.FiniteExtension
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Torsion
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
+module
+
+public import TauTrack.Unramified.Approximation
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.FiniteExtension
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Torsion
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
 
 /-!
 # Norm-zero points of an elliptic curve over a finite extension of a finite field
@@ -19,6 +21,8 @@ therefore lies in `C(k)`.
 
 * `TauTrack.Unramified.exists_eq_frobenius_sub_of_cyclicNorm_eq_zero`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Unramified
 

@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.Newform43
-import TauTrack.S56.EulerCoeffBad
+module
+
+public import TauTrack.BSDLadder.Newform43
+public import TauTrack.S56.EulerCoeffBad
 
 /-!
 # The curve 43a1, its Euler factors, and modularity from the traces
@@ -24,6 +26,8 @@ with the theta newform `f₄₃ = newform43` (`Newform43.lean`), as `Rank37Claus
 Classical sources: M. Eichler, Arch. Math. 5 (1954); G. Shimura, J. Math. Soc. Japan 10 (1958)
 (`[memory]`). Template: `Rank37Clause.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open WeierstrassCurve TauCeti HeckeRing.GL2 ArithmeticFunction Filter

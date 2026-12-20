@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.MaxChain
+module
+
+public import TauTrack.Corners.InertTwists.MaxChain
 
 /-!
 # The bottom of a chain and the undoubled trace
@@ -10,6 +12,8 @@ import TauTrack.Corners.InertTwists.MaxChain
 A chain witnesses nonvanishing on its own. Conversely a trace of exact
 depth m starts at order p in the system modulo p^(m+1).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -1,9 +1,11 @@
-import TauTrack.Kolyvagin.LocalFrobenius
-import TauCeti.NumberTheory.NumberField.LocalGlobal.AbsoluteGaloisGroup
-import TauCeti.NumberTheory.NumberField.LocalGlobal.Frobenius
-import TauCeti.NumberTheory.NumberField.ArtinSymbol
-import TauCeti.RingTheory.DedekindDomain.AdicValuation.RamificationIndex
-import TauCeti.NumberTheory.LocalField.Teichmuller
+module
+
+public import TauTrack.Kolyvagin.LocalFrobenius
+public import TauCeti.NumberTheory.NumberField.LocalGlobal.AbsoluteGaloisGroup
+public import TauCeti.NumberTheory.NumberField.LocalGlobal.Frobenius
+public import TauCeti.NumberTheory.NumberField.ArtinSymbol
+public import TauCeti.RingTheory.DedekindDomain.AdicValuation.RamificationIndex
+public import TauCeti.NumberTheory.LocalField.Teichmuller
 
 /-!
 # Local Frobenius elements are global Frobenius elements
@@ -33,6 +35,8 @@ group.
 * `TauTrack.Kolyvagin.artinSymbol_eq_mk_restrictNormalHom_absoluteGaloisGroupMap`: its class is
   the Artin symbol.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

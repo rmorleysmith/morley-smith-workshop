@@ -1,6 +1,8 @@
-import TauCeti.NumberTheory.GeometryOfNumbers.LatticePointCount
-import TauCeti.NumberTheory.GeometryOfNumbers.BoundaryCount
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+module
+
+public import TauCeti.NumberTheory.GeometryOfNumbers.LatticePointCount
+public import TauCeti.NumberTheory.GeometryOfNumbers.BoundaryCount
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
 /-!
 # Weighted lattice-point counts: `Σ_{v ∈ cD ∩ (ξ + L)} P(v) = c^{n+d} ∫_D P / covol + O(c^{n+d−1})`
@@ -37,6 +39,8 @@ Classical sources: Landau, *Einführung in die elementare und analytische Theori
 Zahlen und der Ideale* (1918); Hecke, *Eine neue Art von Zetafunktionen* (1918, 1920); Lang,
 *Algebraic Number Theory*, Ch. VI §2.
 -/
+
+@[expose] public section
 
 open MeasureTheory Bornology Set Module
 open scoped Pointwise

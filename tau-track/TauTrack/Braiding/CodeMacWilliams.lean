@@ -1,6 +1,8 @@
-import TauTrack.Braiding.WorkedGluing
-import TauCeti.InformationTheory.Coding.Discriminant
-import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.CoordinateDiscriminant
+module
+
+public import TauTrack.Braiding.WorkedGluing
+public import TauCeti.InformationTheory.Coding.Discriminant
+public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.CoordinateDiscriminant
 
 /-!
 # Codes and MacWilliams: the Weil representation of `n` semions (S76)
@@ -54,6 +56,8 @@ Tau Ceti proves MacWilliams over finite fields and rings by character sums
 unimodular lattices analytically; here they are the Weil `S`, `T` and the central charge of the
 braiding of `n` semions, joined to the theta vector of `A(0)`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.IsogenyBSD.TwoIsogenyDescent
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import Mathlib.NumberTheory.Padics.RingHoms
+module
+
+public import TauTrack.IsogenyBSD.TwoIsogenyDescent
+public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+public import Mathlib.NumberTheory.Padics.RingHoms
 
 /-!
 # Local obstructions for the quartics `N² = A M⁴ + C e⁴`
@@ -30,6 +32,8 @@ Selmer conditions (`quartic_padic_of_place`, through Mathlib's `padicEquiv`).
 These are the standard local computations of a 2-descent (Silverman, *The Arithmetic of Elliptic
 Curves*, X.4, Example 4.10, recalled).
 -/
+
+@[expose] public section
 
 open IsDedekindDomain NumberField
 open TauCeti.GlobalNumberFields TauTrack.Szpiro.Places TauTrack.IsogenyBSD

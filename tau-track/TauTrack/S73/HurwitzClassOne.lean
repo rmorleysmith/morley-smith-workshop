@@ -1,5 +1,7 @@
-import TauTrack.S73.QuaternionOrders
-import TauTrack.S73.HurwitzEmbeddings
+module
+
+public import TauTrack.S73.QuaternionOrders
+public import TauTrack.S73.HurwitzEmbeddings
 
 /-!
 # The Hurwitz order has class number one (S73 route B, B2)
@@ -17,6 +19,8 @@ quaternions `ℍ[ℚ, −1, 0, −1]` (`hurwitz`, on B1's basis `hurB`).
 * **`classNumberOne`**: `OptimalEmbeddingsPic.ClassNumberOne hurwitz` (Hurwitz 1896), by
   `QuaternionOrders.classNumberOne_of_euclid`.
 -/
+
+@[expose] public section
 
 open Quaternion
 

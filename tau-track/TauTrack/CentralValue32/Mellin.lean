@@ -1,6 +1,8 @@
-import TauTrack.CentralValue32.Lemniscate
-import TauTrack.S56.CentralValue27Mellin
-import TauTrack.GrossZagier.TunnellQuaternions
+module
+
+public import TauTrack.CentralValue32.Lemniscate
+public import TauTrack.S56.CentralValue27Mellin
+public import TauTrack.GrossZagier.TunnellQuaternions
 
 /-!
 # The central value of `32a2`: the Mellin side
@@ -17,6 +19,8 @@ as `eta32Form` on `Γ₁(32)`), and `G = lemG`, the sum of `P(w²)²·P(w⁴)²`
   `∫₀¹ w^{−1/2}·G(w) dw = 4π·∫₀^∞ e^{−2πy}·G(e^{−4πy}) dy`.
 * `mellinSide`: **`L(f, 1) = (1/2)·∫₀¹ w^{−1/2}·G(w) dw`**.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set
 open UpperHalfPlane hiding I

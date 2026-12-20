@@ -1,5 +1,7 @@
-import Mathlib
-import TauTrack.S73.RayEuler
+module
+
+public import Mathlib
+public import TauTrack.S73.RayEuler
 
 /-!
 # Quaternion neighbours of a shell: `T(p²)` as `p + 1` rotation-dilations (S73 §11, H2–H3)
@@ -42,6 +44,8 @@ neighbour counts and `r₃`; Eichler (1955) and Pizer (1980) for Brandt matrices
 operators; Shimura (1973) for the lift to weight `10`; Lubotzky–Phillips–Sarnak (1986–87) for the
 Hecke operators on the sphere and the Ramanujan bound `2√p`. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Finset
 open scoped Quaternion

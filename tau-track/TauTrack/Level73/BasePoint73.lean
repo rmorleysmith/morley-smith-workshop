@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level73.Instance73
-import TauTrack.Level73.BaseCert73
-import TauTrack.HeegnerBridge.Instances.SplitNeg2
+module
+
+public import TauTrack.Level73.Instance73
+public import TauTrack.Level73.BaseCert73
+public import TauTrack.HeegnerBridge.Instances.SplitNeg2
 
 /-!
 # The CM base point of `73a1` over `Kneg2 = ℚ(√−2)`
@@ -25,6 +27,8 @@ Evaluates `denom73` at the conductor-1 CM point `τ₁ = (−12 + i√2) / 73 �
   `w₇₃(γ_J • τ₁) = J • τ₁` with `γ_J = (−6 −1; 73 12) ∈ Γ₀(73)`.
 * `mapPointKToC_yK73`, `hlat_top_73`, `hlat_bot_73`: all inputs to `DenomBaseOne.ofEtaUnitPoly`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex NumberField QuadraticAlgebra Matrix Matrix.SpecialLinearGroup WeierstrassCurve

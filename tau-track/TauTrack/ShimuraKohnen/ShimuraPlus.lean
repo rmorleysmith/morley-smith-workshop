@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.HeckePlus
-import TauTrack.CauchyDirichlet.Bell
+module
+
+public import TauTrack.ShimuraKohnen.HeckePlus
+public import TauTrack.CauchyDirichlet.Bell
 
 /-!
 # Shimura's correspondence in Kohnen's plus space, on coefficients (P2 stage 5 (c), formal part)
@@ -72,6 +74,8 @@ plus-space form of the lift `[memory]`; the ray identity is Shimura's lemma on t
 `Γ₀(4)`, `b(4n) = λ₂b(n)` at `2`), this is Kohnen's normalisation: `T(4)` with the Kronecker symbol
 `(−t/2)`, over `ℂ`. The Euler products are built on `TauTrack.CauchyDirichlet.Bell`.
 -/
+
+@[expose] public section
 
 open ArithmeticFunction PowerSeries
 

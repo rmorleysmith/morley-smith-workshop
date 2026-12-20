@@ -1,7 +1,9 @@
-import TauTrack.Hub.RelativePencil
-import TauTrack.Dedekind.LocalFactor
-import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor
-import TauCeti.NumberTheory.NumberField.Quadratic.Units
+module
+
+public import TauTrack.Hub.RelativePencil
+public import TauTrack.Dedekind.LocalFactor
+public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor
+public import TauCeti.NumberTheory.NumberField.Quadratic.Units
 
 /-!
 # Hub: the conductor tower in genus one, by orders and by Bell series
@@ -28,6 +30,8 @@ Cusp forms such as `τ` are what the weighted moments leave once these are taken
 Credits: Dedekind and Weber for orders; Cox (*Primes of the form x² + ny²*, Theorem 7.24) for the
 class number of orders, formalised in TauCeti; Hurwitz and Kronecker for `H`; Cohen (1975).
 -/
+
+@[expose] public section
 
 open PowerSeries TauCeti.GlobalNumberFields TauCeti.GlobalNumberFields.NumberFieldOrder
   TauCeti.Multiquadratic

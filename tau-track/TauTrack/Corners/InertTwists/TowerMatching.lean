@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.FamilyDatum
-import TauTrack.Corners.InertTwists.FrobeniusTower
+module
+
+public import TauTrack.Corners.InertTwists.FamilyDatum
+public import TauTrack.Corners.InertTwists.FrobeniusTower
 
 /-!
 # From twisted Heegner points to the finite matching test
@@ -13,6 +15,8 @@ For a source with S3₂, the remaining inputs to the upper bound are S4
 and the divisibility test on the trace to K. The matching test then
 involves only primes dividing the half-amplitude.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

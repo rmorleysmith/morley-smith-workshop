@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.BSDLadder.Curve19a1
-import TauTrack.HeegnerBridge.Instances.GenusOneBridge
+module
+
+public import TauTrack.BSDLadder.Curve19a1
+public import TauTrack.HeegnerBridge.Instances.GenusOneBridge
 
 /-!
 # Modular bridge, Fricke relation, and Eichler–Shimura for `19a1`
@@ -18,6 +20,8 @@ Instantiates the generic construction of `GenusOneBridge` for the elliptic curve
 * `badPrimes19 := {2, 19}`, `finite_badPrimes19`, `hasGoodReductionAt_E19Q_of_not_mem`,
   and `hecke19` (Eichler–Shimura Hecke relation at every `v ∉ badPrimes19`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Matrix PowerSeries WeierstrassCurve IsDedekindDomain

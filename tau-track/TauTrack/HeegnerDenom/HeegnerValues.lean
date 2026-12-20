@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.Bridge
-import TauTrack.HeegnerBridge.Transport
-import TauTrack.HeegnerBridge.Instances.GenusOneBridge
+module
+
+public import TauTrack.HeegnerDenom.Bridge
+public import TauTrack.HeegnerBridge.Transport
+public import TauTrack.HeegnerBridge.Instances.GenusOneBridge
 
 /-!
 # Heegner points and norm relations for a `DenomBridge`
@@ -27,6 +29,8 @@ modular parametrisation `D.base.param : X₀(N) → W(ℂ)` may have poles in `�
   `PeriodBridge.sum_param_primitiveReps_of_heckeT`): for any `B : PeriodBridge N W` and prime
   `ℓ ∤ N` with `T_ℓ B.f = a • B.f`, `∑_{A ∈ primitiveReps ℓ} B.param (A • τ) = a • B.param τ`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField WeierstrassCurve
 open Complex Filter Topology ModularForm

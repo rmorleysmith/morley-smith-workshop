@@ -1,5 +1,7 @@
-import Mathlib
-import TauTrack.Braiding.ShimuraLift
+module
+
+public import Mathlib
+public import TauTrack.Braiding.ShimuraLift
 
 /-!
 # The Shimura correspondence on every square class
@@ -47,6 +49,8 @@ as `L(f, s)/L(s − e, χ_t)` (the form of his main theorem); Hurwitz (1907) and
 weight `3/2`. No novelty is claimed. The Euler products are built on
 `TauTrack.CauchyDirichlet.Bell` and Mathlib's `eulerProduct`.
 -/
+
+@[expose] public section
 
 open Finset ArithmeticFunction PowerSeries
 open scoped ArithmeticFunction.Moebius

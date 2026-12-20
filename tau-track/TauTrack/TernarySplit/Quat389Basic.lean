@@ -1,6 +1,8 @@
-import TauTrack.TernarySplit.General
-import TauTrack.TernarySplit.Gross389GlueCert
-import TauTrack.GrossZagier.Embeddings
+module
+
+public import TauTrack.TernarySplit.General
+public import TauTrack.TernarySplit.Gross389GlueCert
+public import TauTrack.GrossZagier.Embeddings
 
 /-!
 # Quaternion lattices in integer coordinates
@@ -33,6 +35,8 @@ evaluation. They are stated for every such algebra; the instances at 389 are in
 Classical links (recalled): quaternion orders and ideals (Eichler, Vignéras); Gross's lattices
 (Gross 1987). Nothing here is specific to a prime.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 open scoped BigOperators

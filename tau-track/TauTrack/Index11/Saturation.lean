@@ -1,7 +1,9 @@
-import TauTrack.Index11.Rank
-import TauTrack.S51.RankLower
-import TauTrack.S48.Torsion11
-import Mathlib.Algebra.QuadraticAlgebra.IsQuadraticExtension
+module
+
+public import TauTrack.Index11.Rank
+public import TauTrack.S51.RankLower
+public import TauTrack.S48.Torsion11
+public import Mathlib.Algebra.QuadraticAlgebra.IsQuadraticExtension
 
 /-!
 # The Heegner point of 11a1 over `ℚ(√−7)` is not divisible by 3 (and `p = 7` over `ℚ(√−2)`)
@@ -37,6 +39,8 @@ Witness: `ψ(y − σy)` and the point counts by exact arithmetic in `ℚ[s]` an
 
 S79 stage K3, lane A (`docs/CS-K3-INDEX-11.md`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti.WorkedExamples TauTrack.S48
 open IsDedekindDomain IsLocalRing

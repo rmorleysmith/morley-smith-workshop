@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.NeumannSetzer.Descent
-import TauTrack.HeegnerDenom.HeckePackaging
-import TauTrack.HeegnerDenom.FrickeLight
+module
+
+public import TauTrack.NeumannSetzer.Descent
+public import TauTrack.HeegnerDenom.HeckePackaging
+public import TauTrack.HeegnerDenom.FrickeLight
 
 /-!
 # Uniform Strong Birch–Swinnerton-Dyer for the Neumann–Setzer family `N = u² + 64`
@@ -20,6 +22,8 @@ Tamagawa numbers `(2, 1)`, and `a₂ ≢ 3 (mod p)` of `NeumannSetzer/Descent.le
   `L(f, 1)/Ω`, the separating Fricke or Hecke Bézout chart, and `y_K` with `(h5)` saturation).
 * `strongBSD_of_variableChange`: transports the full Strong BSD package across any `VariableChange ℚ`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open WeierstrassCurve ModularForm NumberField

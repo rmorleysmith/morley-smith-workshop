@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.BipartiteColumns
-import TauTrack.Corners.InertTwists.BipartiteCore
+module
+
+public import TauTrack.Corners.InertTwists.BipartiteColumns
+public import TauTrack.Corners.InertTwists.BipartiteCore
 
 /-!
 # Finite bipartite rigidity from local data
@@ -13,6 +15,8 @@ reciprocity input is an equality of orders on each edge, with no global
 choice of units. Both directions of level raising occur in the same field.
 No common defect, connectedness, global minimum or BSD bound is assumed.
 -/
+
+@[expose] public section
 
 open TauTrack.KolyvaginDeep
 

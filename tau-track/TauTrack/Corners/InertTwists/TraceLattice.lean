@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.CompleteTower
+module
+
+public import TauTrack.Corners.InertTwists.CompleteTower
 
 /-!
 # Integral coordinates of the bottom traces
@@ -11,6 +13,8 @@ Allow different auxiliary fields for different primes. Every nonzero
 integer combination b of coordinates forces finiteness and #Ш ∣ b².
 This gives an upper bound even before comparison with the Gross amplitude.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

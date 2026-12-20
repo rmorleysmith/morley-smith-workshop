@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.Packaging
-import TauTrack.Level73.System73
-import TauTrack.Level73.Saturation73
-import TauTrack.Level73.ShaTwo73
+module
+
+public import TauTrack.HeegnerDenom.Packaging
+public import TauTrack.Level73.System73
+public import TauTrack.Level73.Saturation73
+public import TauTrack.Level73.ShaTwo73
 
 /-!
 # Unconditional Strong Birch–Swinnerton-Dyer for the isogeny class `73a` (`73a1` and `73a2`)
@@ -37,6 +39,8 @@ conductor-73 isogeny class `73a`:
   **`strongBSD_curve73a2 : FormalConjectures.StrongBSD E73a2Q.toAffine`**.
 * **`strongBSD_isogenyClass_73a`**: unconditional `StrongBSD` for both curves of class `73a`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 open TauCeti TauCeti.Isogeny TauCeti.GlobalNumberFields

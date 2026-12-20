@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Index11.FieldsNeg19Neg43
-import TauTrack.HeegnerBridge.NonDegenerate
+module
+
+public import TauTrack.Index11.FieldsNeg19Neg43
+public import TauTrack.HeegnerBridge.NonDegenerate
 
 /-!
 # Split primes and non-degeneracy for imaginary quadratic fields `ℚ[ω]`, `ω² = ω − m`
@@ -21,6 +23,8 @@ ring of integers `ℤ[ω]` and discriminant `-d`) and a prime `N` dividing `r² 
   - `Kneg47 = ℚ(√−47)` (`m = 12`, `D = −47`, `N = 17`, `r = 8`, `heegnerPrime17Neg47`),
   together with `finrank`, `IsGalois`, `IsTotallyComplex`, `discr`, `hmul`, `hne`, and `hnd1`.
 -/
+
+@[expose] public section
 
 open NumberField QuadraticAlgebra
 open TauCeti TauCeti.GlobalNumberFields TauCeti.GlobalNumberFields.NumberFieldOrder

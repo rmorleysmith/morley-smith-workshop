@@ -3,10 +3,12 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.KolyvaginDeep.ModuleOrder
-import TauTrack.Kolyvagin.SelmerSystem
-import TauTrack.Kolyvagin.HeegnerSingular
-import TauTrack.Kolyvagin.RingClassDihedral
+module
+
+public import TauTrack.KolyvaginDeep.ModuleOrder
+public import TauTrack.Kolyvagin.SelmerSystem
+public import TauTrack.Kolyvagin.HeegnerSingular
+public import TauTrack.Kolyvagin.RingClassDihedral
 
 /-!
 # Level-`p^N` Kolyvagin places, local duality, and automatic `p^N`-divisibility
@@ -27,6 +29,8 @@ Extends `TauTrack.Kolyvagin.KolyvaginPlace` to modulus `p ^ N` for an odd prime 
   **`pow_dvd_prime_add_one_and_trace_of_kolyvaginPlacePow`**: at good reduction,
   `p ^ N ∣ q + 1` and `(p ^ N : ℤ) ∣ a_q` hold automatically.
 -/
+
+@[expose] public section
 
 namespace TauTrack.KolyvaginDeep
 

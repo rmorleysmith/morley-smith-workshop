@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.LiftZeroAllD
-import TauTrack.ShimuraKohnen.LiftFourierM3
+module
+
+public import TauTrack.ShimuraKohnen.LiftZeroAllD
+public import TauTrack.ShimuraKohnen.LiftFourierM3
 
 /-!
 # Phase C.2: the `(n, J)`-family, strip domination, `u`-integral and strip integral for all `D < 0`
@@ -21,6 +23,8 @@ form `H : PlusCuspForm ((lam : ℤ) + 1)`.
 
 No named inputs.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory TauCeti.Multiquadratic
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

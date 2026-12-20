@@ -1,4 +1,6 @@
-import TauTrack.S54.Modularity32
+module
+
+public import TauTrack.S54.Modularity32
 
 /-!
 # Gauss's identity as a power series identity: `η(τ)²/η(2τ)` is the signed theta series of `ℤ`
@@ -17,6 +19,8 @@ The proof takes the limit `M → ∞` in `gauss_finite` (`TripleSpecial.lean`) w
 
 S54, the Siegel–eta sheet (`docs/S54-PROGRESS.md`), first piece.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

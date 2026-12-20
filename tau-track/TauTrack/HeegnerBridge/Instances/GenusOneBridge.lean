@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.Instances.GenusOneFricke
+module
+
+public import TauTrack.HeegnerBridge.Instances.GenusOneFricke
 
 /-!
 # Generic `ModularBridge`, Fricke relation, and Eichler–Shimura for genus-one theta curves
@@ -22,6 +24,8 @@ This module constructs, uniformly for every such curve:
 * `frobeniusTraceAt_baseChange_eq` and `sum_pointC_primitiveReps_eq`: the Eichler–Shimura Hecke
   relation `∑_{A ∈ primitiveReps ℓ} P(A • τ) = a_ℓ • P(τ)` at every good prime `ℓ ≠ N`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Filter Topology Set Matrix PowerSeries ModularForm WeierstrassCurve

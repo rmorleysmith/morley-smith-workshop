@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.LocalTraceLine
-import TauTrack.Corners.InertTwists.StrictGain
+module
+
+public import TauTrack.Corners.InertTwists.LocalTraceLine
+public import TauTrack.Corners.InertTwists.StrictGain
 
 /-!
 # The negative size bound as a one-prime condition
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

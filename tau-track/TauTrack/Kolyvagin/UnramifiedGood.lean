@@ -1,5 +1,7 @@
-import TauTrack.Kolyvagin.HeegnerLocal
-import TauTrack.Unramified.Cohomology
+module
+
+public import TauTrack.Kolyvagin.HeegnerLocal
+public import TauTrack.Unramified.Cohomology
 
 /-!
 # Descent classes at unramified places of good reduction, in any residue characteristic
@@ -20,6 +22,8 @@ containing inertia, so `TauTrack.Unramified.isCoboundary₁_of_unramified_of_goo
 * `DescentDatum.pointRes_classQ_eq_zero_of_unramified_good`.
 * `DescentDatum.pointRes_toPointH1_descentClass_eq_zero_of_unramified_good`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

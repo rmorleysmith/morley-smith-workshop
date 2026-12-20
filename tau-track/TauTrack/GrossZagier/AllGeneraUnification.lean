@@ -1,8 +1,10 @@
-import TauTrack.Braiding.SiegelMetaplecticTower
-import TauTrack.GrossZagier.YoshidaGenusTwo
-import TauTrack.GrossZagier.BochererBridge
-import TauTrack.GrossZagier.OrbitalBocherer37
-import TauTrack.GrossZagier.TunnellCongruentNumber
+module
+
+public import TauTrack.Braiding.SiegelMetaplecticTower
+public import TauTrack.GrossZagier.YoshidaGenusTwo
+public import TauTrack.GrossZagier.BochererBridge
+public import TauTrack.GrossZagier.OrbitalBocherer37
+public import TauTrack.GrossZagier.TunnellCongruentNumber
 
 /-!
 # S87 Capstone: All-Genera Metaplectic Siegel `Φ`-Tower & Genus-2 Yoshida–Böcherer Unification
@@ -40,6 +42,8 @@ This capstone module welds together the three S87 pillars:
      genus-character (`D = -15`) and cubic class-character (`D = -23`) Böcherer sums on its analytic
      Siegel Fourier coefficients.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Matrix ModularForm
 open UpperHalfPlane hiding I

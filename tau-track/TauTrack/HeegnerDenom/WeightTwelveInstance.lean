@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.WeightTwelveChart
-import TauTrack.HeegnerDenom.PrimeLevelBridge
+module
+
+public import TauTrack.HeegnerDenom.WeightTwelveChart
+public import TauTrack.HeegnerDenom.PrimeLevelBridge
 
 /-!
 # One-call `DenomBridge` constructors from `(F, G, φ, h)`
@@ -12,6 +14,8 @@ Packages `WeightTwelve.ofWeightFourFrickeBridge` / `WeightTwelve.ofWeightTwoHeck
 `PrimeLevelBridge.lift_zero_of_weight_eq` so each prime-level `Instance<N>.lean` needs only ONE
 call (constructing `C₀`, `U_dom`, `F.dual ≠ 0`, and `G ≠ x₀ F` automatically).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Filter Topology CongruenceSubgroup Matrix.SpecialLinearGroup WeierstrassCurve

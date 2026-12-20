@@ -1,6 +1,8 @@
-import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
-import TauTrack.S52.EtaPairForm
-import TauTrack.S54.Modularity32
+module
+
+public import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+public import TauTrack.S52.EtaPairForm
+public import TauTrack.S54.Modularity32
 
 /-!
 # `y² = x³ − x` is modular: the cusp form `η(4z)²η(8z)²` of level 32
@@ -17,6 +19,8 @@ side is Jacobi's triple product (`Eta32Series.lean`), and they meet at `p = m₀
 
 S54 strand C, stages 2(a) and 4 at level 32 (`docs/S54-PLAN.md`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

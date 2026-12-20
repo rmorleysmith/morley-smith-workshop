@@ -1,5 +1,7 @@
-import TauTrack.HodgeRho.FourfoldClasses
-import Mathlib.LinearAlgebra.ExteriorPower.Basis
+module
+
+public import TauTrack.HodgeRho.FourfoldClasses
+public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 
 /-!
 # Monomials in `⋀ V` and block-monomial maps: the bridge from the sign model to `⋀⁴`
@@ -41,6 +43,8 @@ import Mathlib.LinearAlgebra.ExteriorPower.Basis
 Classical sources: Weil, *Variétés kählériennes* (1958), for `Hᵏ = Λᵏ H¹`; Bourbaki, *Algèbre* III
 §7, for the exterior algebra and its monomial bases.
 -/
+
+@[expose] public section
 
 open Module Representation
 

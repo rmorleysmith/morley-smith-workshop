@@ -1,13 +1,15 @@
-import TauTrack.Heegner.MainTheoremCM
-import TauTrack.Heegner.Level11JMap
-import TauTrack.Heegner.Level11Kronecker
-import TauTrack.Heegner.Level11
-import TauTrack.Heegner.Level11Neg8
-import TauTrack.Kolyvagin.Main
-import TauTrack.Szpiro.EichlerShimura11
-import TauCeti.NumberTheory.ClassNumberOne.HeegnerNumbers
-import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Basic
-import TauCeti.FieldTheory.IsAlgClosed.Automorphism
+module
+
+public import TauTrack.Heegner.MainTheoremCM
+public import TauTrack.Heegner.Level11JMap
+public import TauTrack.Heegner.Level11Kronecker
+public import TauTrack.Heegner.Level11
+public import TauTrack.Heegner.Level11Neg8
+public import TauTrack.Kolyvagin.Main
+public import TauTrack.Szpiro.EichlerShimura11
+public import TauCeti.NumberTheory.ClassNumberOne.HeegnerNumbers
+public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Basic
+public import TauCeti.FieldTheory.IsAlgClosed.Automorphism
 
 /-!
 # Unconditional Level-11 Heegner Point System and `Ш(11a1/ℚ)[p] = 0`
@@ -24,6 +26,8 @@ unconditionally:
 * `sha_11a1_seventeen_eq_bot`: `rank 11a1(ℚ) = 0 ∧ Ш(11a1/ℚ)[17] = 0`
 * `sha_11a1_nineteen_eq_bot`: `rank 11a1(ℚ) = 0 ∧ Ш(11a1/ℚ)[19] = 0`
 -/
+
+@[expose] public section
 
 noncomputable section
 

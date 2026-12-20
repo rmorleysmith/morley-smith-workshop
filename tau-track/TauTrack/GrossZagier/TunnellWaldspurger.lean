@@ -1,9 +1,11 @@
-import TauTrack.GrossZagier.GrossTraceAllD
-import TauTrack.GrossZagier.GrossHeightTunnell
-import TauTrack.GrossZagier.GrossProjections
-import TauTrack.GrossZagier.RankinSelbergOne
-import TauTrack.GrossZagier.TunnellQuaternions
-import TauTrack.S56.Modularity32All
+module
+
+public import TauTrack.GrossZagier.GrossTraceAllD
+public import TauTrack.GrossZagier.GrossHeightTunnell
+public import TauTrack.GrossZagier.GrossProjections
+public import TauTrack.GrossZagier.RankinSelbergOne
+public import TauTrack.GrossZagier.TunnellQuaternions
+public import TauTrack.S56.Modularity32All
 
 /-!
 # Unconditional Tunnell–Waldspurger Central L-Value Formula (`n ≡ 3 (mod 8)`)
@@ -25,6 +27,8 @@ newform `f₃₂ = η(4z)²η(8z)² ∈ S₂(Γ₀(32))`) unconditionally for ev
   `twistChiD 32 hD_fund eta32FormGamma0` and `χ_{-n}(m) · E32Q.LFunction m` via
   `Modularity32All.modularity_32a`.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   TauCeti PowerSeries

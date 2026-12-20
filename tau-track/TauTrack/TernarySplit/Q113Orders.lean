@@ -1,5 +1,7 @@
-import TauTrack.TernarySplit.Quat389Basic
-import TauTrack.TernarySplit.PizerAux
+module
+
+public import TauTrack.TernarySplit.Quat389Basic
+public import TauTrack.TernarySplit.PizerAux
 
 /-!
 # Level 113: the 10 maximal orders of `B_{113,∞}`, their ideals and Gross's lattices
@@ -29,6 +31,8 @@ Every identity is an identity of integer vectors checked by one kernel evaluatio
 Classical links (recalled): Pizer's maximal orders (Pizer 1980), Gross's ternary lattices
 (Gross 1987), the left ideal classes of a maximal order (Brandt, Eichler). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 

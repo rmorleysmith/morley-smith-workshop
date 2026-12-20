@@ -1,6 +1,8 @@
-import TauTrack.S41.GaussianHecke
-import TauTrack.S56.RungEuler
-import TauTrack.S62.H2Package
+module
+
+public import TauTrack.S41.GaussianHecke
+public import TauTrack.S56.RungEuler
+public import TauTrack.S62.H2Package
 
 /-!
 # `ψ` and the lattice: S41's Hecke character is S56's lattice coefficient
@@ -25,6 +27,8 @@ harmonic polynomial `α²`, restricted to `α ≡ 1 (mod 2)` up to sign.
 Complete. The idelic form of `ψ` (TauCeti's `HeckeCharacter`) is still open in
 `docs/S41-PROGRESS.md`; it is not needed here. S62 stage (f).
 -/
+
+@[expose] public section
 
 open Finset GaussianInt
 

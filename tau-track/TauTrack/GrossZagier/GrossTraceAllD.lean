@@ -1,6 +1,8 @@
-import TauTrack.GrossZagier.GrossTraceLocal
-import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.LevelSubgroup
-import TauCeti.NumberTheory.DirichletCharacter.GaussSum
+module
+
+public import TauTrack.GrossZagier.GrossTraceLocal
+public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.LevelSubgroup
+public import TauCeti.NumberTheory.DirichletCharacter.GaussSum
 
 /-!
 # Global trace identity for `Θ_K · V_N Θ_K` (Gross 1987, Prop. 8.3)
@@ -18,6 +20,8 @@ negative fundamental discriminant `D < 0` with `gcd(N, |D|) = 1` and `χ_D(N) = 
   and `χ_D(N) = -1`, the `q^m`-coefficient of `tr_{N|D|→N}(Θ_K · V_N Θ_K)` equals
   `GrossTraceLocal.grossTraceRHS N hD_fund m`.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane Matrix Matrix.SpecialLinearGroup CongruenceSubgroup
 open TauTrack.S75.TwistFricke (chiD)

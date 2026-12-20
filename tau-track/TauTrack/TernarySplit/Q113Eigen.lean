@@ -1,6 +1,8 @@
-import TauTrack.TernarySplit.Q113System
-import TauTrack.TernarySplit.BrandtEigenline
-import TauTrack.TernarySplit.BrandtCurveTrace
+module
+
+public import TauTrack.TernarySplit.Q113System
+public import TauTrack.TernarySplit.BrandtEigenline
+public import TauTrack.TernarySplit.BrandtCurveTrace
 
 /-!
 # Level 113: the rational eigenlines of the Brandt matrices and the curves of conductor 113
@@ -35,6 +37,8 @@ eigenvector is the newform; B. Gross, *Heights and the special values of L-serie
 for the eigenvector of an elliptic curve of prime conductor; A. Pizer (1980); J. Sturm (1987).
 No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Matrix ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup
 open scoped MatrixGroups

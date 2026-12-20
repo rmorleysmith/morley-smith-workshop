@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.SemistableTwist
+module
+
+public import TauTrack.Corners.InertTwists.SemistableTwist
 
 /-!
 # What is left of the arbitrary-depth Kolyvagin upper bound
@@ -12,6 +14,8 @@ and its trace bound. Allow any finite exceptional set and a prime-to-ℓ
 multiplier as in HeegnerDenom/SystemHeckeDeep. The quadratic field and
 the set of places may vary with ℓ.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti IsDedekindDomain NumberField ValuativeRel IsLocalRing
 open TauTrack.Corners.BSD99 TauTrack.Kolyvagin TauTrack.KolyvaginDeep

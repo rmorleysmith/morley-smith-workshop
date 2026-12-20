@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.SmallLocal
+module
+
+public import TauTrack.Corners.InertTwists.SmallLocal
 
 /-!
 # Reciprocity at a shared even index
@@ -10,6 +12,8 @@ import TauTrack.Corners.InertTwists.SmallLocal
 After scaling by p^k, the old support drops out of the reciprocity sum.
 Both new branches can have nonzero localizations at these primes.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

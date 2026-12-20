@@ -1,8 +1,10 @@
-import TauTrack.BSDLadder.Newform389
-import TauTrack.BSDLadder.Newform389Shell778
-import TauTrack.BSDLadder.Newform389Bound
-import TauTrack.BSDLadder.Rank389Poly
-import TauTrack.BSDLadder.Rank389Clause
+module
+
+public import TauTrack.BSDLadder.Newform389
+public import TauTrack.BSDLadder.Newform389Shell778
+public import TauTrack.BSDLadder.Newform389Bound
+public import TauTrack.BSDLadder.Rank389Poly
+public import TauTrack.BSDLadder.Rank389Clause
 
 /-!
 # The theta newform of level 389 has analytic rank exactly two
@@ -40,6 +42,8 @@ Lane D of the 8 Dec 2026 push (round 3).
 `BSDLadder/Coeffs389/Proof.lean` (Kronecker certificate to `q⁶⁵⁰`). The conditional statements of this file
 are kept as stated; they are the steps of that proof.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Real WeierstrassCurve TauCeti HeckeRing.GL2 ArithmeticFunction Filter

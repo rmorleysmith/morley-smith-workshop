@@ -1,6 +1,8 @@
-import TauTrack.Heegner.Level37Twist
-import TauTrack.Heegner.TableChar
-import TauTrack.GrossZagier.GrossPoints37
+module
+
+public import TauTrack.Heegner.Level37Twist
+public import TauTrack.Heegner.TableChar
+public import TauTrack.GrossZagier.GrossPoints37
 
 /-!
 # Gross's formula for 37b1, discriminant by discriminant (G0(b), route 2)
@@ -58,6 +60,8 @@ against the smoothed series.
 
 Lane D, S79 (8 Dec 2026).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup
 open UpperHalfPlane hiding I

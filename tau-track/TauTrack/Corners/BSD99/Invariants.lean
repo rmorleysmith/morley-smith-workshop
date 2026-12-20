@@ -1,7 +1,9 @@
-import TauTrack.Corners.Twists.Twist99
-import TauTrack.S56.BSD27Local
-import TauTrack.S48.Tamagawa11
-import TauTrack.GenusOneBSD.PrimeLevelInvariants
+module
+
+public import TauTrack.Corners.Twists.Twist99
+public import TauTrack.S56.BSD27Local
+public import TauTrack.S48.Tamagawa11
+public import TauTrack.GenusOneBSD.PrimeLevelInvariants
 
 /-!
 # Tamagawa numbers and torsion of `E₉₉ : y² − 3y = x³ + 3x² − 9`
@@ -27,6 +29,8 @@ Classical source: Tate, *Algorithm for determining the type of a singular fiber 
 pencil* (1975); the values agree with PARI's `elllocalred`
 (`scripts/numerics/corners/bsd99/bsd99_invariants.py`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti Polynomial
 open scoped WithZero

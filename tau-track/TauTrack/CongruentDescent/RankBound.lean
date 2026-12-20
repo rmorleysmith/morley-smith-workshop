@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.CongruentDescent.KernelDescent
+module
+
+public import TauTrack.CongruentDescent.KernelDescent
 
 /-!
 # The rank bound from the two Selmer groups of a 2-isogeny
@@ -30,6 +32,8 @@ This is the rank formula of descent via 2-isogeny (Silverman, *The Arithmetic of
 X.6, Remark 6.2 and Proposition 4.9, recalled), as an inequality valid for every `E_{a,b}` with
 `b` not a square.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine IsDedekindDomain Module
 open TauCeti TauCeti.Isogeny TauCeti.ContCohomology TauCeti.GlobalNumberFields

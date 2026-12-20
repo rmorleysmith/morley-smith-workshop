@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.Instances.Bridge19
-import TauTrack.HeegnerBridge.Instances.SplitNeg2
-import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
+module
+
+public import TauTrack.HeegnerBridge.Instances.Bridge19
+public import TauTrack.HeegnerBridge.Instances.SplitNeg2
+public import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
 
 /-!
 # Class-number-one Heegner base and system for `19a1` over `Kneg2 = ℚ(√−2)`
@@ -26,6 +28,8 @@ class-number-one Heegner base and full `RingClassHeegnerPoints` system for `E19Q
 * `badPrimes19Base`, `finite_badPrimes19Base`, `hasGoodReductionAt_E19Q_of_not_mem_base`, and
   `ringClassHeegnerPoints19Base`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Matrix Matrix.SpecialLinearGroup ModularGroup ModularForm PowerSeries WeierstrassCurve

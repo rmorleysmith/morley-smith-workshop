@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.CongruentDescent.RankFamilies
+module
+
+public import TauTrack.CongruentDescent.RankFamilies
 
 /-!
 # The twisting prime in a 2-isogeny descent
@@ -12,6 +14,8 @@ to the middle term. For d divisible by q, removing one factor of q leaves a bina
 quadratic in the two squared coordinates. Its discriminant decides the obstruction.
 See Silverman, The Arithmetic of Elliptic Curves, X.4.
 -/
+
+@[expose] public section
 
 open IsDedekindDomain NumberField
 open TauCeti.GlobalNumberFields TauTrack.Szpiro.Places TauTrack.IsogenyBSD

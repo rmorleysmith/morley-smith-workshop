@@ -1,7 +1,9 @@
-import TauTrack.HodgeRho.LocalFrobenius
-import TauTrack.S56.Sha27ThreeStrictZero
-import TauCeti.NumberTheory.LocalField.RatCompletion
-import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Extension
+module
+
+public import TauTrack.HodgeRho.LocalFrobenius
+public import TauTrack.S56.Sha27ThreeStrictZero
+public import TauCeti.NumberTheory.LocalField.RatCompletion
+public import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Extension
 
 /-!
 # Minkowski for `Gal(ℚ̄/ℚ)` through the embeddings `ι_ℓ : ℚ̄ → ℚ̄_ℓ`
@@ -19,6 +21,8 @@ element `g` of `ℚ_v` is conjugated by `φ_v` to an inertia element `σ` of `�
 (`mem_inertiaSubgroup_iff_of_semiconj`), and the element of `G_ℚ` it induces through `τ_v` is
 `glob σ` (`restrict_map_tauV`).
 -/
+
+@[expose] public section
 
 open IsDedekindDomain NumberField TauCeti
 open scoped NumberField

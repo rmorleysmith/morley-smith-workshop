@@ -1,5 +1,7 @@
-import TauTrack.GrossZagier.GrossHeight11ClK
-import TauTrack.GrossZagier.GrossGenusTheory
+module
+
+public import TauTrack.GrossZagier.GrossHeight11ClK
+public import TauTrack.GrossZagier.GrossGenusTheory
 
 /-!
 # Bimodules, Orthogonal Splitting, Boundary Sums, and Genus Theory at Level 11
@@ -13,6 +15,8 @@ genus character formula `genusChar_CW11_eq_chiD_neg11` and class-pair decomposit
 `grossTraceInterior_11_eq_sum_classPairs` (delegating level-independent genus theory
 to `GrossGenusTheory` and quadratic-field conjugation to `QuadFieldConj`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.GrossZagier.GrossHeightPrime
 

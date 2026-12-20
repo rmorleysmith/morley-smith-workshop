@@ -3,12 +3,16 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level89.Theta89_Facts_Raw
-import TauTrack.Level89.EtaCert89_Raw
+module
+
+public import TauTrack.Level89.Theta89_Facts_Raw
+public import TauTrack.Level89.EtaCert89_Raw
 
 /-!
 # Zero-import weight-14 CM-ideal Kronecker certificates for `89b1` (Sturm 105)
 -/
+
+@[expose] public section
 
 namespace TauTrack.Level89
 

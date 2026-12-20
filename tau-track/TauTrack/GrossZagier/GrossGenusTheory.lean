@@ -1,5 +1,7 @@
-import TauTrack.GrossZagier.QuadFieldConj
-import TauTrack.GrossZagier.GrossTraceLocal
+module
+
+public import TauTrack.GrossZagier.QuadFieldConj
+public import TauTrack.GrossZagier.GrossTraceLocal
 
 /-!
 # Level-independent genus theory for Gross–Zagier height pairings
@@ -21,6 +23,8 @@ Gross–Zagier height-pairing proofs at levels `N = 11` and `N = 37` (and arbitr
    `grossTraceInterior_eq_sum_classPairs`, `card_clK_two_torsion`,
    `two_mul_card_twoTorsion_eq_two_pow`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.GrossZagier.GrossGenusTheory
 

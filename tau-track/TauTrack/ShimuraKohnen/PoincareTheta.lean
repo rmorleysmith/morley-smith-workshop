@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.PoincareUnfold
-import TauTrack.Siegel.PlusSpaceConverse
+module
+
+public import TauTrack.ShimuraKohnen.PoincareUnfold
+public import TauTrack.Siegel.PlusSpaceConverse
 
 /-!
 # Round 14, step (p5): theta orthogonality on the fibre and the components of `P^J`
@@ -34,6 +36,8 @@ becomes the unfolding of a vector-valued Poincaré series of weight `19/2`.
 
 Sources: Eichler–Zagier, *The theory of Jacobi forms* (1985), §5 `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory
 open scoped Real ComplexConjugate Interval

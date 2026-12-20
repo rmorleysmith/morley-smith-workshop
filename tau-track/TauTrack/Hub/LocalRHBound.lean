@@ -1,5 +1,7 @@
-import TauTrack.Hub.RHPencil
-import TauTrack.S56.LadderMul
+module
+
+public import TauTrack.Hub.RHPencil
+public import TauTrack.S56.LadderMul
 
 /-!
 # Hub: local RH bounds the coefficients of an Euler factor
@@ -20,6 +22,8 @@ further left (Deligne's use of Weil; here only the elementary step). It replaces
 ladder-specific bound of `S62/H2Package.lean` (`abs_rungFun_two_prime_pow`) at split primes by a
 statement about any factor that satisfies local RH. S75 (`docs/ZETA-TATE-CONSOLIDATION.md`).
 -/
+
+@[expose] public section
 
 open Complex Finset
 

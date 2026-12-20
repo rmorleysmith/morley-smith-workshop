@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.LiftIntegralD
-import TauTrack.ShimuraKohnen.LiftUnfold
+module
+
+public import TauTrack.ShimuraKohnen.LiftIntegralD
+public import TauTrack.ShimuraKohnen.LiftUnfold
 
 /-!
 # Round 15: the unfolding of the theta lift of a Kohnen–Zagier datum
@@ -32,6 +34,8 @@ Classical: Borcherds, *Invent. Math.* 132 (1998), Thms 5.2, 7.1; Shintani, *Nago
 (1975); Kohnen, *Math. Ann.* 271 (1985) `[memory]` (the unfolding of such lifts); Rankin (1939)
 and Selberg (1940) for the unfolding of `Γ∞ \ SL₂(ℤ)`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

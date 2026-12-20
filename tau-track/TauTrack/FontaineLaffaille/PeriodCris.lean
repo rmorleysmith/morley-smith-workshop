@@ -1,4 +1,6 @@
-import TauTrack.FontaineLaffaille.WildGalois
+module
+
+public import TauTrack.FontaineLaffaille.WildGalois
 
 /-!
 # The truncated crystalline period `A_cris/(p, Fil^p) ≅ O_{ℚ̄_p}/p` with `Fil^i = p^{i/p}`
@@ -32,6 +34,8 @@ Classical: Fontaine, *Le corps des périodes p-adiques* (Astérisque 223, 1994) 
 Fontaine–Laffaille (1982); Fontaine, *Schémas propres et lisses sur Z* (1993) §3.2 for the
 truncated period; Breuil's `R/𝔪^{≥ep}` for Breuil modules mod `p` is the same ring for `e = 1`.
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing
 open scoped Valued

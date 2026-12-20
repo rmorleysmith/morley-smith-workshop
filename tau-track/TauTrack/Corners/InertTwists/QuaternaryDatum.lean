@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.QuaternarySum
-import TauTrack.Corners.InertTwists.FamilyDatum
+module
+
+public import TauTrack.Corners.InertTwists.QuaternarySum
+public import TauTrack.Corners.InertTwists.FamilyDatum
 
 /-!
 # An arithmetic criterion for the rank-zero tower on a twist
@@ -13,6 +15,8 @@ lattices. Require cancellation of its one-vector counts, one nonzero
 principal count and the principal Böcherer identity. The theta expansion,
 boundary, birth in genus two and twist-vanishing test are then theorems.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Matrix ModularForm
 open UpperHalfPlane hiding I

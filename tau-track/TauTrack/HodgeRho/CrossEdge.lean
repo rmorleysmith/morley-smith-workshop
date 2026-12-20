@@ -1,6 +1,8 @@
-import TauTrack.HodgeRho.CrossSummable
-import TauCeti.NumberTheory.LFunctions.UnitaryCancelling
-import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Cancellation
+module
+
+public import TauTrack.HodgeRho.CrossSummable
+public import TauCeti.NumberTheory.LFunctions.UnitaryCancelling
+public import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Cancellation
 
 /-!
 # The edge `Re s = 2` of the cross term: Hecke cancellation as the named input
@@ -79,6 +81,8 @@ S69's functional equation does not transfer; its ideal layer (`PsiIdeal`, `PsiPr
    weight over a fundamental domain for the unit `2 + √3`. This is the analytic heart that
    remains.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.LFunctions NumberField
 

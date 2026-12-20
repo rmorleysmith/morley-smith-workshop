@@ -1,6 +1,8 @@
-import TauTrack.ShimuraKohnen.LiftFourier
-import TauTrack.ShimuraKohnen.ShimuraPlus
-import TauTrack.Siegel.LevelOneSeries
+module
+
+public import TauTrack.ShimuraKohnen.LiftFourier
+public import TauTrack.ShimuraKohnen.ShimuraPlus
+public import TauTrack.Siegel.LevelOneSeries
 
 /-!
 # The `D = −4` theta lift is Shimura's lift at `t = 4` (round 8: CS-4, steps 5 and 6)
@@ -37,6 +39,8 @@ Classical: Shimura (*Ann. of Math.* 97 (1973)); the theta-lift realisation of Sh
 `D`-th Shimura lift (*Math. Ann.* 248 (1980), 271 (1985)); Zagier's kernel computations (LNM 627,
 1977) `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory ArithmeticFunction
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.LiftZeroM3
-import TauTrack.ShimuraKohnen.LiftFourier
+module
+
+public import TauTrack.ShimuraKohnen.LiftZeroM3
+public import TauTrack.ShimuraKohnen.LiftFourier
 
 /-!
 # The `D = −3` `(n, J)`-family, strip domination, `u`-integral and strip integral
@@ -23,6 +25,8 @@ both measurability and `∫_{strip} |G_z| dμ < ∞`, discharging the hypotheses
 
 No named inputs. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

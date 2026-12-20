@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.TwistOdd
-import TauTrack.Corners.ShaAmplitude.Siegel
-import TauTrack.Szpiro.EichlerShimura11
+module
+
+public import TauTrack.Corners.ShaAmplitude.TwistOdd
+public import TauTrack.Corners.ShaAmplitude.Siegel
+public import TauTrack.Szpiro.EichlerShimura11
 
 /-!
 # `11a1 ⊗ χ_D` for every odd `D`: Tate's side with no datum hypotheses
@@ -32,6 +34,8 @@ The datum itself is not constructed: its `towerWitness` field asks for a
 `11 D²` and Böcherer's identity for the twists of `f₁₁ ⊗ χ_D`), which the corpus does not have.
 The statements above hold for every datum, so none is needed for them.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex WeierstrassCurve TauCeti TauCeti.WorkedExamples TauCeti.Multiquadratic

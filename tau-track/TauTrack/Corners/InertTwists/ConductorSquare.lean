@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.HeegnerNorm
+module
+
+public import TauTrack.Corners.InertTwists.HeegnerNorm
 
 /-!
 # Restriction across a fresh inert prime
@@ -16,6 +18,8 @@ and both groups have order r + 1. The two kernel comparisons in a
 commuting square of surjections are equivalent. This gives the desired
 reindexing of the q-trace, including when q is split.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.LocalFieldsRamification TauTrack.Kolyvagin

@@ -1,7 +1,9 @@
-import TauTrack.Corners.Embeddings.GrossLink
-import Mathlib.NumberTheory.Padics.PadicIntegers
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import TauTrack.Corners.Embeddings.GrossLink
+public import Mathlib.NumberTheory.Padics.PadicIntegers
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
 # Hensel lifting of matrix units `O / ℓ^k O ≃+* M₂(ℤ/ℓ^k ℤ)` and `ℓ`-adic isotropy
@@ -27,6 +29,8 @@ Classical (recalled): idempotent lifting in noncommutative rings (`e ↦ 3e² �
 local matrix isomorphism `O ⊗ ℤ_ℓ ≅ M₂(ℤ_ℓ)` for `ℓ ∤ disc(B)` (Voight, *Quaternion Algebras*,
 §10.4 and §23.2). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix Filter Topology
 

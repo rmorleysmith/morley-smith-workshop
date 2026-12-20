@@ -1,6 +1,8 @@
-import TauTrack.S75.GaussianCM
-import TauTrack.S62.GaloisTate
-import TauCeti.AlgebraicGeometry.EllipticCurve.CurveX3SubX
+module
+
+public import TauTrack.S75.GaussianCM
+public import TauTrack.S62.GaloisTate
+public import TauCeti.AlgebraicGeometry.EllipticCurve.CurveX3SubX
 
 /-!
 # The `ℓ`-adic realisation of `NS(E_i × E_i)` and the genuine Galois action on classes
@@ -37,6 +39,8 @@ and by conjugation `M ↦ σ M σ⁻¹` on `End(T_ℓ E)` (`galoisAct`).
   `L(H²(E_i × E_i), s)` at `s = 2` is the rank of the classes in `NS` whose `ℓ`-adic realisation
   is fixed by `Gal(ℚ̄/ℚ)`**, both `3`, for every prime `ℓ`.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.Isogeny WeierstrassCurve Sum Polynomial
 open scoped WeierstrassCurve

@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TwistMap
+module
+
+public import TauTrack.Corners.InertTwists.TwistMap
 
 /-!
 # Twist descent in affine coordinates
@@ -11,6 +13,8 @@ Write the abstract level map in the integral coordinates used in the
 Frobenius congruence. Changing the sign of the root negates the output
 point, including the correction to the ordinate for a long Weierstrass model.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauTrack.Kolyvagin
 open scoped Classical

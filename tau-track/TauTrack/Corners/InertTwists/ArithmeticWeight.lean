@@ -2,11 +2,15 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.CauchyDirichlet.LogDerivation
+module
+
+public import TauTrack.CauchyDirichlet.LogDerivation
 
 /-!
 # The arithmetic derivative and the Dirichlet derivation with weight 1/q
 -/
+
+@[expose] public section
 
 noncomputable section
 

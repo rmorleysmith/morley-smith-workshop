@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.AdjointUnfold
-import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
+module
+
+public import TauTrack.ShimuraKohnen.AdjointUnfold
+public import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
 
 /-!
 # Stage (d3) of Kohnen–Zagier at `D = −4`, part one: the ray integral of `ΔE₆ ⊗ χ₋₄`
@@ -32,6 +34,8 @@ function constant on `ℍ`.
 Sources: Hecke, *Math. Ann.* 112 (1936); Kohnen–Zagier, *Invent. Math.* 64 (1981), §II
 `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory Set
 open UpperHalfPlane hiding I

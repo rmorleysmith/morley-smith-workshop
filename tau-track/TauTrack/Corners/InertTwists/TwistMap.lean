@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.RelativeTrace
+module
+
+public import TauTrack.Corners.InertTwists.RelativeTrace
 
 /-!
 # Twisting at every field containing a common root
@@ -11,6 +13,8 @@ Extend the coordinate calculation of OddImage (after BSD99/RhoBar99) to a base
 field K. A single choice of root works throughout the tower. Only the upper
 trace, between two fields containing the root, commutes with the point map.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Galerkin truncations on `T³`: the nonlinearity is energy-neutral (S73 F3)
@@ -25,6 +27,8 @@ The Fourier coefficient of `(u·∇)u` at `k` is `B_k = ∑_p i (û_p · (k − 
 Classical source: J. Leray, Acta Math. 63 (1934); the triad form of energy conservation is standard
 in turbulence theory (Kraichnan).
 -/
+
+@[expose] public section
 
 open Finset Complex
 

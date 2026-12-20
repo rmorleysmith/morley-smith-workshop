@@ -1,7 +1,9 @@
-import TauTrack.Kolyvagin.LagrangianEigen
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Unramified
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.LinearAlgebra.Dimension.Free
+module
+
+public import TauTrack.Kolyvagin.LagrangianEigen
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Unramified
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.LinearAlgebra.Dimension.Free
 
 /-!
 # Local linear algebra at a Kolyvagin prime
@@ -27,6 +29,8 @@ TauCeti's unramified duality
 first slot of the pairing; `localPairing` is flipped so that the test is in the second slot, as in
 `LagrangianInvolution`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

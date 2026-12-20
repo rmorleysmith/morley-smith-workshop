@@ -1,6 +1,8 @@
-import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
-import TauTrack.S52.EtaPairForm
-import TauTrack.S54.Modularity27
+module
+
+public import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+public import TauTrack.S52.EtaPairForm
+public import TauTrack.S54.Modularity27
 
 /-!
 # `y² + y = x³` is modular: the cusp form `η(3z)²η(9z)²` of level 27
@@ -18,6 +20,8 @@ The proof uses no modularity theorem: the curve side is a cubic Jacobi sum (`Cub
 
 S54 strand C, stages 2(a) and 4 at level 27 (`docs/S54-PLAN.md`, CS-C4-27).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

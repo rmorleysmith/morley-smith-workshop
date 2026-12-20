@@ -3,26 +3,30 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level113.Theta113_0_Raw
-import TauTrack.Level113.Theta113_1_Raw
-import TauTrack.Level113.Theta113_2_Raw
-import TauTrack.Level113.Theta113_3_Raw
-import TauTrack.Level113.Theta113_4_Raw
-import TauTrack.Level113.Theta113_5_Raw
-import TauTrack.Level113.Theta113_6_Raw
-import TauTrack.Level113.Theta113_7_Raw
-import TauTrack.Level113.Theta113_8_Raw
-import TauTrack.Level113.Theta113_9_Raw
-import TauTrack.Level113.Theta113_10_Raw
-import TauTrack.Level113.Theta113_11_Raw
-import TauTrack.Level113.Theta113_12_Raw
-import TauTrack.Level113.Theta113_13_Raw
-import TauTrack.Level113.Theta113_14_Raw
-import TauTrack.Level113.Theta113_15_Raw
+module
+
+public import TauTrack.Level113.Theta113_0_Raw
+public import TauTrack.Level113.Theta113_1_Raw
+public import TauTrack.Level113.Theta113_2_Raw
+public import TauTrack.Level113.Theta113_3_Raw
+public import TauTrack.Level113.Theta113_4_Raw
+public import TauTrack.Level113.Theta113_5_Raw
+public import TauTrack.Level113.Theta113_6_Raw
+public import TauTrack.Level113.Theta113_7_Raw
+public import TauTrack.Level113.Theta113_8_Raw
+public import TauTrack.Level113.Theta113_9_Raw
+public import TauTrack.Level113.Theta113_10_Raw
+public import TauTrack.Level113.Theta113_11_Raw
+public import TauTrack.Level113.Theta113_12_Raw
+public import TauTrack.Level113.Theta113_13_Raw
+public import TauTrack.Level113.Theta113_14_Raw
+public import TauTrack.Level113.Theta113_15_Raw
 
 /-!
 # Zero-import length, bound, and newform-combination checks for `sh113_0..15`
 -/
+
+@[expose] public section
 
 namespace TauTrack.Level113
 

@@ -1,5 +1,7 @@
-import TauTrack.GrossPrime.Formula
-import TauTrack.CentralValue32.PeterssonNorm
+module
+
+public import TauTrack.GrossPrime.Formula
+public import TauTrack.CentralValue32.PeterssonNorm
 
 /-!
 # Gross's Proposition 6.4 by Sturm's bound for small `|D|`, and ternary boxes
@@ -27,6 +29,8 @@ Classical links (recalled): B. Gross, *Heights and the special values of L-serie
 Prop. 6.4 and Prop. 8.3; J. Sturm (1987); the Gauss–Dirichlet `r_K(m) = w_K Σ_{d|m} χ_D(d)/2`.
 No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
 open HeckeRing.GL2

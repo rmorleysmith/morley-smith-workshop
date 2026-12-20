@@ -2,12 +2,14 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.FixedSelmer
-import TauTrack.Level73.StrongBSD73
-import TauTrack.Level89.StrongBSD89
-import TauTrack.Level113.StrongBSD113
-import TauTrack.BSDBridge.StrongBSDCurves
-import TauTrack.GenusOneBSD.Selmer17a1
+module
+
+public import TauTrack.Corners.InertTwists.FixedSelmer
+public import TauTrack.Level73.StrongBSD73
+public import TauTrack.Level89.StrongBSD89
+public import TauTrack.Level113.StrongBSD113
+public import TauTrack.BSDBridge.StrongBSDCurves
+public import TauTrack.GenusOneBSD.Selmer17a1
 
 /-!
 # Removing the rational summand in the definite setting
@@ -21,6 +23,8 @@ conjugation then identifies that group with the rational twist layer.
 The sign-reversing change of coordinates is an input. No reciprocity law,
 primitivity, or finiteness of the full twist Ш is assumed.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -1,7 +1,9 @@
-import Mathlib.RingTheory.FractionalIdeal.Operations
-import Mathlib.Algebra.Group.Submonoid.Units
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
+module
+
+public import Mathlib.RingTheory.FractionalIdeal.Operations
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
 
 /-!
 # The class group acting on optimal embeddings (S73 route B, steps B3–B4)
@@ -28,6 +30,8 @@ This is the classical theory of Eichler (1955); see Voight, *Quaternion Algebras
 proofs here are elementary: no localisation, only the ideal arithmetic of `R` and the fact that
 `𝒪` is principal.
 -/
+
+@[expose] public section
 
 open scoped nonZeroDivisors
 open Submodule

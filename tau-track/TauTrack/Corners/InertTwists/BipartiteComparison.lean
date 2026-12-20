@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.BipartiteMatching
-import TauTrack.Corners.InertTwists.BipartiteThree
-import TauTrack.Corners.InertTwists.OddMatching
+module
+
+public import TauTrack.Corners.InertTwists.BipartiteMatching
+public import TauTrack.Corners.InertTwists.BipartiteThree
+public import TauTrack.Corners.InertTwists.OddMatching
 
 /-!
 # Comparing the definite and derivative tests at one prime
@@ -12,6 +14,8 @@ import TauTrack.Corners.InertTwists.OddMatching
 Both constructions see the same rational primary group. The comparison
 is primewise and requires no common auxiliary field or trace lattice.
 -/
+
+@[expose] public section
 
 open TauTrack.BSDBridge WeierstrassCurve TauCeti TauTrack.KolyvaginDeep
 open scoped Classical

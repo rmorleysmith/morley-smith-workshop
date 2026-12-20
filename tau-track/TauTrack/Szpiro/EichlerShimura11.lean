@@ -1,10 +1,12 @@
-import TauTrack.Szpiro.CartierHasse
-import TauTrack.Szpiro.X0ElevenCurve
-import TauTrack.Szpiro.ManinLattice11
-import TauTrack.BSDLadder.Velu11
-import TauTrack.ElevenFive.Torsion
-import TauTrack.ElevenFive.Congruence
-import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
+module
+
+public import TauTrack.Szpiro.CartierHasse
+public import TauTrack.Szpiro.X0ElevenCurve
+public import TauTrack.Szpiro.ManinLattice11
+public import TauTrack.BSDLadder.Velu11
+public import TauTrack.ElevenFive.Torsion
+public import TauTrack.ElevenFive.Congruence
+public import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
 
 /-!
 # Eichler–Shimura at level 11
@@ -52,6 +54,8 @@ or from `#Ш = 1` (`birchSwinnertonDyer_E11Q_of_card_sha`, `bsdInputs11_of_card_
   Sympos. Pure Math. 19 (1971).
 * B. Mazur, *Modular curves and the Eisenstein ideal*, Publ. Math. IHÉS 47 (1977).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Filter Topology

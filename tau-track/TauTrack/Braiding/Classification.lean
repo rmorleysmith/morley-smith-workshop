@@ -1,4 +1,6 @@
-import TauTrack.Braiding.Quadratic
+module
+
+public import TauTrack.Braiding.Quadratic
 
 /-!
 # Braidings of odd-order groups are classified by quadratic forms (S76)
@@ -9,6 +11,8 @@ quadratic form arises (`exists_quadForm_eq`), and two braidings are gauge equiva
 their quadratic forms agree (`gaugeEquiv_iff`): Joyal–Street's classification, at odd order and
 over the trivial associator.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

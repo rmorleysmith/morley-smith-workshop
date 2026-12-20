@@ -2,13 +2,17 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.RayJoint
-import TauTrack.Corners.InertTwists.RayValue
-import TauTrack.Corners.InertTwists.RayDetect
+module
+
+public import TauTrack.Corners.InertTwists.RayJoint
+public import TauTrack.Corners.InertTwists.RayValue
+public import TauTrack.Corners.InertTwists.RayDetect
 
 /-!
 # Degree-one Chebotarev with a prescribed ray coordinate
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -3,7 +3,9 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Kolyvagin.Main
+module
+
+public import TauTrack.Kolyvagin.Main
 
 /-!
 # Depth-`n` Heegner-point interface (`RingClassHeegnerPointsDeep`)
@@ -26,6 +28,8 @@ Because every level-`p^n` Kolyvagin place embeds injectively into `KolyvaginPlac
 (`KolyvaginPlacePow.lean`), a single `RingClassHeegnerPointsDeep` supplies the entire depth-`n`
 Kolyvagin derivative tower for every modulus `p^n` (`n ≥ 1`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain NumberField MonoidAlgebra
 open TauCeti TauTrack.Kolyvagin

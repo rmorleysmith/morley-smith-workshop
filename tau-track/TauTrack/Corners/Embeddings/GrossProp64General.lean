@@ -1,5 +1,7 @@
-import TauTrack.Corners.Embeddings.GrossProp64Trace
-import TauTrack.GrossPrime.Formula
+module
+
+public import TauTrack.Corners.Embeddings.GrossProp64Trace
+public import TauTrack.GrossPrime.Formula
 
 /-!
 # Gross's Proposition 6.4 for Every Inert Fundamental Discriminant
@@ -20,6 +22,8 @@ and every negative fundamental discriminant `D < 0` with `χ_D(p) = -1`, the Gro
 Classical (recalled): B. Gross, *Heights and the special values of L-series* (1987), Prop. 6.4
 and Prop. 8.3. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
 open scoped MatrixGroups

@@ -1,7 +1,9 @@
-import TauTrack.Kolyvagin.RhoBar
-import TauTrack.Kolyvagin.LocalAtKolyvaginPrime
-import TauTrack.Kolyvagin.ConjugationAction
-import TauTrack.LargeImage.SahRestriction
+module
+
+public import TauTrack.Kolyvagin.RhoBar
+public import TauTrack.Kolyvagin.LocalAtKolyvaginPrime
+public import TauTrack.Kolyvagin.ConjugationAction
+public import TauTrack.LargeImage.SahRestriction
 
 /-!
 # The joint image of two independent classes
@@ -32,6 +34,8 @@ coboundary `h ↦ h m − m`, which vanishes there.
 Classical: Gross, *Kolyvagin's work on modular elliptic curves* (1991), Prop. 9.1 and its use in
 the choice of auxiliary primes.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

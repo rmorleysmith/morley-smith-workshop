@@ -1,6 +1,8 @@
-import TauTrack.MassFormula.ResidueAlgebra
-import TauTrack.GrossZagier.QuadFieldConj
-import TauCeti.NumberTheory.QuadraticOrder.Field
+module
+
+public import TauTrack.MassFormula.ResidueAlgebra
+public import TauTrack.GrossZagier.QuadFieldConj
+public import TauCeti.NumberTheory.QuadraticOrder.Field
 
 /-!
 # Optimal embeddings and saturation in a definite quaternion order
@@ -29,6 +31,8 @@ Classical (recalled): M. Eichler (1955), *Zur Zahlentheorie der Quaternionen-Alg
 M.-F. Vignéras (1980), ch. III §5; J. Voight, *Quaternion Algebras* (2021), ch. 30. No novelty is
 claimed.
 -/
+
+@[expose] public section
 
 open Quaternion
 

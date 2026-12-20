@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TraceIndex
+module
+
+public import TauTrack.Corners.InertTwists.TraceIndex
 
 /-!
 # The normalized heights generate the square of the trace lattice
@@ -11,6 +13,8 @@ The square here is the product of ideals of ℤ, embedded in ℝ. The key
 integrality step is that d ∣ x² and d ∣ y² imply d ∣ xy. It works even
 at 2 and does not require the existence of a nonzero trace.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

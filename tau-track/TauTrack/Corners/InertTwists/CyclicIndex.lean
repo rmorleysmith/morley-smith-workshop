@@ -2,11 +2,15 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.RingTheory.RootsOfUnity.Lemmas
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic
+module
+
+public import Mathlib.RingTheory.RootsOfUnity.Lemmas
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic
+
+@[expose] public section
 
 open Finset Polynomial Module
 

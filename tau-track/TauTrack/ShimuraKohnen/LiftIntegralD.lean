@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.TwistKernelD
-import TauTrack.ShimuraKohnen.LiftIntegral
+module
+
+public import TauTrack.ShimuraKohnen.TwistKernelD
+public import TauTrack.ShimuraKohnen.LiftIntegral
 
 /-!
 # Round 15: the theta lift of a Kohnen–Zagier datum as an integral over `F₁`
@@ -16,6 +18,8 @@ No named inputs. No novelty is claimed.
 
 **Links reached.** At `T = MinusFour.kdM4` this is round 5's lift (`MinusFour.twKerD_kdM4`).
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Asymptotics MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

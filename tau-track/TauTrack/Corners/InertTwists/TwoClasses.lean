@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.FixedSelmer
+module
+
+public import TauTrack.Corners.InertTwists.FixedSelmer
 
 /-!
 # Counting a kernel and an image in the rational Selmer group
@@ -10,6 +12,8 @@ import TauTrack.Corners.InertTwists.FixedSelmer
 Drop one level over K, descend the fixed class, then count at the original
 level m. One localization suffices to separate the two cyclic subgroups.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

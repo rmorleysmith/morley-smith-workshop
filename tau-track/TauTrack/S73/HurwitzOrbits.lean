@@ -1,4 +1,6 @@
-import TauTrack.S73.HurwitzClassOne
+module
+
+public import TauTrack.S73.HurwitzClassOne
 
 /-!
 # Orbits of `Pic(R)` on optimal embeddings into the Hurwitz order (S73 route B, B5)
@@ -41,6 +43,8 @@ This is Eichler's count of optimal embeddings at the ramified prime `2` of the H
 and one when `2` ramifies. It is proved here globally from class number one, the index formula,
 and computations modulo `L` and modulo `π𝒪`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

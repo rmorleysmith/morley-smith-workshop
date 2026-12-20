@@ -1,5 +1,7 @@
-import Mathlib
-import TauTrack.CauchyDirichlet.IsogenyCycles
+module
+
+public import Mathlib
+public import TauTrack.CauchyDirichlet.IsogenyCycles
 
 /-!
 # The Hopf map on Gaussian pairs and the count of Pythagorean quadruples (S76 §1k)
@@ -29,6 +31,8 @@ Hurwitz quaternions are kept in doubled coordinates `V = 2γ ∈ ℤ⁴`, all of
 Classical: Euler and Lebesgue for the parametrisation of `a² + b² + c² = d²`; Hurwitz (1919) and
 Pall (1940) for counting quaternions by `γiγ̄`; Venkov (1929). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Finset Zsqrtd
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.NeumannSetzer.Family
-import TauTrack.Level89.Saturation89
+module
+
+public import TauTrack.NeumannSetzer.Family
+public import TauTrack.Level89.Saturation89
 
 /-!
 # Unconditional Strong Birch–Swinnerton-Dyer for `89b1` and `89b2`
@@ -13,6 +15,8 @@ Instantiates the uniform Neumann–Setzer theorem `NeumannSetzer.strongBSD_neuma
 at `k = 1` (`N = 89 = (4·(1) + 1)² + 64`) to obtain unconditional `FormalConjectures.StrongBSD`
 for `89b1 = [1, 1, 0, 4, 5]` and `89b2 = [1, 1, 0, -1, 0]` with no hypotheses.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 open TauCeti TauTrack.NeumannSetzer TauTrack.HeegnerDenom TauTrack.BSDBridge

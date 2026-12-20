@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.External.BaseCurves
-import TauTrack.Corners.InertTwists.FrobFour
-import TauTrack.Corners.InertTwists.FrobEight
+module
+
+public import TauTrack.External.BaseCurves
+public import TauTrack.Corners.InertTwists.FrobFour
+public import TauTrack.Corners.InertTwists.FrobEight
 
 /-!
 # Ordinary reduction of the base at the twisting prime
@@ -12,6 +14,8 @@ import TauTrack.Corners.InertTwists.FrobEight
 Good reduction follows from inertness. The point count modulo 4 (modulo 8
 at level 17) excludes trace zero. Hasse then excludes every multiple of q.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve
 open TauTrack.BSDLadder.Level17 TauTrack.Level73 TauTrack.Level89 TauTrack.Level113

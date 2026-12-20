@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.PhiTwo
-import TauTrack.Heegner.Level11
-import TauTrack.HeegnerBridge.Instances.SplitNeg2
+module
+
+public import TauTrack.HeegnerDenom.PhiTwo
+public import TauTrack.Heegner.Level11
+public import TauTrack.HeegnerBridge.Instances.SplitNeg2
 
 /-!
 # Singular moduli `j((1 + √−7)/2) = −3375` and `j(i√2) = 8000`
@@ -19,6 +21,8 @@ Evaluates the classical `j`-invariant at the two class-number-one CM base points
   `haupt2 w ^ 2 = 4096`. Since `Δ(i y) ∈ ℝ_{> 0}` for every `y > 0`, `haupt2 w = 64`, whence
   `j(i√2) = (64 + 256)³ / 64² = 8000`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex ModularForm ModularGroup Matrix.SpecialLinearGroup

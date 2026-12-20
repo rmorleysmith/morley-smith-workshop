@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.FrobCongHecke
-import TauTrack.HeegnerDenom.HeckeNonvanishing
-import TauTrack.HeegnerBridge.Congruence.BoundedDenom
+module
+
+public import TauTrack.HeegnerDenom.FrobCongHecke
+public import TauTrack.HeegnerDenom.HeckeNonvanishing
+public import TauTrack.HeegnerBridge.Congruence.BoundedDenom
 
 /-!
 # General `RingClassHeegnerPointsMul` system in a Hecke chart
@@ -32,6 +34,8 @@ base datum `HeckeBaseOne`, and ANY Eichler–Shimura Hecke relation `hHecke` (su
 * **`exists_ringClassHeegnerPointsMul_of_two_hecke`**: two-prime coprime cover (`IsCoprime a_{ℓ₁}
   a_{ℓ₂}`), supplying a `RingClassHeegnerPointsMul` with `(k : ZMod p) ≠ 0` for EVERY prime `p`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField WeierstrassCurve
 open IsDedekindDomain

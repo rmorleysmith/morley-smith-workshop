@@ -2,15 +2,19 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.DetectorProbe
-import TauTrack.Corners.InertTwists.ProbeRestriction
-import TauTrack.Corners.InertTwists.ProbeRepair
-import TauTrack.Corners.InertTwists.LiftDescent
-import TauTrack.Corners.InertTwists.ShadowLift
+module
+
+public import TauTrack.Corners.InertTwists.DetectorProbe
+public import TauTrack.Corners.InertTwists.ProbeRestriction
+public import TauTrack.Corners.InertTwists.ProbeRepair
+public import TauTrack.Corners.InertTwists.LiftDescent
+public import TauTrack.Corners.InertTwists.ShadowLift
 
 /-!
 # Replacing one old prime by a bottom detector
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

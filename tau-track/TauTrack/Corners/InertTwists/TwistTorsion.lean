@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TwistModels
+module
+
+public import TauTrack.Corners.InertTwists.TwistModels
 
 /-!
 # Rational torsion on the short target and its twists
@@ -16,6 +18,8 @@ The order-two calculation and transport adapt NeumannSetzer/Descent in this
 workshop. For the doubling criterion see Silverman, The Arithmetic of Elliptic
 Curves, III.2.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauTrack.IsogenyBSD TauTrack.NeumannSetzer
 

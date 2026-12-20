@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.FixedSelmer
+module
+
+public import TauTrack.Corners.InertTwists.FixedSelmer
 
 /-!
 # Local conditions and two-term reciprocity for singleton derivatives
@@ -10,6 +12,8 @@ import TauTrack.Corners.InertTwists.FixedSelmer
 Adapt the good reduction calculation of KolyvaginDeep/Main. At the
 distinguished prime we need both directions of the Kummer condition.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

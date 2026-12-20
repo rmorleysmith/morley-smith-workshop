@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.Newform389
-import TauTrack.S51.AnalyticHalf37
+module
+
+public import TauTrack.BSDLadder.Newform389
+public import TauTrack.S51.AnalyticHalf37
 
 /-!
 # A newform of prime level and weight 2 from a table of coefficients
@@ -36,6 +38,8 @@ Classical sources: J. Sturm, *On the congruence of modular forms* (1987); A. O. 
 J. Lehner, *Hecke operators on `Γ₀(m)`*, Math. Ann. 185 (1970) (`[memory]`).
 Template: `Newform43.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

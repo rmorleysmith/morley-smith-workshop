@@ -1,4 +1,6 @@
-import TauTrack.MassFormula.ClassList
+module
+
+public import TauTrack.MassFormula.ClassList
 
 /-!
 # All left ideal classes: completeness of a class list from the local count
@@ -60,6 +62,8 @@ A parallel on the curve side: the formalisation of Fermat's Last Theorem
 (`anthropics/fermats-last-theorem`, `ModularCurve.sum_inv_placeWidth_eq_eichlerMass_of_ssPlaces`)
 proves `Σ_{supersingular} 1/width = (q − 1)ψ(N)/12`; not used here. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 

@@ -2,16 +2,18 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.TwistPeriod
-import TauTrack.PeriodBridge.GenusOne
-import TauTrack.Heegner.BirchManin
-import TauTrack.Linkups.GrossPeriods
-import TauTrack.CentralValue32.ThetaTrace
-import TauTrack.GrossZagier.TunnellClassesOddCoeff
-import TauTrack.GrossZagier.GrossProjections
-import TauTrack.GrossPrime.Q17GrossSmall
-import TauTrack.GrossPrime.Q19GrossSmall
-import TauTrack.ShimuraKohnen.GaussAllD
+module
+
+public import TauTrack.Corners.ShaAmplitude.TwistPeriod
+public import TauTrack.PeriodBridge.GenusOne
+public import TauTrack.Heegner.BirchManin
+public import TauTrack.Linkups.GrossPeriods
+public import TauTrack.CentralValue32.ThetaTrace
+public import TauTrack.GrossZagier.TunnellClassesOddCoeff
+public import TauTrack.GrossZagier.GrossProjections
+public import TauTrack.GrossPrime.Q17GrossSmall
+public import TauTrack.GrossPrime.Q19GrossSmall
+public import TauTrack.ShimuraKohnen.GaussAllD
 
 /-!
 # Twisted central values in the minus lattice, and the Petersson identity at 17 and 19
@@ -50,6 +52,8 @@ The inequality is the only analytic input left in the lattice comparison at thes
 crude bound on one twisted central value (`√3 L = 2.74574`, `Ω⁻ = 2.74574` at 17;
 `2L = 4.12709`, `Ω⁻ = 4.12709` at 19).
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve TauCeti TauCeti.Multiquadratic OnePoint
 open TauTrack.S75.TwistFricke (chiD)

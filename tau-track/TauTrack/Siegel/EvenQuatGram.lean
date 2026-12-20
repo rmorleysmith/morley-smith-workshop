@@ -1,9 +1,11 @@
-import TauTrack.Siegel.LatticeCholesky
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.D4
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.GeneralLevel
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.Cusp
-import TauCeti.LinearAlgebra.IntegralLattice.Level
+module
+
+public import TauTrack.Siegel.LatticeCholesky
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.D4
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.GeneralLevel
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Cusp
+public import TauCeti.LinearAlgebra.IntegralLattice.Level
 
 /-!
 # Unified Even Positive-Definite Quaternary Gram Matrices (`EvenQuatGram N`)
@@ -23,6 +25,8 @@ Single shared implementation backing `GramPrime` (`GrossZagier/GramPrime`), `Gra
 * Automatic bridge `EvenQuatGram.posDefEvenQuaternary : PosDefEvenQuaternary c.G` into
   `TauTrack.Siegel.LatticeCholesky` via rational `LDLᵀ` factorization.
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti
 open Filter Topology

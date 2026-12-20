@@ -1,6 +1,8 @@
-import TauTrack.S73.JointHecke
-import TauTrack.S73.FiveFourFricke
-import TauTrack.S56.EulerCoeffLocal
+module
+
+public import TauTrack.S73.JointHecke
+public import TauTrack.S73.FiveFourFricke
+public import TauTrack.S56.EulerCoeffLocal
 
 /-!
 # The level-`2` newform of weight `10`: `f₂ = η⁸(z)η⁸(2z)Θ_{D₄}(z)` (S73 §13, round 9)
@@ -30,6 +32,8 @@ bound; Shimura (1973) for the correspondence. `f₂` is the newform `2.10.a.a` `
 Fricke functional equation, the Sturm bound, `Θ_{D₄} = −E₂*` and the eta quotients are Tau Ceti's;
 the level-`5` template is S73's `FiveFourFricke`. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm TauCeti.EisensteinSeries

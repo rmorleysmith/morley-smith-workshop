@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.Newform61
-import TauTrack.BSDLadder.ThetaParam
+module
+
+public import TauTrack.BSDLadder.Newform61
+public import TauTrack.BSDLadder.ThetaParam
 
 /-!
 # `X₀(61)` and 61a1: the parametrization by theta series and its weight-20 identity
@@ -36,6 +38,8 @@ order of level 61; J. Sturm (1987); B. Mazur and P. Swinnerton-Dyer, *Arithmetic
 Invent. Math. 25 (1974), for parametrizations by `X₀(N)` (`[memory]`). Templates:
 `X0FortyThreeShells.lean`, `X0FortyThreeCurve.lean`; general statements: `ThetaParam.lean`.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

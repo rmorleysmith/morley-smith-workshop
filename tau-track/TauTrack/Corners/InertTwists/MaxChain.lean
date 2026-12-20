@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.ChainData
+module
+
+public import TauTrack.Corners.InertTwists.ChainData
 
 /-!
 # From maximal derivatives to a finite chain
@@ -11,6 +13,8 @@ Only the first new prime is prescribed. The second is supplied by
 Chebotarev. An order maximum at an even index propagates to the next
 even index by the finite–singular inequality.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

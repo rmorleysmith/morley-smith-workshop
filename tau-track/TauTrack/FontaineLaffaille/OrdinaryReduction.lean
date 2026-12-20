@@ -1,10 +1,12 @@
-import TauTrack.FontaineLaffaille.HasseBridge
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Reduction
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.RelativeFrobenius.Supersingular
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.KernelCard
-import TauCeti.NumberTheory.Padics.AlgebraicClosure.ResidueField
-import TauCeti.Topology.Algebra.Valued.RootsOfUnity
+module
+
+public import TauTrack.FontaineLaffaille.HasseBridge
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Reduction
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.RelativeFrobenius.Supersingular
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.KernelCard
+public import TauCeti.NumberTheory.Padics.AlgebraicClosure.ResidueField
+public import TauCeti.Topology.Algebra.Valued.RootsOfUnity
 
 /-!
 # Good ordinary reduction: `#Ê[p] = p` and the étale quotient
@@ -39,6 +41,8 @@ Classical: Silverman, *AEC* VII.2.1–VII.3.1 (reduction on torsion, the kernel 
 the formal group); Serre (1972), §1.11 (`E[p] = (ω ⊗ unr(ā_p⁻¹), unr(ā_p))` for ordinary
 reduction) `[memory]`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve PowerSeries CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule
 open IsLocalRing

@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.External.Sources
-import TauTrack.External.Progression
-import TauTrack.External.Reduction
-import TauTrack.External.Statement
+module
+
+public import TauTrack.External.Sources
+public import TauTrack.External.Progression
+public import TauTrack.External.Reduction
+public import TauTrack.External.Statement
 
 /-!
 # The order of Ш from the cited statements
@@ -37,6 +39,8 @@ Which statement is used at which prime:
 
 No statement is used for `lower` at a prime not dividing `A / 2`, where it is trivial.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve
 open TauTrack.Corners.InertTwists TauTrack.Kolyvagin TauTrack.BSDBridge

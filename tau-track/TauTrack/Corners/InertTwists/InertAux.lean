@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.Auxiliary
-import TauTrack.Corners.InertTwists.ClassObstruction
-import TauTrack.HeegnerBridge.Roots
-import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.ClassNumber
+module
+
+public import TauTrack.Corners.InertTwists.Auxiliary
+public import TauTrack.Corners.InertTwists.ClassObstruction
+public import TauTrack.HeegnerBridge.Roots
+public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.ClassNumber
 
 /-!
 # Auxiliary fields with odd class number and prescribed splitting
@@ -15,6 +17,8 @@ The first condition gives the split primes of Auxiliary, and the second
 makes −r nonsquare at q. Gauss's genus count gives odd class number,
 transported to the chosen model by Tau Ceti's reduced-form count.
 -/
+
+@[expose] public section
 
 open NumberField TauCeti TauCeti.Multiquadratic TauCeti.BinaryQuadraticForm
 open TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields TauCeti.GlobalNumberFields.NumberFieldOrder

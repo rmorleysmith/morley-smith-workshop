@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.InertStep
+module
+
+public import TauTrack.Corners.InertTwists.InertStep
 
 /-!
 # The affine Frobenius congruence after twisting
@@ -12,6 +14,8 @@ the quadratic character to form a Frobenius pair with the lower root. Applying
 the twist in these two coordinates hence introduces precisely the character
 on the upper point. The calculation works for every Galois translate.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

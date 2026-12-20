@@ -1,5 +1,7 @@
-import TauTrack.Corners.Embeddings.LocalGluing
-import TauTrack.GrossZagier.GrossGenusTheory
+module
+
+public import TauTrack.Corners.Embeddings.LocalGluing
+public import TauTrack.GrossZagier.GrossGenusTheory
 
 /-!
 # Uniform Proof of Gross (1987) Proposition 6.4 on Any `ClassList`
@@ -31,6 +33,8 @@ The proof assembles the coordinate-free ingredients from `BimoduleNorm`, `Bimodu
 Classical (recalled): B. Gross, *Heights and the special values of L-series* (1987), Prop. 6.4
 and Prop. 8.3; M. Eichler (1955). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix NumberField IsDedekindDomain
 open scoped NumberField

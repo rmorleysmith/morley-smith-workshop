@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.ClassThree
-import TauTrack.Corners.InertTwists.ClassLattice
-import TauTrack.Corners.InertTwists.LatticeShape
-import TauTrack.Corners.InertTwists.GrossIntegralExamples
+module
+
+public import TauTrack.Corners.InertTwists.ClassThree
+public import TauTrack.Corners.InertTwists.ClassLattice
+public import TauTrack.Corners.InertTwists.LatticeShape
+public import TauTrack.Corners.InertTwists.GrossIntegralExamples
 
 /-!
 # The cubic test for 17a1 twisted by −139
@@ -14,6 +16,8 @@ The CM count and the four point equations are kernel calculations.
 The class field chart, local splitting and two reduction maps remain
 arithmetic inputs. See CLASS-FIELD-POINTS for their interpretation.
 -/
+
+@[expose] public section
 
 open NumberField TauCeti WeierstrassCurve TauTrack.BSDLadder.Level17
 open TauTrack.GrossZagier TauTrack.Corners.ShaAmplitude TauTrack.GrossZagier.GrossGenusTheory

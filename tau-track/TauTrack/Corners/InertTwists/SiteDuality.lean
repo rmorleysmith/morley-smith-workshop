@@ -2,13 +2,17 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.SitePlane
+module
 
-import TauCeti.Algebra.Module.ZMod.Annihilator
+public import TauTrack.Corners.InertTwists.SitePlane
+
+public import TauCeti.Algebra.Module.ZMod.Annihilator
 
 /-!
 # One-place Poitou–Tate comparison as a line in a plane
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

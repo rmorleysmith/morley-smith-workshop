@@ -1,5 +1,7 @@
-import TauTrack.Manin.Level11Twist
-import TauTrack.Manin.LevelN
+module
+
+public import TauTrack.Manin.Level11Twist
+public import TauTrack.Manin.LevelN
 
 /-!
 # The Birch–Manin formula at any level
@@ -31,6 +33,8 @@ with the `q`-expansion of the restriction of `f` in place of the eta product.
 
 Lane D, S79 (8 Dec 2026).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup
 open UpperHalfPlane hiding I

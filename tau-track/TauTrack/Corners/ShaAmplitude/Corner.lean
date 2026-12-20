@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.EveryD11
-import TauCeti.NumberTheory.BinaryQuadraticForm.PrimitiveReduced
+module
+
+public import TauTrack.Corners.ShaAmplitude.EveryD11
+public import TauCeti.NumberTheory.BinaryQuadraticForm.PrimitiveReduced
 
 /-!
 # The corner factor: `s_D = ψ_c w_c h(D) / u_D` when Gross's point sits on one class
@@ -51,6 +53,8 @@ Classical links (recalled): M. Eichler, *Zur Zahlentheorie der Quaternionen-Alge
 B. Gross, *Heights and the special values of L-series* (1987), §1 and Prop. 11.2. No novelty is
 claimed.
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve TauCeti TauCeti.WorkedExamples TauCeti.Multiquadratic
 open TauTrack.S48

@@ -1,5 +1,7 @@
-import TauTrack.FontaineLaffaille.RankTwoInertia
-import TauTrack.S73.RibetWalk
+module
+
+public import TauTrack.FontaineLaffaille.RankTwoInertia
+public import TauTrack.S73.RibetWalk
 
 /-!
 # From `T*(E)` to S74's `ResSplit`: the Fontaine–Laffaille input reduced to the comparison
@@ -29,6 +31,8 @@ the vanishing of the local restriction of the Ribet class.
 Classical: Fontaine–Laffaille (1982), the comparison `T_cris(L)/ℓ ≅ T*(L ⊗ 𝔽_ℓ)` for lattices
 with Hodge–Tate weights in `[0, ℓ − 2]`, and `A_cris/(p, Fil^p)` as the period (cited).
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing Matrix
 open scoped Valued

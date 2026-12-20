@@ -2,15 +2,17 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.BSDBridge.LSeriesBridge
-import TauTrack.BSDLadder.Analytic43
-import TauTrack.BSDLadder.Curve17a1
-import TauTrack.BSDLadder.Curve19a1
-import TauTrack.BSDLadder.EichlerShimura37b
-import TauTrack.BSDLadder.Modularity53
-import TauTrack.BSDLadder.Modularity61
-import TauTrack.BSDLadder.Rank37bValue
-import TauTrack.GrossZagier.TunnellCongruentNumber
+module
+
+public import TauTrack.BSDBridge.LSeriesBridge
+public import TauTrack.BSDLadder.Analytic43
+public import TauTrack.BSDLadder.Curve17a1
+public import TauTrack.BSDLadder.Curve19a1
+public import TauTrack.BSDLadder.EichlerShimura37b
+public import TauTrack.BSDLadder.Modularity53
+public import TauTrack.BSDLadder.Modularity61
+public import TauTrack.BSDLadder.Rank37bValue
+public import TauTrack.GrossZagier.TunnellCongruentNumber
 
 /-!
 # Analytic continuation and central order in `formal-conjectures` vocabulary for further curves
@@ -35,6 +37,8 @@ the vocabulary of `google-deepmind/formal-conjectures` (`BSDBridge/Statements.le
   - `hasAnalyticContinuation_congruentCurve_219`: entire continuation with `L(E₂₁₉, 1) = 0` and
     `1 ≤ meromorphicOrderAt L 1`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import TauTrack.S56.LambertSquare
+module
+
+public import TauTrack.S56.LambertSquare
 
 /-!
 # The fourth rung at `ρ` is the curve times `a³`
@@ -23,6 +25,8 @@ With `A₂ = P²φ`, `2A₁ = P²ψ` the Leibniz rule gives
 
 S56 stage 1(c), `k = 4` (`docs/S56-PLAN.md`); the author's request of 28 Nov 2026.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

@@ -1,6 +1,8 @@
-import TauTrack.TernarySplit.Q109Spec
-import TauTrack.TernarySplit.Q109ThetaTable
-import TauTrack.TernarySplit.BrandtTheta
+module
+
+public import TauTrack.TernarySplit.Q109Spec
+public import TauTrack.TernarySplit.Q109ThetaTable
+public import TauTrack.TernarySplit.BrandtTheta
 
 /-!
 # Level 109: unit groups and Brandt matrices
@@ -23,6 +25,8 @@ mass formula `Σ 1/w_i = (p − 1)/12`; A. Pizer (1980); B. Gross (1987), §1–
 are all the classes is Eichler's mass formula, which is not proved here: the mass is computed.
 No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 

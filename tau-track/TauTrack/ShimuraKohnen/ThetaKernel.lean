@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.ShimuraPlus
-import TauCeti.NumberTheory.BinaryQuadraticForm.Basic
+module
+
+public import TauTrack.ShimuraKohnen.ShimuraPlus
+public import TauCeti.NumberTheory.BinaryQuadraticForm.Basic
 
 /-!
 # The Shintani–Niwa theta kernel: the lattice of binary forms and modularity in `z` (stage 1)
@@ -59,6 +61,8 @@ Classical: Shintani, *Nagoya Math. J.* 58 (1975); Niwa, *Nagoya Math. J.* 56 (19
 *Math. Ann.* 248 (1980), 271 (1985); Borcherds, *Invent. Math.* 132 (1998), §§4–5, 14 `[memory]`.
 No novelty is claimed. The forms and the action are TauCeti's.
 -/
+
+@[expose] public section
 
 open Complex UpperHalfPlane MeasureTheory TauCeti TauCeti.BinaryQuadraticForm
 open scoped MatrixGroups ComplexConjugate

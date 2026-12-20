@@ -1,4 +1,6 @@
-import TauTrack.ShimuraKohnen.PoincareUnfold
+module
+
+public import TauTrack.ShimuraKohnen.PoincareUnfold
 
 /-!
 # Round 15, phase A: Jacobi Poincaré series of weight 10, index 1, from any seed
@@ -31,6 +33,8 @@ No named inputs. No novelty is claimed.
 Sources: Eichler–Zagier, *The theory of Jacobi forms* (1985), §§1–2 `[memory]`;
 Gross–Kohnen–Zagier, *Math. Ann.* 278 (1987), §II.2 `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory
 open scoped Real MatrixGroups ComplexConjugate Interval

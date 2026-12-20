@@ -1,5 +1,7 @@
-import TauTrack.S56.Ladder32High
-import TauTrack.S56.RamanujanSigma
+module
+
+public import TauTrack.S56.Ladder32High
+public import TauTrack.S56.RamanujanSigma
 
 /-!
 # The fourth rung at `i`, with Ramanujan's identity supplied
@@ -14,6 +16,8 @@ import TauTrack.S56.RamanujanSigma
 That the bracket in `E₄` equals `9·P(x)¹⁶/P(x²)⁸` (so that the rung is `η(4z)¹⁴/η(8z)⁴`) is Jacobi's
 eight-square theorem; it is checked by script (`scripts/numerics/s56_rung_i34.py`), not proved here.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

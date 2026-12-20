@@ -1,8 +1,10 @@
-import TauTrack.S73.LatticeShells
-import Mathlib.NumberTheory.LSeries.PrimesInAP
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Tactic
+module
+
+public import TauTrack.S73.LatticeShells
+public import Mathlib.NumberTheory.LSeries.PrimesInAP
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.Tactic
 
 /-!
 # Elementary Three-Squares Existence for `n ≡ 3 (mod 8)`
@@ -16,6 +18,8 @@ Classical sources: G. L. Dirichlet, *J. Reine Angew. Math.* 40 (1850), 228–232
 *Göttingische gelehrte Anzeigen* (1831), Werke II, 188–196 (review of L. A. Seeber); J.-P. Serre,
 *A Course in Arithmetic*, Ch. IV, Appendix.
 -/
+
+@[expose] public section
 
 open Matrix
 

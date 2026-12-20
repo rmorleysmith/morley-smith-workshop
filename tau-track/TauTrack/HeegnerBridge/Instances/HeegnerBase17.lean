@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.BaseOne.SystemOne
-import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
-import TauTrack.HeegnerBridge.Instances.Bridge17
-import TauTrack.HeegnerBridge.Instances.SplitNeg2
+module
+
+public import TauTrack.HeegnerBridge.BaseOne.SystemOne
+public import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
+public import TauTrack.HeegnerBridge.Instances.Bridge17
+public import TauTrack.HeegnerBridge.Instances.SplitNeg2
 
 /-!
 # Class-number-one CM base point and Heegner system for `17a1` over `ℚ(√−2)`
@@ -34,6 +36,8 @@ for the explicit rational point `yK17 = (−ω, −1 − 2ω) ∈ (E17Q⁄Kneg2)
 4. **Bézout elimination** over `ℚ(√−2)` together with `y² + xy + y = x³ − x² − x − 14` pins
    `(x, y) = (−i√2, −1 − 2i√2)`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Matrix PowerSeries WeierstrassCurve IsDedekindDomain ModularForm

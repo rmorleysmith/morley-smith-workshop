@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.Rank389Mellin
+module
+
+public import TauTrack.BSDLadder.Rank389Mellin
 
 /-!
 # The second-derivative series under a polynomial bound `|cₙ| ≤ C n²`
@@ -16,6 +18,8 @@ argument is the same: the bound only enters through `|cₙ| K(n x) ≤ C (2/x³)
 
 Lane D of the 8 Dec 2026 push (round 3).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Real MeasureTheory Set Filter Topology Asymptotics

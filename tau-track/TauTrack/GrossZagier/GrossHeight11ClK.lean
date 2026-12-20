@@ -1,7 +1,9 @@
-import TauTrack.GrossZagier.GrossHeight11Orders
-import TauTrack.GrossZagier.Brandt11
-import TauTrack.GrossZagier.GrossPoints11
-import TauTrack.GrossZagier.GrossTraceLocal
+module
+
+public import TauTrack.GrossZagier.GrossHeight11Orders
+public import TauTrack.GrossZagier.Brandt11
+public import TauTrack.GrossZagier.GrossPoints11
+public import TauTrack.GrossZagier.GrossTraceLocal
 
 /-!
 # Optimal Embeddings, `Cl(K)`-Action, Eichler Embedding Count, and `m = 0` at Level 11
@@ -13,6 +15,8 @@ involution `tau11`, the free `Cl(K)`-action `clKAct11`, the orbit decomposition
 `eichler_count_11_allD`, and the `m = 0` coefficient identity
 `coeff11_zero_grossTheta11_eq_grossTraceRHS`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.GrossZagier.GrossHeightPrime
 

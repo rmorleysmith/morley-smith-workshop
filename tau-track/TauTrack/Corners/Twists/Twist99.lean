@@ -1,9 +1,11 @@
-import TauTrack.RankTwoTwist.TwistRule
-import TauTrack.RankTwoTwist.PairRule
-import TauTrack.BSDLadder.Velu11
-import TauTrack.Szpiro.EichlerShimura11
-import TauTrack.Corners.Twists.Rule
-import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Isogeny
+module
+
+public import TauTrack.RankTwoTwist.TwistRule
+public import TauTrack.RankTwoTwist.PairRule
+public import TauTrack.BSDLadder.Velu11
+public import TauTrack.Szpiro.EichlerShimura11
+public import TauTrack.Corners.Twists.Rule
+public import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Isogeny
 
 /-!
 # The twist of `11a3` by `χ₋₃`, at the hexagonal corner: the curve and its coefficients
@@ -22,6 +24,8 @@ corner `ρ`. It is good outside `{3, 11}`, multiplicative at 11 and additive at 
 
 Classical links (recalled): J. Vélu (1971); M. Eichler (1954), G. Shimura (1958).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.Multiquadratic ModularForm UpperHalfPlane
 open TauCeti.WorkedExamples (curve11a2 curve11a3 Δ_curve11a3)

@@ -1,6 +1,8 @@
-import TauTrack.Szpiro.KernelPoint11
-import TauTrack.S56.Sha27ThreeRelaxedClass
-import TauCeti.FieldTheory.GaloisCohomology.Kummer
+module
+
+public import TauTrack.Szpiro.KernelPoint11
+public import TauTrack.S56.Sha27ThreeRelaxedClass
+public import TauCeti.FieldTheory.GaloisCohomology.Kummer
 
 /-!
 # `H¹(ℚ, E₁[φ̂]) ≅ ℚˣ/ℚˣ⁵`, compatibly with restriction
@@ -32,6 +34,8 @@ with base change by construction; `H¹` is functorial for commuting squares of c
   kernel `≅ μ₅` (Cassels, *Lectures on Elliptic Curves*, for `2`-isogenies; Schaefer–Stoll 2004
   in general).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti TauCeti.Isogeny TauCeti.ContCohomology
 

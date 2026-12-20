@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Siegel.EvenQuatGramCusp
+module
+
+public import TauTrack.Siegel.EvenQuatGramCusp
 
 /-!
 # Nine quaternary maximal-order Gram matrices of discriminant 109
@@ -15,6 +17,8 @@ of level 109 and determinant `109²`, spanning `M₂(Γ₀(109))` (`dim = 9`):
   are weight-2 theta combinations satisfying `x(109a1) = G₁₀₉ / F₁₀₉` and the weight-12
   Weierstrass relation (`Sturm 110`).
 -/
+
+@[expose] public section
 
 open Matrix
 

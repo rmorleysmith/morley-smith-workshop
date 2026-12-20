@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.External.Vocabulary
-import TauTrack.Corners.InertTwists.GrossCentral
+module
+
+public import TauTrack.External.Vocabulary
+public import TauTrack.Corners.InertTwists.GrossCentral
 
 /-!
 # The cited theorems, as propositions
@@ -69,6 +71,8 @@ A stronger hypothesis gives a weaker statement, which the source still implies.
 * [BH] B. Banwait, X. Huang, *On the identification of elliptic curves that admit infinitely
   many twists satisfying the Birch–Swinnerton-Dyer conjecture*, arXiv:2601.16044v3.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve
 open TauTrack.Corners.InertTwists TauTrack.Kolyvagin

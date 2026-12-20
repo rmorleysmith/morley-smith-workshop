@@ -1,5 +1,7 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Descent
-import TauCeti.RepresentationTheory.Homological.ContCohomology.LocallyContinuous
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Descent
+public import TauCeti.RepresentationTheory.Homological.ContCohomology.LocallyContinuous
 
 /-!
 # The descent class of a point invariant modulo `p`
@@ -35,6 +37,8 @@ and `κ_n = κ(P_n)` (step B4 of the sheet `CS-KOLYVAGIN-K1`).
 Classical: Kolyvagin (1990); Gross, *Kolyvagin's work on modular elliptic curves* (1991), §4;
 Rubin, *Euler Systems* (2000), §4.4.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

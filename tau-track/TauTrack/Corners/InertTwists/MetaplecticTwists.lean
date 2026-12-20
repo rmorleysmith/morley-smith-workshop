@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.OddBSD
-import TauTrack.GrossZagier.SiegelMetaplecticBSD
+module
+
+public import TauTrack.Corners.InertTwists.OddBSD
+public import TauTrack.GrossZagier.SiegelMetaplecticBSD
 
 /-!
 # Siegel–metaplectic matching and odd Selmer orders
@@ -13,6 +15,8 @@ strong BSD and the odd Selmer tests. A supplied datum has automorphic rank
 zero in these families by weak BSD. The existence of a datum, including the
 rank-zero tower witness, remains distinct from the arithmetic tests.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauTrack.BSDBridge
 open TauTrack.GrossZagier.SiegelMetaplecticBSD

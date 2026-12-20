@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.FrickeTrace
-import TauTrack.Corners.InertTwists.FrickeTwo
-import TauTrack.GenusOneBSD.PrimeLevelInvariants
+module
+
+public import TauTrack.Corners.InertTwists.FrickeTrace
+public import TauTrack.Corners.InertTwists.FrickeTwo
+public import TauTrack.GenusOneBSD.PrimeLevelInvariants
 
 /-!
 # Retain the exact order of each Fricke translation
@@ -12,6 +14,8 @@ import TauTrack.GenusOneBSD.PrimeLevelInvariants
 The shift on the regular chart at level 17 has order four. The three
 two-chart parametrizations retain the order-two shifts of their bridges.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauTrack.HeegnerBridge.Instances
 open TauTrack.BSDLadder.Level17 TauTrack.Level73 TauTrack.Level89 TauTrack.Level113

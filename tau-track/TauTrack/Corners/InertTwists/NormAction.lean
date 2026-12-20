@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.NormPolynomial
-import TauTrack.Kolyvagin.HeegnerSystem
+module
+
+public import TauTrack.Corners.InertTwists.NormPolynomial
+public import TauTrack.Kolyvagin.HeegnerSystem
 
 /-!
 # The cyclic point module of a Heegner system modulo M
 -/
+
+@[expose] public section
 
 noncomputable section
 

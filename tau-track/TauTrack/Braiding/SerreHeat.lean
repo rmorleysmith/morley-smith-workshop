@@ -1,5 +1,7 @@
-import TauTrack.Braiding.HeatIndex
-import TauTrack.Siegel.PlusSpaceComponents
+module
+
+public import TauTrack.Braiding.HeatIndex
+public import TauTrack.Siegel.PlusSpaceComponents
 
 /-!
 # The heat operator is the Serre derivative of the theta components (S76)
@@ -36,6 +38,8 @@ Classical: Eichler–Zagier, *The theory of Jacobi forms* (1985), §3 and §5 (t
 the theta decomposition); the Serre derivative on vector-valued modular forms for the Weil
 representation `[memory]`. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

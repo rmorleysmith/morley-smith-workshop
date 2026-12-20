@@ -1,8 +1,10 @@
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Algebra.Polynomial.Eval.Coeff
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
 
 /-!
 # Jacobi's triple product, the finite form
@@ -28,6 +30,8 @@ identity, `TauCeti.hasSum_qTheta_mul_tprod_one_sub_pow` (`Analysis/SpecialFuncti
 used for coefficient identities in `ℤ⟦X⟧` at level 32 (CS-C4-32 in `docs/S54-PROGRESS.md`). An earlier
 version of this docstring said neither library had the triple product; that was wrong.
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

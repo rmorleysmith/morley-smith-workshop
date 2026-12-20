@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TraceMatching
+module
+
+public import TauTrack.Corners.InertTwists.TraceMatching
 
 /-!
 # The integral index measured by each complete source
@@ -14,6 +16,8 @@ basis coordinate. Its square is exactly the canonical height divided by
 the regulator (compare BSDLadder/BSD37LeadingCoeff). A torsion trace has
 index zero by convention, without a rank assumption.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

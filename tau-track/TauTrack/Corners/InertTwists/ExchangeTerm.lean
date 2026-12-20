@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.RepeatPrimitive
+module
+
+public import TauTrack.Corners.InertTwists.RepeatPrimitive
 
 /-!
 # Reciprocity on two unrelated supports
@@ -11,6 +13,8 @@ At lowered depth b+1, a cross term between a small localization
 and an element of non-full order vanishes. This works with either
 argument small. The prime accounting extends OldPrimes.shared_reciprocity.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

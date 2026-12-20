@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.GrossComparison
+module
+
+public import TauTrack.Corners.InertTwists.GrossComparison
 
 /-!
 # The remaining primes after one nonzero trace coordinate
@@ -11,6 +13,8 @@ An odd prime needs another point only if the initial coordinate has
 strictly larger valuation than the half-amplitude. The witnessing
 auxiliary fields can be different at different primes.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

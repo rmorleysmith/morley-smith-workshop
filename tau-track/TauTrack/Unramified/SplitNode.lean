@@ -1,6 +1,8 @@
-import TauTrack.Unramified.GoodReduction
-import TauTrack.Unramified.Node
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Unramified
+module
+
+public import TauTrack.Unramified.GoodReduction
+public import TauTrack.Unramified.Node
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Unramified
 
 /-!
 # Norm-zero points over an unramified extension at a split node
@@ -22,6 +24,8 @@ reduction has a node with tangent slopes in the residue field (split multiplicat
   (`exists_nsmul_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_splitNode`): `Ĥ⁻¹(Gal(L/K), E(L))` is
   killed by `m`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

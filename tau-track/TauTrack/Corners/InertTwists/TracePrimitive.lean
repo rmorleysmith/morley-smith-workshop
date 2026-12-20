@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.GenusHalf
-import TauTrack.Corners.InertTwists.TraceInertia
-import TauTrack.Corners.InertTwists.TraceTwo
+module
+
+public import TauTrack.Corners.InertTwists.GenusHalf
+public import TauTrack.Corners.InertTwists.TraceInertia
+public import TauTrack.Corners.InertTwists.TraceTwo
 
 /-!
 # Primitivity at two from the reflected half trace
@@ -16,6 +18,8 @@ character, by dihedrality. Thus whenever the difference is torsion
 it is killed by two. A nonzero torsion difference detects an odd free
 coordinate, even when the point group has nontrivial torsion.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

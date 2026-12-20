@@ -3,7 +3,9 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Siegel.EvenQuatGramCusp
+module
+
+public import TauTrack.Siegel.EvenQuatGramCusp
 
 /-!
 # 10 quaternary maximal-order Gram matrices of discriminant 89
@@ -11,6 +13,8 @@ import TauTrack.Siegel.EvenQuatGramCusp
 Fricke-closed family `g89_0, …, g89_9 : EvenQuatGram 89` of level 89
 and determinant `89²`, spanning `M₂(Γ₀(89))` (`dim = 8`).
 -/
+
+@[expose] public section
 
 open Matrix
 

@@ -1,14 +1,16 @@
-import TauTrack.S51.ParityAtTwo
-import TauTrack.S51.Rank5077
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RankBound
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RealPlace
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
-import TauCeti.NumberTheory.NumberField.IntegralClosure
-import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
-import TauCeti.RingTheory.Polynomial.Monic.Irreducible
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.Tactic
+module
+
+public import TauTrack.S51.ParityAtTwo
+public import TauTrack.S51.Rank5077
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RankBound
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RealPlace
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
+public import TauCeti.NumberTheory.NumberField.IntegralClosure
+public import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+public import TauCeti.RingTheory.Polynomial.Monic.Irreducible
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import Mathlib.Tactic
 
 /-!
 # The curve 37a1 has rank exactly 1, and `E(ℚ) ≅ ℤ`
@@ -37,6 +39,8 @@ gives that `(θ)` is the only prime above 2, of norm 2 (so `(2) = (θ)³`; not s
 For 11a3 the norm leaves one class, which a parity descent excludes (`TauTrack.S52.Rank11`). Here the norm alone
 removes 2, because `(θ)` is the only prime above 2, principal, of norm 2.
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open TauCeti.WorkedExamples (curve37a1 finrank_point_curve37a1_pos)

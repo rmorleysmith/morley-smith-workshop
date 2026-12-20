@@ -1,7 +1,9 @@
-import TauTrack.ShimuraKohnen.GaussAllD
-import TauTrack.ShimuraKohnen.AdjointD
-import TauTrack.ShimuraKohnen.AdjointUnfold
-import TauTrack.ShimuraKohnen.AdjointValue
+module
+
+public import TauTrack.ShimuraKohnen.GaussAllD
+public import TauTrack.ShimuraKohnen.AdjointD
+public import TauTrack.ShimuraKohnen.AdjointUnfold
+public import TauTrack.ShimuraKohnen.AdjointValue
 
 /-!
 # Level-`D²` adjoint Fourier coefficient for all negative fundamental discriminants `D < 0`
@@ -31,6 +33,8 @@ cusp form `f : CuspForm 𝒮ℒ ((2 * n + 2 : ℕ) : ℤ)`, together with the sp
 
 No named inputs. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory Set
 open UpperHalfPlane hiding I

@@ -1,8 +1,10 @@
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.E8
-import TauTrack.S54.Hodge27Form
-import TauTrack.S56.CubicSystem
-import TauTrack.S56.Ladder32Eta
-import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
+module
+
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.E8
+public import TauTrack.S54.Hodge27Form
+public import TauTrack.S56.CubicSystem
+public import TauTrack.S56.Ladder32Eta
+public import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
 
 /-!
 # From `ℤ⟦X⟧` to the half-plane: `E₄` through `Θ_{A₂}`
@@ -44,6 +46,8 @@ Items 4, 2 and (for the function `jacobiTheta`, not yet for `siegelTheta` of the
 the "Missing" list of the Siegel–eta sheet (`docs/S54-PROGRESS.md`). The identities themselves are
 classical (Jacobi, Gauss; the cubic theta functions are the Borweins' and Garvan's).
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.IntegralLattice TauTrack.S54.Lattice
 open UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup ModularForm PowerSeries

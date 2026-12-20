@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.KernelCount
+module
+
+public import TauTrack.Corners.InertTwists.KernelCount
 
 /-!
 # A complement from two triangular localization tests
@@ -11,6 +13,8 @@ When the count is sharp, the two short lifts split off a pair. The
 isomorphism is addition on the smaller subgroup, so the next kernel
 really is the complementary summand.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

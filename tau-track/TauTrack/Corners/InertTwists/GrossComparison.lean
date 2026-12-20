@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TraceDivision
-import TauTrack.Corners.InertTwists.HeightLattice
-import TauTrack.Corners.InertTwists.GrossCentral
+module
+
+public import TauTrack.Corners.InertTwists.TraceDivision
+public import TauTrack.Corners.InertTwists.HeightLattice
+public import TauTrack.Corners.InertTwists.GrossCentral
 
 /-!
 # Comparing the trace heights with the Gross central value
@@ -14,6 +16,8 @@ to be divisible by the signed half-amplitude. Conversely an integral
 combination of heights giving the central ratio up to a power of four
 delivers the upper bound, leaving only the finite lower Selmer tests.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -1,14 +1,16 @@
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.AdjoinRoot
-import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
-import TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial
-import TauCeti.NumberTheory.ModularForms.LevelOne.SingularModuli
-import TauCeti.NumberTheory.ModularForms.LevelOne.WeaklyHolomorphic
-import TauCeti.RingTheory.HahnSeries.Map
-import TauCeti.RingTheory.LaurentSeries.Basic
-import TauCeti.RingTheory.LaurentSeries.Ramified
-import TauCeti.RingTheory.LaurentSeries.Rescale
+module
+
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.RingTheory.AdjoinRoot
+public import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
+public import TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial
+public import TauCeti.NumberTheory.ModularForms.LevelOne.SingularModuli
+public import TauCeti.NumberTheory.ModularForms.LevelOne.WeaklyHolomorphic
+public import TauCeti.RingTheory.HahnSeries.Map
+public import TauCeti.RingTheory.LaurentSeries.Basic
+public import TauCeti.RingTheory.LaurentSeries.Ramified
+public import TauCeti.RingTheory.LaurentSeries.Rescale
 
 /-!
 # The Modular Polynomial `Φ_p ∈ ℤ[X, Y]` and the Kronecker Congruence
@@ -33,6 +35,8 @@ For every prime `p`, this file constructs the classical bivariate modular polyno
    `evalModularPoly p L₁.weierstrassCurve.j L₂.weierstrassCurve.j = 0`
    (`modularPoly_eval_j_isogeny_smul`, `modularPoly_eval_j_isogeny`).
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane Filter
 open TauCeti TauCeti.ModularForm FixedDetMatrices

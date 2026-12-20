@@ -1,5 +1,7 @@
-import TauTrack.S73.PallCount
-import TauTrack.Hub.TauTermByTerm
+module
+
+public import TauTrack.S73.PallCount
+public import TauTrack.Hub.TauTermByTerm
 
 /-!
 # Gauss's three-squares formula on square classes (S73 §22)
@@ -28,6 +30,8 @@ for **every** `n`.
   the class `n ≡ 7 (mod 8)` is proved here (both sides vanish, Legendre).
 * `gauss_squarefree_lt_32`: the named input holds for `n < 32` (`LatticeShells.r3_eq_hurwitz`).
 -/
+
+@[expose] public section
 
 open Finset ArithmeticFunction
 

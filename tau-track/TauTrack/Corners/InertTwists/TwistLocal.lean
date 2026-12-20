@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.DeepBounds
-import TauTrack.Corners.BSD99.LocalThree99
+module
+
+public import TauTrack.Corners.InertTwists.DeepBounds
+public import TauTrack.Corners.BSD99.LocalThree99
 
 /-!
 # Descent at the twisting prime
@@ -13,6 +15,8 @@ with good reduction at q. Change the generator of the quadratic order so
 both trace and norm are multiples of q. The six powers in the discriminant
 then force the residue cubic to be separable.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti IsDedekindDomain NumberField ValuativeRel IsLocalRing
 open TauTrack.Corners.BSD99 TauTrack.Kolyvagin TauTrack.KolyvaginDeep

@@ -1,5 +1,7 @@
-import TauTrack.HodgeRho.PsiCrossCone
-import TauTrack.HodgeRho.PairWeight
+module
+
+public import TauTrack.HodgeRho.PsiCrossCone
+public import TauTrack.HodgeRho.PairWeight
 
 /-!
 # The squares `α²`, `β²` of the CM characters of `ℚ(ζ₁₂)` as ideal weights
@@ -46,6 +48,8 @@ Classical sources: Hecke (1918, 1920) for Grössencharaktere as a finite charact
 infinity type; Deuring (1953) for `L(E, s) = L(ψ, s)` of a CM curve, and for base change of
 `ψ_i`, `ψ_ρ` to `K` by composition with the norm.
 -/
+
+@[expose] public section
 
 open NumberField Ideal NumberField.InfinitePlace NumberField.mixedEmbedding
 open scoped ComplexConjugate

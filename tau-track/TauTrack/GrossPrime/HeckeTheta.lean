@@ -1,7 +1,9 @@
-import TauTrack.GrossPrime.HeightForm
-import TauTrack.GrossZagier.RankinSelbergOne
-import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Eigenvector
-import TauCeti.NumberTheory.ModularForms.HeckeSlash.Recurrence
+module
+
+public import TauTrack.GrossPrime.HeightForm
+public import TauTrack.GrossZagier.RankinSelbergOne
+public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Eigenvector
+public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Recurrence
 
 /-!
 # The Hecke operator `T_ℓ` on `M₂(Γ₀(N))` and the theta series of a definite quaternion algebra
@@ -32,6 +34,8 @@ Thetareihen* (1955) (the Brandt matrices give the Hecke action on theta series);
 *Heights and the special values of L-series* (1987), Prop. 4.4 and §5; J. Sturm (1987). No
 novelty is claimed.
 -/
+
+@[expose] public section
 
 open ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
 open HeckeRing.GL2

@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.BipartiteRoot
-import TauTrack.Corners.InertTwists.BipartiteDescent
-import TauTrack.Corners.InertTwists.QuaternaryDatum
+module
+
+public import TauTrack.Corners.InertTwists.BipartiteRoot
+public import TauTrack.Corners.InertTwists.BipartiteDescent
+public import TauTrack.Corners.InertTwists.QuaternaryDatum
 
 /-!
 # The definite criterion for the four twist families
@@ -14,6 +16,8 @@ inputs are the finite local system, normalization of its first scalar and
 a paired description of the actual root Selmer group. Primitivity is a
 separate test, needed only at divisors of the half-amplitude.
 -/
+
+@[expose] public section
 
 open NumberField WeierstrassCurve TauCeti TauTrack.Kolyvagin TauTrack.KolyvaginDeep
 open TauTrack.GrossZagier.SiegelMetaplecticBSD TauTrack.BSDBridge

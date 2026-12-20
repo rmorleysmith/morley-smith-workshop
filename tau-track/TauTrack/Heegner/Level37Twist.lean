@@ -1,6 +1,8 @@
-import TauTrack.Heegner.ManinPaths
-import TauTrack.S52.Hecke37
-import TauTrack.Zeros.CatalanDerivative
+module
+
+public import TauTrack.Heegner.ManinPaths
+public import TauTrack.S52.Hecke37
+public import TauTrack.Zeros.CatalanDerivative
 
 /-!
 # `L(E^D, 1) ≠ 0` for 37a1 at `D = −7` and `D = −4`, by exact modular symbols
@@ -54,6 +56,8 @@ the twisted `L`-values (exploration only; no floats are asserted in Lean).
 
 Lane D, S79 (8 Dec 2026).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup
 open UpperHalfPlane hiding I

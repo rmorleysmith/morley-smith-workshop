@@ -1,8 +1,10 @@
-import TauTrack.GrossZagier.Orders11
-import TauTrack.GrossZagier.HasseMinkowskiQuat
-import TauTrack.GrossZagier.QuadFieldConj
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Algebra.Module.ZLattice.Basic
+module
+
+public import TauTrack.GrossZagier.Orders11
+public import TauTrack.GrossZagier.HasseMinkowskiQuat
+public import TauTrack.GrossZagier.QuadFieldConj
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.Algebra.Module.ZLattice.Basic
 
 /-!
 # Maximal Orders, Mod-`p` Matrix Representations, and `h(B₁₁) = 2`
@@ -15,6 +17,8 @@ classifies all left `O₁`-ideals into the two classes `O₁, I₁₂`
 (`leftIdeal_O1_two_classes`, i.e., `h(B₁₁) = 2`), and constructs the matrix
 representations `O₁ / p O₁ ≃ M₂(ZMod p)` for all primes `p ≠ 11`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.GrossZagier.GrossHeightPrime
 

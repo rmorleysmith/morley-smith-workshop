@@ -1,4 +1,6 @@
-import TauTrack.RankTwoTwist.Rule
+module
+
+public import TauTrack.RankTwoTwist.Rule
 
 /-!
 # The rank-zero rule: weak BSD for `f ⊗ χ_D` from `L(f ⊗ χ_D, 1) ≠ 0` and the rank
@@ -20,6 +22,8 @@ to order 0 at `s = 1`, and weak BSD for `E` is `rank E(ℚ) = 0`.
 This is the rank-two rule `RankTwoTwist.Rule.weakBSD_of_grossTwistCertificate` with the second
 derivative replaced by the value: the continuation argument is the same.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex TauCeti ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

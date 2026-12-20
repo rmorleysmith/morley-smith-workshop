@@ -1,4 +1,6 @@
-import TauTrack.Index11.Saturation
+module
+
+public import TauTrack.Index11.Saturation
 
 /-!
 # (h5) for 11a1 over `ℚ(√−7)` at `p = 13, 17, 19`
@@ -13,6 +15,8 @@ for `Saturation.lean`.
 
 S79 stage K3, lane A.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauTrack.S48
 

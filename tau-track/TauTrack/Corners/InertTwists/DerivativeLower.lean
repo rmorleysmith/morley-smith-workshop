@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.RingSingleton
-import TauTrack.Corners.InertTwists.SingletonLower
-import TauTrack.Corners.InertTwists.DerivativePoint
+module
+
+public import TauTrack.Corners.InertTwists.RingSingleton
+public import TauTrack.Corners.InertTwists.SingletonLower
+public import TauTrack.Corners.InertTwists.DerivativePoint
 
 /-!
 # One strict primitive singleton gives the square lower bound
@@ -12,6 +14,8 @@ import TauTrack.Corners.InertTwists.DerivativePoint
 Use the opposite signs of the bottom and singleton to choose the
 second prime. Only the first singleton has a primitivity hypothesis.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

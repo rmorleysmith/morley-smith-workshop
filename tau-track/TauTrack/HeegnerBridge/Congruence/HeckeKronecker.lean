@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.Congruence.BoundedDenom
-import TauTrack.HeegnerBridge.Congruence.CyclotomicDescent
+module
+
+public import TauTrack.HeegnerBridge.Congruence.BoundedDenom
+public import TauTrack.HeegnerBridge.Congruence.CyclotomicDescent
 
 /-!
 # Level-free Kronecker quotient and universal integrality at Heegner points
@@ -26,6 +28,8 @@ For any prime level `N`, any nonzero `M : ℤ`, and any function `F ∈ IsGamma0
    every place of residue characteristic `ℓ ∤ M` (even if the place divides the Vandermonde
    discriminant `D(j(c))`), and `M^e * heegnerValue` is integral over `ℤ` for some `e : ℕ`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField ValuativeRel IsLocalRing
 open TauCeti TauCeti.ModularForm TauCeti.UpperHalfPlane FixedDetMatrices

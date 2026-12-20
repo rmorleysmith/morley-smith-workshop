@@ -1,7 +1,9 @@
-import TauTrack.BSDLadder.NewformHalfDiff
-import TauTrack.BSDLadder.HondaParamGeneral
-import TauTrack.S56.EulerCoeffBad
-import TauTrack.S48.BSD11
+module
+
+public import TauTrack.BSDLadder.NewformHalfDiff
+public import TauTrack.BSDLadder.HondaParamGeneral
+public import TauTrack.S56.EulerCoeffBad
+public import TauTrack.S48.BSD11
 
 /-!
 # Eichler–Shimura and modularity for a curve `X₀(N)` of genus one, from two theta series
@@ -38,6 +40,8 @@ Classical sources: M. Eichler (1954), G. Shimura (1958) for `a_p(f) = a_p(E)`; T
 1970) for the formal group (`[memory]`). Templates: `Traces43Honda.lean`,
 `EichlerShimura37b.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open PowerSeries WeierstrassCurve TauCeti HeckeRing.GL2

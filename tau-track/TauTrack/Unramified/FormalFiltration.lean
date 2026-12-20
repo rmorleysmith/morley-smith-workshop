@@ -1,6 +1,8 @@
-import TauTrack.Unramified.Approximation
-import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Filtration
-import TauCeti.RingTheory.MvPowerSeries.Evaluation.Basic
+module
+
+public import TauTrack.Unramified.Approximation
+public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Filtration
+public import TauCeti.RingTheory.MvPowerSeries.Evaluation.Basic
 
 /-!
 # A cyclic action on the elliptic formal group: elements of norm zero
@@ -23,6 +25,8 @@ over `O`, and `Ê(I)` the group of parameters in `I` under the formal group law 
 Classical: Serre, *Local Fields*, Chapter IX, §3; Silverman, *The Arithmetic of Elliptic Curves*,
 IV.3.2.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Unramified
 

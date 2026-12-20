@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.FirstSquare
-import TauTrack.Corners.InertTwists.QuadraticTest
+module
+
+public import TauTrack.Corners.InertTwists.FirstSquare
+public import TauTrack.Corners.InertTwists.QuadraticTest
 
 /-!
 # Lower bounds over the quadratic field from derivative data
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

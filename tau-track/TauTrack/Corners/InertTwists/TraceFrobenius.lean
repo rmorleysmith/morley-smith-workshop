@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TwistedDescent
-import TauTrack.Corners.InertTwists.ConductorSquare
-import TauTrack.HeegnerDenom.RedFunctoriality
+module
+
+public import TauTrack.Corners.InertTwists.TwistedDescent
+public import TauTrack.Corners.InertTwists.ConductorSquare
+public import TauTrack.HeegnerDenom.RedFunctoriality
 
 /-!
 # Descending a Frobenius congruence through the signed trace
@@ -14,6 +16,8 @@ from K[qg] to K[qf]. The twist contributes χ(r) to Frobenius, while
 the signed trace contributes χ(g). Their product is χ(f). The resulting
 congruence pulls back faithfully to K[g], with the same multiplier k.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

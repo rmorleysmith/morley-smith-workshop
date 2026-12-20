@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.MaxChain
+module
+
+public import TauTrack.Corners.InertTwists.MaxChain
 
 /-!
 # Reduction of geometric points over a local field
@@ -11,6 +13,8 @@ We assemble the finite-field-of-definition argument of Kolyvagin/FiniteSingular
 into one subgroup. This lets us compare *sums* of division points. The torsion
 argument follows KolyvaginDeep/KolyvaginPlacePow.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

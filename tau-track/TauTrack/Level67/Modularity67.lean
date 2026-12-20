@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level67.X0SixtySeven
-import TauTrack.BSDLadder.PrimeLevelCurve
+module
+
+public import TauTrack.Level67.X0SixtySeven
+public import TauTrack.BSDLadder.PrimeLevelCurve
 
 /-!
 # Eichler–Shimura and modularity for `67a1 = [0, 1, 1, −12, −21]`
@@ -17,6 +19,8 @@ attached newform `cusp67` / `newform67`:
   `F₆₇ = 32 q³ + ⋯`, `G₆₇ = 32 q + ⋯`, `φ₆₇ = 4 q + ⋯` and `32 = 2⁵`, `4 = 2²` are units in `ℤ_p`).
 * `modularity_E67Q`: **`(E67Q.LFunction n : ℂ) = (qExpansion 1 cusp67).coeff n`** for every `n`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open PowerSeries WeierstrassCurve TauCeti TauCeti.ModularForm FixedDetMatrices HeckeRing.GL2

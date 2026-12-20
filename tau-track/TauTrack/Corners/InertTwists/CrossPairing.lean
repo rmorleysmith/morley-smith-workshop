@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.FixedSelmer
+module
+
+public import TauTrack.Corners.InertTwists.FixedSelmer
 
 /-!
 # Local algebra at the two singleton primes
@@ -10,6 +12,8 @@ import TauTrack.Corners.InertTwists.FixedSelmer
 If the first derivative is primitive and p kills its own localization,
 reciprocity can force primitivity of the second in the opposite column.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -1,6 +1,8 @@
-import TauTrack.Heegner.Level11Identities
-import TauTrack.Szpiro.X0ElevenParametrization
-import TauTrack.Heegner.CMPoints
+module
+
+public import TauTrack.Heegner.Level11Identities
+public import TauTrack.Szpiro.X0ElevenParametrization
+public import TauTrack.Heegner.CMPoints
 
 /-!
 # The Heegner point of discriminant `−7` on `X₀(11)`
@@ -50,6 +52,8 @@ The argument is exact: no value of a modular function is approximated.
 Witness: `scripts/numerics/heegner_level11_identities.py` (the identities, the certificate and
 the value of `X(τ_Q)` to 30 digits).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm CongruenceSubgroup Complex Matrix.SpecialLinearGroup ModularGroup TauCeti

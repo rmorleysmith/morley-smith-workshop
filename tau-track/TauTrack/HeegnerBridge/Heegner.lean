@@ -1,4 +1,6 @@
-import TauTrack.HeegnerBridge.Roots
+module
+
+public import TauTrack.HeegnerBridge.Roots
 
 /-!
 # Heegner points on `X₀(N)` through the pair `(j, j(N·))`
@@ -26,6 +28,8 @@ values: `∑_A F(Aτ) = ∑_{c̃ ↦ c} F(τ_c̃)`, the trace from `K[fq]` to `K
 (`sum_hecke_eq_sum_fibre`). No lattice enters: everything is read from the roots of modular
 polynomials at singular moduli.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField
 open TauCeti TauCeti.ModularForm FixedDetMatrices

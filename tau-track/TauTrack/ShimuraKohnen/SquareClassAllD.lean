@@ -1,10 +1,12 @@
-import TauTrack.CauchyDirichlet.Witt
-import TauTrack.CauchyDirichlet.EigenSeries
-import TauTrack.GrossZagier.RankinSelbergOne
-import TauTrack.GrossZagier.GrossProjections
-import TauTrack.RamanujanTau.Basic
-import TauTrack.ShimuraKohnen.KohnenZagierWeightK
-import TauTrack.ShimuraKohnen.KohnenZagierPosAllD
+module
+
+public import TauTrack.CauchyDirichlet.Witt
+public import TauTrack.CauchyDirichlet.EigenSeries
+public import TauTrack.GrossZagier.RankinSelbergOne
+public import TauTrack.GrossZagier.GrossProjections
+public import TauTrack.RamanujanTau.Basic
+public import TauTrack.ShimuraKohnen.KohnenZagierWeightK
+public import TauTrack.ShimuraKohnen.KohnenZagierPosAllD
 
 /-!
 # Witt Rankin–Selberg Unification, Square-Class Ray Modules (`S57(g)`), and Kohnen–Zagier Corollary 1
@@ -53,6 +55,8 @@ Sources: Witt, *J. Reine Angew. Math.* 176 (1937); Shimura, *Ann. of Math.* 97 (
 Kohnen–Zagier, *Invent. Math.* 64 (1981), Theorem 1 and Corollary 1; Gross, *Heights and the
 special values of L-series* (1987). No named inputs. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory ArithmeticFunction PowerSeries ModularForm
   EisensteinSeries

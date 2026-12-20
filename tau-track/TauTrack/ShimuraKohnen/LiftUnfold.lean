@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.LiftIntegral
-import TauTrack.S69.CosetPairs
+module
+
+public import TauTrack.ShimuraKohnen.LiftIntegral
+public import TauTrack.S69.CosetPairs
 
 /-!
 # The unfolding of the `D = −4` theta lift (round 6: CS-4, steps 1–3)
@@ -77,6 +79,8 @@ J.* 58 (1975); Kohnen, *Math. Ann.* 271 (1985); Zagier, *Modular forms whose Fou
 involve zeta-functions of quadratic fields*, LNM 627 (1977) `[memory]` (the unfolding of such
 lifts); Rankin (1939) and Selberg (1940) for the unfolding of `Γ∞ \ SL₂(ℤ)`; Cauchy's estimate.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

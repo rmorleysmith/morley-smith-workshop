@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.GenusOneTheta
-import TauTrack.BSDLadder.Theta17
+module
+
+public import TauTrack.BSDLadder.GenusOneTheta
+public import TauTrack.BSDLadder.Theta17
 
 /-!
 # `X₀(17)` is the curve 17a1: the weight-28 identity among theta series
@@ -28,6 +30,8 @@ not formalised here: the identity alone is what the later files use).
 Classical sources: J. Sturm (1987); G. Ligozat, *Courbes modulaires de genre 1*, Bull. Soc.
 Math. France Mém. 43 (1975), for `X₀(17)` (`[memory]`).
 -/
+
+@[expose] public section
 
 open PowerSeries
 

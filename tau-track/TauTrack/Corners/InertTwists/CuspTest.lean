@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TraceDefect
-import TauTrack.Corners.InertTwists.TraceCusp
-import TauTrack.Corners.InertTwists.FrobFour
-import TauTrack.Corners.InertTwists.FrobEight
+module
+
+public import TauTrack.Corners.InertTwists.TraceDefect
+public import TauTrack.Corners.InertTwists.TraceCusp
+public import TauTrack.Corners.InertTwists.FrobFour
+public import TauTrack.Corners.InertTwists.FrobEight
 
 /-!
 # A single test on the cusp order for all four families
@@ -14,6 +16,8 @@ The finite-field group has the same 2-part as the order of the Fricke
 translation. Halving the point count therefore leaves a nonzero shift
 even after multiplication by an odd class number.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

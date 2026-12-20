@@ -1,5 +1,7 @@
-import TauTrack.HodgeRho.PsiCrossCone
-import TauTrack.HodgeRho.IdealConeSum
+module
+
+public import TauTrack.HodgeRho.PsiCrossCone
+public import TauTrack.HodgeRho.IdealConeSum
 
 /-!
 # Hecke's dictionary for `Ψ` and `Ψ²`, and the unconditional double pole of `L(H²(E_i × E_ρ), s)`
@@ -36,6 +38,8 @@ Exact check of `Ψ(α) = χ(α mod 12) α² σ₅(α) σ₇(α)` on 33 700 eleme
 Classical sources: Hecke, *Eine neue Art von Zetafunktionen …* I, II (1918, 1920); Deuring
 (1953); Tate, *Algebraic cycles and poles of zeta functions* (1965).
 -/
+
+@[expose] public section
 
 open NumberField NumberField.mixedEmbedding NumberField.mixedEmbedding.fundamentalCone Module
 open scoped Pointwise nonZeroDivisors

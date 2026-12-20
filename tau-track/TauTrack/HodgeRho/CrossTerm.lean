@@ -1,6 +1,8 @@
-import TauTrack.S75.MixedLadder
-import TauTrack.Zeta12.H2FunRho
-import TauTrack.Dedekind.Twelve
+module
+
+public import TauTrack.S75.MixedLadder
+public import TauTrack.Zeta12.H2FunRho
+public import TauTrack.Dedekind.Twelve
 
 /-!
 # The cross term `H¹(E_i) ⊗ H¹(E_ρ)` and `L(H²(E_i × E_ρ), s)`
@@ -48,6 +50,8 @@ was continued by Rankin–Selberg unfolding at level `144`. Here the pair is `(f
 `864`, characters `ψ_i ∘ N_{K/ℚ(i)}` and `ψ_ρ ∘ N_{K/ℚ(ρ)}` (`S69/HeckeSplit.lean` has the two norm
 maps in coordinates).
 -/
+
+@[expose] public section
 
 open Polynomial ArithmeticFunction
 

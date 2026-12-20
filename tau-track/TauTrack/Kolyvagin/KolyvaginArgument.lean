@@ -1,6 +1,8 @@
-import TauTrack.Kolyvagin.LagrangianEigen
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.Data.Finset.Basic
+module
+
+public import TauTrack.Kolyvagin.LagrangianEigen
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.Data.Finset.Basic
 
 /-!
 # Kolyvagin's argument in abstract form
@@ -44,6 +46,8 @@ Mazur and Rubin's Kolyvagin systems (2004) are the general framework; this is th
    `ℓ₂ ≠ ℓ₁` with `loc_{ℓ₂} s ≠ 0`, `loc_{ℓ₂} κ_{ℓ₁} ≠ 0`. Reciprocity for `κ_{ℓ₁ℓ₂}` leaves only
    the `ℓ₂` term, and the local step gives `loc_{ℓ₂} s = 0`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

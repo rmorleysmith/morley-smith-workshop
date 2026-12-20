@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankLadder.Geometric.Ternary
+module
+
+public import TauTrack.RankLadder.Geometric.Ternary
 
 /-!
 # Ternary counts by lines: the first coordinate by the quadratic formula
@@ -24,6 +26,8 @@ so a solution has `|2A a + B| = √Δ`: there are at most two, `a = (±r − B)/
 * `ncard_ternSet_eq_of_sliceCheck`: **`#{y : yᵀ S y = n}` as a count over lines**, after the
   box check of `Geometric.boxCheck`.
 -/
+
+@[expose] public section
 
 open TauTrack.Siegel TauTrack.Siegel.LatticeCholesky TauTrack.GrossZagier
 

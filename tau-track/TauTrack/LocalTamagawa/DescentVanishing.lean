@@ -1,6 +1,8 @@
-import TauTrack.LocalTamagawa.SplitIndex
-import TauTrack.Kolyvagin.MainGood
-import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product
+module
+
+public import TauTrack.LocalTamagawa.SplitIndex
+public import TauTrack.Kolyvagin.MainGood
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product
 
 /-!
 # Kolyvagin's local condition at a place of split multiplicative reduction
@@ -30,6 +32,8 @@ with `w ∤ p` (`descentClassesVanishAt_of_localTorsion`), because the image of 
   condition.
 * `descentClassesVanishAt_of_localTorsion`: `w ∤ p` and `E(K_w)[p] = 0` give the local condition.
 -/
+
+@[expose] public section
 
 namespace TauTrack.LocalTamagawa
 

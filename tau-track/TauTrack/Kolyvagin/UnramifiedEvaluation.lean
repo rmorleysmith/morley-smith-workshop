@@ -1,5 +1,7 @@
-import TauTrack.Kolyvagin.LocalFrobenius
-import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Topology
+module
+
+public import TauTrack.Kolyvagin.LocalFrobenius
+public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Topology
 
 /-!
 # Unramified classes are determined by their value at Frobenius
@@ -25,6 +27,8 @@ vanishing of a localization (the hypothesis `cheb_one` of `TauTrack.Kolyvagin.Ko
 * `TauTrack.Kolyvagin.evalH1_torsionRes`: the value at `g` of a restricted class is the value of
   the class at the image of `g`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

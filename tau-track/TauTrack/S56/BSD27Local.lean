@@ -1,7 +1,9 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TorsionReduction
-import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralReduction
-import TauTrack.S48.BSD11
-import TauTrack.S52.Rank27
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TorsionReduction
+public import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralReduction
+public import TauTrack.S48.BSD11
+public import TauTrack.S52.Rank27
 
 /-!
 # The local data of `y² + y = x³` (Cremona 27a3, LMFDB 27.a4): Tamagawa product 1, torsion of order 3
@@ -26,6 +28,8 @@ The method is that of S48 stages 12(b)–12(d) for 11a1 (`Torsion11.lean`, `Tama
 Tate's algorithm, the Tamagawa numbers and the reduction of torsion are TauCeti's.
 S56 stage 6 (`docs/S56-PLAN.md`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.WorkedExamples
 open scoped WithZero

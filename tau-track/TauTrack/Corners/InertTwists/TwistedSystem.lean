@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.PrimeModels
+module
+
+public import TauTrack.Corners.InertTwists.PrimeModels
 
 /-!
 # Distribution at arbitrary Kolyvagin depth
@@ -11,6 +13,8 @@ All subsets give the same product law, with the empty product acting by
 the identity. The lifted norm equality uses the actual chosen generator
 in KolyvaginDeep.Interface. No assertion of non-torsion is needed here.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

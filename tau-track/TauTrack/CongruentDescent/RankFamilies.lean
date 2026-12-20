@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.CongruentDescent.CongruentRank
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+module
+
+public import TauTrack.CongruentDescent.CongruentRank
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 
 /-!
 # Rank zero for four families of congruent-number curves
@@ -28,6 +30,8 @@ The obstructions used, with `ℓ` an odd prime dividing `n`:
 
 The residue symbols come from Mathlib: `(2/p)`, `(-2/p)`, `(-1/p)` and quadratic reciprocity.
 -/
+
+@[expose] public section
 
 open Module TauTrack.GrossZagier.TunnellCongruentNumber
 

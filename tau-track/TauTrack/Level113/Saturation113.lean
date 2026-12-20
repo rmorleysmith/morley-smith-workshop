@@ -3,14 +3,16 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level113.BasePoint113
-import TauTrack.HeegnerBridge.BaseOne.QuadTwist
-import TauTrack.Index11.HeightBoundFields
-import TauTrack.Index11.IntegralDescent
-import TauTrack.Index11.IntegralPoints
-import TauTrack.Index11.MinusPartFields
-import TauTrack.Index11.Saturation
-import TauTrack.GenusOneBSD.PrimeLevelInvariants
+module
+
+public import TauTrack.Level113.BasePoint113
+public import TauTrack.HeegnerBridge.BaseOne.QuadTwist
+public import TauTrack.Index11.HeightBoundFields
+public import TauTrack.Index11.IntegralDescent
+public import TauTrack.Index11.IntegralPoints
+public import TauTrack.Index11.MinusPartFields
+public import TauTrack.Index11.Saturation
+public import TauTrack.GenusOneBSD.PrimeLevelInvariants
 
 /-!
 # Kolyvagin non-divisibility `(h5)` for `113a1` over `Kneg7` at every odd prime
@@ -18,6 +20,8 @@ import TauTrack.GenusOneBSD.PrimeLevelInvariants
 Establishes `yK113_not_mem_nsmul : ∀ {p : ℕ}, p.Prime → p ≠ 2 → ∀ Q, p • Q ≠ yK113`
 using minimal quadratic twist `Emin113 = [1, 0, 0, 146, 1749]` (`Δ = -1502260081`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine QuadraticAlgebra
 open TauTrack.Kolyvagin TauTrack.Index11 TauTrack.HeegnerBridge.BaseOne

@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.PrescribedSites
+module
+
+public import TauTrack.Corners.InertTwists.PrescribedSites
 
 /-!
 # Detection in a prescribed Frobenius class
@@ -12,6 +14,8 @@ KolyvaginDeep/ChebotarevDeep.exists_kolyvaginPlacePow_ordExp_eq_pair
 (Kolyvagin, Gross and McCallum). Separate the choice of prime,
 so a ray condition can be imposed over a second field.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

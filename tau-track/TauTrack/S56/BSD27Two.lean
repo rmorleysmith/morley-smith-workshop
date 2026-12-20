@@ -1,6 +1,8 @@
-import TauTrack.S56.EulerCoeff
-import TauTrack.S56.Hecke27
-import TauTrack.S56.Period27
+module
+
+public import TauTrack.S56.EulerCoeff
+public import TauTrack.S56.Hecke27
+public import TauTrack.S56.Period27
 
 /-!
 # BSD for 27a3 (`y² + y = x³`) from two inputs
@@ -21,6 +23,8 @@ Results:
 The two inputs are not proved here. The central value is checked numerically to 30 digits
 (`scripts/numerics/s56_bsd27.py`); for `Ш` the source is Rubin's theorem on CM curves.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

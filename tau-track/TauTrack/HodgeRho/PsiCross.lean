@@ -1,4 +1,6 @@
-import TauTrack.HodgeRho.CrossEdge
+module
+
+public import TauTrack.HodgeRho.CrossEdge
 
 /-!
 # The cross character `Ψ₀` on the ideals of `ℤ[ζ₁₂]`
@@ -31,6 +33,8 @@ Classical sources: Hecke (1918, 1920) for Grössencharaktere and their `L`-funct
 (1953) for `L(E, s) = L(ψ, s)` of a CM curve; the primary normalisations of `ψ_i` and `ψ_ρ` are
 Gauss's (`a_p = −2m`, S54 `gauss32`) and Jacobi's (`4p = a² + 27d²`, S54 `gauss27`).
 -/
+
+@[expose] public section
 
 open NumberField Ideal
 open scoped nonZeroDivisors

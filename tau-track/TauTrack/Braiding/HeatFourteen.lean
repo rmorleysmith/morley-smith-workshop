@@ -1,5 +1,7 @@
-import TauTrack.Braiding.HeatTenTwelve
-import TauTrack.Siegel.PhiFourteen
+module
+
+public import TauTrack.Braiding.HeatTenTwelve
+public import TauTrack.Siegel.PhiFourteen
 
 /-!
 # The next rung: `L_{12,1}φ_{12,1} = (10π²/3)·E₄φ_{10,1}`, and a modular differential equation (S76)
@@ -29,6 +31,8 @@ equation is then the Weil representation of `⟨2⟩`, the semion of §1a.
 Classical: Eichler–Zagier 1985, §3, §9 `[memory]`; Kaneko–Zagier and Kaneko–Koike on modular
 differential equations, Mathur–Mukhi–Sen 1988 `[memory]`. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

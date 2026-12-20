@@ -1,4 +1,6 @@
-import TauTrack.MassFormula.Minkowski
+module
+
+public import TauTrack.MassFormula.Minkowski
 
 /-!
 # Small local counts: `O`-stable over-lattices of small index
@@ -27,6 +29,8 @@ two-sided ideal of norm `p`), so these hold for every `ℓ ≠ p`. This is the e
 Classical (recalled): Eichler (1955); Voight, *Quaternion Algebras*, §17.4 and §42.2 (local
 principality). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion
 

@@ -2,12 +2,14 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.RealJ
-import TauTrack.Corners.InertTwists.ChartConj
-import TauTrack.Corners.InertTwists.LevelProduct
-import TauTrack.Corners.InertTwists.ArtinSign
-import TauTrack.Corners.InertTwists.TwistConj
-import TauTrack.Corners.InertTwists.TraceConj
+module
+
+public import TauTrack.Corners.InertTwists.RealJ
+public import TauTrack.Corners.InertTwists.ChartConj
+public import TauTrack.Corners.InertTwists.LevelProduct
+public import TauTrack.Corners.InertTwists.ArtinSign
+public import TauTrack.Corners.InertTwists.TwistConj
+public import TauTrack.Corners.InertTwists.TraceConj
 
 /-!
 # Conjugation of the signed point at an arbitrary conductor
@@ -17,6 +19,8 @@ of the opposite prime over N, whose Artin action on √(−q) is negative
 because N is a nonsquare modulo q. This cancels the sign of conjugation
 on the same root. The Fricke eigenvalue −1 therefore survives descent.
 -/
+
+@[expose] public section
 
 open ComplexConjugate
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields

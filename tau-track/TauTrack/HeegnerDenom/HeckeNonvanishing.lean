@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.HeckeBezout
-import TauTrack.HeegnerBridge.Congruence.HeckeKronecker
+module
+
+public import TauTrack.HeegnerDenom.HeckeBezout
+public import TauTrack.HeegnerBridge.Congruence.HeckeKronecker
 
 /-!
 # Global nonvanishing of `D.dVal` at large ring-class conductors
@@ -19,6 +21,8 @@ For ANY `DenomBridge N W` admitting a `HeckeBezout ℓ` certificate (or indeed a
    conjugates of `j(c)` over `K` yield `|Pic(O_f)|` distinct roots of `P₀` if `D.dVal c = 0`, a
    contradiction. Hence `D.dVal c ≠ 0` globally in characteristic `0` for every class `c ∈ Pic(O_f)`.
 -/
+
+@[expose] public section
 
 open Polynomial UpperHalfPlane CongruenceSubgroup NumberField
 open TauCeti TauCeti.ModularForm FixedDetMatrices

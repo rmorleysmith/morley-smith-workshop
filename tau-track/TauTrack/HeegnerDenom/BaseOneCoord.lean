@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.FrobCongDenom
+module
+
+public import TauTrack.HeegnerDenom.FrobCongDenom
 
 /-!
 # Class-number-one base data and conductor-1 Frobenius congruence for Hecke charts
@@ -24,6 +26,8 @@ Provides the `FrickeBezout`-free analogue of `DenomBaseOne` and `heegnerValue_fr
 * `heegnerValue_frob_cong_hecke_base_one`: coordinatewise Frobenius congruence at `s = {q}`
   (`s.erase q = ∅`), requiring no `FrickeBezout`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField IsDedekindDomain
 open IsLocalRing ValuativeRel WeierstrassCurve

@@ -1,7 +1,9 @@
-import TauTrack.ShimuraKohnen.TwistPosAllD
-import TauTrack.ShimuraKohnen.AdjointD
-import TauTrack.ShimuraKohnen.AdjointAllD
-import TauTrack.ShimuraKohnen.TwistCentral
+module
+
+public import TauTrack.ShimuraKohnen.TwistPosAllD
+public import TauTrack.ShimuraKohnen.AdjointD
+public import TauTrack.ShimuraKohnen.AdjointAllD
+public import TauTrack.ShimuraKohnen.TwistCentral
 
 /-!
 # Generic positive adjoint, cusp decay, and `D`-th Fourier coefficient for all fundamental `D > 0`
@@ -38,6 +40,8 @@ Positive-discriminant twin of `AdjointD.lean` and `AdjointAllD.lean`, working un
   `adjFourierPosAllD_cuspForm_gen`, `adjFourierPosAllD_cuspForm_Ico`,
   **`adjFourierPosAllD_cuspForm`**, and `adjFourierPosAllD_cuspForm_one`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

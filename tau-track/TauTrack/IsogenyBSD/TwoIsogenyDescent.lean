@@ -2,13 +2,15 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.IsogenyBSD.Transfer
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.KummerComparison
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.TwoDescent
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Real
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.RealPeriod
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
+module
+
+public import TauTrack.IsogenyBSD.Transfer
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.KummerComparison
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.TwoDescent
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Real
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.RealPeriod
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
 
 /-!
 # General 2-isogeny descent over `ℚ`
@@ -49,6 +51,8 @@ over `ℚ` with a rational 2-torsion point:
    * `not_exists_quartic_real_of_neg_of_disc_neg`, `not_exists_quartic_real_of_neg_of_a_le_zero`,
      `not_exists_quartic_padic2_of_v2_one_and_a_mod_four`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine Polynomial IsDedekindDomain ValuativeRel
 open TauCeti TauCeti.Isogeny TauCeti.ContCohomology TauCeti.GlobalNumberFields

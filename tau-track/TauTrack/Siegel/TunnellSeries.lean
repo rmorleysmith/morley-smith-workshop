@@ -1,6 +1,8 @@
-import TauTrack.Siegel.HalfIntegralLaw
-import TauTrack.S69.F1Form
-import TauTrack.S56.CentralValue27FermatSeries
+module
+
+public import TauTrack.Siegel.HalfIntegralLaw
+public import TauTrack.S69.F1Form
+public import TauTrack.S56.CentralValue27FermatSeries
 
 /-!
 # Tunnell's forms as theta products
@@ -39,6 +41,8 @@ batteries, …) found nothing.
 
 P2 stage 4, open item (iii) of `docs/GENUS-TWO-GOALS.md`; BSD option D of `docs/BSD-ALL-GENERA.md`.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

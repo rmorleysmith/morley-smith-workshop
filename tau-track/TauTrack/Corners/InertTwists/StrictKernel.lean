@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.StrictReadings
-import TauTrack.Corners.InertTwists.PairInformation
+module
+
+public import TauTrack.Corners.InertTwists.StrictReadings
+public import TauTrack.Corners.InertTwists.PairInformation
 
 /-!
 # The residual kernel is the strict group at the enlarged support
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

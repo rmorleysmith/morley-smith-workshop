@@ -1,7 +1,9 @@
-import TauTrack.MassFormula.Completeness
-import Mathlib.MeasureTheory.Group.GeometryOfNumbers
-import Mathlib.Algebra.Module.ZLattice.Covolume
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+module
+
+public import TauTrack.MassFormula.Completeness
+public import Mathlib.MeasureTheory.Group.GeometryOfNumbers
+public import Mathlib.Algebra.Module.ZLattice.Covolume
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-!
 # Minkowski's bound for left ideal classes
@@ -25,6 +27,8 @@ with `Q.n = 1` (the Gram matrix of `2 nrd` on `O` has determinant `q²`, e.g. a 
 Classical (recalled): H. Minkowski, *Geometrie der Zahlen* (1896); for quaternion orders, Voight,
 *Quaternion Algebras*, §17.5 (the class set is finite) and §25.3. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix MeasureTheory Module
 

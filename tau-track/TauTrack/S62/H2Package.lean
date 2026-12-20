@@ -1,10 +1,12 @@
-import TauTrack.S54.Hodge16
-import TauTrack.S56.KunnethTrace
-import TauTrack.S41.TensorEuler
-import TauTrack.S56.RungBell
-import TauTrack.S56.RungEulerProduct
-import TauTrack.Zeros.TwoSquares
-import TauTrack.S41.PoleCount
+module
+
+public import TauTrack.S54.Hodge16
+public import TauTrack.S56.KunnethTrace
+public import TauTrack.S41.TensorEuler
+public import TauTrack.S56.RungBell
+public import TauTrack.S56.RungEulerProduct
+public import TauTrack.Zeros.TwoSquares
+public import TauTrack.S41.PoleCount
 
 /-!
 # The H² package of `E_i × E_i`: three zetas, their local factors, and the orbit sum
@@ -74,6 +76,8 @@ to the genus-one orbit sum.
 
 S62 stages (a)–(e) (`docs/S62-PLAN.md`).
 -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 

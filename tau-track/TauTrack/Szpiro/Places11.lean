@@ -1,6 +1,8 @@
-import TauTrack.S56.Sha27ThreeAdic
-import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
-import TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
+module
+
+public import TauTrack.S56.Sha27ThreeAdic
+public import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
 
 /-!
 # The places 5 and 11 of `ℚ`
@@ -21,6 +23,8 @@ The descent for the `5`-isogeny `11a3 → 11a1` uses `placeFive` and `placeEleve
 The generic statements are those of S56 (`Sha27ThreeAdic.lean`, for the prime 3) with the prime made
 a parameter; the uniformiser lemma follows TauCeti's `valuation_natGenerator`.
 -/
+
+@[expose] public section
 
 open IsDedekindDomain NumberField ValuativeRel WeierstrassCurve
 open scoped NumberField

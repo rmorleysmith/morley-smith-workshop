@@ -1,4 +1,6 @@
-import TauTrack.S52.Rank27
+module
+
+public import TauTrack.S52.Rank27
 
 /-!
 # `y² = x³ − 9x` has rank 0: complete 2-descent over `ℚ³`
@@ -28,6 +30,8 @@ reduction, the factor lemma and the modulo-8 table are elementary and written ou
 group-theoretic input is TauCeti's descent map `μ`, `card_range_μ` and the Mordell–Weil theorem
 `fg_point_of_numberField`. ZETA12 BSD lead, the `χ₋₃` twist of the conductor-32 curve.
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine Module
 

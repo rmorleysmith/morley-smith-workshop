@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.BipartiteRigidity
+module
+
+public import TauTrack.Corners.InertTwists.BipartiteRigidity
 
 /-!
 # All even minima, the first unit, and an explicit search depth
@@ -11,6 +13,8 @@ The two-prime operation gives simultaneous equality in every column.
 The valuation at the empty support must be visible at the chosen precision.
 No limit over coefficient rings is taken.
 -/
+
+@[expose] public section
 
 open TauTrack.KolyvaginDeep
 noncomputable section

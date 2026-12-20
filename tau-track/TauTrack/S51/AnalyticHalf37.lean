@@ -1,8 +1,10 @@
-import TauTrack.S48.BSD11
-import TauTrack.S51.Rank37
-import TauCeti.NumberTheory.ModularForms.LFunction.Parity
-import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.AtkinLehner
-import Mathlib.Tactic
+module
+
+public import TauTrack.S48.BSD11
+public import TauTrack.S51.Rank37
+public import TauCeti.NumberTheory.ModularForms.LFunction.Parity
+public import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.AtkinLehner
+public import Mathlib.Tactic
 
 /-!
 # S51 stage 11 (R4): the analytic half for 37a1, with modularity as the input
@@ -30,6 +32,8 @@ reduction at 37), checked by script and not formalised: no library yet evaluates
 at a prime). Under `coeff` the second input is equivalent to root number `−1`, so it carries the parity; what Lean
 adds is the chain from `a₃₇` through the Atkin–Lehner and Fricke signs to the functional equation. S51 stage 11, `docs/S51-PROGRESS.md`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.S51
 

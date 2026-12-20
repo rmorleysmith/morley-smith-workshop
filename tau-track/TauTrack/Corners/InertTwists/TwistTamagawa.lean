@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TwistDescent
-import TauTrack.Corners.BSD99.Invariants
+module
+
+public import TauTrack.Corners.InertTwists.TwistDescent
+public import TauTrack.Corners.BSD99.Invariants
 
 /-!
 # Tamagawa factors of the inert twists
@@ -14,6 +16,8 @@ bad prime p we have type I₂ or, for 17a1, nonsplit I₄. In either case both l
 indices are 2. We only use the short model at these odd primes, since it need
 not be minimal at 2.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti Polynomial
 open TauTrack.IsogenyBSD TauTrack.CongruentDescent TauTrack.Szpiro.Places

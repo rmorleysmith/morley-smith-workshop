@@ -1,11 +1,13 @@
-import TauTrack.GrossZagier.BochererBridge
-import TauTrack.GrossZagier.YoshidaGenusTwo
-import TauTrack.Zeta12.Twists
-import TauTrack.Zeta12.Rank288
-import TauTrack.S48.BSD11
-import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ShortNagellLutz
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
-import Mathlib.NumberTheory.PythagoreanTriples
+module
+
+public import TauTrack.GrossZagier.BochererBridge
+public import TauTrack.GrossZagier.YoshidaGenusTwo
+public import TauTrack.Zeta12.Twists
+public import TauTrack.Zeta12.Rank288
+public import TauTrack.S48.BSD11
+public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ShortNagellLutz
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
+public import Mathlib.NumberTheory.PythagoreanTriples
 
 /-!
 # Tunnell's (1983) Congruent-Number Equivalence (`n ≡ 3 (mod 8)`) and Fermat's Rank-0 Descent
@@ -56,6 +58,8 @@ This module closes the Diophantine and elliptic-curve congruent-number bridge at
      (`L(E_n, 1) ≠ 0`), and `n = 219` (first rank-2 `n ≡ 3 (mod 8)` congruent number:
      `IsCongruentNumber 219` and `L(E₂₁₉, 1) = 0`).
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   WeierstrassCurve TauCeti PowerSeries

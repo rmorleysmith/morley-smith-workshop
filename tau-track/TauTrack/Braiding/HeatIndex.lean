@@ -1,6 +1,8 @@
-import TauTrack.Braiding.JacobiMul
-import TauTrack.S56.RamanujanSigma
-import TauTrack.Siegel.JacobiDimBound
+module
+
+public import TauTrack.Braiding.JacobiMul
+public import TauTrack.S56.RamanujanSigma
+public import TauTrack.Siegel.JacobiDimBound
 
 /-!
 # The heat operator of index `m` (S76)
@@ -27,6 +29,8 @@ of `m`, or a theta decomposition; the coefficients `c(n, r)` are arbitrary.
 Classical: Eichler–Zagier, *The theory of Jacobi forms* (1985), §3 (the heat operator `L_m` and
 the modified operator with `E₂`) `[memory]`. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.BSD99.RhoBar99
-import TauTrack.NeumannSetzer.Descent
-import TauTrack.GenusOneBSD.PrimeLevelInvariants
+module
+
+public import TauTrack.Corners.BSD99.RhoBar99
+public import TauTrack.NeumannSetzer.Descent
+public import TauTrack.GenusOneBSD.PrimeLevelInvariants
 
 /-!
 # Large residual image on quadratic twists
@@ -18,6 +20,8 @@ the surjectivity argument, even at primes dividing the twist discriminant.
 References: Serre (1972), Silverman X.2 and X.5. The base cases use the workshop's
 prime-power discriminant criterion.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauTrack.Kolyvagin TauTrack.Corners.BSD99
 open TauTrack.NeumannSetzer

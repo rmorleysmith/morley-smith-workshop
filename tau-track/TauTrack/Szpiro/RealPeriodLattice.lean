@@ -1,9 +1,11 @@
-import TauTrack.Szpiro.CurveLift
-import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
-import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic
-import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
-import Mathlib.MeasureTheory.Function.JacobianOneDim
-import Mathlib.Analysis.Complex.RealDeriv
+module
+
+public import TauTrack.Szpiro.CurveLift
+public import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
+public import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic
+public import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+public import Mathlib.Analysis.Complex.RealDeriv
 
 /-!
 # The real period of a curve with `Δ < 0` is the least positive real period
@@ -49,6 +51,8 @@ For `Δ > 0` the cubic is also positive on `(e₁, e₂)`, which contributes a s
 * J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., VI.3 and Appendix C §16.
 * J. E. Cremona, *Algorithms for Modular Elliptic Curves*, 2nd ed., §3.7.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory
 open scoped PeriodPair ComplexConjugate

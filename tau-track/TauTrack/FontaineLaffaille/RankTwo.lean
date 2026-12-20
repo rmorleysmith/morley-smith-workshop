@@ -1,4 +1,6 @@
-import TauTrack.FontaineLaffaille.PeriodRankOne
+module
+
+public import TauTrack.FontaineLaffaille.PeriodRankOne
 
 /-!
 # Fontaine–Laffaille in rank two: `T*` is exact on the crystalline period
@@ -29,6 +31,8 @@ The extension `0 → M_0(u₀) → M → M_j(u) → 0` of Fontaine–Laffaille m
 Classical: Fontaine–Laffaille (1982), exactness of `T*` on `MF_tor^{[0, p−2]}`; for `j = 1` the
 peu ramifié extensions of Serre (1987).
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing Polynomial
 open scoped Valued

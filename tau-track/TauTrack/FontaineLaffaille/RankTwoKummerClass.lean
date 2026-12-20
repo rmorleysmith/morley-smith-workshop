@@ -1,6 +1,8 @@
-import TauTrack.FontaineLaffaille.RankTwoKummerAll
-import Mathlib.NumberTheory.Padics.Hensel
-import Mathlib.FieldTheory.Galois.Infinite
+module
+
+public import TauTrack.FontaineLaffaille.RankTwoKummerAll
+public import Mathlib.NumberTheory.Padics.Hensel
+public import Mathlib.FieldTheory.Galois.Infinite
 
 /-!
 # Kummer classes of the units `1 + pk` in `H¹(G_{ℚ_p}, μ_p)`
@@ -29,6 +31,8 @@ So `k ↦ [1 + pk]` is a group homomorphism `ℤ → H¹(G_{ℚ_p}, μ_p)` with 
 Classical: Kummer theory, `H¹(G_K, μ_p) ≅ K^×/K^{×p}`; for `ℚ_p` the units give the line
 `U¹/(U¹)^p ≅ ℤ/p` (Serre, *Corps locaux*, XIV).
 -/
+
+@[expose] public section
 
 open Polynomial
 

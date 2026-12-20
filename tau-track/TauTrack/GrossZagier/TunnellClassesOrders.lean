@@ -1,4 +1,6 @@
-import TauTrack.GrossZagier.TunnellQuaternions
+module
+
+public import TauTrack.GrossZagier.TunnellQuaternions
 
 /-!
 # Orders of level 32 for Tunnell's classes `n ≡ 1 (mod 8)` and `n = 2n'`
@@ -45,6 +47,8 @@ No novelty is claimed. The statement that the types are the orbits of `Cl(K)` on
 points is not formalised; the central value identities are derived from one trace identity per
 class in `TunnellClassesCentral`.
 -/
+
+@[expose] public section
 
 open Quaternion Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   TauCeti PowerSeries

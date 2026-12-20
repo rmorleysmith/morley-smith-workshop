@@ -1,5 +1,7 @@
-import TauTrack.GrossZagier.Embeddings
-import TauTrack.GrossZagier.Brandt11
+module
+
+public import TauTrack.GrossZagier.Embeddings
+public import TauTrack.GrossZagier.Brandt11
 
 /-!
 # The two maximal orders of the quaternion algebra `(−1, −11)`
@@ -27,6 +29,8 @@ for the structure constants). Maximal orders of `B_{p,∞}` are Ibukiyama's and 
 
 S79 stage G0 (`docs/S79-HEEGNER-PLAN.md`, `GrossZagier/Sheet`).
 -/
+
+@[expose] public section
 
 open Quaternion
 

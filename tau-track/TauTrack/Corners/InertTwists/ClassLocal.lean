@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.ClassInflation
-import TauTrack.Corners.InertTwists.GeometricExplicit
+module
+
+public import TauTrack.Corners.InertTwists.ClassInflation
+public import TauTrack.Corners.InertTwists.GeometricExplicit
 
 /-!
 # Everywhere locally trivial classes from a cyclic point lattice
@@ -13,6 +15,8 @@ The local proof adapts the restriction calculation in
 On the twist side we use the geometric change of coordinates and the
 surjection from the quadratic Selmer group onto the quadratic Ш layer.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ContCohomology TauTrack.Kolyvagin NumberField
 open TauCeti.ClassFieldTheory NumberField.InfinitePlace

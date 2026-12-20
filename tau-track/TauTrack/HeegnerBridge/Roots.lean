@@ -1,5 +1,7 @@
-import TauTrack.HeegnerBridge.CMValues
-import TauTrack.Kolyvagin.RingClassTower
+module
+
+public import TauTrack.HeegnerBridge.CMValues
+public import TauTrack.Kolyvagin.RingClassTower
 
 /-!
 # The roots of the modular polynomial at a CM point
@@ -26,6 +28,8 @@ uses no lattice computation.
 * `natCard_ker_mapPic`: `#ker(Pic O_{fp} → Pic O_f) = p − χ_K(p)` (unit condition).
 * `nodup_roots_modularPoly_jPic`: the root count.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField
 open TauCeti TauCeti.ModularForm FixedDetMatrices

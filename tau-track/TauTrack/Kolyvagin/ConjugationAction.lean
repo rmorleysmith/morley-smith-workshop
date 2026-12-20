@@ -1,4 +1,6 @@
-import TauCeti.RepresentationTheory.Homological.ContCohomology.Conjugation.Restriction
+module
+
+public import TauCeti.RepresentationTheory.Homological.ContCohomology.Conjugation.Restriction
 
 /-!
 # The action of `G ⧸ N` on the cohomology of a group identified with `N`
@@ -34,6 +36,8 @@ cohomology (`explicitMap1_eq_of_conj`). In degree two, the composite of the tran
 `(e, c)` with `(conjAut g, conjCoeff g)` is the transport after conjugation by `g` on `N`, and
 conjugation fixes restricted classes (`explicitMap2_explicitRes2_of_conj`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

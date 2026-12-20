@@ -1,8 +1,10 @@
-import TauTrack.Braiding.LatticeTheta
-import TauCeti.NumberTheory.Modular.SpecialLinearPresentation
-import TauCeti.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
-import TauCeti.Analysis.Fourier.Poisson.Lattice
+module
+
+public import TauTrack.Braiding.LatticeTheta
+public import TauCeti.NumberTheory.Modular.SpecialLinearPresentation
+public import TauCeti.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
+public import TauCeti.Analysis.Fourier.Poisson.Lattice
 
 /-!
 # The metaplectic group `Mp₂(ℤ)` and its Weil representations (S76)
@@ -46,6 +48,8 @@ the whole group (`mslash_eq_self`).
   weight-`n/2` action of `Mp₂(ℤ)` with its Weil representation**; for odd `n`,
   `weilRep_latticeModule_s_pow_four`: `s⁴` acts by `−1`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding.Metaplectic
 

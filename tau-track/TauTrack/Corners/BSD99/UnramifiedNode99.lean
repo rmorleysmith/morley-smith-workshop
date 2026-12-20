@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.BSD99.NodeLang
-import TauTrack.Corners.BSD99.CuspLang
-import TauTrack.Unramified.CohomologySplitNode
-import TauTrack.Kolyvagin.UnramifiedSplitNode
+module
+
+public import TauTrack.Corners.BSD99.NodeLang
+public import TauTrack.Corners.BSD99.CuspLang
+public import TauTrack.Unramified.CohomologySplitNode
+public import TauTrack.Kolyvagin.UnramifiedSplitNode
 
 /-!
 # Unramified descent classes at a singular reduction
@@ -42,6 +44,8 @@ divide the conductor of the ring class field: at a nonsplit multiplicative place
 * `TauTrack.Corners.BSD99.DescentDatum.pointRes_classQ_eq_zero_of_unramified_of_nsmul_mem`.
 * `TauTrack.Corners.BSD99.DescentDatum.pointRes_classQ_eq_zero_of_unramified_of_le_one`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.CharacterSum
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.CharacterSum
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 
 /-!
 # The trace of Frobenius modulo `p` is the Hasse invariant
@@ -35,6 +37,8 @@ import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
   Hamburg 14 (1941).
 * J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., §V.4.
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

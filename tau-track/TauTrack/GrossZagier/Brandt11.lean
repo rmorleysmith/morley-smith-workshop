@@ -1,7 +1,9 @@
-import TauTrack.GrossZagier.GramPrime
-import TauTrack.GrossZagier.Brandt37
-import TauTrack.LevelEleven.Basic
-import TauTrack.LevelEleven.Dimension
+module
+
+public import TauTrack.GrossZagier.GramPrime
+public import TauTrack.GrossZagier.Brandt37
+public import TauTrack.LevelEleven.Basic
+public import TauTrack.LevelEleven.Dimension
 
 /-!
 # The supersingular module at 11: Brandt matrices from three theta series
@@ -35,6 +37,8 @@ Brandt matrices, the mass formula and Gross's form are Brandt's, Eichler's and G
 
 S79 stage G0 (`GrossZagier/Sheet`).
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti
 open scoped MatrixGroups ArithmeticFunction.sigma Matrix

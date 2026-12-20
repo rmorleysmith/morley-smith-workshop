@@ -2,11 +2,13 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Kolyvagin.Main
-import TauTrack.HeegnerBridge.BaseOne.SystemOne
-import TauCeti.NumberTheory.ClassNumberOne.HeegnerNumbers
-import TauCeti.NumberTheory.ModularForms.LevelOne.ValenceFormula
-import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
+module
+
+public import TauTrack.Kolyvagin.Main
+public import TauTrack.HeegnerBridge.BaseOne.SystemOne
+public import TauCeti.NumberTheory.ClassNumberOne.HeegnerNumbers
+public import TauCeti.NumberTheory.ModularForms.LevelOne.ValenceFormula
+public import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 
 /-!
 # Split primes `19` and `17` and CM base points in `Kneg2 = ℚ(√−2)`
@@ -23,6 +25,8 @@ Arithmetic and lattice data for the class-number-one imaginary quadratic field
 * `H17Neg2 : HeegnerPrime Kneg2 17` (`𝔫 = (3 − 2ω)`, `𝔫' = (3 + 2ω)`), `tau17Neg2 = (−7 + i√2)/17`,
   with `H17Neg2_mul`, `H17Neg2_ne`, `hlat_top_17`, and `hlat_bot_17`.
 -/
+
+@[expose] public section
 
 open Complex NumberField QuadraticAlgebra UpperHalfPlane
 open ModularForm ModularGroup Matrix.SpecialLinearGroup

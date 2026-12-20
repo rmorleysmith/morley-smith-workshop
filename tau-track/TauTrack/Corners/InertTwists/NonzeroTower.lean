@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TraceNonvanishing
+module
+
+public import TauTrack.Corners.InertTwists.TraceNonvanishing
 
 /-!
 # Arbitrarily large common auxiliary fields with nonzero traces
@@ -10,6 +12,8 @@ import TauTrack.Corners.InertTwists.TraceNonvanishing
 Adapt CommonTower. Split all the level primes, but take q inert.
 Odd class number and the cusp test now apply to the same field.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

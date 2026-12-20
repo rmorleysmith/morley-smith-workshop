@@ -1,7 +1,9 @@
-import TauTrack.SiegelNoether.NoetherGenusTwo
-import TauTrack.Siegel.Equivariance
-import TauTrack.Siegel.BlockRestriction
-import TauTrack.Braiding.SiegelMetaplecticTower
+module
+
+public import TauTrack.SiegelNoether.NoetherGenusTwo
+public import TauTrack.Siegel.Equivariance
+public import TauTrack.Siegel.BlockRestriction
+public import TauTrack.Braiding.SiegelMetaplecticTower
 
 /-!
 # All-Genera Noether Transverse Charges, Block-Splitting Walls, and Siegel Theta Factorization
@@ -51,6 +53,8 @@ This file lifts the genus-2 June diagonal parity and transverse-charge theory of
    * `stays_on_towerStep_iff`, `siegelThetaTower_factors_along_geodesic`: step-by-step Noether
      charge criterion on `Siegel.tower (g + 1) = Siegel.tower g ⊕ Fin 1`.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 

@@ -1,4 +1,6 @@
-import TauTrack.S56.EulerSigma
+module
+
+public import TauTrack.S56.EulerSigma
 
 /-!
 # `Σ σ₃(n)xⁿ` and the statement of Ramanujan's identity for `Σ σ(n)xⁿ`
@@ -11,6 +13,8 @@ import TauTrack.S56.EulerSigma
 The proof is `ramanujan_sigma` in `RamanujanSigma.lean`; the statement is kept apart so that the
 rungs that use it do not depend on how it is proved.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

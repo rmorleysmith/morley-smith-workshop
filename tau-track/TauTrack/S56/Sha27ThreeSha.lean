@@ -1,6 +1,8 @@
-import TauTrack.S56.Sha27ThreeShaPhi
-import TauTrack.S56.ShaTransfer
-import TauTrack.S56.CentralValue27Final
+module
+
+public import TauTrack.S56.Sha27ThreeShaPhi
+public import TauTrack.S56.ShaTransfer
+public import TauTrack.S56.CentralValue27Final
 
 /-!
 # `Ш(27a3)[3] = 0`
@@ -29,6 +31,8 @@ the three classes of `Sel_φ` are the images of `E'(ℚ) = {O, (3, 4), (3, −5)
 * `natCard_sha_E27Q_eq_one`: `#Ш = 1` from finiteness and `Ш[p] = 0` for primes `p ≥ 5`.
 * `birchSwinnertonDyer_27a3_of_sha_primes`: BSD for 27a3 from those two inputs.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain TauCeti TauCeti.ContCohomology
 open scoped NumberField

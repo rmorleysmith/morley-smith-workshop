@@ -1,10 +1,12 @@
-import TauTrack.GrossZagier.RankinSelbergOne
-import TauCeti.NumberTheory.NumberField.Quadratic.DedekindZeta
-import TauCeti.NumberTheory.NumberField.PrimeIdeal
-import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factorization
-import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.PrincipalGenus
-import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.OrdinaryTwoRank
-import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.NarrowClassGroup
+module
+
+public import TauTrack.GrossZagier.RankinSelbergOne
+public import TauCeti.NumberTheory.NumberField.Quadratic.DedekindZeta
+public import TauCeti.NumberTheory.NumberField.PrimeIdeal
+public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factorization
+public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.PrincipalGenus
+public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.OrdinaryTwoRank
+public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.NarrowClassGroup
 
 /-!
 # Genus theory, ideal-class counting, and Dirichlet's class number formula
@@ -23,6 +25,8 @@ trace/genus computation:
 4. **Principal genus orthogonality**: summing `χ_S(A)` over all `S ⊆ primeDiscrsOf hD` gives
    `2 ^ (primeDiscrsOf hD).card` when `A` is a square and `0` otherwise.
 -/
+
+@[expose] public section
 
 open Complex NumberField IsDedekindDomain Ideal Polynomial
 open TauCeti TauCeti.NumberField TauCeti.Multiquadratic TauCeti.IdealArithmeticFunction

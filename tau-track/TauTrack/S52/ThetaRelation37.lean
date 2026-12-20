@@ -1,4 +1,6 @@
-import TauTrack.S52.Hecke37
+module
+
+public import TauTrack.S52.Hecke37
 
 /-!
 # `θ_A + θ_B = θ_C + θ_D` at level 37, and the same for every representation number
@@ -16,6 +18,8 @@ holds for every `m`.
 
 S52 queue row 10 (`docs/S52-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
 

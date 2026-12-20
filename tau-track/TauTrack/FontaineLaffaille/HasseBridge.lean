@@ -1,6 +1,8 @@
-import TauTrack.FontaineLaffaille.OrdinaryFormal
-import TauTrack.BSDLadder.FormalEichlerShimura
-import TauCeti.RingTheory.FormalGroup.Point.Order
+module
+
+public import TauTrack.FontaineLaffaille.OrdinaryFormal
+public import TauTrack.BSDLadder.FormalEichlerShimura
+public import TauCeti.RingTheory.FormalGroup.Point.Order
 
 /-!
 # `[p] = V ∘ F` on the formal group: `ā = ā_p` and `ū = −1`
@@ -33,6 +35,8 @@ Over `ℤ`:
 Classical: Silverman, *AEC* V.2.3.1 and IV.7 (`[p] = V ∘ F`, the Hasse invariant as the
 `T^p`-coefficient); Katz, *p-adic properties of modular schemes* (1973) §2 `[memory]`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve PowerSeries TauCeti TauCeti.Isogeny TauTrack.BSDLadder.FormalES
 

@@ -1,6 +1,8 @@
-import TauTrack.Corners.Embeddings.PicAction
-import TauTrack.Corners.Embeddings.HasseMinkowski
-import Mathlib.RingTheory.PrincipalIdealDomain
+module
+
+public import TauTrack.Corners.Embeddings.PicAction
+public import TauTrack.Corners.Embeddings.HasseMinkowski
+public import Mathlib.RingTheory.PrincipalIdealDomain
 
 /-!
 # Existence and transitivity up to Atkin–Lehner for optimal embeddings
@@ -26,6 +28,8 @@ This module proves the two structural ingredients of Eichler's optimal-embedding
 Classical (recalled): M. Eichler (1955); J. Voight, *Quaternion Algebras*, §30.4. No novelty is
 claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 open scoped nonZeroDivisors

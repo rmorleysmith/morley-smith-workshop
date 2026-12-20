@@ -1,5 +1,7 @@
-import TauTrack.S56.Ladder27
-import TauTrack.CauchyDirichlet.Basic
+module
+
+public import TauTrack.S56.Ladder27
+public import TauTrack.CauchyDirichlet.Basic
 
 /-!
 # The third rung at `ρ` is `η(3z)⁸`
@@ -25,6 +27,8 @@ Then `P²ψ = 2A₁`, `P²φ = A₂` and the Leibniz rule reduce the rung to `3P
 
 S56 stage 1(c), `k = 3` (`docs/S56-PLAN.md`); the author's request of 28 Nov 2026.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

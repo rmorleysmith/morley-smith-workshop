@@ -1,4 +1,6 @@
-import TauTrack.Manin.LevelN
+module
+
+public import TauTrack.Manin.LevelN
 
 /-!
 # The Hecke relation on a path between cusps, and symbols as functions of the bottom row
@@ -17,6 +19,8 @@ S36 (`Manin/LevelN.lean`) integrates `T_p f = λ f` along the one path from `0` 
 
 S52 step 2(a) (`docs/S52-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup
 open UpperHalfPlane hiding I

@@ -3,9 +3,13 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
+module
+
 /-!
 # Zero-import `q^150` tables for `pent`, `pent_89`, `E₄`, `E₄,89`, `E₆`, `E₆,89`
 -/
+
+@[expose] public section
 
 namespace TauTrack.Level89
 

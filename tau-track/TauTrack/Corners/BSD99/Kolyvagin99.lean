@@ -1,6 +1,8 @@
-import TauTrack.Corners.BSD99.HeegnerPoint99
-import TauTrack.Corners.BSD99.RhoBar99
-import TauTrack.LocalTamagawa.Kolyvagin
+module
+
+public import TauTrack.Corners.BSD99.HeegnerPoint99
+public import TauTrack.Corners.BSD99.RhoBar99
+public import TauTrack.LocalTamagawa.Kolyvagin
 
 /-!
 # Kolyvagin's theorem for `E₉₉` over `ℚ(√−2)`: every input except the Heegner system
@@ -24,6 +26,8 @@ For `E = E₉₉`, `K = ℚ(√−2)` and `p ∉ {2, 3, 5, 11}`, this file suppl
 No such system is constructed in the corpus; this theorem is not an unconditional statement about
 `Ш(E₉₉)`. What a construction requires is recorded in `docs/CORNERS-BSD99-2.md` §2.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain NumberField
 open TauTrack.Corners.Twists.Twist99 (curve99 E99)

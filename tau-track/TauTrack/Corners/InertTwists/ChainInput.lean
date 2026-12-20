@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.ChainTrace
-import TauTrack.Corners.InertTwists.PairChain
+module
+
+public import TauTrack.Corners.InertTwists.ChainTrace
+public import TauTrack.Corners.InertTwists.PairChain
 
 /-!
 # Higher derivatives in the four twist families
@@ -11,6 +13,8 @@ import TauTrack.Corners.InertTwists.PairChain
 A single chain gives both divisibilities. The initial localization
 forces a trace witness, so no separate upper bound is an input.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

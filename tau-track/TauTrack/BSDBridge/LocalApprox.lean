@@ -2,16 +2,18 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
-import Mathlib.RingTheory.Henselian
-import Mathlib.Topology.Algebra.Valued.ValuedField
-import Mathlib.Topology.Order.IntermediateValue
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
-import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Depth
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RealPlace
-import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
+module
+
+public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.Topology.Algebra.Valued.ValuedField
+public import Mathlib.Topology.Order.IntermediateValue
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
+public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Depth
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RealPlace
+public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 
 /-!
 # Local algebraic approximation for elliptic curves over completions of number fields
@@ -38,6 +40,8 @@ differs by an `n`-multiple in `E(L)` from a point `T₀ ∈ E(L)` whose coordina
   `Z² + Z - a = 0` (which is smooth even in residue characteristic `2`) produces an algebraic point
   `T₀ ∈ E(K_v)` with `T - T₀ ∈ E_M(K_v) ⊆ n E(K_v)`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

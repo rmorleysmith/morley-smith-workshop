@@ -1,4 +1,6 @@
-import TauTrack.Corners.Embeddings.BimoduleNorm
+module
+
+public import TauTrack.Corners.Embeddings.BimoduleNorm
 
 /-!
 # Bimodule splitting, intertwiner counts, and genus congruences for `CW`
@@ -40,6 +42,8 @@ establishes the uniform quaternion-arithmetic decomposition needed for Gross's P
 Classical (recalled): B. Gross, *Heights and the special values of L-series* (1987), §§4–6.
 No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix NumberField IsDedekindDomain
 open scoped NumberField nonZeroDivisors

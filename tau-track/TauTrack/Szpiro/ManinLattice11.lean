@@ -1,7 +1,9 @@
-import TauTrack.Szpiro.RealPeriodLattice
-import TauTrack.Szpiro.X0ElevenParametrization
-import TauTrack.BSDLadder.RankClause
-import TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
+module
+
+public import TauTrack.Szpiro.RealPeriodLattice
+public import TauTrack.Szpiro.X0ElevenParametrization
+public import TauTrack.BSDLadder.RankClause
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
 
 /-!
 # Manin's input for 11a1
@@ -38,6 +40,8 @@ input and `Ш[p] = 0` (`birchSwinnertonDyer_11a1_of_traces_sha`).
   (Texel, 1989), Progr. Math. 89 (1991).
 * J. E. Cremona, *Algorithms for Modular Elliptic Curves*, 2nd ed., 1997.
 -/
+
+@[expose] public section
 
 open Complex TauCeti TauCeti.WorkedExamples TauTrack.Manin TauTrack.S48 TauTrack.S51
 open scoped Real Pointwise

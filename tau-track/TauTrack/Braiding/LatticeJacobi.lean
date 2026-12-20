@@ -1,7 +1,9 @@
-import TauTrack.Braiding.RankOneCondense
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.E8
-import TauTrack.Siegel.ThetaCoupled
-import TauTrack.Siegel.JacobiIndexOne
+module
+
+public import TauTrack.Braiding.RankOneCondense
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.E8
+public import TauTrack.Siegel.ThetaCoupled
+public import TauTrack.Siegel.JacobiIndexOne
 
 /-!
 # Jacobi theta functions of lattice index (S76)
@@ -46,6 +48,8 @@ Borcherds, *Automorphic forms with singularities on Grassmannians* (1998), §4, 
 Gritsenko, *Reflective modular forms and applications* (2018) for lattice index `[memory]`.
 No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex Module
 open scoped Real RealInnerProductSpace UpperHalfPlane FourierTransform SchwartzMap

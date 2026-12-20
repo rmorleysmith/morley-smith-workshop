@@ -1,7 +1,9 @@
-import TauTrack.Siegel.JacobiBound
-import TauTrack.Siegel.LevelOneSeries
-import TauTrack.Siegel.PhiTenForm
-import TauCeti.NumberTheory.ModularForms.JacobiTheta.Multiplier
+module
+
+public import TauTrack.Siegel.JacobiBound
+public import TauTrack.Siegel.LevelOneSeries
+public import TauTrack.Siegel.PhiTenForm
+public import TauCeti.NumberTheory.ModularForms.JacobiTheta.Multiplier
 
 /-!
 # From Jacobi forms of index one to Kohnen's plus space: the weight `k − ½` law
@@ -24,6 +26,8 @@ The route avoids square roots and generators of `Γ₀(4)`:
 Not here: the cusp conditions, the converse map, and Kohnen's isomorphism `S⁺_{k−1/2} ≅ S_{2k−2}`.
 Account: `docs/GENUS-TWO-GOALS.md` P2.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real MatrixGroups

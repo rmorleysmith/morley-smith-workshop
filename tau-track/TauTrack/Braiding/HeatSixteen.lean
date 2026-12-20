@@ -1,5 +1,7 @@
-import TauTrack.Braiding.SemionTheta
-import Mathlib.NumberTheory.ModularForms.RamanujanFormula
+module
+
+public import TauTrack.Braiding.SemionTheta
+public import Mathlib.NumberTheory.ModularForms.RamanujanFormula
 
 /-!
 # Weight 16: the heat operator on `M_*φ_{10,1} ⊕ M_*φ_{12,1}` as a `2 × 2` system
@@ -31,6 +33,8 @@ Weight 16 is the first weight where both generators are needed:
   `((10d(3) − d(4))/12)E₆φ_{10,1} + ((2d(3) + d(4))/12)E₄φ_{12,1}`, using `c₁₀(4) = −2`
   (`phiC0_four`, read off the rung) and `c₁₂(4) = 10`.
 -/
+
+@[expose] public section
 
 open Complex ModularForm EisensteinSeries
 open UpperHalfPlane hiding I

@@ -1,5 +1,7 @@
-import TauTrack.Corners.Embeddings.EichlerTransitivity
-import TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
+module
+
+public import TauTrack.Corners.Embeddings.EichlerTransitivity
+public import TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
 
 /-!
 # Eichler's optimal-embedding theorem
@@ -30,6 +32,8 @@ for EVERY negative discriminant `d < 0` with `¬ p² ∣ d` (both in `jacobiSym 
 Classical (recalled): M. Eichler (1955); M.-F. Vignéras, LNM 800 (1980), ch. III §5;
 J. Voight, *Quaternion Algebras*, GTM 288 (2021), ch. 30. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion
 open scoped nonZeroDivisors

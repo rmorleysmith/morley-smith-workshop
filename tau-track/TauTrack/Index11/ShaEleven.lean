@@ -1,5 +1,7 @@
-import TauTrack.Index11.ShaAllPrimes
-import TauTrack.Kolyvagin.UnramifiedSplitNode
+module
+
+public import TauTrack.Index11.ShaAllPrimes
+public import TauTrack.Kolyvagin.UnramifiedSplitNode
 
 /-!
 # `Ш(11a1/ℚ)[11] = 0` and the Birch–Swinnerton-Dyer conjecture for 11a1
@@ -22,6 +24,8 @@ split node. Ring class fields of conductor prime to `w` are unramified at `w`, s
 * `birchSwinnertonDyer_curve11a2`: **the Birch–Swinnerton-Dyer conjecture for 11a1**, in the form
   `WeierstrassCurve.BirchSwinnertonDyer`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti TauCeti.WorkedExamples
 

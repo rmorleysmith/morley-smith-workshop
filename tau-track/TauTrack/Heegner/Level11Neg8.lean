@@ -1,6 +1,8 @@
-import TauTrack.Heegner.Level11Identities
-import TauTrack.Szpiro.X0ElevenParametrization
-import TauTrack.Heegner.CMPoints
+module
+
+public import TauTrack.Heegner.Level11Identities
+public import TauTrack.Szpiro.X0ElevenParametrization
+public import TauTrack.Heegner.CMPoints
 
 /-!
 # The Heegner point of discriminant `−8` on `X₀(11)`
@@ -27,6 +29,8 @@ A companion to `TauTrack.Heegner.Level11` for `D = −8` (`K = ℚ(√−2)`):
   `ℚ(i√2)` whose GCD is `X + 3 − i√2`, certified by degree-2 and degree-3 Bézout cofactors
   (`heegner_algebra_neg8`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm CongruenceSubgroup Complex Matrix.SpecialLinearGroup ModularGroup TauCeti

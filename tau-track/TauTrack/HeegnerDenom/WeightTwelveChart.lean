@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.BridgeOfAFricke
-import TauTrack.HeegnerDenom.HeckeBezout
-import TauTrack.HeegnerDenom.DeltaFormN
-import TauTrack.Siegel.EvenQuatGram
+module
+
+public import TauTrack.HeegnerDenom.BridgeOfAFricke
+public import TauTrack.HeegnerDenom.HeckeBezout
+public import TauTrack.HeegnerDenom.DeltaFormN
+public import TauTrack.Siegel.EvenQuatGram
 
 /-!
 # Universal weight-12 `F`-charts and Fricke / Hecke `ℓ = 2` Bézout constructors
@@ -37,6 +39,8 @@ weighted `x`-coordinate `A = G · F^{48/k - 1} / E₀⁴` (so `F · A = G · d²
 6. **CM base-point helpers**: exact `E₄(τ₁)/E₄(Nτ₁) = π⁴`, `E₆(τ₁)/E₆(Nτ₁) = π⁶`, and `d(τ₁)`
    in `Kˣ` with zero `η(τ₁)` evaluations.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Real Set Filter Topology CongruenceSubgroup Matrix Matrix.SpecialLinearGroup

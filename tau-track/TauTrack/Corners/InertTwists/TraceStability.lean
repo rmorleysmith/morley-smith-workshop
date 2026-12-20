@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.FourNonvanishing
+module
+
+public import TauTrack.Corners.InertTwists.FourNonvanishing
 
 /-!
 # One factor of two suffices in the entire coordinate lattice
@@ -11,6 +13,8 @@ The inert auxiliary fields give coordinates of the form 2b with b odd.
 Even if traces from other fields change the generator, its 2-part is
 at most two. Thus the comparison at every power of four reduces to 4C.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

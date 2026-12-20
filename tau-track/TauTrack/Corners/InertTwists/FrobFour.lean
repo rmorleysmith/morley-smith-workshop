@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TracePrimes
+module
+
+public import TauTrack.Corners.InertTwists.TracePrimes
 
 /-!
 # The Frobenius trace modulo four on the Neumann–Setzer families
@@ -11,6 +13,8 @@ The doubling map has two-element kernel and odd image. The tangent
 calculation is the finite-field version of TwistTorsion, adapted from
 Silverman III.2 and the short models in NeumannSetzer/Descent.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauTrack.NeumannSetzer TauTrack.CongruentDescent
 open TauTrack.Level73 TauTrack.Level89 TauTrack.Level113

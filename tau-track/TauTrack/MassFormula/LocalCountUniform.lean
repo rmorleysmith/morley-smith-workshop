@@ -1,5 +1,7 @@
-import TauTrack.MassFormula.ResidueAlgebra
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
+module
+
+public import TauTrack.MassFormula.ResidueAlgebra
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 
 /-!
 # The local count without per-level data
@@ -33,6 +35,8 @@ Let `O` be an order of `B = ℍ[ℚ, c₁, 0, c₃]` and `ℓ` a prime such that
 Classical (recalled): M. Eichler (1955); F. Bruhat and J. Tits (1972); J.-P. Serre, *Trees*
 (1980), ch. II.1; J. Voight, *Quaternion Algebras*, §17.4, §41.2 and §42.2. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion
 open scoped ArithmeticFunction.sigma

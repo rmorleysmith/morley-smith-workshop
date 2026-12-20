@@ -1,5 +1,7 @@
-import TauTrack.Braiding.Cocycle
-import Mathlib.Basic.Complex.Basic
+module
+
+public import TauTrack.Braiding.Cocycle
+public import Mathlib.Basic.Complex.Basic
 
 /-!
 # The four braidings of `ℤ/2`; the semion (S76)
@@ -10,6 +12,8 @@ values of `ζ` give `ℤ/2`-graded spaces (`1`), super vector spaces (`-1`) and 
 anti-semion (`±i`, associator `-1`). Over `ℂ`, `semion` has `R^{gg} = i`, `F^{ggg} = -1`, and its
 associator is not a normalised coboundary (`semion_not_coboundary`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

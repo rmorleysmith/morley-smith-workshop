@@ -1,4 +1,6 @@
-import TauTrack.FontaineLaffaille.RankTwoKummer
+module
+
+public import TauTrack.FontaineLaffaille.RankTwoKummer
 
 /-!
 # Every peu ramifié parameter is a Kummer class
@@ -17,6 +19,8 @@ import TauTrack.FontaineLaffaille.RankTwoKummer
 
 Classical: Serre (1987, §2.4); Kummer theory.
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing
 open scoped Valued

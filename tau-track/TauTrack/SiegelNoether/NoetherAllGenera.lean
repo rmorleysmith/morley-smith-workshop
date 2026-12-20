@@ -1,7 +1,9 @@
-import TauTrack.SiegelNoether.NoetherGenusTwo
-import TauTrack.SiegelNoether.NoetherOrbifold
-import TauTrack.Siegel.Equivariance
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+module
+
+public import TauTrack.SiegelNoether.NoetherGenusTwo
+public import TauTrack.SiegelNoether.NoetherOrbifold
+public import TauTrack.Siegel.Equivariance
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 
 /-!
 # Noether in all genera: universal Casimirs, cone-point charges, and the Cartan flat on `ℍ_n`
@@ -56,6 +58,8 @@ structures from `TauTrack.Siegel.Equivariance`.
      in `a`, and `charpoly(μ²) = (∏_i (X - a_i²))²` encodes all `n` independent rate squares with
      multiplicity `2`.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 open TauTrack.SiegelNoether.NoetherGenusTwo (IsCSGeodesic charge)

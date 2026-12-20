@@ -2,14 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.FieldTheory.Galois.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
-import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
-import TauCeti.RepresentationTheory.Homological.ContCohomology.Map.DegreeOne
-import TauTrack.BSDBridge.LocalApprox
-import TauTrack.BSDBridge.Statements
-import TauTrack.Unramified.H1Torsion
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.FieldTheory.Galois.Basic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
+public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
+public import TauCeti.RepresentationTheory.Homological.ContCohomology.Map.DegreeOne
+public import TauTrack.BSDBridge.LocalApprox
+public import TauTrack.BSDBridge.Statements
+public import TauTrack.Unramified.H1Torsion
 
 /-!
 # Bridging the Tate–Shafarevich group of `formal-conjectures` and Tau Ceti
@@ -62,6 +64,8 @@ Remark I.3.10) is proved uniformly from the local algebraic approximation theore
 * `TauTrack.BSDBridge.natCard_tateShafarevich_eq_natCard_sha`:
   `Nat.card (FormalConjectures.tateShafarevich E.toAffine) = Nat.card E.sha`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

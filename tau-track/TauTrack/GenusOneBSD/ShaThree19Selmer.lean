@@ -2,12 +2,14 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.GenusOneBSD.ShaThree19Kummer
-import TauTrack.Szpiro.SelmerDual11
-import TauTrack.S56.Sha27ThreeStrictZero
-import TauCeti.NumberTheory.NumberField.SUnits.Rat.Structure
-import TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Comparison
-import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+module
+
+public import TauTrack.GenusOneBSD.ShaThree19Kummer
+public import TauTrack.Szpiro.SelmerDual11
+public import TauTrack.S56.Sha27ThreeStrictZero
+public import TauCeti.NumberTheory.NumberField.SUnits.Rat.Structure
+public import TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Comparison
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 
 /-!
 # Global Selmer computations for `φ : 19a3 → 19a1` and `φ̂ : 19a1 → 19a3`
@@ -26,6 +28,8 @@ This module mirrors `Szpiro/SelmerDual11.lean`, `Szpiro/RelaxedDual11.lean`, and
    homomorphism `G_ℚ → E₃[φ] ≅ ℤ/3` unramified at every finite place, hence trivial by Minkowski
    (`S56.Sha27Three.eq_one_of_forall_inertia`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.Isogeny TauCeti.ContCohomology
 open TauTrack.BSDLadder TauTrack.Szpiro.Places TauTrack.Szpiro.LocalCondition

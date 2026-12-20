@@ -2,14 +2,18 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.KernelSplit
-import TauTrack.Corners.InertTwists.EvenGrowth
-import TauTrack.Corners.InertTwists.LowerBranches
-import TauTrack.Corners.InertTwists.BranchDescent
+module
+
+public import TauTrack.Corners.InertTwists.KernelSplit
+public import TauTrack.Corners.InertTwists.EvenGrowth
+public import TauTrack.Corners.InertTwists.LowerBranches
+public import TauTrack.Corners.InertTwists.BranchDescent
 
 /-!
 # One pair inside an arbitrary earlier localization kernel
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

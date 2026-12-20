@@ -1,6 +1,8 @@
-import TauTrack.TernarySplit.Algebra
-import TauTrack.TernarySplit.Glue
-import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
+module
+
+public import TauTrack.TernarySplit.Algebra
+public import TauTrack.TernarySplit.Glue
+public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 
 /-!
 # The ternary split for any lattice between maximal orders, at any odd prime
@@ -42,6 +44,8 @@ Classical links (recalled): `so(4) = so(3) ⊕ so(3)`, the action of `B^× × B^
 Böcherer–Schulze-Pillot factorisation of Yoshida-lift coefficients. The link made here is that the
 index-`2q` gluing holds for every lattice of this shape, with the index read off the Pfaffian.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 open scoped BigOperators

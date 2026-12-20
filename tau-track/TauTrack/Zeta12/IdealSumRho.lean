@@ -1,8 +1,10 @@
-import TauTrack.Zeta12.TatePoleRho
-import TauTrack.S62.IdealSum
-import TauTrack.Zeros.IdealCount
-import TauTrack.S54.Level27Series
-import TauCeti.NumberTheory.NumberField.Cyclotomic.Three.Primary
+module
+
+public import TauTrack.Zeta12.TatePoleRho
+public import TauTrack.S62.IdealSum
+public import TauTrack.Zeros.IdealCount
+public import TauTrack.S54.Level27Series
+public import TauCeti.NumberTheory.NumberField.Cyclotomic.Three.Primary
 
 /-!
 # `L(H²(E_ρ × E_ρ)/ℚ(√−3), s)` as sums over the ideals of `ℤ[ρ]`
@@ -42,6 +44,8 @@ characters `ψ`, `ψ̄`. Here `ψ(𝔞) = α²` for the generator `α` of `𝔞`
 The half-plane is `Re s > 5/2` (TauCeti's `LSeries_qExpansion_coeff_eq` for weight 3), not S62's
 `Re s > 2`, which needed a coefficient bound.
 -/
+
+@[expose] public section
 
 open NumberField Ideal Complex
 

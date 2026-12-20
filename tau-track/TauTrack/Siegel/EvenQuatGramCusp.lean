@@ -1,4 +1,6 @@
-import TauTrack.S52.Cusp37
+module
+
+public import TauTrack.S52.Cusp37
 
 /-!
 # Half-differences of theta series of prime level are cusp forms
@@ -15,6 +17,8 @@ and `−1/N` and `−1/N` at `0` (inversion, `EvenQuatGram.thetaForm_S_smul`). T
 * `EvenQuatGram.halfDiffCusp`: **the half-difference as a `CuspForm` on `Γ₀(N)`**, with
   `EvenQuatGram.qExpansion_halfDiffCusp_coeff`.
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti
 open Filter Topology

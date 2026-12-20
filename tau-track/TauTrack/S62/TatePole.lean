@@ -1,7 +1,9 @@
-import TauTrack.S56.RungForms
-import TauTrack.ElevenFunctionalEquation.CentralValue
-import TauTrack.S62.H2Package
-import TauTrack.S52.HodgeSmall
+module
+
+public import TauTrack.S56.RungForms
+public import TauTrack.ElevenFunctionalEquation.CentralValue
+public import TauTrack.S62.H2Package
+public import TauTrack.S52.HodgeSmall
 
 
 /-!
@@ -49,6 +51,8 @@ The same argument works for any cusp form that is positive on the imaginary axis
 
 S62 stage (f) (`docs/S62-PLAN.md`).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set
 open UpperHalfPlane hiding I

@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Siegel.EvenQuatGramCusp
+module
+
+public import TauTrack.Siegel.EvenQuatGramCusp
 
 /-!
 # Five quaternary maximal-order Gram matrices of discriminant 73
@@ -17,6 +19,8 @@ the definite quaternion algebra `(−7, −73 / ℚ)` ramified at 73 and `∞`.
   `F = 4q³ + ⋯`, `G = 4q + ⋯` and `x(73a1) = G / F`, as well as weight-12 cusp-form
   representations of `A = x · d²` and `C = y · d³`.
 -/
+
+@[expose] public section
 
 open Matrix
 

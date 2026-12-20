@@ -1,6 +1,8 @@
-import TauTrack.S56.EulerCoeffCurve
-import TauTrack.GrossZagier.TunnellCongruentNumber
-import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Additive
+module
+
+public import TauTrack.S56.EulerCoeffCurve
+public import TauTrack.GrossZagier.TunnellCongruentNumber
+public import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Additive
 
 /-!
 # The congruent-number curves at the prime `2`
@@ -26,6 +28,8 @@ when `m` is odd (`not_tate_step_eleven_mod_eight`). So `y² = x³ − 4m²x` is 
 * `TauTrack.CentralValue32.LFunction_congruentCurve_two_pow_succ`: `L(E_n)(2^{e+1}) = 0` for every
   squarefree `n ≥ 1`.
 -/
+
+@[expose] public section
 
 open IsDedekindDomain NumberField IsLocalRing Polynomial
 open Rat.HeightOneSpectrum

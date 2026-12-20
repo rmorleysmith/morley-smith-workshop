@@ -1,5 +1,7 @@
-import TauTrack.S52.Cusp37
-import TauTrack.BSDLadder.Newform389Check
+module
+
+public import TauTrack.S52.Cusp37
+public import TauTrack.BSDLadder.Newform389Check
 
 /-!
 # Quaternary lattices of level 389, their theta series, and cuspidal combinations
@@ -22,6 +24,8 @@ representation numbers read through the integer form `qform` of `Newform389Eichl
 
 Lane D of the 8 Dec 2026 push (round 3).
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti
 open Filter Topology

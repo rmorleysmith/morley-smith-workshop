@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.BSD99.UnramifiedNode99
-import TauTrack.Corners.BSD99.Kolyvagin99
-import TauTrack.Corners.BSD99.LocalConditions99
+module
+
+public import TauTrack.Corners.BSD99.UnramifiedNode99
+public import TauTrack.Corners.BSD99.Kolyvagin99
+public import TauTrack.Corners.BSD99.LocalConditions99
 
 /-!
 # Kolyvagin's local condition for `E₉₉` at the places above `11`, for every `p`
@@ -32,6 +34,8 @@ system now also at `p = 11` (`kolyvagin_E99_of_heegnerPoints_of_ne_three`).
 * `TauTrack.Corners.BSD99.descentClassesVanishAt_E99_of_ne_three`.
 * `TauTrack.Corners.BSD99.kolyvagin_E99_of_heegnerPoints_of_ne_three`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

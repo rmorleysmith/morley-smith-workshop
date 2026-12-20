@@ -1,7 +1,9 @@
-import TauTrack.BSDLadder.FormalEichlerShimura
-import TauTrack.BSDLadder.X0ThirtySevenCurve
-import TauTrack.BSDLadder.Rank37Clause
-import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.InvariantDifferential
+module
+
+public import TauTrack.BSDLadder.FormalEichlerShimura
+public import TauTrack.BSDLadder.X0ThirtySevenCurve
+public import TauTrack.BSDLadder.Rank37Clause
+public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.InvariantDifferential
 
 /-!
 # Eichler–Shimura for 37a1
@@ -39,6 +41,8 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.InvariantDifferential
 
 Lane D of the 8 Dec 2026 push.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open PowerSeries WeierstrassCurve TauCeti TauCeti.WorkedExamples

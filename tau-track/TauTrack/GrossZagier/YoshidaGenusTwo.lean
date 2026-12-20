@@ -1,11 +1,13 @@
-import TauTrack.Siegel.LatticeCholesky
-import TauTrack.Siegel.ThetaCoeff
-import TauTrack.Siegel.ThetaInversionLattice
-import TauTrack.Siegel.ThetaOrthogonal
-import TauTrack.Siegel.SiegelPhiTower
-import TauTrack.Siegel.FourierUnique
-import TauTrack.Braiding.MetaplecticHoweBridge
-import TauTrack.GrossZagier.QuaternionBrandtSystem
+module
+
+public import TauTrack.Siegel.LatticeCholesky
+public import TauTrack.Siegel.ThetaCoeff
+public import TauTrack.Siegel.ThetaInversionLattice
+public import TauTrack.Siegel.ThetaOrthogonal
+public import TauTrack.Siegel.SiegelPhiTower
+public import TauTrack.Siegel.FourierUnique
+public import TauTrack.Braiding.MetaplecticHoweBridge
+public import TauTrack.GrossZagier.QuaternionBrandtSystem
 
 /-!
 # S87 Bridge 3b: Quaternary Euclidean Lattices, All-Genera Yoshida Lifts, and Genus-2 Birth
@@ -36,6 +38,8 @@ This module builds the analytic Siegel-tower half of S87 Bridge 3 at levels `11`
    (`a(!![2, 1; 1, 8]) = +2`) projecting under `Φ` to `cusp37a`, and permanent all-genera
    vanishing of `37a1` in the trace-zero ternary Siegel tower via `siegelTheta_map_isometry`.
 -/
+
+@[expose] public section
 
 open Matrix Complex Filter Topology Module
 open UpperHalfPlane hiding I

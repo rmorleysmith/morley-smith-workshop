@@ -1,6 +1,8 @@
-import TauTrack.LargeImage.TateTwist
-import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
-import TauCeti.NumberTheory.LocalField.Padic
+module
+
+public import TauTrack.LargeImage.TateTwist
+public import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
+public import TauCeti.NumberTheory.LocalField.Padic
 
 /-!
 # A transvection in inertia at multiplicative reduction
@@ -24,6 +26,8 @@ parameter has `v(q) = v_ℓ(Δ)`, so the condition reads `p ∤ v_ℓ(Δ)`.
 
 Classical: Serre (1972), §5.4, from Tate's uniformization; Silverman, *Advanced Topics*, V.6.
 -/
+
+@[expose] public section
 
 open TauCeti WeierstrassCurve ValuativeRel
 open scoped Classical

@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.PrimeModels
+module
+
+public import TauTrack.Corners.InertTwists.PrimeModels
 
 /-!
 # The Fricke translations disappear on doubling
@@ -11,6 +13,8 @@ The two-chart models at levels 73, 89 and 113 all translate by rational
 two-torsion. For the latter two, transport the coordinate calculations from
 Corners/ShaAmplitude/Petersson89 and Petersson113 across the change of bridge.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauTrack.Level73 TauTrack.Level89 TauTrack.Level113
 

@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Heegner.ModularPolynomialKronecker
-import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
+module
+
+public import TauTrack.Heegner.ModularPolynomialKronecker
+public import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
 
 /-!
 # Explicit formula for the level-2 modular polynomial `Φ₂(X, Y)`
@@ -33,6 +35,8 @@ and its rational lift `phiTwoQ`.
    along `τ = i y` as `y → ∞`, `q(τ) j(τ) → 1` shows the three roots `j(2 i y)`, `j(i y / 2)`,
    `j((i y + 1) / 2)` are pairwise distinct and `‖j(i y)‖ → ∞`, forcing `modularPoly 2 = phiTwo`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Filter ModularForm Polynomial CongruenceSubgroup Matrix.SpecialLinearGroup Topology

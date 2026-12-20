@@ -1,4 +1,6 @@
-import TauTrack.S56.Ladder32Four
+module
+
+public import TauTrack.S56.Ladder32Four
 
 /-!
 # The ladder at `i` in a second coordinate system: `Σ α⁴·q^{N(α)} = η(4z)¹⁴/η(8z)⁴`
@@ -46,6 +48,8 @@ found no count either.
 
 S56 stage 2 at `i` (`docs/S56-PLAN.md`); script `scripts/numerics/s56_rotation_i.py`.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

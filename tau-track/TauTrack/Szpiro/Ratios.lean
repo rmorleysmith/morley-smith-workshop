@@ -1,12 +1,14 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.Szpiro
-import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.WorkedExamples
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Semistable
-import TauCeti.RingTheory.Radical.Ideal
-import TauCeti.RingTheory.Ideal.Norm.AbsNorm
-import TauTrack.S48.BSD11
-import TauTrack.S51.Rank389
-import TauTrack.S51.Rank5077
-import TauTrack.S56.Period27
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Szpiro
+public import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.WorkedExamples
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Semistable
+public import TauCeti.RingTheory.Radical.Ideal
+public import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+public import TauTrack.S48.BSD11
+public import TauTrack.S51.Rank389
+public import TauTrack.S51.Rank5077
+public import TauTrack.S56.Period27
 
 /-!
 # Szpiro ratios of the corpus curves
@@ -74,6 +76,8 @@ with constant `1` and `ε = 0` (`absNorm_minimalDiscriminantIdeal_le_pow_five`).
 * J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9–IV.11.
 * J. E. Cremona, *Algorithms for Modular Elliptic Curves*, the tables.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
 open UniqueFactorizationMonoid TauCeti TauCeti.WorkedExamples

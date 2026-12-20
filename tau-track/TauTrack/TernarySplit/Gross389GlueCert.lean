@@ -1,4 +1,6 @@
-import TauTrack.TernarySplit.Glue
+module
+
+public import TauTrack.TernarySplit.Glue
 
 /-!
 # Ternary gluings from matrix certificates
@@ -16,6 +18,8 @@ The polynomial identities of the hand-made gluings (`Glue37.lean`, `Level43.lean
 these matrix identities, so that a gluing costs a few kernel evaluations of `6 × 6` integer
 products. Generated gluings at 389 use it (`TernarySplit/Level389*.lean`).
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped BigOperators

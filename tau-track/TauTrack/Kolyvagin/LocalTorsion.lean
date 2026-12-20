@@ -1,8 +1,10 @@
-import TauTrack.Szpiro.Places11
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TorsionReduction
-import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ZSMul
-import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.AdicCompletion
+module
+
+public import TauTrack.Szpiro.Places11
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TorsionReduction
+public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ZSMul
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.AdicCompletion
 
 /-!
 # Torsion over `ℚ_p` read on the reduction modulo `p`
@@ -36,6 +38,8 @@ In general `c_p` is the index `[E(ℚ_p) : E₀(ℚ_p)]` on a minimal equation (
 for `p ∤ n` (TauCeti `existsUnique_nonsingularReduction_torsion_lift`), so `c_p • P = 0`, and
 `gcd(n, c_p) = 1` gives `P = 0`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain IsLocalRing TauCeti ValuativeRel
 open scoped NumberField

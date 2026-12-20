@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.InertTrace
-import TauTrack.Corners.InertTwists.TraceTwo
-import TauTrack.Corners.InertTwists.TraceInertia
+module
+
+public import TauTrack.Corners.InertTwists.InertTrace
+public import TauTrack.Corners.InertTwists.TraceTwo
+public import TauTrack.Corners.InertTwists.TraceInertia
 
 /-!
 # The Fricke translation obstructs torsion of the half trace
@@ -13,6 +15,8 @@ The exact defect is h·(q+1−a_q)/2 times the rational cusp point.
 If the half trace were torsion, inertia would kill its double. On the
 original curve the resulting two-torsion is fixed by conjugation.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

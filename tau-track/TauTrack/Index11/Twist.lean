@@ -1,6 +1,8 @@
-import TauTrack.S48.HeegnerInfiniteOrder
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
+module
+
+public import TauTrack.S48.HeegnerInfiniteOrder
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
 
 /-!
 # The twist map of 11a1 over a quadratic field, and the minus part
@@ -20,6 +22,8 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
 
 S79 stage K3, lane A (`docs/CS-K3-INDEX-11.md`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti.WorkedExamples TauTrack.S48
 

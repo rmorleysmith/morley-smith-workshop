@@ -1,6 +1,8 @@
-import Mathlib
-import TauTrack.CauchyDirichlet.Bell
-import TauTrack.S73.LatticeShells
+module
+
+public import Mathlib
+public import TauTrack.CauchyDirichlet.Bell
+public import TauTrack.S73.LatticeShells
 
 /-!
 # Rays of `ℤ³`: Hurwitz's recursion gives the Euler factor `ζ(s)ζ(s − 1)/L(s, χ)` (S73 §11, H1)
@@ -45,6 +47,8 @@ has poles on the half-shifted dyadic line `s = πi(2k + 1)/log 2` (script).
 Classical: Hurwitz (1907) for `r₃(p²n)`; Pall and Venkov for the quaternion proof; Shimura (1973)
 and Cohen (1975) for `θ³` as a Cohen–Eisenstein series. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open ArithmeticFunction PowerSeries Finset
 open scoped ArithmeticFunction.sigma ArithmeticFunction.Moebius ArithmeticFunction.zeta

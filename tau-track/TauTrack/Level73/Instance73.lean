@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.EtaUnitPoly
-import TauTrack.Level73.Bridge73
-import TauTrack.Level73.Cert73
+module
+
+public import TauTrack.HeegnerDenom.EtaUnitPoly
+public import TauTrack.Level73.Bridge73
+public import TauTrack.Level73.Cert73
 
 /-!
 # The `DenomBridge` and `FrickeBezout` certificate for `73a1`
@@ -21,6 +23,8 @@ directly through `DenomBridge.FrickeBezout.ofEtaUnitPoly`:
 * `lift73_zero`, `weighted_eq_73`, `param_eq_some_73`.
 * `denom73 : DenomBridge 73 E73Q` and `frickeBezout73 : denom73.FrickeBezout fricke73`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Real Set Filter Topology CongruenceSubgroup Matrix.SpecialLinearGroup WeierstrassCurve

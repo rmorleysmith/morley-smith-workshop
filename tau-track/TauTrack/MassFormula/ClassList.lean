@@ -1,6 +1,8 @@
-import TauTrack.MassFormula.IdealClass
-import TauTrack.MassFormula.ConstantTerm
-import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Finite
+module
+
+public import TauTrack.MassFormula.IdealClass
+public import TauTrack.MassFormula.ConstantTerm
+public import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Finite
 
 /-!
 # A list of left ideal classes: the shared lemma and distinctness
@@ -33,6 +35,8 @@ Classical (recalled): Eichler (1955), Gross (1987, §1: "`B_ij(m)` is the number
 of norm `m` in the class of `I_j`"), Pizer (1980), Voight, *Quaternion Algebras*, Prop. 41.2.4. No
 novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 

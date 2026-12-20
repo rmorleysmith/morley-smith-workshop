@@ -1,5 +1,7 @@
-import TauTrack.Kolyvagin.DerivativeInvariance
-import TauTrack.Kolyvagin.DescentClass
+module
+
+public import TauTrack.Kolyvagin.DerivativeInvariance
+public import TauTrack.Kolyvagin.DescentClass
 
 /-!
 # Heegner systems and Kolyvagin's derivative classes
@@ -39,6 +41,8 @@ exactly when `y_K ∉ p E(K)` (B8).
 Classical: Kolyvagin (1990); Gross, *Kolyvagin's work on modular elliptic curves* (1991), §§3–4;
 Rubin, *Euler Systems* (2000), Chapter IV.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

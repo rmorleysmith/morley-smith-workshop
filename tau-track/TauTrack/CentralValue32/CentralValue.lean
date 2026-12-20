@@ -1,8 +1,10 @@
-import TauTrack.CentralValue32.Mellin
-import TauTrack.GrossZagier.SiegelMetaplecticBSD
-import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Lemniscate
-import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.RealPeriod
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
+module
+
+public import TauTrack.CentralValue32.Mellin
+public import TauTrack.GrossZagier.SiegelMetaplecticBSD
+public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Lemniscate
+public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.RealPeriod
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
 
 /-!
 # The central value of `32a2`: `L(η(4z)²η(8z)², 1) = ϖ/4 = Ω/8`
@@ -35,6 +37,8 @@ The value `Ω/8` is the Birch–Swinnerton-Dyer value `Ω·c₂·#Ш/#E(ℚ)_tor
 `#E(ℚ)_tors = 4`, `#Ш = 1`; the Tamagawa number, the torsion order and `Ш` of `E32Q` are not
 computed here. The same theorem at conductor 27 is `S56/CentralValue27Final.lean`.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 open Real TauCeti TauCeti.Real

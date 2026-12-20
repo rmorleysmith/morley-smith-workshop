@@ -1,6 +1,8 @@
-import TauTrack.S73.HurwitzCount
-import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.ClassNumber
-import TauCeti.NumberTheory.NumberField.Global.Orders.RayClass
+module
+
+public import TauTrack.S73.HurwitzCount
+public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.ClassNumber
+public import TauCeti.NumberTheory.NumberField.Global.Orders.RayClass
 
 /-!
 # Eichler's count of optimal embeddings into the Hurwitz order (S73 route B, B7)
@@ -24,6 +26,8 @@ Classical: Eichler (1955), *Zur Zahlentheorie der Quaternionen-Algebren*; Vigné
 Ch. III §5, Thm 5.11); the Hurwitz-order case is Gauss's three-squares count in Venkov's
 quaternionic form (Venkov 1929). No novelty is claimed.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

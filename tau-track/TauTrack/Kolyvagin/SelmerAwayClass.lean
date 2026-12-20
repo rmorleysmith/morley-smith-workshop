@@ -1,4 +1,6 @@
-import TauTrack.Kolyvagin.HeegnerLocal
+module
+
+public import TauTrack.Kolyvagin.HeegnerLocal
 
 /-!
 # The local Selmer conditions of a descent class, from the vanishing of `classQ`
@@ -18,6 +20,8 @@ instance at the places above `p`) can be supplied separately.
 * `HeegnerSystem.isSelmerAway_kappa_of_classQ`: the same for the Kolyvagin classes of a Heegner
   system.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

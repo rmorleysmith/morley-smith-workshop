@@ -1,7 +1,9 @@
-import TauTrack.Manin.Level11Periods
-import TauTrack.Szpiro.Ratios
-import TauCeti.Algebra.Module.ZLattice.Complex
-import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
+module
+
+public import TauTrack.Manin.Level11Periods
+public import TauTrack.Szpiro.Ratios
+public import TauCeti.Algebra.Module.ZLattice.Complex
+public import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
 
 /-!
 # The modular degree of 11a1 and the symmetric square at the edge
@@ -64,6 +66,8 @@ between `(ω₁, ω₂)` and `(2πi·5I₀, 2πi·w)` is an integer matrix of de
   (Texel, 1989), Progr. Math. 89 (1991).
 * J. E. Cremona, *Algorithms for Modular Elliptic Curves*, 2nd ed., §2.14 and the tables.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology TauCeti TauTrack.Manin
 open scoped Real ComplexConjugate Pointwise

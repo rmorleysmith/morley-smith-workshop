@@ -1,4 +1,6 @@
-import TauTrack.S56.Sha27ThreeVelu
+module
+
+public import TauTrack.S56.Sha27ThreeVelu
 
 /-!
 # The Tamagawa number of `27a1` at 3
@@ -20,6 +22,8 @@ of Step 8, `y² + a₃y - a₆ = y(y + 9)`, has the root `y = 0`, so the local i
 
 Compare `tamagawaNumberAt_curve27_primeThree` (`BSD27Local.lean`): `c₃(27a3) = 1`, type `II`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.WorkedExamples
 open scoped WithZero

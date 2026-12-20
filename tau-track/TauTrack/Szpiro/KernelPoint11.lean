@@ -1,8 +1,10 @@
-import TauTrack.BSDLadder.Velu11
-import TauTrack.S56.Sha27ThreeMuEquiv
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Place
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Isogeny
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Cardinality
+module
+
+public import TauTrack.BSDLadder.Velu11
+public import TauTrack.S56.Sha27ThreeMuEquiv
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Place
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Isogeny
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Cardinality
 
 /-!
 # The kernel of Vélu's isogeny `11a3 → 11a1` as points, and `ker φ̂ ≅ μ₅`
@@ -34,6 +36,8 @@ rational and generates `E₃(ℚˢ)[φ]`, a group of prime order `5`.
   dual `X₀(11) → X₁(11)` is the Shimura subgroup, `≅ μ₅` (Mazur, *Modular curves and the
   Eisenstein ideal*, 1977).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti TauCeti.Isogeny
 

@@ -3,13 +3,17 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level113.Lattices113
-import TauTrack.HeegnerDenom.BoxSliceBridge
-import TauTrack.Level113.Theta113_Facts_Raw
+module
+
+public import TauTrack.Level113.Lattices113
+public import TauTrack.HeegnerDenom.BoxSliceBridge
+public import TauTrack.Level113.Theta113_Facts_Raw
 
 /-!
 # Assembled level-113 theta series up to `q^361` (newform lattices) and `q^190` (all lattices)
 -/
+
+@[expose] public section
 
 namespace TauTrack.Level113
 

@@ -1,13 +1,15 @@
-import TauTrack.CauchyDirichlet.Brandt
-import TauTrack.CauchyDirichlet.OperatorBell
-import TauTrack.GrossZagier.Brandt11
-import TauTrack.GrossZagier.Orders11
-import TauTrack.GrossZagier.GrossPoints11
-import TauTrack.GrossZagier.TunnellQuaternions
-import TauTrack.GrossZagier.Brandt37
-import TauTrack.GrossZagier.Orders37
-import TauTrack.GrossZagier.GrossPoints37
-import TauTrack.GrossZagier.GrossProjections
+module
+
+public import TauTrack.CauchyDirichlet.Brandt
+public import TauTrack.CauchyDirichlet.OperatorBell
+public import TauTrack.GrossZagier.Brandt11
+public import TauTrack.GrossZagier.Orders11
+public import TauTrack.GrossZagier.GrossPoints11
+public import TauTrack.GrossZagier.TunnellQuaternions
+public import TauTrack.GrossZagier.Brandt37
+public import TauTrack.GrossZagier.Orders37
+public import TauTrack.GrossZagier.GrossPoints37
+public import TauTrack.GrossZagier.GrossProjections
 
 /-!
 # Genuine Quaternion-Order Brandt Systems, Conjugate Ternary Theta Equality, and Operator Bell Series
@@ -60,6 +62,8 @@ This module discharges the two open structural caveats noted in `TauTrack/Cauchy
      prime `p ∤ N`, `B (p ^ e) = CauchyDirichlet.BrandtSystem.powB (B p) p e`, and the operator Bell
      series identity `(1 - C (B p) * X + C ((p : ℤ) • 1) * X ^ 2) * bellOf (fun e ↦ B (p ^ e)) = 1`.
 -/
+
+@[expose] public section
 
 open Quaternion Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   TauCeti PowerSeries Finset

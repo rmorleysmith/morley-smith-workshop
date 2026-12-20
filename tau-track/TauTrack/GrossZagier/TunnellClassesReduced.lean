@@ -1,4 +1,6 @@
-import TauTrack.GrossZagier.TunnellClassesTwoPart
+module
+
+public import TauTrack.GrossZagier.TunnellClassesTwoPart
 
 /-!
 # Tunnell's classes `n ≡ 1 (mod 8)` and `n = 2m`: the central values from the odd-part trace
@@ -23,6 +25,8 @@ for the trace over the odd part of the level alone, and
 Both rest on the forms of the earlier theorems that use only the Petersson product of `f₃₂` with
 the trace (`tunnell_waldspurger_mod8_eq_1_of_petersson`, `tunnell_waldspurger_even_of_petersson`).
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   HeckeRing.GL2 TauCeti PowerSeries

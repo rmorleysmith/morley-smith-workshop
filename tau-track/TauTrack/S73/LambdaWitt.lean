@@ -1,7 +1,9 @@
-import TauTrack.CauchyDirichlet.Witt
-import TauTrack.CauchyDirichlet.LogDerivation
-import TauCeti.RingTheory.LambdaRing.Adams
-import TauCeti.RingTheory.LambdaRing.MonoidAlgebra
+module
+
+public import TauTrack.CauchyDirichlet.Witt
+public import TauTrack.CauchyDirichlet.LogDerivation
+public import TauCeti.RingTheory.LambdaRing.Adams
+public import TauCeti.RingTheory.LambdaRing.MonoidAlgebra
 
 /-!
 # λ-rings, big Witt vectors and the logarithmic derivative of an Euler factor
@@ -37,6 +39,8 @@ Adams operations, `ghostComponent_oppositeSeries`) on its own `PreLambdaRing` cl
 builds it on TauCeti's `PreLambdaStructure` and the corpus's `wittSeries`, so that it meets the
 Bell series of the Dirichlet algebra.
 -/
+
+@[expose] public section
 
 open PowerSeries TauCeti TauCeti.BigWitt ArithmeticFunction
 open TauTrack TauTrack.CauchyDirichlet

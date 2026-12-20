@@ -1,6 +1,8 @@
-import TauTrack.FontaineLaffaille.RankTwoBridge
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
+module
+
+public import TauTrack.FontaineLaffaille.RankTwoBridge
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 
 /-!
 # Witnesses for the comparison input of the bridge
@@ -30,6 +32,8 @@ representation lifts to a monoid hom into `M₂(O)` with no choices.
 
 Classical: Fontaine–Laffaille (1982); the representations are `ω^j ⊗ unr(u)` by `unr(u₀)`.
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing Matrix
 open scoped Valued

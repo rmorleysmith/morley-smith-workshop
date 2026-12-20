@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.SystemDenom
-import TauTrack.PeriodBridge.CentralValue
-import TauTrack.BSDBridge.StrongBSDTamagawa
+module
+
+public import TauTrack.HeegnerDenom.SystemDenom
+public import TauTrack.PeriodBridge.CentralValue
+public import TauTrack.BSDBridge.StrongBSDTamagawa
 
 /-!
 # Packaging theorem: Strong BSD at prime level from a two-chart denominator bridge
@@ -28,6 +30,8 @@ of prime conductor `N > 2`:
   and the Hecke eigenform relation, and concludes `rank E(ℚ) = 0`, `Ш(E/ℚ) = ⊥`,
   `E.BirchSwinnertonDyer`, and `FormalConjectures.StrongBSD E.toAffine`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex WeierstrassCurve IsDedekindDomain ModularForm NumberField

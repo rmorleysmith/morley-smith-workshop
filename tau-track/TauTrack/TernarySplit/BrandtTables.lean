@@ -1,7 +1,9 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Data.List.GetD
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Data.List.GetD
+public import Mathlib.Tactic.Ring
 
 /-!
 # Coefficient lists for kernel checks
@@ -19,6 +21,8 @@ coefficient:
 A row of a Brandt matrix has few nonzero entries (`deg = σ₁(m)`), so a sparse row makes each check
 of `B(m₀) Θ = Θ B(m₀)` a combination of a handful of lists.
 -/
+
+@[expose] public section
 
 namespace TauTrack.TernarySplit.BrandtTables
 

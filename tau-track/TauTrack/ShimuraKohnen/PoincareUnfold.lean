@@ -1,4 +1,6 @@
-import TauTrack.ShimuraKohnen.PoincareExpansion
+module
+
+public import TauTrack.ShimuraKohnen.PoincareExpansion
 
 /-!
 # Round 13, step (p4), first half: the unfolding of `P^J` on the fibre `ℂ/(ℤ + ℤτ)`
@@ -30,6 +32,8 @@ permutes the fundamental parallelograms of the lattices `ℤ + ℤτ`.
 Sources: Eichler–Zagier, *The theory of Jacobi forms* (1985), §§2–3 (Petersson product,
 Poincaré series) `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory
 open scoped Real MatrixGroups ComplexConjugate Interval

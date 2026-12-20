@@ -1,8 +1,10 @@
-import TauTrack.S73.LevelTwoNewform
-import TauTrack.Braiding.LevelTwoJoint
-import TauTrack.Braiding.ShimuraRayJoint
-import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
-import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
+module
+
+public import TauTrack.S73.LevelTwoNewform
+public import TauTrack.Braiding.LevelTwoJoint
+public import TauTrack.Braiding.ShimuraRayJoint
+public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
+public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
 
 /-!
 # S75 R2 stage 2: the twists `f₂ ⊗ ψ` and their root number `ψ(−2)`
@@ -36,6 +38,8 @@ Classical: Atkin and Li (1978) for the pseudo-eigenvalue of a twist; Shimura (19
 Waldspurger (1981) for the link between the weight-`11/2` coefficients and the central values.
 Waldspurger's theorem is not used or proved here.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex ModularForm TauCeti CongruenceSubgroup Matrix.SpecialLinearGroup

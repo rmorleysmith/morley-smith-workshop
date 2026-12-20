@@ -1,4 +1,6 @@
-import TauTrack.TernarySplit.BrandtTheta
+module
+
+public import TauTrack.TernarySplit.BrandtTheta
 
 /-!
 # The mass as the constant term of an Eisenstein series
@@ -42,6 +44,8 @@ A. Pizer (1980); B. Gross, *Heights and the special values of L-series* (1987), 
 height pairings, Tamagawa numbers, and the Birch and Swinnerton-Dyer conjecture* (1980). No
 novelty is claimed.
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
 open scoped MatrixGroups

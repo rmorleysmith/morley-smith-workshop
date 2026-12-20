@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.NodeIndex
-import TauTrack.LocalTamagawa.PrimePower
+module
+
+public import TauTrack.Corners.InertTwists.NodeIndex
+public import TauTrack.LocalTamagawa.PrimePower
 
 /-!
 # Vanishing at a node, including nonsplit and ramified base change
@@ -12,6 +14,8 @@ Use LocalTamagawa/PrimePower for quadratic ramification and the norm argument
 from Corners/BSD99/LocalThree99 for an unramified ring class extension.
 Only the local valuation of the discriminant and the unit c₄ are needed.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti IsDedekindDomain NumberField ValuativeRel IsLocalRing
 open TauTrack.Corners.BSD99 TauTrack.Kolyvagin TauTrack.KolyvaginDeep

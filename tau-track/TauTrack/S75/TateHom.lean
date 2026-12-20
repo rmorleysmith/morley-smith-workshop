@@ -1,5 +1,7 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
-import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
+public import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
 
 /-!
 # `T_ℓ` of a morphism of elliptic curves
@@ -22,6 +24,8 @@ The image of `End E` lands in the commutant of the Galois action when everything
 `F`. For an endomorphism defined only over an extension, such as the complex multiplication
 `[i]` of `y² = x³ − x` over `ℚ(i)`, `σ` conjugates `T_ℓ[i]` to `T_ℓ[σ(i)]`: see `GaussianCM.lean`.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.Isogeny WeierstrassCurve.Affine
 open scoped WeierstrassCurve

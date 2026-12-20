@@ -2,12 +2,14 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.Lattice17
-import TauTrack.Corners.ShaAmplitude.TwistOdd
-import TauTrack.RankLadder.Deriv
-import TauTrack.TwistFamily.TwistDeriv
-import TauTrack.GrossPrime.PrimeD
-import TauTrack.CentralValue32.PeterssonNorm
+module
+
+public import TauTrack.Corners.ShaAmplitude.Lattice17
+public import TauTrack.Corners.ShaAmplitude.TwistOdd
+public import TauTrack.RankLadder.Deriv
+public import TauTrack.TwistFamily.TwistDeriv
+public import TauTrack.GrossPrime.PrimeD
+public import TauTrack.CentralValue32.PeterssonNorm
 
 /-!
 # Upper bounds for central values, lower bounds for `Ω⁻`, and the Petersson identity at 17 and 19
@@ -49,6 +51,8 @@ This is D. Zagier's identity (*Modular parametrizations of elliptic curves*, Can
 `f`'s periods `2πi Λ_f` and the period lattice `Λ_E` agree in the imaginary direction. The series
 is that of J. Cremona, *Algorithms for modular elliptic curves*, §2.13. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve TauCeti MeasureTheory Set Filter
 open TauTrack.S75.TwistFricke (chiD)

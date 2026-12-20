@@ -2,12 +2,14 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.GenusOneBSD.Velu19
-import TauTrack.GenusOneBSD.PrimeLevelInvariants
-import TauTrack.Szpiro.Places11
-import TauTrack.Szpiro.Tamagawa11
-import TauTrack.Szpiro.LocalCondition11
-import TauTrack.Szpiro.Reduction11
+module
+
+public import TauTrack.GenusOneBSD.Velu19
+public import TauTrack.GenusOneBSD.PrimeLevelInvariants
+public import TauTrack.Szpiro.Places11
+public import TauTrack.Szpiro.Tamagawa11
+public import TauTrack.Szpiro.LocalCondition11
+public import TauTrack.Szpiro.Reduction11
 
 /-!
 # Local data for Vélu's 3-isogeny `φ : 19a3 → 19a1`
@@ -26,6 +28,8 @@ This module establishes the local ingredients for the 3-isogeny descent on `19a1
    * `index_localKummerCondition_dual_isogeny19_placeNineteen_le`: **`[H¹ : H¹_φ̂(ℚ₁₉)] ≤ 9`**,
    * `index_localKummerCondition_dual_isogeny19_placeThree_le`: **`[H¹ : H¹_φ̂(ℚ₃)] ≤ 3`**.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine IsDedekindDomain ValuativeRel
 open TauCeti TauCeti.Isogeny TauCeti.ContCohomology Polynomial

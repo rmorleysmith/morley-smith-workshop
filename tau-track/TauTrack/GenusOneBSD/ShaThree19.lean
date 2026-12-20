@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.GenusOneBSD.ShaThree19Selmer
-import TauTrack.Szpiro.ShaFive11
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Comparison
+module
+
+public import TauTrack.GenusOneBSD.ShaThree19Selmer
+public import TauTrack.Szpiro.ShaFive11
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Comparison
 
 /-!
 # Vanishing of `Ш(19a1)[3]`
@@ -21,6 +23,8 @@ This module combines the local and global 3-isogeny Selmer computations for Vél
 * `card_selmerGroup_three_E19Q`: `#Sel₃(19a1) = 3 · #Ш(19a1)[3]`.
 * **`sha_torsionBy_three_E19Q`**: **`AddSubgroup.torsionBy Level19.E19Q.sha 3 = ⊥`**.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine IsDedekindDomain
 open TauCeti TauCeti.ContCohomology TauCeti.Isogeny TauCeti.GlobalNumberFields

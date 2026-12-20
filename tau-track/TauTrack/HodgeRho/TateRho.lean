@@ -1,5 +1,7 @@
-import TauTrack.HodgeRho.EtaleRho
-import TauTrack.Zeta12.H2FunRho
+module
+
+public import TauTrack.HodgeRho.EtaleRho
+public import TauTrack.Zeta12.H2FunRho
 
 /-!
 # Hodge = Tate for `E_ρ × E_ρ`, étale form, over `ℚ` and over `ℚ(√−3)`
@@ -48,6 +50,8 @@ Classical: Tate's conjecture for products of elliptic curves (Tate 1966 over fin
 number fields for CM products by Deuring's theory and Hecke's `L`-functions); Silverman, *AEC*
 III.7, III.10.1.
 -/
+
+@[expose] public section
 
 open TauCeti WeierstrassCurve Polynomial NumberField
 open scoped WeierstrassCurve

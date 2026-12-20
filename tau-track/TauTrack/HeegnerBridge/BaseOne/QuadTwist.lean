@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
-import Mathlib.Algebra.QuadraticAlgebra.IsQuadraticExtension
-import Mathlib.Tactic
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
+public import Mathlib.Algebra.QuadraticAlgebra.IsQuadraticExtension
+public import Mathlib.Tactic
 
 /-!
 # Quadratic twists of arbitrary integral Weierstrass curves and minus-part descent
@@ -31,6 +33,8 @@ For `W : WeierstrassCurve ℤ` and `D : ℤ`:
 * `ne_nsmul_two_nsmul_of_odd`: for odd `n`, non-divisibility of `G` by `n` implies
   non-divisibility of `2 • G` by `n` (with **no** torsion-freeness hypothesis).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 

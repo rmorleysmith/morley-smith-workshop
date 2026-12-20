@@ -1,6 +1,8 @@
-import TauTrack.ShimuraKohnen.PosPlusSpace
-import TauTrack.S62.StripParseval
-import TauTrack.RankinSelberg.StripLIntegral
+module
+
+public import TauTrack.ShimuraKohnen.PosPlusSpace
+public import TauTrack.S62.StripParseval
+public import TauTrack.RankinSelberg.StripLIntegral
 
 /-!
 # Positive-discriminant components `hMuOfDPos` and their `u`-integrals
@@ -8,6 +10,8 @@ import TauTrack.RankinSelberg.StripLIntegral
 Analogues for `PosPlusCuspForm lam` of `hMuOfD` (`LiftZeroAllD`), `exists_norm_hMu_sum_le`
 (`LiftFourierM3`) and `integral_Ico_hMuOfD_mul` (`LiftFourierAllD`).
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

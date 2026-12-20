@@ -1,5 +1,7 @@
-import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
-import TauTrack.S52.TauEtaCongruence
+module
+
+public import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+public import TauTrack.S52.TauEtaCongruence
 
 /-!
 # `η(z)ᵃη(pz)ᵃ` is a cusp form of weight `a` and level `p` when `a(p + 1) = 24`
@@ -27,6 +29,8 @@ modular.
 
 S52 step 7(d), completed on the author's direction of 27 Nov 2026 (`docs/S52-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

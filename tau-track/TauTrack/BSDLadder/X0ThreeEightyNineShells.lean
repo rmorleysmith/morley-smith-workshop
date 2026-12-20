@@ -1,6 +1,8 @@
-import TauTrack.BSDLadder.Newform389
-import TauTrack.BSDLadder.X0ThirtySevenShells
-import TauTrack.Szpiro.CartierHasse
+module
+
+public import TauTrack.BSDLadder.Newform389
+public import TauTrack.BSDLadder.X0ThirtySevenShells
+public import TauTrack.Szpiro.CartierHasse
 
 /-!
 # `X₀(389)` and 389a1: the integral series of the parametrization, and the identity to `q²⁰`
@@ -51,6 +53,8 @@ Lane D of the 8 Dec 2026 push, round 5.
 `BSDLadder/Coeffs389/Proof.lean` (Kronecker certificate to `q⁶⁵⁰`). The conditional statements of this file
 are kept as stated; they are the steps of that proof.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

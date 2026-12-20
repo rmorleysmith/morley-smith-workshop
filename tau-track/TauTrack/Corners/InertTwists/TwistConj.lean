@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TwistCoords
-import TauTrack.Corners.InertTwists.TwistedOrbit
-import TauTrack.HeegnerBridge.SystemConj
+module
+
+public import TauTrack.Corners.InertTwists.TwistCoords
+public import TauTrack.Corners.InertTwists.TwistedOrbit
+public import TauTrack.HeegnerBridge.SystemConj
 
 /-!
 # Complex conjugation and a negative quadratic twist
@@ -13,6 +15,8 @@ Complex conjugation negates the twisting root. Thus twisting takes a
 conjugate pair to a pair related by negative conjugation. If an Artin
 translate negates the root too, the two changes of sign cancel.
 -/
+
+@[expose] public section
 
 open ComplexConjugate
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields

@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.FrobCongDenom
-import TauTrack.S51.EtaQuotientPrime
-import TauTrack.S52.EtaPairForm
+module
+
+public import TauTrack.HeegnerDenom.FrobCongDenom
+public import TauTrack.S51.EtaQuotientPrime
+public import TauTrack.S52.EtaPairForm
 
 /-!
 # Polynomial-in-eta-unit Fricke–Bézout certificates and the uniform prime-level eta unit
@@ -35,6 +37,8 @@ Main results:
     `etaUnit_mul_fricke_of_mod_twelve`: specialization to `N ≡ 1 (mod 12)` (`d = 1`,
     `t_N = (η/η_N)²`, `t_N · (t_N ∘ w_N) = N`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

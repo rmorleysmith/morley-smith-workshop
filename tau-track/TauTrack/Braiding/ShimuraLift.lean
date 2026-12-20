@@ -1,6 +1,8 @@
-import Mathlib
-import TauTrack.Braiding.HopfCount
-import TauTrack.CauchyDirichlet.IsogenyCycles
+module
+
+public import Mathlib
+public import TauTrack.Braiding.HopfCount
+public import TauTrack.CauchyDirichlet.IsogenyCycles
 
 /-!
 # The Shimura lift as a quaternionic theta series
@@ -33,6 +35,8 @@ Kohnen (1980) for the plus space; Hurwitz (1919) for the order; Pall (1940) and 
 the quaternionic counts; Ponomarev (1970s) for ternary theta series and quaternion algebras. The
 Euler product is built on `TauTrack.CauchyDirichlet.Bell` and Mathlib's `eulerProduct`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding.ShimuraLift
 

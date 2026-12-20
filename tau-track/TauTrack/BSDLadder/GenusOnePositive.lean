@@ -1,6 +1,8 @@
-import TauTrack.BSDLadder.NewformHalfDiff
-import TauCeti.NumberTheory.ModularForms.LFunction.Sign
-import Mathlib.Analysis.MellinTransform
+module
+
+public import TauTrack.BSDLadder.NewformHalfDiff
+public import TauCeti.NumberTheory.ModularForms.LFunction.Sign
+public import Mathlib.Analysis.MellinTransform
 
 /-!
 # `L(f, 1) > 0` for the theta newform of a prime level of genus one
@@ -22,6 +24,8 @@ Let `N` be a prime, `D : HalfDiffData N` with newform `f = (θ_a − θ_b)/2 = q
 
 No named inputs. Template: `Rank37bValue.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Real MeasureTheory Set Filter Topology

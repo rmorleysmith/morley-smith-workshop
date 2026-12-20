@@ -1,6 +1,8 @@
-import TauTrack.Heegner.BirchManin
-import TauTrack.S52.ManinSystem
-import TauTrack.Manin.Level11Lattice
+module
+
+public import TauTrack.Heegner.BirchManin
+public import TauTrack.S52.ManinSystem
+public import TauTrack.Manin.Level11Lattice
 
 /-!
 # Manin symbols at a prime level: reductions, Farey paths and twisted sums
@@ -35,6 +37,8 @@ reduction of the symbols modulo the relations.
 
 Lane D, S79 (8 Dec 2026).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup
 open UpperHalfPlane hiding I

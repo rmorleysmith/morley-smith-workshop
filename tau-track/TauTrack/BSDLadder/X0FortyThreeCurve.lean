@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.X0FortyThreeShells
-import TauTrack.BSDLadder.X0ThreeEightyNineCurve
+module
+
+public import TauTrack.BSDLadder.X0FortyThreeShells
+public import TauTrack.BSDLadder.X0ThreeEightyNineCurve
 
 /-!
 # `X₀(43)` covers 43a1: the weight-20 identity, by Sturm's bound
@@ -23,6 +25,8 @@ Classical sources: J. Sturm, *On the congruence of modular forms* (1987); B. Maz
 P. Swinnerton-Dyer, Invent. Math. 25 (1974) (`[memory]`). Templates: `X0ThirtySevenCurve.lean`,
 `X0ThreeEightyNineCurve.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

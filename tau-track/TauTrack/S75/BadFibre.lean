@@ -1,5 +1,7 @@
-import TauTrack.Hub.HasseWeilZeta
-import TauCeti.AlgebraicGeometry.EllipticCurve.SingularPointCount
+module
+
+public import TauTrack.Hub.HasseWeilZeta
+public import TauCeti.AlgebraicGeometry.EllipticCurve.SingularPointCount
 
 /-!
 # S75: the singular fibres of `ζ(E, s)` over every finite extension
@@ -30,6 +32,8 @@ Classical: the group of nonsingular points of a singular cubic and the Euler fac
 `1 − a_p p^{−s}` at multiplicative and additive reduction (Silverman, *AEC* III.2.5 and VII.5); the
 count over `𝔽_q` is TauCeti's. S75, point 3 of `docs/ZETA-TATE-CONSOLIDATION.md` §8.
 -/
+
+@[expose] public section
 
 open Polynomial ArithmeticFunction TauCeti TauCeti.BigWitt TauTrack TauTrack.CauchyDirichlet
 open TauTrack.Hub WeierstrassCurve

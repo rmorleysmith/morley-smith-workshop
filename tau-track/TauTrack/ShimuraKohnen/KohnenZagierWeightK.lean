@@ -1,6 +1,8 @@
-import TauTrack.ShimuraKohnen.PoincareWeightK
-import TauTrack.ShimuraKohnen.KohnenZagierAllD
-import TauTrack.Siegel.PhiFourteen
+module
+
+public import TauTrack.ShimuraKohnen.PoincareWeightK
+public import TauTrack.ShimuraKohnen.KohnenZagierAllD
+public import TauTrack.Siegel.PhiFourteen
 
 /-!
 # General weight-`2m` Kohnen–Zagier across all `D < 0`, with weights 22 and 26
@@ -33,6 +35,8 @@ for the remaining two one-dimensional odd-`λ` level-one cusp spaces (`S₂₂ =
 
 No named inputs. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory ModularForm EisensteinSeries
 open UpperHalfPlane hiding I

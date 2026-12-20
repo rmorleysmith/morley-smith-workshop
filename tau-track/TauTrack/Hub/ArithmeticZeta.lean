@@ -1,11 +1,13 @@
-import TauTrack.S73.LambdaWitt
-import TauTrack.CauchyDirichlet.CMLadder
-import TauTrack.S62.LagrangianPoints
-import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.BellSeries
-import TauCeti.NumberTheory.ArithmeticDirichletSeries.Trivial
-import TauCeti.NumberTheory.NumberField.PrimeIdeal
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.FieldTheory.Finite.GaloisField
+module
+
+public import TauTrack.S73.LambdaWitt
+public import TauTrack.CauchyDirichlet.CMLadder
+public import TauTrack.S62.LagrangianPoints
+public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.BellSeries
+public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Trivial
+public import TauCeti.NumberTheory.NumberField.PrimeIdeal
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import Mathlib.FieldTheory.Finite.GaloisField
 
 /-!
 # Hub: the arithmetic zeta function from point counts
@@ -56,6 +58,8 @@ that carries Hecke's Euler products carries the point counts. S75, task T1
 (`docs/ZETA-TATE-CONSOLIDATION.md`). DeepMind's PaperLib has a local zeta of a scheme over a finite
 field (`Scheme.Hom.hasseWeilZeta`); it is not imported here.
 -/
+
+@[expose] public section
 
 open PowerSeries ArithmeticFunction TauCeti TauCeti.BigWitt TauTrack TauTrack.CauchyDirichlet
 open scoped ArithmeticFunction.zeta LinearAlgebra.Projectivization

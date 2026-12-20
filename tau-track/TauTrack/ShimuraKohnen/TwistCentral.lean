@@ -1,8 +1,10 @@
-import TauTrack.ShimuraKohnen.LiftWitness
-import TauTrack.S75.TwistFricke
-import TauCeti.NumberTheory.ModularForms.LFunction.Sign
-import TauCeti.NumberTheory.ModularForms.LevelOne.Eigenbasis
-import Mathlib.Analysis.MellinTransform
+module
+
+public import TauTrack.ShimuraKohnen.LiftWitness
+public import TauTrack.S75.TwistFricke
+public import TauCeti.NumberTheory.ModularForms.LFunction.Sign
+public import TauCeti.NumberTheory.ModularForms.LevelOne.Eigenbasis
+public import Mathlib.Analysis.MellinTransform
 
 /-!
 # Twists of level-one forms by quadratic characters: Fricke sign, functional equation, central value
@@ -43,6 +45,8 @@ Sources: Atkin–Li, *Invent. Math.* 48 (1978); Shimura, *Introduction to the Ar
 Automorphic Functions* (1971), §3.6; Kohnen–Zagier, *Invent. Math.* 64 (1981); Dokchitser,
 *Experiment. Math.* 13 (2004) `[memory]`. No named inputs. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex ModularForm TauCeti CongruenceSubgroup Matrix.SpecialLinearGroup

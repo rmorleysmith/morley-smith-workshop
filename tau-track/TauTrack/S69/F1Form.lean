@@ -1,6 +1,8 @@
-import TauTrack.S69.F1Lattice
-import TauTrack.S69.Eta26Form
-import TauTrack.S56.HalfPlaneLifts
+module
+
+public import TauTrack.S69.F1Lattice
+public import TauTrack.S69.Eta26Form
+public import TauTrack.S56.HalfPlaneLifts
 
 /-!
 # `f₁` as a cusp form of weight 2 on `Γ₁(144)`
@@ -27,6 +29,8 @@ is `χ₁₂(d) = (3/d)` (`charF_eq`, by multiplicativity of `(δ/d)` in `δ = 2
 `f₁ ∈ S₂(Γ₀(144), χ₁₂)` (`f1Form_mem_cuspFormCharSpace`). From the libraries: `L(f₁, s) = Σ aₙn^{−s}`
 on `Re s > 2`, `L(f₁, ·)` is entire, and Hecke's two-form functional equation at level 144 holds.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

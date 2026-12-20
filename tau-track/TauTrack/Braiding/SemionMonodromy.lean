@@ -1,4 +1,6 @@
-import TauTrack.Braiding.HeatSixteen
+module
+
+public import TauTrack.Braiding.HeatSixteen
 
 /-!
 # The monodromy of the semion equation (S76 §1z)
@@ -22,6 +24,8 @@ and computes how `SL₂(ℤ)` acts on them.
   the modular data of the semion (`SU(2)₁`, `c = 1`). A solution with `T`-eigenvalue `e(−1/24)`
   is a multiple of `χ₀` (`eq_smul_semionChar_zero`), and likewise for `χ₁`.
 -/
+
+@[expose] public section
 
 open Complex ModularForm
 open scoped Real

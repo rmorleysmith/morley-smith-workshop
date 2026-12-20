@@ -1,5 +1,7 @@
-import TauTrack.Corners.Embeddings.Saturation
-import TauTrack.MassFormula.ClassList
+module
+
+public import TauTrack.Corners.Embeddings.Saturation
+public import TauTrack.MassFormula.ClassList
 
 /-!
 # Gross's ternary lattice `S(O)` equals `⊕ ℤ τ₁` for every quaternion gluing
@@ -25,6 +27,8 @@ Gross's ternary lattice of `O` is
 Classical (recalled): B. Gross, *Heights and the special values of L-series* (1987), §1;
 J. Voight, *Quaternion Algebras*, §22.1. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 

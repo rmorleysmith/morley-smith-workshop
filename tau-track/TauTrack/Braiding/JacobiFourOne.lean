@@ -1,7 +1,9 @@
-import TauTrack.Braiding.LatticeJacobi
-import TauTrack.Siegel.JacobiDimBound
-import TauTrack.Siegel.ThetaJacobi
-import TauTrack.Braiding.JacobiMul
+module
+
+public import TauTrack.Braiding.LatticeJacobi
+public import TauTrack.Siegel.JacobiDimBound
+public import TauTrack.Siegel.ThetaJacobi
+public import TauTrack.Braiding.JacobiMul
 
 /-!
 # `J_{4,1}` is the line of the `E₈` root theta function (S76)
@@ -36,6 +38,8 @@ Classical: Eichler–Zagier, *The theory of Jacobi forms* (1985), Theorem 3.5 an
 `dim J_{4,1} = 1`, `J_{k,1} = 0` for odd `k`) and §7 (the Fourier–Jacobi coefficients of
 `Θ⁽²⁾_{E₈} = E⁽²⁾₄`, Witt 1941) `[memory]`. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex Module ZLattice
 open scoped Real RealInnerProductSpace

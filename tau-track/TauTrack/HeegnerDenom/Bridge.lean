@@ -2,11 +2,13 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.PeriodBridge.Basic
-import TauTrack.HeegnerBridge.Rationality
-import TauTrack.HeegnerBridge.ConjJ
-import TauTrack.HeegnerBridge.SystemConj
-import TauTrack.HeegnerBridge.Congruence.AwayInt
+module
+
+public import TauTrack.PeriodBridge.Basic
+public import TauTrack.HeegnerBridge.Rationality
+public import TauTrack.HeegnerBridge.ConjJ
+public import TauTrack.HeegnerBridge.SystemConj
+public import TauTrack.HeegnerBridge.Congruence.AwayInt
 
 /-!
 # Modular parametrisations with a denominator in the upper half-plane
@@ -36,6 +38,8 @@ from the zeros of `d`, and satisfy the weighted Weierstrass equation on all of `
 * `DenomBridge.param_J_smul`: under `FrickeBezout`, `base.param (J • τ) = conjPointC W (base.param τ)`
   for every `τ ∈ ℍ`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane WeierstrassCurve ComplexConjugate
 open TauCeti TauCeti.ModularForm

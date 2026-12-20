@@ -1,5 +1,7 @@
-import TauTrack.S73.HurwitzEichler
-import TauTrack.S73.GaussSquareClass
+module
+
+public import TauTrack.S73.HurwitzEichler
+public import TauTrack.S73.GaussSquareClass
 
 /-!
 # Gauss's three-squares formula from Eichler's count (S73 route B, B8)
@@ -23,6 +25,8 @@ For `D < 0` a fundamental discriminant and `𝒪` the Hurwitz order:
 Classical: Gauss (1801, *Disquisitiones* art. 291–292); Legendre (1798); the quaternionic proof
 through optimal embeddings is Venkov's (1929) and Eichler's (1955). No novelty is claimed.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

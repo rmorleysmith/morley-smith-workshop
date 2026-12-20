@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.NormalizeTrace
+module
+
+public import TauTrack.Corners.InertTwists.NormalizeTrace
 
 /-!
 # A mod-p test on the Gross-normalized points
@@ -11,6 +13,8 @@ Use a depth-one Kolyvagin place even if the prime occurs with high
 multiplicity in the half-amplitude. The final equivalence tests the
 joint assertion of strong BSD and the trace inclusion.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

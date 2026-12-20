@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.Petersson1719
+module
+
+public import TauTrack.Corners.ShaAmplitude.Petersson1719
 
 /-!
 # Certificates for the lattice index: central values from above, `Ω⁻` from below
@@ -31,6 +33,8 @@ inequality, `8π² ⟨f, f⟩ = (4q/c) Ω(W) Ω⁻(W)` where `c = t_{D₀}²/P` 
 The series is that of J. Cremona, *Algorithms for modular elliptic curves*, §2.13; the identity is
 D. Zagier's (Canad. Math. Bull. 28 (1985)). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve TauCeti MeasureTheory Set Filter
 open TauTrack.S75.TwistFricke (chiD)

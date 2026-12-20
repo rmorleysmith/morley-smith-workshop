@@ -1,20 +1,22 @@
-import TauTrack.Heegner.AlgebraicEndomorphism
-import TauTrack.Heegner.ModularPolynomialKronecker
-import TauTrack.Kolyvagin.RingClassTower
-import TauCeti.FieldTheory.Galois.Restriction
-import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible
-import TauCeti.NumberTheory.BinaryQuadraticForm.ComplexMultiplication
-import TauCeti.NumberTheory.BinaryQuadraticForm.HilbertClassPolynomial
-import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
-import TauCeti.NumberTheory.Chebotarev.Density.ResidueDegree
-import TauCeti.NumberTheory.Chebotarev.Density.SplitsCompletely
-import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RingClass.Field
-import TauCeti.NumberTheory.NumberField.Global.Orders.ClassNumber
-import TauCeti.NumberTheory.NumberField.Global.Orders.Functoriality
-import TauCeti.NumberTheory.NumberField.Global.Orders.Lattice
-import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor
-import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
-import TauCeti.NumberTheory.NumberField.ResidueDegree
+module
+
+public import TauTrack.Heegner.AlgebraicEndomorphism
+public import TauTrack.Heegner.ModularPolynomialKronecker
+public import TauTrack.Kolyvagin.RingClassTower
+public import TauCeti.FieldTheory.Galois.Restriction
+public import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Negligible
+public import TauCeti.NumberTheory.BinaryQuadraticForm.ComplexMultiplication
+public import TauCeti.NumberTheory.BinaryQuadraticForm.HilbertClassPolynomial
+public import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
+public import TauCeti.NumberTheory.Chebotarev.Density.ResidueDegree
+public import TauCeti.NumberTheory.Chebotarev.Density.SplitsCompletely
+public import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RingClass.Field
+public import TauCeti.NumberTheory.NumberField.Global.Orders.ClassNumber
+public import TauCeti.NumberTheory.NumberField.Global.Orders.Functoriality
+public import TauCeti.NumberTheory.NumberField.Global.Orders.Lattice
+public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor
+public import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+public import TauCeti.NumberTheory.NumberField.ResidueDegree
 
 /-!
 # Level-1 First Main Theorem of Complex Multiplication
@@ -49,6 +51,8 @@ Complex Multiplication without DVR isogeny reduction, using only:
 4. `sign_eq_of_inert_mul`: for an inert prime `ℓ ∤ f` and any level `f` where `Pic O_f` has an
    element of order `> 2`, `cmSign K hK ψ (f * ℓ) = cmSign K hK ψ f`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

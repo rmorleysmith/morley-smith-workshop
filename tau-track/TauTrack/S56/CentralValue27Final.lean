@@ -1,6 +1,8 @@
-import TauTrack.S56.CentralValue27Mellin
-import TauTrack.S56.CentralValue27Fermat
-import TauTrack.S56.BSD27Two
+module
+
+public import TauTrack.S56.CentralValue27Mellin
+public import TauTrack.S56.CentralValue27Fermat
+public import TauTrack.S56.BSD27Two
 
 /-!
 # The central value of `27a3`, and BSD for `27a3` from `#Ш = 1`
@@ -24,6 +26,8 @@ Hecke relations, the real period and now the central value) are proved; `#Ш = 1
 left. It is known (Rubin's theorem for CM curves with `L(E, 1) ≠ 0`, together with descents at 2
 and 3), and is not proved here.
 -/
+
+@[expose] public section
 
 namespace TauTrack.S56
 

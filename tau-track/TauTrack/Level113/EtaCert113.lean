@@ -3,13 +3,17 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level113.EtaCert113_Raw
-import TauTrack.HeegnerDenom.DeltaFormN
-import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
+module
+
+public import TauTrack.Level113.EtaCert113_Raw
+public import TauTrack.HeegnerDenom.DeltaFormN
+public import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
 
 /-!
 # Certified `q^190` tables for `pent`, `E₄`, `E₆` and their level-113 expansions
 -/
+
+@[expose] public section
 
 open PowerSeries
 open TauTrack.BSDLadder.X0ThirtySeven (zT)

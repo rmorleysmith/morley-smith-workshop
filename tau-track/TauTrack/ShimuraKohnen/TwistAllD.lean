@@ -1,8 +1,10 @@
-import TauTrack.ShimuraKohnen.TwistLocal
-import TauTrack.ShimuraKohnen.AdjointD
-import TauTrack.ShimuraKohnen.LiftUnfoldD
-import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factorization
-import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.BinaryForm
+module
+
+public import TauTrack.ShimuraKohnen.TwistLocal
+public import TauTrack.ShimuraKohnen.AdjointD
+public import TauTrack.ShimuraKohnen.LiftUnfoldD
+public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factorization
+public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.BinaryForm
 
 /-!
 # Uniform Kohnen–Zagier datum `kdD` for every fundamental discriminant `D < 0`
@@ -32,6 +34,8 @@ exact prime-discriminant factorization + Chinese Remainder Theorem + local Weil 
 Sources: Gross–Kohnen–Zagier, *Math. Ann.* 278 (1987), §I.2; Bruinier–Ono, *Adv. Math.* 246
 (2013), Prop. 3.2; Kohnen, *Math. Ann.* 271 (1985), §1.
 -/
+
+@[expose] public section
 
 open Complex TauCeti TauCeti.Multiquadratic
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

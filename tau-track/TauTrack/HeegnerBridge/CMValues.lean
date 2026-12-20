@@ -1,5 +1,7 @@
-import TauTrack.HeegnerBridge.Rationality
-import TauTrack.Heegner.MainTheoremCM
+module
+
+public import TauTrack.HeegnerBridge.Rationality
+public import TauTrack.Heegner.MainTheoremCM
 
 /-!
 # Values at CM points of functions on `X₀(N)`
@@ -30,6 +32,8 @@ no level-specific identity enters.
 * `RatExpr.psi_value`, `RatExpr.artin_value`, `RatExpr.D_ne_zero_artin`.
 * `RatExpr.eq_of_j_eq_of_jN_eq`: where `D ≠ 0`, the value of `F` depends on `(j, j(N·))` only.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField
 open TauCeti TauCeti.ModularForm FixedDetMatrices

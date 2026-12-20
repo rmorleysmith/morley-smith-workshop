@@ -1,5 +1,7 @@
-import TauTrack.MassFormula.Uniform
-import TauTrack.MassFormula.LocalCountUniform
+module
+
+public import TauTrack.MassFormula.Uniform
+public import TauTrack.MassFormula.LocalCountUniform
 
 /-!
 # Eichler's mass formula and the class number for every prime, with no local hypothesis
@@ -26,6 +28,8 @@ Classical (recalled): M. Eichler (1955); M. Deuring (1950); A. Pizer (1980); B. 
 J.-P. Serre, *Trees* (1980), ch. II.1; J. Voight, *Quaternion Algebras*, ch. 17, 25 and 42. No
 novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion
 open scoped ArithmeticFunction.sigma

@@ -1,6 +1,8 @@
-import TauTrack.S73.OptimalEmbeddingsPic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.RingTheory.ClassGroup.Basic
+module
+
+public import TauTrack.S73.OptimalEmbeddingsPic
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.RingTheory.ClassGroup.Basic
 
 /-!
 # Counting optimal embeddings: orbits and stabilisers (S73 route B, B6–B7, generic)
@@ -23,6 +25,8 @@ definiteness or maximality is assumed here).
 Classical: the orbit–stabiliser theorem; for optimal embeddings, Eichler (1955) and Vignéras
 (1980, Ch. III §5) count `Emb/𝒪ˣ` this way.
 -/
+
+@[expose] public section
 
 open scoped nonZeroDivisors
 

@@ -1,4 +1,6 @@
-import TauTrack.GrossZagier.GrossTraceAllD
+module
+
+public import TauTrack.GrossZagier.GrossTraceAllD
 
 /-!
 # The trace of `Θ_K · E₁^{(N, D)}` when the level and the discriminant share their primes
@@ -20,6 +22,8 @@ evaluates the trace in the opposite case, `|D| ∣ N` with every prime of `N` di
   trace is `N · Θ_K(z) · Θ_K(e z)`, stated through its `q`-expansion: the `k`-th coefficient is
   `N · Σ_j a(k − e j) · a(j)`, `a` the coefficients of `Θ_K`.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane Matrix Matrix.SpecialLinearGroup CongruenceSubgroup
 open TauTrack.S75.TwistFricke (chiD)

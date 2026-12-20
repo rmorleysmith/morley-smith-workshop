@@ -1,6 +1,8 @@
-import TauTrack.BSDLadder.Rank389Mellin
-import TauTrack.S56.EulerCoeffBad
-import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
+module
+
+public import TauTrack.BSDLadder.Rank389Mellin
+public import TauTrack.S56.EulerCoeffBad
+public import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
 
 /-!
 # Rank two for 389a1: `L″(E, 1) > 0` and the rank clause of BSD, under S52's modularity input
@@ -58,6 +60,8 @@ Lane D of the 8 Dec 2026 push (round 2).
 `BSDLadder/Coeffs389/Proof.lean` (Kronecker certificate to `q⁶⁵⁰`). The conditional statements of this file
 are kept as stated; they are the steps of that proof.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Real WeierstrassCurve TauCeti HeckeRing.GL2 ArithmeticFunction Filter

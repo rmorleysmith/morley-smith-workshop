@@ -3,11 +3,13 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.KolyvaginDeep.Interface
-import TauTrack.KolyvaginDeep.Induction
-import TauTrack.KolyvaginDeep.FiniteSingularDeep
-import TauTrack.KolyvaginDeep.ChebotarevDeep
-import TauTrack.KolyvaginDeep.SelmerConjPow
+module
+
+public import TauTrack.KolyvaginDeep.Interface
+public import TauTrack.KolyvaginDeep.Induction
+public import TauTrack.KolyvaginDeep.FiniteSingularDeep
+public import TauTrack.KolyvaginDeep.ChebotarevDeep
+public import TauTrack.KolyvaginDeep.SelmerConjPow
 
 /-!
 # Kolyvagin's theorem at arbitrary depth `n`
@@ -39,6 +41,8 @@ Bookkeeping structure inspired by the cyclotomic depth-`n` descent in `lsernau/g
 The elliptic-curve Heegner, local Tate duality, and Galois-cohomology arguments are ours, following
 Kolyvagin (1990), Gross (1991), and McCallum (1991).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ContCohomology TauCeti.ClassFieldTheory
   TauCeti.GlobalNumberFields TauCeti.Multiquadratic MonoidAlgebra IsDedekindDomain

@@ -1,7 +1,9 @@
-import TauTrack.Braiding.HurwitzTheta
-import TauTrack.Braiding.ShimuraRayJoint
-import TauTrack.Braiding.Condensation
-import TauCeti.NumberTheory.Modular.FareySymbol.Generators
+module
+
+public import TauTrack.Braiding.HurwitzTheta
+public import TauTrack.Braiding.ShimuraRayJoint
+public import TauTrack.Braiding.Condensation
+public import TauCeti.NumberTheory.Modular.FareySymbol.Generators
 
 /-!
 # The Hurwitz theta series is a cusp form on `Γ₀(2)` (S76)
@@ -42,6 +44,8 @@ Classical: Schoeneberg (1939) and Hecke (1940) for harmonic theta series on `Γ�
 (1955) for quaternion orders; the generation of `Γ₀(2)` is classical, here through Kulkarni's
 Farey symbols (1991) in TauCeti. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex
 open UpperHalfPlane hiding I

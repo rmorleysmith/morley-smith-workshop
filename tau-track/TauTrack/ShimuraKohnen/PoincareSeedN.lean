@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.PoincareSeed
-import TauTrack.ShimuraKohnen.PoincarePairing
+module
+
+public import TauTrack.ShimuraKohnen.PoincareSeed
+public import TauTrack.ShimuraKohnen.PoincarePairing
 
 /-!
 # Round 15, phase A: the seed at `(n, r)` and the components of `P_{(n,r)}`
@@ -31,6 +33,8 @@ No named inputs. No novelty is claimed.
 Sources: Eichler–Zagier, *The theory of Jacobi forms* (1985), §§1–2, §5 `[memory]`;
 Gross–Kohnen–Zagier, *Math. Ann.* 278 (1987), §II.2 `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory
 open scoped Real ComplexConjugate Interval MatrixGroups

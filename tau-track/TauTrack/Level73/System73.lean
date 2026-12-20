@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.SystemDenom
-import TauTrack.Level73.BasePoint73
-import TauTrack.Level73.Modularity73
+module
+
+public import TauTrack.HeegnerDenom.SystemDenom
+public import TauTrack.Level73.BasePoint73
+public import TauTrack.Level73.Modularity73
 
 /-!
 # The Heegner point system of `73a1` over `Kneg2 = ℚ(√−2)`
@@ -25,6 +27,8 @@ Instantiates the general denominator Heegner-system theorem (`ringClassHeegnerPo
 * **`ringClassHeegnerPoints73`**: `RingClassHeegnerPoints finrank_Kneg2 hdiscr_Kneg2 σ₀ E73Q p
   badPrimes73 hasGoodReductionAt_E73Q_of_not_mem (-1) yK73` with no hypotheses.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex WeierstrassCurve IsDedekindDomain ModularForm

@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.SharpPrimary
+module
+
+public import TauTrack.Corners.InertTwists.SharpPrimary
 
 /-!
 # Divide first, then test at depth one
@@ -11,6 +13,8 @@ A lower divisibility at the Gross level already divides every trace
 point by the signed half-amplitude. This uses only the inclusion of the
 torsion layer in Sha and the square bound for individual coordinates.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

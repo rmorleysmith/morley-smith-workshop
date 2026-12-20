@@ -1,10 +1,12 @@
-import TauTrack.GrossZagier.TunnellQuaternions
-import TauTrack.GrossZagier.GrossGenus
-import TauTrack.GrossZagier.GrossTraceLocal
-import TauTrack.S73.HurwitzGauss
-import TauTrack.S73.ThreeSquaresMod8
-import TauTrack.S73.HurwitzEichler
-import Mathlib.Tactic
+module
+
+public import TauTrack.GrossZagier.TunnellQuaternions
+public import TauTrack.GrossZagier.GrossGenus
+public import TauTrack.GrossZagier.GrossTraceLocal
+public import TauTrack.S73.HurwitzGauss
+public import TauTrack.S73.ThreeSquaresMod8
+public import TauTrack.S73.HurwitzEichler
+public import Mathlib.Tactic
 
 /-!
 # Level-32 Pizer orders, bimodules, oriented embeddings, and `coeff32` expansion
@@ -14,6 +16,8 @@ fundamental discriminant `-n` for squarefree `n ≡ 3 (mod 8)`, the three-square
 `r₃(n) = 4(e₁(n) + 3 e₂(n))`, level-32 Pizer orders `R₁, R₂` and connecting bimodules,
 oriented optimal embeddings `EmbPos`, orthogonal splitting, and the `coeff32` sum over bimodules.
 -/
+
+@[expose] public section
 
 open Quaternion Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   TauCeti PowerSeries NumberField

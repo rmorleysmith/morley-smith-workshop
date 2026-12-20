@@ -1,8 +1,10 @@
-import TauTrack.FontaineLaffaille.WildGalois
-import Mathlib.NumberTheory.Wilson
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.RingTheory.RootsOfUnity.Lemmas
-import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+module
+
+public import TauTrack.FontaineLaffaille.WildGalois
+public import Mathlib.NumberTheory.Wilson
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.RingTheory.RootsOfUnity.Lemmas
+public import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
 
 /-!
 # Serre's fundamental character: `σ(π)/π ≡ ω(σ)` for `π^{p−1} = −p`
@@ -22,6 +24,8 @@ is the mod-`p` cyclotomic character, on all of `G_{ℚ_p}`.
 
 Classical: Fontaine–Laffaille (1982); Serre (1972) for the fundamental character.
 -/
+
+@[expose] public section
 
 open IsLocalRing
 open scoped Valued

@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level109.X0OneHundredNine
-import TauTrack.BSDLadder.PrimeLevelCurve
+module
+
+public import TauTrack.Level109.X0OneHundredNine
+public import TauTrack.BSDLadder.PrimeLevelCurve
 
 /-!
 # Eichler–Shimura and modularity for `109a1 = [1, −1, 0, −8, −7]`
@@ -17,6 +19,8 @@ attached newform `cusp109` / `newform109`:
 * `modularity_E109Q`: **`(E109Q.LFunction n : ℂ) = (qExpansion 1 cusp109).coeff n`** for every `n`.
 * `heckeT_cusp109_prime`: Hecke eigenform relation at every prime `ℓ ≠ 109`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open PowerSeries WeierstrassCurve TauCeti TauCeti.ModularForm FixedDetMatrices HeckeRing.GL2

@@ -1,5 +1,7 @@
-import TauTrack.HodgeRho.PsiCrossCancel
-import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.NormLeOneLipschitz
+module
+
+public import TauTrack.HodgeRho.PsiCrossCancel
+public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.NormLeOneLipschitz
 
 /-!
 # The geometric half of the lattice model: Mathlib's fundamental cone and `z₁^k |z₂|^{2j}`
@@ -36,6 +38,8 @@ whether Mathlib's embedding at `w₁` is `τ` or `τ̄`.
 
 Classical sources: Hecke (1918, 1920); Lang, *Algebraic Number Theory*, Ch. VI §3.
 -/
+
+@[expose] public section
 
 open NumberField MeasureTheory Bornology Module NumberField.InfinitePlace
 open NumberField.mixedEmbedding NumberField.mixedEmbedding.fundamentalCone

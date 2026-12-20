@@ -1,6 +1,8 @@
-import TauTrack.S52.Rank11
-import TauTrack.S52.Cubic108
-import TauTrack.S52.ParityCube
+module
+
+public import TauTrack.S52.Rank11
+public import TauTrack.S52.Cubic108
+public import TauTrack.S52.ParityCube
 
 /-!
 # The curve `y² + y = x³` has rank 0: the descent image is trivial
@@ -24,6 +26,8 @@ The curve is 3-isogenous to the Fermat cubic `x³ + y³ = 1`; the isogeny is not
 S52 queue row 6b (`docs/S52-PROGRESS.md`). The proof is `Rank11.lean` with one change: two primes
 are removed from `S`, not one.
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open TauTrack.S51 (placesAboveTwo valuation_two_of_notMem NormClass)

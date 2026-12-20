@@ -1,6 +1,8 @@
-import TauCeti.RepresentationTheory.Homological.ContCohomology.Sah
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.DivisionField
-import TauTrack.LargeImage.QuadraticImage
+module
+
+public import TauCeti.RepresentationTheory.Homological.ContCohomology.Sah
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.DivisionField
+public import TauTrack.LargeImage.QuadraticImage
 
 /-!
 # Restriction to `G_{K(E[p])}` is injective on `H¹(G_K, E[p])`
@@ -28,6 +30,8 @@ division field `K(E[p])` (`explicitRes1_divisionField_injective`). For 11a1 over
 Classical: Sah (1968); the step of Kolyvagin's argument that embeds `H¹(K, E[p])` into
 `Hom(G_{K(E[p])}, E[p])` (Gross, *Kolyvagin's work on modular elliptic curves*, Prop. 9.1).
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.ContCohomology
 

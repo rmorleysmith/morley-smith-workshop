@@ -3,14 +3,18 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level113.Newform113
-import TauTrack.Level113.X0113_Raw
-import TauTrack.BSDLadder.ThetaParam
-import TauTrack.Level113.EtaCert113
+module
+
+public import TauTrack.Level113.Newform113
+public import TauTrack.Level113.X0113_Raw
+public import TauTrack.BSDLadder.ThetaParam
+public import TauTrack.Level113.EtaCert113
 
 /-!
 # `X₀(113)` covers `113a1`: weight-4 parametrization and weight-20 Weierstrass identity
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

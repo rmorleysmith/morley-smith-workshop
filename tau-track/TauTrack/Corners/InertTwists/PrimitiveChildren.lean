@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.BoundedShadow
-import TauTrack.Corners.InertTwists.SilentSingletons
+module
+
+public import TauTrack.Corners.InertTwists.BoundedShadow
+public import TauTrack.Corners.InertTwists.SilentSingletons
 
 /-!
 # What failure of the quadratic bound forces on a primitive even support
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

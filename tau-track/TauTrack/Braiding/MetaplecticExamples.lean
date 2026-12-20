@@ -1,6 +1,8 @@
-import TauTrack.Braiding.Metaplectic
-import TauTrack.Braiding.CodeMacWilliams
-import TauCeti.NumberTheory.ModularForms.DedekindEta.Transformation
+module
+
+public import TauTrack.Braiding.Metaplectic
+public import TauTrack.Braiding.CodeMacWilliams
+public import TauCeti.NumberTheory.ModularForms.DedekindEta.Transformation
 
 /-!
 # Odd rank in examples: semions, `ℤ³`, and `η` (S76)
@@ -23,6 +25,8 @@ The metaplectic theory of `Metaplectic` applied to the corpus's examples.
   `etaChar` (`eta_mslash`): `s ↦ e(−1/8)`, `t ↦ e(1/24)`. The `24` of `η` is the order of `t` in
   that character.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding.Metaplectic
 

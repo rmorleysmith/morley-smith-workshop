@@ -3,7 +3,9 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.KolyvaginDeep.KolyvaginPlacePow
+module
+
+public import TauTrack.KolyvaginDeep.KolyvaginPlacePow
 
 /-!
 # Depth-`n` level inclusions, global reciprocity, and the finite–singular inequality
@@ -33,6 +35,8 @@ Provides the arithmetic-cohomological core of Stage 2 for Kolyvagin's theorem at
      with `h1PowIncl_kappa_eq_pow_nsmul` to establish
      `singDiv p N (U N ℓ) (loc_ℓ κ_{s, N}) ≤ divExp p N (loc_ℓ κ_{s \ {ℓ}, N})`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.KolyvaginDeep
 

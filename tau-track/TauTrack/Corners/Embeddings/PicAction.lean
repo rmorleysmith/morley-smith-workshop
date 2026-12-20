@@ -1,7 +1,9 @@
-import TauTrack.Corners.Embeddings.RamifiedPrime
-import TauTrack.Corners.Trace.ClassGroup
-import TauTrack.GrossZagier.QuadFieldConj
-import Mathlib.GroupTheory.GroupAction.Quotient
+module
+
+public import TauTrack.Corners.Embeddings.RamifiedPrime
+public import TauTrack.Corners.Trace.ClassGroup
+public import TauTrack.GrossZagier.QuadFieldConj
+public import Mathlib.GroupTheory.GroupAction.Quotient
 
 /-!
 # The unit-conjugation quotient, Atkin–Lehner involution, and free `Pic(O_d)` action
@@ -37,6 +39,8 @@ This module constructs the group actions underlying Eichler's optimal-embedding 
 Classical (recalled): M. Eichler (1955); J. Voight, *Quaternion Algebras*, §30.3–30.4. No novelty is
 claimed.
 -/
+
+@[expose] public section
 
 open Quaternion
 open scoped nonZeroDivisors

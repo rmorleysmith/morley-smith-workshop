@@ -1,6 +1,8 @@
-import TauTrack.S56.RungMultiplicative
-import Mathlib.NumberTheory.Zsqrtd.QuadraticReciprocity
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
+module
+
+public import TauTrack.S56.RungMultiplicative
+public import Mathlib.NumberTheory.Zsqrtd.QuadraticReciprocity
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
 /-!
 # The Euler factors of the rungs at `i`
@@ -27,6 +29,8 @@ The primes of `ℤ[i]` above an inert prime are Mathlib's
 S54's `gauss32`. These are the Euler factors of Hecke's `L(ψʲ, s)` (classical); the statements here
 are for the lattice sums of this corpus. S56 stage 4(d) (`docs/S56-PLAN.md`).
 -/
+
+@[expose] public section
 
 open Finset
 

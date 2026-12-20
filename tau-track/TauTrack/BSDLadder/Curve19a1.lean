@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.X0Nineteen
-import TauTrack.BSDLadder.GenusOneRankZero
+module
+
+public import TauTrack.BSDLadder.X0Nineteen
+public import TauTrack.BSDLadder.GenusOneRankZero
 
 /-!
 # The curve 19a1: its newform, modularity, and `L(19a1, 1) > 0`
@@ -31,6 +33,8 @@ level 19.
 Classical sources: M. Eichler (1954), G. Shimura (1958); G. Ligozat (1975) for `X₀(19)`
 (`[memory]`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open WeierstrassCurve TauCeti HeckeRing.GL2

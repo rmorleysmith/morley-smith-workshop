@@ -3,9 +3,11 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.KolyvaginDeep.KolyvaginPlacePow
-import TauTrack.LocalTamagawa.DescentVanishing
-import TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport
+module
+
+public import TauTrack.KolyvaginDeep.KolyvaginPlacePow
+public import TauTrack.LocalTamagawa.DescentVanishing
+public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport
 
 /-!
 # Local vanishing and Galois-conjugation invariance of `Sel_{p^M}(E/K)`
@@ -22,6 +24,8 @@ Provides the two local-global support pillars needed by `TauTrack.KolyvaginDeep.
 * `torsionRes_sepEquiv_injective_pow`, `torsionRes_sepEquiv_mem_selmerGroup_pow`,
   `galoisConj_kummerMap_eq_map_pow`: `p^n`-level descent helpers between `ℚ` and `K`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ContCohomology TauCeti.ClassFieldTheory
   TauCeti.GlobalNumberFields IsDedekindDomain IsLocalRing NumberField ValuativeRel

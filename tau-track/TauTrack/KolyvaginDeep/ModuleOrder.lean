@@ -3,12 +3,14 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Data.ZMod.Units
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.GroupTheory.Sylow
-import TauCeti.RingTheory.Length
+module
+
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.Data.ZMod.Units
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.GroupTheory.Sylow
+public import TauCeti.RingTheory.Length
 
 /-!
 # Order exponents, module lengths, and local duality over `ℤ/p^N`
@@ -31,6 +33,8 @@ Bookkeeping structure inspired by the cyclotomic depth-`n` Kolyvagin module-leng
 `lsernau/grh-lean` (Apache 2.0, after Alpöge/Rubin), adapted directly to `ZMod (p^N)`-modules for
 elliptic-curve Heegner cohomology.
 -/
+
+@[expose] public section
 
 namespace TauTrack.KolyvaginDeep
 

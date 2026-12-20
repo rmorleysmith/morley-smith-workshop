@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level73.X0SeventyThree
-import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
+module
+
+public import TauTrack.Level73.X0SeventyThree
+public import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
 
 /-!
 # Certified level-73 modular-form identities for the denominator bridge and CM base point
@@ -23,6 +25,8 @@ certificates:
   `∑ c_{i,j} (4 G73MF − 3 F73MF)^i · F73MF^(6 − i) · η_{10 + 2j, 14 − 2j} = 0`,
   relating `X = 4x − 3` and `t = (η / η₇₃)²` algebraically for the exact CM evaluation at `τ_K`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

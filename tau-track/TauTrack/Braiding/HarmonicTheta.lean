@@ -1,7 +1,9 @@
-import TauTrack.Braiding.Metaplectic
-import TauCeti.Analysis.SpecialFunctions.Gaussian.Harmonic
-import TauCeti.Analysis.Distribution.SchwartzSpace.ZLattice
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.SqrtTwoCubic
+module
+
+public import TauTrack.Braiding.Metaplectic
+public import TauCeti.Analysis.SpecialFunctions.Gaussian.Harmonic
+public import TauCeti.Analysis.Distribution.SchwartzSpace.ZLattice
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.SqrtTwoCubic
 
 /-!
 # Harmonic theta series in every rank (S76 §1j)
@@ -42,6 +44,8 @@ here are stated for such combinations.
   with the Weil representation of three semions, and its `0`-component is
   `4 ∑_{k ∈ ℤ³} P₄(k) q^{‖k‖²}`.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Module
 open scoped FourierTransform LineDeriv Real RealInnerProductSpace SchwartzMap UpperHalfPlane

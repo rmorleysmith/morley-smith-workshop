@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level73.Modularity73
-import TauTrack.IsogenyBSD.Class17a
-import TauTrack.CongruentDescent.ShaDescent
-import TauTrack.S56.ShaTransfer
+module
+
+public import TauTrack.Level73.Modularity73
+public import TauTrack.IsogenyBSD.Class17a
+public import TauTrack.CongruentDescent.ShaDescent
+public import TauTrack.S56.ShaTransfer
 
 /-!
 # `Ш(73a1)[2] = 0` and the 2-isogeny `73a1 → 73a2`
@@ -43,6 +45,8 @@ This module proves **`AddSubgroup.torsionBy E73Q.sha 2 = ⊥`** (`Ш(73a1)[2] = 
      `eq_zero_of_two_nsmul_of_shafarevichTateGroupKer` yields `Ш(E_{6,73})[2] = 0`, which
      transports to `E73Q` via `ShaTransfer.torsionBy_sha_eq_bot_of_variableChange`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 open TauCeti TauCeti.Isogeny TauCeti.GlobalNumberFields

@@ -1,6 +1,8 @@
-import TauTrack.SiegelNoether.NoetherGenusTwo
-import TauTrack.SiegelNoether.NoetherOrbifold
-import TauTrack.Siegel.KaehlerCalculus
+module
+
+public import TauTrack.SiegelNoether.NoetherGenusTwo
+public import TauTrack.SiegelNoether.NoetherOrbifold
+public import TauTrack.Siegel.KaehlerCalculus
 
 /-!
 # All-genera Noether charges, the Kähler–Casimir energy, and Siegel's geodesic equation
@@ -44,6 +46,8 @@ directly to the Siegel Kähler metric (`Kaehler`, `KaehlerCalculus`).
    * `isSiegelGeodesic_fin1_iff`: on `1 × 1` matrices `IsSiegelGeodesic` is equivalent to
      `NoetherOrbifold.IsGeodesic`.
 -/
+
+@[expose] public section
 
 open Matrix
 

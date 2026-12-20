@@ -1,4 +1,6 @@
-import TauTrack.TernarySplit.BrandtQuatUnits
+module
+
+public import TauTrack.TernarySplit.BrandtQuatUnits
 
 /-!
 # Indices of quaternion lattices and Gram determinants
@@ -26,6 +28,8 @@ Classical (recalled): the discriminant of a sublattice is the index squared time
 for quaternion ideals, `[O : I]` = `nrd(I)²` (Voight, *Quaternion Algebras*, §16.4). No novelty is
 claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 

@@ -1,4 +1,6 @@
-import TauTrack.Zeta12.MixedProduct
+module
+
+public import TauTrack.Zeta12.MixedProduct
 
 /-!
 # The ladder for `E_i × E_ρ`: the bottom rung over `ℂ`, and the rungs over finite fields
@@ -27,6 +29,8 @@ over `𝔽_q`, and `ρ = 2 + rank Hom_{𝔽_q}` as over `ℂ`. So over `𝔽_p` 
 `𝔽_{p²}` it reaches `6 = b₂`, a supersingular abelian surface (Shioda), above the ceiling `4` of
 characteristic `0`.
 -/
+
+@[expose] public section
 
 open Polynomial
 

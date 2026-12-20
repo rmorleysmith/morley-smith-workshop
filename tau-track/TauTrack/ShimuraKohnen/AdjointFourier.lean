@@ -1,4 +1,6 @@
-import TauTrack.ShimuraKohnen.LiftAdjoint
+module
+
+public import TauTrack.ShimuraKohnen.LiftAdjoint
 
 /-!
 # Stage (d1) of Kohnen–Zagier at `D = −4`: the `u`-integral of the adjoint
@@ -25,6 +27,8 @@ Shintani–Kohnen adjoint (Kohnen–Zagier §II) at the coefficient `D = 4`.
 Sources: Kohnen–Zagier, *Invent. Math.* 64 (1981), §II; Zagier, *Invent. Math.* 30 (1975)
 `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.OddBSD
+module
+
+public import TauTrack.Corners.InertTwists.OddBSD
 
 /-!
 # The half-amplitude index as a group
@@ -14,6 +16,8 @@ as an abelian group is a stronger prediction than the order formula
 when the index is not squarefree. No implication in the reverse
 direction or assertion about the tower witness is made.
 -/
+
+@[expose] public section
 
 open TauCeti WeierstrassCurve TauTrack.BSDBridge
 

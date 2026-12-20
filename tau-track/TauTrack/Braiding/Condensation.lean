@@ -1,4 +1,6 @@
-import TauTrack.Braiding.Weil
+module
+
+public import TauTrack.Braiding.Weil
 
 /-!
 # Condensation: the Weil operators of `H^⊥/H` from those of `A` (S76)
@@ -21,6 +23,8 @@ So the condensed theory's characters `R χ` transform by the condensed modular d
 unchanged: TauCeti's `gaussSign_orthogonalQuotient` says `e(σ/8)` is the same for `A` and `B`
 (`condense_modular`, through the braidings of `Weil.lean`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

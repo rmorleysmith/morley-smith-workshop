@@ -1,7 +1,9 @@
-import TauTrack.Corners.Embeddings.GrossLink
-import TauTrack.MassFormula.UniformComplete
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import Mathlib.GroupTheory.Perm.Cycle.Type
+module
+
+public import TauTrack.Corners.Embeddings.GrossLink
+public import TauTrack.MassFormula.UniformComplete
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Mathlib.GroupTheory.Perm.Cycle.Type
 
 /-!
 # The ramified prime ideal `𝔓_i`, the Atkin–Lehner involution, and `p`-part factoring
@@ -42,6 +44,8 @@ at the ramified prime `p` falls out without any per-level certificates:
 Classical (recalled): M. Eichler (1955); M. Deuring (1950); J. Voight, *Quaternion Algebras*,
 §13.3, §18.5, and §30.4. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 

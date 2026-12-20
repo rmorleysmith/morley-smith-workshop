@@ -1,4 +1,6 @@
-import TauTrack.S69.EtaCharMul
+module
+
+public import TauTrack.S69.EtaCharMul
 
 /-!
 # The Shimura integrand: weights differing by one, characters multiplying
@@ -21,6 +23,8 @@ makes `H(z) y^{−1} E_φ(z, s)` invariant under `Γ₀(N)`.
 `charSpace_smul` is the pointwise form `f(γz) = χ(d)(cz + d)^k f(z)` of membership in
 TauCeti's `functionCharSpace`.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.ModularForm UpperHalfPlane ModularGroup CongruenceSubgroup
 open scoped UpperHalfPlane MatrixGroups ComplexConjugate

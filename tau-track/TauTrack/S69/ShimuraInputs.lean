@@ -1,9 +1,11 @@
-import TauTrack.S69.ShimuraUnfold
-import TauTrack.S69.ShimuraLink
-import TauTrack.S69.F1Form
-import TauTrack.S69.Eta26Form
-import TauTrack.RankinSelberg.StripLIntegral
-import Mathlib.NumberTheory.ModularForms.Bounds
+module
+
+public import TauTrack.S69.ShimuraUnfold
+public import TauTrack.S69.ShimuraLink
+public import TauTrack.S69.F1Form
+public import TauTrack.S69.Eta26Form
+public import TauTrack.RankinSelberg.StripLIntegral
+public import Mathlib.NumberTheory.ModularForms.Bounds
 
 /-!
 # The two inputs of the Shimura unfolding, for cusp forms and for `f₁`, `f₂`
@@ -35,6 +37,8 @@ is `η = χ₁₂ χ̄₋₃` on `(ℤ/144)ˣ` (`etaShimura`), which agrees with
 and, by `ShimuraLink`, `E(z, s) = 144^{−s} · twistSeries (144 z) (r ↦ η(r₂)) s`
 (`integral_shimura_f1_f2_twist`).
 -/
+
+@[expose] public section
 
 open MeasureTheory Filter Asymptotics UpperHalfPlane ModularForm TauCeti TauCeti.ModularForm
 open CongruenceSubgroup Complex

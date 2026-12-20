@@ -1,4 +1,6 @@
-import TauTrack.FontaineLaffaille.RankTwoNonsplit
+module
+
+public import TauTrack.FontaineLaffaille.RankTwoNonsplit
 
 /-!
 # Dévissage in length two: `T*` on every strict extension of rank-one objects
@@ -27,6 +29,8 @@ A *strict short exact sequence* `0 → A → E → B → 0` of filtered Frobeniu
 
 Classical: Fontaine–Laffaille (1982), exactness of `T*` on `MF_tor^{[0, p−2]}` by dévissage.
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule
 open scoped Valued

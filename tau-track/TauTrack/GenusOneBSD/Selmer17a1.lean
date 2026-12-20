@@ -1,12 +1,14 @@
-import TauTrack.BSDLadder.Curve17a1
-import TauTrack.BSDBridge.AnalyticCurves
-import TauTrack.S51.ShaTwo
-import TauTrack.S52.ParityObstruction
-import TauTrack.S56.ShaTransfer
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import Mathlib.NumberTheory.Padics.Hensel
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+module
+
+public import TauTrack.BSDLadder.Curve17a1
+public import TauTrack.BSDBridge.AnalyticCurves
+public import TauTrack.S51.ShaTwo
+public import TauTrack.S52.ParityObstruction
+public import TauTrack.S56.ShaTransfer
+public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+public import Mathlib.NumberTheory.Padics.Hensel
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 
 /-!
 # The 2-Selmer group of 17a1, rank 0, `Ш(17a1)[2] = 0`, and unconditional `WeakBSD`
@@ -42,6 +44,8 @@ with `disc f = −2⁸ · 17⁴` and `Δ = −2¹² · 17⁴`. Its étale algebr
   - `sha_torsionBy_two_curve17a1Model`, `sha_torsionBy_two_E17Q`: **`Ш(17a1)[2] = 0`**;
   - `weakBSD_curve17a1`: **unconditional `FormalConjectures.WeakBSD` for `17a1`.**
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open TauTrack.BSDLadder

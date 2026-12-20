@@ -1,7 +1,9 @@
-import TauTrack.Braiding.WeilOwn
-import TauTrack.Braiding.Twist
-import TauTrack.Braiding.Milgram
-import TauTrack.Braiding.RankOne
+module
+
+public import TauTrack.Braiding.WeilOwn
+public import TauTrack.Braiding.Twist
+public import TauTrack.Braiding.Milgram
+public import TauTrack.Braiding.RankOne
 
 /-!
 # The modular data of a braiding is the Weil representation (S76)
@@ -42,6 +44,8 @@ The twists of the last two come from `AbelianCocycle.quadForm` (`Twist.lean`).
 * B. Bakalov and A. Kirillov Jr., *Lectures on tensor categories and modular functors*, AMS (2001),
   §3.1.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

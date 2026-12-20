@@ -1,5 +1,7 @@
-import TauTrack.S54.GaussSeries
-import Mathlib.Data.Int.Interval
+module
+
+public import TauTrack.S54.GaussSeries
+public import Mathlib.Data.Int.Interval
 
 /-!
 # Power series of lattice sums
@@ -23,6 +25,8 @@ involutions between sets of lattice points (`Level27Series.lean`).
 
 S54 strand C, stage 4 at level 27 (CS-C4-27 in `docs/S54-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

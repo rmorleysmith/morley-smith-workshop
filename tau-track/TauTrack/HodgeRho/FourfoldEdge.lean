@@ -1,5 +1,7 @@
-import TauTrack.HodgeRho.PsiCrossHecke
-import TauTrack.HodgeRho.AlphaBeta
+module
+
+public import TauTrack.HodgeRho.PsiCrossHecke
+public import TauTrack.HodgeRho.AlphaBeta
 
 /-!
 # The edge for `α²`, `β²` and `Ψ²`: Hecke cancellation for the fourfold's characters
@@ -37,6 +39,8 @@ are reached here through `K` instead.
 Classical sources: Hecke, *Eine neue Art von Zetafunktionen …* I, II (1918, 1920); Landau (1918)
 for the partial-sum bound; Lang, *Algebraic Number Theory*, Ch. VI §3.
 -/
+
+@[expose] public section
 
 open NumberField NumberField.mixedEmbedding NumberField.mixedEmbedding.fundamentalCone Module
 open scoped Pointwise nonZeroDivisors

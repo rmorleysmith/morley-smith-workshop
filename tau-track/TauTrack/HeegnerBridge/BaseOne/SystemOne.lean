@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.BaseOne.FrobCongOne
+module
+
+public import TauTrack.HeegnerBridge.BaseOne.FrobCongOne
 
 /-!
 # Level-free class-number-one Heegner system (`RingClassHeegnerPoints`)
@@ -35,6 +37,8 @@ base datum `base : HeegnerBaseOne B F K hK`, WITHOUT requiring `H.cls 1 ≠ H.cl
   divisors of `bridgeDenomInt B` and `baseOneSmallPrimes N K` to a base set `B₀`.
 * `ringClassHeegnerPointsOfBase`: fully automatic constructor with NO `AwayInt` hypothesis.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField WeierstrassCurve
 open IsDedekindDomain

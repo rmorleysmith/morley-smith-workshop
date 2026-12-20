@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TraceSupport
-import TauTrack.Corners.InertTwists.DerivativeCongruence
+module
+
+public import TauTrack.Corners.InertTwists.TraceSupport
+public import TauTrack.Corners.InertTwists.DerivativeCongruence
 
 /-!
 # All levels supported on primes killing the divided trace
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

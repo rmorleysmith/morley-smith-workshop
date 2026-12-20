@@ -2,11 +2,13 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.LinearAlgebra.Projectivization.Action
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import TauCeti.GroupTheory.TriangleGroup.Polyhedral
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.Projectivization.Action
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import TauCeti.GroupTheory.TriangleGroup.Polyhedral
+public import Mathlib.Tactic.FinCases
 
 /-!
 # The four directions and the tetrahedral action
@@ -16,6 +18,8 @@ The square corner exchanges 0 with 1 and 2 with 3. The hexagonal
 corner cycles 0, 1, 2. The two matrices below are the reductions of
 S and ST used in `Corners/Integers/Platonic`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

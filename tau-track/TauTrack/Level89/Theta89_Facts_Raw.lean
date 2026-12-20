@@ -3,20 +3,24 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level89.Theta89_0_Raw
-import TauTrack.Level89.Theta89_1_Raw
-import TauTrack.Level89.Theta89_2_Raw
-import TauTrack.Level89.Theta89_3_Raw
-import TauTrack.Level89.Theta89_4_Raw
-import TauTrack.Level89.Theta89_5_Raw
-import TauTrack.Level89.Theta89_6_Raw
-import TauTrack.Level89.Theta89_7_Raw
-import TauTrack.Level89.Theta89_8_Raw
-import TauTrack.Level89.Theta89_9_Raw
+module
+
+public import TauTrack.Level89.Theta89_0_Raw
+public import TauTrack.Level89.Theta89_1_Raw
+public import TauTrack.Level89.Theta89_2_Raw
+public import TauTrack.Level89.Theta89_3_Raw
+public import TauTrack.Level89.Theta89_4_Raw
+public import TauTrack.Level89.Theta89_5_Raw
+public import TauTrack.Level89.Theta89_6_Raw
+public import TauTrack.Level89.Theta89_7_Raw
+public import TauTrack.Level89.Theta89_8_Raw
+public import TauTrack.Level89.Theta89_9_Raw
 
 /-!
 # Zero-import length, bound, and newform-combination checks for `sh89_0..9`
 -/
+
+@[expose] public section
 
 namespace TauTrack.Level89
 

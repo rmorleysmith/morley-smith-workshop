@@ -1,5 +1,7 @@
-import TauTrack.Unramified.Cohomology
-import TauTrack.Unramified.SplitNode
+module
+
+public import TauTrack.Unramified.Cohomology
+public import TauTrack.Unramified.SplitNode
 
 /-!
 # Unramified cocycles killed by a large prime are coboundaries at a split node
@@ -19,6 +21,8 @@ index `m = [E(M) : E₀(M)] ≤ max 4 v(Δ_min) < p`
 
 * `TauTrack.Unramified.isCoboundary₁_of_unramified_of_splitNode`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

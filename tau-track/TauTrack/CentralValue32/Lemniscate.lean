@@ -1,6 +1,8 @@
-import TauTrack.CentralValue32.JacobiQuartic
-import TauTrack.S56.CentralValue27Fermat
-import TauTrack.S56.HalfPlaneLifts
+module
+
+public import TauTrack.CentralValue32.JacobiQuartic
+public import TauTrack.S56.CentralValue27Fermat
+public import TauTrack.S56.HalfPlaneLifts
 
 /-!
 # The central value of `32a2`: the lemniscate side
@@ -20,6 +22,8 @@ With `w` in `(0, 1)`, `p_k = ∏(1 − w^{kn})` (`rev` of `P`, `P₂`, `P₄`), 
 The right side is half the lemniscate constant. The same route at conductor 27 is
 `S56/CentralValue27Fermat.lean`, whose `Conv` and `rev` lemmas are used here.
 -/
+
+@[expose] public section
 
 open PowerSeries Filter Topology MeasureTheory Set
 

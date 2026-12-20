@@ -1,4 +1,6 @@
-import TauTrack.HeegnerBridge.Heegner
+module
+
+public import TauTrack.HeegnerBridge.Heegner
 
 /-!
 # The modular bridge: coordinates of a parametrisation and Heegner points on the curve
@@ -18,6 +20,8 @@ Galois action, at every level.
 The Fricke involution exchanges the Heegner points for `𝔫` and for `𝔫'`
 (`isHeegnerPoint_fricke`).
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField WeierstrassCurve
 open TauCeti TauCeti.ModularForm FixedDetMatrices

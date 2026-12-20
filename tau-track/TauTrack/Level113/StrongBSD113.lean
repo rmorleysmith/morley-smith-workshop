@@ -3,8 +3,10 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.NeumannSetzer.Family
-import TauTrack.Level113.Saturation113
+module
+
+public import TauTrack.NeumannSetzer.Family
+public import TauTrack.Level113.Saturation113
 
 /-!
 # Unconditional Strong Birch–Swinnerton-Dyer for `113a1` and `113a2`
@@ -13,6 +15,8 @@ Instantiates the uniform Neumann–Setzer theorem `NeumannSetzer.strongBSD_neuma
 at `k = -2` (`N = 113 = (4·(-2) + 1)² + 64`) to obtain unconditional `FormalConjectures.StrongBSD`
 for `113a1 = [1, 1, 1, 3, -4]` and `113a2 = [1, 1, 1, -2, -2]` with no hypotheses.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 open TauCeti TauTrack.NeumannSetzer TauTrack.HeegnerDenom TauTrack.BSDBridge

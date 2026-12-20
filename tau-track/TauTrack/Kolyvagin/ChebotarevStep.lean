@@ -1,11 +1,13 @@
-import TauTrack.Kolyvagin.FrobeniusValue
-import TauTrack.Kolyvagin.ChebotarevField
-import TauTrack.Kolyvagin.KolyvaginPrime
-import TauTrack.Kolyvagin.UnramifiedEvaluation
-import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
-import TauCeti.NumberTheory.NumberField.LocalGlobal.FinitePadicExtension
-import TauCeti.RingTheory.DedekindDomain.PrimesAbove
-import TauCeti.FieldTheory.Galois.Restriction
+module
+
+public import TauTrack.Kolyvagin.FrobeniusValue
+public import TauTrack.Kolyvagin.ChebotarevField
+public import TauTrack.Kolyvagin.KolyvaginPrime
+public import TauTrack.Kolyvagin.UnramifiedEvaluation
+public import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
+public import TauCeti.NumberTheory.NumberField.LocalGlobal.FinitePadicExtension
+public import TauCeti.RingTheory.DedekindDomain.PrimesAbove
+public import TauCeti.FieldTheory.Galois.Restriction
 
 /-!
 # Kolyvagin's choice of auxiliary primes
@@ -53,6 +55,8 @@ nor `−1` on `E[p]`, the value `y + δ T y` can be made nonzero, and `y = 0` ma
 
 Classical: Kolyvagin (1990); Gross, *Kolyvagin's work on modular elliptic curves* (1991), §9.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

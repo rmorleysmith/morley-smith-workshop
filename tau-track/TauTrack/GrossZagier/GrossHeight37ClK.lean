@@ -1,7 +1,9 @@
-import TauTrack.GrossZagier.GrossHeight37Orders
-import TauTrack.GrossZagier.Brandt37
-import TauTrack.GrossZagier.GrossPoints37
-import TauTrack.GrossZagier.GrossTraceLocal
+module
+
+public import TauTrack.GrossZagier.GrossHeight37Orders
+public import TauTrack.GrossZagier.Brandt37
+public import TauTrack.GrossZagier.GrossPoints37
+public import TauTrack.GrossZagier.GrossTraceLocal
 
 /-!
 # Optimal Embeddings, Free `Cl(K)`-Action, Eichler Count, and `coeff37` Sum
@@ -13,6 +15,8 @@ complex conjugation `conjX37`, and the free `Cl(K)`-action on `X37 D`; splits `X
 `eichler_count_37_allD` (`embA D + 2 * embC D = 2 * h(K)`); proves the `m = 0` identity; and
 rewrites `coeff37 m` as a sum over `X37Pos × X37Pos` of bimodule norm shells.
 -/
+
+@[expose] public section
 
 namespace TauTrack.GrossZagier.GrossHeight37
 

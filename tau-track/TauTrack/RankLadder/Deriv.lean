@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankLadder.Parity
+module
+
+public import TauTrack.RankLadder.Parity
 
 /-!
 # `L^{(k)}(F, 1) = 2x Σ aₘ K_k(m x)` for every `k`, and the order of vanishing `π + 2j`
@@ -38,6 +40,8 @@ Swinnerton-Dyer for an elliptic curve of rank 3*, Math. Comp. 44 (1985), and of 
 *Algorithms for modular elliptic curves*, §2.13, where `L^{(k)}(F, 1) = 2 k! Σ (aₘ/m) G_k(m x)`;
 by repeated integration by parts `y K_k(y) = k! G_k(y)` (up to the normalisation of `G_k`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Real MeasureTheory Set Filter Topology Asymptotics

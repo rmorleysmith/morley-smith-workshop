@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.X0ThreeEightyNineShells
+module
+
+public import TauTrack.BSDLadder.X0ThreeEightyNineShells
 
 /-!
 # Kronecker certificates: coefficient identities of integral power series by one evaluation
@@ -33,6 +35,8 @@ For `A : ℤ⟦X⟧` put `ev B N A = Σ_{n ≤ N} aₙ Bⁿ` and `nu N A = Σ_{n
 
 This is Kronecker's substitution, with the `ℓ¹` bound in the place of a degree bound.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

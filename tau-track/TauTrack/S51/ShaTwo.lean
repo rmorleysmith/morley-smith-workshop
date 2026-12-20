@@ -1,12 +1,14 @@
-import TauTrack.S51.Rank389Exact
-import TauTrack.S51.Rank5077Exact
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.EtaleTwoDescent
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Finite
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Tower
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
-import TauCeti.GroupTheory.Index.NSmul
-import Mathlib.Tactic
+module
+
+public import TauTrack.S51.Rank389Exact
+public import TauTrack.S51.Rank5077Exact
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.EtaleTwoDescent
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Finite
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Tower
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
+public import TauCeti.GroupTheory.Index.NSmul
+public import Mathlib.Tactic
 
 /-!
 # S51 stage 9(e)(i): `Ш[2]` from an explicit Selmer count
@@ -40,6 +42,8 @@ The explicit counts of stage 9(d) hold for every auxiliary family `Loc`, so they
 * `TauTrack.S51.sha_torsionBy_two_curve389Model`, `TauTrack.S51.sha_torsionBy_two_curve5077Model`:
   `Ш[2] = 0` for 389a1 and 5077a1.
 -/
+
+@[expose] public section
 
 open NumberField IsDedekindDomain TauCeti TauCeti.GlobalNumberFields Module
 open scoped NumberField

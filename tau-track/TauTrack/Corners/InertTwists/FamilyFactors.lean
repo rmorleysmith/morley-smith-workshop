@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.HalfAmplitude
-import TauTrack.Corners.InertTwists.OddSelmer
-import TauTrack.Corners.InertTwists.TwistTorsion
-import TauTrack.Corners.InertTwists.TwistTamagawa
+module
+
+public import TauTrack.Corners.InertTwists.HalfAmplitude
+public import TauTrack.Corners.InertTwists.OddSelmer
+public import TauTrack.Corners.InertTwists.TwistTorsion
+public import TauTrack.Corners.InertTwists.TwistTamagawa
 
 /-!
 # Cancellation of the finite local and rational factors
@@ -13,6 +15,8 @@ import TauTrack.Corners.InertTwists.TwistTamagawa
 All first Neumann–Setzer models at prime conductor and 17a1 admit the
 same short model after twisting. This section uses no L-value hypothesis.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauTrack.IsogenyBSD
 open TauTrack.NeumannSetzer TauTrack.BSDLadder.Level17

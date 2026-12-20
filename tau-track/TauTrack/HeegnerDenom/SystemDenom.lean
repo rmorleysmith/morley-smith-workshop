@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.FrobCongDenom
-import TauTrack.HeegnerBridge.Congruence.BoundedDenom
+module
+
+public import TauTrack.HeegnerDenom.FrobCongDenom
+public import TauTrack.HeegnerBridge.Congruence.BoundedDenom
 
 /-!
 # General `RingClassHeegnerPoints` system for modular parametrisations with denominators
@@ -29,6 +31,8 @@ class-number-one base datum `DenomBaseOne`, and ANY Eichler–Shimura Hecke rela
   and a finite bad-prime set `B₁`, ready to feed directly into `Kolyvagin` and
   `BSDBridge.strongBSD_of_prime_level_heegner_tamagawa` / `Bridge37b.strongBSD_curve37b1_of_heegner`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField WeierstrassCurve
 open IsDedekindDomain

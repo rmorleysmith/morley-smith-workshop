@@ -2,14 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level73.BasePoint73
-import TauTrack.HeegnerBridge.BaseOne.QuadTwist
-import TauTrack.Index11.HeightBoundFields
-import TauTrack.Index11.IntegralDescent
-import TauTrack.Index11.IntegralPoints
-import TauTrack.Index11.MinusPartFields
-import TauTrack.Index11.Saturation
-import TauTrack.S48.Torsion11
+module
+
+public import TauTrack.Level73.BasePoint73
+public import TauTrack.HeegnerBridge.BaseOne.QuadTwist
+public import TauTrack.Index11.HeightBoundFields
+public import TauTrack.Index11.IntegralDescent
+public import TauTrack.Index11.IntegralPoints
+public import TauTrack.Index11.MinusPartFields
+public import TauTrack.Index11.Saturation
+public import TauTrack.S48.Torsion11
 
 /-!
 # Kolyvagin non-divisibility `(h5)` for `73a1` over `Kneg2 = ℚ(√−2)` at every odd prime
@@ -36,6 +38,8 @@ Establishes Kolyvagin's hypothesis `(h5)` for the class-number-one CM Heegner ba
    `p • S = G73 + T2_M73` implies `p • (S + T2_M73) = G73`, contradiction; `ne_nsmul_of_twistEquiv_sub`
    yields `p • Q ≠ yK73` for every odd prime `p`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine QuadraticAlgebra IsDedekindDomain
 open TauTrack.Kolyvagin TauTrack.Index11

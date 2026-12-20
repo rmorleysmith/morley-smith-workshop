@@ -1,6 +1,8 @@
-import TauTrack.Kolyvagin.GlobalFrobenius
-import TauTrack.Kolyvagin.LocalGlobal
-import TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup
+module
+
+public import TauTrack.Kolyvagin.GlobalFrobenius
+public import TauTrack.Kolyvagin.LocalGlobal
+public import TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup
 
 /-!
 # The local square at a place of a quadratic extension
@@ -32,6 +34,8 @@ Conversely, if `ι^*(Φ)` does not fix `σ₀(K)` and `w` is unramified over `v`
 (`inertiaDegree_eq_two`): `e f = [K_w : k_v] ≤ [K : k] = 2`, and `f = 1` would make
 `K_w = k_v`, fixed by `Φ`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

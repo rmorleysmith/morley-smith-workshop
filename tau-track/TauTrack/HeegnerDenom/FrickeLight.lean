@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.SystemDenom
-import TauTrack.HeegnerDenom.BaseOneCoord
-import TauTrack.BSDBridge.StrongBSDTamagawa
-import TauTrack.PeriodBridge.CentralValue
+module
+
+public import TauTrack.HeegnerDenom.SystemDenom
+public import TauTrack.HeegnerDenom.BaseOneCoord
+public import TauTrack.BSDBridge.StrongBSDTamagawa
+public import TauTrack.PeriodBridge.CentralValue
 
 /-!
 # Light Fricke–Bézout Heegner systems and Strong BSD packaging from `HeckeBaseOne`
@@ -23,6 +25,8 @@ Combines `FrickeBezout` (`SystemDenom.lean`) at conductors `f > 1` (`|s| ≥ 2`)
 * **`strongBSD_of_prime_level_fricke_light`**: prime-level Strong BSD packaging using
   `ringClassHeegnerPointsOfFrickeLight`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField WeierstrassCurve
 open IsDedekindDomain IsLocalRing ValuativeRel ModularForm

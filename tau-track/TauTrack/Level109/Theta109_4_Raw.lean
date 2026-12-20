@@ -2,11 +2,15 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.BoxSlicePure
+module
+
+public import TauTrack.HeegnerDenom.BoxSlicePure
 
 /-!
 # Zero-import even-halved packed histogram for level-109 lattice `g109_4` up to `q^348`
 -/
+
+@[expose] public section
 
 namespace TauTrack.Level109
 

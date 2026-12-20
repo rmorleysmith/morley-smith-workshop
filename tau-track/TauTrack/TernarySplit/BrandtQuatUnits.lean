@@ -1,4 +1,6 @@
-import TauTrack.TernarySplit.Quat389Lemmas
+module
+
+public import TauTrack.TernarySplit.Quat389Lemmas
 
 /-!
 # Unit groups divide representation numbers
@@ -18,6 +20,8 @@ Brandt matrix `B(m)_ij = r_ij(2m)/(2 w_j)` (the field `dvd` of `ThetaBrandt.Thet
 
 Classical (recalled): Eichler (1955) and Gross (1987, §1) for the free action of the unit groups.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 

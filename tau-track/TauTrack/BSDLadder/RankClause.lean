@@ -1,7 +1,9 @@
-import TauTrack.S56.Sha27ThreeSha
-import TauTrack.S56.EulerCoeffBad
-import TauTrack.S52.BSD11Three
-import TauTrack.RankinSelberg.SymSquare11
+module
+
+public import TauTrack.S56.Sha27ThreeSha
+public import TauTrack.S56.EulerCoeffBad
+public import TauTrack.S52.BSD11Three
+public import TauTrack.RankinSelberg.SymSquare11
 
 /-!
 # The rank clause of BSD for 27a3 and 11a1, and BSD for 27a3 without a finiteness input
@@ -52,6 +54,8 @@ second clause it is available, and the first clause does not mention `Ш`.
 
 (S77, 7 Dec 2026)
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.WorkedExamples PowerSeries
 

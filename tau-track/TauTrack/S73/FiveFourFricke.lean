@@ -1,5 +1,7 @@
-import TauTrack.S73.FiveFourCongruence
-import TauTrack.ElevenFunctionalEquation.Fricke
+module
+
+public import TauTrack.S73.FiveFourCongruence
+public import TauTrack.ElevenFunctionalEquation.Fricke
 
 /-!
 # 5.4.a.a: Fricke eigenvalue `+1` and root number `+1`
@@ -16,6 +18,8 @@ S73 round 3, target 3 at level 5 (`docs/S73-PLAN.md` §7.4), the companion of
 
 As at level 11, `a₅ = −5 = −5^{k/2−1}·ε₅` with `ε₅ = +1`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm

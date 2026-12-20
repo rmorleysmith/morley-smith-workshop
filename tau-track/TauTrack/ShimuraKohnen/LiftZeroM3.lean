@@ -1,6 +1,8 @@
-import TauTrack.ShimuraKohnen.LiftUnfoldD
-import TauTrack.ShimuraKohnen.KDatumMinusThree
-import TauTrack.ShimuraKohnen.LiftFourier
+module
+
+public import TauTrack.ShimuraKohnen.LiftUnfoldD
+public import TauTrack.ShimuraKohnen.KDatumMinusThree
+public import TauTrack.ShimuraKohnen.LiftFourier
 
 /-!
 # Round 15: the `(0, n)`-terms of the `D = −3` lift
@@ -38,6 +40,8 @@ Ann.* 271 (1985) `[memory]`), with `c(3J²)` for all `J`.
 
 Classical: Gauss sums `Σ_r (r/3) e(rn/3) = (n/3) i√3` `[memory]`; Cauchy's estimate.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

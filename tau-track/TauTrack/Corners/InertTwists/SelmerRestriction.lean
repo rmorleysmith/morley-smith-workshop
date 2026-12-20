@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TraceStability
-import TauTrack.KolyvaginDeep.StructureArith
+module
+
+public import TauTrack.Corners.InertTwists.TraceStability
+public import TauTrack.KolyvaginDeep.StructureArith
 
 /-!
 # An odd rational Selmer group injects into the quadratic Sha layer
@@ -13,6 +15,8 @@ the injection itself. Restriction lands in the fixed part. A restricted
 class that comes from a point is killed by two, since the trace of that
 point lies in the two-element rational point group.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -1,4 +1,6 @@
-import TauTrack.MassFormula.LatticeIndex
+module
+
+public import TauTrack.MassFormula.LatticeIndex
 
 /-!
 # Right translates of a lattice and their count
@@ -28,6 +30,8 @@ Classical (recalled): Eichler (1937, 1955), Deuring (1950), Gross (1987, §1), V
 *Quaternion Algebras*, §17.4 (ideal classes) and §41.1 (Brandt matrices count integral ideals). No
 novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 

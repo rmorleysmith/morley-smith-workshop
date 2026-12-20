@@ -1,23 +1,25 @@
-import TauTrack.Kolyvagin.RingClassDihedral
-import TauTrack.Kolyvagin.HeegnerSingular
-import TauTrack.Kolyvagin.HeegnerLocal
-import TauTrack.Kolyvagin.SelmerAwayClass
-import TauTrack.Kolyvagin.LocalTorsion11
-import TauTrack.LargeImage.TorsionCoeffBridge
-import TauTrack.Szpiro.ShaFive11
-import TauTrack.Index11.Saturation
-import TauTrack.Index11.MorePrimes
-import TauCeti.GroupTheory.Index.NSmul
-import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.CoprimeDescent
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Tower
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
-import TauCeti.NumberTheory.QuadraticOrder.Field
-import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
-import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
-import TauCeti.NumberTheory.NumberField.RamifiedPrimes
-import TauCeti.NumberTheory.NumberField.Quadratic.DecompositionLaw
+module
+
+public import TauTrack.Kolyvagin.RingClassDihedral
+public import TauTrack.Kolyvagin.HeegnerSingular
+public import TauTrack.Kolyvagin.HeegnerLocal
+public import TauTrack.Kolyvagin.SelmerAwayClass
+public import TauTrack.Kolyvagin.LocalTorsion11
+public import TauTrack.LargeImage.TorsionCoeffBridge
+public import TauTrack.Szpiro.ShaFive11
+public import TauTrack.Index11.Saturation
+public import TauTrack.Index11.MorePrimes
+public import TauCeti.GroupTheory.Index.NSmul
+public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.CoprimeDescent
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Tower
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
+public import TauCeti.NumberTheory.QuadraticOrder.Field
+public import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
+public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
+public import TauCeti.NumberTheory.NumberField.RamifiedPrimes
+public import TauCeti.NumberTheory.NumberField.Quadratic.DecompositionLaw
 
 /-!
 # Kolyvagin's Theorem K1 over the ring class tower, descent to `ℚ`, and `11a1` / `37a1`
@@ -42,6 +44,8 @@ This file assembles the Kolyvagin machine (`RingClassTower`, `RingClassDihedral`
    `11a1` at `p = 3, 13, 17, 19` over `ℚ(√−7)` and `p = 7` over `ℚ(√−2)` (`ε = -1`), and for
    `37a1` at `p = 3` over `ℚ(√−7)` (`ε = +1`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

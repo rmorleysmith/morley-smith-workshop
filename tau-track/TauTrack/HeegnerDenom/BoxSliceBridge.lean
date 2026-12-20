@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.BoxSlicePure
-import TauTrack.BSDLadder.KroneckerTheta
+module
+
+public import TauTrack.HeegnerDenom.BoxSlicePure
+public import TauTrack.BSDLadder.KroneckerTheta
 
 /-!
 # Bridge from zero-import `BoxSlicePure` certificates to `KroneckerTheta`
@@ -13,6 +15,8 @@ Identifies the zero-import arithmetic functions in `TauTrack.HeegnerDenom.BoxSli
 `agree_thetaZ_of_boxPowP` so theta histograms computed in zero-import `*_Raw.lean` files lift
 directly to `AgreeTo M (thetaZ c) (zN sh)` without any heavy kernel computation under Mathlib.
 -/
+
+@[expose] public section
 
 namespace TauTrack.HeegnerDenom.BoxSliceBridge
 

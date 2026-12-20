@@ -1,5 +1,7 @@
-import TauTrack.Siegel.EvenQuatGramCusp
-import TauCeti.NumberTheory.ModularForms.SturmBound
+module
+
+public import TauTrack.Siegel.EvenQuatGramCusp
+public import TauCeti.NumberTheory.ModularForms.SturmBound
 
 /-!
 # Theta relations at a prime level by Sturm's bound
@@ -23,6 +25,8 @@ level-389 objects of `BSDLadder/Newform389Lattices.lean`).
 Classical links (recalled): Hecke and Schoeneberg for theta series of quaternary forms as modular
 forms on `Γ₀(N)`; J. Sturm, *On the congruence of modular forms* (1987).
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti
 open Filter Topology

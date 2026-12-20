@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TraceTower
-import TauTrack.Corners.InertTwists.ChainMatching
+module
+
+public import TauTrack.Corners.InertTwists.TraceTower
+public import TauTrack.Corners.InertTwists.ChainMatching
 
 /-!
 # Recovering the derivative inputs from a trace and an odd lower bound
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

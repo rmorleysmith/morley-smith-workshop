@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.X0SixtyOne
-import TauTrack.BSDLadder.PrimeLevelCurve
+module
+
+public import TauTrack.BSDLadder.X0SixtyOne
+public import TauTrack.BSDLadder.PrimeLevelCurve
 
 /-!
 # Modularity of 61a1, and `L(61a1, s)` at `s = 1`
@@ -53,6 +55,8 @@ proved here.
 Templates: `Curve43a1.lean`, `Traces43Honda.lean`, `Analytic43.lean`; general statements:
 `PrimeLevelCurve.lean`, `HondaParamGeneral.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open PowerSeries WeierstrassCurve TauCeti HeckeRing.GL2

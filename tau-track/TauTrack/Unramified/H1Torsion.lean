@@ -1,7 +1,9 @@
-import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
-import TauCeti.Topology.Algebra.Group.LocallyConstant
-import Mathlib.GroupTheory.Torsion
-import Mathlib.Topology.Algebra.OpenSubgroup
+module
+
+public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
+public import TauCeti.Topology.Algebra.Group.LocallyConstant
+public import Mathlib.GroupTheory.Torsion
+public import Mathlib.Topology.Algebra.OpenSubgroup
 
 /-!
 # `H¹` of a compact group with discrete coefficients is torsion
@@ -37,6 +39,8 @@ model in which `WeierstrassCurve.sha` is defined.
   an open subgroup.
 * `exists_ne_zero_nsmul_H1_eq_zero`, `isAddTorsion_H1`: `H¹(G, M)` is torsion.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.ContCohomology
 

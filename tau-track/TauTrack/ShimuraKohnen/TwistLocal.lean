@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.GaussSign
-import TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Character
+module
+
+public import TauTrack.ShimuraKohnen.GaussSign
+public import TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Character
 
 /-!
 # Local Weil-representation intertwining at odd primes and at `2`
@@ -24,6 +26,8 @@ fundamental discriminants `D < 0`.
 Sources: Bruinier–Ono, *Adv. Math.* 246 (2013), Prop. 3.2; Gross–Kohnen–Zagier, *Math. Ann.*
 278 (1987), §I.2.
 -/
+
+@[expose] public section
 
 open Complex TauCeti.Multiquadratic
 open scoped Real

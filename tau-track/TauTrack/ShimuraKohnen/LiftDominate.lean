@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.LiftUnfold
-import TauTrack.RankinSelberg.StripLIntegral
+module
+
+public import TauTrack.ShimuraKohnen.LiftUnfold
+public import TauTrack.RankinSelberg.StripLIntegral
 
 /-!
 # Domination of the unfolded `D = −4` theta lift (round 7: CS-4, step 3′)
@@ -42,6 +44,8 @@ Classical: Rankin (1939) and Selberg (1940) for the unfolding; Cauchy's integral
 domination is the standard one for theta lifts (Niwa, *Nagoya Math. J.* 56 (1975); Shintani,
 *Nagoya Math. J.* 58 (1975); Borcherds, *Invent. Math.* 132 (1998), §7) `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

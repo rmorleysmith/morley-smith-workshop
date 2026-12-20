@@ -1,8 +1,10 @@
-import TauTrack.BSDLadder.RankClause
-import TauTrack.BSDLadder.ShaTwoCremona
-import TauTrack.S52.Isogeny11
-import TauTrack.S52.Selmer11
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
+module
+
+public import TauTrack.BSDLadder.RankClause
+public import TauTrack.BSDLadder.ShaTwoCremona
+public import TauTrack.S52.Isogeny11
+public import TauTrack.S52.Selmer11
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
 
 /-!
 # Vélu's 5-isogeny `11a3 → 11a1`, of degree 5, and `Ш(11a1)[2] = 0`
@@ -33,6 +35,8 @@ Manin's lattice input `IsRealPeriod omegaLattice11 Ω` (Manin constant 1 `[memor
 
 (S77, 7 Dec 2026)
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti TauCeti.Isogeny
 open TauCeti.WorkedExamples (curve11a2 curve11a3)

@@ -1,7 +1,9 @@
-import TauTrack.S56.CentralValue27FermatSeries
-import TauTrack.S56.CubicSystem
-import TauTrack.S56.CentralValue27
-import TauTrack.S56.CentralValue27Defs
+module
+
+public import TauTrack.S56.CentralValue27FermatSeries
+public import TauTrack.S56.CubicSystem
+public import TauTrack.S56.CentralValue27
+public import TauTrack.S56.CentralValue27Defs
 
 /-!
 # The central value of `27a3`: the Fermat side
@@ -22,6 +24,8 @@ import TauTrack.S56.CentralValue27Defs
 `Conv`, `conv_tac` and the `rev_*'` lemmas evaluate polynomial identities among convergent series at a
 real point.
 -/
+
+@[expose] public section
 
 open PowerSeries Filter Topology MeasureTheory Set
 

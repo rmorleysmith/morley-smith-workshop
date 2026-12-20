@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.SystemConj
+module
+
+public import TauTrack.HeegnerBridge.SystemConj
 
 /-!
 # The principal singular modulus is real at every conductor
@@ -11,6 +13,8 @@ Use TauCeti's explicit complex quadratic order and the lattice evaluation
 from MainTheoremCM. The generator τ of the order satisfies −conj τ = τ − D,
 so the modular invariant is fixed by complex conjugation.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane NumberField ComplexConjugate
 open TauCeti TauCeti.ModularForm TauCeti.GlobalNumberFields TauCeti.QuadraticOrder

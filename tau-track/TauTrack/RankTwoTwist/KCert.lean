@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.TwistFamily.DerivSeries
+module
+
+public import TauTrack.TwistFamily.DerivSeries
 
 /-!
 # Two-sided bounds for `K(y) = ∫₁^∞ log² t · e^{−yt} dt`, and a certificate for `Σ aₘ K(m x) > 0`
@@ -29,6 +31,8 @@ The comparison of `log` with its tangents and chords is classical; the closed fo
 by parts. The series is that of J. Buhler, B. Gross, D. Zagier (Math. Comp. 44 (1985)) and
 J. Cremona (*Algorithms for modular elliptic curves*, §2.13), recalled.
 -/
+
+@[expose] public section
 
 open Real MeasureTheory Set Filter Topology
 open TauTrack.BSDLadder.Rank389 (K sqQ chordPiece chordPiece_le integrableOn_K K_nonneg K_le_crude

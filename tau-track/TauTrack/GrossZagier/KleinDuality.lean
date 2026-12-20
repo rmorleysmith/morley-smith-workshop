@@ -1,6 +1,8 @@
-import TauTrack.GrossZagier.KleinOrbitalBocherer
-import TauTrack.GrossZagier.OrbitalBocherer37
-import Mathlib.Tactic
+module
+
+public import TauTrack.GrossZagier.KleinOrbitalBocherer
+public import TauTrack.GrossZagier.OrbitalBocherer37
+public import Mathlib.Tactic
 
 /-!
 # Duality for the orbital sums of a quaternary form of square determinant
@@ -23,6 +25,8 @@ At level `37` the form `gramD` is the rescaled dual `gramC.A` of `gramC` in anot
 the duality (`orbitalRepSum_gramC_eq_gramD_of_dual`); `kleinIso37` is `hodgeStar` followed by
 that change of basis, up to sign.
 -/
+
+@[expose] public section
 
 
 open Matrix

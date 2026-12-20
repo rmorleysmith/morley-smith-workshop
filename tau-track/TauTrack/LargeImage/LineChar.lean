@@ -1,5 +1,7 @@
-import TauTrack.LargeImage.Minkowski
-import TauTrack.HodgeRho.LocalInertia
+module
+
+public import TauTrack.LargeImage.Minkowski
+public import TauTrack.HodgeRho.LocalInertia
 
 /-!
 # The character of a Galois-stable line in `E[p]`, and the mod-`p` cyclotomic character
@@ -16,6 +18,8 @@ Local comparisons, through `iota : ℚ̄ → ℚ̄_ℓ` and `glob` (HodgeRho/Loc
 * `map_loc`, `lineFun_glob_eq`: on the image `Q` of `P` in `E(ℚ̄_ℓ)` (cast to any equal model),
   `τ Q = χ(glob τ) Q`, and conversely `τ Q = n Q` gives `χ(glob τ) = n`.
 -/
+
+@[expose] public section
 
 open TauCeti WeierstrassCurve
 open scoped Classical

@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.BSDLadder.Curve17a1
-import TauTrack.HeegnerBridge.Instances.Bridge19
+module
+
+public import TauTrack.BSDLadder.Curve17a1
+public import TauTrack.HeegnerBridge.Instances.Bridge19
 
 /-!
 # Modular bridge, Fricke relation, and Eichler–Shimura for `17a1`
@@ -17,6 +19,8 @@ Instantiates the generic construction of `GenusOneBridge` for the elliptic curve
 * `badPrimes17 := {2, 17}`, `finite_badPrimes17`, `hasGoodReductionAt_E17Q_of_not_mem`,
   and `hecke17` (Eichler–Shimura Hecke relation at every `v ∉ badPrimes17`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Matrix PowerSeries WeierstrassCurve IsDedekindDomain

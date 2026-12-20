@@ -1,4 +1,6 @@
-import TauTrack.MassFormula.LocalCountWit
+module
+
+public import TauTrack.MassFormula.LocalCountWit
 
 /-!
 # Completeness for every `p`, from the local counts at even prime powers
@@ -22,6 +24,8 @@ and `∑ 1/#O_R(I)^× = (p − 1)/24`, given only the local counts at `ℓ^(2a) 
 Classical (recalled): Eichler (1955); Pizer (1980); Gross (1987, §1); Voight, *Quaternion
 Algebras*, ch. 17, 25 and 42. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion
 open scoped ArithmeticFunction.sigma

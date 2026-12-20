@@ -1,5 +1,7 @@
-import TauTrack.Szpiro.Tamagawa11
-import TauTrack.S56.Sha27ThreeLocalPlace
+module
+
+public import TauTrack.Szpiro.Tamagawa11
+public import TauTrack.S56.Sha27ThreeLocalPlace
 
 /-!
 # The local conditions of `φ : 11a3 → 11a1` and `φ̂` at 5 and 11
@@ -32,6 +34,8 @@ Milne I.2) turns the index of `H¹_φ̂` into `#H¹_φ`.
 * `H¹_φ̂(ℚ₁₁) = 0` says that every point of `E₃(ℚ₁₁)` is `φ̂` of a point of `E₁(ℚ₁₁)`: the
   component group `ℤ/5` of 11a1 at 11 absorbs the whole Kummer image on the side of `φ`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain TauCeti TauCeti.ContCohomology
 open scoped NumberField

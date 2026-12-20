@@ -1,6 +1,8 @@
-import TauTrack.GrossPrime.Orthogonality
-import TauTrack.GrossZagier.GrossTraceAllD
-import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
+module
+
+public import TauTrack.GrossPrime.Orthogonality
+public import TauTrack.GrossZagier.GrossTraceAllD
+public import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 
 /-!
 # Gross's formula at a prime level from Proposition 6.4
@@ -37,6 +39,8 @@ Classical links (recalled): B. Gross, *Heights and the special values of L-serie
 Prop. 11.2 and Cor. 11.6; J.-L. Waldspurger (1981); B. Gross and D. Zagier (1986); M. Eichler
 (1955). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
 open HeckeRing.GL2

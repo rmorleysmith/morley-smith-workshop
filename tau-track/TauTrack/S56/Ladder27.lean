@@ -1,4 +1,6 @@
-import TauTrack.S54.Hodge27
+module
+
+public import TauTrack.S54.Hodge27
 
 /-!
 # The ladder at `ρ`: `Σ_{α ≡ 1 (mod 3)} αᵏ·q^{N(α)}` for every `k`
@@ -25,6 +27,8 @@ stable under conjugation, `rung k N = 2·Σ_α αᵏ`: twice the `N`-th coeffici
 
 S56 stage 1(a), (b) (`docs/S56-PLAN.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

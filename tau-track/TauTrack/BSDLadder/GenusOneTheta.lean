@@ -1,6 +1,8 @@
-import TauTrack.BSDLadder.KroneckerTheta
-import TauTrack.BSDLadder.X0ThirtySevenCurve
-import TauTrack.Siegel.EvenQuatGramCusp
+module
+
+public import TauTrack.BSDLadder.KroneckerTheta
+public import TauTrack.BSDLadder.X0ThirtySevenCurve
+public import TauTrack.Siegel.EvenQuatGramCusp
 
 /-!
 # A parametrization of `X₀(N)` of genus one by two theta series: the weight-28 identity
@@ -48,6 +50,8 @@ theta series of quaternion orders; H. Cohen, *Sums involving the values at negat
 `L`-functions of quadratic characters*, Math. Ann. 217 (1975), for the bracket (`[memory]`).
 Templates: `X0FortyThreeShells.lean`, `X0FortyThreeCurve.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.External.Criterion
+module
+
+public import TauTrack.External.Criterion
 
 /-!
 # A single prime in the half-amplitude
@@ -12,6 +14,8 @@ suffices to supply the formula for the reduction type at p. We use the same
 primary inequalities as `Criterion`, isolating this one application so that
 the unused formula drops out of the hypotheses of a concrete example.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauTrack.Corners.InertTwists TauTrack.BSDBridge
 open TauCeti.Multiquadratic TauTrack.GrossPrime

@@ -1,9 +1,11 @@
-import TauTrack.ShimuraKohnen.PoincareJacobi
-import TauTrack.Siegel.JacobiBound
-import TauTrack.Siegel.JacobiIndexOne
-import TauTrack.Siegel.PlusSpaceCusps
-import TauTrack.ShimuraKohnen.LiftAdjoint
-import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
+module
+
+public import TauTrack.ShimuraKohnen.PoincareJacobi
+public import TauTrack.Siegel.JacobiBound
+public import TauTrack.Siegel.JacobiIndexOne
+public import TauTrack.Siegel.PlusSpaceCusps
+public import TauTrack.ShimuraKohnen.LiftAdjoint
+public import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
 
 /-!
 # Round 13, step (p3): the Fourier expansion of `P^J` and the cusp condition
@@ -30,6 +32,8 @@ the theta decomposition, in `S⁺_{19/2} = ℂh` (Kohnen's isomorphism `J_{k,1} 
 
 Sources: Eichler–Zagier (1985), §§2, 5 `[memory]`; Kohnen, *Math. Ann.* 271 (1985) `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory
 open scoped Real

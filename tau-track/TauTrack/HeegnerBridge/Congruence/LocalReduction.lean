@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Kolyvagin.Main
-import TauTrack.HeegnerBridge.Congruence.AwayInt
+module
+
+public import TauTrack.Kolyvagin.Main
+public import TauTrack.HeegnerBridge.Congruence.AwayInt
 
 /-!
 # Level-free local reduction and residue-field Frobenius for ring class fields
@@ -24,6 +26,8 @@ Frobenius congruence (S3) for any `ModularBridge N W` at any prime level `N`:
   congruence at `w` to the elliptic-curve Frobenius congruence
   `ringClassRedAt W place hgood f_s P = ringClassFrobRedAt W place hgood f_s f hsplit Q`.
 -/
+
+@[expose] public section
 
 open NumberField IsDedekindDomain IsLocalRing ValuativeRel WeierstrassCurve
 open TauCeti TauCeti.ClassFieldTheory TauTrack.Kolyvagin

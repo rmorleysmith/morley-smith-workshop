@@ -1,5 +1,7 @@
-import TauTrack.Kolyvagin.HeegnerSystem
-import TauTrack.Kolyvagin.DescentConj
+module
+
+public import TauTrack.Kolyvagin.HeegnerSystem
+public import TauTrack.Kolyvagin.DescentConj
 
 /-!
 # The eigenvalues of complex conjugation on Kolyvagin classes
@@ -29,6 +31,8 @@ Let `K/k` be a normal extension embedded in `kˢ` by `σ₀`, `W` an elliptic cu
 Classical: Gross, *Kolyvagin's work on modular elliptic curves* (1991), Proposition 5.4;
 Rubin, *Euler Systems* (2000), §4.4.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

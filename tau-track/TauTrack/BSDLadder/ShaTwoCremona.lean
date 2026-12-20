@@ -1,5 +1,7 @@
-import TauTrack.S51.ShaTwo
-import TauTrack.S56.ShaTransfer
+module
+
+public import TauTrack.S51.ShaTwo
+public import TauTrack.S56.ShaTransfer
 
 /-!
 # `Ш[2] = 0` on the Cremona models of 37a1, 389a1, 5077a1; `Ш[n]` along an isogeny
@@ -26,6 +28,8 @@ No named inputs.
 
 (S77, 7 Dec 2026)
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.Isogeny TauCeti.WorkedExamples
 

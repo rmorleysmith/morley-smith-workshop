@@ -1,4 +1,6 @@
-import TauTrack.S54.TripleFinite
+module
+
+public import TauTrack.S54.TripleFinite
 
 /-!
 # The finite forms of Gauss's and Jacobi's identities
@@ -21,6 +23,8 @@ As `M → ∞` these become `∏(1 − x^{2k})(1 − x^{2k−1})² = Σ_m (−1)
 
 S54 strand C, stage 4 at level 32 (CS-C4-32 in `docs/S54-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

@@ -1,5 +1,7 @@
-import TauTrack.GrossZagier.TunnellClassesCentral
-import TauTrack.CentralValue32.TwistEight
+module
+
+public import TauTrack.GrossZagier.TunnellClassesCentral
+public import TauTrack.CentralValue32.TwistEight
 
 /-!
 # The trace identities at `n = 1` and `m = 1`, the Sturm form of the hypotheses, the constants
@@ -27,6 +29,8 @@ This file adds three things.
 
 The trace identities for general `n`, `m` remain hypotheses.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   HeckeRing.GL2 TauCeti PowerSeries

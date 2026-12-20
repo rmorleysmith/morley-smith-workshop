@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.TwoAdic11
+module
+
+public import TauTrack.Corners.ShaAmplitude.TwoAdic11
 
 /-!
 # The 2-adic rule `|u_D| = 2 ⟺ 8 ∣ D` at `11a1`
@@ -29,6 +31,8 @@ the conditions on `a₃`, `a₆`, `a₂` force `4 ∣ t`, `2 ∣ r`, `2 ∣ s`, 
   `m ≡ 3 (mod 4)`, `χ_D(11) = −1`; `bsdQuotient_twist11_four_iff`, the package with right side
   `m₁₁(D)²/4`; instance `D = −20` (`m₁₁(−20) = −2`, `L(f₁₁ ⊗ χ₋₂₀, 1) = Ω(E^{−20})`).
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve TauCeti TauCeti.WorkedExamples TauCeti.Multiquadratic
 open IsDedekindDomain

@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.Instances.GenusOneBridge
-import TauTrack.Corners.ShaAmplitude.TwistOdd
-import TauTrack.GrossPrime.PrimeD
+module
+
+public import TauTrack.HeegnerBridge.Instances.GenusOneBridge
+public import TauTrack.Corners.ShaAmplitude.TwistOdd
+public import TauTrack.GrossPrime.PrimeD
 
 /-!
 # The Frobenius sign in the Heegner norm relation
@@ -14,6 +16,8 @@ twist formula to the good-place trace used by Kolyvagin. The place over two
 also works. There are just 32 Weierstrass equations over the binary field,
 so we can check the missing sign once for all models.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.Multiquadratic IsDedekindDomain
 open TauTrack.Kolyvagin TauTrack.HeegnerBridge.Instances TauTrack.Corners.ShaAmplitude

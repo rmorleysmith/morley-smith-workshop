@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.Instances.QuadraticSplit
-import Mathlib.NumberTheory.LSeries.PrimesInAP
+module
+
+public import TauTrack.HeegnerBridge.Instances.QuadraticSplit
+public import Mathlib.NumberTheory.LSeries.PrimesInAP
 
 /-!
 # One auxiliary quadratic field for every prime dividing a prescribed modulus
@@ -18,6 +20,8 @@ conductor prime to the chosen level prime.
 These are the field and splitting conditions of the classical Heegner
 hypothesis. No assertion about the trace of a Heegner point is needed here.
 -/
+
+@[expose] public section
 
 open NumberField TauTrack.Index11 TauTrack.HeegnerBridge TauTrack.HeegnerBridge.Instances
 open scoped NumberField

@@ -1,5 +1,7 @@
-import TauTrack.Szpiro.LocalCondition11
-import TauTrack.S56.Sha27ThreeSelmerKummer
+module
+
+public import TauTrack.Szpiro.LocalCondition11
+public import TauTrack.S56.Sha27ThreeSelmerKummer
 
 /-!
 # Good reduction of 11a1 and 11a3 away from 11
@@ -16,6 +18,8 @@ group with the unramified classes (`localKummerCondition_eq_unramifiedKerCohomol
 X.4); the statements are those of S56 (`Sha27ThreeSelmerKummer.lean`, for 27a1) made generic in the
 equation.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti
 open scoped NumberField

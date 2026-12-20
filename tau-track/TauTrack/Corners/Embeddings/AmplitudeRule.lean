@@ -1,5 +1,7 @@
-import TauTrack.Corners.Embeddings.GrossProp64General
-import TauTrack.GrossPrime.SmallD
+module
+
+public import TauTrack.Corners.Embeddings.GrossProp64General
+public import TauTrack.GrossPrime.SmallD
 
 /-!
 # The Amplitude Rule for Every Inert Fundamental Discriminant
@@ -27,6 +29,8 @@ a normalised weight-two newform `f ∈ S₂(Γ₀(p))` with real coefficients, a
 Classical (recalled): B. Gross, *Heights and the special values of L-series* (1987),
 Prop. 6.4, Prop. 11.2, Cor. 11.6; J.-L. Waldspurger (1981). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
 open HeckeRing.GL2

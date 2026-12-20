@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.BSDLadder.HondaParamGeneral
-import TauTrack.BSDLadder.PrimeLevelCurve
+module
+
+public import TauTrack.BSDLadder.HondaParamGeneral
+public import TauTrack.BSDLadder.PrimeLevelCurve
 
 /-!
 # General-unit Honda trace theorem and split-node point counting
@@ -16,6 +18,8 @@ import TauTrack.BSDLadder.PrimeLevelCurve
   mod `N` factors as `((y − y₀) − m₁(x − x₀))((y − y₀) − m₂(x − x₀)) = (x − x₀)³` with
   `m₁ ≠ m₂`, proves `Nat.card {(x, y) ∈ 𝔽_N² : eq(x, y)} = N − 1` (hence `frobeniusTrace = 1`).
 -/
+
+@[expose] public section
 
 open PowerSeries WeierstrassCurve TauCeti
 open TauTrack.BSDLadder.EichlerShimura37 TauTrack.BSDLadder.HondaParam

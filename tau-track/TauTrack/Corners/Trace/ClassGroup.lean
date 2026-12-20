@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.Trace.Shapes
-import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.ClassNumber
+module
+
+public import TauTrack.Corners.Trace.Shapes
+public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.ClassNumber
 
 /-!
 # The shapes are ideal classes of quadratic orders
@@ -19,6 +21,8 @@ TauCeti's correspondence between forms and ideals:
 So each term `h(d)·w(d)·(1 − (d/p))` of `H_p` (`shapeCount`) is `#Pic(O_d)/u(d)` times the local
 factor at `p`, `u(d) = #O_d^×/2`, as in Eichler's trace formula.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Corners.Trace
 

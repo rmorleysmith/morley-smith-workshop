@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankTwoTwist.KCert
+module
+
+public import TauTrack.RankTwoTwist.KCert
 
 /-!
 # The kernel `K₃(y) = ∫₁^∞ log³ t · e^{−yt} dt` of the third derivative
@@ -29,6 +31,8 @@ Classically `K₃(y) = (6/y)·G₃(y)` with `G₃(y) = ½ ∫₁^∞ e^{−yt} l
 J. Buhler, B. Gross and D. Zagier (Math. Comp. 44 (1985)) and of J. Cremona (*Algorithms for
 modular elliptic curves*, §2.13), by one integration by parts.
 -/
+
+@[expose] public section
 
 open Real MeasureTheory Set Filter Topology
 open TauTrack.BSDLadder.Rank389 (tendsto_pow_mul_exp_neg_mul)

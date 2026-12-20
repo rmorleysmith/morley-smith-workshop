@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.X0ThirtySevenShells
+module
+
+public import TauTrack.BSDLadder.X0ThirtySevenShells
 
 /-!
 # Integer tables for four identities on `Γ₀(37)`
@@ -23,6 +25,8 @@ kernel check per product), and the four identities hold on the tables:
 The tables were computed in exact integer arithmetic
 (`scripts/numerics/heegner_level37_identities.py`). Lane D, S79 (8 Dec 2026).
 -/
+
+@[expose] public section
 
 open TauTrack.BSDLadder.X0ThirtySeven
 open scoped ArithmeticFunction.sigma

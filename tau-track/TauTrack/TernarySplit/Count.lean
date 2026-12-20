@@ -1,5 +1,7 @@
-import TauTrack.TernarySplit.FibreCount
-import TauTrack.GrossZagier.Embeddings
+module
+
+public import TauTrack.TernarySplit.FibreCount
+public import TauTrack.GrossZagier.Embeddings
 
 /-!
 # Genus-2 orbital sums of a glued lattice are sums of products of ternary counts
@@ -39,6 +41,8 @@ products of ternary representation numbers; Gross (1987) and Waldspurger for the
 the Eichler–Zagier/Maass form `∑_{h} h^{k−1} c(D/h²)` of the divisor sum. The link made here is
 the explicit gluing and the count it gives, with `ε` and the divisor sum exact for every `D`.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped BigOperators

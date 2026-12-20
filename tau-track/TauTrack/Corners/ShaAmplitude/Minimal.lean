@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.Level11
+module
+
+public import TauTrack.Corners.ShaAmplitude.Level11
 
 /-!
 # Global minimality of twist models for every odd fundamental discriminant
@@ -27,6 +29,8 @@ for **every** odd negative fundamental `D` with `χ_D(11) = −1` and every `t, 
 `t² − 4n = D`, with no minimality hypothesis (`|u_D| = 1`). The Bézout certificates of round one
 (`isGlobalMinimal_twist_m3`, `isGlobalMinimal_twist_m67`) are the cases `D = −3, −67`.
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve IsDedekindDomain TauCeti TauCeti.WorkedExamples
 open TauTrack.S48

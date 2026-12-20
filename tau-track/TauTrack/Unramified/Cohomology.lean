@@ -1,10 +1,12 @@
-import TauTrack.Unramified.GoodReduction
-import TauTrack.Kolyvagin.UnramifiedEvaluation
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
-import TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosure
-import TauCeti.NumberTheory.LocalField.Unramified.Maximal
-import TauCeti.NumberTheory.LocalField.Frobenius
-import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
+module
+
+public import TauTrack.Unramified.GoodReduction
+public import TauTrack.Kolyvagin.UnramifiedEvaluation
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+public import TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosure
+public import TauCeti.NumberTheory.LocalField.Unramified.Maximal
+public import TauCeti.NumberTheory.LocalField.Frobenius
+public import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
 
 /-!
 # Unramified cocycles at good reduction are coboundaries
@@ -30,6 +32,8 @@ generate `G_L` topologically, hence everywhere.
   property as a hypothesis, allowing a multiplier `m` prime to `p` when `p • c` is a coboundary.
 * `TauTrack.Unramified.isCoboundary₁_of_unramified_of_good`: the statement above.
 -/
+
+@[expose] public section
 
 noncomputable section
 

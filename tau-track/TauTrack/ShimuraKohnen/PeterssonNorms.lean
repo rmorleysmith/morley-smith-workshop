@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.TwistCentral
-import TauCeti.NumberTheory.ModularForms.Petersson.Basic
+module
+
+public import TauTrack.ShimuraKohnen.TwistCentral
+public import TauCeti.NumberTheory.ModularForms.Petersson.Basic
 
 /-!
 # The Petersson norms of Kohnen–Zagier at `D = −4`: `⟨h, h⟩` and `⟨f, f⟩` as positive reals
@@ -33,6 +35,8 @@ reals, and the constant is checked against the corpus's own normalisations.
 Sources: Kohnen–Zagier, *Invent. Math.* 64 (1981), Theorem 1; Kohnen, *Math. Ann.* 271 (1985);
 Petersson (1939) `[memory]`. No named inputs. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Filter Topology
 open scoped Real MatrixGroups UpperHalfPlane ModularForm

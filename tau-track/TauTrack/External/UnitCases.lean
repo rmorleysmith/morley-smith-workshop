@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.External.Criterion
+module
+
+public import TauTrack.External.Criterion
 
 /-!
 # Unit half-amplitudes
@@ -10,6 +12,8 @@ import TauTrack.External.Criterion
 The fourth clause of `Conclusions` applies at once since a prime cannot divide 1.
 At level 17 we allow any ordinary twisting prime, including ones outside 7 modulo 8.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve
 open TauTrack.Corners.InertTwists TauTrack.BSDBridge

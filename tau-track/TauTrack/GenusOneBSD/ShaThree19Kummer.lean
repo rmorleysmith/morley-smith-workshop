@@ -2,11 +2,13 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.GenusOneBSD.ShaThree19Local
-import TauTrack.Szpiro.KernelPoint11
-import TauTrack.S56.Sha27ThreeMuEquiv
-import TauTrack.S56.Sha27ThreeRelaxedClass
-import TauCeti.FieldTheory.GaloisCohomology.Kummer
+module
+
+public import TauTrack.GenusOneBSD.ShaThree19Local
+public import TauTrack.Szpiro.KernelPoint11
+public import TauTrack.S56.Sha27ThreeMuEquiv
+public import TauTrack.S56.Sha27ThreeRelaxedClass
+public import TauCeti.FieldTheory.GaloisCohomology.Kummer
 
 /-!
 # Kernel of `φ : 19a3 → 19a1` and Kummer duality `H¹(ℚ, E₁[φ̂]) ≃ ℚˣ/ℚˣ³`
@@ -23,6 +25,8 @@ This module mirrors `Szpiro/KernelPoint11.lean` and `Szpiro/KummerDual11.lean` f
    `h1LocalWeilDual19_kerRes_eq_kummerMap` identifies the restriction of a class with Kummer
    element `a ∈ ℚˣ` with the Kummer class of `a` in `L`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti TauCeti.Isogeny TauCeti.ContCohomology
 open TauTrack.BSDLadder TauTrack.Szpiro.KernelPoint

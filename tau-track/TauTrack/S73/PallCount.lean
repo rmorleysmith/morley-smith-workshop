@@ -1,6 +1,8 @@
-import Mathlib
-import TauTrack.S73.QuaternionNeighbours
-import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Quadric
+module
+
+public import Mathlib
+public import TauTrack.S73.QuaternionNeighbours
+public import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Quadric
 
 /-!
 # Pall's neighbour count for every odd prime (S73 §12, round 8)
@@ -43,6 +45,8 @@ Pall (1940) for the neighbour counts and `r₃`; Euler and Lagrange (1770) for t
 (`TauCeti.card_sum_mul_sq_eq_of_card_eq_two_mul_add_one`,
 `Matrix.IsSymm.card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_two`). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.LiftWitness
-import TauCeti.NumberTheory.ModularForms.LevelOne.Hecke
+module
+
+public import TauTrack.ShimuraKohnen.LiftWitness
+public import TauCeti.NumberTheory.ModularForms.LevelOne.Hecke
 
 /-!
 # Hecke equivariance of the `D = −4` lift: `T(p) ∘ Φ = Φ ∘ T(p²)`
@@ -42,6 +44,8 @@ Sources: Shimura, *Ann. of Math.* 97 (1973), Hecke equivariance of the lift; Koh
 on level one after Serre, *A Course in Arithmetic*, VII §5 `[memory]`. No named inputs. No novelty
 is claimed.
 -/
+
+@[expose] public section
 
 open Complex ModularForm ArithmeticFunction
 open UpperHalfPlane hiding I

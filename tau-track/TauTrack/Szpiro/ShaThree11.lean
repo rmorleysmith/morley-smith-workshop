@@ -1,6 +1,8 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ZSMul
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import TauTrack.S48.BSD11
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ZSMul
+public import Mathlib.RingTheory.Polynomial.RationalRoot
+public import TauTrack.S48.BSD11
 
 /-!
 # Toward `Ш(11a1)[3] = 0`: the 3-division polynomial and the rational 3-torsion
@@ -34,6 +36,8 @@ is prime to 3, and `#Ẽ(𝔽₃) = 5` with `a₃ = −1 ≢ 0 (mod 3)` (ordinar
   15, 1972), treats the curves of conductor 11 and finds `ρ̄_ℓ` surjective for `ℓ ≠ 5`; here the
   case `ℓ = 3` is read off `ψ₃` modulo 2 for the reducibility half.
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve TauCeti.WorkedExamples TauTrack.S48
 

@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Kolyvagin.Main
-import TauTrack.HeegnerBridge.BaseOne.SystemOne
-import TauTrack.Heegner.Level11
-import TauCeti.NumberTheory.ClassNumberOne.HeegnerNumbers
+module
+
+public import TauTrack.Kolyvagin.Main
+public import TauTrack.HeegnerBridge.BaseOne.SystemOne
+public import TauTrack.Heegner.Level11
+public import TauCeti.NumberTheory.ClassNumberOne.HeegnerNumbers
 
 /-!
 # Lightweight `Kneg7 = ℚ(√−7)` arithmetic for prime-level CM base points
@@ -14,6 +16,8 @@ Mirrors `HeegnerBridge/Instances/SplitNeg2.lean` for `Kneg7 = QuadraticAlgebra �
 without importing level-37 certificates: provides `hdiscr_Kneg7'`, `hCl_Kneg7'`, `ιKneg7`,
 `galConjKneg7`, `isIntegral_mk_int_Kneg7`, and `exists_int_coords_Kneg7`.
 -/
+
+@[expose] public section
 
 open Complex NumberField QuadraticAlgebra
 open TauCeti TauCeti.GlobalNumberFields TauCeti.GlobalNumberFields.NumberFieldOrder

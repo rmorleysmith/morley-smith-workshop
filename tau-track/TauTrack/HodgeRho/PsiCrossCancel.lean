@@ -1,6 +1,8 @@
-import TauTrack.HodgeRho.PsiCrossLocal
-import TauTrack.HodgeRho.WeightedCount
-import TauCeti.NumberTheory.ArithmeticDirichletSeries.AbelSummation
+module
+
+public import TauTrack.HodgeRho.PsiCrossLocal
+public import TauTrack.HodgeRho.WeightedCount
+public import TauCeti.NumberTheory.ArithmeticDirichletSeries.AbelSummation
 
 /-!
 # Cancellation for `Ψ₀` and `Ψ₀²` from a lattice model of `Σ_{N𝔞 ≤ x} Ψ(𝔞)`
@@ -35,6 +37,8 @@ Classical sources: Hecke, *Eine neue Art von Zetafunktionen und ihre Beziehungen
 der Primzahlen* I, II (Math. Z. 1918, 1920); Landau (1918); Lang, *Algebraic Number Theory*,
 Ch. VI §3 and Ch. XIV.
 -/
+
+@[expose] public section
 
 open NumberField MeasureTheory Bornology Module
 open scoped Pointwise nonZeroDivisors

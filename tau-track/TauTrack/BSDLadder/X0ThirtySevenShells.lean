@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.Newform37Shells
+module
+
+public import TauTrack.BSDLadder.Newform37Shells
 
 /-!
 # The shells of the four lattices of level 37 up to `Q = 100`, and product tables to `q⁵⁰`
@@ -25,6 +27,8 @@ it; the identity itself is `X0ThirtySevenCurve.lean`.
 The tables were computed in exact integer arithmetic (Python, to `q⁶⁰`); every entry is checked
 here by the kernel. Lane D of the 8 Dec 2026 push.
 -/
+
+@[expose] public section
 
 open TauTrack.S52 TauCeti.IntegralLattice
 

@@ -1,4 +1,6 @@
-import TauTrack.FontaineLaffaille.WildPeriod
+module
+
+public import TauTrack.FontaineLaffaille.WildPeriod
 
 /-!
 # The Fontaine–Laffaille functor in rank one on `O_{ℚ̄_p}/p`
@@ -24,6 +26,8 @@ the tame model is needed.
 
 Classical: Fontaine–Laffaille (1982); Serre (1972) for the fundamental character.
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing
 open scoped Valued

@@ -1,9 +1,11 @@
-import TauTrack.Kolyvagin.Surjective
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.Normal.Basic
-import Mathlib.NumberTheory.NumberField.Basic
+module
+
+public import TauTrack.Kolyvagin.Surjective
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.FieldTheory.Normal.Basic
+public import Mathlib.NumberTheory.NumberField.Basic
 
 /-!
 # The hypothesis "`ρ̄_p` is surjective" and its squares over a quadratic field
@@ -30,6 +32,8 @@ Transport `A`, realize it by `σ ∈ G_ℚ`, and lift `σ²` to `G_K`: an automo
 `G_K` once it fixes the image `F` of `K`, and `σ²` fixes `F` because `σ` restricts to an element of
 `Gal(F/ℚ)`, a group of order `2`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

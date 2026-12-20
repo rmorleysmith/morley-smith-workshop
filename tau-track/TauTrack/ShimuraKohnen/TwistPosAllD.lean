@@ -1,4 +1,6 @@
-import TauTrack.ShimuraKohnen.GaussAllD
+module
+
+public import TauTrack.ShimuraKohnen.GaussAllD
 
 /-!
 # Uniform positive fundamental discriminants `D > 0` (including `D = 1`)
@@ -35,6 +37,8 @@ for EVERY positive fundamental discriminant `D > 0` (including `D = 1`), with ze
 Sources: Gross–Kohnen–Zagier, *Math. Ann.* 278 (1987), §I.2; Bruinier–Ono, *Adv. Math.* 246
 (2013), Prop. 3.2; Kohnen, *Math. Ann.* 271 (1985), §1.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology TauCeti TauCeti.BinaryQuadraticForm TauCeti.Multiquadratic
 open scoped Real UpperHalfPlane MatrixGroups ComplexConjugate

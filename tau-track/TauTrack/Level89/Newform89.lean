@@ -3,9 +3,11 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level89.Theta89
-import TauTrack.BSDLadder.PrimeLevelNewform
-import TauTrack.Siegel.EvenQuatGramCusp
+module
+
+public import TauTrack.Level89.Theta89
+public import TauTrack.BSDLadder.PrimeLevelNewform
+public import TauTrack.Siegel.EvenQuatGramCusp
 
 /-!
 # The rational newform `f_89` of level 89 and weight 2
@@ -14,6 +16,8 @@ Constructs `cusp89` as a `ℤ`-linear combination of `halfDiffCusp`s, promotes i
 TauCeti `Newform 89 2` via `TableEigen 89` (`S = 16`, `M = 225`), and proves
 `frickeSign = -1` (`a_89 = 1`, `f_89 ∣₂ W_89 = -f_89`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

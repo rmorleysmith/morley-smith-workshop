@@ -2,13 +2,17 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TransferTrace
-import TauTrack.Corners.InertTwists.TransferClass
-import TauTrack.Corners.InertTwists.TransferSquare
+module
+
+public import TauTrack.Corners.InertTwists.TransferTrace
+public import TauTrack.Corners.InertTwists.TransferClass
+public import TauTrack.Corners.InertTwists.TransferSquare
 
 /-!
 # Point conditions are the stabilizer conditions in the transfer sum
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

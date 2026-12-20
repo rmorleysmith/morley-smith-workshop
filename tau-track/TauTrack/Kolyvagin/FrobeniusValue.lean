@@ -1,5 +1,7 @@
-import TauTrack.Kolyvagin.JointImage
-import TauTrack.Kolyvagin.Conjugation
+module
+
+public import TauTrack.Kolyvagin.JointImage
+public import TauTrack.Kolyvagin.Conjugation
 
 /-!
 # The value of a class at the square of `τ h`
@@ -27,6 +29,8 @@ If `τ` acts on `E[p]` neither as `1` nor as `−1`, then `y + δ T y ≠ 0` for
 (`exists_add_smul_conjCoeff_ne_zero`), and `y = 0` gives the value `0`. This is Kolyvagin's choice
 of `σ = τ h` in Gross, *Kolyvagin's work on modular elliptic curves* (1991), §9.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

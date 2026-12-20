@@ -2,13 +2,15 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level109.Modularity109
-import TauTrack.Bridge37b.Connected
-import TauTrack.PeriodBridge.Manin
-import TauTrack.PeriodBridge.CentralValue
-import TauTrack.Szpiro.RealPeriodPositive
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import TauTrack.Level109.Modularity109
+public import TauTrack.Bridge37b.Connected
+public import TauTrack.PeriodBridge.Manin
+public import TauTrack.PeriodBridge.CentralValue
+public import TauTrack.Szpiro.RealPeriodPositive
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # The period bridge `X₀(109) → 109a1`, its Fricke relation (`T₀ = O`), and `L(109a1, 1) = Ω`
@@ -23,6 +25,8 @@ relation at `p = 2` and `p = 5`: `2 L, 3 L ∈ Λ_{109a1} ⇒ L ∈ Λ_{109a1}`)
 * `omega109_gt_one`: `1 < ω₁₀₉ = Ω(109a1)`, hence `L(f₁₀₉, 1) < 2 Ω(109a1)` and
   `L(109a1, 1) = Ω(109a1)`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Real Set Filter Topology MeasureTheory CongruenceSubgroup Matrix.SpecialLinearGroup

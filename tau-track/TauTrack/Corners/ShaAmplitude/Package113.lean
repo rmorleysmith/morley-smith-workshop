@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.Petersson113
-import TauTrack.Corners.ShaAmplitude.Package1719
-import TauTrack.GrossPrime.Q113GrossPrimeD
-import TauTrack.GrossPrime.Q113GrossSmall
+module
+
+public import TauTrack.Corners.ShaAmplitude.Petersson113
+public import TauTrack.Corners.ShaAmplitude.Package1719
+public import TauTrack.GrossPrime.Q113GrossPrimeD
+public import TauTrack.GrossPrime.Q113GrossSmall
 
 /-!
 # The squared-amplitude identity at `113a1`
@@ -39,6 +41,8 @@ the listed discriminants at which `e(D)` sits on one class.
 Classical links (recalled): B. Gross (1987), Prop. 6.4 and Prop. 11.2; D. Zagier (1985);
 M. Eichler (1955); J.-F. Mestre (1986). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve TauCeti TauCeti.Multiquadratic TauCeti.WorkedExamples
 open TauTrack.S75.TwistFricke (chiD)

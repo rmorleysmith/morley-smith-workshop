@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.FrobMoment
+module
+
+public import TauTrack.Corners.InertTwists.FrobMoment
 
 /-!
 # Annihilators across a Kolyvagin edge
@@ -11,6 +13,8 @@ The setup and finite representatives follow KolyvaginDeep/FiniteSingularDeep,
 locAtPow_eq_zero_of_mem_unramified. We start from a multiple of the split
 Kummer class and use the first moment to reach the entire child class.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

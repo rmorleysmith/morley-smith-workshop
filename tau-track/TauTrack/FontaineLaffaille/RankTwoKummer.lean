@@ -1,5 +1,7 @@
-import TauTrack.FontaineLaffaille.RankTwoInertia
-import TauTrack.FontaineLaffaille.SerreOmega
+module
+
+public import TauTrack.FontaineLaffaille.RankTwoInertia
+public import TauTrack.FontaineLaffaille.SerreOmega
 
 /-!
 # The peu ramifié line: `T*(M)` for `j = 1` is the Kummer module of a unit
@@ -32,6 +34,8 @@ of `α`.
 Classical: Serre (1987, §2.4: peu ramifié = Kummer classes of units); Fontaine–Laffaille
 (1982); the truncated logarithm and the divided binomial coefficients are classical.
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing
 open scoped Valued

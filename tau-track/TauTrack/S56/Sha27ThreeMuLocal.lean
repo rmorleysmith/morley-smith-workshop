@@ -1,5 +1,7 @@
-import TauTrack.S56.Sha27ThreeMuEquiv
-import TauCeti.NumberTheory.LocalField.Unramified.Cohomology
+module
+
+public import TauTrack.S56.Sha27ThreeMuEquiv
+public import TauCeti.NumberTheory.LocalField.Unramified.Cohomology
 
 /-!
 # Restriction and unramified classes across a coefficient map
@@ -29,6 +31,8 @@ kernels have three points).
 * `explicitMap1_explicitCoeff1_mem_unramifiedH1`: the combination.
 * `kerCoeffBaseChange_dual_phi27_bijective`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ContCohomology
 

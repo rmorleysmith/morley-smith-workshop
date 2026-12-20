@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.PeriodBridge.Basic
+module
+
+public import TauTrack.PeriodBridge.Basic
 
 /-!
 # `L(E, 1)/Ω` from a period bridge with Fricke sign `−1`, at any level
@@ -34,6 +36,8 @@ Classical source: B. Birch and H. P. F. Swinnerton-Dyer, *Notes on elliptic curv
 angew. Math. 218 (1965); B. Mazur and H. P. F. Swinnerton-Dyer, Invent. Math. 25 (1974), §2
 (recalled): `L(E, 1)/Ω ∈ ℚ` through the image of the cusp `0`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Real Set CongruenceSubgroup Matrix.SpecialLinearGroup WeierstrassCurve

@@ -1,7 +1,9 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Tactic.Abel
 
 /-!
 # Successive approximation for a cyclic action on a complete filtered group
@@ -19,6 +21,8 @@ This is the cyclic case, in degree `-1`, of the cohomology of a complete filtere
 
 * `TauTrack.Unramified.exists_eq_sub_of_filtration`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Unramified
 

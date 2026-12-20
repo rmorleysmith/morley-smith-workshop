@@ -1,6 +1,8 @@
-import TauTrack.Corners.Twists.Twist99
-import TauTrack.LocalTamagawa.PrimePower
-import TauTrack.Kolyvagin.RhoBar
+module
+
+public import TauTrack.Corners.Twists.Twist99
+public import TauTrack.LocalTamagawa.PrimePower
+public import TauTrack.Kolyvagin.RhoBar
 
 /-!
 # `ρ̄_{E₉₉,p}` is surjective for every prime `p ∉ {2, 5}`
@@ -41,6 +43,8 @@ and a transvection). At `p = 5` the image is reducible: `E₉₉` has a rational
   Invent. Math. 15 (1972), §5.
 * J. H. Silverman, *The Arithmetic of Elliptic Curves*, X.2 and X.5 (twists).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauTrack.Kolyvagin
 open TauCeti.WorkedExamples (curve11a3 Δ_curve11a3)

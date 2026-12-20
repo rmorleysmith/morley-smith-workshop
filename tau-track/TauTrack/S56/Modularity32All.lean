@@ -1,5 +1,7 @@
-import TauTrack.S56.EulerCoeff
-import TauTrack.S56.RungEuler
+module
+
+public import TauTrack.S56.EulerCoeff
+public import TauTrack.S56.RungEuler
 
 /-!
 # Modularity of `y² = x³ − x` (32a2) at every `n`
@@ -25,6 +27,8 @@ No modular form enters the proof: the form side is unique factorisation in `ℤ[
 is classical (Deuring's theorem for CM curves; the form is Hecke's theta series of the Grössen-
 character of `ℚ(i)`). S75, task T2.1 (`docs/ZETA-TATE-CONSOLIDATION.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries
 

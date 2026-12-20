@@ -1,13 +1,17 @@
-import TauTrack.ShimuraKohnen.LiftFourierPosAllD
-import TauTrack.ShimuraKohnen.LiftUnfoldPosAllD
-import TauTrack.ShimuraKohnen.LiftCRPosAllD
-import TauTrack.ShimuraKohnen.LiftCuspAllD
+module
+
+public import TauTrack.ShimuraKohnen.LiftFourierPosAllD
+public import TauTrack.ShimuraKohnen.LiftUnfoldPosAllD
+public import TauTrack.ShimuraKohnen.LiftCRPosAllD
+public import TauTrack.ShimuraKohnen.LiftCuspAllD
 
 /-!
 # Positive-discriminant theta lift is a cusp form (all fundamental `D > 0`, incl. `D = 1`)
 
 Positive twin of `LiftCuspAllD.lean`, for `H : PosPlusCuspForm lam` with `lam` even, `2 ≤ lam`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory ArithmeticFunction ModularForm EisensteinSeries
 open UpperHalfPlane hiding I

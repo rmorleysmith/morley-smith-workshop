@@ -1,6 +1,8 @@
-import TauTrack.ShimuraKohnen.LiftHecke
-import TauCeti.NumberTheory.ModularForms.LevelOne.Eigenbasis
-import TauCeti.Data.Nat.Factorization.PrimePowerProd.Basic
+module
+
+public import TauTrack.ShimuraKohnen.LiftHecke
+public import TauCeti.NumberTheory.ModularForms.LevelOne.Eigenbasis
+public import TauCeti.Data.Nat.Factorization.PrimePowerProd.Basic
 
 /-!
 # The lift and `T(n)` for every `n`: `T(n) ∘ Φ = Φ ∘ T(n²)`
@@ -47,6 +49,8 @@ Sources: Hecke, *Math. Ann.* 114 (1937); Serre, *A Course in Arithmetic*, VII §
 *Ann. of Math.* 97 (1973); Kohnen, *Math. Ann.* 248 (1980) `[memory]`. No named inputs. No novelty
 is claimed.
 -/
+
+@[expose] public section
 
 open Complex ModularForm ArithmeticFunction
 open UpperHalfPlane hiding I

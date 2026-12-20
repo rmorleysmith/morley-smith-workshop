@@ -2,11 +2,13 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.External.UnitCases
-import TauTrack.External.PrimeCases
-import TauTrack.External.ExampleAmplitudes
-import TauTrack.External.ExampleTraces
-import TauTrack.Corners.InertTwists.Class139
+module
+
+public import TauTrack.External.UnitCases
+public import TauTrack.External.PrimeCases
+public import TauTrack.External.ExampleAmplitudes
+public import TauTrack.External.ExampleTraces
+public import TauTrack.Corners.InertTwists.Class139
 
 /-!
 # Explicit orders of Ш and strong BSD under named inputs
@@ -17,6 +19,8 @@ The unit cases use two of the four statements in `Cited`. For each other
 example the theorem with suffix `_inputs` isolates the three needed. We also
 check both twists outside 7 modulo 8 directly with `criterion17_of_ordinary`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve
 open TauTrack.Corners.InertTwists TauTrack.BSDBridge

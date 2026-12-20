@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.NormOrbit
-import TauTrack.Corners.InertTwists.ArithmeticConductor
+module
+
+public import TauTrack.Corners.InertTwists.NormOrbit
+public import TauTrack.Corners.InertTwists.ArithmeticConductor
 
 /-!
 # Periods of the first higher coefficient measure the strict kernel
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

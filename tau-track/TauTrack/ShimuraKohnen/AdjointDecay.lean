@@ -1,6 +1,8 @@
-import TauTrack.ShimuraKohnen.LiftAdjoint
-import TauTrack.ShimuraKohnen.LiftFourier
-import TauTrack.S69.ShimuraInputs
+module
+
+public import TauTrack.ShimuraKohnen.LiftAdjoint
+public import TauTrack.ShimuraKohnen.LiftFourier
+public import TauTrack.S69.ShimuraInputs
 
 /-!
 # Round 14, step 3: exponential decay of the adjoint `Φ*f` at `i∞`
@@ -31,6 +33,8 @@ in `x` meets the vanishing constant term of `f`, and the rest decays exponential
 Sources: T. Shintani, *On construction of holomorphic cusp forms of half integral weight*, Nagoya
 Math. J. 58 (1975) `[memory]`; W. Kohnen, Math. Ann. 271 (1985) `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

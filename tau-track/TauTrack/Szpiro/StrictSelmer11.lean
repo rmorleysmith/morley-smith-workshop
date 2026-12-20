@@ -1,5 +1,7 @@
-import TauTrack.Szpiro.SelmerDual11
-import TauTrack.S56.Sha27ThreeStrictZero
+module
+
+public import TauTrack.Szpiro.SelmerDual11
+public import TauTrack.S56.Sha27ThreeStrictZero
 
 /-!
 # The `φ`-Selmer group of 11a3 strict at `{5, 11}` vanishes
@@ -25,6 +27,8 @@ restrictions to `ℚ₅` and `ℚ₁₁` vanish. Then `Sel_φ,S = 0` (`strictSel
 * This is the step "a cyclic quintic field unramified everywhere is `ℚ`" of the classical
   `5`-isogeny descent, with Minkowski's discriminant bound as the input.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.ContCohomology
 open scoped NumberField

@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankTwoTwist.Rule
-import TauTrack.RankTwoTwist.TwistRule
-import TauTrack.RankTwoTwist.TraceTable
-import TauTrack.RankTwoTwist.GridConst
+module
+
+public import TauTrack.RankTwoTwist.Rule
+public import TauTrack.RankTwoTwist.TwistRule
+public import TauTrack.RankTwoTwist.TraceTable
+public import TauTrack.RankTwoTwist.GridConst
 
 /-!
 # Helpers for the instances of the rank-two rule
@@ -21,6 +23,8 @@ conductor, in the form in which the instances supply them:
 * `hcoeff_of_twist`: `aₙ(E) = χ₋q(n) aₙ(f)` from `aₙ(E) = (n/q) aₙ(E₀)` and the modularity of `E₀`;
 * `checkPoints`: the grid checks of `GridCert` over a range of points, for chunked kernel checks.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup
 open TauCeti TauCeti.Multiquadratic PowerSeries

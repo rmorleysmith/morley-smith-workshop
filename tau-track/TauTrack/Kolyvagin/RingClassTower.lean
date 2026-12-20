@@ -1,17 +1,19 @@
-import TauTrack.Kolyvagin.HeegnerSystem
-import TauTrack.Kolyvagin.RhoBar
-import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RingClass.Field
-import TauCeti.NumberTheory.ClassFieldTheory.Global.AdmissibleModulus.Ramification
-import TauCeti.NumberTheory.ClassFieldTheory.GlobalExistence.NormLimitation
-import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
-import TauCeti.NumberTheory.LocalField.UnitFiltration.RamificationGroup
-import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor
-import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Units
-import TauCeti.NumberTheory.NumberField.LocalGlobal.AbsoluteGaloisGroup
-import TauCeti.NumberTheory.NumberField.LocalGlobal.RamificationGroup
-import TauCeti.NumberTheory.NumberField.Quadratic.DecompositionLaw
-import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
-import TauCeti.RingTheory.RamificationInertia.Bijective
+module
+
+public import TauTrack.Kolyvagin.HeegnerSystem
+public import TauTrack.Kolyvagin.RhoBar
+public import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RingClass.Field
+public import TauCeti.NumberTheory.ClassFieldTheory.Global.AdmissibleModulus.Ramification
+public import TauCeti.NumberTheory.ClassFieldTheory.GlobalExistence.NormLimitation
+public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
+public import TauCeti.NumberTheory.LocalField.UnitFiltration.RamificationGroup
+public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor
+public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Units
+public import TauCeti.NumberTheory.NumberField.LocalGlobal.AbsoluteGaloisGroup
+public import TauCeti.NumberTheory.NumberField.LocalGlobal.RamificationGroup
+public import TauCeti.NumberTheory.NumberField.Quadratic.DecompositionLaw
+public import TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic
+public import TauCeti.RingTheory.RamificationInertia.Bijective
 
 /-!
 # Ring class field tower (B1) and torsion vanishing in abelian extensions (B3)
@@ -54,6 +56,8 @@ of `docs/CS-KOLYVAGIN-K1.md`):
 Classical: Cox, *Primes of the Form x² + ny²*, §§7, 9; Gross, *Kolyvagin's work on modular
 elliptic curves* (1991), §§2–3.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

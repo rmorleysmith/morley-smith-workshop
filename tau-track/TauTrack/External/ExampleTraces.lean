@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.External.BaseCurves
-import TauTrack.RankTwoTwist.TraceTable
+module
+
+public import TauTrack.External.BaseCurves
+public import TauTrack.RankTwoTwist.TraceTable
 
 /-!
 # Two ordinary twisting primes outside the progression at level 17
@@ -12,6 +14,8 @@ Count the two possible y-coordinates with their quadratic character. This takes
 one summand per x, and the point at infinity is already included in the trace
 identity. The two small counts at 5 identify the ordinary lower bounds.
 -/
+
+@[expose] public section
 
 open TauTrack.BSDLadder.Level17 TauTrack.Level73 TauTrack.RankTwoTwist.Table
 

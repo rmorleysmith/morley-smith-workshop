@@ -2,11 +2,13 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.External.Vocabulary
-import TauTrack.GenusOneBSD.PrimeLevelInvariants
-import TauTrack.Level73.Modularity73
-import TauTrack.Level89.Modularity89
-import TauTrack.Level113.Modularity113
+module
+
+public import TauTrack.External.Vocabulary
+public import TauTrack.GenusOneBSD.PrimeLevelInvariants
+public import TauTrack.Level73.Modularity73
+public import TauTrack.Level89.Modularity89
+public import TauTrack.Level113.Modularity113
 
 /-!
 # Prime-conductor base curves
@@ -15,6 +17,8 @@ Coprimality of the discriminant and c₄ proves both global minimality and
 semistability. The value of the trace at the unique bad prime will distinguish
 the two kinds of multiplicative reduction after twisting.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve
 open TauTrack.BSDLadder.Level17 TauTrack.Level73 TauTrack.Level89 TauTrack.Level113

@@ -1,4 +1,6 @@
-import TauTrack.GrossPrime.SmallD
+module
+
+public import TauTrack.GrossPrime.SmallD
 
 /-!
 # The corner rule, inert side: `ψ_E(corner) ≠ 0 ↔ L(E, 1) · L(E ⊗ χ_D, 1) ≠ 0` for `D = −3, −4`
@@ -37,6 +39,8 @@ Prop. 6.4, Prop. 11.2 and §1 (the embedding numbers); M. Deuring (the supersing
 extra automorphisms); M. Eichler's mass formula; J. Sturm (1987); J.-L. Waldspurger (1981). No
 novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
 open HeckeRing.GL2

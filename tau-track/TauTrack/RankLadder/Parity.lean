@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.RankThree.Fricke
-import TauTrack.RankThree.ThirdDeriv
-import TauCeti.Analysis.Analytic.Reflection
-import TauCeti.NumberTheory.NumberField.Quadratic.DecompositionLaw
+module
+
+public import TauTrack.RankThree.Fricke
+public import TauTrack.RankThree.ThirdDeriv
+public import TauCeti.Analysis.Analytic.Reflection
+public import TauCeti.NumberTheory.NumberField.Quadratic.DecompositionLaw
 
 /-!
 # Parity in quadratic twist families: the sign of `f ⊗ χ_D` is `w(f)·χ_D(−N)`
@@ -51,6 +53,8 @@ The twisting lemma is B. Birch's (*Elliptic curves and modular functions*, Symp.
 the sign `χ_D(−N)` is that of Gross–Zagier, Invent. Math. 84 (1986), §IV; the functional equation
 is Hecke's.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex TauCeti TauCeti.Multiquadratic ModularForm CongruenceSubgroup

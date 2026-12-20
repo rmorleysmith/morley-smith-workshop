@@ -1,4 +1,6 @@
-import TauTrack.ShimuraKohnen.TwistGeneral
+module
+
+public import TauTrack.ShimuraKohnen.TwistGeneral
 
 /-!
 # Round 15, phase B: the twist datum at `D = −3`
@@ -24,6 +26,8 @@ the table as a whole is the intertwining of Bruinier–Ono, Prop. 3.2, at `Δ = 
 Sources: Gross–Kohnen–Zagier, *Math. Ann.* 278 (1987), §I.2 (the genus character `χ_D` on forms
 with `D | Δ`); Bruinier–Ono, *Adv. Math.* 246 (2013), Prop. 3.2 `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real UpperHalfPlane

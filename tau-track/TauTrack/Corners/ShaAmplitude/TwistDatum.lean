@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.EveryD11
-import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+module
+
+public import TauTrack.Corners.ShaAmplitude.EveryD11
+public import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
 
 /-!
 # The Siegel–metaplectic datum of `11a1 ⊗ χ_D`, from `twistChiD`, up to its tower witness
@@ -27,6 +29,8 @@ The tower witness is a genus-two lift of `f₁₁ ⊗ χ_D` at level `11 D²` wi
 for its twists `L(f₁₁ ⊗ χ_D ⊗ χ_{D'}, 1)`; the corpus constructs such packages only at levels
 `11`, `32` and `37`, so `w` is left as an argument. `MatchesTateBSD` does not depend on it.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex WeierstrassCurve TauCeti TauCeti.WorkedExamples TauCeti.Multiquadratic

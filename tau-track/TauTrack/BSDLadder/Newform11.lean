@@ -1,13 +1,15 @@
-import TauTrack.S48.BSD11
-import TauTrack.LevelEleven.Basic
-import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
-import TauCeti.NumberTheory.ModularForms.Newforms.Fricke
-import TauCeti.NumberTheory.ModularForms.Newforms.Coefficient
-import TauCeti.NumberTheory.ModularForms.Newforms.AnalyticInvariants
-import TauCeti.NumberTheory.ModularForms.LFunction.Parity
-import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.AtkinLehner
-import TauCeti.NumberTheory.ModularForms.AtkinLehner.Sign
-import TauTrack.RankinSelberg.SymSquare11
+module
+
+public import TauTrack.S48.BSD11
+public import TauTrack.LevelEleven.Basic
+public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
+public import TauCeti.NumberTheory.ModularForms.Newforms.Fricke
+public import TauCeti.NumberTheory.ModularForms.Newforms.Coefficient
+public import TauCeti.NumberTheory.ModularForms.Newforms.AnalyticInvariants
+public import TauCeti.NumberTheory.ModularForms.LFunction.Parity
+public import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.AtkinLehner
+public import TauCeti.NumberTheory.ModularForms.AtkinLehner.Sign
+public import TauTrack.RankinSelberg.SymSquare11
 
 /-!
 # `η(z)²η(11z)²` as a TauCeti `Newform 11 2`, of analytic rank 0
@@ -40,6 +42,8 @@ No named inputs.
 
 (S77, 7 Dec 2026)
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

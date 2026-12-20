@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.Traces43Honda
+module
+
+public import TauTrack.BSDLadder.Traces43Honda
 
 /-!
 # `L(43a1, s)` at `s = 1`: vanishing to odd order
@@ -21,6 +23,8 @@ proved here.
 
 Template: `S51/AnalyticHalf37.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti HeckeRing.GL2

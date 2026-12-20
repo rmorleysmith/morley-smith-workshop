@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.RelativeTrace
+module
 
-import TauTrack.HeegnerDenom.HeegnerValues
+public import TauTrack.Corners.InertTwists.RelativeTrace
+
+public import TauTrack.HeegnerDenom.HeegnerValues
 
 /-!
 # One CM evaluation for the two kinds of prime-level parametrisation
@@ -13,6 +15,8 @@ The branch with denominators uses the two Fricke charts, even at the
 smallest conductor. Adapt the orbit proof of HeegnerDenom.SystemDenom
 to a split prime with distinct ideal classes instead of a DenomBaseOne.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

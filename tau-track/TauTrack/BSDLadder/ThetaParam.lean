@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.KroneckerTheta
-import TauTrack.BSDLadder.X0ThreeEightyNineCurve
+module
+
+public import TauTrack.BSDLadder.KroneckerTheta
+public import TauTrack.BSDLadder.X0ThreeEightyNineCurve
 
 /-!
 # A parametrization by theta series of prime level: the weight-20 identity from a table
@@ -36,6 +38,8 @@ Classical sources: J. Sturm, *On the congruence of modular forms* (1987); B. Maz
 P. Swinnerton-Dyer, Invent. Math. 25 (1974) (`[memory]`). Templates: `X0FortyThreeShells.lean`,
 `X0FortyThreeCurve.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

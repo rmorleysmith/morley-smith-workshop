@@ -1,7 +1,9 @@
-import TauTrack.LargeImage.LineChar
-import TauTrack.FontaineLaffaille.TateModel
-import TauTrack.FontaineLaffaille.OrdinaryReduction
-import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Reduction
+module
+
+public import TauTrack.LargeImage.LineChar
+public import TauTrack.FontaineLaffaille.TateModel
+public import TauTrack.FontaineLaffaille.OrdinaryReduction
+public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Reduction
 
 /-!
 # Stable lines at multiplicative reduction
@@ -26,6 +28,8 @@ inertia, so the character of the line is unramified; for `ℓ = p` it is `1` or 
 
 Classical: Tate (1959); Serre (1972, §1.12); Silverman, *Advanced Topics*, V.5.
 -/
+
+@[expose] public section
 
 open TauCeti WeierstrassCurve
 open scoped Classical NormedField Valued

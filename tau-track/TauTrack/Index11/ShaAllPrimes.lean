@@ -1,5 +1,7 @@
-import TauTrack.Index11.ShaInert
-import TauTrack.Kolyvagin.MainGood
+module
+
+public import TauTrack.Index11.ShaInert
+public import TauTrack.Kolyvagin.MainGood
 
 /-!
 # `Ш(11a1/ℚ)[p] = 0` for every prime `p ≠ 11`
@@ -23,6 +25,8 @@ primes `2` and `5` are covered by the `2`-descent and the `5`-isogeny descent.
 * `torsionBy_sha_curve11a2_eleven_eq_bot_of_local`: `Ш(11a1/ℚ)[11] = 0` follows from the local
   condition `DescentClassesVanishAt` at the two places of `ℚ(√−7)` above `11`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti TauCeti.WorkedExamples
 

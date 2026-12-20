@@ -1,5 +1,7 @@
-import TauTrack.S52.ParityObstruction
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT
+module
+
+public import TauTrack.S52.ParityObstruction
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT
 
 /-!
 # The parity method on a curve of `j = 0`: `y² + y = x³`
@@ -29,6 +31,8 @@ What this file does not contain: the count of the unramified classes of `ℚ(∛
 to "rank 0". They are on the sheet CS-Cubes (`docs/S52-PROGRESS.md`).
 S52 queue row 6.
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine
 

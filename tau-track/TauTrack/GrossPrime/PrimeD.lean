@@ -1,4 +1,6 @@
-import TauTrack.GrossPrime.SmallD
+module
+
+public import TauTrack.GrossPrime.SmallD
 
 /-!
 # Gross's Proposition 6.4 for prime discriminants by Sturm's bound
@@ -23,6 +25,8 @@ Classical links (recalled): B. Gross, *Heights and the special values of L-serie
 Prop. 6.4 and Prop. 8.3; Gauss's genus theory; Euler's criterion; Dirichlet's class number formula
 `h = −w B_{1,χ}/2`. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
 open HeckeRing.GL2 TauCeti.Multiquadratic

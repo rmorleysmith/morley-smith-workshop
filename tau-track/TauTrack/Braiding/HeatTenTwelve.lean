@@ -1,6 +1,8 @@
-import TauTrack.Braiding.SerreHeat
-import TauTrack.Braiding.HeatOperator
-import TauTrack.Siegel.JacobiDimTwelve
+module
+
+public import TauTrack.Braiding.SerreHeat
+public import TauTrack.Braiding.HeatOperator
+public import TauTrack.Siegel.JacobiDimTwelve
 
 /-!
 # The heat operator joins `φ_{10,1}` to `φ_{12,1}`, and `χ₁₀` to `χ₁₂` (S76)
@@ -23,6 +25,8 @@ Classical: `J^cusp_{10,1}`, `J^cusp_{12,1}` are lines and `J_{ev,1}^cusp` is gen
 by `φ_{10,1}, φ_{12,1}` (Eichler–Zagier 1985, §3 and §9 `[memory]`); the heat operator and the Maass
 lift (ibid., §3, §6; Maass 1979 `[memory]`). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

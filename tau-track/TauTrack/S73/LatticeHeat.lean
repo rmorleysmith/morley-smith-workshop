@@ -1,6 +1,8 @@
-import TauTrack.S73.GalerkinEnergy
-import TauTrack.Siegel.HalfIntegralLaw
-import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
+module
+
+public import TauTrack.S73.GalerkinEnergy
+public import TauTrack.Siegel.HalfIntegralLaw
+public import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
 
 /-!
 # The heat trace of `T³` is `θ³` (S73 §10, L1)
@@ -28,6 +30,8 @@ Classical: Jacobi (1829) for `θ` and its inversion; Weyl (1911) for the eigenva
 whose heat-trace form on flat tori is Poisson summation. The weight-`3/2` law is the setting of
 S76's open item on odd rank and `Mp₂(ℤ)` (main session, `TauTrack/Braiding/`).
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Asymptotics
 open scoped Real

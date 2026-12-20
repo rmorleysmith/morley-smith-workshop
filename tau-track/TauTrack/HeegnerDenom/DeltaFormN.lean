@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.BoxSliceBridge
-import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
-import TauTrack.BSDLadder.ThetaParam
+module
+
+public import TauTrack.HeegnerDenom.BoxSliceBridge
+public import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
+public import TauTrack.BSDLadder.ThetaParam
 
 /-!
 # Generic `Δ(z)`, `Δ(Nz)`, modular-form power/linearity helpers, and pure-Kronecker certificates
@@ -20,6 +22,8 @@ Shared infrastructure for prime-level Sturm certificates (used by both `Level109
 * `cert_X_pow_pure`, `cert_deltaZ_pure`, `cert_deltaNZ_pure`, `cert_etaTwoZ_pure`: pure
   `BoxSlicePure` Kronecker certificates lifting directly from zero-import `*_Raw` computations.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

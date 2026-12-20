@@ -1,4 +1,6 @@
-import TauTrack.S54.Hodge27
+module
+
+public import TauTrack.S54.Hodge27
 
 /-!
 # The hexagonal lattice and the pentagonal numbers: `P·Θ_hex = Σ (−1)^k (1 − 6k) x^{k(3k−1)/2}`
@@ -20,6 +22,8 @@ hexagonal lattice is `6·Σ_{d ∣ N} χ₋₃(d)`.
 
 S56 direction 4 (`docs/S56-PLAN.md`); the author's request of 27 Nov 2026.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

@@ -1,5 +1,7 @@
-import TauTrack.GrossZagier.TunnellClassesOrders
-import TauTrack.GrossZagier.TunnellWaldspurger
+module
+
+public import TauTrack.GrossZagier.TunnellClassesOrders
+public import TauTrack.GrossZagier.TunnellWaldspurger
 
 /-!
 # Central values for Tunnell's classes `n ≡ 1 (mod 8)` and `n = 2m` from the trace identity
@@ -42,6 +44,8 @@ the trace for twelve discriminants (`scripts/numerics/tunnell_classes_trace.py`)
   `a(n) = coeff_n (tunnellSeries 1)`: the same constant as for `n ≡ 3 (mod 8)`
   (`tunnell_waldspurger_mod8_eq_3`).
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
   HeckeRing.GL2 TauCeti PowerSeries

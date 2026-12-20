@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.GenusOneBSD.Velu19
-import TauTrack.GenusOneBSD.Selmer17a1
+module
+
+public import TauTrack.GenusOneBSD.Velu19
+public import TauTrack.GenusOneBSD.Selmer17a1
 
 /-!
 # Genus-one modular curves `X₀(19)` (`19a1`) and `X₀(17)` (`17a1`): rank 0, `Ш[2] = 0`, and `WeakBSD`
@@ -33,6 +35,8 @@ From `TauTrack.GenusOneBSD.Selmer17a1` (via 2-descent on `Y² = X(X² + 30X + 28
 * `milestone1_19a1_17a1`: single conjunction packaging rank 0, `Ш[2] = 0`, and unconditional
   `FormalConjectures.WeakBSD` for both `19a1` and `17a1`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.GenusOneBSD
 

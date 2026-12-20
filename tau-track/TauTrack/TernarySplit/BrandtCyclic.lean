@@ -1,8 +1,10 @@
-import TauCeti.LinearAlgebra.End.CyclicVector
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Data.ZMod.Basic
+module
+
+public import TauCeti.LinearAlgebra.End.CyclicVector
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Data.ZMod.Basic
 
 /-!
 # Cyclic vectors and commuting matrices
@@ -23,6 +25,8 @@ Linear algebra for Brandt systems, at no particular level.
 These are classical: an endomorphism with a cyclic vector has a commutative commutant, the algebra
 of polynomials in it (Frobenius; see N. Jacobson, *Basic Algebra I*, §3.10).
 -/
+
+@[expose] public section
 
 open Matrix
 

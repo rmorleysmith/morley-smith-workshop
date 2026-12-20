@@ -1,12 +1,14 @@
-import TauTrack.Heegner.Level11
-import TauTrack.Szpiro.EichlerShimura11
-import TauTrack.LevelEleven.Hecke
-import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
-import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Basic
-import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.QExpansion
-import TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
-import TauCeti.Analysis.Complex.UpperHalfPlane.FixedDetMatrices
-import Mathlib.RingTheory.Valuation.Basic
+module
+
+public import TauTrack.Heegner.Level11
+public import TauTrack.Szpiro.EichlerShimura11
+public import TauTrack.LevelEleven.Hecke
+public import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
+public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Basic
+public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.QExpansion
+public import TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+public import TauCeti.Analysis.Complex.UpperHalfPlane.FixedDetMatrices
+public import Mathlib.RingTheory.Valuation.Basic
 
 /-!
 # The modular invariant `J₁, J₂` on `11a1`, degree-12 fiber bound, integrality, Fricke & Hecke
@@ -36,6 +38,8 @@ unconditional H2 Heegner-point construction:
 6. **Complex conjugation (`negConj`, `X_negConj`, `Y_negConj`, `point11C_negConj`)**:
    `X(-conj τ) = conj (X τ)`, `Y(-conj τ) = conj (Y τ)`, and `point11C` commutes with conjugation.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm TauCeti.WorkedExamples WeierstrassCurve

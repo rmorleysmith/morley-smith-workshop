@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TraceExponent
+module
+
+public import TauTrack.Corners.InertTwists.TraceExponent
 
 /-!
 # A linear level for the full odd Selmer comparison
@@ -10,6 +12,8 @@ import TauTrack.Corners.InertTwists.TraceExponent
 The exponent bound replaces b² by |b|. Under the trace relation one
 can use the absolute half-amplitude itself and ask only for a lower bound.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

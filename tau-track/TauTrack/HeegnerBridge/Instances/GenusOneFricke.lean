@@ -2,11 +2,13 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.BSDLadder.GenusOneHonda
-import TauTrack.HeegnerBridge.SystemConj
-import TauTrack.HeegnerBridge.Congruence.AwayInt
-import TauTrack.Szpiro.CurveLift
-import TauTrack.Szpiro.RealPeriodLattice
+module
+
+public import TauTrack.BSDLadder.GenusOneHonda
+public import TauTrack.HeegnerBridge.SystemConj
+public import TauTrack.HeegnerBridge.Congruence.AwayInt
+public import TauTrack.Szpiro.CurveLift
+public import TauTrack.Szpiro.RealPeriodLattice
 
 /-!
 # Fricke transformation, Eichler integral, and Laurent-series helpers for genus-one theta curves
@@ -16,6 +18,8 @@ This module establishes the Fricke transformation laws for `EvenQuatGram` theta 
 Eichler integral `eich D`, the complex uniformization `expCurve (WZ⁄ℚ)`, and `AwayInt 2`
 Laurent-series quotient helpers used by `GenusOneBridge`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Filter Topology Set Matrix PowerSeries ModularForm WeierstrassCurve

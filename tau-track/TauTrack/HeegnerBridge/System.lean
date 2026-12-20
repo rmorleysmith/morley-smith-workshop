@@ -1,4 +1,6 @@
-import TauTrack.HeegnerBridge.Transport
+module
+
+public import TauTrack.HeegnerBridge.Transport
 
 /-!
 # The Heegner system of a modular bridge over the ring class tower
@@ -14,6 +16,8 @@ For a modular bridge `B : ModularBridge N W`, a Heegner prime `H` of an imaginar
 * `exists_basePointCoeff_eq_incl_sum` and `heegnerYK` give condition (S5): the trace of
   `y_∅` from `K[1]` to `K` is a point `y_K ∈ W(K)`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField WeierstrassCurve
 open TauCeti TauCeti.ModularForm FixedDetMatrices

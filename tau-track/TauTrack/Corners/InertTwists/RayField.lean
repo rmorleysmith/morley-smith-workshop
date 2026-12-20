@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauCeti.FieldTheory.Galois.FixedField
-import TauTrack.Corners.InertTwists.RayJoint
+module
+
+public import TauCeti.FieldTheory.Galois.FixedField
+public import TauTrack.Corners.InertTwists.RayJoint
 
 /-!
 # The number field fixed by the two possible residual actions
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -1,5 +1,7 @@
-import TauTrack.BSDLadder.Newform389Data
-import TauTrack.BSDLadder.Newform389Check
+module
+
+public import TauTrack.BSDLadder.Newform389Data
+public import TauTrack.BSDLadder.Newform389Check
 
 /-!
 # Brandt matrices from block checks, and the eigen relation of a combination
@@ -23,6 +25,8 @@ J. reine angew. Math. 195 (1955), and A. Pizer, *An algorithm for computing modu
 
 Lane D of the 8 Dec 2026 push (round 3).
 -/
+
+@[expose] public section
 
 open Matrix
 

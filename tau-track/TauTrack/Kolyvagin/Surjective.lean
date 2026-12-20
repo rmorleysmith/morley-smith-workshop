@@ -1,9 +1,11 @@
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.LinearAlgebra.Prod
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.LinearAlgebra.Prod
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # What Kolyvagin's argument uses from a surjective mod-`p` representation
@@ -37,6 +39,8 @@ irreducibility, and an endomorphism `f` commuting with `u` and `l` has
 relation `y = 0` holds; if the kernel is `M`, then `W = M × M`; otherwise `W` is the graph of a
 `Γ`-equivariant map, a scalar `a`, and `x − a y = 0` holds.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

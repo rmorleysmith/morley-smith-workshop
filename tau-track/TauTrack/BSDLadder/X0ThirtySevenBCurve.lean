@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.X0ThirtySevenBShells
+module
+
+public import TauTrack.BSDLadder.X0ThirtySevenBShells
 
 /-!
 # `X₀(37)` covers 37b1: the weight-20 identity, by Sturm's bound
@@ -24,6 +26,8 @@ Classical sources: J. Sturm, *On the congruence of modular forms* (1987); B. Maz
 H. P. F. Swinnerton-Dyer, *Arithmetic of Weil curves*, Invent. Math. 25 (1974), for the two
 elliptic quotients of `X₀(37)` (`[memory]`). Template: `X0ThreeEightyNineCurve.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

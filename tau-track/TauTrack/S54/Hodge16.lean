@@ -1,6 +1,8 @@
-import TauTrack.S54.Eta16Series
-import TauTrack.S54.Modularity32
-import Mathlib.NumberTheory.LegendreSymbol.ZModChar
+module
+
+public import TauTrack.S54.Eta16Series
+public import TauTrack.S54.Modularity32
+public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 
 /-!
 # Frobenius on `H²(E_i × E_i)` and the eta power `η(4z)⁶`
@@ -25,6 +27,8 @@ eta quotient `η(4z)²η(8z)²` (`Modularity32.lean`).
 
 The eta side is Jacobi's identity squared (`Eta16Series.lean`). S54 strand C, stage 6.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

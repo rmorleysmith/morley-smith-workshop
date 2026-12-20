@@ -1,13 +1,15 @@
-import TauTrack.BSDBridge.Main
-import TauTrack.GenusOneBSD.WeakBSD
-import TauTrack.GenusOneBSD.PrimeLevelInvariants
-import TauTrack.GenusOneBSD.CentralValuePeriod
-import TauTrack.GenusOneBSD.ShaThree19
-import TauTrack.HeegnerBridge.Instances.HeegnerBase19
-import TauTrack.HeegnerBridge.Instances.HeegnerBase17
-import TauTrack.HeegnerBridge.Instances.Saturation19
-import TauTrack.HeegnerBridge.Instances.Saturation17
-import TauTrack.Index11.ShaTrivial
+module
+
+public import TauTrack.BSDBridge.Main
+public import TauTrack.GenusOneBSD.WeakBSD
+public import TauTrack.GenusOneBSD.PrimeLevelInvariants
+public import TauTrack.GenusOneBSD.CentralValuePeriod
+public import TauTrack.GenusOneBSD.ShaThree19
+public import TauTrack.HeegnerBridge.Instances.HeegnerBase19
+public import TauTrack.HeegnerBridge.Instances.HeegnerBase17
+public import TauTrack.HeegnerBridge.Instances.Saturation19
+public import TauTrack.HeegnerBridge.Instances.Saturation17
+public import TauTrack.Index11.ShaTrivial
 
 /-!
 # Unconditional Strong Birch–Swinnerton-Dyer for 11a1, 17a1, and 19a1
@@ -37,6 +39,8 @@ covering all three prime-level genus-one modular curves **11a1**, **17a1**, and 
   **unconditional `FormalConjectures.StrongBSD`** for `11a1`, `19a1`, and `17a1`, all instantiated
   from `strongBSD_of_prime_level_heegner`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine IsDedekindDomain NumberField TauCeti
 open TauCeti.WorkedExamples (curve11a2)

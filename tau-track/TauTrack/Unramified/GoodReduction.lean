@@ -1,8 +1,10 @@
-import TauTrack.Unramified.KernelOfReduction
-import TauTrack.Unramified.GradedHilbert90
-import TauTrack.Unramified.Lang
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Reduction
-import TauCeti.NumberTheory.LocalField.Henselian
+module
+
+public import TauTrack.Unramified.KernelOfReduction
+public import TauTrack.Unramified.GradedHilbert90
+public import TauTrack.Unramified.Lang
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Reduction
+public import TauCeti.NumberTheory.LocalField.Henselian
 
 /-!
 # Norm-zero points over an unramified extension at good reduction
@@ -26,6 +28,8 @@ The proof has three steps.
 
 * `TauTrack.Unramified.exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_good`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.PrimeTwistBSD
+module
+
+public import TauTrack.Corners.InertTwists.PrimeTwistBSD
 
 /-!
 # Exact 2-adic valuation of the Gross amplitude
@@ -11,6 +13,8 @@ The stabilizer has order twice an odd integer even at D = −3. Combining
 the integral orbit congruence with the odd class number therefore determines
 the raw amplitude modulo four.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.Multiquadratic
 open TauTrack.MassFormula TauTrack.Corners.Embeddings TauTrack.Corners.ShaAmplitude

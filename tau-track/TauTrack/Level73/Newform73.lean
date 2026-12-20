@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level73.Theta73
-import TauTrack.BSDLadder.PrimeLevelNewform
-import TauTrack.Siegel.EvenQuatGramCusp
+module
+
+public import TauTrack.Level73.Theta73
+public import TauTrack.BSDLadder.PrimeLevelNewform
+public import TauTrack.Siegel.EvenQuatGramCusp
 
 /-!
 # The rational newform `f₇₃` of level 73 and weight 2
@@ -15,6 +17,8 @@ on `Γ₀(73)` from the four quaternion lattices `g73_0, …, g73_3` (`Lattices.
 promotes it to a TauCeti `Newform 73 2` via `PrimeLevel.TableEigen 73` (`S = 13`, `M = 144`,
 Sturm bound `⌊2·74/12⌋ = 12`), and proves its Fricke sign is `−1` (`a₇₃ = 1`, `f₇₃ ∣₂ W₇₃ = −f₇₃`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

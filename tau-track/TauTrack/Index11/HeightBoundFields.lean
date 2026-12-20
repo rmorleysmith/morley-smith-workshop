@@ -1,4 +1,6 @@
-import TauTrack.Index11.HeightBoundTwists
+module
+
+public import TauTrack.Index11.HeightBoundTwists
 
 /-!
 # Height bounds on the minimal models of the twists `E^{(−19)}`, `E^{(−43)}` of 11a1
@@ -25,6 +27,8 @@ at `2`. The three inputs of `DupBounds` (`HeightBound.lean`) for `M_D`:
 
 The cofactors and the forms are produced by `scripts/numerics/height_bound_11a1_fields.py`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 

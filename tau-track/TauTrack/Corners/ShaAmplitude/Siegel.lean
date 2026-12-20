@@ -1,5 +1,7 @@
-import TauTrack.Corners.ShaAmplitude.Package
-import TauTrack.GrossZagier.SiegelMetaplecticBSD
+module
+
+public import TauTrack.Corners.ShaAmplitude.Package
+public import TauTrack.GrossZagier.SiegelMetaplecticBSD
 
 /-!
 # The squared-amplitude formula as an instance of `MatchesTateBSD`
@@ -23,6 +25,8 @@ conjecture `SiegelMetaplecticTateEquivalenceConjecture` at the curve `E^D`, read
 formula on the lattice side. At `11a1 ⊗ χ₋₆₇` the right-hand side is `9`
 (`matchesTateBSD_m67_iff`).
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve TauCeti
 open TauTrack.GrossZagier TauTrack.GrossZagier.RankinSelbergOne

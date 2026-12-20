@@ -2,11 +2,13 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Linkups.Isogeny11
-import TauTrack.GenusOneBSD.PrimeLevelInvariants
-import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Isogeny
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Isogeny.ProductFormula
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Real
+module
+
+public import TauTrack.Linkups.Isogeny11
+public import TauTrack.GenusOneBSD.PrimeLevelInvariants
+public import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Isogeny
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Isogeny.ProductFormula
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Real
 
 /-!
 # General rank-0 BSD transfer along an isogeny
@@ -44,6 +46,8 @@ formulations) along an isogeny `φ : E₁ → E₂` between rank-0 elliptic curv
   to the target `E₂` of `φ : E₁ → E₂` from a bound on `φ.dual.selmerGroup τ`, reusing `φ`'s own
   differential scaling `c` and `φ.realKummerRatio` directly.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine IsDedekindDomain ValuativeRel
 open TauCeti TauCeti.Isogeny

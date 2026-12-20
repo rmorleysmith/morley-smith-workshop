@@ -1,7 +1,9 @@
-import TauTrack.S52.Cubic44
-import TauTrack.S52.ParityObstruction
-import TauTrack.S51.Rank389Exact
-import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.WorkedExamples
+module
+
+public import TauTrack.S52.Cubic44
+public import TauTrack.S52.ParityObstruction
+public import TauTrack.S51.Rank389Exact
+public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.WorkedExamples
 
 /-!
 # The curve 11a3 has rank 0: the descent image is trivial
@@ -27,6 +29,8 @@ The construction sheet CS-R1 (`docs/S51-PROGRESS.md`) recorded this as needing t
 `E(ℚ₂)`. It is not needed: the class `[η]` is excluded for rational points by parity in the
 coordinates of `s`. S52 step 1 (`docs/S52-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open TauCeti.WorkedExamples (curve11a3)

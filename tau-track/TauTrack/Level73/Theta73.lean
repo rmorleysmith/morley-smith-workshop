@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.BSDLadder.KroneckerTheta
-import TauTrack.Level73.Lattices
+module
+
+public import TauTrack.BSDLadder.KroneckerTheta
+public import TauTrack.Level73.Lattices
 
 /-!
 # Theta series of the five level-73 quaternion lattices up to `q^222`
@@ -16,6 +18,8 @@ via `Kronecker.agree_thetaZ_of_boxPow`. `222` simultaneously covers:
 * weight-16 `MA` and weight-22 `MC2` denominator-bridge certificates (`Sturm 98, 135`);
 * weight-36 `P(4x − 3, t) = 0` CM-value certificate (`Sturm 222`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Level73
 

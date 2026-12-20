@@ -2,13 +2,15 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.Petersson1719
-import TauTrack.Corners.ShaAmplitude.Gross17m643
-import TauTrack.Corners.ShaAmplitude.Corner
-import TauTrack.Corners.ShaAmplitude.Minimal
-import TauTrack.GrossPrime.Q17GrossPrimeD
-import TauTrack.GrossPrime.Q19GrossPrimeD
-import TauTrack.GrossPrime.Q19Gross
+module
+
+public import TauTrack.Corners.ShaAmplitude.Petersson1719
+public import TauTrack.Corners.ShaAmplitude.Gross17m643
+public import TauTrack.Corners.ShaAmplitude.Corner
+public import TauTrack.Corners.ShaAmplitude.Minimal
+public import TauTrack.GrossPrime.Q17GrossPrimeD
+public import TauTrack.GrossPrime.Q19GrossPrimeD
+public import TauTrack.GrossPrime.Q19Gross
 
 /-!
 # The squared-amplitude identity at levels 17 and 19
@@ -56,6 +58,8 @@ the class `O₀` of weight `w₀ = 3` (the order with unit group of order `6`), 
 Classical links (recalled): B. Gross (1987), Prop. 6.4 and Prop. 11.2; D. Zagier (1985);
 M. Eichler (1955); J.-F. Mestre (1986). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve TauCeti TauCeti.Multiquadratic TauCeti.WorkedExamples
 open TauTrack.S75.TwistFricke (chiD)

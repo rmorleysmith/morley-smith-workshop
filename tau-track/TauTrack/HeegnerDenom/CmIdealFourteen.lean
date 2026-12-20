@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.WeightTwelveChart
-import TauTrack.HeegnerDenom.BaseOneCoord
-import TauTrack.HeegnerDenom.SplitNeg7
-import TauTrack.HeegnerDenom.SingularModuli
+module
+
+public import TauTrack.HeegnerDenom.WeightTwelveChart
+public import TauTrack.HeegnerDenom.BaseOneCoord
+public import TauTrack.HeegnerDenom.SplitNeg7
+public import TauTrack.HeegnerDenom.SingularModuli
 
 /-!
 # Weight-14 CM ideal evaluation and `HeckeBaseOne` constructors
@@ -32,6 +34,8 @@ eta unit `t_N`, `η(τ₁)`, or resultant eliminations:
   in `Kneg2` and `Kneg7` (plus `hlat_top_Kneg2`, `hlat_bot_Kneg2`, `hlat_top_Kneg7`,
   `hlat_bot_Kneg7`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex NumberField QuadraticAlgebra Matrix Matrix.SpecialLinearGroup WeierstrassCurve

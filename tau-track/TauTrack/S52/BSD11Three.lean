@@ -1,6 +1,8 @@
-import TauTrack.S48.BSD11
-import TauTrack.S51.ManinInput
-import TauTrack.S52.Isogeny11
+module
+
+public import TauTrack.S48.BSD11
+public import TauTrack.S51.ManinInput
+public import TauTrack.S52.Isogeny11
 
 /-!
 # BSD for 11a1 from three named inputs
@@ -26,6 +28,8 @@ the Manin constant of 11a1 is 1, and `Ш(11a1)` is trivial (Miller, building on 
 form, the equation `(Ω : ℂ) = 5 * Lf 1`, while the record said it used the lattice form. An external reviewer
 found the mismatch. The structure now carries `maninLattice`, and the equation is derived.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.WorkedExamples
 

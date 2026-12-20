@@ -1,5 +1,7 @@
-import TauTrack.GrossZagier.Embeddings
-import TauTrack.S73.LatticeShells
+module
+
+public import TauTrack.GrossZagier.Embeddings
+public import TauTrack.S73.LatticeShells
 
 /-!
 # Embeddings of quadratic orders in the Hurwitz order count three squares (S73 §23, B1)
@@ -23,6 +25,8 @@ When `D` is fundamental, `O_D` is maximal and every embedding is optimal; these 
 squarefree classes (S73-PLAN §22.4). Classical: Hurwitz (1896) for the order; Venkov (1929) for
 three squares as embeddings; Gross (1987, §§ 1–3) for the ternary form. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion
 

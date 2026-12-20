@@ -1,5 +1,7 @@
-import TauTrack.S56.BSD27
-import TauTrack.S56.RungMultiplicativeRho
+module
+
+public import TauTrack.S56.BSD27
+public import TauTrack.S56.RungMultiplicativeRho
 
 /-!
 # `η(3z)²η(9z)²` is a Hecke eigenform, from the lattice: the input `hecke` of BSD for 27a3
@@ -15,6 +17,8 @@ case `j = 1` of `RungMultiplicativeRho.lean` (`rung_mul_coprime`, `rung_split_po
 
 No modular form enters: the proof is unique factorisation of the lattice points.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

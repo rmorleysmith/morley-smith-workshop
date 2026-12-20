@@ -3,14 +3,18 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level89.X089
-import TauTrack.Level89.EtaCert89
-import TauTrack.Level89.Bezout89_Raw
-import TauTrack.HeegnerDenom.WeightTwelveChart
+module
+
+public import TauTrack.Level89.X089
+public import TauTrack.Level89.EtaCert89
+public import TauTrack.Level89.Bezout89_Raw
+public import TauTrack.HeegnerDenom.WeightTwelveChart
 
 /-!
 # Weight-12 Bézout identity for `89b1` (`wt4_fricke`, Sturm bound 90)
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix Matrix.SpecialLinearGroup

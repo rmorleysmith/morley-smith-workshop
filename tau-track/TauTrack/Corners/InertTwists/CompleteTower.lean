@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.SignedConj
-import TauTrack.Corners.InertTwists.TowerMatching
+module
+
+public import TauTrack.Corners.InertTwists.SignedConj
+public import TauTrack.Corners.InertTwists.TowerMatching
 
 /-!
 # All five relations on the prime twist families
@@ -12,6 +14,8 @@ One choice of auxiliary field and one bottom trace work simultaneously
 for every descent prime and every finite depth. The five relations alone
 make no claim about the divisibility or the order of that bottom trace.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -1,8 +1,10 @@
-import TauTrack.ShimuraKohnen.LiftDefsPosAllD
-import TauTrack.ShimuraKohnen.LiftUnfoldD
-import TauTrack.ShimuraKohnen.AdjointPosAllD
-import TauTrack.ShimuraKohnen.TwistPosAllD
-import TauTrack.ShimuraKohnen.PosPlusSpace
+module
+
+public import TauTrack.ShimuraKohnen.LiftDefsPosAllD
+public import TauTrack.ShimuraKohnen.LiftUnfoldD
+public import TauTrack.ShimuraKohnen.AdjointPosAllD
+public import TauTrack.ShimuraKohnen.TwistPosAllD
+public import TauTrack.ShimuraKohnen.PosPlusSpace
 
 /-!
 # Positive-discriminant lift: the unfolding of the theta lift of a `KDatumPos`
@@ -17,6 +19,8 @@ Contents: the termwise kernel series `hasSum_twKerTermPos`, `hasSum_twKerVDPos`;
 `unfoldGPos`; `liftDensityPos_eq_zero_add_tsum_unfoldGPos`; `shkLiftPos_eq_zero_add_strip`; and
 the `(0, 0)`-term facts (`termDensityPos_zero_zero_scale`, vanishing for `D > 1`).
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ENNReal

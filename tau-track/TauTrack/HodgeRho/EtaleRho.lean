@@ -1,5 +1,7 @@
-import TauTrack.HodgeRho.EisensteinCM
-import TauTrack.Zeta12.GaloisRho
+module
+
+public import TauTrack.HodgeRho.EisensteinCM
+public import TauTrack.Zeta12.GaloisRho
 
 /-!
 # The `ℓ`-adic realisation of `NS(E_ρ × E_ρ)` and the genuine Galois action on classes
@@ -37,6 +39,8 @@ trivially on the first two factors and by `M ↦ σMσ⁻¹` on the third (`galo
 
 Classical: Deuring's CM theory; Tate's conjecture for CM products; Silverman, *AEC* III.7.
 -/
+
+@[expose] public section
 
 open TauCeti WeierstrassCurve QuadraticAlgebra Sum
 open scoped WeierstrassCurve

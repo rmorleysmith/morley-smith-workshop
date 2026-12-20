@@ -1,10 +1,12 @@
-import TauTrack.LargeImage.Semistable
-import TauTrack.LargeImage.TateTransvection
-import TauTrack.LargeImage.Transvection
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Galois
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Bilinear
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Torsion.Structure
-import TauCeti.LinearAlgebra.Determinant.Basic
+module
+
+public import TauTrack.LargeImage.Semistable
+public import TauTrack.LargeImage.TateTransvection
+public import TauTrack.LargeImage.Transvection
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Galois
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Bilinear
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Torsion.Structure
+public import TauCeti.LinearAlgebra.Determinant.Basic
 
 /-!
 # Large image for semistable `E/ℚ`
@@ -35,6 +37,8 @@ the separable closure `ℚˢ`.
 
 Classical: Serre, Invent. Math. 15 (1972), §5.4, Prop. 21.
 -/
+
+@[expose] public section
 
 open TauCeti WeierstrassCurve ValuativeRel
 open scoped Classical

@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.Congruence.FrobCong
+module
+
+public import TauTrack.HeegnerBridge.Congruence.FrobCong
 
 /-!
 # Arbitrary-class coordinatewise Frobenius congruence inside a ring-class extension
@@ -12,6 +14,8 @@ the trivial class `(f, 1) → (f * q, 1)` to ANY Heegner pair `(m, c₀) → (m 
 ambient ring-class extension `K[f_bot] ⊆ K[f_top]` with `m ∣ f_bot`, `f_top = f_bot * q_p`, and
 `q_p ∤ f_bot` inert in `K`.
 -/
+
+@[expose] public section
 
 open Matrix Polynomial UpperHalfPlane CongruenceSubgroup NumberField IsDedekindDomain
 open IsLocalRing ValuativeRel WeierstrassCurve

@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.TwistFamily.DerivSeries
-import TauTrack.TwistFamily.TwistLFunction
+module
+
+public import TauTrack.TwistFamily.DerivSeries
+public import TauTrack.TwistFamily.TwistLFunction
 
 /-!
 # `L′(f ⊗ χ₋₈, 1)` as a rapidly convergent series, and its nonvanishing from a certificate
@@ -25,6 +27,8 @@ root number of `L(f ⊗ χ₋₈, s)` is `−1`.
   (`DerivSeries.series_pos_of_certificate` with `C = 1`).
 * `LFunction_eq_zero_of_two_dvd`: `a_m = 0` for even `m` when `a_{2^{e+1}} = 0`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Real WeierstrassCurve TauCeti TauCeti.Multiquadratic ModularForm CongruenceSubgroup

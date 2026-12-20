@@ -1,7 +1,9 @@
-import TauTrack.S56.CubicSystemNorm
-import TauTrack.S56.RungFiveSix
-import TauTrack.S56.RamanujanSigma
-import TauTrack.S56.Ladder32High
+module
+
+public import TauTrack.S56.CubicSystemNorm
+public import TauTrack.S56.RungFiveSix
+public import TauTrack.S56.RamanujanSigma
+public import TauTrack.S56.Ladder32High
 
 /-!
 # The cubic system at `ρ`
@@ -31,6 +33,8 @@ The route. `pent_cube_dissect` (`RungFiveSix.lean`) is `P³ = U − V`, `U = P�
 (`ramanujan_sigma`) at `x` and `x³`. For (C2), `G = E₄ − a(9a³ − 8b³)` satisfies `G(x) = 9·G(x³)`,
 and such a series is zero.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

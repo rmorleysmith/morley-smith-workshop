@@ -1,7 +1,9 @@
-import TauTrack.S56.RungThree
-import TauTrack.S52.EtaPairForm
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Complex.RealDeriv
+module
+
+public import TauTrack.S56.RungThree
+public import TauTrack.S52.EtaPairForm
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.RealDeriv
 
 /-!
 # Represented series on the real interval, and termwise differentiation
@@ -19,6 +21,8 @@ of `27a3` needs (`docs/CS-CENTRAL-VALUE-27.md`, step F5), for any series:
 * **`rep_hasDerivAt_rev`**: `rev A` has a derivative `d` at every real `x` with `|x| < 1`, and
   `x·d = rev (thetaD A) x`.
 -/
+
+@[expose] public section
 
 open PowerSeries Filter Topology
 

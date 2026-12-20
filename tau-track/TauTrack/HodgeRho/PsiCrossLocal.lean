@@ -1,4 +1,6 @@
-import TauTrack.HodgeRho.PsiCross
+module
+
+public import TauTrack.HodgeRho.PsiCross
 
 /-!
 # `Σ_{N𝔞 = n} Ψ(𝔞) = c(n)`: the cross character has the cross term as its `L`-function
@@ -30,6 +32,8 @@ Exact check of the local identity for `5 ≤ p < 200`: `scripts/numerics/hrho_ps
 Classical sources: Hecke (1920), Deuring (1953); the factorisation of the local factor of an
 induced representation (Mackey; Artin formalism).
 -/
+
+@[expose] public section
 
 open NumberField Ideal PowerSeries
 open scoped nonZeroDivisors

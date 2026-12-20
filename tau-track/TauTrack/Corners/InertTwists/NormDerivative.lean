@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.EtaShear
-import TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
+module
+
+public import TauTrack.Corners.InertTwists.EtaShear
+public import TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
 
 /-!
 # The Euler derivative before evaluation in the group ring
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace TauTrack.Corners.InertTwists

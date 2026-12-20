@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Level67.Theta67
-import TauTrack.BSDLadder.PrimeLevelNewform
-import TauTrack.Siegel.EvenQuatGramCusp
+module
+
+public import TauTrack.Level67.Theta67
+public import TauTrack.BSDLadder.PrimeLevelNewform
+public import TauTrack.Siegel.EvenQuatGramCusp
 
 /-!
 # The rational newform `f₆₇` of level 67 and weight 2
@@ -16,6 +18,8 @@ on `Γ₀(67)` from the three quaternion lattices `g67_1, g67_3, g67_5`,
 promotes it to a TauCeti `Newform 67 2` via `PrimeLevel.TableEigen 67` (`S = 12`, `M = 121`,
 Sturm bound `⌊2·68/12⌋ = 11`), and proves its Fricke sign is `−1` (`a₆₇ = 1`, `f₆₇ ∣₂ W₆₇ = −f₆₇`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

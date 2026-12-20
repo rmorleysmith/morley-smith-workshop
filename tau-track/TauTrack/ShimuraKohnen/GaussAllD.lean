@@ -1,6 +1,8 @@
-import TauTrack.ShimuraKohnen.TwistAllD
-import TauTrack.S75.TwistFricke
-import TauTrack.ShimuraKohnen.ShimuraPlus
+module
+
+public import TauTrack.ShimuraKohnen.TwistAllD
+public import TauTrack.S75.TwistFricke
+public import TauTrack.ShimuraKohnen.ShimuraPlus
 
 /-!
 # Shared Gauss-sum and `a = 0` Fourier evaluation for all fundamental `D < 0`
@@ -22,6 +24,8 @@ Builds the shared foundation needed by both Phase C (`LiftZeroAllD`, `LiftFourie
 
 No named inputs.
 -/
+
+@[expose] public section
 
 open Complex TauCeti TauCeti.Multiquadratic
 open scoped Real ComplexConjugate

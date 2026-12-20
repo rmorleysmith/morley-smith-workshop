@@ -1,6 +1,8 @@
-import TauTrack.ShimuraKohnen.AdjointRay
-import TauTrack.Haberland.PeterssonPlane
-import TauCeti.LinearAlgebra.Determinant.Prod
+module
+
+public import TauTrack.ShimuraKohnen.AdjointRay
+public import TauTrack.Haberland.PeterssonPlane
+public import TauCeti.LinearAlgebra.Determinant.Prod
 
 /-!
 # Stage (d3), part two: the value of the unfolded integral, and Kohnen–Zagier from (H)
@@ -40,6 +42,8 @@ central value as a ray integral; the constant agrees with
 Sources: Kohnen–Zagier, *Invent. Math.* 64 (1981), §II; Birch, *J. London Math. Soc.* 44 (1969)
 (twists and Gauss sums) `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory Set
 open UpperHalfPlane hiding I

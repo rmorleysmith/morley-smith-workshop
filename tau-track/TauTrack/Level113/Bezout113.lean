@@ -3,14 +3,18 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.Level113.X0113
-import TauTrack.Level113.EtaCert113
-import TauTrack.Level113.Bezout113_Raw
-import TauTrack.HeegnerDenom.WeightTwelveChart
+module
+
+public import TauTrack.Level113.X0113
+public import TauTrack.Level113.EtaCert113
+public import TauTrack.Level113.Bezout113_Raw
+public import TauTrack.HeegnerDenom.WeightTwelveChart
 
 /-!
 # Weight-12 Bézout identity for `113a1` (`wt4_fricke`, Sturm bound 114)
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix Matrix.SpecialLinearGroup

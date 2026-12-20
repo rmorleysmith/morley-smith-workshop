@@ -1,10 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.LFunction
-import TauCeti.NumberTheory.ModularForms.LFunction.Basic
-import TauCeti.NumberTheory.ModularForms.LFunction.FunctionalEquation
-import TauTrack.S54.Hodge27Form
-import TauTrack.S54.Eta32Form
-import TauTrack.S56.RungFour
-import TauTrack.S56.Ladder32Eta
+module
+
+public import Mathlib.NumberTheory.ModularForms.LFunction
+public import TauCeti.NumberTheory.ModularForms.LFunction.Basic
+public import TauCeti.NumberTheory.ModularForms.LFunction.FunctionalEquation
+public import TauTrack.S54.Hodge27Form
+public import TauTrack.S54.Eta32Form
+public import TauTrack.S56.RungFour
+public import TauTrack.S56.Ladder32Eta
 
 /-!
 # The rungs as cusp forms, and their `L`-functions from the libraries
@@ -56,6 +58,8 @@ eigenform (or, from the lattice, multiplicativity of `rung k` on coprime norms).
 
 S56 plan stage 4(c)–(e) (`docs/S56-PLAN.md`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

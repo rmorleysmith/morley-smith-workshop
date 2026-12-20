@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.RelativeTrace
-import TauTrack.HeegnerBridge.SystemConj
+module
+
+public import TauTrack.Corners.InertTwists.RelativeTrace
+public import TauTrack.HeegnerBridge.SystemConj
 
 /-!
 # Dihedral conjugation commutes with every relative ring class trace
@@ -11,6 +13,8 @@ import TauTrack.HeegnerBridge.SystemConj
 The anticyclotomic action inverts each element of the restriction kernel.
 Inversion just reindexes the sum. There is no division by the kernel order.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

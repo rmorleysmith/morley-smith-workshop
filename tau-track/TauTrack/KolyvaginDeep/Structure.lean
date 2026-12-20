@@ -3,8 +3,10 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.KolyvaginDeep.Induction
-import TauCeti.GroupTheory.FiniteAbelian.InvariantFactors
+module
+
+public import TauTrack.KolyvaginDeep.Induction
+public import TauCeti.GroupTheory.FiniteAbelian.InvariantFactors
 
 /-!
 # Kolyvagin's divisibility invariants and elementary-divisor structure theorem
@@ -46,6 +48,8 @@ Using `TauCeti.AddCommGroup.invariantFactors`:
 * `invFactorExp_selmer_neg_le`: `invFactorExp p (S(∅, M, -ε)) (2k) ≤ m_{2k} - m_{2k+1}`.
 * `invFactorExp_selmer_pos_le`: `invFactorExp p (S(∅, M, +ε)) (2k + 1) ≤ m_{2k+1} - m_{2k+2}`.
 -/
+
+@[expose] public section
 
 open TauCeti.AddCommGroup
 

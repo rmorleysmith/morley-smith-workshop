@@ -1,5 +1,7 @@
-import TauTrack.Corners.ShaAmplitude.Level11
-import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
+module
+
+public import TauTrack.Corners.ShaAmplitude.Level11
+public import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
 
 /-!
 # The order of `Ш` of a quadratic twist as a squared amplitude: the package
@@ -42,6 +44,8 @@ PARI's analytic rank is `2` at the 554 pairs with `t_D = 0`.
   from the corpus (Gross's formula `gross_definite_formula_11`, `⟨f, f⟩ = 5κ Re w`,
   `Ω = 10πκ = 5 L(f, 1)`, `Ω⁻ = 4π Re w`); `inputs11_m67`: at `D = −67`, `κ t² λ = 9`.
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve TauCeti TauCeti.WorkedExamples
 open TauTrack.Manin TauTrack.S48 TauTrack.S51

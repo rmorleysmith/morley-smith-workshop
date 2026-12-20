@@ -3,6 +3,8 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
+module
+
 /-!
 # Zero-import kernel arithmetic for packed theta histograms and Kronecker certificates
 
@@ -13,6 +15,8 @@ instead of loading Mathlib and TauCeti (~5 GB baseline).
 `TauTrack.HeegnerDenom.BoxSliceBridge` proves exact definitional/propositional equalities between
 these definitions and `TauTrack.BSDLadder.Kronecker.{sumZK, gpow, boxPow, pack, packI, packD}`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.HeegnerDenom.BoxSlicePure
 

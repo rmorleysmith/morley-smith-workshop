@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.SingletonExponent
+module
+
+public import TauTrack.Corners.InertTwists.SingletonExponent
 
 /-!
 # Small local classes at a Kolyvagin prime
@@ -11,6 +13,8 @@ Use the local Euler characteristic and trivial action on torsion.
 The coefficient descent adapts KolyvaginDeep/FiniteSingularDeep, using
 local injectivity in place of the global no-torsion hypothesis.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

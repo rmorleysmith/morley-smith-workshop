@@ -1,4 +1,6 @@
-import TauTrack.FontaineLaffaille.RankTwo
+module
+
+public import TauTrack.FontaineLaffaille.RankTwo
 
 /-!
 # Fontaine–Laffaille in rank two: the Galois action on `T*` over the crystalline period
@@ -26,6 +28,8 @@ commutes with it, so every map `T*` makes out of a morphism of Fontaine–Laffai
 
 Classical: Fontaine–Laffaille (1982); for `j = 1` the peu ramifié classes of Serre (1987).
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing
 open scoped Valued

@@ -1,7 +1,9 @@
-import TauTrack.ShimuraKohnen.LiftFourierAllD
-import TauTrack.ShimuraKohnen.HMuPosAllD
-import TauTrack.ShimuraKohnen.LiftZeroPosAllD
-import TauTrack.ShimuraKohnen.LiftUnfoldPosAllD
+module
+
+public import TauTrack.ShimuraKohnen.LiftFourierAllD
+public import TauTrack.ShimuraKohnen.HMuPosAllD
+public import TauTrack.ShimuraKohnen.LiftZeroPosAllD
+public import TauTrack.ShimuraKohnen.LiftUnfoldPosAllD
 
 /-!
 # Positive-discriminant lift: the `(n, J)`-family, strip domination, `u`- and strip integrals
@@ -15,6 +17,8 @@ Positive twin of `LiftFourierAllD.lean` for every fundamental `D > 0` (including
 * `natAbs_mod_four_of_pos`, `integral_Ico_tTPos`, `integrableOn_tTPos`, `integral_strip_tTPos`,
   `hasSum_integral_strip_tTPos`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology MeasureTheory TauCeti.Multiquadratic
 open scoped Real MatrixGroups UpperHalfPlane ComplexConjugate ModularForm

@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.EtaUnitPoly
-import TauCeti.NumberTheory.ModularForms.SiegelFunction.JInvariant
-import Mathlib.Analysis.Complex.RemovableSingularity
+module
+
+public import TauTrack.HeegnerDenom.EtaUnitPoly
+public import TauCeti.NumberTheory.ModularForms.SiegelFunction.JInvariant
+public import Mathlib.Analysis.Complex.RemovableSingularity
 
 /-!
 # Constructing `DenomBridge` from `A = x · d²` alone when `T₀ = O`
@@ -33,6 +35,8 @@ high-weight modular-form certificate:
   `C₀` of `C` at `i∞`, with no separate modular-form certificate for `C` and no manual Fricke
   `q`-expansion calculation for `A` or `C`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Real Set Filter Topology CongruenceSubgroup Matrix.SpecialLinearGroup WeierstrassCurve

@@ -1,5 +1,7 @@
-import TauTrack.Braiding.Weil
-import TauTrack.Siegel.PlusSpaceComponents
+module
+
+public import TauTrack.Braiding.Weil
+public import TauTrack.Siegel.PlusSpaceComponents
 
 /-!
 # The theta components of a Jacobi form carry the `⟨2N⟩` braiding's S-matrix (S76)
@@ -16,6 +18,8 @@ has kernel `e(−μν/2N)`, and its inverse `C S` has kernel `e(+μν/2N)`. So t
 the braiding `rankOneBraiding N` over the carry cocycle, equivalently the Weil `S` of `⟨2N⟩`
 (`Weil.lean`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

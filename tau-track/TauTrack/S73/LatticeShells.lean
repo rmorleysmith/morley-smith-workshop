@@ -1,5 +1,7 @@
-import TauTrack.S73.LatticeHeat
-import TauCeti.NumberTheory.HurwitzClassNumber
+module
+
+public import TauTrack.S73.LatticeHeat
+public import TauCeti.NumberTheory.HurwitzClassNumber
 
 /-!
 # Shells of `ℤ³`: `θ³ = ∑ r₃(n) qⁿ` and the Hurwitz class numbers (S73 §10, L2)
@@ -27,6 +29,8 @@ Gauss the class numbers of imaginary quadratic orders. A modular form sees only 
 totals. It does not see which modes interact: the nonlinear triads `k = p + q` cut across
 shells, and that additive structure is where a blow-up would live.
 -/
+
+@[expose] public section
 
 open Complex Finset
 open scoped Real

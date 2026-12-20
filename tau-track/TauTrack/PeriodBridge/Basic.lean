@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.PeriodBridge.EichlerFricke
+module
+
+public import TauTrack.PeriodBridge.EichlerFricke
 
 /-!
 # Period bridges: a modular parametrisation through the Eichler integral, at any level
@@ -42,6 +44,8 @@ Classical sources: B. Mazur and H. P. F. Swinnerton-Dyer, *Arithmetic of Weil cu
 Math. 25 (1974); Yu. I. Manin, *Parabolic points and zeta functions of modular curves*, Izv. Akad.
 Nauk SSSR 36 (1972) (recalled).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Real Set Filter Topology CongruenceSubgroup Matrix.SpecialLinearGroup WeierstrassCurve

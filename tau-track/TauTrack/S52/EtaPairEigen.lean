@@ -1,7 +1,9 @@
-import TauTrack.S52.EtaPairForm
-import TauCeti.NumberTheory.ModularForms.HeckeSlash.Recurrence
-import TauCeti.NumberTheory.ModularForms.HeckeSlash.LevelSupported
-import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Basic
+module
+
+public import TauTrack.S52.EtaPairForm
+public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Recurrence
+public import TauCeti.NumberTheory.ModularForms.HeckeSlash.LevelSupported
+public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Basic
 
 /-!
 # The cusp forms of weight `a` on `Γ₁(p)` form a line when `a(p + 1) = 24`
@@ -42,6 +44,8 @@ from that paper.
 
 S52 step 7(d), continued on the owner's question of 27 Nov 2026 (`docs/S52-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

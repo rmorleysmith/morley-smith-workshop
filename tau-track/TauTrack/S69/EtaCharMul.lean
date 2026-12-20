@@ -1,4 +1,6 @@
-import TauTrack.S69.Eta26Form
+module
+
+public import TauTrack.S69.Eta26Form
 
 /-!
 # The character of an eta quotient is multiplicative in the exponents
@@ -24,6 +26,8 @@ character. See `docs/ETA-MONOID.md`. This is the corrected form of the June 2026
 statement "admissibility is linear" (`docs/FUGUE-RECHECK-2026-12-01.md` §4), which put every
 admissible eta quotient on `Γ₀(N)` and left out the nebentypus.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.ModularForm
 open scoped UpperHalfPlane MatrixGroups

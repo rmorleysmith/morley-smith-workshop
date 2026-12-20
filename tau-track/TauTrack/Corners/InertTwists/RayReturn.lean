@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.RaySeed
-import TauTrack.Corners.InertTwists.TetraTransfer
+module
+
+public import TauTrack.Corners.InertTwists.RaySeed
+public import TauTrack.Corners.InertTwists.TetraTransfer
 
 /-!
 # Returning to the prescribed derivative through the supported pair
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

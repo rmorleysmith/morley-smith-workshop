@@ -1,6 +1,8 @@
-import TauTrack.MassFormula.LocalCountWit
-import Mathlib.RingTheory.Congruence.Basic
-import Mathlib.FieldTheory.ChevalleyWarning
+module
+
+public import TauTrack.MassFormula.LocalCountWit
+public import Mathlib.RingTheory.Congruence.Basic
+public import Mathlib.FieldTheory.ChevalleyWarning
 
 /-!
 # The residue algebra `O/ℓO` and its matrix units
@@ -39,6 +41,8 @@ theorem for the split quaternion algebra over `𝔽_ℓ`). Classical (recalled):
 J. Voight, *Quaternion Algebras*, ch. 10 (Wedderburn's structure theorem for quaternion algebras),
 §15.5 and ch. 42. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Quaternion
 

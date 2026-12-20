@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Unramified.Node
-import TauCeti.FieldTheory.Finite.FrobeniusFixed
+module
+
+public import TauTrack.Unramified.Node
+public import TauCeti.FieldTheory.Finite.FrobeniusFixed
 
 /-!
 # Norm-zero points of a nodal cubic over a finite field, split or not
@@ -31,6 +33,8 @@ proved there by Hilbert's Theorem 90 for `kˣ`; the argument here needs no root 
 
 * `TauTrack.Corners.BSD99.exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_isNode`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Corners.BSD99
 

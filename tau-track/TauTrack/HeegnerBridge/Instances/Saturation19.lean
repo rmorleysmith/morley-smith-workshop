@@ -2,14 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerBridge.BaseOne.QuadTwist
-import TauTrack.HeegnerBridge.Instances.HeegnerBase19
-import TauTrack.Index11.HeightBoundFields
-import TauTrack.Index11.IntegralDescent
-import TauTrack.Index11.IntegralPoints
-import TauTrack.Index11.MinusPartFields
-import TauTrack.Index11.Saturation
-import TauTrack.S51.RankLower
+module
+
+public import TauTrack.HeegnerBridge.BaseOne.QuadTwist
+public import TauTrack.HeegnerBridge.Instances.HeegnerBase19
+public import TauTrack.Index11.HeightBoundFields
+public import TauTrack.Index11.IntegralDescent
+public import TauTrack.Index11.IntegralPoints
+public import TauTrack.Index11.MinusPartFields
+public import TauTrack.Index11.Saturation
+public import TauTrack.S51.RankLower
 
 /-!
 # Kolyvagin non-divisibility (h5) for `19a1` over `Kneg2 = ℚ(√−2)` at every odd prime
@@ -34,6 +36,8 @@ Establishes Kolyvagin's hypothesis `(h5)` for the class-number-one Heegner base 
 5. **Descent to `yK19`**: `ne_nsmul_two_nsmul_of_odd` transfers non-divisibility from `G19` to
    `Pm19 = 2 • G19`, and `ne_nsmul_of_twistEquiv_sub` yields `p • Q ≠ yK19` for all odd primes `p`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine QuadraticAlgebra
 open TauTrack.BSDLadder TauTrack.Kolyvagin TauTrack.Index11

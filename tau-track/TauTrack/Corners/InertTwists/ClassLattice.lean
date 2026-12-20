@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.ClassInflation
+module
+
+public import TauTrack.Corners.InertTwists.ClassInflation
 
 /-!
 # The actual lattice d E(H) inside geometric points
@@ -11,6 +13,8 @@ A continuous cyclic character cuts out H. Take d congruent to 1 modulo
 p killing the torsion in E(H). Mordell–Weil and the absence of rational
 p-torsion over H supply such a d. Only torsion is allowed over K.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauTrack.Kolyvagin
 noncomputable section

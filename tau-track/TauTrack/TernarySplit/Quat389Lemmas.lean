@@ -1,5 +1,7 @@
-import TauTrack.TernarySplit.Quat389Basic
-import TauTrack.GrossZagier.QuaternionBrandtSystem
+module
+
+public import TauTrack.TernarySplit.Quat389Basic
+public import TauTrack.GrossZagier.QuaternionBrandtSystem
 
 /-!
 # Lattices `s Ī J`, conjugate lattices and unit groups
@@ -16,6 +18,8 @@ Generic companions of `Quat389Basic.lean` for a quaternion algebra `ℍ[ℚ, c�
   conjugation, then `#Oˣ = r_L(2)`**, the number of vectors of norm `2` (the units are the
   elements of reduced norm `1`: `GrossZagier.unitsEquivNrdOne`).
 -/
+
+@[expose] public section
 
 open Quaternion Matrix
 open scoped BigOperators

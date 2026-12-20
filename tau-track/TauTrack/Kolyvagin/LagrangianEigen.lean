@@ -1,7 +1,9 @@
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Algebra.Module.LinearMap.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Algebra.Module.LinearMap.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Lagrangian eigenlines under an isometric involution
@@ -31,6 +33,8 @@ Then `w ≠ 0`, `x = c • w` by the line condition, and `0 = B x y = c · B w y
 dimension at most two and `τ` is not `±1` on `U`: each eigenspace in `U` is then a proper subspace
 of `U`. At a Kolyvagin prime `τ` acts on `U ≅ E[p]` as `Frob_ℓ`, with eigenvalues `1` and `−1`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

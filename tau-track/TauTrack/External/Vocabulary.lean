@@ -2,11 +2,13 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.DiscriminantIdeal
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Semistable
-import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.OrdinaryReduction
-import TauTrack.S56.EulerCoeffCurve
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.DiscriminantIdeal
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Semistable
+public import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.OrdinaryReduction
+public import TauTrack.S56.EulerCoeffCurve
 
 /-!
 # Reduction of rational elliptic curves at a rational prime
@@ -15,6 +17,8 @@ We use the same local ring as `WeierstrassCurve.IsSemistable ℤ`. All local tes
 are performed on Mathlib's minimal equation. The trace counts points of the
 reduced cubic, so at a bad prime it also detects the type of the singularity.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain IsLocalRing
 

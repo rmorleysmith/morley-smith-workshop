@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.FamilyDatum
-import TauTrack.Corners.InertTwists.GlobalInput
+module
+
+public import TauTrack.Corners.InertTwists.FamilyDatum
+public import TauTrack.Corners.InertTwists.GlobalInput
 
 /-!
 # The Gross square for intrinsic central values
@@ -11,6 +13,8 @@ import TauTrack.Corners.InertTwists.GlobalInput
 Use the same Gross Proposition 6.4 and minimal-model inputs as FamilyDatum.
 The L-series identity holds independently of any Siegel tower witness.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.Multiquadratic
 open TauTrack.GrossPrime TauTrack.GrossZagier TauTrack.GrossZagier.SiegelMetaplecticBSD

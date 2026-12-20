@@ -1,5 +1,7 @@
-import TauTrack.S56.RungThree
-import TauTrack.S54.LambertHex
+module
+
+public import TauTrack.S56.RungThree
+public import TauTrack.S54.LambertHex
 
 /-!
 # Euler's logarithmic derivative: `θP = −P·Σ σ(n)xⁿ`
@@ -16,6 +18,8 @@ Also the small rules for `θ` (`thetaD_one`, `thetaD_add`, `thetaD_sub`, `thetaD
 
 Used for the fourth rung of the ladder at `ρ` (`RungFour.lean`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

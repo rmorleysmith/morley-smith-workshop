@@ -1,6 +1,8 @@
-import TauTrack.ShimuraKohnen.LiftHeckeN
-import TauTrack.Siegel.KohnenTwelve
-import TauTrack.Siegel.PlusSpaceCusps
+module
+
+public import TauTrack.ShimuraKohnen.LiftHeckeN
+public import TauTrack.Siegel.KohnenTwelve
+public import TauTrack.Siegel.PlusSpaceCusps
 
 /-!
 # A second witness: `φ_{12,1}` goes to `−81920·ΔE₁₀`; the lift on lines
@@ -39,6 +41,8 @@ level-one dimension formula and TauCeti's Hecke operators. The Saito–Kurokawa 
 Sources: Eichler–Zagier, *The Theory of Jacobi Forms* (1985), §5 and §6; Kohnen, *Math. Ann.* 248
 (1980); Maass, *Invent. Math.* 52 (1979) `[memory]`. No named inputs. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex ModularForm ArithmeticFunction EisensteinSeries
 open UpperHalfPlane hiding I

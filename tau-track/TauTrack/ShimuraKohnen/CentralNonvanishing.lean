@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.PeterssonNorms
-import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
+module
+
+public import TauTrack.ShimuraKohnen.PeterssonNorms
+public import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 
 /-!
 # `L(ΔE₆ ⊗ χ₋₄, 9) ≠ 0`: exact coefficients to `q⁷⁵` and an explicit tail
@@ -39,6 +41,8 @@ Sources: Ramanujan, *Trans. Camb. Phil. Soc.* 22 (1916) (the `τ` table); Serre,
 Arithmetic*, VII.4 (`E₄`, `E₆`, `Δ`); Dokchitser, *Exp. Math.* 13 (2004) (the smoothed series)
 `[memory]`. No named inputs. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex ModularForm PowerSeries
 open UpperHalfPlane hiding I

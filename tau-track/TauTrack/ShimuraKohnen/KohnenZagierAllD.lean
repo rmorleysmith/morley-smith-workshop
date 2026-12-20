@@ -1,6 +1,8 @@
-import TauTrack.ShimuraKohnen.AdjointAllD
-import TauTrack.ShimuraKohnen.LiftCuspAllD
-import TauTrack.ShimuraKohnen.PoincarePairingN
+module
+
+public import TauTrack.ShimuraKohnen.AdjointAllD
+public import TauTrack.ShimuraKohnen.LiftCuspAllD
+public import TauTrack.ShimuraKohnen.PoincarePairingN
 
 /-!
 # Uniform Kohnen–Zagier for `ΔE₆` across all negative fundamental discriminants `D < 0`
@@ -28,6 +30,8 @@ uniformly for every negative fundamental discriminant `D < 0` (`hD : Int.IsFunda
 
 No named inputs. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology Set MeasureTheory
 open UpperHalfPlane hiding I

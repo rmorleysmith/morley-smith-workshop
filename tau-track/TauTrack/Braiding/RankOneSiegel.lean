@@ -1,5 +1,7 @@
-import TauTrack.Braiding.RankOne
-import TauTrack.Siegel.PlusSpaceLevelRank
+module
+
+public import TauTrack.Braiding.RankOne
+public import TauTrack.Siegel.PlusSpaceLevelRank
 
 /-!
 # Shimura's Gauss sum is the central charge of `⟨2N⟩` (S76)
@@ -16,6 +18,8 @@ TauCeti evaluates the same sum by the theta route of Landsberg and Schaar
 (`TauCeti.sum_range_two_mul_cexp_two_pi_I_sq_div_four_mul`, at our pin since 2 Dec 2026), and
 that evaluation is the base case of its proof of Milgram's formula.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding
 

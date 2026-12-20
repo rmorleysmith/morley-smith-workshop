@@ -1,4 +1,6 @@
-import TauTrack.GrossZagier.TunnellClassesReduced
+module
+
+public import TauTrack.GrossZagier.TunnellClassesReduced
 
 /-!
 # Local sums for the trace over the odd part of the level
@@ -23,6 +25,8 @@ modulo the `2`-part of `|D|`. This file contains the finite character sums that 
   codivisors and a unit factor on the divisors: the interior term of formula (F) of
   `docs/TUNNELL-CLASSES-1-2.md`.
 -/
+
+@[expose] public section
 
 open Complex Finset
 open scoped BigOperators Matrix

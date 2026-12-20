@@ -1,4 +1,6 @@
-import TauTrack.ShimuraKohnen.TwistGeneral
+module
+
+public import TauTrack.ShimuraKohnen.TwistGeneral
 
 /-!
 # Round 15, phase B: the twisted kernel of a Kohnen–Zagier datum
@@ -26,6 +28,8 @@ No named inputs. No novelty is claimed.
 Sources: Kohnen, *Math. Ann.* 271 (1985), §1 `[memory]`; Gross–Kohnen–Zagier, *Math. Ann.* 278
 (1987), §I.2 (properties of `χ_D` on forms) `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology
 open scoped Real UpperHalfPlane MatrixGroups

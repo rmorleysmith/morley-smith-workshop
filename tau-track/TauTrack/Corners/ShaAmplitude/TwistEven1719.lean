@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.ShaAmplitude.TwistEven11
-import TauTrack.Corners.ShaAmplitude.Package1719
-import TauTrack.GrossPrime.Q19GrossSmall
+module
+
+public import TauTrack.Corners.ShaAmplitude.TwistEven11
+public import TauTrack.Corners.ShaAmplitude.Package1719
+public import TauTrack.GrossPrime.Q19GrossSmall
 
 /-!
 # The package at `17a1` and `19a1` for `D ≡ 4 (mod 8)`
@@ -38,6 +40,8 @@ parity of `D`. So:
 
 The case `8 ∣ D` (where the twist model has `v₂(Δ) = 18` and is not minimal) is not treated here.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex WeierstrassCurve TauCeti TauCeti.WorkedExamples TauCeti.Multiquadratic

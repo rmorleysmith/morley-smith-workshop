@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.QuadraticGap
-import TauTrack.Corners.InertTwists.ResidualProbe
+module
+
+public import TauTrack.Corners.InertTwists.QuadraticGap
+public import TauTrack.Corners.InertTwists.ResidualProbe
 
 /-!
 # From a primitive point and residual data to the full chain
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

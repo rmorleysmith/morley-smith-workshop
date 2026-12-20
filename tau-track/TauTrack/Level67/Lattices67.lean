@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Siegel.EvenQuatGramCusp
+module
+
+public import TauTrack.Siegel.EvenQuatGramCusp
 
 /-!
 # Six quaternary maximal-order Gram matrices of discriminant 67
@@ -14,6 +16,8 @@ of level 67 and determinant `67²`, spanning `M₂(Γ₀(67))` (`dim = 6`):
 * `F₆₇` and `G₆₇` are sparse weight-4 quadratic theta combinations satisfying `x(67a1) = G₆₇ / F₆₇`
   and the weight-20 Weierstrass relation (`Sturm 113`).
 -/
+
+@[expose] public section
 
 open Matrix
 

@@ -1,12 +1,14 @@
-import TauTrack.Corners.InertTwists.ClassObstruction
-import TauTrack.Corners.Embeddings.LevelsGrossMed
-import TauTrack.Corners.Embeddings.LevelsGrossLarge
-import TauTrack.Corners.ShaAmplitude.TwistEven1719
-import TauTrack.Corners.ShaAmplitude.Package67
-import TauTrack.Corners.ShaAmplitude.Package73
-import TauTrack.Corners.ShaAmplitude.Package89
-import TauTrack.Corners.ShaAmplitude.Package109
-import TauTrack.Corners.ShaAmplitude.Package113
+module
+
+public import TauTrack.Corners.InertTwists.ClassObstruction
+public import TauTrack.Corners.Embeddings.LevelsGrossMed
+public import TauTrack.Corners.Embeddings.LevelsGrossLarge
+public import TauTrack.Corners.ShaAmplitude.TwistEven1719
+public import TauTrack.Corners.ShaAmplitude.Package67
+public import TauTrack.Corners.ShaAmplitude.Package73
+public import TauTrack.Corners.ShaAmplitude.Package89
+public import TauTrack.Corners.ShaAmplitude.Package109
+public import TauTrack.Corners.ShaAmplitude.Package113
 
 /-!
 # Tate's rank-zero equivalence with Gross's Proposition 6.4 discharged
@@ -16,6 +18,8 @@ The denominator 4 here uses the minimal models in ShaAmplitude. The even cases b
 require D = 4m with m odd. This does not cover 8 ∣ D.
 The right side still requires an independent determination of rank and Ш.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.Multiquadratic
 open TauTrack.S75.TwistFricke (chiD)

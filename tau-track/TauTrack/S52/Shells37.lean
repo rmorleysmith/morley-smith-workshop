@@ -1,4 +1,6 @@
-import TauTrack.S52.Theta37
+module
+
+public import TauTrack.S52.Theta37
 
 /-!
 # Shell counts of the level-37 lattices, and the first coefficients of `form37a`
@@ -22,6 +24,8 @@ The `m`-th coefficient of the theta series of a lattice is the number of lattice
 
 S52 step 3(b) (`docs/S52-PROGRESS.md`, CS-L37).
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti
 open scoped MatrixGroups

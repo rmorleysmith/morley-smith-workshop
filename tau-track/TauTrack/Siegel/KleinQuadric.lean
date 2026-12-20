@@ -1,5 +1,7 @@
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Tactic
 
 /-!
 # The Klein Quadric `Λ²(R⁴) ≃ R⁶` and Cauchy–Binet Identity
@@ -18,6 +20,8 @@ commutative ring `R`, ordered lexicographically by `pluckerPair = ![(0,1), (0,2)
 * `cauchyBinet` and `cauchyBinet_int`: the `2 × 2` Cauchy–Binet determinant identity
   `det ((X i)ᵀ G (X j)) = (X₀ ∧ X₁)ᵀ (Λ² G) (X₀ ∧ X₁)`.
 -/
+
+@[expose] public section
 
 open Matrix
 

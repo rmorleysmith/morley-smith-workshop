@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.ResidualProbe
+module
+
+public import TauTrack.Corners.InertTwists.ResidualProbe
 
 /-!
 # Descent of classes with specified local exceptions
@@ -10,6 +12,8 @@ import TauTrack.Corners.InertTwists.ResidualProbe
 Adapt the restriction and corestriction argument in FixedSelmer, allowing
 arbitrary finite places above a prescribed set to fail the Kummer test.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

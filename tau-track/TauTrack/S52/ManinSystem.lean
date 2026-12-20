@@ -1,4 +1,6 @@
-import TauTrack.S52.ManinT2
+module
+
+public import TauTrack.S52.ManinT2
 
 /-!
 # The linear system of Manin symbols at a prime level
@@ -16,6 +18,8 @@ form a certificate checker can use.
 
 S52 step 2(c) (`docs/S52-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup
 open UpperHalfPlane hiding I

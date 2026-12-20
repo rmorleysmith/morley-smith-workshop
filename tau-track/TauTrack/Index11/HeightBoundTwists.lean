@@ -1,5 +1,7 @@
-import TauTrack.Index11.HeightBound
-import TauTrack.S48.HeegnerInfiniteOrder
+module
+
+public import TauTrack.Index11.HeightBound
+public import TauTrack.S48.HeegnerInfiniteOrder
 
 /-!
 # Explicit height bounds on the twists `E^{(−7)}`, `E^{(−8)}` of 11a1
@@ -30,6 +32,8 @@ with `log(nε) ≈ 34.06` and `log K ≈ 16.61` for `D = −7`, and `≈ 34.98`,
 
 The cofactors and the forms are produced by `scripts/numerics/height_bound_11a1_twists.py`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 

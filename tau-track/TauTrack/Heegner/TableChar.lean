@@ -1,4 +1,6 @@
-import TauCeti.NumberTheory.DirichletCharacter.Quadratic.FundamentalDiscriminant
+module
+
+public import TauCeti.NumberTheory.DirichletCharacter.Quadratic.FundamentalDiscriminant
 
 /-!
 # Quadratic characters from tables of values
@@ -23,6 +25,8 @@ file turns them into a construction and a uniqueness statement that the kernel c
 
 Lane D, S79 (8 Dec 2026).
 -/
+
+@[expose] public section
 
 open DirichletCharacter
 

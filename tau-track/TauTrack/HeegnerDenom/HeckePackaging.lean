@@ -2,10 +2,12 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.HeegnerDenom.SystemDenom
-import TauTrack.HeegnerDenom.SystemHecke
-import TauTrack.PeriodBridge.CentralValue
-import TauTrack.BSDBridge.StrongBSDTamagawa
+module
+
+public import TauTrack.HeegnerDenom.SystemDenom
+public import TauTrack.HeegnerDenom.SystemHecke
+public import TauTrack.PeriodBridge.CentralValue
+public import TauTrack.BSDBridge.StrongBSDTamagawa
 
 /-!
 # Unified prime-level Strong BSD packaging from Fricke or Hecke chart separation
@@ -28,6 +30,8 @@ Hecke-separated (`T₀ = O` or `T₀ ≠ O`) prime-level elliptic curves in a si
   Hecke chart `hb : D.HeckeBezout ℓ` whose eigenvalue `a_ℓ` is non-zero mod every odd prime `p`
   (covering both `109a1` with `a₂ = 1` and `67a1` with `a₂ = 2`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex WeierstrassCurve IsDedekindDomain ModularForm NumberField

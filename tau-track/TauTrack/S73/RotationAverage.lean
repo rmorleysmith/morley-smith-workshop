@@ -1,5 +1,7 @@
-import Mathlib
-import TauTrack.S73.PallCount
+module
+
+public import Mathlib
+public import TauTrack.S73.PallCount
 
 /-!
 # The rotation average for every odd prime (S73 §12, round 8)
@@ -33,6 +35,8 @@ ternary theta series with harmonic coefficients the `T(p²)` relation is Shimura
 Ponomarev's. The invariant theory of the tetrahedral group is classical (Klein). No novelty is
 claimed.
 -/
+
+@[expose] public section
 
 open Finset
 

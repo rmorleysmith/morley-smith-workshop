@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Heegner.MainTheoremCM
-import TauCeti.NumberTheory.NumberField.TotallyPositive
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+module
+
+public import TauTrack.Heegner.MainTheoremCM
+public import TauCeti.NumberTheory.NumberField.TotallyPositive
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 
 /-!
 # The genus field needed for twisting
@@ -16,6 +18,8 @@ a square modulo q, so −q is a square modulo p by reciprocity. Bauer's
 theorem applied to K(√−q) and K[q] gives the inclusion, which persists at
 every conductor divisible by q. See Cox, Primes of the Form x² + ny², §6.
 -/
+
+@[expose] public section
 
 open NumberField IsDedekindDomain Polynomial
 open TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields

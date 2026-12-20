@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.EveryRise
-import TauTrack.Corners.InertTwists.JumpProfile
+module
+
+public import TauTrack.Corners.InertTwists.EveryRise
+public import TauTrack.Corners.InertTwists.JumpProfile
 
 /-!
 # The singular class above an early even maximum
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

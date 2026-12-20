@@ -1,5 +1,7 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Range
-import Mathlib.Tactic
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Range
+public import Mathlib.Tactic
 
 /-!
 # Integrality descends along multiplication by `n`
@@ -14,6 +16,8 @@ formal group of `W` over `ℤ_u`, at every prime, of good reduction or not. So a
 `u` persists in `x(n • R)` (`valuation_le_one_of_nsmul_eq_some`). A rational number with no pole at
 any prime is an integer (`HeightOneSpectrum.mem_integers_of_valuation_le_one`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain
 

@@ -1,5 +1,7 @@
-import TauTrack.LocalTamagawa.DescentVanishing
-import TauTrack.GenusOneBSD.PrimeLevelInvariants
+module
+
+public import TauTrack.LocalTamagawa.DescentVanishing
+public import TauTrack.GenusOneBSD.PrimeLevelInvariants
 
 /-!
 # Kolyvagin's local condition for curves of prime-power discriminant
@@ -31,6 +33,8 @@ This replaces two hypotheses of `GenusOneBSD/PrimeLevelInvariants.lean`: `p ∤ 
   `p ∤ k`.
 * `descentClassesVanishAt_forall_of_prime_power_disc`: the local condition at every finite place.
 -/
+
+@[expose] public section
 
 namespace TauTrack.LocalTamagawa
 

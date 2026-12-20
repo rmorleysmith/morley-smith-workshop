@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.ReductionKernel
+module
+
+public import TauTrack.Corners.InertTwists.ReductionKernel
 
 /-!
 # The first moment of an inertia orbit
@@ -11,6 +13,8 @@ A lift of the partial derivative divided by n gives a particularly useful
 division point of the full derivative. After reduction the orbit sum has
 weight m(m-1)/2, even after an arbitrary Galois translate.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

@@ -3,8 +3,10 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.KolyvaginDeep.Structure
-import TauTrack.KolyvaginDeep.Main
+module
+
+public import TauTrack.KolyvaginDeep.Structure
+public import TauTrack.KolyvaginDeep.Main
 
 /-!
 # Arithmetic Kolyvagin structure theorem and `Ш(E/K)[p^∞]` exponent bound
@@ -31,6 +33,8 @@ Shafarevich–Tate groups*, LNM 1479, 1991) for `Ш(E/K)[p^∞]`:
   killed by `p ^ m` (in particular, for `m = 1`, `Ш(E/K)[p^∞] = Ш(E/K)[p]`, unconditionally ruling
   out `ℤ/p²`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ContCohomology TauCeti.ClassFieldTheory
   TauCeti.GlobalNumberFields TauCeti.AddCommGroup IsDedekindDomain NumberField

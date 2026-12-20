@@ -1,6 +1,8 @@
-import TauTrack.BSDBridge.Main
-import TauTrack.Szpiro.SelmerBound11
-import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Isogeny
+module
+
+public import TauTrack.BSDBridge.Main
+public import TauTrack.Szpiro.SelmerBound11
+public import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Isogeny
 
 /-!
 # Weak BSD along isogenies, and `Ш(11a3) = 0`
@@ -31,6 +33,8 @@ image `φ(Ш(E₁))` lies in `Ш(E₂) = 0`.
 The descent is the classical 5-isogeny descent on `X₀(11)` (Cassels 1965), read in the direction
 `11a3 → 11a1`: `Ш(11a3)[φ] = Sel_φ(11a3)/δ(11a1(ℚ)) = 0`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.Isogeny
 open TauCeti.WorkedExamples (curve11a2 curve11a3)

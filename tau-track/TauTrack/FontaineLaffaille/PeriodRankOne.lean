@@ -1,5 +1,7 @@
-import TauTrack.FontaineLaffaille.PeriodCris
-import TauTrack.FontaineLaffaille.WildInertia
+module
+
+public import TauTrack.FontaineLaffaille.PeriodCris
+public import TauTrack.FontaineLaffaille.WildInertia
 
 /-!
 # Rank one on the truncated crystalline period: `T*(M_j(u)) = ω^j ⊗ unr(u)`
@@ -28,6 +30,8 @@ normalisation (`M_1(1)` gives `ω`, the reduction of `t = log[ε]`).
 
 Classical: Fontaine–Laffaille (1982); Serre (1972) for the fundamental character.
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule IsLocalRing
 open scoped Valued

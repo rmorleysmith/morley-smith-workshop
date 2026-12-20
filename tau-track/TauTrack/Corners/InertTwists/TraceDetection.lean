@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.SelmerRestriction
+module
+
+public import TauTrack.Corners.InertTwists.SelmerRestriction
 
 /-!
 # Simultaneous detection at one auxiliary prime
@@ -11,6 +13,8 @@ ChebotarevDeep applies with opposite signs. A point over K has
 anti-invariant Kummer class and a rational Selmer class restricts
 to an invariant class. The place may avoid any prescribed finite set.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

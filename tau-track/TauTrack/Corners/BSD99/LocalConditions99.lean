@@ -1,7 +1,9 @@
-import TauTrack.Corners.BSD99.Invariants
-import TauTrack.Kolyvagin.LocalTorsion
-import TauTrack.Szpiro.Tamagawa11
-import TauTrack.LocalTamagawa.DescentVanishing
+module
+
+public import TauTrack.Corners.BSD99.Invariants
+public import TauTrack.Kolyvagin.LocalTorsion
+public import TauTrack.Szpiro.Tamagawa11
+public import TauTrack.LocalTamagawa.DescentVanishing
 
 /-!
 # Kolyvagin's local condition for `E₉₉` at every place, for `p ∉ {2, 3, 11}`
@@ -32,6 +34,8 @@ The primes left out are those where these arguments stop: `p = 3` (the residue c
 * J. H. Silverman, *The Arithmetic of Elliptic Curves*, VII.3.1 and VII.6.
 * J. Tate, *Algorithm for determining the type of a singular fiber in an elliptic pencil* (1975).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain NumberField ValuativeRel TauCeti TauTrack.Kolyvagin Polynomial
 open TauTrack.Corners.Twists.Twist99 (curve99 E99 Δ_curve99)

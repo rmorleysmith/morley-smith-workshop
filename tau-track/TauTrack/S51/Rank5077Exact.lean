@@ -1,14 +1,16 @@
-import TauTrack.S51.Cubic20308
-import TauTrack.S51.Rank389Exact
-import TauTrack.S51.Rank5077
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RankBound
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
-import TauCeti.NumberTheory.NumberField.IntegralClosure
-import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
-import TauCeti.RingTheory.Polynomial.Monic.Irreducible
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.Tactic
+module
+
+public import TauTrack.S51.Cubic20308
+public import TauTrack.S51.Rank389Exact
+public import TauTrack.S51.Rank5077
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RankBound
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
+public import TauCeti.NumberTheory.NumberField.IntegralClosure
+public import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+public import TauCeti.RingTheory.Polynomial.Monic.Irreducible
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import Mathlib.Tactic
 
 /-!
 # The curve 5077a1 has rank exactly 3, and `E(ℚ) ≅ ℤ³`
@@ -38,6 +40,8 @@ prime; not formalised). `Cubic20308`: at most two ideal classes, unit rank 2, an
 
 S51 stage 9(d)(iii) (`docs/S51-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open scoped NumberField

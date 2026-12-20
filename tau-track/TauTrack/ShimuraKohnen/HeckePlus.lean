@@ -1,6 +1,8 @@
-import TauTrack.Siegel.KohnenPlusDimension
-import TauTrack.Siegel.PhiFourteen
-import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
+module
+
+public import TauTrack.Siegel.KohnenPlusDimension
+public import TauTrack.Siegel.PhiFourteen
+public import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
 
 /-!
 # Hecke operators on both sides of `J^cusp_{k,1} ≅ S⁺_{k−½}(Γ₀(4))` (P2 stage 5 (b))
@@ -42,6 +44,8 @@ the Hecke operators); Kohnen, *Math. Ann.* 248 (1980), for `T(p²)` on the plus 
 corpus's Siegel Hecke operator on the Maass lift (`Siegel/MaassHecke.lean`,
 `Siegel/JacobiDimBound.lean`).
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real MatrixGroups

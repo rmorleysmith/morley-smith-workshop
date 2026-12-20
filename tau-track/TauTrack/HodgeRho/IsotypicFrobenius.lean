@@ -1,4 +1,6 @@
-import TauTrack.HodgeRho.InertiaInvariants
+module
+
+public import TauTrack.HodgeRho.InertiaInvariants
 
 /-!
 # The `χ_ℓ²`-isotypic part of `⋀⁴ V` is the Tate span: one split Frobenius
@@ -43,6 +45,8 @@ the counts without hypotheses.
 Classical sources: Deuring (1953) and Shimura–Taniyama (1961) for Frobenius as the CM element `π`;
 Tate (1965) and Pohlmann (1968) for the Tate conjecture on CM abelian varieties.
 -/
+
+@[expose] public section
 
 open Module
 

@@ -1,4 +1,6 @@
-import TauTrack.S54.HexCount
+module
+
+public import TauTrack.S54.HexCount
 
 /-!
 # The Lambert series of `χ₋₃` and the count of the hexagonal lattice
@@ -21,6 +23,8 @@ compared with the divisor sum through the pentagonal numbers.
 
 S56 direction 4 (`docs/S56-PLAN.md`); the author's request of 27 Nov 2026.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.NormPartial
-import TauTrack.Corners.InertTwists.DerivativePoint
+module
+
+public import TauTrack.Corners.InertTwists.NormPartial
+public import TauTrack.Corners.InertTwists.DerivativePoint
 
 /-!
 # The order exponent from the depth of the first coefficient
 -/
+
+@[expose] public section
 
 noncomputable section
 

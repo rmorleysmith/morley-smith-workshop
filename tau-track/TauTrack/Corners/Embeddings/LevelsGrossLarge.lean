@@ -1,8 +1,10 @@
-import TauTrack.Corners.Embeddings.AmplitudeRule
-import TauTrack.MassFormula.Level109
-import TauTrack.MassFormula.Level113
-import TauTrack.GrossPrime.Q109GrossPrimeD
-import TauTrack.GrossPrime.Q113GrossSmall
+module
+
+public import TauTrack.Corners.Embeddings.AmplitudeRule
+public import TauTrack.MassFormula.Level109
+public import TauTrack.MassFormula.Level113
+public import TauTrack.GrossPrime.Q109GrossPrimeD
+public import TauTrack.GrossPrime.Q113GrossSmall
 
 /-!
 # Unconditional Gross Proposition 6.4, Gross's Formula, and the Amplitude Rule at Levels 109 and 113
@@ -20,6 +22,8 @@ with `χ_D(p) = -1` (no per-discriminant hypothesis):
 Classical (recalled): B. Gross (1987), Prop. 6.4, Prop. 11.2, Cor. 11.6; J.-L. Waldspurger (1981).
 No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
 open scoped MatrixGroups

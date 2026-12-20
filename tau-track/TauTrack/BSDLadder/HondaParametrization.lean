@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.EichlerShimura37
+module
+
+public import TauTrack.BSDLadder.EichlerShimura37
 
 /-!
 # Eichler–Shimura from a parametrization at the cusp
@@ -42,6 +44,8 @@ built from modular forms, as for 389a1 (`Traces389Feasibility.lean`).
 
 Lane D of the 8 Dec 2026 push, round 5.
 -/
+
+@[expose] public section
 
 open PowerSeries WeierstrassCurve TauCeti
 

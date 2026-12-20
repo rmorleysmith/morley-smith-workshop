@@ -1,9 +1,11 @@
-import TauTrack.Hub.ArithmeticZeta
-import TauTrack.S56.EulerCoeffBad
-import TauTrack.S56.Modularity32All
-import TauTrack.S56.BSD27Two
-import TauTrack.S56.BSD27Local
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Zeta
+module
+
+public import TauTrack.Hub.ArithmeticZeta
+public import TauTrack.S56.EulerCoeffBad
+public import TauTrack.S56.Modularity32All
+public import TauTrack.S56.BSD27Two
+public import TauTrack.S56.BSD27Local
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Zeta
 
 /-!
 # Hub: the Hasse–Weil zeta function of an elliptic curve over `ℚ`
@@ -45,6 +47,8 @@ Classical: Hasse, Weil, Deuring (`ζ(E, s) = ζ(s)ζ(s − 1)/L(E, s)` and its C
 (the zeta function of a scheme of finite type over `ℤ`). S75, task T1
 (`docs/ZETA-TATE-CONSOLIDATION.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries ArithmeticFunction TauCeti TauCeti.BigWitt TauTrack TauTrack.CauchyDirichlet
 open scoped ArithmeticFunction.zeta

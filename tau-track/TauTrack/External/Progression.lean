@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.External.Ordinary
+module
+
+public import TauTrack.External.Ordinary
 
 /-!
 # Simultaneous inertness and ordinary reduction
@@ -11,6 +13,8 @@ The modulus is 8 · 17 · 73 · 89 · 113. The residue 431 is 7 modulo 8 and
 a nonsquare modulo each of the four levels. Since each level is 1 modulo 4,
 quadratic reciprocity gives the inertness conditions in the desired direction.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve
 open TauTrack.BSDLadder.Level17 TauTrack.Level73 TauTrack.Level89 TauTrack.Level113

@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.CongruentDescent.RankBound
-import TauTrack.CongruentDescent.LocalObstructions
-import TauTrack.GrossZagier.TunnellCongruentNumber
+module
+
+public import TauTrack.CongruentDescent.RankBound
+public import TauTrack.CongruentDescent.LocalObstructions
+public import TauTrack.GrossZagier.TunnellCongruentNumber
 
 /-!
 # Rank zero for `E_n : y² = x³ - n²x` from local obstructions
@@ -22,6 +24,8 @@ at `∞` (`not_quarticSoluble_real`).
 
 The helpers at the end enumerate the divisors of `p`, `2p`, `pq`, `2pq`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine Module Polynomial
 open TauCeti.GlobalNumberFields TauTrack.IsogenyBSD TauTrack.GrossZagier.TunnellCongruentNumber

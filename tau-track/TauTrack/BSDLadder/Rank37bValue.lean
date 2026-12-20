@@ -1,7 +1,9 @@
-import TauTrack.BSDLadder.EichlerShimura37b
-import TauTrack.BSDLadder.Newform37Shells
-import TauCeti.NumberTheory.ModularForms.LFunction.Sign
-import Mathlib.Analysis.MellinTransform
+module
+
+public import TauTrack.BSDLadder.EichlerShimura37b
+public import TauTrack.BSDLadder.Newform37Shells
+public import TauCeti.NumberTheory.ModularForms.LFunction.Sign
+public import Mathlib.Analysis.MellinTransform
 
 /-!
 # `L(f_b, 1) > 0` for the newform of 37b1
@@ -25,6 +27,8 @@ Let `f_b = cusp37b = q + q³ − 2q⁴ − ⋯` be the newform of level 37 of th
 The value is `L(f_b, 1) = 0.7256810619…` (not asserted). Template: `Rank37Derivative.lean` and
 the level-32 positivity in `GrossZagier/SiegelMetaplecticBSD.lean`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Real MeasureTheory Set Filter Topology

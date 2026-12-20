@@ -1,7 +1,9 @@
-import TauTrack.S52.Rank11
-import TauTrack.S51.ShaTwo
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import Mathlib.NumberTheory.Padics.RingHoms
+module
+
+public import TauTrack.S52.Rank11
+public import TauTrack.S51.ShaTwo
+public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+public import Mathlib.NumberTheory.Padics.RingHoms
 
 /-!
 # The 2-Selmer group of 11a3 is trivial, and `Ш(11a3)[2] = 0`
@@ -21,6 +23,8 @@ asks for more: `[η]` must fail to be the class of a point over some completion.
 
 S52 step 1(c) (`docs/S52-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open scoped NumberField

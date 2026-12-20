@@ -2,13 +2,17 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.NormDepth
-import TauTrack.Corners.InertTwists.StrictGain
-import TauTrack.Corners.InertTwists.JumpLower
+module
+
+public import TauTrack.Corners.InertTwists.NormDepth
+public import TauTrack.Corners.InertTwists.StrictGain
+public import TauTrack.Corners.InertTwists.JumpLower
 
 /-!
 # Reading a strict localization kernel from the norm coefficients
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

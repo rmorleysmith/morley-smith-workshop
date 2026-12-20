@@ -1,5 +1,7 @@
-import Mathlib
-import TauTrack.Siegel.Hamiltonian
+module
+
+public import Mathlib
+public import TauTrack.Siegel.Hamiltonian
 
 /-!
 # Noether in genus two: charges of a particle on `ℍ₂`, and the June diagonal
@@ -41,6 +43,8 @@ Matrices carry the `ℓ∞`-operator norm, a complete normed algebra, so that `H
 `hasDerivAt_exp_smul_const` apply. The form of the geodesic equation in Siegel's coordinates,
 `Z̈ = −iŻY⁻¹Ż`, is not derived here.
 -/
+
+@[expose] public section
 
 open Matrix NormedSpace
 

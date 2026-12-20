@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.PeriodBridge.CentralValue
+module
+
+public import TauTrack.PeriodBridge.CentralValue
 
 /-!
 # `L(f, 1)/Ω_f ∈ ℚ` from Manin's relation, and the link between `Ω_f` and the real period of `W`
@@ -49,6 +51,8 @@ Classical sources: Yu. I. Manin, *Parabolic points and zeta functions of modular
 Akad. Nauk SSSR 36 (1972); V. G. Drinfeld, Funct. Anal. Appl. 7 (1973); J. Cremona, *Algorithms
 for modular elliptic curves*, §2.8 (recalled).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Real Set CongruenceSubgroup Matrix.SpecialLinearGroup WeierstrassCurve

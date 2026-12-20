@@ -1,4 +1,6 @@
-import TauTrack.TernarySplit.BrandtTheta
+module
+
+public import TauTrack.TernarySplit.BrandtTheta
 
 /-!
 # Eigenlines of the theta-series Brandt matrices, and their cusp forms
@@ -37,6 +39,8 @@ eigenform with the Brandt eigenvalues as coefficients; B. Gross, *Heights and th
 of L-series* (1987), §4–§5; A. Pizer (1980); J. Sturm (1987). Here the eigenvalues are read off
 the commutation of the Brandt matrices, without Hecke operators. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Matrix ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
 open scoped MatrixGroups

@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.BipartiteDescent
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Sha
+module
+
+public import TauTrack.Corners.InertTwists.BipartiteDescent
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Sha
 
 /-!
 # From geometric isomorphisms to quadratic Selmer transport
@@ -12,6 +14,8 @@ Restriction of a curve morphism to torsion commutes with the coefficient
 inclusion. Local triviality follows by functoriality of the point cohomology
 map at every place. The dual provides an inverse at degree one.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.Isogeny TauCeti.ContCohomology
 open TauTrack.Kolyvagin NumberField

@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.MixedQuartic
-import TauTrack.Corners.InertTwists.SharpDescent
+module
+
+public import TauTrack.Corners.InertTwists.MixedQuartic
+public import TauTrack.Corners.InertTwists.SharpDescent
 
 /-!
 # Prime twists of the two short models
@@ -13,6 +15,8 @@ P = u² + 64 may be prime (the Neumann–Setzer case) or the square of a
 prime (u = −15, P = 17²). Inertness kills the extra two classes on opposite
 sides of the isogeny in the two cases. Both products of bounds are four.
 -/
+
+@[expose] public section
 
 open TauTrack.IsogenyBSD TauTrack.CongruentDescent
 

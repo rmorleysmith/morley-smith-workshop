@@ -1,7 +1,9 @@
-import TauTrack.TernarySplit.Brandt389PrimeLevel
-import TauTrack.TernarySplit.BrandtCyclic
-import TauTrack.CauchyDirichlet.Brandt
-import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Basic
+module
+
+public import TauTrack.TernarySplit.Brandt389PrimeLevel
+public import TauTrack.TernarySplit.BrandtCyclic
+public import TauTrack.CauchyDirichlet.Brandt
+public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Basic
 
 /-!
 # Brandt systems from theta series at a prime level
@@ -48,6 +50,8 @@ formula; A. Pizer, *An algorithm for computing modular forms on `Γ₀(N)`* (198
 *Heights and the special values of L-series* (1987), §1–§2; J. Sturm, *On the congruence of modular
 forms* (1987). No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti Matrix
 open scoped MatrixGroups ArithmeticFunction.sigma

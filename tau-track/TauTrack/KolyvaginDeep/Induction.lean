@@ -3,7 +3,9 @@ Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import TauTrack.KolyvaginDeep.ModuleOrder
+module
+
+public import TauTrack.KolyvaginDeep.ModuleOrder
 
 /-!
 # Kolyvagin's depth-`n` induction (`KolyvaginDeepArgument`)
@@ -30,6 +32,8 @@ and `Lib/Cyclotomic/OddSha`). The elliptic-curve Heegner sign-alternating induct
 Kolyvagin (1990), Gross (1991, §10), and McCallum (1991, §4), requiring only global reciprocity
 (no Poitou–Tate equality) and 2-class Chebotarev (valid for all odd primes including `p = 3`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.KolyvaginDeep
 

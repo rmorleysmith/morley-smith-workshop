@@ -1,5 +1,7 @@
-import TauTrack.ShimuraKohnen.TwistMinusThree
-import TauTrack.ShimuraKohnen.TwistKernelD
+module
+
+public import TauTrack.ShimuraKohnen.TwistMinusThree
+public import TauTrack.ShimuraKohnen.TwistKernelD
 
 /-!
 # Round 15, phase B: `χ₋₃` as a Kohnen–Zagier datum
@@ -16,6 +18,8 @@ No named inputs. No novelty is claimed.
 property of genus characters (Gross–Kohnen–Zagier, *Math. Ann.* 278 (1987), §I.2 `[memory]`);
 here it is a finite check at `D = −3`.
 -/
+
+@[expose] public section
 
 open Complex
 

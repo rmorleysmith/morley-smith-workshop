@@ -1,4 +1,6 @@
-import TauTrack.S52.Shells37
+module
+
+public import TauTrack.S52.Shells37
 
 /-!
 # Quaternary lattices of prime level `p` and their theta series on `Γ₀(p)`
@@ -21,6 +23,8 @@ The proofs are those of `S52/Theta37` and `S52/Shells37` with 37 replaced by `p`
 
 S79 stage G0 (`GrossZagier/Sheet`).
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti
 open scoped MatrixGroups

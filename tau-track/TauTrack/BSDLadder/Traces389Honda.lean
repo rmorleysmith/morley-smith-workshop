@@ -1,6 +1,8 @@
-import TauTrack.BSDLadder.X0ThreeEightyNineShells
-import TauTrack.BSDLadder.HondaParametrization
-import TauTrack.BSDLadder.Newform389Rank
+module
+
+public import TauTrack.BSDLadder.X0ThreeEightyNineShells
+public import TauTrack.BSDLadder.HondaParametrization
+public import TauTrack.BSDLadder.Newform389Rank
 
 /-!
 # Eichler–Shimura for 389a1 from the weight-20 identity, by Honda's route
@@ -50,6 +52,8 @@ Lane D of the 8 Dec 2026 push, round 5.
 `BSDLadder/Coeffs389/Proof.lean` (Kronecker certificate to `q⁶⁵⁰`). The conditional statements of this file
 are kept as stated; they are the steps of that proof.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open PowerSeries WeierstrassCurve TauCeti HeckeRing.GL2

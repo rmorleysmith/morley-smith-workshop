@@ -1,16 +1,18 @@
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.ZMod.Basic
-import TauCeti.Analysis.Complex.UpperHalfPlane.Manifold
-import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
-import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.MatrixModule
-import TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
-import TauCeti.RingTheory.LaurentSeries.Ramified
-import TauCeti.RingTheory.LaurentSeries.Rescale
-import TauCeti.RingTheory.Polynomial.Roots
-import TauTrack.Szpiro.X0ElevenCurve
+module
+
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Data.ZMod.Basic
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Manifold
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
+public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.MatrixModule
+public import TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
+public import TauCeti.RingTheory.LaurentSeries.Ramified
+public import TauCeti.RingTheory.LaurentSeries.Rescale
+public import TauCeti.RingTheory.Polynomial.Roots
+public import TauTrack.Szpiro.X0ElevenCurve
 
 /-!
 # Level-11 Hecke Kronecker Congruence `Ψ_ℓ, Ψ_ℓ^Y ∈ ℤ[1/30][X, Y][T]`
@@ -26,6 +28,8 @@ For every prime `ℓ ≥ 13`, we construct monic polynomials `psiX ℓ hℓ hℓ
    `Ψ_ℓ(T, x, y) = (T - x ^ ℓ) * (T ^ ℓ - x)` and
    `Ψ_ℓ^Y(T, x, y) = (T - y ^ ℓ) * (T ^ ℓ - y)`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm TauCeti.UpperHalfPlane

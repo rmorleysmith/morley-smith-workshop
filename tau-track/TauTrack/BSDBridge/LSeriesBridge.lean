@@ -1,17 +1,19 @@
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Meromorphic.Order
-import Mathlib.Analysis.Meromorphic.TrailingCoefficient
-import Mathlib.NumberTheory.ArithmeticFunction.Defs
-import Mathlib.NumberTheory.LSeries.Convolution
-import Mathlib.NumberTheory.LSeries.Dirichlet
-import Mathlib.NumberTheory.LSeries.RiemannZeta
-import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
-import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
-import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial
-import TauTrack.BSDBridge.Statements
-import TauTrack.S56.EulerCoeffCurve
+module
+
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Meromorphic.Order
+public import Mathlib.Analysis.Meromorphic.TrailingCoefficient
+public import Mathlib.NumberTheory.ArithmeticFunction.Defs
+public import Mathlib.NumberTheory.LSeries.Convolution
+public import Mathlib.NumberTheory.LSeries.Dirichlet
+public import Mathlib.NumberTheory.LSeries.RiemannZeta
+public import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
+public import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
+public import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Basic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial
+public import TauTrack.BSDBridge.Statements
+public import TauTrack.S56.EulerCoeffCurve
 
 /-!
 # L-series, half-plane of convergence, and meromorphic order bridge
@@ -44,6 +46,8 @@ meromorphic continuation vocabulary of `google-deepmind/formal-conjectures`
   `TauTrack.BSDBridge.weakBSD_of_birchSwinnertonDyer`: Tau Ceti's rank clause plus an entire
   continuation implies `FormalConjectures.WeakBSD`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

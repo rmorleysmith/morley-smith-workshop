@@ -1,4 +1,6 @@
-import TauTrack.GrossZagier.TunnellClassesWitness
+module
+
+public import TauTrack.GrossZagier.TunnellClassesWitness
 
 /-!
 # The trace of `Θ_K · E₁^{(N, D)}` over the part of `D` whose primes divide the level
@@ -29,6 +31,8 @@ For Tunnell's classes at level `32`:
   `TraceHeightS`, `TraceHeightU` may be replaced by the corresponding identities for the traces
   `Γ₀(32n) → Γ₀(32)`, `Γ₀(32m) → Γ₀(32)` of these two explicit forms.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane Matrix Matrix.SpecialLinearGroup CongruenceSubgroup
 open TauTrack.S75.TwistFricke (chiD)

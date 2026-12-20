@@ -2,8 +2,10 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.External.Examples
-import TauTrack.BSDBridge.ShaBridge
+module
+
+public import TauTrack.External.Examples
+public import TauTrack.BSDBridge.ShaBridge
 
 /-!
 # The order of Ш in four families of quadratic twists: the statements in one place
@@ -46,6 +48,8 @@ to a power of `N`, and no statement in `Cited` gives the exponent of `N`.
 `member17_7`, `member89_23` and `member17_139` are three of the ten members of `Examples.lean`,
 each with the statements it uses and no others.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve
 open TauTrack.Corners.InertTwists TauTrack.BSDBridge

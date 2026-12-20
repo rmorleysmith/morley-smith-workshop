@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.GenusOneBSD.CentralValuePeriod
+module
+
+public import TauTrack.GenusOneBSD.CentralValuePeriod
 
 /-!
 # The Eichler integral of a weight-two cusp form on `Γ₀(N)` under `Γ₀(N)` and `w_N`
@@ -34,6 +36,8 @@ Classical source: M. Eichler, *Eine Verallgemeinerung der Abelschen Integrale*, 
 B. Birch, *Elliptic curves over `ℚ`: a progress report*, Proc. Sympos. Pure Math. 20 (1971), for
 `L(f, 1)` as the image of the cusp `0` (recalled).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open Complex Real MeasureTheory Set Filter Topology CongruenceSubgroup Matrix.SpecialLinearGroup

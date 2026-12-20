@@ -2,15 +2,17 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.LargeImage.TorsionCoeffBridge
-import TauTrack.Kolyvagin.MainGood
-import TauTrack.Kolyvagin.UnramifiedSplitNode
-import TauTrack.HeegnerBridge.Instances.Bridge17
-import TauTrack.GenusOneBSD.Selmer19a3
-import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralReduction
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TorsionReduction
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.AlmostEverywhere
-import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product
+module
+
+public import TauTrack.LargeImage.TorsionCoeffBridge
+public import TauTrack.Kolyvagin.MainGood
+public import TauTrack.Kolyvagin.UnramifiedSplitNode
+public import TauTrack.HeegnerBridge.Instances.Bridge17
+public import TauTrack.GenusOneBSD.Selmer19a3
+public import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralReduction
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TorsionReduction
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.AlmostEverywhere
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product
 
 /-!
 # General prime-level invariants and instantiations for `19a1`, `17a1`, `19a3`, and `11a1`
@@ -53,6 +55,8 @@ prime-power discriminant `Δ = −N^k` and instantiates them for Cremona's curve
 * Instantiations: `descentClassesVanishAt_E19Q`, `descentClassesVanishAt_E17Q`, and
   `descentClassesVanishAt_curve11a2_via_splitNode`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine IsDedekindDomain ValuativeRel IsLocalRing
 open TauCeti TauCeti.WorkedExamples

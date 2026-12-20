@@ -1,5 +1,7 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+public import Mathlib.FieldTheory.Finite.Basic
 
 /-!
 # Frobenius traces of an integral Weierstrass model by counting points
@@ -12,6 +14,8 @@ for a numeric model (`Nat.card_eq_fintype_card`, then `decide`). This is the com
 `BSDLadder/Curve43a1.lean` and its siblings, stated once for every model. It is used by the eigenline modules `Q{p}Eigen` of
 `scripts/numerics/ternary_split/gen_quat_eigen.py`. No novelty is claimed.
 -/
+
+@[expose] public section
 
 namespace TauTrack.TernarySplit.CurveTrace
 

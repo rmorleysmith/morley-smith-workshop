@@ -1,6 +1,8 @@
-import TauTrack.S75.TateHom
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
-import Mathlib.Algebra.QuadraticAlgebra.Basic
+module
+
+public import TauTrack.S75.TateHom
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
+public import Mathlib.Algebra.QuadraticAlgebra.Basic
 
 /-!
 # Complex multiplication by `ℤ[ρ]` on `y² + a₃y = x³ + a₆`, on points and on `T_ℓ`
@@ -33,6 +35,8 @@ for the curves `y² + a₃y = x³ + a₆` (`IsJZeroNF`: `a₁ = a₂ = a₄ = 0`
 Classical: Silverman, *AEC* III.10.1 (the automorphisms of `j = 0`), III.7 (`End(E) → End(T_ℓ E)`);
 *Advanced Topics*, II.2 (the Galois conjugate of a CM endomorphism).
 -/
+
+@[expose] public section
 
 open TauCeti WeierstrassCurve WeierstrassCurve.Affine QuadraticAlgebra
 open scoped WeierstrassCurve

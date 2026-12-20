@@ -2,12 +2,16 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import TauTrack.Corners.InertTwists.TateSymmetry
+module
+
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import TauTrack.Corners.InertTwists.TateSymmetry
 
 /-!
 # The residual local plane has a split quadratic form
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

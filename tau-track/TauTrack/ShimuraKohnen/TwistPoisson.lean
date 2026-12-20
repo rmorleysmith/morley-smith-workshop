@@ -1,4 +1,6 @@
-import TauTrack.ShimuraKohnen.KernelPoisson
+module
+
+public import TauTrack.ShimuraKohnen.KernelPoisson
 
 /-!
 # The `D = −4` twisted generating theta and its kernel (round 4: CS-1, CS-2)
@@ -89,6 +91,8 @@ Math.* 172 (2010), §4 (twisted Siegel theta); Niwa, *Nagoya Math. J.* 56 (1975)
 *Nagoya Math. J.* 58 (1975); Kohnen, *Math. Ann.* 271 (1985); Eichler–Zagier, *The Theory of
 Jacobi Forms* (1985), §5 `[memory]`; Gauss sums: Ireland–Rosen, Ch. 6. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex TauCeti TauCeti.BinaryQuadraticForm
 open scoped Real UpperHalfPlane

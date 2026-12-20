@@ -1,6 +1,8 @@
-import TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
-import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
+public import TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
 # The finite Weil representation by kernel matrices (S76/S77)
@@ -42,6 +44,8 @@ proofs here are ours.
 * A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964).
 * N. Scheithauer, *The Weil representation of `SL₂(ℤ)` and some applications*, IMRN (2009).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Braiding.WeilOwn
 

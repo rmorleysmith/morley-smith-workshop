@@ -2,9 +2,11 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.OddImage
-import TauTrack.Corners.InertTwists.PrimaryTest
-import TauTrack.Kolyvagin.SelmerSystem
+module
+
+public import TauTrack.Corners.InertTwists.OddImage
+public import TauTrack.Corners.InertTwists.PrimaryTest
+public import TauTrack.Kolyvagin.SelmerSystem
 
 /-!
 # Exact odd descent at rank zero
@@ -14,6 +16,8 @@ the identity on E(ℚ). Thus the Selmer map is an isomorphism in every odd
 degree. Apply the finite test in PrimaryTest to Ш without assuming its finiteness.
 The fixed-vector proof follows KolyvaginDeep/Main.torsion_over_rat_eq_zero.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauTrack.Kolyvagin
 namespace TauTrack.Corners.InertTwists

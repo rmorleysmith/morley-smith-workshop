@@ -1,8 +1,10 @@
-import TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Tactic.Group
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.Data.ZMod.Basic
+module
+
+public import TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
+public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.Tactic.Group
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.Data.ZMod.Basic
 
 /-!
 # Kolyvagin derivatives are invariant modulo `p`
@@ -26,6 +28,8 @@ and `a_ℓ` the trace eigenvalue (S2). The theorems give the invariance of the d
 Classical: Kolyvagin (1990); Gross, *Kolyvagin's work on modular elliptic curves* (1991); Rubin,
 *Euler Systems* (2000), Chapter IV.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Kolyvagin
 

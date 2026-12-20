@@ -1,4 +1,6 @@
-import TauTrack.Siegel.EvenQuatGram
+module
+
+public import TauTrack.Siegel.EvenQuatGram
 
 /-!
 # Four lattices of rank 4 and level 37, and their theta series on `Γ₀(37)`
@@ -26,6 +28,8 @@ are its neighbours at 2 (Kneser), found by `scripts/numerics/genus37.py`. Each h
 
 S52 step 3(a) (`docs/S52-PROGRESS.md`, CS-L37).
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti
 open scoped MatrixGroups

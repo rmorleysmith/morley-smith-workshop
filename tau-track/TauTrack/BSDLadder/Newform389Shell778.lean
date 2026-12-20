@@ -1,4 +1,6 @@
-import TauTrack.BSDLadder.Newform389Data
+module
+
+public import TauTrack.BSDLadder.Newform389Data
 
 /-!
 # The shells `Q = 778` of the lattices of level 389
@@ -9,6 +11,8 @@ number of vectors with `Q = 2·389` (`rep_778_k`), counted by the kernel in the 
 
 Lane D of the 8 Dec 2026 push (round 3).
 -/
+
+@[expose] public section
 
 namespace TauTrack.BSDLadder.Newform389
 

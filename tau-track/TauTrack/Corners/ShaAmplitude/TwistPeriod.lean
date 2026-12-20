@@ -1,7 +1,9 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
-import TauTrack.Szpiro.RealPeriodLattice
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
+public import TauTrack.Szpiro.RealPeriodLattice
 
 /-!
 # The real period of a quadratic twist
@@ -33,6 +35,8 @@ Classical links (recalled): the twist `E^D` has period lattice `D^{−1/2} Λ_E`
 for `D < 0` is the one used by B. Gross (1987, §11) and by Birch's twisted modular symbols
 (B. Birch, *Elliptic curves over ℚ: a progress report*, 1971).
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve
 

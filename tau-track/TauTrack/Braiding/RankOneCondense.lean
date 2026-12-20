@@ -1,5 +1,7 @@
-import TauTrack.Braiding.RankOnePlus
-import TauTrack.Braiding.HurwitzGammaZero
+module
+
+public import TauTrack.Braiding.RankOnePlus
+public import TauTrack.Braiding.HurwitzGammaZero
 
 /-!
 # The Jacobi pairing as a condensation (S76)
@@ -43,6 +45,8 @@ O(2, l)*, LNM 1780 (2002), for the Weil representation of a discriminant form, i
 orthogonal sums; Scheithauer, *IMRN* (2009), for invariants from self-dual isotropic subgroups.
 No novelty is claimed.
 -/
+
+@[expose] public section
 
 open Complex TauCeti FiniteQuadraticModule
 open scoped Real UpperHalfPlane

@@ -2,7 +2,9 @@
 Copyright (c) 2026 The TauTrack contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import TauTrack.Corners.InertTwists.TraceDetection
+module
+
+public import TauTrack.Corners.InertTwists.TraceDetection
 
 /-!
 # Local tests for the missing trace inclusion
@@ -10,6 +12,8 @@ import TauTrack.Corners.InertTwists.TraceDetection
 At each excess prime exactly one completion suffices, with freedom to
 avoid a finite set. The auxiliary field is allowed to depend on the prime.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin

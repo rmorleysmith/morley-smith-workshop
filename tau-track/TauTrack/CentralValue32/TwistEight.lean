@@ -1,4 +1,6 @@
-import TauTrack.CentralValue32.PeterssonNorm
+module
+
+public import TauTrack.CentralValue32.PeterssonNorm
 
 /-!
 # The central value of the twist by `χ₋₈`: `L(f₃₂ ⊗ χ₋₈, 1) = ϖ/(2√2)`
@@ -28,6 +30,8 @@ The integer tables: `thetaInt8 n` is the number of representations `n = x² + 2y
 `traceInt8 k = 8·Σ_j thetaInt8(k − 4j)·thetaInt8(j)` are the coefficients of `32·Θ(z)·Θ(4z)`.
 The numerical checks are in `scripts/numerics/petersson_norm_32.py`.
 -/
+
+@[expose] public section
 
 open Complex ModularForm UpperHalfPlane Matrix Matrix.SpecialLinearGroup CongruenceSubgroup
 open TauTrack.S75.TwistFricke (chiD)

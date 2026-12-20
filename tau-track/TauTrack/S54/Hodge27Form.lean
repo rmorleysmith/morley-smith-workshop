@@ -1,7 +1,9 @@
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.A2
-import TauCeti.NumberTheory.ModularForms.Degeneracy
-import TauTrack.S54.Eta27Form
-import TauTrack.S54.Hodge27
+module
+
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.A2
+public import TauCeti.NumberTheory.ModularForms.Degeneracy
+public import TauTrack.S54.Eta27Form
+public import TauTrack.S54.Hodge27
 
 /-!
 # The weight-3 cusp form `η(3z)²η(9z)²·Θ_{A₂}(3z)` on `Γ₁(27)`
@@ -24,6 +26,8 @@ import TauTrack.S54.Hodge27
 
 S54 strand C, stage 6 at level 27 (`docs/S54-PROGRESS.md`).
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.IntegralLattice TauTrack.S54.Lattice
 
