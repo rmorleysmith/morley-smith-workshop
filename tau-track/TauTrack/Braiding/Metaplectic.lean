@@ -5,6 +5,13 @@ public import TauCeti.NumberTheory.Modular.SpecialLinearPresentation
 public import TauCeti.Analysis.SpecialFunctions.Gaussian.FourierTransform
 public import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 public import TauCeti.Analysis.Fourier.Poisson.Lattice
+public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
+import all Mathlib.Tactic.IntervalCases
+import all Mathlib.Tactic.Ring.Common
+import Aesop.Search.Queue
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.Order.CompleteSublattice
 
 /-!
 # The metaplectic group `Mp₂(ℤ)` and its Weil representations (S76)

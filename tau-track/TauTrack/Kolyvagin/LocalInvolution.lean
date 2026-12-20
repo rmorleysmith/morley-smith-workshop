@@ -695,6 +695,7 @@ import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.ContinuousMap.LocallyConstant
 import TauCeti.Topology.Maps.IsInducing
 import TauCeti.Topology.Separation.InvFunOn
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
 
 /-!
 # The local involution at a Kolyvagin prime

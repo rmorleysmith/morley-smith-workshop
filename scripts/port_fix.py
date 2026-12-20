@@ -74,6 +74,7 @@ def resolve(x, uniq=True):
     return set()
 
 
+dry0 = '--dry' in sys.argv
 log = open(sys.argv[2], errors='ignore').read()
 blocks = re.split(r'\n(?=error: |warning: |✖ |⚠ |info: )', log)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -135,6 +136,15 @@ for b in blocks:
             if seen >= 2:
                 unres[f].append('exported rfl: no `:= rfl` found'); break
         continue
+    if 'failed to synthesize' in msg:
+        P = os.path.join(ROOT, f); src = open(P).read()
+        if re.search(r'^private instance', src, re.M):
+            if not dry0:
+                open(P, 'w').write(re.sub(r'^private instance', 'instance', src, flags=re.M))
+            print(f, 'unprivate instances')
+            continue
+    if re.search(r'definitional|tactic failed|Type mismatch', msg) and re.search(r'√|ℝ|Real', msg):
+        need[f][1].add('Mathlib.Basic.Real.Basic')
     nx = re.search(r'not exposed:\n((?:\s+\S+ ↦ \d+\n?)+)', msg)
     if nx:
         for nm in re.findall(r'^\s+(\S+) ↦', nx.group(1), re.M):
@@ -188,6 +198,16 @@ for b in blocks:
     unres[f].append(msg.split('\n')[0][:160])
 
 dry = '--dry' in sys.argv
+# a file that failed in the previous round as well, with a lemma / instance / simp-set class
+# error, gets the whole old view back: private `import` of the minimised closure gap
+prev = set()
+if os.environ.get('PORT_PREV_FAIL'):
+    prev = {l.strip() for l in open(os.environ['PORT_PREV_FAIL']) if l.strip()}
+for f in sorted(set(need) | set(unres)):
+    if f[:-5].replace('/', '.') in prev and not dry:
+        r = __import__('subprocess').run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'port_closure_gap.py'), '--apply', f], capture_output=True, text=True)
+        print('gap', r.stdout.strip())
+        G.header.cache_clear()
 for f, (pub, al, priv) in sorted(need.items()):
     p = os.path.join(ROOT, f)
     lines = open(p).read().split('\n')

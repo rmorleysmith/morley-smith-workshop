@@ -5,6 +5,9 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.ComplexMultipl
 public import TauCeti.AlgebraicGeometry.EllipticCurve.NormalForms
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.DegreeOneReduction
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
 
 /-!
 # The complex multiplication `[i]` on points and on `T_ℓ`, and its Galois conjugates

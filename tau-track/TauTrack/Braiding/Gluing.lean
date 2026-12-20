@@ -2,6 +2,30 @@ module
 
 public import TauTrack.Braiding.LatticeTheta
 public import TauTrack.Braiding.Condensation
+import all Mathlib.Algebra.Module.Submodule.Defs
+import all Mathlib.Algebra.Module.ZLattice.Basic
+import all Mathlib.Analysis.InnerProductSpace.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import all Mathlib.Topology.Order
+import all TauCeti.Algebra.Module.ZLattice.Integral
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Even
+import all TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Isotropic
+import all TauTrack.Braiding.LatticeTheta
+import Mathlib.Analysis.InnerProductSpace.Laplacian
+import Mathlib.RingTheory.Localization.Finiteness
+import Mathlib.RingTheory.Regular.RegularSequence
+import Mathlib.Tactic.Echelon.Core
+import Mathlib.Tactic.Echelon.Rat
+import Mathlib.Tactic.Matrix.MulExpand
+import TauCeti.Algebra.Module.LocalizedModule.Submodule
+import TauCeti.Algebra.Module.Torsion.Int
+import TauCeti.LinearAlgebra.Dual.Lemmas
+import TauCeti.LinearAlgebra.Pi
+import TauCeti.RingTheory.Finiteness.Nakayama
+import TauCeti.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # Gluing an even lattice is condensing its braiding (S76)

@@ -3,6 +3,15 @@ module
 public import TauTrack.S73.HurwitzOrbitsQuadratic
 public import TauTrack.S73.OptimalEmbeddingsCount
 public import TauCeti.NumberTheory.QuadraticOrder.NormOne
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauTrack.GrossZagier.Embeddings
+import all TauTrack.S73.HurwitzClassOne
+import all TauTrack.S73.OptimalEmbeddingsCount
+import all TauTrack.S73.OptimalEmbeddingsPic
+import all TauTrack.S73.QuaternionOrders
 
 /-!
 # Counting optimal embeddings into the Hurwitz order (S73 route B, B6)

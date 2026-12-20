@@ -394,6 +394,9 @@ import TauCeti.Topology.Order.Interval.Basic
 import TauCeti.Topology.Order.ProjIcc
 import TauCeti.Topology.Separation.InvFunOn
 import TauCeti.Topology.UniformSpace.HeineCantor
+import all Init.Data.Int.Basic
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # Local Weil-representation intertwining at odd primes and at `2`
@@ -1154,7 +1157,7 @@ theorem check8_neg_1_1 : ∀ a d : Fin 8, ∀ r : Fin 4, check8 (-8) 1 1 a d r =
 theorem check8_neg_5_0 : ∀ a d : Fin 8, ∀ r : Fin 4, check8 (-8) 5 0 a d r = true := by decide
 theorem check8_neg_5_1 : ∀ a d : Fin 8, ∀ r : Fin 4, check8 (-8) 5 1 a d r = true := by decide
 
-private instance : NeZero (-4 : ℤ).natAbs := ⟨by decide⟩
+instance : NeZero (-4 : ℤ).natAbs := ⟨by decide⟩
 
 theorem whatM4Z_toC {v2 : ℤ} (hv : v2 % 4 = 1) (μ a m d : ℤ) :
     z8ToC (whatM4Z μ a m d) = what2 (-4) v2 μ a (2 * m) d := by

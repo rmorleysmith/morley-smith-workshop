@@ -5,6 +5,28 @@ public import TauTrack.BSDLadder.Newform11
 public import TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Eigenvector
 public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.AtkinLehner
+import all Mathlib.Basic.Complex.Basic
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.AtkinLehner
+import all TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.PrimePower
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Action
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Operators
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.ModularForms.ThetaSeries.Nebentypus
+import all TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.BSDLadder.Newform37Shells
+import all TauTrack.S52.Cusp37
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 
 /-!
 # `cusp37a = (θ_C − θ_D)/2` as a TauCeti `Newform 37 2`, with Fricke sign `+1`

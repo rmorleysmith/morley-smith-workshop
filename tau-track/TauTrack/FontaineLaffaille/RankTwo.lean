@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.FontaineLaffaille.PeriodRankOne
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Basic
 
 /-!
 # Fontaine–Laffaille in rank two: `T*` is exact on the crystalline period
