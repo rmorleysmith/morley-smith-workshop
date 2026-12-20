@@ -9,6 +9,20 @@ public import TauTrack.Level89.X089
 public import TauTrack.Level89.EtaCert89
 public import TauTrack.Level89.Bezout89_Raw
 public import TauTrack.HeegnerDenom.WeightTwelveChart
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.NumberTheory.ModularForms.QExpansion
+import all Mathlib.RingTheory.PowerSeries.Basic
+import Aesop.Search.Queue
+import TauCeti.Algebra.Prime.Basic
+import TauCeti.Data.Nat.Pow
+import TauCeti.Data.Nat.Squarefree
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.NumberTheory.LcmUpto
+import TauCeti.NumberTheory.PrimeCounting
+import TauCeti.RingTheory.LocalRing.Basic
+import TauCeti.RingTheory.Multiplicity
 
 /-!
 # Weight-12 Bézout identity for `89b1` (`wt4_fricke`, Sturm bound 90)

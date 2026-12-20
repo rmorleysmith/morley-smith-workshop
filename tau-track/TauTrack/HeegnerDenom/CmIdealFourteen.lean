@@ -498,7 +498,7 @@ private theorem intKneg2_mul_conj {N : ℕ} {a b : ℤ} (hN : a ^ 2 + 2 * b ^ 2 
   · change (a : ℚ) * ((-b : ℤ) : ℚ) + (b : ℚ) * (a : ℚ) + 0 * (b : ℚ) * ((-b : ℤ) : ℚ) = 0
     push_cast; ring
 
-private theorem absNorm_span_intKneg2_pair {N : ℕ} (hp : N.Prime) {a b : ℤ}
+theorem absNorm_span_intKneg2_pair {N : ℕ} (hp : N.Prime) {a b : ℤ}
     (hN : a ^ 2 + 2 * b ^ 2 = (N : ℤ)) (hb : b ≠ 0) :
     Ideal.absNorm (Ideal.span {intKneg2 a b}) = N ∧
     Ideal.absNorm (Ideal.span {intKneg2 a (-b)}) = N := by
@@ -653,7 +653,7 @@ private theorem intKneg7_mul_conj {N : ℕ} {a b : ℤ} (hN : a ^ 2 + a * b + 2 
       1 * (b : ℚ) * ((-b : ℤ) : ℚ) = 0
     push_cast; ring
 
-private theorem absNorm_span_intKneg7_pair {N : ℕ} (hp : N.Prime) {a b : ℤ}
+theorem absNorm_span_intKneg7_pair {N : ℕ} (hp : N.Prime) {a b : ℤ}
     (hN : a ^ 2 + a * b + 2 * b ^ 2 = (N : ℤ)) (hb : b ≠ 0) :
     Ideal.absNorm (Ideal.span {intKneg7 a b}) = N ∧
     Ideal.absNorm (Ideal.span {intKneg7 (a + b) (-b)}) = N := by

@@ -54,10 +54,10 @@ open TauTrack.BSDLadder.X0ThreeEightyNine (AgreeTo)
 open TauTrack.HeegnerBridge.Instances
 open TauTrack.HeegnerDenom.BoxSlicePure TauTrack.HeegnerDenom.BoxSliceBridge
 
-abbrev Γ0N (N : ℕ) : Subgroup (GL (Fin 2) ℝ) := (Gamma0 N).map (mapGL ℝ)
+protected abbrev Γ0N (N : ℕ) : Subgroup (GL (Fin 2) ℝ) := (Gamma0 N).map (mapGL ℝ)
 
 theorem Γ0N_le_SL (N : ℕ) :
-    Γ0N N ≤ (mapGL ℝ : SL(2, ℤ) →* GL (Fin 2) ℝ).range :=
+    DeltaFormN.Γ0N N ≤ (mapGL ℝ : SL(2, ℤ) →* GL (Fin 2) ℝ).range :=
   fun _ ⟨γ, _, hγ⟩ ↦ ⟨γ, hγ⟩
 
 private theorem one_mem_strictPeriods_SL' :
@@ -71,11 +71,11 @@ private theorem one_mem_strictPeriods_SL' :
 /-! ## `Δ(z)` and `Δ(Nz)` on `Γ₀(N)` -/
 
 /-- `Δ(z) = η(z)²⁴` restricted to `M₁₂(Γ₀(N))`. -/
-def deltaFormN (N : ℕ) : ModularForm (Γ0N N) 12 :=
+def deltaFormN (N : ℕ) : ModularForm (DeltaFormN.Γ0N N) 12 :=
   ModularForm.restrict (Γ0N_le_SL N) (CuspForm.toModularFormₗ CuspForm.discriminant)
 
 /-- `Δ(Nz) = η(Nz)²⁴` in `M₁₂(Γ₀(N))`. -/
-def deltaNFormN (N : ℕ) [NeZero N] : ModularForm (Γ0N N) 12 :=
+def deltaNFormN (N : ℕ) [NeZero N] : ModularForm (DeltaFormN.Γ0N N) 12 :=
   TauCeti.ModularForm.levelRaise N (Γ0_le_conjAct_scaleGL_SL N)
     (CuspForm.toModularFormₗ CuspForm.discriminant)
 
@@ -139,11 +139,11 @@ theorem map_deltaNZ (N : ℕ) [NeZero N] :
 /-! ## Modular-form powers and `q`-expansion linearity on `Γ₀(N)` -/
 
 /-- Modular-form powers `f^n ∈ M_{nk}(Γ₀(N))`. -/
-def mfPowN {N : ℕ} {k : ℤ} (f : ModularForm (Γ0N N) k) : (n : ℕ) → ModularForm (Γ0N N) (n * k)
-  | 0 => ModularForm.mcast (by simp) (1 : ModularForm (Γ0N N) 0)
+def mfPowN {N : ℕ} {k : ℤ} (f : ModularForm (DeltaFormN.Γ0N N) k) : (n : ℕ) → ModularForm (DeltaFormN.Γ0N N) (n * k)
+  | 0 => ModularForm.mcast (by simp) (1 : ModularForm (DeltaFormN.Γ0N N) 0)
   | n + 1 => ModularForm.mcast (by push_cast; ring) ((mfPowN f n).mul f)
 
-@[simp] theorem mfPowN_apply {N : ℕ} {k : ℤ} (f : ModularForm (Γ0N N) k) (n : ℕ) (τ : ℍ) :
+@[simp] theorem mfPowN_apply {N : ℕ} {k : ℤ} (f : ModularForm (DeltaFormN.Γ0N N) k) (n : ℕ) (τ : ℍ) :
     mfPowN f n τ = f τ ^ n := by
   induction n with
   | zero =>
@@ -154,13 +154,13 @@ def mfPowN {N : ℕ} {k : ℤ} (f : ModularForm (Γ0N N) k) : (n : ℕ) → Modu
     change mfPowN f n τ * f τ = f τ ^ (n + 1)
     rw [ih, pow_succ]
 
-theorem qExpansion_mfPowN {N : ℕ} [NeZero N] {k : ℤ} (f : ModularForm (Γ0N N) k) (n : ℕ) :
+theorem qExpansion_mfPowN {N : ℕ} [NeZero N] {k : ℤ} (f : ModularForm (DeltaFormN.Γ0N N) k) (n : ℕ) :
     qExpansion 1 (mfPowN f n) = (qExpansion 1 f) ^ n := by
   induction n with
   | zero =>
     rw [mfPowN, ModularForm.qExpansion_mcast, pow_zero]
     ext m
-    have h1 := UpperHalfPlane.qExpansion_coeff_unique (f := (1 : ModularForm (Γ0N N) 0))
+    have h1 := UpperHalfPlane.qExpansion_coeff_unique (f := (1 : ModularForm (DeltaFormN.Γ0N N) 0))
       (c := fun m ↦ if m = 0 then (1 : ℂ) else 0) zero_lt_one
       (ModularFormClass.analyticAt_cuspFunction_zero _ zero_lt_one
         (TauCeti.one_mem_strictPeriods_Gamma0_map N))
@@ -173,17 +173,17 @@ theorem qExpansion_mfPowN {N : ℕ} [NeZero N] {k : ℤ} (f : ModularForm (Γ0N 
   | succ n ih =>
     rw [mfPowN, ModularForm.qExpansion_mcast, qExpansion_mul', ih, pow_succ]
 
-theorem qExpansion_addN {N : ℕ} [NeZero N] {k : ℤ} (f g : ModularForm (Γ0N N) k) :
+theorem qExpansion_addN {N : ℕ} [NeZero N] {k : ℤ} (f g : ModularForm (DeltaFormN.Γ0N N) k) :
     qExpansion 1 ⇑(f + g) = qExpansion 1 f + qExpansion 1 g := by
   rw [qExpansion_eq_qExpansionAt (f + g), map_add, ← qExpansion_eq_qExpansionAt,
     ← qExpansion_eq_qExpansionAt]
 
-theorem qExpansion_subN {N : ℕ} [NeZero N] {k : ℤ} (f g : ModularForm (Γ0N N) k) :
+theorem qExpansion_subN {N : ℕ} [NeZero N] {k : ℤ} (f g : ModularForm (DeltaFormN.Γ0N N) k) :
     qExpansion 1 ⇑(f - g) = qExpansion 1 f - qExpansion 1 g := by
   rw [qExpansion_eq_qExpansionAt (f - g), map_sub, ← qExpansion_eq_qExpansionAt,
     ← qExpansion_eq_qExpansionAt]
 
-theorem qExpansion_smulN {N : ℕ} [NeZero N] {k : ℤ} (c : ℂ) (f : ModularForm (Γ0N N) k) :
+theorem qExpansion_smulN {N : ℕ} [NeZero N] {k : ℤ} (c : ℂ) (f : ModularForm (DeltaFormN.Γ0N N) k) :
     qExpansion 1 ⇑(c • f) = C c * qExpansion 1 f := by
   rw [qExpansion_eq_qExpansionAt (c • f), map_smul, ← qExpansion_eq_qExpansionAt, smul_eq_C_mul]
 

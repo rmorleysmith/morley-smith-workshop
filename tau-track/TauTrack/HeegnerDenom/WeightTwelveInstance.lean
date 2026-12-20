@@ -97,6 +97,7 @@ private theorem eventually_ne_zero_dual_of_form {N : ℕ} [NeZero N] {k : ℕ}
   · filter_upwards [hq.eventually hne] with τ hτ
     rwa [UpperHalfPlane.eq_cuspFunction τ one_ne_zero hper] at hτ
 
+set_option maxHeartbeats 1000000 in
 private theorem hx_ne_of_coeff_zero {N : ℕ} [NeZero N] {k : ℕ}
     (F G : FrickeDualMF N k)
     (hF0 : (qExpansion 1 F.form).coeff 0 = 0)
@@ -123,6 +124,7 @@ private theorem hx_ne_of_coeff_zero {N : ℕ} [NeZero N] {k : ℕ}
   filter_upwards [eventually_ne_zero_atImInfty M hM_ne] with τ hτ hEq
   exact hτ (sub_eq_zero.mpr hEq)
 
+set_option maxHeartbeats 1000000 in
 /-- **One-call weight-4 Fricke `DenomBridge` constructor**: builds `DenomBridge N W` directly from
 `(F, G, φ, h)` and `fr : base.FrickeRelation (-1)`, constructing `C₀`, `hF_ne`, `hFd_ne`,
 `hx_ne`, and `U_dom` automatically. -/
@@ -232,6 +234,7 @@ def ofWeightFourFrickeBridge_of_h
       hφ_eq hh_eq hF hφ hh hF0 hG0 hweq fr).A τ =
       G.form τ * F.form τ ^ 11 / etaSymFormN N hN2 τ ^ 4 := rfl
 
+set_option maxHeartbeats 1000000 in
 /-- **One-call weight-2 Hecke `ℓ = 2` `DenomBridge` constructor**: builds `DenomBridge N W`
 directly from `(F, G, φ, h)` and `fr : base.FrickeRelation (-1)` with `fr.T₀ = 0`. -/
 def ofWeightTwoHeckeTwoBridge_of_h

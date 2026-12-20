@@ -133,7 +133,7 @@ open TauTrack.Bridge37b TauTrack.EichlerFricke TauTrack.HeegnerBridge
 open TauTrack.HeegnerBridge.Instances TauTrack.PeriodBridge TauTrack.Szpiro.RealPeriod
 open TauTrack.Siegel TauTrack.Manin.LevelN HeckeRing.GL2 HeckeRing.GLn
 
-abbrev Γ0N (N : ℕ) : Subgroup (GL (Fin 2) ℝ) := (Gamma0 N).map (mapGL ℝ)
+protected abbrev Γ0N (N : ℕ) : Subgroup (GL (Fin 2) ℝ) := (Gamma0 N).map (mapGL ℝ)
 
 /-! ## 1. Universal `PeriodBridge` from a weight-`(4k + 4)` Weierstrass identity -/
 
@@ -145,7 +145,7 @@ private theorem isOpen_upper : IsOpen {z : ℂ | 0 < z.im} :=
   isOpen_lt continuous_const Complex.continuous_im
 
 omit [NeZero N] in
-theorem apply_smul_Gamma0 {m : ℤ} (M : ModularForm (Γ0N N) m) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N)
+theorem apply_smul_Gamma0 {m : ℤ} (M : ModularForm (PrimeLevelBridge.Γ0N N) m) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N)
     (w : ℍ) : M (γ • w) = denom γ w ^ m * M w := by
   have h := congrFun (M.slash_action_eq' (mapGL ℝ γ) (Subgroup.mem_map_of_mem _ hγ)) w
   rw [← Matrix.SpecialLinearGroup.coe_GL_eq_mapGL, ← ModularForm.SL_slash,
@@ -156,12 +156,12 @@ theorem apply_smul_Gamma0 {m : ℤ} (M : ModularForm (Γ0N N) m) {γ : SL(2, ℤ
   field_simp [hd]
 
 omit [NeZero N] in
-private theorem analyticOnNhd_mf {m : ℤ} (M : ModularForm (Γ0N N) m) :
+private theorem analyticOnNhd_mf {m : ℤ} (M : ModularForm (PrimeLevelBridge.Γ0N N) m) :
     AnalyticOnNhd ℂ (⇑M ∘ ofComplex) {z : ℂ | 0 < z.im} :=
   (UpperHalfPlane.mdifferentiable_iff.mp M.holo').analyticOnNhd isOpen_upper
 
 omit [NeZero N] in
-private theorem hasDerivAt_mf {m : ℤ} (M : ModularForm (Γ0N N) m) {z : ℂ} (hz : 0 < z.im) :
+private theorem hasDerivAt_mf {m : ℤ} (M : ModularForm (PrimeLevelBridge.Γ0N N) m) {z : ℂ} (hz : 0 < z.im) :
     HasDerivAt (⇑M ∘ ofComplex) (2 * π * I * 𝒟 (⇑M) (ofComplex z)) z := by
   have hd := ((analyticOnNhd_mf M z hz).differentiableAt).hasDerivAt
   have he := deriv_comp_ofComplex_eq (⇑M) (ofComplex z)
@@ -169,39 +169,39 @@ private theorem hasDerivAt_mf {m : ℤ} (M : ModularForm (Γ0N N) m) {z : ℂ} (
   rwa [he] at hd
 
 /-- The holomorphic product `F(z) · φ(z) · h(z)` on `ℍ`. -/
-def gU (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2)) (z : ℂ) : ℂ :=
+def gU (F : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2)) (z : ℂ) : ℂ :=
   F (ofComplex z) * φ (ofComplex z) * h (ofComplex z)
 
 /-- The open preconnected dense `Γ₀(N)`-stable domain `{z ∈ ℍ : F(z) · φ(z) · h(z) ≠ 0}`. -/
-def U_dom (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2)) : Set ℂ :=
+def U_dom (F : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2)) : Set ℂ :=
   {z : ℂ | 0 < z.im ∧ gU F φ h z ≠ 0}
 
 omit [NeZero N] in
-theorem mem_U_dom {F : ModularForm (Γ0N N) k} {φ : ModularForm (Γ0N N) 2}
-    {h : ModularForm (Γ0N N) (2 * k + 2)} {z : ℂ} (hz : z ∈ U_dom F φ h) :
+theorem mem_U_dom {F : ModularForm (PrimeLevelBridge.Γ0N N) k} {φ : ModularForm (PrimeLevelBridge.Γ0N N) 2}
+    {h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2)} {z : ℂ} (hz : z ∈ U_dom F φ h) :
     F (ofComplex z) ≠ 0 ∧ φ (ofComplex z) ≠ 0 ∧ h (ofComplex z) ≠ 0 := by
   have hg := hz.2
   simp only [gU, ne_eq, mul_eq_zero, not_or] at hg
   exact ⟨hg.1.1, hg.1.2, hg.2⟩
 
 omit [NeZero N] in
-theorem mem_U_dom_coe {F : ModularForm (Γ0N N) k} {φ : ModularForm (Γ0N N) 2}
-    {h : ModularForm (Γ0N N) (2 * k + 2)} {τ : ℍ} :
+theorem mem_U_dom_coe {F : ModularForm (PrimeLevelBridge.Γ0N N) k} {φ : ModularForm (PrimeLevelBridge.Γ0N N) 2}
+    {h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2)} {τ : ℍ} :
     (τ : ℂ) ∈ U_dom F φ h ↔ F τ ≠ 0 ∧ φ τ ≠ 0 ∧ h τ ≠ 0 := by
   simp only [U_dom, Set.mem_ofPred_eq, gU, ofComplex_apply, ne_eq, mul_eq_zero, not_or]
   exact ⟨fun h ↦ ⟨h.2.1.1, h.2.1.2, h.2.2⟩, fun h ↦ ⟨τ.im_pos, ⟨h.1, h.2.1⟩, h.2.2⟩⟩
 
 omit [NeZero N] in
-theorem analyticOnNhd_gU (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2)) :
+theorem analyticOnNhd_gU (F : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2)) :
     AnalyticOnNhd ℂ (gU F φ h) {z : ℂ | 0 < z.im} := fun z hz ↦
   ((analyticOnNhd_mf F z hz).mul (analyticOnNhd_mf φ z hz)).mul (analyticOnNhd_mf h z hz)
 
 set_option maxHeartbeats 1000000 in
-theorem exists_mem_U_dom (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2))
+theorem exists_mem_U_dom (F : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2))
     (hF : qExpansion 1 F ≠ 0) (hφ : qExpansion 1 φ ≠ 0) (hh : qExpansion 1 h ≠ 0) :
     ∃ τ : ℍ, (τ : ℂ) ∈ U_dom F φ h := by
   obtain ⟨τ, hτ⟩ := (((eventually_ne_zero_atImInfty F hF).and
@@ -210,22 +210,22 @@ theorem exists_mem_U_dom (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N)
   exact ⟨τ, mem_U_dom_coe.mpr ⟨hτ.1.1, hτ.1.2, hτ.2⟩⟩
 
 omit [NeZero N] in
-theorem isOpen_U_dom (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2)) : IsOpen (U_dom F φ h) := by
+theorem isOpen_U_dom (F : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2)) : IsOpen (U_dom F φ h) := by
   have ho := (analyticOnNhd_gU F φ h).continuousOn.isOpen_inter_preimage isOpen_upper
     (isOpen_compl_singleton (x := (0 : ℂ)))
   have e : U_dom F φ h = {z : ℂ | 0 < z.im} ∩ gU F φ h ⁻¹' {0}ᶜ := Set.ext fun _ ↦ Iff.rfl
   rw [e]; exact ho
 
-theorem isPreconnected_U_dom (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2))
+theorem isPreconnected_U_dom (F : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2))
     (hF : qExpansion 1 F ≠ 0) (hφ : qExpansion 1 φ ≠ 0) (hh : qExpansion 1 h ≠ 0) :
     IsPreconnected (U_dom F φ h) := by
   obtain ⟨τ, hτ⟩ := exists_mem_U_dom F φ h hF hφ hh
   exact isPreconnected_upper_setOf_ne_zero (analyticOnNhd_gU F φ h) τ.im_pos hτ.2
 
-theorem mem_closure_U_dom (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2))
+theorem mem_closure_U_dom (F : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2))
     (hF : qExpansion 1 F ≠ 0) (hφ : qExpansion 1 φ ≠ 0) (hh : qExpansion 1 h ≠ 0) (τ : ℍ) :
     (τ : ℂ) ∈ closure (U_dom F φ h) := by
   by_contra hnot
@@ -243,8 +243,8 @@ theorem mem_closure_U_dom (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N
   exact hτ₀.2 (h0_all hτ₀.1)
 
 omit [NeZero N] in
-theorem smul_mem_U_dom (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2)) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) {τ : ℍ}
+theorem smul_mem_U_dom (F : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2)) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) {τ : ℍ}
     (hτ : (τ : ℂ) ∈ U_dom F φ h) : ((γ • τ : ℍ) : ℂ) ∈ U_dom F φ h := by
   obtain ⟨h1, h2, h3⟩ := mem_U_dom_coe.mp hτ
   have hd := denom_ne_zero γ τ
@@ -253,18 +253,18 @@ theorem smul_mem_U_dom (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2
     mul_ne_zero (zpow_ne_zero _ hd) h3⟩
 
 /-- `pU(z) = G(z) / F(z) + b₂ / 12`. -/
-def pU (W : WeierstrassCurve ℚ) (F G : ModularForm (Γ0N N) k) (z : ℂ) : ℂ :=
+def pU (W : WeierstrassCurve ℚ) (F G : ModularForm (PrimeLevelBridge.Γ0N N) k) (z : ℂ) : ℂ :=
   G (ofComplex z) / F (ofComplex z) + (W.b₂ : ℂ) / 12
 
 /-- `qU(z) = 2 h(z) / (F(z)² φ(z))`. -/
-def qU (F : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2)) (z : ℂ) : ℂ :=
+def qU (F : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2)) (z : ℂ) : ℂ :=
   2 * h (ofComplex z) / (F (ofComplex z) ^ 2 * φ (ofComplex z))
 
 omit [NeZero N] in
 private theorem qU_sq_of_weight_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
-    (F G : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2))
+    (F G : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2))
     (hweq : ∀ τ : ℍ, 4 * h τ ^ 2 = φ τ ^ 2 * (F τ * (4 * G τ ^ 3 +
       (W.b₂ : ℂ) * G τ ^ 2 * F τ + 2 * (W.b₄ : ℂ) * G τ * F τ ^ 2 + (W.b₆ : ℂ) * F τ ^ 3)))
     {z : ℂ} (hz : z ∈ U_dom F φ h) :
@@ -291,9 +291,9 @@ private theorem qU_sq_of_weight_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
   linear_combination hw
 
 theorem exists_lift_of_weight_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
-    (cusp : CuspForm (Γ0N N) 2)
-    (F G : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2))
+    (cusp : CuspForm (PrimeLevelBridge.Γ0N N) 2)
+    (F G : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2))
     (hφ_eq : (⇑φ : ℍ → ℂ) = fun τ ↦ 2 * cusp τ)
     (hh_eq : (⇑h : ℍ → ℂ) = fun τ ↦ F τ * 𝒟 (⇑G) τ - G τ * 𝒟 (⇑F) τ)
     (hF : qExpansion 1 F ≠ 0) (hφ : qExpansion 1 φ ≠ 0) (hh : qExpansion 1 h ≠ 0)
@@ -350,9 +350,9 @@ theorem exists_lift_of_weight_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
 whenever `F(i∞) = 0` and `G(i∞) ≠ 0`, `eichler cusp z ∉ Λ_W`, `℘(𝓔) = G/F + b₂/12`, and
 `℘'(𝓔) = 2h/(F²φ)` on all of `U_dom F φ h`! -/
 theorem lift_zero_of_weight_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
-    (cusp : CuspForm (Γ0N N) 2)
-    (F G : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2))
+    (cusp : CuspForm (PrimeLevelBridge.Γ0N N) 2)
+    (F G : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2))
     (hφ_eq : (⇑φ : ℍ → ℂ) = fun τ ↦ 2 * cusp τ)
     (hh_eq : (⇑h : ℍ → ℂ) = fun τ ↦ F τ * 𝒟 (⇑G) τ - G τ * 𝒟 (⇑F) τ)
     (hF : qExpansion 1 F ≠ 0) (hφ : qExpansion 1 φ ≠ 0) (hh : qExpansion 1 h ≠ 0)
@@ -437,9 +437,9 @@ theorem lift_zero_of_weight_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
 
 /-- **Periods of `cusp` lie in `Λ_W`** from the weight-`(4k + 4)` Weierstrass identity. -/
 theorem period_mem_periodLattice_of_weight_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
-    (cusp : CuspForm (Γ0N N) 2)
-    (F G : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2))
+    (cusp : CuspForm (PrimeLevelBridge.Γ0N N) 2)
+    (F G : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2))
     (hφ_eq : (⇑φ : ℍ → ℂ) = fun τ ↦ 2 * cusp τ)
     (hh_eq : (⇑h : ℍ → ℂ) = fun τ ↦ F τ * 𝒟 (⇑G) τ - G τ * 𝒟 (⇑F) τ)
     (hF : qExpansion 1 F ≠ 0) (hφ : qExpansion 1 φ ≠ 0) (hh : qExpansion 1 h ≠ 0)
@@ -483,10 +483,10 @@ theorem period_mem_periodLattice_of_weight_eq (W : WeierstrassCurve ℚ) [W.IsEl
 /-- **Universal `PeriodBridge N W` constructor** from modularity + weight-`(4k + 4)` Weierstrass
 identity (`k = 2` or `k = 4`). -/
 def periodBridge_of_weight_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
-    (cusp : CuspForm (Γ0N N) 2)
+    (cusp : CuspForm (PrimeLevelBridge.Γ0N N) 2)
     (hmod : ∀ n : ℕ, (W.LFunction n : ℂ) = (qExpansion 1 cusp).coeff n)
-    (F G : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2))
+    (F G : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2))
     (hφ_eq : (⇑φ : ℍ → ℂ) = fun τ ↦ 2 * cusp τ)
     (hh_eq : (⇑h : ℍ → ℂ) = fun τ ↦ F τ * 𝒟 (⇑G) τ - G τ * 𝒟 (⇑F) τ)
     (hF : qExpansion 1 F ≠ 0) (hφ : qExpansion 1 φ ≠ 0) (hh : qExpansion 1 h ≠ 0)
@@ -497,10 +497,10 @@ def periodBridge_of_weight_eq (W : WeierstrassCurve ℚ) [W.IsElliptic]
     period_mem_periodLattice_of_weight_eq W cusp F G φ h hφ_eq hh_eq hF hφ hh hweq hγ
 
 @[simp] theorem periodBridge_of_weight_eq_f (W : WeierstrassCurve ℚ) [W.IsElliptic]
-    (cusp : CuspForm (Γ0N N) 2)
+    (cusp : CuspForm (PrimeLevelBridge.Γ0N N) 2)
     (hmod : ∀ n : ℕ, (W.LFunction n : ℂ) = (qExpansion 1 cusp).coeff n)
-    (F G : ModularForm (Γ0N N) k) (φ : ModularForm (Γ0N N) 2)
-    (h : ModularForm (Γ0N N) (2 * k + 2))
+    (F G : ModularForm (PrimeLevelBridge.Γ0N N) k) (φ : ModularForm (PrimeLevelBridge.Γ0N N) 2)
+    (h : ModularForm (PrimeLevelBridge.Γ0N N) (2 * k + 2))
     (hφ_eq : (⇑φ : ℍ → ℂ) = fun τ ↦ 2 * cusp τ)
     (hh_eq : (⇑h : ℍ → ℂ) = fun τ ↦ F τ * 𝒟 (⇑G) τ - G τ * 𝒟 (⇑F) τ)
     (hF : qExpansion 1 F ≠ 0) (hφ : qExpansion 1 φ ≠ 0) (hh : qExpansion 1 h ≠ 0)
@@ -601,7 +601,7 @@ given `qlo ≤ exp(-2π / √N) ≤ qhi` with `(6/5) * qhi < 1`, table agreement
 `|cR m| ≤ C_abs * (4m + 1)⁴`, proves
 `2 * (frickeSumLo tab M qlo qhi - err_tail) ≤ (L(f, 1)).re ≤ 2 * (frickeSumHi tab M qlo qhi + err_tail)`! -/
 theorem L_re_bounds_of_fricke_table {N : ℕ} [NeZero N]
-    (cusp : CuspForm (Γ0N N) 2) (hfr : FrickeEigen cusp (-1))
+    (cusp : CuspForm (PrimeLevelBridge.Γ0N N) 2) (hfr : FrickeEigen cusp (-1))
     (cR : ℕ → ℝ) (hcR : ∀ m, (qExpansion 1 cusp).coeff m = (cR m : ℂ))
     (tab : List ℤ) (M : ℕ) (hM : 1 ≤ M) (htab : ∀ m < M, cR m = (tab.getD m 0 : ℝ))
     {C_abs : ℝ} (hC_nn : 0 ≤ C_abs) (hcR_le : ∀ m, |cR m| ≤ C_abs * (4 * (m : ℝ) + 1) ^ 4)
