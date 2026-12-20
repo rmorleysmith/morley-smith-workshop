@@ -7,6 +7,31 @@ module
 public import TauTrack.Corners.ShaAmplitude.TwistEven11
 public import TauTrack.Corners.ShaAmplitude.Package1719
 public import TauTrack.GrossPrime.Q19GrossSmall
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
+import all TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
+import all TauCeti.FieldTheory.FunctionField.Divisor.Principal
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauTrack.BSDLadder.Curve17a1
+import all TauTrack.BSDLadder.Curve19a1
+import all TauTrack.Braiding.Parity
+import all TauTrack.Corners.ShaAmplitude.Package
+import all TauTrack.Corners.ShaAmplitude.Package1719
+import all TauTrack.Corners.Twists.RankZero
+import all TauTrack.GrossPrime.Formula
+import all TauTrack.GrossZagier.RankinSelbergOne
+import all TauTrack.GrossZagier.TunnellClassesOrders
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.S73.RibetWalk
+import all TauTrack.ShimuraKohnen.ThetaKernel
+import all TauTrack.Szpiro.SelmerDual11
+import all TauTrack.TernarySplit.Q17Eigen
+import all TauTrack.TernarySplit.Q17Spec
+import all TauTrack.TernarySplit.Q19Eigen
+import all TauTrack.TernarySplit.Q19Spec
 
 /-!
 # The package at `17a1` and `19a1` for `D ≡ 4 (mod 8)`

@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.CongruentDescent.KernelDescent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
 
 /-!
 # The rank bound from the two Selmer groups of a 2-isogeny

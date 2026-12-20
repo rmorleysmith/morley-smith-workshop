@@ -7,6 +7,16 @@ module
 public import TauTrack.GenusOneBSD.ShaThree19Selmer
 public import TauTrack.Szpiro.ShaFive11
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Comparison
+import all Mathlib.Algebra.Group.Units.Defs
+import all Mathlib.Algebra.Module.Torsion.Basic
+import all Mathlib.SetTheory.Cardinal.Finite
+import Aesop.Search.Queue
+import TauCeti.Algebra.Group.Even
+import TauCeti.Algebra.Ring.Divisibility
+import TauCeti.Analysis.Normed.Lp.Basic
+import TauCeti.LinearAlgebra.Unimodular
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Basic
 
 /-!
 # Vanishing of `Ш(19a1)[3]`

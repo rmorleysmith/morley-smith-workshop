@@ -9,6 +9,9 @@ public import TauTrack.HeegnerBridge.BaseOne.SystemOne
 public import TauCeti.NumberTheory.ClassNumberOne.HeegnerNumbers
 public import TauCeti.NumberTheory.ModularForms.LevelOne.ValenceFormula
 public import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Rho
+import all TauCeti.NumberTheory.ModularForms.Order.OfVanishing
+import all TauCeti.NumberTheory.ModularForms.Order.Orbits
 
 /-!
 # Split primes `19` and `17` and CM base points in `Kneg2 = ℚ(√−2)`

@@ -6,6 +6,69 @@ module
 
 public import TauTrack.HeegnerDenom.HeegnerValues
 public import TauTrack.HeegnerBridge.BaseOne.FrobCongOne
+import all Mathlib.CategoryTheory.Sites.NonabelianCohomology.H1
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
+import all TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic
+import all TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauCeti.Topology.PathComponent
+import all TauTrack.Heegner.CMPoints
+import all TauTrack.Heegner.MainTheoremCM
+import all TauTrack.Heegner.ModularPolynomialKronecker
+import all TauTrack.HeegnerBridge.BaseOne.FrobCongOne
+import all TauTrack.HeegnerBridge.BaseOne.HeckeOrbitOne
+import all TauTrack.HeegnerBridge.Bridge
+import all TauTrack.HeegnerBridge.CMValues
+import all TauTrack.HeegnerBridge.Congruence.AwayInt
+import all TauTrack.HeegnerBridge.Congruence.HeckeKronecker
+import all TauTrack.HeegnerBridge.Heegner
+import all TauTrack.HeegnerBridge.Instances.GenusOneFricke
+import all TauTrack.HeegnerBridge.Points
+import all TauTrack.HeegnerBridge.Roots
+import all TauTrack.HeegnerBridge.SystemConj
+import all TauTrack.HeegnerBridge.Trace
+import all TauTrack.HeegnerDenom.Bridge
+import all TauTrack.HeegnerDenom.HeegnerValues
+import all TauTrack.Hub.ConductorTower
+import all TauTrack.Kolyvagin.ChebotarevStep
+import all TauTrack.Kolyvagin.KolyvaginPrime
+import all TauTrack.Kolyvagin.KolyvaginSystem
+import all TauTrack.Kolyvagin.Main
+import all TauTrack.Kolyvagin.RingClassDihedral
+import all TauTrack.Kolyvagin.RingClassTower
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.PeriodBridge.Basic
+import all TauTrack.S54.Gauss32
+import all TauTrack.S73.ThreeSquaresMod8
+import all TauTrack.Szpiro.ShaThree11
+import TauCeti.Algebra.Polynomial.AlgebraMap
+import TauCeti.Algebra.Polynomial.Eval.Nonarchimedean
+import TauCeti.Algebra.Polynomial.Lifts
+import TauCeti.Algebra.Polynomial.Reverse
+import TauCeti.Algebra.Polynomial.SpecificDegree
+import TauCeti.Analysis.Polynomial.Ultra
+import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import TauCeti.RingTheory.AdjoinRoot.Idempotent
+import TauCeti.RingTheory.Polynomial.FactorDegrees
+import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import TauCeti.RingTheory.Polynomial.RootEnumeration
+import TauCeti.RingTheory.Polynomial.Roots
+import TauCeti.RingTheory.PowerSeries.GaussNorm
 
 /-!
 # General Frobenius congruence `(S3)` for modular parametrisations with denominators
@@ -52,7 +115,7 @@ namespace TauTrack.HeegnerDenom
 section PolyJLinear
 
 /-- Evaluating any `P ∈ ℚ[X][X]` at `(j τ, jN N τ)` lies in `IsGamma0Fn N ℚ`. -/
-private theorem isGamma0Fn_eval₂_j_jN (N : ℕ) [NeZero N] (P : (ℚ[X])[X]) :
+theorem isGamma0Fn_eval₂_j_jN (N : ℕ) [NeZero N] (P : (ℚ[X])[X]) :
     IsGamma0Fn N ℚ (fun τ : ℍ ↦
       P.eval₂ (Polynomial.eval₂RingHom (algebraMap ℚ ℂ) (j τ)) (jN N τ)) := by
   induction P using Polynomial.induction_on' with
@@ -381,7 +444,7 @@ def DenomBaseOne.ofEtaUnit {N : ℕ} [Fact N.Prime] [NeZero N] {W : WeierstrassC
 
 /-! ### Zero-duplication reuse of `HeegnerBridge.BaseOne.HeckeOrbitOne` via trivial bridge -/
 
-private def W_triv : WeierstrassCurve ℚ := ⟨0, 0, 1, 0, 0⟩
+def W_triv : WeierstrassCurve ℚ := ⟨0, 0, 1, 0, 0⟩
 
 instance : W_triv.IsElliptic := by
   rw [WeierstrassCurve.isElliptic_iff]
@@ -470,6 +533,7 @@ theorem natCard_pic_of_inert_denom (base : DenomBaseOne D fr bez K hK)
     Nat.card (Pic (intAddMulOrder K q)) = q + 1 :=
   natCard_pic_of_inert_baseOne hK base.toDummyHeegnerBaseOne hinert
 
+set_option maxHeartbeats 1000000 in
 theorem sum_hecke_one_eq_sum_heegnerTau_denom (base : DenomBaseOne D fr bez K hK)
     (ψ : SeparableClosure K →+* ℂ) (hψ : ψ.comp (algebraMap K (SeparableClosure K)) = base.ιK)
     {q : ℕ} [Fact q.Prime] [NeZero q] [Fintype (Pic (intAddMulOrder K q))]
@@ -1209,6 +1273,7 @@ private theorem local_bounds_denom_base_one
   exact (valuation_algebraMap_lt_one_iff (A := F_loc) (B := Ω) Δ).mp hΔ_lt_Ω
 
 open scoped Classical in
+set_option maxHeartbeats 1000000 in
 private theorem heegnerValue_frob_cong_denom_base_one_aux
     {N : ℕ} [Fact N.Prime] [NeZero N] {W : WeierstrassCurve ℚ} [W.IsElliptic]
     {D : DenomBridge N W} {ε : ℤ} {fr : D.base.FrickeRelation ε} {bez : D.FrickeBezout fr}
