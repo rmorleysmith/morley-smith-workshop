@@ -3,6 +3,38 @@ module
 public import TauTrack.Corners.Embeddings.PicAction
 public import TauTrack.Corners.Embeddings.HasseMinkowski
 public import Mathlib.RingTheory.PrincipalIdealDomain
+import all Mathlib.Algebra.Algebra.Subalgebra.Basic
+import all Mathlib.Algebra.Group.Even
+import all Mathlib.Algebra.Group.Subgroup.Defs
+import all Mathlib.Algebra.QuadraticAlgebra.Defs
+import all Mathlib.Algebra.Star.Subalgebra
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.FieldTheory.IntermediateField.Basic
+import all Mathlib.LinearAlgebra.Matrix.Defs
+import all Mathlib.RingTheory.Ideal.Defs
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Field
+import all TauTrack.Corners.Embeddings.Saturation
+import all TauTrack.MassFormula.ClassList
+import all TauTrack.MassFormula.Completeness
+import all TauTrack.MassFormula.IdealClass
+import all TauTrack.MassFormula.ResidueAlgebra
+import TauCeti.Data.Matrix.ZMod
+import TauCeti.Data.ZMod.MulCastHom.Sum
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.Data.ZMod.PrincipalUnits
+import TauCeti.GroupTheory.SpecificGroups.Cyclic.Index
+import TauCeti.LinearAlgebra.Determinant.Basic
+import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Congruence.Split
+import TauCeti.NumberTheory.NumberField.Frobenius.DecompositionGroup
+import TauCeti.RingTheory.Ideal.Extended
+import TauCeti.RingTheory.Localization.AsSubring
+import TauCeti.RingTheory.Localization.Ideal
+import TauCeti.RingTheory.QuotSMulTop
 
 /-!
 # Existence and transitivity up to Atkin–Lehner for optimal embeddings

@@ -3,6 +3,16 @@ module
 public import TauTrack.Kolyvagin.JointImage
 public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.FieldTheory.Normal.Closure
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauTrack.Cohomology.Parabolic
+import all TauTrack.FontaineLaffaille.OmegaTwo
+import all TauTrack.Kolyvagin.JointImage
+import all TauTrack.Siegel.Hodge
 
 /-!
 # The finite Galois extension cut out by two cocycles
