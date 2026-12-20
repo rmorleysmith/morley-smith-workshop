@@ -37,6 +37,7 @@ finished results are restated in short `Challenge.lean` files and checked by Lea
 | the conjecture relating the Siegel–metaplectic datum to the Birch–Swinnerton-Dyer formula, and its proved equivalence with BSD and finiteness of `Ш` | [`SiegelMetaplecticBSD.lean`](tau-track/TauTrack/GrossZagier/SiegelMetaplecticBSD.lean) |
 | the inert twists of 17a1, 73a1, 89b1 and 113a1: strong BSD as a statement about the order of `Ш` | [`docs/INERT-TWISTS.md`](docs/INERT-TWISTS.md) |
 | `Ш` over the Hilbert class field (17–20 December 2026): class-field points, the theta module, the cyclic pairing, transverse derivatives | [`docs/CLASS-FIELD-POINTS.md`](docs/CLASS-FIELD-POINTS.md), [`docs/THETA-MODULE.md`](docs/THETA-MODULE.md), [`docs/CYCLIC-PAIRING.md`](docs/CYCLIC-PAIRING.md), [`docs/A2-TRANSVERSE.md`](docs/A2-TRANSVERSE.md) |
+| the Birch–Swinnerton-Dyer statements here set beside OpenAI's release of 20 December 2026: the three clauses, the gaps on each side, and the combined statements | [`docs/BSD-COMBINED.md`](docs/BSD-COMBINED.md) |
 | the Lean | [`tau-track/TauTrack/`](tau-track/TauTrack/), one folder per stage or topic |
 
 ## Conventions

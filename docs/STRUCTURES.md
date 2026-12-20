@@ -12980,3 +12980,29 @@ See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the 
   [S68 regulator discussion](S68-BEILINSON-BLOCH.md). The
   [script](../scripts/numerics/rank_ladder/walk_entropy.py) checks the scaled three-step recurrence
   exactly and prints the two quadratures.
+
+### 1.491 Strong BSD as rank, finiteness and one identity (20 Dec 2026)
+
+- **Status.** Proved in Lean (standard axioms only),
+  [BSDReduction/LeadingTerm](../tau-track/TauTrack/BSDReduction/LeadingTerm.lean) and
+  [BSDReduction/CongruentNumbers](../tau-track/TauTrack/BSDReduction/CongruentNumbers.lean);
+  account [BSD-COMBINED.md](BSD-COMBINED.md).
+- **Statement.** For an elliptic curve over ℚ, given the order clause `WeakBSD` and finiteness
+  of the Tate–Shafarevich group, each of `StrongBSD`, Tau Ceti's `BirchSwinnertonDyer` (with an
+  entire continuation) and `MatchesTateBSD` is equivalent to the leading-term identity
+  (`strongBSD_iff_leadingTerm`, `birchSwinnertonDyer_iff_leadingTerm`,
+  `matchesTateBSD_iff_Q_aut`). Under the two statements for every curve, the conjecture of
+  `GrossZagier/SiegelMetaplecticBSD.lean` is the existence of a datum with `Q_aut` equal to the
+  Birch–Swinnerton-Dyer quotient (`tateEquivalence_iff_Q_aut`). In the inert twist families
+  finiteness gives a group Ш of odd order and the identity is `#Ш = (A/2)²`
+  (`familyData_sha`, `familyData_leadingTerm_iff`). Under the rank statement Tunnell's
+  criterion decides every squarefree n (`isCongruentNumber_iff_tunnellCoeff`).
+- **Classical link.** The three clauses are those of the Birch–Swinnerton-Dyer conjecture in
+  Tate's form; Tunnell (1983) for the congruent number criterion. The two hypotheses are the
+  statements of the comparator challenges `BSD.lean` and `ShaFiniteness.lean` of
+  [openai/math](https://github.com/openai/math) at commit `25d68c07`, which use the
+  formal-conjectures definitions restated in `BSDBridge/Statements.lean`;
+  `tateShafarevichEquivSha` carries finiteness to Tau Ceti's `E.sha`.
+- **Open.** The leading-term identity outside the twenty-five curves listed in
+  [BSD-COMBINED.md](BSD-COMBINED.md) §3.2; the conversion of an entire Euler-product continuation to
+  `LSeries.IsContinuationOn` for every curve.
