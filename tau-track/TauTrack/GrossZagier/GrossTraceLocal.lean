@@ -4,6 +4,7 @@ public import TauTrack.GrossZagier.RankinSelbergOne
 public import TauTrack.GrossZagier.GrossGenus
 public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factorization
 public import TauCeti.NumberTheory.DirichletCharacter.GaussSum
+public import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
 
 /-!
 # Local `SL(2, ZMod q)` character sums and CRT factorization for Gross Prop. 8.3

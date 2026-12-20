@@ -5,6 +5,25 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Local.Cyclotomic
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.Unramified
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Inertia
 public import TauCeti.NumberTheory.Cyclotomic.CyclotomicCharacter
+public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Surjectivity
+import all TauCeti.Algebra.Module.Torsion.TateModule
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Character
+import all TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.NumberTheory.ClassFieldTheory.Local.ArtinMap
+import all TauCeti.NumberTheory.LocalField.Padic
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.RepresentationTheory.RestrictScalars
+import all TauCeti.RingTheory.MvPowerSeries.Primitive.Basic
+import all TauCeti.RingTheory.PowerSeries.Primitive
+import all TauCeti.RingTheory.Spectrum.Prime.Point
+import all TauTrack.HodgeRho.CMEigenbasis
+import all TauTrack.HodgeRho.InertiaInvariants
+import all TauTrack.HodgeRho.LocalFrobenius
+import all TauTrack.S54.Gauss32
+import all TauTrack.Siegel.Hodge
 
 /-!
 # The actual inertia groups at `2` and `3`

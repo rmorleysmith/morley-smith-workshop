@@ -4,6 +4,28 @@ public import TauTrack.BSDLadder.EichlerShimura37b
 public import TauTrack.BSDLadder.Newform37Shells
 public import TauCeti.NumberTheory.ModularForms.LFunction.Sign
 public import Mathlib.Analysis.MellinTransform
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all TauCeti.Analysis.Complex.UpperHalfPlane.ResToImagAxis
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.ModularForms.Fricke.Matrix
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.BSDLadder.X0ThirtySevenCurve
+import all TauTrack.S52.Cusp37
+import all TauTrack.S52.Shells37
+import all TauTrack.S54.Gauss32
+import all TauTrack.ShimuraKohnen.ThetaKernel
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
+import all TauTrack.GrossZagier.GrossProjections
 
 /-!
 # `L(f_b, 1) > 0` for the newform of 37b1
@@ -45,9 +67,9 @@ open TauTrack.GrossZagier.GrossProjections TauTrack.Heegner.Level37
 
 /-! ### The Fricke sign -/
 
-theorem newform37b_χ : newform37b.χ = 1 := rfl
+theorem newform37b_χ : newform37b.χ = 1 := by rfl
 
-theorem coe_newform37b : ⇑newform37b.toCuspForm = ⇑cusp37b := rfl
+theorem coe_newform37b : ⇑newform37b.toCuspForm = ⇑cusp37b := by rfl
 
 /-- **The Fricke sign of `cusp37b` is `−1`**: `a₃₇ = −ε₃₇·(√37)⁰` and `a₃₇ = 1`. -/
 theorem frickeSign_newform37b : newform37b.frickeSign newform37b_χ = -1 := by

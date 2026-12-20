@@ -10,6 +10,13 @@ public import TauTrack.GrossZagier.Brandt37
 public import TauTrack.GrossZagier.Orders37
 public import TauTrack.GrossZagier.GrossPoints37
 public import TauTrack.GrossZagier.GrossProjections
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
+import all TauTrack.BSDLadder.Newform37
 
 /-!
 # Genuine Quaternion-Order Brandt Systems, Conjugate Ternary Theta Equality, and Operator Bell Series

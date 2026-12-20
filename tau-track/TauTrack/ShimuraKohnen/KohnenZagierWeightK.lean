@@ -3,6 +3,28 @@ module
 public import TauTrack.ShimuraKohnen.PoincareWeightK
 public import TauTrack.ShimuraKohnen.KohnenZagierAllD
 public import TauTrack.Siegel.PhiFourteen
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
+import all TauTrack.S54.Gauss32
+import all TauTrack.ShimuraKohnen.KohnenZagierAllD
+import all TauTrack.ShimuraKohnen.LiftCusp
+import all TauTrack.ShimuraKohnen.LiftCuspAllD
+import all TauTrack.ShimuraKohnen.LiftIntegral
+import all TauTrack.ShimuraKohnen.LiftIntegralD
+import all TauTrack.ShimuraKohnen.LiftWitnessTwelve
+import all TauTrack.ShimuraKohnen.PeterssonNorms
+import all TauTrack.ShimuraKohnen.PoincareWeightK
+import all TauTrack.ShimuraKohnen.TwistCentral
+import all TauTrack.Siegel.JacobiBound
+import all TauTrack.Siegel.JacobiDimBound
+import all TauTrack.Siegel.JacobiDimEq
+import all TauTrack.Siegel.JacobiIndexOne
+import all TauTrack.Siegel.PhiFourteen
+import all TauTrack.Siegel.PhiTwelveForm
+import all TauTrack.Siegel.PlusSpaceCusps
 
 /-!
 # General weight-`2m` Kohnen–Zagier across all `D < 0`, with weights 22 and 26

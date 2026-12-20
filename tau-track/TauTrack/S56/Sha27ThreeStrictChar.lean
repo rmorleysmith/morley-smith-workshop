@@ -1,6 +1,32 @@
 module
 
 public import TauTrack.S56.Sha27ThreeStrict
+import all Mathlib.Algebra.Group.TypeTags.Basic
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosure
+import all TauCeti.NumberTheory.NumberField.Global.Places.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
+import all TauTrack.S56.Sha27ThreeStrict
+import all TauTrack.S56.Sha27ThreeVelu
+import Mathlib.LinearAlgebra.Transvection.Basic
+import Mathlib.RingTheory.Etale.StandardEtale
+import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
+import TauCeti.FieldTheory.FunctionField.Consequences.PointSeparation
+import TauCeti.FieldTheory.FunctionField.Different.Localization
+import TauCeti.FieldTheory.FunctionField.Different.Separating
+import TauCeti.FieldTheory.FunctionField.Elliptic.NormalForm
+import TauCeti.FieldTheory.FunctionField.Elliptic.Weierstrass.Equation
+import TauCeti.FieldTheory.FunctionField.Place.Completion.Basic
+import TauCeti.FieldTheory.FunctionField.RiemannRoch.DegreeZero
+import TauCeti.NumberTheory.NumberField.SUnits.Rat.Basic
+import TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 
 /-!
 # A class of `Sel_φ,{3}` is a cubic character killing every local inertia group

@@ -5,6 +5,9 @@ public import TauTrack.GrossZagier.HasseMinkowskiQuat
 public import TauTrack.GrossZagier.QuadFieldConj
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Mathlib.Algebra.Module.ZLattice.Basic
+import all TauTrack.GrossZagier.Embeddings
+import all TauTrack.GrossZagier.Orders11
+import Aesop.Search.Queue
 
 /-!
 # Maximal Orders, Mod-`p` Matrix Representations, and `h(B₁₁) = 2`
@@ -367,7 +370,7 @@ private lemma o1Mod_card_ne_357 (p : ℕ) (hp : p = 3 ∨ p = 5 ∨ p = 7)
 private def L0_mod2 : Finset (Fin 4 → ZMod 2) :=
   {![0, 0, 0, 0], ![0, 1, 1, 1], ![1, 0, 1, 1], ![1, 1, 0, 0]}
 
-private def L1_mod2 : Finset (Fin 4 → ZMod 2) :=
+def L1_mod2 : Finset (Fin 4 → ZMod 2) :=
   {![0, 0, 0, 0], ![0, 0, 1, 1], ![1, 1, 0, 1], ![1, 1, 1, 0]}
 
 private def L2_mod2 : Finset (Fin 4 → ZMod 2) :=

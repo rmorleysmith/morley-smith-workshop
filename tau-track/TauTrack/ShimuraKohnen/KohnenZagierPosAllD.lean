@@ -6,6 +6,23 @@ public import TauTrack.ShimuraKohnen.AdjointPosAllD
 public import TauTrack.ShimuraKohnen.PoincarePos
 public import TauTrack.ShimuraKohnen.LiftPosAllD
 public import TauTrack.Cohomology.DeltaLValues
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
+import all TauCeti.RingTheory.Valuation.Discrete.Normalize
+import all TauTrack.Braiding.Metaplectic
+import all TauTrack.Braiding.RankOneCondense
+import all TauTrack.Braiding.RankOnePlus
+import all TauTrack.S54.Gauss32
+import all TauTrack.S69.PairingWeight
+import all TauTrack.ShimuraKohnen.AdjointPosAllD
+import all TauTrack.ShimuraKohnen.LiftPosAllD
+import all TauTrack.ShimuraKohnen.PeterssonNorms
+import all TauTrack.ShimuraKohnen.PoincarePos
+import all TauTrack.ShimuraKohnen.PosPlusSpace
+import all TauTrack.ShimuraKohnen.TwistCentral
+import all TauTrack.ShimuraKohnen.TwistPosAllD
 
 /-!
 # Uniform Kohnen–Zagier for `D > 0` (`λ = 6, 8, 10`; `Δ`, `ΔE₄`, `ΔE₄²`) and `L(Δ, 2, 4, 6) > 0`
