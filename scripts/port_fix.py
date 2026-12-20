@@ -18,18 +18,24 @@ import re, sys, os, collections
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tau-track')
 decls = collections.defaultdict(set)
 suffix = collections.defaultdict(set)
+ddecls = collections.defaultdict(set)   # definitions only (def / opaque / inductive)
+dsuffix = collections.defaultdict(set)
 
 
-def add(n, m):
+def add(n, m, kind='thm'):
     decls[n].add(m)
     parts = n.split('.')
     for k in range(1, min(len(parts), 4)):
         suffix['.'.join(parts[-k:])].add(m)
+    if kind != 'thm':
+        ddecls[n].add(m)
+        for k in range(1, min(len(parts), 4)):
+            dsuffix['.'.join(parts[-k:])].add(m)
 
 
 for line in open(sys.argv[1]):
-    n, _, m = line.rstrip('\n').partition('\t')
-    add(n, m)
+    n, m, *k = line.rstrip('\n').split('\t')
+    add(n, m, k[0] if k else 'thm')
 
 DECL = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|public|noncomputable|nonrec|partial|unsafe)\s+)*'
                   r'(?:def|abbrev|theorem|lemma|structure|class|instance|inductive|opaque)\s+([^\s:({\[]+)')
@@ -55,7 +61,8 @@ for dp, _, fs in os.walk(os.path.join(ROOT, 'TauTrack')):
             mm = DECL.match(l)
             if mm:
                 nm = mm.group(1).removeprefix('_root_.')
-                add('.'.join(ns + [nm]) if ns else nm, mod)
+                kind = 'thm' if re.search(r'\b(theorem|lemma)\s', l) else 'def'
+                add('.'.join(ns + [nm]) if ns else nm, mod, kind)
 
 
 def resolve(x, uniq=True):
@@ -82,6 +89,12 @@ def gap_of(f):
         direct = [mm.group(4) for l in open(os.path.join(ROOT, f)) for mm in [G.IMP.match(l)] if mm]
         _gap[f] = G.full(direct) - G.visible(direct)
     return _gap[f]
+_full = {}
+def full_of(f):
+    if f not in _full:
+        direct = [mm.group(4) for l in open(os.path.join(ROOT, f)) for mm in [G.IMP.match(l)] if mm and mm.group(1)]
+        _full[f] = G.full(direct)
+    return _full[f]
 need = collections.defaultdict(lambda: [set(), set(), set()])  # file -> [public imports, import all]
 unres = collections.defaultdict(list)
 for b in blocks:
@@ -121,21 +134,30 @@ for b in blocks:
                  r'Type mismatch|tactic failed|failed|unsolved goals|Invalid simp|made no progress|'
                  r'not a structure|unfold', msg):
         toks = set(re.findall(r"[A-Za-z_][A-Za-z0-9_'.₀-₉]*[A-Za-z0-9_'₀-₉]", msg))
+        srcw = set(re.findall(r"[A-Za-z_][A-Za-z0-9_'.₀-₉]*", open(os.path.join(ROOT, f)).read()))
         got = False
         for t in toks:
-            if '.' not in t and len(t) < 4:
+            t = re.sub(r'\.(mp|mpr|1|2)$', '', t)
+            last = t.split('.')[-1]
+            if len(last) < 3 or (t not in srcw and last not in srcw and not re.search(r'exposed|not unfolded', msg)):
                 continue
-            ms = resolve(t) - {mod}
-            for m in ms:
-                if m.startswith(('Init', 'Lean', 'Std')):
-                    continue
-                need[f][1].add(m); got = True
+            ms = set(ddecls.get(t, ())) or set(dsuffix.get(t, ()))
+            ms = {m for m in ms & full_of(f) if m.startswith(('Mathlib', 'TauCeti', 'TauTrack')) and m != mod}
+            if 0 < len(ms) <= 3:
+                need[f][1] |= ms; got = True
+        # definitions named anywhere in the file, declared in Tau Ceti / TauTrack modules
+        if re.search(r'definitional|tactic failed|Type mismatch|not an inductive|made no progress|unfold|exposed', msg):
+            for w in srcw:
+                ms = set(ddecls.get(w, ())) or (set(dsuffix.get(w, ())) if len(w) >= 6 else set())
+                ms = {m for m in ms & full_of(f) if m.startswith(('TauCeti', 'TauTrack')) and m != mod}
+                if 0 < len(ms) <= 2:
+                    need[f][1] |= ms; got = True
         # lemmas / simp sets / tactic extensions that used to arrive through a private import
         if re.search(r'unsolved goals|made no progress|failed|Type mismatch|definitional', msg):
             toks2 = {t.split('.')[-1] for t in toks if len(t.split('.')[-1]) >= 4}
             if 'Prime' in msg:
                 toks2.add('isNat_prime_2')
-            cands = [m for m in gap_of(f) if bymod_tok[m] & toks2 and not m.startswith(('Lean', 'Init', 'Std'))]
+            cands = [m for m in gap_of(f) if bymod_tok[m] & toks2 and not m.startswith(('Lean', 'Init', 'Std', 'Lake'))]
             cands.sort(key=lambda m: -len(bymod_tok[m] & toks2))
             for m in cands[:12]:
                 need[f][2].add(m); got = True

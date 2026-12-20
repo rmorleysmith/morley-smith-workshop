@@ -4,6 +4,13 @@ public import TauTrack.Unramified.Approximation
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.FiniteExtension
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Torsion
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.BaseChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.BaseChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
+import all TauTrack.Unramified.Approximation
 
 /-!
 # Norm-zero points of an elliptic curve over a finite extension of a finite field

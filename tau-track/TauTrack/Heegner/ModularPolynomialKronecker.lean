@@ -22,6 +22,18 @@ import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import Mathlib.RingTheory.IsAdjoinRoot
 import Mathlib.RingTheory.Polynomial.IsIntegral
 import TauCeti.Analysis.Contour.PolarPart.Decomposition
+import all TauCeti.Algebra.Module.Primitive.Basic
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Laurent
+import all TauCeti.Analysis.Complex.RiemannSurface.Degree
+import all TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
+import all TauCeti.Data.ZMod.FinEquiv
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Content
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
+import all TauCeti.RingTheory.HahnSeries.Map
+import all TauCeti.RingTheory.LaurentSeries.Ramified
+import all TauCeti.RingTheory.LaurentSeries.Rescale
+import all TauCeti.Topology.PathComponent
 
 /-!
 # The Modular Polynomial `Φ_p ∈ ℤ[X, Y]` and the Kronecker Congruence

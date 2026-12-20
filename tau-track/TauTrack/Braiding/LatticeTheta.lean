@@ -12,6 +12,23 @@ import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 import Mathlib.LinearAlgebra.RootSystem.Defs
 import Mathlib.LinearAlgebra.RootSystem.Hom
+import all Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import all Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
+import all Mathlib.CategoryTheory.Limits.Shapes.Terminal
+import all Mathlib.LinearAlgebra.RootSystem.Defs
+import all Mathlib.Tactic.Monotonicity.Attr
+import all TauCeti.Algebra.Module.ZLattice.Determinant
+import all TauCeti.Algebra.Module.ZLattice.Dual
+import all TauCeti.Algebra.Module.ZLattice.RationalModel
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Group
+import all TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Quadratic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic
+import all TauCeti.NumberTheory.ModularForms.ThetaSeries.DiscriminantGroup
+import all TauTrack.Braiding.Quadratic
+import all TauTrack.Braiding.Weil
 
 /-!
 # The theta series of an even lattice carry the Weil representation of its braiding (S76)

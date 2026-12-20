@@ -14,6 +14,17 @@ import Mathlib.GroupTheory.SemidirectProduct
 import Mathlib.Tactic.CategoryTheory.BicategoricalComp
 import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 import TauCeti.Topology.Algebra.Group.TopologicalAbelianization
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import all Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
+import all Mathlib.CategoryTheory.Limits.Shapes.Terminal
+import all Mathlib.Tactic.ITauto
+import all Mathlib.Tactic.Inclusion.Core.ToSet
+import all Mathlib.Tactic.Monotonicity.Attr
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Galois
+import all TauCeti.Topology.Algebra.Group.TopologicalAbelianization
+import all TauTrack.Kolyvagin.ConjugationAction
+import Mathlib.Tactic.ITauto
+import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
 
 /-!
 # Galois conjugation of descent classes

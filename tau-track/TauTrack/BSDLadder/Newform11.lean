@@ -62,6 +62,35 @@ import Mathlib.Tactic.Linter.FindDeprecations
 import Mathlib.Tactic.ModCases
 import Mathlib.Tactic.NormMatMul
 import Mathlib.Tactic.Widget.CommDiag
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.Composite
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Action
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.RingTheory.MvPowerSeries.Primitive.Basic
+import all TauCeti.RingTheory.PowerSeries.Primitive
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.LevelEleven.Basic
+import all TauTrack.S48.BSD11
+import Mathlib.Tactic.Algebra.AlgebraNF
+import Mathlib.Tactic.CategoryTheory.Bicategory.Normalize
+import Mathlib.Tactic.Clean
+import Mathlib.Tactic.ComputeAsymptotics.Lemmas
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basic
+import Mathlib.Tactic.Echelon.Bareiss
+import Mathlib.Tactic.Echelon.Rat
+import Mathlib.Tactic.Linarith.NNRealPreprocessor
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Tactic.PNatToNat
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.Primality
 
 /-!
 # `η(z)²η(11z)²` as a TauCeti `Newform 11 2`, of analytic rank 0

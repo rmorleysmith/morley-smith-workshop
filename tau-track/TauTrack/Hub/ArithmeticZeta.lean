@@ -8,6 +8,25 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Trivial
 public import TauCeti.NumberTheory.NumberField.PrimeIdeal
 public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 public import Mathlib.FieldTheory.Finite.GaloisField
+public import TauCeti.RingTheory.PowerSeries.Log
+import all Mathlib.Algebra.Algebra.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.RingTheory.PowerSeries.Log
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.RingTheory.WittVector.Big.Basic
+import all TauTrack.CauchyDirichlet.Witt
+import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+import TauCeti.Algebra.Colimit.DirectLimit
+import TauCeti.FieldTheory.Minpoly
+import TauCeti.LinearAlgebra.Matrix.ToLin
+import TauCeti.LinearAlgebra.Trace.RestrictScalars
+import TauCeti.RingTheory.AdjoinRoot.Basic
+import TauCeti.RingTheory.Invariant.Basic
+import TauCeti.RingTheory.Norm.Congruence
+import TauCeti.RingTheory.Norm.Divisibility
+import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import TauCeti.RingTheory.TensorProduct.Free
+import TauCeti.RingTheory.Unramified.AlgEquiv
 
 /-!
 # Hub: the arithmetic zeta function from point counts

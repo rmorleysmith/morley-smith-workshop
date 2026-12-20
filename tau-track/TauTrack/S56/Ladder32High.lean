@@ -3,6 +3,31 @@ module
 public import TauTrack.S56.Ladder32
 public import TauTrack.S56.SigmaThree
 public import TauTrack.S54.LambertGauss
+import all Mathlib.Combinatorics.Enumerative.Pentagonal.Basic
+import all Mathlib.Tactic.ITauto
+import all Mathlib.Tactic.Inclusion.Core.ToSet
+import all Mathlib.Tactic.Sat.FromLRAT
+import all TauTrack.CauchyDirichlet.Basic
+import all TauTrack.S54.Eta32Series
+import all TauTrack.S54.GaussCount
+import all TauTrack.S54.LambertGauss
+import all TauTrack.S54.Level27Series
+import all TauTrack.S56.EulerSigma
+import all TauTrack.S56.Ladder32
+import all TauTrack.S56.RungThree
+import all TauTrack.S56.SigmaThree
+import Mathlib.NumberTheory.Zsqrtd.Basic
+import Mathlib.Tactic.Basify.Attr
+import Mathlib.Tactic.CategoryTheory.CancelIso
+import Mathlib.Tactic.CategoryTheory.Monoidal.Datatypes
+import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
+import Mathlib.Tactic.DuplicateDecls
+import Mathlib.Tactic.Hessenberg.Reduce
+import Mathlib.Tactic.ITauto
+import Mathlib.Tactic.Inclusion.Core.ToSet
+import Mathlib.Tactic.Monotonicity.Basic
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Tactic.Simproc.IsIndecomposable
 
 /-!
 # The ladder at `i`: rungs 3 and 4

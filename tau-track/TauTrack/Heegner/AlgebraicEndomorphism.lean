@@ -44,6 +44,26 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TwoTorsion
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.AlgClosed
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.IsSepClosed
+import all Mathlib.Tactic.TermCongr
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.GenericPoint.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.PointPlace
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FunctionField
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Equation
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
+import all TauCeti.Analysis.SpecialFunctions.Elliptic.ScalarMap
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Basic
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Content
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Hom
+import all TauCeti.NumberTheory.Padics.RingHoms
+import all TauCeti.NumberTheory.QuadraticOrder.ComplexEmbedding
+import all TauCeti.RepresentationTheory.Continuous.Subrepresentation
+import all TauCeti.RingTheory.IntegralOrder.LeftOrder
+import all TauCeti.Topology.Algebra.GroupAction.InternalHom.Basic
+import all TauCeti.Topology.PathComponent
 
 /-!
 # Algebraic endomorphisms of complex elliptic curves and integrality of `H_D`

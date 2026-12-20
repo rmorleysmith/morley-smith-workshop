@@ -7,6 +7,18 @@ import all Mathlib.Tactic.ITauto
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
 import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.LayerTateModule.Basic
+import all Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
+import all Mathlib.CategoryTheory.Limits.Shapes.Terminal
+import all Mathlib.Tactic.Monotonicity.Attr
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Basic
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Concentrated
+import all TauTrack.FontaineLaffaille.WildPeriod
+import all TauTrack.GaloisSelmer.FLRankOne
+import Mathlib.Algebra.TrivSqZeroExt.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.RingTheory.AdicCompletion.Algebra
+import Mathlib.RingTheory.Extension.Basic
+import Mathlib.Tactic.CategoryTheory.BicategoricalComp
 
 /-!
 # `G_{ℚ_p}` on the wild period and on `T*(M_j(u))`

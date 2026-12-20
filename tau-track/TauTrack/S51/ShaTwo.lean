@@ -9,6 +9,19 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Tower
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
 public import TauCeti.GroupTheory.Index.NSmul
 public import Mathlib.Tactic
+public import TauCeti.FieldTheory.SquareClassGroup.Real
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Collinear
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Fixed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Node
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.LocalField
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Unramified
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Singular
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.UnramifiedTorsion
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Singular
+import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Translation
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Frobenius
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Inertia
 
 /-!
 # S51 stage 9(e)(i): `Ш[2]` from an explicit Selmer count

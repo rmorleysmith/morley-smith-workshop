@@ -33,6 +33,38 @@ import Mathlib.Tactic.ModCases
 import Mathlib.Tactic.Simproc.IsIndecomposable
 import Mathlib.Tactic.Widget.CommDiag
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Unramified
+import all Mathlib.Data.Seq.Defs
+import all Mathlib.Data.Vector.Basic
+import all Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Galois
+import all TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.NumberTheory.LocalField.InertiaDegree
+import all TauCeti.NumberTheory.LocalField.Unramified.Maximal
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.Transgression
+import all TauCeti.RepresentationTheory.Subrepresentation
+import all TauCeti.Topology.Algebra.Group.TopologicalAbelianization
+import all TauTrack.Kolyvagin.Conjugation
+import all TauTrack.Kolyvagin.ConjugationAction
+import all TauTrack.Kolyvagin.LagrangianEigen
+import all TauTrack.Kolyvagin.LocalAtKolyvaginPrime
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.Cases
+import Mathlib.Tactic.CategoryTheory.Bicategory.Normalize
+import Mathlib.Tactic.Clean
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basic
+import Mathlib.Tactic.Echelon.Bareiss
+import Mathlib.Tactic.Echelon.Rat
+import Mathlib.Tactic.Linarith.NNRealPreprocessor
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Tactic.PNatToNat
+import Mathlib.Tactic.Primality.Cert
+import Mathlib.Tactic.Replace
 
 /-!
 # The local involution at a Kolyvagin prime

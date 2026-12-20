@@ -84,6 +84,23 @@ import TauCeti.RingTheory.LocalRing.Basic
 import TauCeti.RingTheory.QuotSMulTop
 import all Mathlib.Tactic.ITauto
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
+import all Mathlib.CategoryTheory.Limits.Shapes.Terminal
+import all Mathlib.Tactic.Inclusion.Core.ToSet
+import all Mathlib.Tactic.Monotonicity.Attr
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.NonsingularReduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Quotient
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Local
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.NumberTheory.Padics.RingHoms
+import all TauCeti.RepresentationTheory.Continuous.Subrepresentation
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauCeti.Topology.PathComponent
 
 /-!
 # Bridge for the arithmetic BSD invariants (period, regulator, Tamagawa product, discriminant)

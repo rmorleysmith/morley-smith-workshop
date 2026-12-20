@@ -4,6 +4,10 @@ public import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
 public import TauTrack.S52.EtaPairForm
 public import TauTrack.S54.Modularity32
 import all TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+import all TauTrack.S54.Eta32Series
+import all TauTrack.S54.QuarticCount
 
 /-!
 # `y² = x³ − x` is modular: the cusp form `η(4z)²η(8z)²` of level 32

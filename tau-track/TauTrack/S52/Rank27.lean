@@ -3,6 +3,8 @@ module
 public import TauTrack.S52.Rank11
 public import TauTrack.S52.Cubic108
 public import TauTrack.S52.ParityCube
+import all TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT
+import all TauCeti.RingTheory.DedekindDomain.PrimesAbove
 
 /-!
 # The curve `y² + y = x³` has rank 0: the descent image is trivial

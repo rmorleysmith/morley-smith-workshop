@@ -2,6 +2,17 @@ module
 
 public import TauTrack.S73.ElevenFourCongruence
 public import TauTrack.S52.EtaPairEigen
+import all Mathlib.Data.Nat.Prime.Defs
+import Aesop.Search.Queue
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.Data.Nat.Prime.Factorial
+import Mathlib.NumberTheory.Primorial
+import Mathlib.NumberTheory.SumFourSquares
+import Mathlib.RingTheory.Prime
+import Mathlib.Tactic.NormNum.Prime
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.RingTheory.LocalRing.Basic
+import TauCeti.RingTheory.QuotSMulTop
 
 /-!
 # `5.4.a.a ≡ E₄` modulo 13

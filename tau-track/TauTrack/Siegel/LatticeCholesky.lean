@@ -7,6 +7,21 @@ public import TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
 public import TauCeti.LinearAlgebra.IntegralLattice.Signature
 import all Mathlib.Tactic.Widget.StringDiagram
 import all TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
+import all TauCeti.Algebra.Module.ZLattice.Dual
+import all TauCeti.Algebra.Module.ZLattice.Integral
+import all TauCeti.Algebra.Module.ZLattice.RealModel
+import all TauCeti.Algebra.Module.ZLattice.Shell
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Coordinate
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Even
+import all TauCeti.LinearAlgebra.IntegralLattice.Signature
+import all TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic
+import all TauTrack.Siegel.Basic
+import all TauTrack.Siegel.DegreeOne
+import all TauTrack.Siegel.FourierCoeff
+import all TauTrack.Siegel.Theta
+import all TauTrack.Siegel.ThetaFourier
 
 /-!
 # Explicit Cholesky Embeddings for Positive-Definite Ternary and Even Quaternary Lattices

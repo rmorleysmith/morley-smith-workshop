@@ -5,7 +5,6 @@ public import TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Cha
 import all Mathlib.SetTheory.ZFC.PSet
 import all TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Character
 import all TauTrack.ShimuraKohnen.GaussSign
-import Lake.Build.Trace
 import Mathlib.Analysis.BoxIntegral.Partition.Filter
 import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
 import Mathlib.Tactic.Basify.Attr
@@ -18,6 +17,10 @@ import Mathlib.Tactic.NormNum.LegendreSymbol
 import Mathlib.Topology.Homotopy.Path
 import Mathlib.Topology.WithTopology
 import TauCeti.LinearAlgebra.RootSystem.DynkinType
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Analysis.Calculus.ContDiff.FaaDiBruno
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauTrack.Braiding.Parity
 
 /-!
 # Local Weil-representation intertwining at odd primes and at `2`

@@ -28,6 +28,23 @@ import TauCeti.Analysis.Contour.Winding.Number.Reverse
 import TauCeti.LinearAlgebra.QuadraticForm.FiniteField
 import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
 import TauCeti.NumberTheory.Padics.MultiplicativeCompletion.LayerTateModule.Basic
+import all Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
+import all Mathlib.CategoryTheory.Limits.Shapes.Terminal
+import all Mathlib.Tactic.Monotonicity.Attr
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import Mathlib.Algebra.TrivSqZeroExt.Basic
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
+import Mathlib.Analysis.Normed.Module.Bases
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.Data.Fin.Tuple.Sort
+import Mathlib.RingTheory.AdicCompletion.Algebra
+import Mathlib.RingTheory.GradedAlgebra.Basic
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Tactic.CategoryTheory.BicategoricalComp
+import Mathlib.Topology.FiberBundle.Basic
+import Mathlib.Topology.Homotopy.Product
+import TauCeti.LinearAlgebra.QuadraticForm.Diagonal.Basic
 
 /-!
 # `T_ℓ` of a morphism of elliptic curves

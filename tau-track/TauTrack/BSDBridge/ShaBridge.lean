@@ -108,6 +108,19 @@ import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Basic
 import TauCeti.FieldTheory.FunctionField.Place.Completion.Basic
 import TauCeti.FieldTheory.Separable.GeometricallyReduced
 import TauCeti.RingTheory.TensorProduct.DirectLimit
+import all Mathlib.FieldTheory.PolynomialGaloisGroup
+import Mathlib.FieldTheory.FinTrdeg
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import Mathlib.NumberTheory.Zsqrtd.Basic
+import Mathlib.RingTheory.FreeCommRing
+import Mathlib.RingTheory.Ideal.GoingDown
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Mathlib.Tactic.NormNum.PowMod
+import Mathlib.Topology.OpenPartialHomeomorph.Composition
+import TauCeti.Algebra.Module.Injective.SelfInjective
+import TauCeti.Algebra.Module.Torsion.TateModule
+import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import TauCeti.Topology.Algebra.Star.Completion
 
 /-!
 # Bridging the Tate–Shafarevich group of `formal-conjectures` and Tau Ceti
