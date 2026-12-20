@@ -10,6 +10,101 @@ public import TauTrack.KolyvaginDeep.Induction
 public import TauTrack.KolyvaginDeep.FiniteSingularDeep
 public import TauTrack.KolyvaginDeep.ChebotarevDeep
 public import TauTrack.KolyvaginDeep.SelmerConjPow
+import all Mathlib.Algebra.Algebra.Subalgebra.Basic
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Field.Subfield.Basic
+import all Mathlib.Algebra.Group.Equiv.Defs
+import all Mathlib.Algebra.Group.Units.Defs
+import all Mathlib.Algebra.Module.Torsion.Basic
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Finset.Defs
+import all Mathlib.Data.Finset.Image
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.Data.Set.Defs
+import all Mathlib.FieldTheory.Galois.Basic
+import all Mathlib.FieldTheory.IntermediateField.Basic
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.FieldTheory.Normal.Defs
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+import all Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all Mathlib.SetTheory.Cardinal.Finite
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Local
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Galois
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.CategoryTheory.Exact.Resolution.Basic
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.FieldTheory.GaloisCohomology.Kummer
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RingClass.Field
+import all TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
+import all TauCeti.NumberTheory.LocalField.InertiaDegree
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosure
+import all TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
+import all TauCeti.NumberTheory.NumberField.LocalGlobal.FinitePadicExtension
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension
+import all TauCeti.RingTheory.Spectrum.Prime.Point
+import all TauCeti.Topology.PathComponent
+import all TauTrack.Kolyvagin.Conjugation
+import all TauTrack.Kolyvagin.DerivativeInvariance
+import all TauTrack.Kolyvagin.DescentConj
+import all TauTrack.Kolyvagin.FiniteSingular
+import all TauTrack.Kolyvagin.HeegnerSigns
+import all TauTrack.Kolyvagin.HeegnerSingular
+import all TauTrack.Kolyvagin.HeegnerSystem
+import all TauTrack.Kolyvagin.KolyvaginPrime
+import all TauTrack.Kolyvagin.KolyvaginSystem
+import all TauTrack.Kolyvagin.Main
+import all TauTrack.Kolyvagin.RhoBar
+import all TauTrack.Kolyvagin.RingClassDihedral
+import all TauTrack.Kolyvagin.RingClassTower
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Kolyvagin.SelmerSystem
+import all TauTrack.Kolyvagin.UnramifiedEvaluation
+import all TauTrack.KolyvaginDeep.FiniteSingularDeep
+import all TauTrack.KolyvaginDeep.Induction
+import all TauTrack.KolyvaginDeep.Interface
+import all TauTrack.KolyvaginDeep.KolyvaginPlacePow
+import all TauTrack.KolyvaginDeep.ModuleOrder
+import all TauTrack.KolyvaginDeep.SelmerConjPow
+import all TauTrack.S54.Gauss32
+import all TauTrack.Szpiro.ShaThree11
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Complex
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.LocalField
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Line
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.UnramifiedTorsion
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Translation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Unimodular
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.PotentialGoodReduction
+import TauCeti.NumberTheory.EffectiveBounds.Discriminant.Basic
+import TauCeti.NumberTheory.NumberField.Discriminant.Stickelberger
+import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import TauCeti.NumberTheory.NumberField.Global.Places.Rat
+import TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Radical
 
 /-!
 # Kolyvagin's theorem at arbitrary depth `n`
@@ -86,7 +181,7 @@ private theorem exists_coprime_nsmul_eq_zero_of_torsion_free_deep {A : Type*} [A
   nlinarith
 
 omit [IsTotallyComplex K] [DecidableEq K] in
-private theorem conjPoint_transfer_deep (hK : Module.finrank ℚ K = 2)
+theorem conjPoint_transfer_deep (hK : Module.finrank ℚ K = 2)
     (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (W : WeierstrassCurve ℚ) (f : ℕ) [NeZero f]
     {τ₀ τ : AbsoluteGaloisGroup ℚ}
     (hτ₀ : τ₀ ∉ σ₀.fieldRange.fixingSubgroup) (hτ : τ ∉ σ₀.fieldRange.fixingSubgroup)

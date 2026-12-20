@@ -5,6 +5,38 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.HeegnerBridge.SystemConj
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.FieldTheory.FunctionField.Divisor.Principal
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Cyclic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.ComplexEmbedding
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Manin.LevelN
+import all TauTrack.S73.RibetWalk
+import all TauTrack.Siegel.EvenQuatGram
+import TauCeti.Analysis.PositiveDefinite.Pullback
+import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.ThreeFourOne
+import TauCeti.NumberTheory.Chebotarev.Crossing.TaggedCount
+import TauCeti.NumberTheory.Chebotarev.Density.Abelian
+import TauCeti.NumberTheory.Chebotarev.Density.Ramification
+import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Cyclotomic.Series
+import TauCeti.NumberTheory.EffectiveBounds.Discriminant.Basic
+import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
+import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import TauCeti.NumberTheory.NumberField.Global.Places.Rat
+import TauCeti.NumberTheory.NumberField.SUnits.Height
+import TauCeti.NumberTheory.NumberField.Units.Conjugate
 
 /-!
 # The principal singular modulus is real at every conductor

@@ -7,6 +7,79 @@ module
 public import TauTrack.HeegnerBridge.SystemConj
 public import TauTrack.HeegnerBridge.NonDegenerate
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Basic
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Group.Subgroup.Defs
+import all Mathlib.Algebra.Group.Subgroup.Map
+import all Mathlib.Algebra.GroupWithZero.Units.Basic
+import all Mathlib.Algebra.Module.Submodule.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Finset.Image
+import all Mathlib.Data.Fintype.Defs
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Data.Set.Operations
+import all Mathlib.FieldTheory.Galois.Basic
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+import all Mathlib.Order.PrimeIdeal
+import all Mathlib.RingTheory.Coprime.Basic
+import all Mathlib.RingTheory.Ideal.Defs
+import all Mathlib.RingTheory.Ideal.Maps
+import all Mathlib.RingTheory.Ideal.Prime
+import all Mathlib.RingTheory.Ideal.Span
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
+import all TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
+import all TauCeti.Analysis.SpecialFunctions.Elliptic.Uniformization
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Index
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Class
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
+import all TauCeti.NumberTheory.NumberField.Global.Orders.ProperIdeal
+import all TauCeti.NumberTheory.NumberField.Global.Orders.RayClass
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauCeti.RingTheory.MvPowerSeries.Primitive.Basic
+import all TauCeti.RingTheory.PowerSeries.Primitive
+import all TauCeti.Topology.PathComponent
+import all TauTrack.Heegner.MainTheoremCM
+import all TauTrack.HeegnerBridge.Bridge
+import all TauTrack.HeegnerBridge.Heegner
+import all TauTrack.HeegnerBridge.Points
+import all TauTrack.HeegnerBridge.Roots
+import all TauTrack.HeegnerBridge.SystemConj
+import all TauTrack.HeegnerBridge.Trace
+import all TauTrack.HeegnerBridge.Transport
+import all TauTrack.Kolyvagin.KolyvaginSystem
+import all TauTrack.Kolyvagin.Main
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.S54.Gauss32
+import all TauTrack.Siegel.EvenQuatGram
+import all TauTrack.Szpiro.ShaThree11
+import TauCeti.Algebra.CharP.Frobenius.Basic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Basis
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Line
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Unramified
+import TauCeti.NumberTheory.Chebotarev.Crossing.TaggedCount
+import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.IdealLattice
+import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
+import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import TauCeti.NumberTheory.NumberField.Units.Conjugate
+import TauCeti.RingTheory.Ideal.AssociatedPrime.Basic
+import TauCeti.RingTheory.Ideal.Quotient.DedekindDomain
+import TauCeti.RingTheory.LocalRing.Basic
 
 /-!
 # Class-number-one Heegner base data and level-free conductor-1 Hecke-orbit theorem

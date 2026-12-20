@@ -7,6 +7,51 @@ module
 public import TauTrack.HeegnerBridge.SystemConj
 public import TauTrack.HeegnerBridge.Congruence.HeckeKronecker
 public import TauTrack.HeegnerBridge.Congruence.LocalReduction
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
+import all TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Functoriality
+import all TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
+import all TauCeti.RingTheory.MvPowerSeries.Primitive.Basic
+import all TauCeti.RingTheory.PowerSeries.Primitive
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.ZModTwist
+import all TauCeti.Topology.PathComponent
+import all TauTrack.Heegner.MainTheoremCM
+import all TauTrack.HeegnerBridge.Bridge
+import all TauTrack.HeegnerBridge.CMValues
+import all TauTrack.HeegnerBridge.Congruence.AwayInt
+import all TauTrack.HeegnerBridge.Congruence.BoundedDenom
+import all TauTrack.HeegnerBridge.Congruence.HeckeKronecker
+import all TauTrack.HeegnerBridge.Heegner
+import all TauTrack.HeegnerBridge.Points
+import all TauTrack.HeegnerBridge.System
+import all TauTrack.HeegnerBridge.SystemConj
+import all TauTrack.HeegnerBridge.Trace
+import all TauTrack.Kolyvagin.KolyvaginSystem
+import all TauTrack.Kolyvagin.Main
+import all TauTrack.Kolyvagin.RingClassDihedral
+import all TauTrack.Kolyvagin.RingClassTower
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.S54.Gauss32
+import TauCeti.Algebra.Polynomial.AlgebraMap
+import TauCeti.Algebra.Polynomial.Eval.Nonarchimedean
+import TauCeti.Algebra.Polynomial.Lifts
+import TauCeti.Algebra.Polynomial.Reverse
+import TauCeti.Algebra.Polynomial.SpecificDegree
+import TauCeti.Analysis.Normed.Unbundled.RootBound
+import TauCeti.Analysis.Polynomial.Ultra
+import TauCeti.RingTheory.Polynomial.FactorDegrees
+import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import TauCeti.RingTheory.Polynomial.RootEnumeration
+import TauCeti.RingTheory.Polynomial.Roots
+import TauCeti.RingTheory.PowerSeries.GaussNorm
 
 /-!
 # Level-free Frobenius congruence (S3) for `ModularBridge`
@@ -236,6 +281,7 @@ theorem kronecker_global_rel_one {N ℓ : ℕ} [Fact N.Prime] [NeZero N] [Fact �
 
 /-! ## Coordinatewise Frobenius congruence for any `F ∈ IsGamma0Fn N (AwayInt M)` -/
 
+set_option maxHeartbeats 1000000 in
 open scoped Classical in
 /-- **Coordinatewise Frobenius congruence**: for ANY `F ∈ IsGamma0Fn N (AwayInt M)` (`M ≠ 0`),
 any Kolyvagin place `q ∈ s` whose prime `ℓ` does not divide `M`, and any

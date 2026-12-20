@@ -5,6 +5,26 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.HeegnerBridge.Instances.GenusOneFricke
+import all Mathlib.Data.Nat.Prime.Defs
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauTrack.BSDLadder.NewformHalfDiff
+import all TauTrack.HeegnerBridge.Instances.GenusOneFricke
+import all TauTrack.Szpiro.X0ElevenParametrization
+import Aesop.Search.Queue
+import TauCeti.Algebra.Prime.Basic
+import TauCeti.Data.Nat.Pow
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.NumberTheory.LcmUpto
+import TauCeti.NumberTheory.PrimeCounting
+import TauCeti.RingTheory.LocalRing.Basic
+import TauCeti.RingTheory.Multiplicity
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauTrack.HeegnerBridge.Roots
+import all TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
+import all Mathlib.Data.Fin.Tuple.Basic
+import all Mathlib.Algebra.GroupWithZero.Units.Basic
 
 /-!
 # Generic `ModularBridge`, Fricke relation, and Eichler–Shimura for genus-one theta curves
@@ -1148,7 +1168,7 @@ theorem pointC_eq_expCurve (H : GenusOneCurve D P WZ) [(curveQ WZ).IsElliptic]
 /-! ## Section 3: The Fricke relation `ModularBridge.FrickeRelation B (-1)` -/
 
 open scoped Classical in
-private theorem frickeRelation_pointC (H : GenusOneCurve D P WZ) [(curveQ WZ).IsElliptic]
+theorem frickeRelation_pointC (H : GenusOneCurve D P WZ) [(curveQ WZ).IsElliptic]
     {Pmat Qmat : Matrix (Fin 4) (Fin 4) ℤ} (hPQ : Pmat * Qmat = 1) (hQP : Qmat * Pmat = 1)
     (hiso : Pmatᵀ * D.b.G * Pmat = D.b.A)
     (x₀ y₀ : ℤ) (hns : (curveQ WZ).toAffine.Nonsingular (x₀ : ℚ) (y₀ : ℚ))

@@ -7,6 +7,10 @@ module
 public import TauTrack.Corners.ShaAmplitude.TwistOdd
 public import TauTrack.Corners.ShaAmplitude.Siegel
 public import TauTrack.Szpiro.EichlerShimura11
+import TauCeti.Analysis.Complex.Fuchsian.TriangleOrder.Basic
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
+import TauCeti.LinearAlgebra.RootSystem.DynkinType
+import all TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
 
 /-!
 # `11a1 ⊗ χ_D` for every odd `D`: Tate's side with no datum hypotheses

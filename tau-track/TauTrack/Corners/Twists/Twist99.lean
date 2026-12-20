@@ -6,6 +6,23 @@ public import TauTrack.BSDLadder.Velu11
 public import TauTrack.Szpiro.EichlerShimura11
 public import TauTrack.Corners.Twists.Rule
 public import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Isogeny
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.WorkedExamples
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.WorkedExamples
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauTrack.BSDLadder.Velu11
+import all TauTrack.Corners.Twists.Rule
+import all TauTrack.GrossPrime.PrimeD
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.LevelEleven.CuspForm
+import all TauTrack.RankinSelberg.EisensteinBound
+import all TauTrack.S73.ThreeSquaresMod8
+import all TauTrack.ShimuraKohnen.ThetaKernel
+import all TauTrack.Siegel.SiegelPhiN
+import all TauTrack.Szpiro.SelmerDual11
 
 /-!
 # The twist of `11a3` by `χ₋₃`, at the hexagonal corner: the curve and its coefficients
