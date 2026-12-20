@@ -106,8 +106,8 @@ theorem hlat_bot_113 :
 
 /-! ## 2. `SL₂(ℤ)` matrices `γ₁`, `γ_N`, `γ_J` and `j(τ₁) = j₀` -/
 
-private def gamma1_113 : SL(2, ℤ) := ⟨!![3, -1; -8, 3], by norm_num [Matrix.det_fin_two_of]⟩
-private def gammaN_113 : SL(2, ℤ) := ⟨!![1, -43; 0, 1], by norm_num [Matrix.det_fin_two_of]⟩
+def gamma1_113 : SL(2, ℤ) := ⟨!![3, -1; -8, 3], by norm_num [Matrix.det_fin_two_of]⟩
+def gammaN_113 : SL(2, ℤ) := ⟨!![1, -43; 0, 1], by norm_num [Matrix.det_fin_two_of]⟩
 private def gammaJ_113 : SL(2, ℤ) := ⟨!![8, 3; -339, -127], by norm_num [Matrix.det_fin_two_of]⟩
 
 private theorem gammaJ_113_mem : gammaJ_113 ∈ Gamma0 113 := by
@@ -118,7 +118,7 @@ private theorem piC_113_ne_zero : ((3 : ℂ) + (-8 : ℂ) * ((1 + s7) / 2)) ≠ 
   have him := congrArg Complex.im h
   simp [s7] at him
 
-private theorem tau113_eq_smul : tau113 = gamma1_113 • tau0 := by
+theorem tau113_eq_smul : tau113 = gamma1_113 • tau0 := by
   apply UpperHalfPlane.ext
   rw [coe_specialLinearGroup_apply, coe_tau113]
   simp only [gamma1_113, coe_tau0, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
@@ -129,21 +129,21 @@ private theorem tau113_eq_smul : tau113 = gamma1_113 • tau0 := by
   have hsq : s7 ^ 2 = -7 := s7_sq
   linear_combination (((-8 : ℂ) / 2)) * hsq
 
-private theorem scale113_smul_tau113 : scaleGL 113 • tau113 = gammaN_113 • tau0 := by
+theorem scale113_smul_tau113 : scaleGL 113 • tau113 = gammaN_113 • tau0 := by
   apply UpperHalfPlane.ext
   rw [coe_scaleGL_smul, coe_specialLinearGroup_apply, coe_tau113]
   simp only [gammaN_113, coe_tau0, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, algebraMap_int_eq, eq_intCast]
   push_cast; ring
 
-private theorem denom_gamma1_113 :
+theorem denom_gamma1_113 :
     denom gamma1_113 tau0 = ιKneg7 (⟨(3 : ℚ), (-8 : ℚ)⟩ : Kneg7) * denom gammaN_113 tau0 := by
   rw [ModularGroup.denom_apply, ModularGroup.denom_apply, coe_tau0, ιKneg7_mk]
   simp only [gamma1_113, gammaN_113, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
   push_cast; ring
 
-private theorem j_tau113 : j tau113 = (-3375 : ℂ) := by
+theorem j_tau113 : j tau113 = (-3375 : ℂ) := by
   rw [tau113_eq_smul, j_smul_SL2Z, j_tau0_eq]
 
 private theorem fricke_gammaJ_113 : fricke 113 (gammaJ_113 • tau113) = UpperHalfPlane.J • tau113 := by
@@ -186,19 +186,19 @@ private theorem hπ6_113 : (ιKneg7 (⟨(3 : ℚ), (-8 : ℚ)⟩ : Kneg7)) ^ 6 =
     simp only [pow_succ, pow_zero, one_mul]; ext <;> simp <;> norm_num
   rw [← map_pow, hK, ιKneg7_mk]; push_cast; ring
 
-private theorem cm_113_F : F113_fd.form tau113 = ιKneg7 (⟨(4727872 / 38307), (-4425148 / 191535)⟩ : Kneg7) * ModularForm.E₄ tau113 := by
+theorem cm_113_F : F113_fd.form tau113 = ιKneg7 (⟨(4727872 / 38307), (-4425148 / 191535)⟩ : Kneg7) * ModularForm.E₄ tau113 := by
   rw [F113_fd_form]; rw [cm_eval_113_F tau113_eq_smul scale113_smul_tau113 denom_gamma1_113 hπ4_113 hπ6_113 hω_sq_113 j_tau113, ιKneg7_mk]
   push_cast; ring
 
-private theorem cm_113_G : G113_fd.form tau113 = ιKneg7 (⟨(13779984 / 63845), (34003276 / 191535)⟩ : Kneg7) * ModularForm.E₄ tau113 := by
+theorem cm_113_G : G113_fd.form tau113 = ιKneg7 (⟨(13779984 / 63845), (34003276 / 191535)⟩ : Kneg7) * ModularForm.E₄ tau113 := by
   rw [G113_fd_form]; rw [cm_eval_113_G tau113_eq_smul scale113_smul_tau113 denom_gamma1_113 hπ4_113 hπ6_113 hω_sq_113 j_tau113, ιKneg7_mk]
   push_cast; ring
 
-private theorem cm_113_phi : phi113MF tau113 * ModularForm.E₄ tau113 = ιKneg7 (⟨(-90 / 791), (-20 / 2373)⟩ : Kneg7) * ModularForm.E₆ tau113 := by
+theorem cm_113_phi : phi113MF tau113 * ModularForm.E₄ tau113 = ιKneg7 (⟨(-90 / 791), (-20 / 2373)⟩ : Kneg7) * ModularForm.E₆ tau113 := by
   rw [cm_eval_113_phi tau113_eq_smul scale113_smul_tau113 denom_gamma1_113 hπ4_113 hπ6_113 hω_sq_113 j_tau113, ιKneg7_mk]
   push_cast; ring
 
-private theorem cm_113_H : h113MF tau113 = ιKneg7 (⟨(-238878122148832 / 154079756145), (-849677544702928 / 154079756145)⟩ : Kneg7) * (ModularForm.E₄ tau113 * ModularForm.E₆ tau113) := by
+theorem cm_113_H : h113MF tau113 = ιKneg7 (⟨(-238878122148832 / 154079756145), (-849677544702928 / 154079756145)⟩ : Kneg7) * (ModularForm.E₄ tau113 * ModularForm.E₆ tau113) := by
   rw [cm_eval_113_H tau113_eq_smul scale113_smul_tau113 denom_gamma1_113 hπ4_113 hπ6_113 hω_sq_113 j_tau113, ιKneg7_mk]
   push_cast; ring
 
@@ -210,7 +210,7 @@ private theorem hd_tau113_ne_zero : denom113.d tau113 ≠ 0 := by
     rw [cm_113_F]; exact mul_ne_zero ((map_ne_zero ιKneg7).mpr hfK) hE4
   exact div_ne_zero (pow_ne_zero 6 hF_ne) (pow_ne_zero 2 (etaSymFormN_ne_zero 113 (by norm_num) tau113))
 
-private theorem hconj_tau113 :
+theorem hconj_tau113 :
     conjPointC E113Q (denom113.base.param tau113) =
       (-1 : ℤ) • denom113.base.param tau113 + ratPointC E113Q fricke113_fd.T₀ :=
   hconj_of_fricke_gammaJ denom113 fricke113_fd hd_tau113_ne_zero gammaJ_113 gammaJ_113_mem fricke_gammaJ_113
@@ -234,7 +234,7 @@ def heckeBaseOne113 : HeckeBaseOne denom113 fricke113_fd Kneg7 finrank_Kneg7 :=
     ιKneg7 tau0 tau113 gamma1_113 gammaN_113 tau113_eq_smul scale113_smul_tau113
     (⟨(3 : ℚ), (-8 : ℚ)⟩ : Kneg7) denom_gamma1_113
     (by intro h; have := congrArg QuadraticAlgebra.re h; norm_num at this)
-    (-3375 : ℚ) j_tau113 (by norm_num) (by norm_num)
+    (-3375 : ℚ) (by rw [j_tau113]; push_cast; rfl) (by norm_num) (by norm_num)
     hlat_top_113 hlat_bot_113 hconj_tau113
     (⟨(4727872 / 38307), (-4425148 / 191535)⟩ : Kneg7) (⟨(13779984 / 63845), (34003276 / 191535)⟩ : Kneg7) (⟨(-90 / 791), (-20 / 2373)⟩ : Kneg7) (⟨(-238878122148832 / 154079756145), (-849677544702928 / 154079756145)⟩ : Kneg7)
     (by intro h; have := congrArg QuadraticAlgebra.re h; norm_num at this)

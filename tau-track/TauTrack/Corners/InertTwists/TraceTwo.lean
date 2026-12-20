@@ -6,6 +6,24 @@ module
 
 public import TauTrack.Corners.InertTwists.ChartConj
 public import TauCeti.NumberTheory.NumberField.Quadratic.Units
+public import TauCeti.RingTheory.RootsOfUnity.FourthAndSixth
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.NumberTheory.NumberField.Discriminant.Defs
+import all Mathlib.SetTheory.ZFC.PSet
+import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.ThreeFourOne
+import TauCeti.NumberTheory.Chebotarev.Crossing.TaggedFibres
+import TauCeti.NumberTheory.EffectiveBounds.Discriminant.Basic
+import TauCeti.NumberTheory.Height.NumberField
+import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.UnitAction
+import TauCeti.NumberTheory.NumberField.ComplexConjugation.Cyclotomic
+import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
+import TauCeti.NumberTheory.NumberField.Ideal.KummerDedekind
+import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Units
+import TauCeti.NumberTheory.NumberField.SUnits.Height
+import TauCeti.NumberTheory.NumberField.SUnits.LogEmbedding
+import TauCeti.NumberTheory.QuadraticForm.Global.ArchimedeanSymbol
 
 /-!
 # The 2-torsion over a quadratic field away from discriminant −4

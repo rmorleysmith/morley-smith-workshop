@@ -113,7 +113,7 @@ theorem weightedR'_eq_weierstrassP_poly (W : WeierstrassCurve ℚ) [W.IsElliptic
   push_cast
   ring
 
-private theorem weighted_eq_of_sq_eq_weightedR' (W : WeierstrassCurve ℚ) (A Yd d : ℂ)
+theorem weighted_eq_of_sq_eq_weightedR' (W : WeierstrassCurve ℚ) (A Yd d : ℂ)
     (hsq : Yd ^ 2 = weightedR' W A d) :
     let C := (Yd - (W.a₁ : ℂ) * A * d - (W.a₃ : ℂ) * d ^ 3) / 2
     C ^ 2 + (W.a₁ : ℂ) * A * C * d + (W.a₃ : ℂ) * C * d ^ 3 =
@@ -136,7 +136,7 @@ def ydExt' (base : PeriodBridge N W) (d : ℍ → ℂ) (τ : ℍ) : ℂ :=
   else
     ydRaw' base d τ
 
-private def cOfA' (base : PeriodBridge N W) (d A : ℍ → ℂ) (τ : ℍ) : ℂ :=
+def cOfA' (base : PeriodBridge N W) (d A : ℍ → ℂ) (τ : ℍ) : ℂ :=
   (ydExt' base d τ - (W.a₁ : ℂ) * A τ * d τ - (W.a₃ : ℂ) * d τ ^ 3) / 2
 
 private theorem eventually_eichler_notMem_nhdsNE'
@@ -188,7 +188,7 @@ private theorem eventually_eichler_notMem_nhdsNE'
     filter_upwards [him_ev, nhdsWithin_le_nhds he_ev] with z hzH hznot
     exact ⟨hzH, hznot⟩
 
-private theorem wp_sub_mul_d_sq_eq_A_of_notMem'
+theorem wp_sub_mul_d_sq_eq_A_of_notMem'
     (base : PeriodBridge N W) (d A : ℍ → ℂ) (hd_mdiff : MDiff d) (hA_mdiff : MDiff A)
     (U : Set ℂ) (hU_closure : ∀ τ : ℍ, (τ : ℂ) ∈ closure U)
     (hA_U : ∀ z ∈ U,
@@ -239,7 +239,7 @@ private theorem ydRaw'_sq_eq_weightedR'
     linear_combination d τ ^ 6 * hsq
   rw [hmul, hPd]
 
-private theorem mdiff_ydExt'
+theorem mdiff_ydExt'
     (base : PeriodBridge N W) (d A : ℍ → ℂ) (hd_mdiff : MDiff d) (hA_mdiff : MDiff A)
     (U : Set ℂ) (hU_closure : ∀ τ : ℍ, (τ : ℂ) ∈ closure U)
     (hA_U : ∀ z ∈ U,
@@ -443,7 +443,7 @@ theorem ydExt'_sq_eq_weightedR'
     (hrhs_c.tendsto.mono_left nhdsWithin_le_nhds)
   simpa [Function.comp_apply, ofComplex_apply] using heq
 
-private theorem eichler_notMem_of_d_ne_zero'
+theorem eichler_notMem_of_d_ne_zero'
     (base : PeriodBridge N W) (d A : ℍ → ℂ) (hd_mdiff : MDiff d) (hA_mdiff : MDiff A)
     (U : Set ℂ) (hU_closure : ∀ τ : ℍ, (τ : ℂ) ∈ closure U)
     (hA_U : ∀ z ∈ U,
@@ -706,7 +706,7 @@ theorem fricke_cusp_rat_T0
 automatically builds `C = y · d³` by Riemann's removable singularity theorem and automatically
 proves the Fricke cusp meromorphicity and rationality for both `A` and `C` via the rational
 chord-addition formula for `P ↦ −P + T₀`. -/
-@[no_expose] def DenomBridge.ofA_of_rat_T0
+def DenomBridge.ofA_of_rat_T0
     (base : PeriodBridge N W) (fr : base.FrickeRelation (-1))
     (d A : ℍ → ℂ) (hd : IsGamma0Fn N ℚ d)
     (hA_mdiff : MDiff A)

@@ -30,19 +30,21 @@ Tooling
 ## Rounds
 - Round 1: 35 failing files. Round 2: 24. Round 3: 635 listed (41 build cycles, fixed). Round 4: 22.
   Round 5: 20. Round 6: 13. Round 7: 11. Round 8: 11. Round 9: 13. Round 10: 11. Round 11: 16.
-  Round 12: 16. Round 13: 10. Round 14: 13 (764 of 1857 compiled, rest blocked). Round 15: 5 (777). Round 16: 15 (828). Round 17: 10 (840). Round 18: 10 (862). Round 19: 10 (889). Round 20: 4 (909; LocalInvolution compiled after the other agent's fix). Round 21: 6 (919). Round 22: 7 (931). Round 23: 8 (946). Round 24: 7 (962; LargeImage/Minkowski needed the full closure gap: instance `Module.IsTorsionFree ℚ_[p] (AlgebraicClosure ℚ_[p])` timed out without it, and raising synthInstance heartbeats ran out of 8 GB). Round 25: 7 (984). Lesson: a `@[no_expose]` def (e.g. S56/Sha27ThreeMuEquiv `h1WeilDualAt`) needs `import all` of its module in every file that unfolds it, even through a local wrapper (Szpiro/KummerDual11). Round 26: 9 (1233). Round 27: 3 (1261). Round 28: 5 (1272; Corners/Embeddings/MatrixLift needed the full closure gap for `Matrix.adjugate` simp lemmas).amp; Round 29: 2 (1280). Round 30: 2 (1285). Round 31: 3 (1288; Kolyvagin/FiniteSingular: a TauCeti import brought a public `isElliptic_integralModel_baseChange` that shadowed the file's private one of the same short name — dropped `private`; plus the full closure gap). Round 32: 3 (1291). Round 33: 3 (1295). Round 34: 2 (1300; Kolyvagin/Main: `private structure RingClassLocalData` unprivated; `public import TauTrack.BSDLadder.Curve19a1` for the public instance `Fact (Nat.Prime 19)` used in a theorem signature). Round 35: 7 (1310). Round 36: 5 (1324). Round 37: 7 (1377; FrobCong heartbeats; EveryD11 and GenusOneBridge `import all` incl. Fin.cons, Units.mk0, diagGL for a `congr 1` closed by defeq). Round 38: 12 (1412; FrobCongOne heartbeats (2); Package1719 `import all` BinaryQuadraticForm.Basic for `decide`; ShaThree19Kummer took KummerDual11's `import all` set).amp; Round 39: 9 (1427). Round 40: 5 (1448). Round 41: 7 (1458; HeegnerDenom/BaseOneCoord `@[no_expose]` on `B_triv_h`, `F_triv_h` + heartbeats). Round 42: 10 (1473). Round 43: 8 (1493; chk.sh unprivate regex fixed for primed names). Round 44: 4 (1514). Round 45: 5 (1524). Round 46: 5 (1540; `attribute [local instance]` of a `private theorem` Fact instance is invisible in public statements — dropped `private` in Bezout89/113). Round 47: 2 (1545 compiled, 312 failed-or-blocked).
+  Round 12: 16. Round 13: 10. Round 14: 13 (764 of 1857 compiled, rest blocked). Round 15: 5 (777). Round 16: 15 (828). Round 17: 10 (840). Round 18: 10 (862). Round 19: 10 (889). Round 20: 4 (909; LocalInvolution compiled after the other agent's fix). Round 21: 6 (919). Round 22: 7 (931). Round 23: 8 (946). Round 24: 7 (962; LargeImage/Minkowski needed the full closure gap: instance `Module.IsTorsionFree ℚ_[p] (AlgebraicClosure ℚ_[p])` timed out without it, and raising synthInstance heartbeats ran out of 8 GB). Round 25: 7 (984). Lesson: a `@[no_expose]` def (e.g. S56/Sha27ThreeMuEquiv `h1WeilDualAt`) needs `import all` of its module in every file that unfolds it, even through a local wrapper (Szpiro/KummerDual11). Round 26: 9 (1233). Round 27: 3 (1261). Round 28: 5 (1272; Corners/Embeddings/MatrixLift needed the full closure gap for `Matrix.adjugate` simp lemmas).amp; Round 29: 2 (1280). Round 30: 2 (1285). Round 31: 3 (1288; Kolyvagin/FiniteSingular: a TauCeti import brought a public `isElliptic_integralModel_baseChange` that shadowed the file's private one of the same short name — dropped `private`; plus the full closure gap). Round 32: 3 (1291). Round 33: 3 (1295). Round 34: 2 (1300; Kolyvagin/Main: `private structure RingClassLocalData` unprivated; `public import TauTrack.BSDLadder.Curve19a1` for the public instance `Fact (Nat.Prime 19)` used in a theorem signature). Round 35: 7 (1310). Round 36: 5 (1324). Round 37: 7 (1377; FrobCong heartbeats; EveryD11 and GenusOneBridge `import all` incl. Fin.cons, Units.mk0, diagGL for a `congr 1` closed by defeq). Round 38: 12 (1412; FrobCongOne heartbeats (2); Package1719 `import all` BinaryQuadraticForm.Basic for `decide`; ShaThree19Kummer took KummerDual11's `import all` set).amp; Round 39: 9 (1427). Round 40: 5 (1448). Round 41: 7 (1458; HeegnerDenom/BaseOneCoord `@[no_expose]` on `B_triv_h`, `F_triv_h` + heartbeats). Round 42: 10 (1473). Round 43: 8 (1493; chk.sh unprivate regex fixed for primed names). Round 44: 4 (1514). Round 45: 5 (1524). Round 46: 5 (1540; `attribute [local instance]` of a `private theorem` Fact instance is invisible in public statements — dropped `private` in Bezout89/113). Round 47: 2 (1545 compiled, 312 failed-or-blocked). Round 48: 4 (1550; Instance89/113 unblocked by removing round 43's `@[no_expose]` on BridgeOfAFricke `DenomBridge.ofA_of_rat_T0`).
 - Count script: `/tmp/.../count.py failN.txt` = closure modules neither failing nor importing a failing one.
 
 ## Files left unfixed
-- `TauTrack/Level89/Instance89.lean`, `TauTrack/Level113/Instance113.lean` (round 47; block the remaining
-  ~310 modules). `denom89_d/_A/_base_f` fixed (class d). Left: line ~82, the SIGNATURE of
-  `@[no_expose] def bezout89 : denom89.FrickeBezout fricke89_fd` — `fricke89_fd : (periodBridge_of_weight_eq
-  …).FrickeRelation (-1)` is expected at type `denom89.base.FrickeRelation ?m`; unifying needs `denom89` →
-  `HeegnerDenom.ofWeightFourFrickeBridge_of_h` (WeightTwelveInstance, a `def … := by let base := …`) to
-  unfold `.base` in the public scope. Untried: check whether tactic-built def bodies are exposed in
-  modules (if not, give `ofWeightFourFrickeBridge_of_h` a term-mode body or add a `rfl` lemma
-  `denom89_base : denom89.base = periodBridge_of_weight_eq …` and cast `fricke89_fd` along it — the latter
-  changes the def body of `bezout89`). Same for 113.
+- RESOLVED (round 48), `Level89/Instance89`, `Level113/Instance113`: the `bezout89`/`bezout113` signature
+  failed because `denom89.base` could not be unfolded in the public scope. All of `denom89`,
+  `ofWeightFourFrickeBridge_of_h`, `ofWeightFourFrickeBridge` and `periodBridge_of_weight_eq` were exposed
+  (tactic-built `def` bodies ARE exported in an `@[expose] public section`); the chain stopped at
+  `HeegnerDenom/BridgeOfAFricke` `DenomBridge.ofA_of_rat_T0`, which round 43 had marked `@[no_expose]`.
+  Fix (option (i)): removed that `@[no_expose]`; the exported body then needs five helpers to be public,
+  so `private` was dropped on `cOfA'`, `eichler_notMem_of_d_ne_zero'`, `mdiff_ydExt'`,
+  `weighted_eq_of_sq_eq_weightedR'`, `wp_sub_mul_d_sq_eq_A_of_notMem'` (chk.sh unprivate loop).
+  Visibility only; no statement, body or name changed; Instance89/113 are unchanged.
+  Lesson: before adding `@[no_expose]` to a constructor whose projections are later unfolded
+  (`D.base`, `D.d`, …) by downstream signatures, prefer unprivating its helpers.
 - `TauTrack/Kolyvagin/LocalInvolution.lean` (blocks 577 closure modules): line ~890, theorem
   `exists_mem_unramified_evalH1_eq`: `failed to synthesize ContinuousSMul (AbsoluteGaloisGroup ?F ⧸
   separableClosureInertiaSubgroup ?F) ↥(FixedPoints.addSubgroup …)` (typeclass timeout, metavariable
@@ -63,6 +65,9 @@ Tooling
   "A private declaration `X` ... would need to be public" note until none is left.
 
 ## Proof repairs beyond imports / visibility
+- Level113/BasePoint113 (line 237): argument `j_tau113 : j tau113 = (-3375 : ℂ)` was expected at
+  `j tau113 = ((-3375 : ℚ) : ℂ)` (defeq through `Rat.cast`, no longer unfolded); now
+  `(by rw [j_tau113]; push_cast; rfl)` (same proposition, round 48). 89 twin unaffected (8000 > 0).
 - HodgeRho/FourfoldClasses `trace_eq` proof: deleted `rw [Representation.norm, map_sum]` — with
   `import all Mathlib.RepresentationTheory.Basic` the preceding `simp [GroupAlgebra.average]` already
   unfolds and distributes the norm (statement unchanged). Same repair in HodgeRho/WedgeMonomial (line 396).

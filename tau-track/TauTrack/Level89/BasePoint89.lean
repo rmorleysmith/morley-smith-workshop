@@ -106,8 +106,8 @@ theorem hlat_bot_89 :
 
 /-! ## 2. `SL₂(ℤ)` matrices `γ₁`, `γ_N`, `γ_J` and `j(τ₁) = j₀` -/
 
-private def gamma1_89 : SL(2, ℤ) := ⟨!![-1, 4; 2, -9], by norm_num [Matrix.det_fin_two_of]⟩
-private def gammaN_89 : SL(2, ℤ) := ⟨!![1, -40; 0, 1], by norm_num [Matrix.det_fin_two_of]⟩
+def gamma1_89 : SL(2, ℤ) := ⟨!![-1, 4; 2, -9], by norm_num [Matrix.det_fin_two_of]⟩
+def gammaN_89 : SL(2, ℤ) := ⟨!![1, -40; 0, 1], by norm_num [Matrix.det_fin_two_of]⟩
 private def gammaJ_89 : SL(2, ℤ) := ⟨!![2, 1; -89, -44], by norm_num [Matrix.det_fin_two_of]⟩
 
 private theorem gammaJ_89_mem : gammaJ_89 ∈ Gamma0 89 := by
@@ -118,7 +118,7 @@ private theorem piC_89_ne_zero : ((-9 : ℂ) + (2 : ℂ) * s2C) ≠ 0 := by
   have him := congrArg Complex.im h
   simp [s2C] at him
 
-private theorem tau89_eq_smul : tau89 = gamma1_89 • tau0Neg2 := by
+theorem tau89_eq_smul : tau89 = gamma1_89 • tau0Neg2 := by
   apply UpperHalfPlane.ext
   rw [coe_specialLinearGroup_apply, coe_tau89]
   simp only [gamma1_89, coe_tau0Neg2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
@@ -129,21 +129,21 @@ private theorem tau89_eq_smul : tau89 = gamma1_89 • tau0Neg2 := by
   have hsq : s2C ^ 2 = -2 := s2C_sq
   linear_combination (2 : ℂ) * hsq
 
-private theorem scale89_smul_tau89 : scaleGL 89 • tau89 = gammaN_89 • tau0Neg2 := by
+theorem scale89_smul_tau89 : scaleGL 89 • tau89 = gammaN_89 • tau0Neg2 := by
   apply UpperHalfPlane.ext
   rw [coe_scaleGL_smul, coe_specialLinearGroup_apply, coe_tau89]
   simp only [gammaN_89, coe_tau0Neg2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, algebraMap_int_eq, eq_intCast]
   push_cast; ring
 
-private theorem denom_gamma1_89 :
+theorem denom_gamma1_89 :
     denom gamma1_89 tau0Neg2 = ιKneg2 (⟨(-9 : ℚ), (2 : ℚ)⟩ : Kneg2) * denom gammaN_89 tau0Neg2 := by
   rw [ModularGroup.denom_apply, ModularGroup.denom_apply, coe_tau0Neg2, ιKneg2_mk]
   simp only [gamma1_89, gammaN_89, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
   push_cast; ring
 
-private theorem j_tau89 : j tau89 = (8000 : ℂ) := by
+theorem j_tau89 : j tau89 = (8000 : ℂ) := by
   rw [tau89_eq_smul, j_smul_SL2Z, j_tau0Neg2_eq]
 
 private theorem fricke_gammaJ_89 : fricke 89 (gammaJ_89 • tau89) = UpperHalfPlane.J • tau89 := by
@@ -186,19 +186,19 @@ private theorem hπ6_89 : (ιKneg2 (⟨(-9 : ℚ), (2 : ℚ)⟩ : Kneg2)) ^ 6 = 
     simp only [pow_succ, pow_zero, one_mul]; ext <;> simp <;> norm_num
   rw [← map_pow, hK, ιKneg2_mk]; push_cast; ring
 
-private theorem cm_89_F : F89_fd.form tau89 = ιKneg2 (⟨(-3820908 / 7921), (-8740428 / 39605)⟩ : Kneg2) * ModularForm.E₄ tau89 := by
+theorem cm_89_F : F89_fd.form tau89 = ιKneg2 (⟨(-3820908 / 7921), (-8740428 / 39605)⟩ : Kneg2) * ModularForm.E₄ tau89 := by
   rw [F89_fd_form]; rw [cm_eval_89_F tau89_eq_smul scale89_smul_tau89 denom_gamma1_89 hπ4_89 hπ6_89 hω_sq_89 j_tau89, ιKneg2_mk]
   push_cast; ring
 
-private theorem cm_89_G : G89_fd.form tau89 = ιKneg2 (⟨(-5068066 / 7921), (26048504 / 39605)⟩ : Kneg2) * ModularForm.E₄ tau89 := by
+theorem cm_89_G : G89_fd.form tau89 = ιKneg2 (⟨(-5068066 / 7921), (26048504 / 39605)⟩ : Kneg2) * ModularForm.E₄ tau89 := by
   rw [G89_fd_form]; rw [cm_eval_89_G tau89_eq_smul scale89_smul_tau89 denom_gamma1_89 hπ4_89 hπ6_89 hω_sq_89 j_tau89, ιKneg2_mk]
   push_cast; ring
 
-private theorem cm_89_phi : phi89MF tau89 * ModularForm.E₄ tau89 = ιKneg2 (⟨(10 / 623), (-45 / 1246)⟩ : Kneg2) * ModularForm.E₆ tau89 := by
+theorem cm_89_phi : phi89MF tau89 * ModularForm.E₄ tau89 = ιKneg2 (⟨(10 / 623), (-45 / 1246)⟩ : Kneg2) * ModularForm.E₆ tau89 := by
   rw [cm_eval_89_phi tau89_eq_smul scale89_smul_tau89 denom_gamma1_89 hπ4_89 hπ6_89 hω_sq_89 j_tau89, ιKneg2_mk]
   push_cast; ring
 
-private theorem cm_89_H : h89MF tau89 = ιKneg2 (⟨(13786785623544 / 2195978435), (-2749380091962 / 313711205)⟩ : Kneg2) * (ModularForm.E₄ tau89 * ModularForm.E₆ tau89) := by
+theorem cm_89_H : h89MF tau89 = ιKneg2 (⟨(13786785623544 / 2195978435), (-2749380091962 / 313711205)⟩ : Kneg2) * (ModularForm.E₄ tau89 * ModularForm.E₆ tau89) := by
   rw [cm_eval_89_H tau89_eq_smul scale89_smul_tau89 denom_gamma1_89 hπ4_89 hπ6_89 hω_sq_89 j_tau89, ιKneg2_mk]
   push_cast; ring
 
@@ -210,7 +210,7 @@ private theorem hd_tau89_ne_zero : denom89.d tau89 ≠ 0 := by
     rw [cm_89_F]; exact mul_ne_zero ((map_ne_zero ιKneg2).mpr hfK) hE4
   exact div_ne_zero (pow_ne_zero 6 hF_ne) (pow_ne_zero 2 (etaSymFormN_ne_zero 89 (by norm_num) tau89))
 
-private theorem hconj_tau89 :
+theorem hconj_tau89 :
     conjPointC E89Q (denom89.base.param tau89) =
       (-1 : ℤ) • denom89.base.param tau89 + ratPointC E89Q fricke89_fd.T₀ :=
   hconj_of_fricke_gammaJ denom89 fricke89_fd hd_tau89_ne_zero gammaJ_89 gammaJ_89_mem fricke_gammaJ_89
