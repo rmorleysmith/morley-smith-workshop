@@ -12,6 +12,42 @@ public import TauTrack.BSDLadder.X0ThirtySevenShells
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Normalized
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Eigenvector
 public import TauCeti.NumberTheory.ModularForms.SturmBound
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.NumberTheory.ModularForms.QExpansion
+import all Mathlib.RingTheory.PowerSeries.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.PrimePower
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
+import all TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Basic
+import all TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Independence
+import all TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Normalized
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Action
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Operators
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.GrossZagier.Brandt11
+import all TauTrack.GrossZagier.Brandt37
+import all TauTrack.GrossZagier.RankinSelbergOne
+import all TauTrack.GrossZagier.TunnellQuaternions
+import all TauTrack.LevelEleven.CuspForm
+import all TauTrack.LevelEleven.Hecke
+import all TauTrack.S52.Cusp37
+import all TauTrack.S54.Gauss32
+import all TauTrack.S69.PairingWeight
+import TauCeti.Analysis.Contour.PolarPart.Decomposition
+import all TauCeti.NumberTheory.ModularForms.Newforms.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.OrthogonalBasis
+import all TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 
 /-!
 # Petersson Positivity, Hecke Eigenforms, and Orthogonality for Gross–Zagier Projections
@@ -192,7 +228,7 @@ private theorem qExpansion_cusp37b_coeff_eq31 (m : ℕ) (hm : m < 31) :
   rw [h'']
   ring
 
-private noncomputable def f37bχ : cuspFormCharSpace (N := 37) 2 (1 : (ZMod 37)ˣ →* ℂˣ) :=
+noncomputable def f37bχ : cuspFormCharSpace (N := 37) 2 (1 : (ZMod 37)ˣ →* ℂˣ) :=
   ⟨res cusp37b, restrict_mem_cuspFormCharSpace_one cusp37b⟩
 
 private theorem coe_f37bχ : ⇑(f37bχ : CuspForm ((Gamma1 37).map (mapGL ℝ)) 2) = ⇑cusp37b :=
@@ -204,7 +240,7 @@ private theorem coeff_f37bχ (m : ℕ) (hm : m < 31) :
   rw [coe_f37bχ]
   exact qExpansion_cusp37b_coeff_eq31 m hm
 
-private theorem f37bχ_ne_zero : (f37bχ : CuspForm ((Gamma1 37).map (mapGL ℝ)) 2) ≠ 0 := by
+theorem f37bχ_ne_zero : (f37bχ : CuspForm ((Gamma1 37).map (mapGL ℝ)) 2) ≠ 0 := by
   intro h
   have h1 := coeff_f37bχ 1 (by norm_num)
   rw [h] at h1
@@ -365,7 +401,7 @@ private theorem eq_smul_f37bχ_of_eigen
   rw [hh, sub_eq_zero] at h0
   exact h0
 
-private theorem heckeGen_f37bχ_eq_smul (p : ℕ) :
+theorem heckeGen_f37bχ_eq_smul (p : ℕ) :
     ∃ c : ℂ, heckeRingHomCuspCharSpace 2 1 (heckeTGeneratorGamma0 37 p) f37bχ = c • f37bχ := by
   set g := heckeRingHomCuspCharSpace 2 1 (heckeTGeneratorGamma0 37 p) f37bχ with hg
   have hf : ∀ (q : ℕ) (hq : q.Prime) (ev : ℂ),
@@ -382,7 +418,7 @@ private theorem heckeGen_f37bχ_eq_smul (p : ℕ) :
   · exact hf 3 Nat.prime_three 1 (by exact_mod_cast heckeT_three_cusp37b)
   · exact hf 5 Nat.prime_five 0 (by exact_mod_cast heckeT_five_cusp37b)
 
-private theorem f37bχ_mem_cuspFormsNew :
+theorem f37bχ_mem_cuspFormsNew :
     (f37bχ : CuspForm ((Gamma1 37).map (mapGL ℝ)) 2) ∈ cuspFormsNew 37 2 := by
   rw [mem_cuspFormsNew_iff]
   intro M d h hM g
@@ -400,7 +436,8 @@ private theorem f37bχ_mem_cuspFormsNew :
 noncomputable def newform37b : Newform 37 2 where
   toEigenformAwayFromLevel := EigenformAwayFromLevel.ofForallPrime f37bχ.property f37bχ_ne_zero
     fun p _ _ ↦ heckeGen_f37bχ_eq_smul p
-  isNew := f37bχ_mem_cuspFormsNew
+  isNew := by
+    rw [EigenformAwayFromLevel.ofForallPrime_toCuspForm]; exact f37bχ_mem_cuspFormsNew
   isNorm := by
     rw [EigenformAwayFromLevel.ofForallPrime_toCuspForm, coeff_f37bχ 1 (by norm_num)]
     simp [coeffs37b31]

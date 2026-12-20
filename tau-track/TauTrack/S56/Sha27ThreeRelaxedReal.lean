@@ -2,6 +2,11 @@ module
 
 public import TauTrack.S56.Sha27ThreeRelaxedClass
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauTrack.S56.Sha27ThreeMuEquiv
+import all TauCeti.FieldTheory.GaloisCohomology.Kummer
+import all Init.Data.Nat.Bitwise.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ShortExact
 
 /-!
 # `#Sel_φ̂^{3} = 3`

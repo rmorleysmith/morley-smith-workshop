@@ -1,6 +1,8 @@
 module
 
 public import TauTrack.S56.Sha27ThreeRelaxedClass
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
 
 /-!
 # The strict `φ`-Selmer group at 3 is unramified everywhere

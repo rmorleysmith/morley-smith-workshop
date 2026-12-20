@@ -3,6 +3,20 @@ module
 public import TauTrack.ShimuraKohnen.AdjointAllD
 public import TauTrack.ShimuraKohnen.LiftCuspAllD
 public import TauTrack.ShimuraKohnen.PoincarePairingN
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
+import all TauTrack.S54.Gauss32
+import all TauTrack.ShimuraKohnen.LiftIntegral
+import all TauTrack.ShimuraKohnen.LiftIntegralD
+import all TauTrack.ShimuraKohnen.PeterssonNorms
+import all TauTrack.ShimuraKohnen.PoincarePairingN
+import all TauTrack.ShimuraKohnen.TwistAllD
+import all TauTrack.ShimuraKohnen.TwistCentral
+import all TauTrack.Siegel.JacobiBound
+import all TauTrack.Siegel.JacobiDimEq
+import all TauTrack.Siegel.JacobiIndexOne
+import all TauTrack.Siegel.PhiTenForm
 
 /-!
 # Uniform Kohnen–Zagier for `ΔE₆` across all negative fundamental discriminants `D < 0`

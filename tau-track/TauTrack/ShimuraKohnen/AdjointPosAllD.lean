@@ -4,6 +4,7 @@ public import TauTrack.ShimuraKohnen.TwistPosAllD
 public import TauTrack.ShimuraKohnen.AdjointD
 public import TauTrack.ShimuraKohnen.AdjointAllD
 public import TauTrack.ShimuraKohnen.TwistCentral
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Split.Classes
 
 /-!
 # Generic positive adjoint, cusp decay, and `D`-th Fourier coefficient for all fundamental `D > 0`
@@ -1362,7 +1363,7 @@ private theorem integrandPosAllD_smul {D : ℤ} (hD : Int.IsFundamentalDiscr D) 
   rw [mul_pow]
   ring
 
-private theorem orbitAllD_injective_pos {D : ℤ} (hDpos : 0 < D) :
+theorem orbitAllD_injective_pos {D : ℤ} (hDpos : 0 < D) :
     Function.Injective (orbitAllD D) := by
   have htpos : (0 : ℤ) < (D.natAbs : ℤ) := by exact_mod_cast natAbs_pos_of_pos hDpos
   rintro ⟨g, c⟩ ⟨g', c'⟩ h
@@ -1401,7 +1402,7 @@ private theorem orbitAllD_injective_pos {D : ℤ} (hDpos : 0 < D) :
     exact QuotientGroup.eq.mpr hc
   rw [hgg]
 
-private theorem orbitAllD_surjective_pos {D : ℤ} (hDpos : 0 < D)
+theorem orbitAllD_surjective_pos {D : ℤ} (hDpos : 0 < D)
     {Q : BQF} (hQ : Q.discrim = D ^ 2) :
     ∃ p, orbitAllD D p = Q := by
   have hDt : (D.natAbs : ℤ) = D := int_natAbs_eq_of_pos hDpos

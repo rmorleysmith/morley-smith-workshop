@@ -7,6 +7,56 @@ public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Factor
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.PrincipalGenus
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.OrdinaryTwoRank
 public import TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.NarrowClassGroup
+import all Mathlib.Algebra.Group.Even
+import all Mathlib.Algebra.QuadraticAlgebra.Defs
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.NumberTheory.LSeries.DirichletContinuation
+import all Mathlib.NumberTheory.MulChar.Basic
+import all Mathlib.NumberTheory.NumberField.Discriminant.Defs
+import all Mathlib.SetTheory.Cardinal.Finite
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Algebra.Group.ElementaryTwoQuotient.Basic
+import all TauCeti.Algebra.Module.Primitive.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Basic
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Basic
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Data
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.NormCoeff
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Content
+import all TauCeti.NumberTheory.DirichletCharacter.GeneralizedBernoulli
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Character
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.OfSquarefree
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
+import all TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Character
+import all TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Basic
+import all TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Even
+import all TauCeti.NumberTheory.Multiquadratic.Prime.Discriminants
+import all TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.Basic
+import all TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.ElementaryTwoQuotient
+import all TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.NarrowClassGroup
+import all TauCeti.NumberTheory.NumberField.NarrowClassGroup.Basic
+import all TauCeti.NumberTheory.NumberField.NarrowClassGroup.TotallyComplex
+import all TauCeti.NumberTheory.NumberField.PrimeIdeal
+import all TauCeti.NumberTheory.Padics.RingHoms
+import all TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import all TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import all TauTrack.GrossZagier.RankinSelbergOne
+import all TauTrack.S54.Gauss32
+import all TauTrack.S75.TwistFricke
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import TauCeti.Algebra.QuadraticAlgebra.Square
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.FieldTheory.RealClosure.Complexification
+import TauCeti.FieldTheory.RealClosure.OrderExtension
+import TauCeti.NumberTheory.EffectiveBounds.Discriminant.Basic
+import TauCeti.NumberTheory.NumberField.Discriminant.Stickelberger
 
 /-!
 # Genus theory, ideal-class counting, and Dirichlet's class number formula
@@ -228,7 +278,7 @@ theorem two_mul_LFunction_one_of_isQuadratic {q : ℕ} [NeZero q]
     _ = -4 * I * gaussSum χ ZMod.stdAddChar * (-(χ.generalizedBernoulli 1) / 2) := by
         field_simp; ring
 
-private lemma not_isSquare_rat_of_neg {D : ℤ} (hD_neg : D < 0) : ¬ IsSquare (D : ℚ) := by
+lemma not_isSquare_rat_of_neg {D : ℤ} (hD_neg : D < 0) : ¬ IsSquare (D : ℚ) := by
   rintro ⟨r, hr⟩
   have h0 : (0 : ℚ) ≤ r * r := mul_self_nonneg r
   have hneg : (D : ℚ) < 0 := Int.cast_lt_zero.mpr hD_neg
@@ -332,7 +382,7 @@ noncomputable def idealClassCount {D : ℤ} [Fact (¬ IsSquare (D : ℚ))]
   ((Ideal.absNormFiber (𝓞 (QuadraticAlgebra ℚ (D : ℚ) 0)) n).filter
     (fun I ↦ ClassGroup.mk0 I = A)).card
 
-private noncomputable def genusData {D : ℤ} [Fact (¬ IsSquare (D : ℚ))] :
+noncomputable def genusData {D : ℤ} [Fact (¬ IsSquare (D : ℚ))] :
     Σ' (θ : 𝓞 (QuadraticAlgebra ℚ (D : ℚ) 0)) (d : ℤ),
       minpoly ℤ θ = X ^ 2 - C d ∧
       Algebra.adjoin ℚ {(θ : QuadraticAlgebra ℚ (D : ℚ) 0)} = ⊤ ∧
@@ -341,7 +391,7 @@ private noncomputable def genusData {D : ℤ} [Fact (¬ IsSquare (D : ℚ))] :
   let h := NumberField.exists_minpoly_eq_X_sq_sub_C_and_adjoin_eq_top hK
   ⟨h.choose, h.choose_spec.choose, h.choose_spec.choose_spec⟩
 
-private theorem genusData_prod {D : ℤ} [Fact (¬ IsSquare (D : ℚ))] (hD_neg : D < 0)
+theorem genusData_prod {D : ℤ} [Fact (¬ IsSquare (D : ℚ))] (hD_neg : D < 0)
     (hD_fund : Int.IsFundamentalDiscr D) :
     ∏ P ∈ primeDiscrsOf hD_fund, P = fundamentalDiscriminant (genusData (D := D)).2.1 := by
   let : Fact (¬ IsSquare D) := ⟨not_isSquare_int_of_neg hD_neg⟩

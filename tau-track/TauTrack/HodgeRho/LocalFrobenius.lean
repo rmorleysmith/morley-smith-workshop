@@ -5,6 +5,59 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Frobenius
 public import TauCeti.NumberTheory.LocalField.Padic
 public import TauTrack.S54.Gauss27
 public import TauTrack.S54.Gauss32
+public import TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all Mathlib.Algebra.Algebra.Defs
+import all Mathlib.Algebra.CharP.Defs
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import all Mathlib.FieldTheory.PolynomialGaloisGroup
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Algebra.Module.Torsion.TateModule
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.CurveX3SubX
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.Geometry.Hodge.Decomposition
+import all TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.LocalField.Padic
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.RepresentationTheory.RestrictScalars
+import all TauCeti.RingTheory.Spectrum.Prime.Point
+import all TauTrack.HodgeRho.CMEigenbasis
+import all TauTrack.HodgeRho.IsotypicFrobenius
+import all TauTrack.HodgeRho.WedgeMonomial
+import all TauTrack.S54.CubicCount
+import all TauTrack.S54.Gauss32
+import all TauTrack.S54.QuarticCount
+import all TauTrack.S62.WeilFrobenius
+import all TauTrack.S69.TwistTheta
+import all TauTrack.Siegel.Hodge
+import Aesop.Search.Queue
+import TauCeti.Algebra.Prime.Basic
+import TauCeti.Analysis.SpecialFunctions.Gaussian.PoissonSummation
+import TauCeti.Data.Nat.Pow
+import TauCeti.Data.Nat.Prime.IntCast
+import TauCeti.Data.ZMod.GCD
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.Data.ZMod.Two
+import TauCeti.Data.ZMod.UnitSquare
+import TauCeti.NumberTheory.LcmUpto
+import TauCeti.NumberTheory.LegendreSymbol.QuadraticCongruence
+import TauCeti.NumberTheory.PrimeCounting
+import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import TauCeti.RingTheory.LocalRing.Basic
+import TauCeti.RingTheory.Multiplicity
+import TauCeti.RingTheory.Norm.Congruence
+import TauCeti.RingTheory.Norm.Divisibility
+import TauCeti.RingTheory.NormTrace.Pi
+import TauCeti.RingTheory.QuotSMulTop
+import TauCeti.RingTheory.TensorProduct.LiftEquiv
 
 /-!
 # A genuine split Frobenius, and the Tate count with no hypothesis
