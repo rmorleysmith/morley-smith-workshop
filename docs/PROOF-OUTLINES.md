@@ -2002,8 +2002,9 @@ carried by the two linear forms `D(∂ₓf)` and `D(∂ᵧf)`.
 | `χ₋₃` is primitive; Gauss sum `i√3`; root number `1` (`chiThree_isPrimitive`, `gaussSum_chiThree`, `rootNumber_chiThree`) | the conductor divides the prime `3` and `χ₋₃ ≠ 1`; `ω − ω² = i√3` with `ω = e^{2πi/3} = −1/2 + i√3/2` |
 | `L′(−1, χ₋₃) = (3√3/(4π)) L(2, χ₋₃)` (`deriv_LFunction_chiThree_neg_one`) | `N = 3`, `3^{3/2} = 3√3` |
 
-From memory, not checked against a source and not formalised: the number `L′(−1, χ₋₃)` is the
-logarithmic Mahler measure of `1 + x + y` (Smyth).
+Smyth's formula identifies `L′(−1, χ₋₃)` with the logarithmic Mahler measure of `1 + x + y`.
+See [Physics Links C6](PHYSICS-LINKS.md#c6-walk-entropy-and-mahler-measures) for sources and the
+dimer interpretation outside Lean.
 
 Not proved: the Fourier expansion of `E(z, s)` in `x` (Bessel functions), its continuation in `s`
 and the functional equation `s ↔ 1 − s` (roadmap S27); complex `s`; the growth condition.

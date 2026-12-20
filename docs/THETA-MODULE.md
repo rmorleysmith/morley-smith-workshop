@@ -1,7 +1,8 @@
 # A Selmer module from the CM orbit
 
 19 December 2026 · [Structures](STRUCTURES.md) §§1.483–1.486 ·
-[Pairing and division](CYCLIC-PAIRING.md) · [Character kernels](CHARACTER-KERNELS.md) · [The point map](CLASS-FIELD-POINTS.md)
+[Pairing and division](CYCLIC-PAIRING.md) · [Character kernels](CHARACTER-KERNELS.md) · [The point map](CLASS-FIELD-POINTS.md) ·
+[Fourth moment and support](THETA-SUPPORT.md) · [Transverse derivatives](A2-TRANSVERSE.md)
 
 ## Three conjectural statements
 

@@ -10,6 +10,7 @@ import cm_points
 import gross_data
 from capitulation import field
 from theta_module import module
+from theta_support import fourth, percentile
 
 P = gross_data.pari
 gross_data.CURVES.update(
@@ -133,6 +134,11 @@ def moment(L, row, kernels):
             lo, hi = sorted([x, h - x])
             assert support * lo >= hi
             out["support_bound"] = str(Fraction(hi, lo))
+    energy = fourth(row["theta"])
+    assert support == energy["support"]
+    out.update(energy)
+    if L.p == 17 and h >= 15:
+        out.update(percentile(row["theta"]))
     return out
 
 

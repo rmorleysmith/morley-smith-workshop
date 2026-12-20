@@ -12971,3 +12971,35 @@ See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the 
   two-corner mass and its endpoints. The [Eisenstein comparison](THETA-MODULE.md#the-eisenstein-vector-and-the-missing-mass)
   ties §§1.327, 1.334 and 1.355 to the new support test. Equality
   occurs in 14 of the 39 nonconstant level-17 rows.
+
+### 1.487 The odd transverse moments of A₂ (20 Dec 2026)
+
+- [A2Angular](../tau-track/TauTrack/Corners/InertTwists/A2Angular.lean) pairs the conjugate binomial terms for
+  every odd order. [A2Coset](../tau-track/TauTrack/Corners/InertTwists/A2Coset.lean) supplies the shell
+  hypotheses and recovers the cubic rung from S56. Three rotations of
+  the primary fibre and its two-term trace explain the [normalization](A2-TRANSVERSE.md#the-two-and-the-three).
+
+### 1.488 Contact everywhere on the diagonal (20 Dec 2026)
+
+- [A2Radial](../tau-track/TauTrack/Corners/InertTwists/A2Radial.lean), [A2Transverse](../tau-track/TauTrack/Corners/InertTwists/A2Transverse.lean)
+  and [A2Contact](../tau-track/TauTrack/Corners/InertTwists/A2Contact.lean) justify termwise differentiation
+  of the full series in Eisenstein coordinates. The cubic derivative
+  is nowhere zero and the fifth inserts one radial derivative on
+  each side. [Rungs nine, fifteen and twenty-one](A2-TRANSVERSE.md#higher-rungs-and-a-separate-occurrence-of-δ)
+  have exact coefficient checks outside Lean.
+
+### 1.489 The fourth moment and character support (20 Dec 2026)
+
+- [ThetaFourth](../tau-track/TauTrack/Corners/InertTwists/ThetaFourth.lean) applies §1.486 to the correlation,
+  proves the support inequality and expresses the fourth moment via
+  additive energy at 17. [Orbit rounding](THETA-SUPPORT.md) recovers
+  116 of the original 158 nonconstant supports by size. The larger
+  sample has 102 level-17 vectors with class number at least fifteen.
+
+### 1.490 Entropy and the two odd Dirichlet derivatives (20 Dec 2026)
+
+- [Physics Links C6](PHYSICS-LINKS.md#c6-walk-entropy-and-mahler-measures)
+  relates the square and honeycomb integrals to dimer counts and the
+  [S68 regulator discussion](S68-BEILINSON-BLOCH.md). The
+  [script](../scripts/numerics/rank_ladder/walk_entropy.py) checks the scaled three-step recurrence
+  exactly and prints the two quadratures.
