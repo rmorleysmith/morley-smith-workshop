@@ -345,7 +345,7 @@ def DenomBridge.FrickeBezout.ofEtaUnitPoly {N : ℕ} [NeZero N] {W : Weierstrass
   DenomBridge.FrickeBezout.ofEtaUnitPolyExplicit hε t ht c₀ hc₀ hfr P
     hcop.choose hcop.choose_spec.choose hcop.choose_spec.choose_spec hd_eq
 
-private theorem map_aeval_rat {K : Type*} [Field K] [Algebra ℚ K]
+theorem map_aeval_rat {K : Type*} [Field K] [Algebra ℚ K]
     (ιK : K →+* ℂ) (t₀ : K) (Q : Polynomial ℚ) :
     ιK (Polynomial.aeval t₀ Q) = Polynomial.aeval (ιK t₀) Q := by
   have hcomp : ιK.comp (algebraMap ℚ K) = algebraMap ℚ ℂ := Subsingleton.elim _ _

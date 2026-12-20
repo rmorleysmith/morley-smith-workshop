@@ -7,6 +7,11 @@ module
 public import TauTrack.CongruentDescent.ShaDescent
 public import TauTrack.IsogenyBSD.Transfer
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Cokernel
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
+import all TauTrack.S69.DualOrbits
 
 /-!
 # Sharp descent with both rational kernels

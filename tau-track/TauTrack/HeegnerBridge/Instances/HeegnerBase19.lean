@@ -7,6 +7,18 @@ module
 public import TauTrack.HeegnerBridge.Instances.Bridge19
 public import TauTrack.HeegnerBridge.Instances.SplitNeg2
 public import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
+import TauCeti.FieldTheory.Galois.Trace
+import TauCeti.FieldTheory.Minpoly
+import TauCeti.RingTheory.Etale.FlatUnramified
+import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import TauCeti.RingTheory.Norm.Congruence
+import TauCeti.RingTheory.Norm.Divisibility
+import TauCeti.RingTheory.Norm.Quotient
+import TauCeti.RingTheory.NormTrace.Prod
+import TauCeti.RingTheory.TensorProduct.DirectLimit
+import TauCeti.RingTheory.TensorProduct.LiftEquiv
+import TauCeti.RingTheory.TensorProduct.Maps
+import TauCeti.RingTheory.Unramified.Diagonal
 
 /-!
 # Class-number-one Heegner base and system for `19a1` over `Kneg2 = ℚ(√−2)`
@@ -111,7 +123,7 @@ private theorem map_e10_2_19Z :
 /-- `γ₁₉ = (−1, 0; 3, −1) ∈ SL₂(ℤ)`. -/
 def gamma19Neg2 : SL(2, ℤ) := ⟨!![-1, 0; 3, -1], by norm_num [Matrix.det_fin_two_of]⟩
 
-private def tMinusSix : SL(2, ℤ) := ⟨!![1, -6; 0, 1], by norm_num [Matrix.det_fin_two_of]⟩
+def tMinusSix : SL(2, ℤ) := ⟨!![1, -6; 0, 1], by norm_num [Matrix.det_fin_two_of]⟩
 
 private theorem denom_gamma19Neg2 : denom gamma19Neg2 tau0Neg2 = 3 * s2C - 1 := by
   rw [ModularGroup.denom_apply, coe_tau0Neg2]
@@ -768,7 +780,7 @@ theorem hasGoodReductionAt_E19Q_of_not_mem_base (v : HeightOneSpectrum (𝓞 ℚ
     (hv : v ∉ badPrimes19Base) : HasGoodReductionAt E19Q v :=
   hasGoodReductionAt_E19Q_of_not_mem v (fun h ↦ hv (Or.inl h))
 
-private theorem not_dvd_two_of_not_mem_badPrimes19Base (v : HeightOneSpectrum (𝓞 ℚ))
+theorem not_dvd_two_of_not_mem_badPrimes19Base (v : HeightOneSpectrum (𝓞 ℚ))
     (hv : v ∉ badPrimes19Base) :
     ¬ (((Rat.HeightOneSpectrum.primesEquiv v : ℕ) : ℤ) ∣ (2 : ℤ)) := by
   intro hdvd

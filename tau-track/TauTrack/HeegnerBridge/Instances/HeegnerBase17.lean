@@ -8,6 +8,18 @@ public import TauTrack.HeegnerBridge.BaseOne.SystemOne
 public import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
 public import TauTrack.HeegnerBridge.Instances.Bridge17
 public import TauTrack.HeegnerBridge.Instances.SplitNeg2
+import TauCeti.FieldTheory.Galois.Trace
+import TauCeti.FieldTheory.Minpoly
+import TauCeti.RingTheory.Etale.FlatUnramified
+import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import TauCeti.RingTheory.Norm.Congruence
+import TauCeti.RingTheory.Norm.Divisibility
+import TauCeti.RingTheory.Norm.Quotient
+import TauCeti.RingTheory.NormTrace.Prod
+import TauCeti.RingTheory.TensorProduct.DirectLimit
+import TauCeti.RingTheory.TensorProduct.LiftEquiv
+import TauCeti.RingTheory.TensorProduct.Maps
+import TauCeti.RingTheory.Unramified.Diagonal
 
 /-!
 # Class-number-one CM base point and Heegner system for `17a1` over `ℚ(√−2)`
@@ -132,7 +144,7 @@ private theorem map_e2_14_17Z :
 /-- `γ₁₇ = (−1, 1; 2, −3) ∈ SL₂(ℤ)`. -/
 def gamma17Neg2 : SL(2, ℤ) := ⟨!![-1, 1; 2, -3], by norm_num [Matrix.det_fin_two_of]⟩
 
-private def tMinusSeven : SL(2, ℤ) := ⟨!![1, -7; 0, 1], by norm_num [Matrix.det_fin_two_of]⟩
+def tMinusSeven : SL(2, ℤ) := ⟨!![1, -7; 0, 1], by norm_num [Matrix.det_fin_two_of]⟩
 
 private theorem denom_gamma17Neg2 : denom gamma17Neg2 tau0Neg2 = 2 * s2C - 3 := by
   rw [ModularGroup.denom_apply, coe_tau0Neg2]
@@ -929,7 +941,7 @@ theorem hasGoodReductionAt_E17Q_of_not_mem_base (v : HeightOneSpectrum (𝓞 ℚ
     (hv : v ∉ badPrimes17Base) : HasGoodReductionAt E17Q v :=
   hasGoodReductionAt_E17Q_of_not_mem v (fun h ↦ hv (Or.inl h))
 
-private theorem not_dvd_two_of_not_mem_badPrimes17Base (v : HeightOneSpectrum (𝓞 ℚ))
+theorem not_dvd_two_of_not_mem_badPrimes17Base (v : HeightOneSpectrum (𝓞 ℚ))
     (hv : v ∉ badPrimes17Base) :
     ¬ (((Rat.HeightOneSpectrum.primesEquiv v : ℕ) : ℤ) ∣ (2 : ℤ)) := by
   intro hdvd

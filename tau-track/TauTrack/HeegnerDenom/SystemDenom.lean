@@ -6,6 +6,7 @@ module
 
 public import TauTrack.HeegnerDenom.FrobCongDenom
 public import TauTrack.HeegnerBridge.Congruence.BoundedDenom
+import all TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
 
 /-!
 # General `RingClassHeegnerPoints` system for modular parametrisations with denominators
