@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.RayValue
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Basic
 
 /-!
 # The ray generator and all its finite orders

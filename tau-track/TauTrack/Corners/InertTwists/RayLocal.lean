@@ -6,6 +6,9 @@ module
 
 public import TauTrack.Corners.InertTwists.RayJoint
 public import TauTrack.Corners.InertTwists.RayValue
+import all Mathlib.Basic.Real.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
 
 /-!
 # A degree-one prime from an embedded decomposition group
