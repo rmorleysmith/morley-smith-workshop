@@ -5,6 +5,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.LocalAnnihilator
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction
+import all TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RingClass.Field
+import all TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
+import all TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
+import all TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension
+import all TauCeti.NumberTheory.ClassFieldTheory.ClassField
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.NonsingularReduction
 
 /-!
 # Local annihilators for ring class derivatives
