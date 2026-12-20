@@ -4,6 +4,10 @@ Opened 20 December 2026. This folder is for statements that take theorems from t
 as explicit hypotheses, the checks in Lean that the families meet those theorems' hypotheses,
 and the documents and scripts that go with them. Nothing outside this folder imports it.
 
+[`Headline.lean`](Headline.lean) has the statements in one place, and
+[`docs/verification.md`](docs/verification.md) records how to check them and which checks were
+run.
+
 ## The question
 
 Let E be one of 17a1, 73a1, 89b1, 113a1, of prime level N. Let q ≡ 3 (mod 4) be a prime with N
@@ -51,6 +55,11 @@ Without `Cited`, for every member: Ш(W) is finite of odd order (`order17`, `ord
 | [`Progression.lean`](Progression.lean) | the primes q ≡ 431 (mod 99,845,896) meet all conditions for all four curves | no |
 | [`Sources.lean`](Sources.lean) | the four cited statements as propositions | defines it |
 | [`Criterion.lean`](Criterion.lean) | `parts_of_cited`: `Cited` gives `PrimaryParts`; the theorem above | as a hypothesis |
+| [`UnitCases.lean`](UnitCases.lean) | `unit17`, `unit73`, `unit89`, `unit113`: a member with \|B\| = 1 has #Ш(W) = 1 and strong BSD, from `KatoBound` and `AdditiveTwistFormula` | two of the four |
+| [`PrimeCases.lean`](PrimeCases.lean) | `prime_half`: a member with \|B\| a prime p ∤ 2Nq has #Ш(W) = p² and strong BSD, from `KatoBound`, `AdditiveTwistFormula` and one formula at p | three of the four |
+| [`ExampleAmplitudes.lean`](ExampleAmplitudes.lean), [`ExampleTraces.lean`](ExampleTraces.lean) | amplitudes of ten members and four traces of Frobenius, evaluated | no |
+| [`Examples.lean`](Examples.lean) | ten members with #Ш(W) = 1, 9 or 25 and strong BSD, each from the statements it uses | as hypotheses |
+| [`Headline.lean`](Headline.lean) | the statements in one place, for the Ш of the BSD statement: `Unconditional` with no hypotheses, `UnderCited` from `Cited`, three members | as a hypothesis |
 
 [`docs/family-facts-checks.md`](docs/family-facts-checks.md) lists the statements and axiom
 dependencies of the five modules of local facts.
@@ -143,8 +152,9 @@ Notes.
 * The lower bound at p = N. It matters only when N divides B.
 * At level 17 with q ≡ 3 (mod 8), the ordinary reduction of 17a1 at q is a hypothesis
   (`criterion17_of_ordinary`); it fails for six members with q < 3000.
-* No member's amplitude is evaluated in this folder, so no statement here names a number for
-  #Ш(W).
+* The amplitude is evaluated in Lean for ten members ([`Examples.lean`](Examples.lean),
+  [docs/examples-checks.md](docs/examples-checks.md)). For the other members the statements are
+  in terms of B.
 
 ## The members with q < 3000
 
@@ -169,9 +179,12 @@ meet the conditions, with |B| = 1, 3, 1, 3.
 
 ## Checks
 
-On 20 December 2026 the eight Lean modules of this folder were built with `lake build`, one
-module at a time under an 8 GB memory cap, in a separate checkout of this revision that reused
-compiled outputs of the unchanged modules they import. In the same checkout `#print axioms`
-reports `propext`, `Classical.choice` and `Quot.sound` only, for each of the sixty-six public
-theorems of the folder: eighteen in `Statement.lean`, thirty-nine in the five modules of local
-facts, and nine in `Sources.lean` and `Criterion.lean`.
+On 20 December 2026 the fourteen Lean modules of this folder were built with `lake build`, one
+module at a time under an 8 GB memory cap, in a separate checkout that reused compiled outputs
+of the unchanged modules they import. In that checkout `#print axioms` reports `propext`,
+`Classical.choice` and `Quot.sound` only, for each public theorem of the folder: sixty-six in
+the first eight modules, forty-one in the five modules of members, and fourteen in
+`Headline.lean`. The theorems of `Headline.lean` were also exported and checked by two
+checkers outside Lean, and the BSD statements were proved equal to those of
+`google-deepmind/formal-conjectures` against upstream's own file. The record, with hashes, is
+[docs/verification.md](docs/verification.md).

@@ -13048,3 +13048,34 @@ See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the 
   which R. Xu (arXiv:2609.38558, a preprint) proves without it; whether the two combine is not
   checked (External README). The four cited statements in Lean. The members of level 17 with q ≡ 3 (mod 8) at which 17a1 is
   supersingular.
+
+### 1.494 The family statements for the Ш of the BSD statement, ten members, and the check against upstream (20 Dec 2026)
+
+- **Status.** Proved in Lean (standard axioms only):
+  [Headline](../tau-track/TauTrack/External/Headline.lean),
+  [Examples](../tau-track/TauTrack/External/Examples.lean) and its four supporting modules (the
+  five modules of members are by ChatGPT), and
+  [upstream-check](../tau-track/upstream-check/README.md). The record of the checks is
+  [verification.md](../tau-track/TauTrack/External/docs/verification.md).
+- **Statement.** For every member W of the four families of §1.493, with B = |A/2| and Ш the
+  group `FormalConjectures.tateShafarevich W.toAffine` of the BSD statement. With no hypotheses
+  (`Unconditional`): W(ℚ) has two points and rank 0, weak BSD holds, L(W, 1)/Ω_W = B² with B odd,
+  Ш is finite of odd order, and strong BSD holds exactly when #Ш = B². From `Cited`
+  (`UnderCited`), under the conditions of §1.493: #Ш ∣ B², the quotient is a power of N, and
+  #Ш = B² with strong BSD when N ∤ B.
+- **Members.** Ten twists with the amplitude evaluated in Lean: #Ш = 1 from `KatoBound` and
+  `AdditiveTwistFormula` (17a1 by −7 and −431, 89b1 by −431), and #Ш = 9 or 25 with one more
+  formula at the prime dividing B (17a1 by −139 and −227, 73a1 by −431 and −631, 89b1 by −23,
+  113a1 by −431 and −59). `unit17`–`unit113` and `prime_half` are the general statements for
+  |B| = 1 and |B| prime.
+- **The statement of the conjecture.** `Bridge.lean` imports
+  `FormalConjectures/Millennium/BSD.lean` of `google-deepmind/formal-conjectures`, compiled
+  unchanged with this package's Lean and Mathlib, and proves
+  `FormalConjectures.StrongBSD E ↔ WeierstrassCurve.Affine.NumberField.StrongBSD E` by
+  reflexivity, with the same for `WeakBSD`, the BSD quotient and the definitions behind them. It
+  is a separate check run by a script, since upstream and Tau Ceti both declare
+  `WeierstrassCurve.realPeriod`.
+- **Checks outside Lean's own kernel.** The fourteen theorems of `Headline.lean` were exported
+  with lean4export and checked by con-leche and nanoda; `leanchecker-paranoid` replayed the
+  module.
+- **Open.** As in §1.493.
