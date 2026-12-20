@@ -5,6 +5,26 @@ public import TauTrack.BSDLadder.Rank37Integrals
 public import TauCeti.NumberTheory.ModularForms.LFunction.Order
 public import TauCeti.NumberTheory.ModularForms.LFunction.Sign
 public import Mathlib.Analysis.MellinTransform
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import all Mathlib.Analysis.BoxIntegral.Basic
+import all Mathlib.Analysis.MellinTransform
+import all Mathlib.FieldTheory.Galois.Basic
+import all Mathlib.MeasureTheory.Integral.Bochner.Basic
+import all Mathlib.MeasureTheory.Integral.Bochner.L1
+import all Mathlib.MeasureTheory.VectorMeasure.Integral
+import all Mathlib.NumberTheory.Chebyshev
+import all Mathlib.NumberTheory.Cyclotomic.Basic
+import all Mathlib.Probability.Kernel.Disintegration.CDFToKernel
+import all TauCeti.Analysis.Complex.UpperHalfPlane.ResToImagAxis
+import all TauCeti.NumberTheory.ModularForms.Fricke.Matrix
+import all TauCeti.NumberTheory.ModularForms.LFunction.FunctionalEquation
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.BSDLadder.Newform37
+import all TauTrack.BSDLadder.Newform37Shells
+import all TauTrack.S52.Cusp37
+import Aesop.Search.Queue
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 
 /-!
 # `L′(f₃₇, 1) ≠ 0`: the analytic rank of `newform37` is one

@@ -3,6 +3,7 @@ module
 public import TauTrack.S75.GaussianCM
 public import TauTrack.S62.GaloisTate
 public import TauCeti.AlgebraicGeometry.EllipticCurve.CurveX3SubX
+import all TauCeti.AlgebraicGeometry.EllipticCurve.CurveX3SubX
 
 /-!
 # The `ℓ`-adic realisation of `NS(E_i × E_i)` and the genuine Galois action on classes
@@ -214,7 +215,7 @@ end Realisation
 section Rat
 
 /-- `y² = x³ − x` is in short normal form. -/
-instance isShortNF_curveX3SubX : (CurveX3SubX.curve ℚ).IsShortNF :=
+@[no_expose] instance isShortNF_curveX3SubX : (CurveX3SubX.curve ℚ).IsShortNF :=
   ⟨rfl, rfl, rfl⟩
 
 /-- `ℚ̄` contains a square root of `−1`. -/

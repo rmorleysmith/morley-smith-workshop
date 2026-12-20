@@ -6,6 +6,30 @@ public import TauTrack.BSDLadder.Newform389Blocks3
 public import TauTrack.BSDLadder.Newform389Blocks4
 public import TauTrack.BSDLadder.Newform389Blocks5
 public import TauTrack.BSDLadder.Newform37
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.AtkinLehner
+import all TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.PrimePower
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Action
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Operators
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.BSDLadder.Newform389Lattices
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 
 /-!
 # The newform of level 389 as `½ Σ vₖ θₖ`, a TauCeti `Newform 389 2`
@@ -351,7 +375,7 @@ theorem f389χ_mem_cuspFormsNew :
 /-! ### The newform -/
 
 /-- **`½ Σ vₖ θₖ` as a TauCeti newform of level 389, weight 2, trivial nebentypus.** -/
-def newform389 : Newform 389 2 where
+@[no_expose] def newform389 : Newform 389 2 where
   toEigenformAwayFromLevel := EigenformAwayFromLevel.ofForallPrime f389χ.property f389χ_ne_zero
     fun p _ _ ↦ heckeGen_f389χ_eq_smul p
   isNew := f389χ_mem_cuspFormsNew

@@ -3,6 +3,17 @@ module
 public import TauTrack.S56.RungForms
 public import TauTrack.S69.Eta26Hecke
 public import Mathlib.Tactic.NormNum.LegendreSymbol
+import all TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
+import all TauCeti.NumberTheory.ModularForms.Fricke.Normalized
+import all TauCeti.NumberTheory.ModularForms.LFunction.FunctionalEquation
+import all TauCeti.NumberTheory.ModularForms.ThetaSeries.Nebentypus
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import all TauTrack.S54.Gauss32
+import all TauTrack.S69.Eta26Series
+import all TauTrack.S69.ThetaCoeffs
 
 /-!
 # `f₂ = η(2z)³η(6z)³` as a cusp form of weight 3 on `Γ₁(12)` with nebentypus `χ₋₃`

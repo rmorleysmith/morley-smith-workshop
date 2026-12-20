@@ -928,6 +928,15 @@ import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.RingTheory.IsAdjoinRoot
 import Mathlib.RingTheory.ZMod.UnitsCyclic
 import TauCeti.Data.ZMod.Two
+import all Mathlib.Algebra.MonoidAlgebra.Defs
+import all Mathlib.Algebra.Polynomial.Eval.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Finsupp.Defs
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.RingTheory.OreLocalization.Basic
+import all Mathlib.SetTheory.ZFC.PSet
 
 /-!
 # Level-11 Hecke Kronecker Congruence `Ψ_ℓ, Ψ_ℓ^Y ∈ ℤ[1/30][X, Y][T]`
@@ -3675,7 +3684,7 @@ private theorem curve_identity_series :
   rw [← HahnSeries.coeff_mapRingHom ringHomToComplex,
     ← HahnSeries.coeff_mapRingHom ringHomToComplex, hCeq]
 
-private noncomputable def curveE {R : Type*} [CommRing R] : Polynomial R :=
+noncomputable def curveE {R : Type*} [CommRing R] : Polynomial R :=
   Polynomial.X ^ 3 - Polynomial.X ^ 2 - Polynomial.C 10 * Polynomial.X - Polynomial.C 20
 
 private theorem map_curveE {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) :
@@ -3834,7 +3843,7 @@ private theorem coeff_kronecker_poly {R : Type*} [CommRing R] {ℓ : ℕ} (hℓ2
 
 /-! ### Choosing normal-form coefficients for `heckePoly` of `X` and `Y` -/
 
-private theorem exists_hecke_normalForm {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓ13 : 13 ≤ ℓ)
+theorem exists_hecke_normalForm {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓ13 : 13 ≤ ℓ)
     {f : ℍ → ℂ} (hf_hol : MDiff f)
     (hf_inv : ∀ γ ∈ Gamma0 11, ∀ τ : ℍ, f (γ • τ) = f τ)
     (hf_mer : MeromorphicAt (cuspFunction 1 f) 0)

@@ -7,6 +7,18 @@ public import TauTrack.S48.EtaCongruence
 public import TauTrack.S51.EtaQuotientPrime
 public import TauCeti.NumberTheory.ModularForms.Degeneracy
 public import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+import all Mathlib.Combinatorics.Enumerative.Pentagonal.Basic
+import all Mathlib.Order.Interval.Finset.Defs
+import all TauTrack.Heegner.Level37Tables
+import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
+import TauCeti.FieldTheory.Separable.GeometricallyReduced
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
+import TauCeti.LinearAlgebra.RootSystem.DynkinType
+import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import TauCeti.NumberTheory.BinaryQuadraticForm.Basic
+import TauCeti.NumberTheory.LocalField.Unramified.Basic
+import TauCeti.NumberTheory.Supernatural
+import TauCeti.RingTheory.Valuation.ValuativeRel.Extension
 
 /-!
 # Eta products, `E₄(z)`, `E₄(37z)` and `θ_A − θ_B` as modular forms on `Γ₀(37)`

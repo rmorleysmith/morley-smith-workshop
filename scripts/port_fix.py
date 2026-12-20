@@ -137,7 +137,7 @@ for b in blocks:
                 unres[f].append('exported rfl: no `:= rfl` found'); break
         continue
     # (f) an exported definition body that needs an unexposed imported definition
-    if re.search(r'definitional|Type mismatch|not exposed|tactic failed|failed to synthesize', msg):
+    if re.search(r'definitional|Type mismatch|type mismatch|not exposed|tactic failed|failed to synthesize', msg):
         ln = int(re.match(r'error: (?:\./)*TauTrack/\S+?\.lean:(\d+):', b).group(1))
         P = os.path.join(ROOT, f); src = open(P).read().split('\n')
         for i in range(ln - 1, max(ln - 300, -1), -1):
