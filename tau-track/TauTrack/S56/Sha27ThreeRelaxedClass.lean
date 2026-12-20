@@ -1,6 +1,43 @@
 module
 
 public import TauTrack.S56.Sha27ThreeRelaxed
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Restriction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Unramified
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.FieldTheory.GaloisCohomology.Coefficients
+import all TauCeti.FieldTheory.GaloisCohomology.Kummer
+import all TauCeti.NumberTheory.DedekindDomain.Kummer.SelmerGroup
+import all TauCeti.NumberTheory.LocalField.Unramified.Cohomology
+import all TauCeti.NumberTheory.NumberField.Global.Places.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauTrack.S52.Rank27
+import all TauTrack.S56.Sha27ThreeAdic
+import all TauTrack.S56.Sha27ThreeKummerGroup
+import all TauTrack.S56.Sha27ThreeSelmerKummer
+import all TauTrack.S56.Sha27ThreeMuEquiv
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import Mathlib.Algebra.Homology.Embedding.AreComplementary
+import Mathlib.Algebra.Module.LinearMap.FiniteRange
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.CategoryTheory.Localization.CalculusOfFractions
+import Mathlib.FieldTheory.Minpoly.IsConjRoot
+import Mathlib.Geometry.Manifold.Diffeomorph
+import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import Mathlib.LinearAlgebra.Matrix.ElementaryRowOperations
+import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
+import Mathlib.SetTheory.ZFC.PSet
+import Mathlib.Topology.MetricSpace.MetricSeparated
+import TauCeti.CategoryTheory.Exact.Equivalence
+import TauCeti.GroupTheory.AlmostConjugate
+import all TauTrack.S56.Sha27ThreeSelmerKummer
+import all TauTrack.S56.Sha27ThreeMuEquiv
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 
 /-!
 # The class `ε_*⁻¹ κ(3)` at the primes `v ≠ 3`
@@ -48,7 +85,7 @@ noncomputable def muThreeInv :
 
 theorem h1MuThree_symm_apply (y : H1 (AbsoluteGaloisGroup ℚ) (KummerCoeff ℚ phi27.degree)) :
     h1MuThree.symm y = explicitCoeff1 _ _ muThreeInv continuous_of_discreteTopology y :=
-  rfl
+  by rfl
 
 /-- **`μ_n(Kˢ) → μ_n(Lˢ)` is bijective** when `n` is invertible in both fields. -/
 theorem kummerCoeffBaseChange_bijective {K L : Type*} [Field K] [Field L] [Algebra K L]

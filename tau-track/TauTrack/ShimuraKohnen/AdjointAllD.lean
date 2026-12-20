@@ -4,6 +4,7 @@ public import TauTrack.ShimuraKohnen.GaussAllD
 public import TauTrack.ShimuraKohnen.AdjointD
 public import TauTrack.ShimuraKohnen.AdjointUnfold
 public import TauTrack.ShimuraKohnen.AdjointValue
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Split.Classes
 
 /-!
 # Level-`D²` adjoint Fourier coefficient for all negative fundamental discriminants `D < 0`

@@ -10,6 +10,112 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightOne.Const
 public import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
 public import TauCeti.NumberTheory.ModularForms.Twist.Basic
 public import TauCeti.NumberTheory.ModularForms.LFunction.EulerProduct
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Cotangent
+public import TauCeti.NumberTheory.ModularForms.Petersson.Adjoint
+import all Mathlib.Algebra.Group.Subgroup.Defs
+import all Mathlib.Algebra.Group.Subgroup.Map
+import all Mathlib.Algebra.Ring.Parity
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import all Mathlib.Analysis.BoxIntegral.Basic
+import all Mathlib.Analysis.BoxIntegral.Partition.Measure
+import all Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Data.Fintype.Defs
+import all Mathlib.Data.Quot
+import all Mathlib.FieldTheory.Galois.Basic
+import all Mathlib.Geometry.Euclidean.Volume.Def
+import all Mathlib.GroupTheory.GroupAction.ConjAct
+import all Mathlib.GroupTheory.Index
+import all Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import all Mathlib.MeasureTheory.Integral.Bochner.Basic
+import all Mathlib.MeasureTheory.Integral.Bochner.L1
+import all Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+import all Mathlib.MeasureTheory.VectorMeasure.Integral
+import all Mathlib.NumberTheory.Cyclotomic.Basic
+import all Mathlib.NumberTheory.DirichletCharacter.Basic
+import all Mathlib.NumberTheory.GaussSum
+import all Mathlib.NumberTheory.LSeries.DirichletContinuation
+import all Mathlib.NumberTheory.Modular
+import all Mathlib.NumberTheory.ModularForms.Basic
+import all Mathlib.NumberTheory.MulChar.Basic
+import all Mathlib.Probability.Kernel.Disintegration.CDFToKernel
+import all Mathlib.Topology.Defs.Filter
+import all TauCeti.Algebra.Module.Primitive.Basic
+import all TauCeti.Analysis.Calculus.ContDiff.FaaDiBruno
+import all TauCeti.Analysis.Contour.Residue.Basic
+import all TauCeti.Geometry.Hodge.Decomposition
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.GroupTheory.Index.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Adjugate
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Basic
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Convolution.Basic
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Content
+import all TauCeti.NumberTheory.DirichletCharacter.GeneralizedBernoulli
+import all TauCeti.NumberTheory.HeckeRing.Basic
+import all TauCeti.NumberTheory.HeckeRing.GLn.Diagonal.Basic
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
+import all TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightOne.Normalized
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Operators
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.ModularForms.Petersson.Basic
+import all TauCeti.NumberTheory.ModularForms.Petersson.FiniteIndex
+import all TauCeti.NumberTheory.ModularForms.ThetaSeries.Nebentypus
+import all TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+import all TauCeti.NumberTheory.ModularForms.Twist.Basic
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Residue
+import all TauTrack.Cohomology.Presentation
+import all TauTrack.Haberland.ShearGreen
+import all TauTrack.RankinSelberg.CosetSum
+import all TauTrack.RankinSelberg.Kernel
+import all TauTrack.S54.Gauss32
+import all TauTrack.S69.CosetPairs
+import all TauTrack.S69.LocalRankin
+import all TauTrack.S69.PairingWeight
+import all TauTrack.S69.PrimitiveSplit
+import all TauTrack.S69.ShimuraLink
+import all TauTrack.S69.ShimuraUnfold
+import all TauTrack.S69.StripPair
+import all TauTrack.S69.TwistFE
+import all TauTrack.S69.TwistTheta
+import all TauTrack.S69.UnfoldGamma0
+import all TauTrack.ShimuraKohnen.ThetaKernel
+import all TauTrack.Siegel.Form
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import all TauTrack.Zeros.EisensteinTheta
+import Aesop.Search.Queue
+import TauCeti.Analysis.Complex.Fuchsian.Elliptic.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Analysis.Fourier.ZMod
+import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
+import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent
+import TauCeti.GroupTheory.Finiteness
+import TauCeti.GroupTheory.GroupAction.Orbit.Card
+import TauCeti.GroupTheory.Index.Indicator
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import TauCeti.MeasureTheory.Group.Measure
+import TauCeti.NumberTheory.DirichletCharacter.LFunction.Basic
+import TauCeti.NumberTheory.DirichletCharacter.LFunction.Conjugate
+import TauCeti.NumberTheory.DirichletCharacter.LFunction.Cotangent
+import TauCeti.NumberTheory.DirichletCharacter.LFunction.Entire
+import TauCeti.NumberTheory.DirichletCharacter.Quadratic.LegendreTwist
+import TauCeti.NumberTheory.LSeries.Moebius
+import TauCeti.NumberTheory.LSeries.Quadratic.Character
+import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Character
+import TauCeti.NumberTheory.ModularForms.CuspFormSubmodule
+import TauCeti.NumberTheory.ModularForms.FiniteDimensional
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.LogDerivPV
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.NonCorner.Basic
+import TauCeti.NumberTheory.ModularForms.Twist.Hecke
+import TauCeti.NumberTheory.RamificationInertia.Galois
 
 /-!
 # Uniform analytic Rankin–Selberg theorem at `s = 1` (Gross 1987, §§7–8)
@@ -74,7 +180,7 @@ theorem peterssonInnerCosetsMF_def
 theorem peterssonInnerCosetsMF_coe_cuspForm
     (f g : CuspForm (Γ.map (mapGL ℝ)) k) :
     peterssonInnerCosetsMF f (g : ModularForm (Γ.map (mapGL ℝ)) k) =
-      CuspForm.peterssonInnerCosets f g := rfl
+      CuspForm.peterssonInnerCosets f g := by rfl
 
 @[simp]
 theorem peterssonInnerCosetsMF_zero_right (f : CuspForm (Γ.map (mapGL ℝ)) k) :
@@ -420,7 +526,7 @@ private lemma isFiniteRelIndex_of_le {G : Type*} [Group G] {H K : Subgroup G} (h
   ⟨fun h ↦ Subgroup.FiniteIndex.index_ne_zero
     (by rw [← Subgroup.relIndex_mul_index hle, h, zero_mul])⟩
 
-private lemma isFiniteRelIndex_Gamma0_map {N M : ℕ} [NeZero N] [NeZero M] (hNM : N ∣ M) :
+lemma isFiniteRelIndex_Gamma0_map {N M : ℕ} [NeZero N] [NeZero M] (hNM : N ∣ M) :
     ((Gamma0 M).map (mapGL ℝ)).IsFiniteRelIndex ((Gamma0 N).map (mapGL ℝ)) :=
   (isFiniteRelIndex_of_le (Gamma0_le_Gamma0_of_dvd hNM)).map (mapGL ℝ)
 
@@ -2557,7 +2663,7 @@ private theorem isKernel_rsKernel {N : ℕ} [NeZero N] {D : ℤ} [NeZero D.natAb
 /-! ### The integrated theta function `rsTheta` and strong FE pair `rsFEPair` -/
 
 /-- The integrand `pairing 1 Θ_K f z * y⁻¹ * G_φ(M z, t)` on `D_M`. -/
-private noncomputable def rsThetaIntegrand {N : ℕ} [NeZero N] {D : ℤ} [NeZero D.natAbs]
+noncomputable def rsThetaIntegrand {N : ℕ} [NeZero N] {D : ℤ} [NeZero D.natAbs]
     (hD_fund : Int.IsFundamentalDiscr D) (f : CuspForm ((Gamma0 N).map (mapGL ℝ)) 2)
     (φ : ZMod (N * D.natAbs) × ZMod (N * D.natAbs) → ℂ) (t : ℝ) (z : ℍ) : ℂ :=
   pairing 1 (thetaK hD_fund) f z * ((z.im : ℂ))⁻¹ * thetaFE (scalePt (N * D.natAbs) z) φ t
@@ -2737,7 +2843,7 @@ private theorem measurable_rsTheta {N : ℕ} [NeZero N] {D : ℤ} [NeZero D.natA
     StronglyMeasurable (rsTheta hD_fund f φ) :=
   (measurable_rsThetaIntegrand hD_fund f φ).stronglyMeasurable.integral_prod_right'
 
-private theorem rsTheta_inv {N : ℕ} [NeZero N] {D : ℤ} [NeZero D.natAbs]
+theorem rsTheta_inv {N : ℕ} [NeZero N] {D : ℤ} [NeZero D.natAbs]
     (hD_fund : Int.IsFundamentalDiscr D) (f : CuspForm ((Gamma0 N).map (mapGL ℝ)) 2)
     (φ : ZMod (N * D.natAbs) × ZMod (N * D.natAbs) → ℂ) {x : ℝ} (hx : 0 < x) :
     rsTheta hD_fund f φ (1 / x) =
@@ -2792,7 +2898,7 @@ private theorem isBigO_rsTheta {N : ℕ} [NeZero N] {D : ℤ} [NeZero D.natAbs]
         rw [hpow]; ring
     _ ≤ S * ((N * D.natAbs : ℕ) : ℝ) * (Real.sqrt π)⁻¹ * (Kn * A ^ (n : ℝ)) * t ^ r := by gcongr
 
-private theorem locallyIntegrableOn_rsTheta {N : ℕ} [NeZero N] {D : ℤ} [NeZero D.natAbs]
+theorem locallyIntegrableOn_rsTheta {N : ℕ} [NeZero N] {D : ℤ} [NeZero D.natAbs]
     (hD_fund : Int.IsFundamentalDiscr D) (f : CuspForm ((Gamma0 N).map (mapGL ℝ)) 2)
     (φ : ZMod (N * D.natAbs) × ZMod (N * D.natAbs) → ℂ) :
     LocallyIntegrableOn (rsTheta hD_fund f φ) (Ioi 0) := by

@@ -3,6 +3,9 @@ module
 public import TauTrack.Kolyvagin.GlobalFrobenius
 public import TauTrack.Kolyvagin.LocalGlobal
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
 
 /-!
 # The local square at a place of a quadratic extension

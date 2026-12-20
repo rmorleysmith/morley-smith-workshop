@@ -30,7 +30,7 @@ Tooling
 ## Rounds
 - Round 1: 35 failing files. Round 2: 24. Round 3: 635 listed (41 build cycles, fixed). Round 4: 22.
   Round 5: 20. Round 6: 13. Round 7: 11. Round 8: 11. Round 9: 13. Round 10: 11. Round 11: 16.
-  Round 12: 16. Round 13: 10. Round 14: 13 (764 of 1857 compiled, rest blocked). Round 15: 5 (777). Round 16: 15 (828). Round 17: 10 (840). Round 18: 10 (862). Round 19: 10 (889). Round 20: 4 (909; LocalInvolution compiled after the other agent's fix).
+  Round 12: 16. Round 13: 10. Round 14: 13 (764 of 1857 compiled, rest blocked). Round 15: 5 (777). Round 16: 15 (828). Round 17: 10 (840). Round 18: 10 (862). Round 19: 10 (889). Round 20: 4 (909; LocalInvolution compiled after the other agent's fix).amp; Round 21: 6 (919).
 - Count script: `/tmp/.../count.py failN.txt` = closure modules neither failing nor importing a failing one.
 
 ## Files left unfixed
@@ -56,7 +56,7 @@ Tooling
 ## Proof repairs beyond imports / visibility
 - HodgeRho/FourfoldClasses `trace_eq` proof: deleted `rw [Representation.norm, map_sum]` — with
   `import all Mathlib.RepresentationTheory.Basic` the preceding `simp [GroupAlgebra.average]` already
-  unfolds and distributes the norm (statement unchanged).
+  unfolds and distributes the norm (statement unchanged). Same repair in HodgeRho/WedgeMonomial (line 396).
 - `:= rfl` → `:= by rfl` (class d), 24 proofs, e.g. Braiding/LatticeTheta, BSDLadder/{Newform11,
   Newform37, Newform389, NewformHalfDiff, PrimeLevelNewform, Rank37Derivative, Rank389Mellin,
   Curve17a1, Curve19a1}, FontaineLaffaille/{WildGalois, SupersingularFormal, OrdinaryFormal},

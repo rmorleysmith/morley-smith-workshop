@@ -393,7 +393,6 @@ theorem finrank_invariantsK [CharZero k] (h : Stable 𝒯) (H : Subgroup (ZMod 1
     invertibleOfNonzero (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
   rw [← (Representation.isProj_averageMap ((signRepK k h).comp H.subtype)).trace]
   simp [GroupAlgebra.average]
-  rw [Representation.norm, map_sum]
   simp only [MonoidHom.comp_apply, Subgroup.coe_subtype, trace_signRepK]
   exact (Finset.sum_subtype _ (fun x ↦ by simp) (fun a ↦ (traceZ 𝒯 (move a) : k))).symm
 

@@ -1,6 +1,50 @@
 module
 
 public import TauTrack.ShimuraKohnen.GaussAllD
+import all Mathlib.Computability.TuringMachine.Config
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.RingTheory.Coprime.Basic
+import all Mathlib.Tactic.Linter.Style
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Basic
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Character
+import all TauCeti.NumberTheory.Multiquadratic.Legendre.PrimeDiscriminant.Character
+import all TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Basic
+import all TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Even
+import all TauCeti.NumberTheory.Multiquadratic.Prime.Discriminants
+import all TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.Basic
+import all TauCeti.NumberTheory.Multiquadratic.Quadratic.GenusCharacter.BinaryForm
+import all TauTrack.Braiding.Parity
+import all TauTrack.Braiding.RankOneCondense
+import all TauTrack.S54.Gauss32
+import all TauTrack.S69.PairingWeight
+import all TauTrack.ShimuraKohnen.GaussSign
+import all TauTrack.ShimuraKohnen.KernelPoisson
+import all TauTrack.ShimuraKohnen.PlusCuspBound
+import all TauTrack.ShimuraKohnen.ThetaKernel
+import all TauTrack.ShimuraKohnen.TwistAllD
+import all TauTrack.ShimuraKohnen.TwistLocal
+import all TauTrack.ShimuraKohnen.TwistPoisson
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import all TauTrack.Siegel.PlusSpaceLevelImage
+import all TauTrack.Siegel.PlusSpaceLevelRank
+import TauCeti.Algebra.Group.Coprime
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Data.Int.Progression
+import TauCeti.Data.ZMod.BinaryQuadraticForm
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.NumberTheory.LcmUpto
+import TauCeti.NumberTheory.PrimeCounting
+import TauCeti.RingTheory.Ideal.Quotient.DedekindDomain
+import TauCeti.RingTheory.LocalRing.Basic
+import TauCeti.RingTheory.Polynomial.DegreeLT
+import TauCeti.RingTheory.StableRange.Commutative
 
 /-!
 # Uniform positive fundamental discriminants `D > 0` (including `D = 1`)
