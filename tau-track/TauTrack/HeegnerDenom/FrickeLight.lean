@@ -8,6 +8,7 @@ public import TauTrack.HeegnerDenom.SystemDenom
 public import TauTrack.HeegnerDenom.BaseOneCoord
 public import TauTrack.BSDBridge.StrongBSDTamagawa
 public import TauTrack.PeriodBridge.CentralValue
+import all TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
 
 /-!
 # Light Fricke–Bézout Heegner systems and Strong BSD packaging from `HeckeBaseOne`

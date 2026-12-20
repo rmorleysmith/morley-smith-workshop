@@ -7,6 +7,19 @@ module
 public import TauTrack.Level73.Instance73
 public import TauTrack.Level73.BaseCert73
 public import TauTrack.HeegnerBridge.Instances.SplitNeg2
+import all Mathlib.SetTheory.ZFC.PSet
+import TauCeti.Algebra.Algebra.Subalgebra.Adjoin
+import TauCeti.Algebra.WordFiltration.Basic
+import TauCeti.FieldTheory.Minpoly
+import TauCeti.RingTheory.Etale.FlatUnramified
+import TauCeti.RingTheory.IntegralClosure.IntegralRestrict
+import TauCeti.RingTheory.Norm.Congruence
+import TauCeti.RingTheory.Norm.Henselian
+import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import TauCeti.RingTheory.RamificationInertia.Unramified
+import TauCeti.RingTheory.Semisimple.DoubleCentralizer
+import TauCeti.RingTheory.TensorProduct.Free
+import TauCeti.RingTheory.Unramified.Section.Idempotent
 
 /-!
 # The CM base point of `73a1` over `Kneg2 = ℚ(√−2)`
@@ -185,7 +198,7 @@ theorem hlat_bot_73 :
 /-- `γ₇₃ = (−1 0; 6 −1) ∈ SL₂(ℤ)` satisfying `γ₇₃ • i√2 = τ₁`. -/
 def gamma73Neg2 : SL(2, ℤ) := ⟨!![-1, 0; 6, -1], by norm_num [Matrix.det_fin_two_of]⟩
 
-private def tMinusTwelve : SL(2, ℤ) := ⟨!![1, -12; 0, 1], by norm_num [Matrix.det_fin_two_of]⟩
+def tMinusTwelve : SL(2, ℤ) := ⟨!![1, -12; 0, 1], by norm_num [Matrix.det_fin_two_of]⟩
 
 private theorem denom_gamma73Neg2 : denom gamma73Neg2 tau0Neg2 = 6 * s2C - 1 := by
   rw [ModularGroup.denom_apply, coe_tau0Neg2]

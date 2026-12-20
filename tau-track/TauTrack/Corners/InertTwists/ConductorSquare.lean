@@ -39,7 +39,7 @@ variable {K : Type} [Field K]
   [FiniteDimensional K D] [IsAbelianGalois K D]
   (ab : A ≤ B) (ac : A ≤ C) (bd : B ≤ D) (cd : C ≤ D)
 
-private def restrictKernel :
+def restrictKernel :
     (abelianGalProj cd).ker →* (abelianGalProj ab).ker where
   toFun σ := ⟨abelianGalProj bd σ.val, by
     rw [MonoidHom.mem_ker, abelianGalProj_comp, ← abelianGalProj_comp ac cd,
@@ -47,7 +47,7 @@ private def restrictKernel :
   map_one' := Subtype.ext (map_one _)
   map_mul' _ _ := Subtype.ext (map_mul _ _ _)
 
-private theorem transpose_bijective
+theorem transpose_bijective
     (h : Function.Bijective (restrictKernel ab ac bd cd)) :
     Function.Bijective (restrictKernel ac ab cd bd) := by
   constructor
@@ -85,7 +85,7 @@ variable {K : Type} [Field K] [NumberField K] [IsTotallyComplex K]
   (w : HeightOneSpectrum (𝓞 K)) (hw : w.asIdeal = Ideal.span {(r : 𝓞 K)})
 
 include hK hd he hr hw in
-private theorem inert_bijective :
+theorem inert_bijective :
     Function.Bijective (restrictKernel
       (ringClassFieldOf_le hK (show f ∣ g by rw [he]; exact dvd_mul_right _ _))
       (ringClassFieldOf_le hK (dvd_mul_left f q))

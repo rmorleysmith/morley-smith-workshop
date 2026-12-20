@@ -5,6 +5,44 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.HeegnerDenom.BridgeOfA
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Analysis.Complex.Periodic
+import all Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
+import all Mathlib.Analysis.Meromorphic.Basic
+import all Mathlib.Data.Set.Defs
+import all Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import all Mathlib.NumberTheory.ModularForms.QExpansion
+import all Mathlib.Topology.Defs.Basic
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Laurent
+import all TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
+import all TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
+import all TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
+import all TauCeti.RingTheory.Huber.Basic
+import all TauTrack.Heegner.CMPoints
+import all TauTrack.HeegnerBridge.Instances.GenusOneFricke
+import all TauTrack.HeegnerBridge.SystemConj
+import all TauTrack.HeegnerBridge.Trace
+import all TauTrack.HeegnerDenom.Bridge
+import all TauTrack.HeegnerDenom.BridgeOfA
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Manin.LevelN
+import all TauTrack.PeriodBridge.Basic
+import all TauTrack.PeriodBridge.EichlerFricke
+import all TauTrack.S54.Gauss32
+import TauCeti.Algebra.Order.Group.ConvexSubgroup
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.Chord
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Divisor.InvariantDifferential
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.FixedField
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.IsAlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.UnramifiedTorsion
+import TauCeti.AlgebraicGeometry.EllipticCurve.Legendre
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.AdditionLaw.LocalRing
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Cover
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.LateDiscriminant
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Analysis.Contour.Residue.RegularPart
+import TauCeti.Analysis.Meromorphic.Conj
 
 /-!
 # Constructing `DenomBridge` from `A = x · d²` alone for ANY rational `fr.T₀`
@@ -61,10 +99,10 @@ private theorem analyticOnNhd_eichler' (f : CuspForm ((Gamma0 N).map (mapGL ℝ)
     fun _ hz ↦ (hasDerivAt_eichler f hz).differentiableAt.differentiableWithinAt
   exact hd.analyticOnNhd isOpen_H'
 
-private def weightedR' (W : WeierstrassCurve ℚ) (A d : ℂ) : ℂ :=
+def weightedR' (W : WeierstrassCurve ℚ) (A d : ℂ) : ℂ :=
   4 * A ^ 3 + (W.b₂ : ℂ) * A ^ 2 * d ^ 2 + 2 * (W.b₄ : ℂ) * A * d ^ 4 + (W.b₆ : ℂ) * d ^ 6
 
-private theorem weightedR'_eq_weierstrassP_poly (W : WeierstrassCurve ℚ) [W.IsElliptic]
+theorem weightedR'_eq_weierstrassP_poly (W : WeierstrassCurve ℚ) [W.IsElliptic]
     (A d : ℂ) :
     weightedR' W A d =
       4 * (A + (W.b₂ : ℂ) / 12 * d ^ 2) ^ 3 -
@@ -88,11 +126,11 @@ private theorem weighted_eq_of_sq_eq_weightedR' (W : WeierstrassCurve ℚ) (A Yd
   rw [hb₂, hb₄, hb₆] at hsq
   linear_combination hsq / 4
 
-private def ydRaw' (base : PeriodBridge N W) (d : ℍ → ℂ) (τ : ℍ) : ℂ :=
+def ydRaw' (base : PeriodBridge N W) (d : ℍ → ℂ) (τ : ℍ) : ℂ :=
   ℘'[periodPair W] (eichler base.f τ) * d τ ^ 3
 
 open scoped Classical in
-private def ydExt' (base : PeriodBridge N W) (d : ℍ → ℂ) (τ : ℍ) : ℂ :=
+def ydExt' (base : PeriodBridge N W) (d : ℍ → ℂ) (τ : ℍ) : ℂ :=
   if eichler base.f τ ∈ (periodPair W).lattice then
     limUnder (𝓝[≠] (τ : ℂ)) (ydRaw' base d ∘ ofComplex)
   else
@@ -301,7 +339,7 @@ private theorem mdiff_ydExt'
       · rfl
     exact ((hdiff_at z₀ hz₀ hnot_z₀).congr_of_eventuallyEq hagree).differentiableWithinAt
 
-private theorem ydExt'_smul
+theorem ydExt'_smul
     (base : PeriodBridge N W) (d A : ℍ → ℂ) (hd : IsGamma0Fn N ℚ d) (hA_mdiff : MDiff A)
     (U : Set ℂ) (hU_closure : ∀ τ : ℍ, (τ : ℂ) ∈ closure U)
     (hA_U : ∀ z ∈ U,
@@ -372,7 +410,7 @@ private theorem ydExt'_smul
     (hcont_r.tendsto.mono_left nhdsWithin_le_nhds)
   simpa [Function.comp_apply, ofComplex_apply] using heq
 
-private theorem ydExt'_sq_eq_weightedR'
+theorem ydExt'_sq_eq_weightedR'
     (base : PeriodBridge N W) (d A : ℍ → ℂ) (hd_mdiff : MDiff d) (hA_mdiff : MDiff A)
     (U : Set ℂ) (hU_closure : ∀ τ : ℍ, (τ : ℂ) ∈ closure U)
     (hA_U : ∀ z ∈ U,
@@ -537,7 +575,7 @@ private theorem mer_and_coeff_rat_chord (W : WeierstrassCurve ℚ) (x₀ y₀ : 
       (mer_and_coeff_rat_const W.a₃)
   exact ⟨hXnew_mc, hYnew_mc⟩
 
-private theorem fricke_cusp_rat_T0
+theorem fricke_cusp_rat_T0
     (base : PeriodBridge N W) (fr : base.FrickeRelation (-1))
     (d A C : ℍ → ℂ) (hd : IsGamma0Fn N ℚ d)
     (hA_mc : MeromorphicAt (cuspFunction 1 A) 0 ∧
@@ -668,7 +706,7 @@ private theorem fricke_cusp_rat_T0
 automatically builds `C = y · d³` by Riemann's removable singularity theorem and automatically
 proves the Fricke cusp meromorphicity and rationality for both `A` and `C` via the rational
 chord-addition formula for `P ↦ −P + T₀`. -/
-def DenomBridge.ofA_of_rat_T0
+@[no_expose] def DenomBridge.ofA_of_rat_T0
     (base : PeriodBridge N W) (fr : base.FrickeRelation (-1))
     (d A : ℍ → ℂ) (hd : IsGamma0Fn N ℚ d)
     (hA_mdiff : MDiff A)
@@ -771,21 +809,21 @@ theorem DenomBridge.ofA_of_rat_T0_base
     (base : PeriodBridge N W) (fr : base.FrickeRelation (-1))
     (d A : ℍ → ℂ) (hd hA_mdiff hA_inv hA_mer hA_coeff hd_ev hdf_ev hx_ne U hU_closure hA_U C₀ hC₀_mer hC₀_ev) :
     (DenomBridge.ofA_of_rat_T0 base fr d A hd hA_mdiff hA_inv hA_mer hA_coeff hd_ev hdf_ev hx_ne
-      U hU_closure hA_U C₀ hC₀_mer hC₀_ev).base = base := rfl
+      U hU_closure hA_U C₀ hC₀_mer hC₀_ev).base = base := by rfl
 
 @[simp]
 theorem DenomBridge.ofA_of_rat_T0_d
     (base : PeriodBridge N W) (fr : base.FrickeRelation (-1))
     (d A : ℍ → ℂ) (hd hA_mdiff hA_inv hA_mer hA_coeff hd_ev hdf_ev hx_ne U hU_closure hA_U C₀ hC₀_mer hC₀_ev) :
     (DenomBridge.ofA_of_rat_T0 base fr d A hd hA_mdiff hA_inv hA_mer hA_coeff hd_ev hdf_ev hx_ne
-      U hU_closure hA_U C₀ hC₀_mer hC₀_ev).d = d := rfl
+      U hU_closure hA_U C₀ hC₀_mer hC₀_ev).d = d := by rfl
 
 @[simp]
 theorem DenomBridge.ofA_of_rat_T0_A
     (base : PeriodBridge N W) (fr : base.FrickeRelation (-1))
     (d A : ℍ → ℂ) (hd hA_mdiff hA_inv hA_mer hA_coeff hd_ev hdf_ev hx_ne U hU_closure hA_U C₀ hC₀_mer hC₀_ev) :
     (DenomBridge.ofA_of_rat_T0 base fr d A hd hA_mdiff hA_inv hA_mer hA_coeff hd_ev hdf_ev hx_ne
-      U hU_closure hA_U C₀ hC₀_mer hC₀_ev).A = A := rfl
+      U hU_closure hA_U C₀ hC₀_mer hC₀_ev).A = A := by rfl
 
 end BuildFromARat
 

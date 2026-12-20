@@ -5,6 +5,25 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.RelativeTrace
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.FieldTheory.Galois.Abelian
+import all Mathlib.FieldTheory.IntermediateField.Basic
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import all Mathlib.SetTheory.ZFC.PSet
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Collinear
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Complex
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Fixed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Node
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.LocalField
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Line
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.UnramifiedTorsion
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.AlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Translation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Unimodular
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Points
 
 /-!
 # Twisting at every field containing a common root
@@ -130,7 +149,7 @@ def ofRoot [CharZero K] (E : WeierstrassCurve ℚ) {t n : ℚ} (hu : α ≠ 0)
   rw [TwistTransport.coeffIso_smul]
   by_cases he : g α = α <;> simp [TwistTransport.rootSign, he]
 
-private theorem level_exists (ha : α ∈ M) (P : (V⁄M).toAffine.Point) :
+theorem level_exists (ha : α ∈ M) (P : (V⁄M).toAffine.Point) :
     ∃ Q, (abelianGaloisLevel W M).incl Q = d.e ((abelianGaloisLevel V M).incl P) := by
   apply (abelianGaloisLevel W M).exists_incl_eq
   intro g hg

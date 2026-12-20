@@ -8,6 +8,35 @@ public import TauTrack.IsogenyBSD.TwoIsogenyDescent
 public import TauTrack.BSDBridge.StrongBSDCurves
 public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.NagellLutz
 public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.Discriminant
+import all Mathlib.Basic.Real.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.BaseChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Map.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.InvariantDifferential
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Isogeny.Ratio
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Differential
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Differential
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.LSeries.Continuation
+import all TauCeti.NumberTheory.Padics.RingHoms
+import all TauCeti.RingTheory.FormalGroup.Logarithm.Basic
+import all TauTrack.BSDBridge.Statements
+import all TauTrack.BSDLadder.Curve17a1
+import all TauTrack.IsogenyBSD.TwoIsogenyDescent
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.S54.Gauss32
+import all TauTrack.Szpiro.SelmerDual11
 
 /-!
 # Unconditional Strong Birch–Swinnerton-Dyer for the isogeny class of `X₀(17)`
