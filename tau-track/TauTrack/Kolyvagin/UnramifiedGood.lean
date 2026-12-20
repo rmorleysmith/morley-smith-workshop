@@ -2,6 +2,9 @@ module
 
 public import TauTrack.Kolyvagin.HeegnerLocal
 public import TauTrack.Unramified.Cohomology
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 
 /-!
 # Descent classes at unramified places of good reduction, in any residue characteristic

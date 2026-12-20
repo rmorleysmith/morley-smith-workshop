@@ -2,6 +2,32 @@ module
 
 public import TauTrack.Corners.Embeddings.EichlerTheorem
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Maximal
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Index
+import all TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Adjugate
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Maximal
+import all TauCeti.NumberTheory.NumberField.Global.Orders.ProperIdeal
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Field
+import all TauTrack.Corners.Embeddings.EichlerTransitivity
+import all TauTrack.Corners.Embeddings.PicAction
+import all TauTrack.Corners.Embeddings.RamifiedPrime
+import all TauTrack.Corners.Embeddings.Saturation
+import all TauTrack.GrossZagier.Embeddings
+import all TauTrack.GrossZagier.GrossHeightTunnellClK
+import all TauTrack.MassFormula.ClassList
+import all TauTrack.MassFormula.Completeness
+import all TauTrack.MassFormula.ResidueAlgebra
+import all TauTrack.S54.Gauss32
+import all TauTrack.S73.OptimalEmbeddingsPic
+import all TauTrack.TernarySplit.Algebra
+import all TauTrack.TernarySplit.Quat389Basic
 
 /-!
 # Normalized quaternion bimodules and the `Cl(K)`-action on optimal embeddings
@@ -706,11 +732,11 @@ theorem numberFieldOrder_eq_maximal {D : ℤ} (hD_neg : D < 0)
   exact (QuadraticOrder.numberFieldOrder_eq_maximal_iff D hD_fund.emod_four_eq_zero_or_one).mpr
     hD_fund
 
-private def orderRingEquivOfEq {K : Type*} [Field K] [NumberField K]
+def orderRingEquivOfEq {K : Type*} [Field K] [NumberField K]
     {O₁ O₂ : NumberFieldOrder K} (heq : O₁ = O₂) : O₁.toSubalgebra ≃+* O₂.toSubalgebra := by
   subst heq; exact RingEquiv.refl _
 
-private noncomputable def picEquivOfEq {K : Type*} [Field K] [NumberField K]
+noncomputable def picEquivOfEq {K : Type*} [Field K] [NumberField K]
     {O₁ O₂ : NumberFieldOrder K} (heq : O₁ = O₂) : Pic O₁ ≃* Pic O₂ := by
   subst heq; exact MulEquiv.refl _
 
