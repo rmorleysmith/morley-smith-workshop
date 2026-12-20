@@ -20,9 +20,9 @@ This file separates what is proved in the workshop from what is taken from outsi
 * **Proved here, for every member** (`order_test`): `Ш(W)` is finite of odd order, and strong BSD
   for `W` is the family of equations `v_p(#Ш(W)) = 2 v_p(B)`, one for each odd prime `p`.
 * **The hypotheses** (`PrimaryParts`): three statements about the odd primary parts of `Ш(W)`.
-  Each is what a cited theorem gives for `W`. The cited theorems and their status are listed in
-  `README.md`. They are not stated in Lean in this file, and their hypotheses are not checked
-  for `W` here; both are to follow in further files of this folder.
+  Each is what a cited theorem gives for `W`. The cited theorems are stated as propositions in
+  `Sources.lean`, and `Criterion.lean` derives `PrimaryParts` from them for the members with
+  `q ≥ 5` at which the base curve is ordinary. Their status is listed in `README.md`.
 * **The conclusions** from those hypotheses (`Conclusions`, proved in `order_of_parts`):
   `#Ш(W)` divides `B²` (`PrimaryParts.card_dvd`), the quotient `B² / #Ш(W)` is a power of `N`
   (`PrimaryParts.level_power`), strong BSD is the single equation at `N`

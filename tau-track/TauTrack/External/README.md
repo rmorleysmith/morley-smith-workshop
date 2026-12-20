@@ -1,8 +1,8 @@
 # External: the order of Ш with cited theorems as inputs
 
 Opened 20 December 2026. This folder is for statements that take theorems from the literature
-as explicit hypotheses, and for the documents and scripts that go with them. The checks of
-those theorems' hypotheses in Lean are to be added here. Nothing outside this folder imports it.
+as explicit hypotheses, the checks in Lean that the families meet those theorems' hypotheses,
+and the documents and scripts that go with them. Nothing outside this folder imports it.
 
 ## The question
 
@@ -18,79 +18,84 @@ N, and B is odd. The equivalence is `FamilyData.strong_iff_card`, and `odd_twist
 N is `¬ IsSquare (N : ZMod q)`, the same condition by quadratic reciprocity, and W is
 `E.quadraticTwistOf t n` with t² − 4n = −q. The question is the order of Ш(W).
 
-## Three layers
+## The result
 
-**1. Proved in the workshop, for every member.** From the four `nonvanishing` theorems of
-[`FourNonvanishing.lean`](../Corners/InertTwists/FourNonvanishing.lean):
+Write `Cited` for the conjunction of four statements from the literature, each a proposition
+about every elliptic curve over ℚ that meets the hypotheses of its source
+([`Sources.lean`](Sources.lean)). None of them is proved here and none is an axiom.
 
-* Ш(W) is finite, of odd order, and strong BSD for W holds exactly when
-  v_p(#Ш(W)) = 2 v_p(B) at every odd prime p (`order_test` in [`Statement.lean`](Statement.lean));
-* #Ш(W) divides b², where b is an odd integer, half the coordinate of a Heegner trace over an
-  auxiliary imaginary quadratic field (`TraceResult.linear_level` in
-  [`LinearSelmer.lean`](../Corners/InertTwists/LinearSelmer.lean)). The comparison of b with B
-  is not proved, so this is not yet the bound #Ш(W) ∣ B².
-
-**2. Proved here from stated hypotheses.** `PrimaryParts N q W A` consists of three statements
-about W:
-
-| Field | Statement |
-|---|---|
-| `upper` | v_p(#Ш) ≤ 2 v_p(B) at every odd prime p ≠ q |
-| `upper_twist` | v_q(#Ш) ≤ 2 v_q(B) |
-| `lower` | 2 v_p(B) ≤ v_p(#Ш) at every odd prime p ≠ N |
-
-For a curve carrying a `TraceResult`, `order_of_parts` derives `Conclusions N W A` from them:
+**Theorem** (`criterion73`, `criterion89`, `criterion113`, `criterion17` in
+[`Criterion.lean`](Criterion.lean)). Assume `Cited`. Let W be a member of one of the families
+with q ≥ 5, and at level 17 with q ≡ 7 (mod 8), or more generally with 17a1 ordinary at q.
+Then:
 
 * #Ш(W) divides B², and B² / #Ш(W) is a power of N;
 * strong BSD for W is the single equation v_N(#Ш(W)) = 2 v_N(B);
 * if N ∤ B, then #Ш(W) = B² and strong BSD holds for W.
 
-`order17`, `order73`, `order89` and `order113` state, for every member of each family, that
-Ш(W) is finite of odd order and that `PrimaryParts` gives `Conclusions`.
+For every prime q ≡ 431 (mod 99,845,896) this holds for the twists of all four base curves at
+once, and such primes exist above every bound (`criterion_of_progression`, `progression`).
 
-**3. The cited theorems that give the hypotheses.** They are not stated in Lean yet. The facts
-about W that they use:
+Without `Cited`, for every member: Ш(W) is finite of odd order (`order17`, `order73`,
+`order89`, `order113` in [`Statement.lean`](Statement.lean)).
 
-* L(W, 1) ≠ 0 and L(W, 1)/Ω_W = B², with Ω_W Tau Ceti's `minimalRealPeriod`
-  ([`GrossCentral.lean`](../Corners/InertTwists/GrossCentral.lean));
-* ∏ c_v(W) = 4 and #W(ℚ)_tors = 2
-  ([`FamilyFactors.lean`](../Corners/InertTwists/FamilyFactors.lean)), so the quantity
-  (L(W, 1)/Ω_W) · #W(ℚ)_tors² / ∏ c_v of the sources is B². A different normalisation of the
-  real period changes it by a power of 2, which does not affect the odd primes;
-* the mod p Galois representation of W is surjective for every odd p
-  ([`OddImage.lean`](../Corners/InertTwists/OddImage.lean));
-* the reduction types of a twist by −q of a curve of conductor N: good outside N and q (at 2
-  because −q ≡ 1 (mod 4)), multiplicative at N, additive at q. Their check in Lean is listed
-  under "What is not done".
+## The files
 
-| Primes | Field | Source | Status of the source |
+| File | Content | Uses `Cited` |
+|---|---|---|
+| [`Statement.lean`](Statement.lean) | `PrimaryParts`, three bounds on the odd primary parts of Ш(W); `Conclusions`; `order_of_parts`: `PrimaryParts` gives `Conclusions` | no |
+| [`Vocabulary.lean`](Vocabulary.lean) | reduction types, the trace a_p and the valuation of the minimal discriminant, for a rational curve at a prime | no |
+| [`BaseCurves.lean`](BaseCurves.lean) | the four base curves: semistable, good away from N, multiplicative at N, v_N(Δ) = 4, 2, 2, 2, a_3 = 0, 0, 2, 2 | no |
+| [`Reduction.lean`](Reduction.lean) | every member W: good away from N and q, non-split multiplicative at N with the valuation of E, additive at q, a_p(W) = χ(p) a_p(E) | no |
+| [`Ordinary.lean`](Ordinary.lean) | E is ordinary at q: every q ≥ 5 at levels 73, 89, 113; q ≡ 7 (mod 8) at level 17 | no |
+| [`Progression.lean`](Progression.lean) | the primes q ≡ 431 (mod 99,845,896) meet all conditions for all four curves | no |
+| [`Sources.lean`](Sources.lean) | the four cited statements as propositions | defines it |
+| [`Criterion.lean`](Criterion.lean) | `parts_of_cited`: `Cited` gives `PrimaryParts`; the theorem above | as a hypothesis |
+
+[`docs/family-facts-checks.md`](docs/family-facts-checks.md) lists the statements and axiom
+dependencies of the five modules of local facts.
+
+## The cited statements
+
+| Proposition | Source | Status of the source | Used for |
 |---|---|---|---|
-| odd p ≠ q | `upper` | Stein–Wuthrich, Theorem 8.1 (attributed there to Kato, Perrin-Riou, Schneider) | published |
-| p ∤ 2Nq, W ordinary at p | `lower` | Skinner–Urban, Theorem 2(a) of the introduction; also Skinner, Theorem C | published |
-| p ∤ 2Nq, W supersingular at p | `lower` | Burungale–Skinner–Tian–Wan, Corollary 10.2 | preprint |
-| p = q | `upper_twist`, `lower` | Burungale–Skinner–Tian–Wan, Theorem 9.21(c), with Kato's descent, as applied in Banwait–Huang, Proposition 2.9, case 1 | preprint |
-| p = N | `lower` | no source among those below | |
+| `KatoBound` | Stein–Wuthrich, Theorem 8.1 (attributed there to Kato, Perrin-Riou, Schneider) | published | the upper bound at every odd p ≠ q |
+| `OrdinaryFormula` | Skinner–Urban, Theorem 2(a) of the introduction | published | the lower bound at ordinary p ∤ 2Nq dividing B |
+| `SupersingularFormula` | Burungale–Skinner–Tian–Wan, Corollary 10.2, the clause for twists | preprint | the lower bound at supersingular p ∤ 2Nq dividing B |
+| `AdditiveTwistFormula` | Banwait–Huang, Proposition 2.9, case 1, which applies Burungale–Skinner–Tian–Wan, Theorem 9.21(c), and Kato's descent | preprint | both bounds at p = q |
 
-Notes on the rows.
+The facts about W that the four statements are applied to, all proved in the workshop:
 
-* **Ordinary p.** Skinner–Urban's theorem asks for good ordinary reduction at p, a surjective
-  mod p representation, and a prime other than p that exactly divides the conductor and at
-  which the mod p representation is ramified. For W that prime is N: the minimal discriminant
-  has valuation 4, 2, 2, 2 at N for the four families, which no odd p divides.
-* **Supersingular p.** Corollary 10.2 asks for a_p(E) = 0, squarefree conductor of E and a twist
-  of discriminant prime to Np. For p ≥ 5 a supersingular prime has a_p = 0. At p = 3,
-  a_3(E) = 0 for 17a1 and 73a1, while 89b1 and 113a1 have a_3(E) = 2 and are ordinary at 3.
-* **p = q.** Theorem 9.21(c) asks for q ∤ 6N, E ordinary at q, an irreducible mod q
-  representation and a prime exactly dividing N, away from the twist, at which it is ramified.
-  This is the only source for `upper_twist`, and it is where the conditions q ≥ 5 and "E
-  ordinary at q" of the criterion below come from. Its clause for twists is proved there by
-  indicating the changes to the argument of Skinner–Urban.
-* **p = N.** Skinner's Theorem C, the multiplicative case of Banwait–Huang's Proposition 2.9,
-  asks for a prime other than p of multiplicative reduction at which the mod p representation
-  is ramified. W has multiplicative reduction at N only. The sources read for this row on 20
-  December 2026 are the ones listed below.
-* A lower bound is used only at the primes dividing B. A member with |B| = 1 uses `upper` and
-  `upper_twist` alone.
+* L(W, 1)/Ω_W = B² ≠ 0, with Ω_W Tau Ceti's `minimalRealPeriod`
+  ([`GrossCentral.lean`](../Corners/InertTwists/GrossCentral.lean)). A different normalisation
+  of the real period changes the ratio by a power of 2, and every statement is used at an odd
+  prime;
+* ∏ c_v(W) = 4 and #W(ℚ)_tors = 2
+  ([`FamilyFactors.lean`](../Corners/InertTwists/FamilyFactors.lean));
+* the mod p representation of W is surjective for every odd p
+  ([`OddImage.lean`](../Corners/InertTwists/OddImage.lean));
+* the reduction types of W and of E, the trace formula, and the ordinary reduction of E at q
+  (the files above).
+
+Where the Lean propositions differ from their sources, the Lean hypothesis is the stronger one,
+so the proposition is implied by the source. The differences are listed at the head of
+[`Sources.lean`](Sources.lean). The main one: a source asks for a prime ℓ ≠ p exactly dividing
+the conductor at which the mod p representation is ramified, and the proposition asks for a
+prime ℓ ≠ p of multiplicative reduction with p ∤ v_ℓ(Δ_min). The two are equivalent by Tate's
+uniformisation. For W that prime is N, where the valuation is 4, 2, 2 or 2.
+
+Notes.
+
+* A lower bound is used only at the primes dividing B. A member with |B| = 1 uses `KatoBound`
+  and `AdditiveTwistFormula` alone (`parts_of_unit`).
+* `AdditiveTwistFormula` is the only source for the bound at q. Its conditions are the
+  conditions q ≥ 5 and "E ordinary at q" of the theorem. The clause for twists of Theorem
+  9.21(c) is proved in its source by indicating the changes to the argument of Skinner–Urban.
+* **p = N.** There is no lower bound at N. Skinner's Theorem C, the multiplicative case of
+  Banwait–Huang's Proposition 2.9, asks for a prime other than p of multiplicative reduction at
+  which the mod p representation is ramified, and W has multiplicative reduction at N only.
+  The sources read for this on 20 December 2026 are the ones listed below. This is why the
+  theorem gives the order of Ш(W) only when N ∤ B.
 
 ## Sources
 
@@ -110,7 +115,9 @@ Notes on the rows.
   multiplicative reduction, E[p] irreducible, and a prime q ≠ p of multiplicative reduction at
   which E[p] is ramified.
 * A. Burungale, C. Skinner, Y. Tian, X. Wan, *Zeta elements for elliptic curves and
-  applications*, arXiv:2409.01350v2.
+  applications*, arXiv:2409.01350v2. Corollary 10.2: for a newform of weight 2 and squarefree
+  level N and a prime p ∤ 2N with a_p = 0, the p-part of the formula in analytic rank at most
+  one, and the same for its twists by quadratic fields of discriminant prime to Np.
 * B. Banwait, X. Huang, *On the identification of elliptic curves that admit infinitely many
   twists satisfying the Birch–Swinnerton-Dyer conjecture*, arXiv:2601.16044v3; the arXiv
   listing gives it as to appear at ANTS XVII. Proposition 2.9 collects the p-part of the
@@ -119,17 +126,16 @@ Notes on the rows.
 
 ## What is not done
 
-* The cited theorems are not formalised. They are to be stated in general form, for every
-  elliptic curve satisfying the hypotheses of the source, in `Sources.lean`.
-* The hypotheses of each cited theorem are to be checked for W in Lean: the reduction type of W
-  at every prime, the ordinary reduction of E at q, and the valuation of the minimal
-  discriminant at N. Until then `PrimaryParts` is a hypothesis about W.
+* The four cited statements are not formalised. They are hypotheses of the theorem.
 * The lower bound at p = N. It matters only when N divides B.
+* At level 17 with q ≡ 3 (mod 8), the ordinary reduction of 17a1 at q is a hypothesis
+  (`criterion17_of_ordinary`); it fails for six members with q < 3000.
+* No member's amplitude is evaluated in this folder, so no statement here names a number for
+  #Ш(W).
 
-## The criterion on the members with q < 3000
+## The members with q < 3000
 
-The conditions are q ≥ 5, q ∤ a_q(E) and N ∤ B. The first two are the hypotheses of the source
-for `upper_twist`; the third makes the missing lower bound at N unnecessary.
+The conditions are q ≥ 5, q ∤ a_q(E) and N ∤ B.
 [`scripts/criterion_table.py`](scripts/criterion_table.py) counts points to obtain a_q(E) and
 reads B from the workshop's amplitude table.
 
@@ -143,14 +149,16 @@ reads B from the workshop's amplitude table.
 
 The members that fail are q = 3 at levels 17, 89 and 113, and six members at level 17 with
 a_q(E) = 0. Of the 225 members with |B| > 1 that meet the conditions, 143 have only primes of
-ordinary reduction dividing B, so their lower bounds come from the published sources; 82 have a
+ordinary reduction dividing B, so `SupersingularFormula` is not used for them; 82 have a
 supersingular prime dividing B; in none does q divide B. The rows, with the primes dividing B,
 are in [`docs/criterion_table.tsv`](docs/criterion_table.tsv). At q = 431 all four families
 meet the conditions, with |B| = 1, 3, 1, 3.
 
 ## Checks
 
-On 20 December 2026 `Statement.lean` was elaborated with the workshop's Lean toolchain against
-compiled outputs of the modules it imports, and `#print axioms` on each of its eighteen
-theorems reports `propext`, `Classical.choice` and `Quot.sound` only. It has not been built
-with `lake build`.
+On 20 December 2026 each Lean file of this folder was compiled with the workshop's Lean
+toolchain, in dependency order and under an 8 GB memory cap, against compiled outputs of the
+unchanged modules it imports. `#print axioms` reports `propext`, `Classical.choice` and
+`Quot.sound` only, for the eighteen theorems of `Statement.lean`, the thirty-nine public
+theorems of the five modules of local facts, and the nine public theorems of `Sources.lean` and
+`Criterion.lean`. The folder has not been built with `lake build`.
