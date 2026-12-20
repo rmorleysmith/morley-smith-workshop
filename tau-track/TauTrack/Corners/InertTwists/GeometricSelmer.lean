@@ -6,6 +6,33 @@ module
 
 public import TauTrack.Corners.InertTwists.BipartiteDescent
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Sha
+import all Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Galois
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.ClassFieldTheory.Formation.Conjugation
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauCeti.RingTheory.Spectrum.Prime.Point
+import all TauTrack.Corners.InertTwists.BipartiteDescent
+import all TauTrack.GrossZagier.TunnellClassesOrders
+import all TauTrack.Kolyvagin.Conjugation
+import all TauTrack.Kolyvagin.ConjugationAction
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Kolyvagin.SelmerSystem
+import all TauTrack.S54.Gauss32
+import all TauTrack.S56.Sha27ThreeMuLocal
+import all TauTrack.Szpiro.SelmerDual11
+import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.On
+import TauCeti.Analysis.Contour.PwC1ImmersionOn
+import TauCeti.Analysis.Contour.Winding.Number.Reverse
+import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
 
 /-!
 # From geometric isomorphisms to quadratic Selmer transport
@@ -43,7 +70,7 @@ def torsion (f : Hom V.toAffine W.toAffine) (m : ℕ) :
 
 /-- Every local condition is preserved since the class in point cohomology
 is obtained by applying the morphism to an everywhere locally trivial class. -/
-def selmer (f : Hom V.toAffine W.toAffine) (m : ℕ) :
+@[no_expose] def selmer (f : Hom V.toAffine W.toAffine) (m : ℕ) :
     V.selmerGroup (placeEmb (K := K)) m →+ W.selmerGroup (placeEmb (K := K)) m :=
   (explicitCoeff1 _ _ (torsion f m) continuous_of_discreteTopology).restrict
     (by
@@ -132,7 +159,7 @@ end Geometric
 
 /-- The conjugate of a degree-one geometric map acts by the opposite
 sign on all Selmer groups. No hypotheses on reciprocity or BSD enter. -/
-def SelmerTwist.ofDegreeOne [IsTotallyComplex K] (f : Hom (E⁄K).toAffine (W⁄K).toAffine)
+@[no_expose] def SelmerTwist.ofDegreeOne [IsTotallyComplex K] (f : Hom (E⁄K).toAffine (W⁄K).toAffine)
     (hf : f.degree = 1) (h : Geometric.Anti σ g f) (m : ℕ) : SelmerTwist σ g E W m where
   equiv := Geometric.selmerEquiv f hf m
   sign s := Geometric.anti_cohomology h m s.val

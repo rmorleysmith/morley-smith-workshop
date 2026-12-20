@@ -5,6 +5,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.SingletonExponent
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.LocalGlobal.FinitePadicExtension
+import all TauTrack.GrossZagier.TunnellClassesOrders
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.KolyvaginDeep.FiniteSingularDeep
+import all TauTrack.KolyvaginDeep.KolyvaginPlacePow
 
 /-!
 # Small local classes at a Kolyvagin prime

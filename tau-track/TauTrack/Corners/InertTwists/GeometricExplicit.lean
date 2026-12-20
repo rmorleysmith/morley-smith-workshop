@@ -8,6 +8,49 @@ public import TauTrack.Corners.InertTwists.BipartiteDescent
 public import TauTrack.Corners.InertTwists.TwistMap
 public import TauTrack.Corners.InertTwists.TwistConj
 public import TauTrack.LargeImage.ComplexConj
+import all Mathlib.Algebra.Algebra.Defs
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.Algebra.Module.Torsion.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Galois
+import all TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauTrack.Corners.InertTwists.BipartiteDescent
+import all TauTrack.Corners.InertTwists.TwistMap
+import all TauTrack.GrossZagier.TunnellClassesOrders
+import all TauTrack.Kolyvagin.Conjugation
+import all TauTrack.Kolyvagin.ConjugationAction
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Kolyvagin.SelmerSystem
+import all TauTrack.S56.Sha27ThreeMuLocal
+import all TauTrack.S73.ThreeSquaresMod8
+import ImportGraph.Util.Modules
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Node
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Coprimality
+import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.PairSubst
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.GenericPoint
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Chart.Basic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Unimodular
+import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Classification
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ProjModel
+import TauCeti.NumberTheory.Chebotarev.Crossing.CrossingConstant
+import TauCeti.NumberTheory.NumberField.InfinitePlace.Mult
+import TauCeti.NumberTheory.NumberField.InfinitePlace.Trace
+import TauCeti.NumberTheory.NumberField.Units.ElementaryTwoQuotient
+import TauCeti.RingTheory.Etale.FlatUnramified
+import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import TauCeti.RingTheory.TensorProduct.Free
 
 /-!
 # Quadratic twisting over a field containing the root
@@ -123,7 +166,7 @@ theorem local_square (x : H1 (AbsoluteGaloisGroup K) V.PointCoeff) :
   exact explicitMap1_explicitMap1_of_comp_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (by ext; rfl) (AddMonoidHom.ext (natural hw hu hs τ)) x
 
-def mapT (m : ℕ) : H1 (AbsoluteGaloisGroup K) (V.TorsionCoeff m) ≃+
+@[no_expose] def mapT (m : ℕ) : H1 (AbsoluteGaloisGroup K) (V.TorsionCoeff m) ≃+
     H1 (AbsoluteGaloisGroup K) (W.TorsionCoeff m) :=
   explicitCoeff1Equiv _ _ (AddEquiv.torsionByCongr (root hw hu hs).e m)
     continuous_of_discreteTopology continuous_of_discreteTopology
@@ -149,7 +192,7 @@ theorem selmer_iff (m : ℕ) (x : H1 (AbsoluteGaloisGroup K) (V.TorsionCoeff m))
   rw [local_square]
   exact map_eq_zero_iff _ (AddEquiv.injective _)
 
-def selmer (m : ℕ) : V.selmerGroup (placeEmb (K := K)) m ≃+
+@[no_expose] def selmer (m : ℕ) : V.selmerGroup (placeEmb (K := K)) m ≃+
     W.selmerGroup (placeEmb (K := K)) m where
   toFun x := ⟨mapT hw hu hs hf m x.val,(selmer_iff hw hu hs hf m x.val).mpr x.property⟩
   invFun x := ⟨(mapT hw hu hs hf m).symm x.val,by
@@ -233,7 +276,7 @@ end GeometricRoot
 open GeometricRoot in
 /-- A root in the quadratic field moved by g gives the signed Selmer
 equivalence at every modulus, including powers of three. -/
-def SelmerTwist.ofRoot {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [IsTotallyComplex K]
+@[no_expose] def SelmerTwist.ofRoot {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [IsTotallyComplex K]
     (σ : K →ₐ[ℚ] SeparableClosure ℚ) {g : AbsoluteGaloisGroup ℚ}
     {E W : WeierstrassCurve ℚ} [E.IsElliptic] [W.IsElliptic] {t n : ℚ}
     (hw : W = E.quadraticTwistOf t n) (a : K)

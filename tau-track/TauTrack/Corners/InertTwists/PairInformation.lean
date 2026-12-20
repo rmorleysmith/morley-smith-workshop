@@ -6,6 +6,23 @@ module
 
 public import TauTrack.Corners.InertTwists.KernelSplit
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import all Mathlib.Algebra.Group.Defs
+import all Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.GroupTheory.OrderOfElement
+import all Mathlib.SetTheory.ZFC.PSet
+import TauCeti.Algebra.Group.Primary.Basic
+import TauCeti.Analysis.SpecialFunctions.Gaussian.PoissonSummation
+import TauCeti.Data.Matrix.ZMod
+import TauCeti.Data.ZMod.Eight
+import TauCeti.Data.ZMod.GCD
+import TauCeti.Data.ZMod.MulCastHom.Sum
+import TauCeti.Data.ZMod.Nilpotent
+import TauCeti.Data.ZMod.PrincipalUnits
+import TauCeti.Data.ZMod.ReductionFiber
+import TauCeti.Data.ZMod.Torsion
+import TauCeti.GroupTheory.FiniteAbelian.PrimePowerRank
+import TauCeti.RingTheory.ZMod.UnitsTwoPow
 
 /-!
 # Two cyclic readings and the remaining uncertainty
@@ -25,7 +42,6 @@ noncomputable section
 
 namespace TauTrack.Corners.InertTwists
 
-open private cyclicLift detect_digit from TauTrack.Corners.InertTwists.KernelSplit
 
 variable {G V V' : Type*} [AddCommGroup G] [AddCommGroup V] [AddCommGroup V']
     {n : ℕ} [NeZero n]

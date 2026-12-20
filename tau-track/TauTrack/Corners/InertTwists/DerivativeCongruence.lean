@@ -5,6 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.DerivativePoint
+import all TauCeti.Algebra.Polynomial.Laurent.Derivative
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauTrack.GrossZagier.TunnellClassesOrders
+import all TauTrack.Kolyvagin.DescentClass
+import all TauTrack.Kolyvagin.HeegnerSystem
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Szpiro.SelmerDual11
 
 /-!
 # Kummer comparison at an arbitrary derivative level

@@ -32,7 +32,7 @@ open scoped AdicCompletionExtension
 variable {G V V' : Type*} [AddCommGroup G] [AddCommGroup V] [AddCommGroup V']
     {n : ℕ} [NeZero n]
 
-private def cyclicLift (x : G) (hx : n • x = 0) : ZMod n →+ G where
+def cyclicLift (x : G) (hx : n • x = 0) : ZMod n →+ G where
   toFun a := a.val • x
   map_zero' := by simp
   map_add' a b := by
@@ -41,7 +41,7 @@ private def cyclicLift (x : G) (hx : n • x = 0) : ZMod n →+ G where
     · rw [ZMod.val_add_of_lt h]
     rw [ZMod.val_add_val_of_le h, add_smul, hx, add_zero]
 
-private theorem detect_digit {v : V} (hv : addOrderOf v = n)
+theorem detect_digit {v : V} (hv : addOrderOf v = n)
     {a : ZMod n} (ha : a.val • v = 0) : a = 0 := by
   have hd := addOrderOf_dvd_of_nsmul_eq_zero ha
   rw [hv] at hd
