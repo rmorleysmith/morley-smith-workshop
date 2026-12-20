@@ -30,8 +30,13 @@ The source and prime must work **together**. The residual surjectivity
 argument is already available as `LocalFamily.image`. The last test
 concerns the full localization, including its unramified part. Calling
 the last two conditions `StrictPrimitive` is local terminology here.
-Ordinary primitivity somewhere in a Kolyvagin system would leave the
-index and this extra local constraint to be dealt with.
+There is now an automatic case. If $Y\in p^m W(K)$, the
+[local order identity](DERIVATIVE-KERNELS.md#the-local-order-identity)
+supplies `hloc` at every singleton. At exact trace depth use
+`ReadySource.singleton_of_exact`. For $m>0$, one such primitive
+singleton then gives infinitely many more by
+[repetition](DERIVATIVE-KERNELS.md#one-increase-and-its-repetitions).
+Primitivity at an arbitrary higher index leaves the singleton question open.
 
 The point test extends through the tower. For **every finite index** $s$
 of the depth-$m+1$ system, `ring_primitive_iff` proves
@@ -126,9 +131,10 @@ $(\mathbb Z/p)^4$ both have order $p^4$ and paired factors. The latter
 has exponent $p$, ruling out the singleton input. This is a group
 example, with no assertion that a particular twist realizes it.
 A general argument should allow several pairs of lengths $d_i$ with
-$\sum d_i=m$. A next question is how to repeat the localization count
-on successive kernels using higher indices. The point test of §1 is
-already available for those indices.
+$\sum d_i=m$. [The successive kernel argument](DERIVATIVE-KERNELS.md)
+proves this recursion for a chain of higher derivatives with specified
+local orders. The new criterion allows several shorter pairs. Its
+arithmetic hypotheses remain open.
 
 ## Verification and sources
 

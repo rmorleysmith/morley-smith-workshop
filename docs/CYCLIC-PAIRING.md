@@ -1,0 +1,263 @@
+# Division by three in the cubic examples
+
+19 December 2026 · [Structures](STRUCTURES.md) §§1.484–1.486 · [Selmer module](THETA-MODULE.md) · [First descent](CLASS-FIELD-POINTS.md#4-why-643-separates-the-predictions)
+
+At level 17 and $D=-643$ the pairing on the first layer is **zero**.
+Two local contributions, at 241 and 631, cancel. Together with the
+octic bound this gives
+$(\mathbb Z/9)^2\hookrightarrow\mathrm{Ш}(W/\mathbb Q)$.
+This is a classical deduction with exact PARI arithmetic outside Lean.
+The reverse bound is open.
+
+## Represent the two classes over one field
+
+Let $E=$ 17a1, $K=\mathbb Q(b)$ with $b^2=-q$, $W=E^{-q}$,
+$H=KF$ with $F$ the cubic field and $s$ a generator over $K$.
+For 643 take $a^3-2a-5=0$ in $F$ and
+
+$$
+P=(a+3,-2a^2-a-2),\quad Q=(a^2+a+3,-4a^2-4a-7).
+$$
+
+[The script](../scripts/numerics/rank_ladder/cubic_pairing.py) uses the first two saved points
+except at 139 where it uses the first and third. It certifies the
+class group of $K$ as $C_3$ with `bnfcertify`, checks the cubic
+discriminant, the two nonidentity automorphisms over $K$ and
+$\mathrm{disc}(H)=(-q)^3$. Thus $H/K$ is unramified and cyclic of
+degree three. No class group of $H$ is needed. The independent
+[octic certificate](../scripts/numerics/rank_ladder/octic_643.py) at 643 uses a certified $C_2$.
+
+Write $N=1+s+s^2$. Put $A=P+NP$, $B_0=Q+NQ$. The traces are killed
+by four, so these points have zero norm. They define classes by their
+values at $s$. The [local argument](CLASS-FIELD-POINTS.md#2-where-the-group-comes-from)
+puts both classes in Ш.
+
+**Independence in cohomology.** The operator $D=s-s^2$ kills the
+trace correction and $D(s-1)=3s^2-N$. Since $E(K)$ is finite of order
+prime to three, every coboundary goes to a triple. For points over $F$,
+$D$ is anti-invariant under the reflection fixing $F$. The twist map
+
+$$
+x'=-q x,\qquad 2y'+a'_1x'+a'_3=-qb(2y+a_1x+a_3)
+$$
+
+takes these differences to $W(F)$. A triple over $H$ which descends
+to $F$ is a triple over $F$ by trace and coprimality. At 643 the
+reductions on $W$ at $(11,a-5),(13,a-10)$ give rows $(1,2),(1,0)$
+modulo three, and at $(5,a)$ the order is four. Thus the two source
+classes are independent. The [full log](class-field-data/pairings.txt)
+includes the analogous tests for all controls.
+
+## A cyclic algebra for the pairing
+
+We use the [homogeneous space definition of Poonen–Stoll, §3.1](https://virtualmath1.stanford.edu/~conrad/BSDseminar/refs/PoonenStoll.pdf#page=6).
+Here is the specialization. On the torsor of the first class use $E_H$
+as chart, with descent $\sigma X=A+sX$. Translation acts trivially on
+$\mathrm{Pic}^0$. The second class therefore has divisor lift
+$\Delta=[B_0]-[O]$ at $s$. Put
+
+$$
+A_2=A+sA,\quad U=B_0,\quad V=A+sB_0,\quad Z=A_2+s^2B_0,\quad T=U+V .
+$$
+
+Then $\sum_{j=0}^2\sigma^j\Delta=[U]+[V]+[Z]-[O]-[A]-[A_2]$.
+Since $T+Z=A+A_2$, the chord rule realizes this divisor by
+
+$$
+ f_0=\frac{\ell_{UV}\ell_{TZ}}{\ell_{A,A_2}(x-x_T)}
+$$
+
+where each nonvertical line is monic in $y$. The quotient
+$\lambda=\sigma f_0/f_0$ is constant by invariance of the divisor.
+Evaluate it as $s(f_0(R))/f_0(\sigma R)$ at $R=2B_0$. In all four
+examples $k=1+\lambda+\lambda s\lambda$ is nonzero and
+$\lambda s(k)=k$. Thus $f=kf_0$ descends. Eight evaluations
+of the descent identity are included as a check.
+
+Lift the cocycle at $s^i$ by the first $i$ translates of $\Delta$
+for $0\le i<3$. Its coboundary at $(s^i,s^j)$ is zero for $i+j<3$
+and $\mathrm{div}(f)$ otherwise. Replacing the latter by $f$ and
+zero by 1 gives the cyclic algebra $(H/K,s,f)$. This is precisely a
+function-valued lift in the homogeneous space definition. Consequently
+the sum of local invariants at local points gives the pairing up to
+an overall sign. A constant algebra changes the sum by zero.
+
+## Compute every local term
+
+Split places contribute zero, including the bad level and the prime
+over $q$, both principal, and the complex places. At any remaining
+place $w/v$ the extension is unramified cubic and $E$ has good reduction.
+Choose a local torsor point off the divisor. Such points exist by local
+triviality and the infinitude of the local group. Over $\mathcal O_w$
+the smooth proper model of $E$ admits the translated Galois action.
+The section for the local point is fixed under that action. Its
+intersection multiplicities with the three translates of any horizontal
+section are equal, even if reductions collide. Thus the horizontal
+divisor contributes a multiple of three to the evaluation valuation.
+
+The vertical multiplicity of a linear factor is the minimum valuation
+of its coefficients. After removing the content, $1,x,y$ are independent
+on the smooth special fibre by their pole orders. Hence the valuation
+of $f$ on the local section modulo three is the valuation $m_w$ of
+
+$$
+(k)\,\frac{I(\ell_{UV})I(\ell_{TZ})}
+ {I(\ell_{A,A_2})I(x-x_T)}
+$$
+
+where $I$ is the fractional ideal generated by the coefficients.
+This proves that factoring **one fractional ideal** finds every possible
+contribution. For arithmetic Frobenius $s^i$ the
+[unramified cyclic invariant](https://www.jmilne.org/math/CourseNotes/CFT.pdf)
+is $i m_w/3$ up to a uniform choice of sign. The script tests primality,
+identifies the nonsplit primes by residue degree three over the rational
+prime $t$, and compares the image of a primitive element with its
+$t$-th power at each such prime, checking the polynomial discriminant
+first. Each tuple below denotes $(t,m_w,i)$.
+
+| D | Nonsplit terms | Numerator mod 3 |
+|---|---|---:|
+| −139 | (5,−1,2), (7,1,1), (13,1,2) | 1 |
+| −283 | (61,1,1) | 1 |
+| −907 | (51003477079,1,1) | 1 |
+| −643 | (241,1,1), (631,1,2) | 0 |
+
+At 643 the other factors lie over 2, 3, 127 and 743, all split over $K$.
+Rebuilding both cocycles with the other generator gives the same test.
+
+## Consequences and limit of the computation
+
+Restriction of both arguments to $K$ multiplies the pairing by two
+by the local invariant degree formula. The twist isomorphism preserves
+the polarization. Thus vanishing is equivalent over $\mathbb Q$ and
+over $K$ on this summand. At 643 the [first descent](CLASS-FIELD-POINTS.md#4-why-643-separates-the-predictions)
+gives dimension two, so alternation makes the entire pairing zero.
+By [Fisher–Newton, introduction, (1)–(2)](https://arxiv.org/pdf/1306.1410)
+both generators lift to the 9-Selmer group. Rank zero and absence of
+rational 3-torsion transfer these lifts to Ш. Their triples are
+independent, giving a subgroup of order 81. For the three controls
+the displayed plane is nondegenerate, which rules out division of
+its nonzero classes. This does not bound the dimension of a complement.
+
+The restriction kernel at 643 has order nine and exponent three.
+Consequently the order-81 subgroup has image $(\mathbb Z/3)^2$ in
+$\mathrm{Ш}(E/H)^G$, entirely minus under reflection. It descends
+to $W/F$. Both reflection ranks are two by the first descent and
+the trace-zero representation. This gives lower bounds 2 and 4 for
+the two 3-Selmer dimensions. It does not exclude additional classes
+over $F$.
+
+* **F** passes a necessary order test. Equality still needs to exclude
+  order 27 at three. A direct analogue of the octic enumeration on
+  primitive 27-torsion could involve degree $27^2-9^2=648$, before
+  unit and class group certification. No such descent was attempted.
+* **S** passes the two-generator and divisibility tests. Even equality
+  downstairs would leave the integral module over $H$ to determine.
+* **S+** places the surviving subgroup on the observed minus side.
+  The full sign decomposition is a prediction.
+
+## Numerical comparison over the cubic fields
+
+[The calculation](../scripts/numerics/rank_ladder/cubic_bsd.py) uses the two-dimensional dihedral
+representation induced from a nontrivial class character $\chi$.
+Twisting it by the quadratic character preserves it. Thus the common
+factor $L(E/K,\chi)$ multiplies $L(E/\mathbb Q)$ or $L(W/\mathbb Q)$
+respectively. Use the [character jet](../scripts/numerics/rank_ladder/class_orders.py) with cutoff
+$26\cdot17q$ and multiply its second derivative divided by two by
+the rational central value. The character value vanishes by the
+constant CM vector and the sign is plus.
+
+Divide this numerical leading coefficient by the point regulator and
+PARI's `ellbsd` factor $\Omega\prod c_v/(\sqrt q\,|{\rm tors}|^2)$.
+The Tamagawa product is 16 throughout and torsion orders are 4 and 2.
+The [output](class-field-data/cubic-bsd.txt) gives periods, leading
+coefficients and exact reduction witnesses for each pair.
+
+| D | Reg E | Reg W | Apparent Ш E | Apparent Ш W | Both pairs 3-saturated in their spans |
+|---|---:|---:|---:|---:|---|
+| −139 | 4.593276 | 41.339487 | 1 | 1 | yes |
+| −283 | 6.281650 | 56.534850 | 1 | 1 | yes |
+| −907 | 22.744806 | 204.703252 | 1 | 1 | yes |
+| −643 | 9.476811 | 85.291297 | 1 | 9 | yes |
+
+The ratios agree to at least 20 displayed significant digits, without
+a certified error bound. The regulator factor nine follows from
+$D^*D=3-N$ on two trace-zero directions. Saturation at three protects
+the 3-part if the rank is two. Index away from three can change the
+other parts. No floating value is used in a proof.
+
+From `scripts/numerics/rank_ladder`, with the [table dependencies](CLASS-FIELD-TABLES.md),
+run `python3 cubic_pairing.py` and `python3 cubic_bsd.py`.
+
+## What the saved points generate
+
+Run `python3 orbit_diagnostics.py` in `scripts/numerics/rank_ladder`.
+The [script](../scripts/numerics/rank_ladder/orbit_diagnostics.py) reads the original 51 records,
+retaining 47 unramified records. Two empty ramified searches and two
+local metadata records are outside this pass. No search box changed.
+The [output](class-field-data/orbits.jsonl) uses zero-based point
+indices. All lattice statements are modulo torsion.
+
+* In 29 cubic, six quintic and two primitive degree-nine cases the
+  saved orbits span ranks 4, 8 and 12 respectively over $\mathbb Z$.
+  This is exactly two copies of the rational cyclotomic representation
+  of order $d=3,5,9$ respectively. One generator cannot suffice.
+  The lattice is torsion-free over $\mathbb Z[\zeta_d]$ since the norm
+  (relative trace to the cubic when $d=9$) kills it and it embeds
+  in its rational span. These rings are PIDs, certified by `bnfcertify`.
+  Hence two integral group-ring generators suffice. The particular
+  pairs in the file generate locally at every prime dividing $h$.
+* In the degree-nine check at −419 the point is already cubic. At
+  $(73,751)$ the separate cubic search gives one point and its orbit
+  has rank two. In degree 15 the first point $R$ and second point $S$
+  generate all eight saved points over the group ring. Indeed the
+  seven negative conjugate pair sums of $R$ give, in order, the
+  first and third through eighth entries modulo torsion. See `relations`
+  starting at index eight with stride five. The [trace checks](CLASS-FIELD-TABLES.md)
+  and reductions give two cubic constituents and one primitive
+  order-15 constituent, hence rank $2+2+8=12$. The predicted second
+  order-15 constituent remains unaccounted for. This is a gap in
+  the saved points, not a rank upper bound on the curve.
+
+For the rank lower bounds take completely split primes $t<50000$
+with $p\parallel\#E(\mathbb F_t)$. Evaluate the conjugates in the
+compositum using one fixed cyclic generator. Multiply by
+$\#E(\mathbb F_t)/p$ and take coordinates on the resulting line.
+Cyclic shifts are also valid readings. The saved triples give $t$,
+the residue of the compositum generator and the shift. Full rank
+modulo $p$ together with the [torsion tests](CHARACTER-KERNELS.md)
+proves index prime to $p$ in the saturation of this span. In particular
+the two-generator result at 751 is saturated at both three and five.
+
+For the matching upper bounds on the **saved span**, let $V$ be the
+rational span of the reflection basis selected by independent reductions.
+Heights suggest relations for the remaining points and the negative
+pair sums. Every relation is then checked by clearing its denominator,
+subtracting in the exact group law and verifying that four kills the
+difference. Each row lists the denominator followed by the integer
+numerators. In the cubic case the pair sum is minus the original
+point modulo torsion by the base rank. Thus $(s+s^{-1})V\subset V$,
+so $V+sV$ contains every translate. This explains the factor two
+in passing from a reflection field to the cyclic orbit.
+
+The heights and regulators use the indicated independent columns,
+without correcting the index away from the tested primes. The leading
+term uses the [saved character derivatives](class-field-data/orders.txt)
+divided by two at each double zero and central values elsewhere.
+For the 37 matched ranks the apparent order ratios on these columns
+are near 1 in 31 cases, 1/4 in five and 1/64 in one. For example
+at −139 the third point is minus half the sum of the first two
+modulo torsion. Replacing the second by the third divides the regulator
+by four. These ratios are diagnostics of the chosen sublattice.
+
+No saved $x$ is itself a root of the corresponding Hilbert class
+polynomial. For the rational 2-torsion abscissa $r$, the norm square
+classes of $x-r$ are confined to $1,N$ but can differ among points
+in the same field. At −139 they read $17,17,1,17$. Neither test
+produced a rule giving two points from CM data. No construction was
+attempted. The character sign is positive and the numerical zeros
+are double. The definite quaternionic set supplies no Heegner point
+construction here. Compare [Darmon–Rotger on generalized Kato classes](https://web.mat.upc.edu/victor.rotger/docs/DR2b.pdf)
+and [Bertolini–Darmon on level raising](https://www.math.mcgill.ca/darmon/pub/Articles/Research/27.Main-conjecture/pub27.pdf).
+Passing from cohomology classes to these two independent points
+remains an additional problem.

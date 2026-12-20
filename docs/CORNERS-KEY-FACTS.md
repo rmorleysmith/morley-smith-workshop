@@ -366,6 +366,332 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   this condition. Existence of suitable derivatives remains open.
 - Status on this branch is `[Lean, branch]` 1.388. [The restriction](DERIVATIVE-LOWER.md#4-why-higher-indices-matter).
 
+**K43. A derivative step splits off a pair inside the previous kernel.**
+- At an even index take two odd extensions satisfying the order and
+  localization conditions of `PairChain.step`. For a positive increase
+  d the two new primes give a factor p^(2d). Equality splits off
+  (ℤ/p^d)² with the next localization kernel as complement.
+- Status on this branch is `[Lean, branch]` 1.389–1.390.
+  [The kernel calculation](DERIVATIVE-KERNELS.md#1-the-recursion).
+
+**K44. A terminal primitive derivative and a trivial joint kernel.**
+- A chain from the empty index gives the exact primary order. At its
+  terminal support the rational Selmer classes are jointly detected.
+  A uniform sufficient rule prescribes maximizing extensions and full
+  local order bounds. K45 discharges the latter.
+- Status on this branch is `[Lean, branch]` 1.391–1.392.
+  [The remaining arithmetic](DERIVATIVE-KERNELS.md#3-what-is-still-required).
+
+**K45. The first inertia moment gives exact local orders.**
+- At a support prime, the parent local order, child singular order and
+  child full local order agree, at every depth. Divisibility of the
+  bottom trace supplies the local singleton test.
+- Status on this branch is `[Lean, branch]` 1.393–1.394.
+  [The local order identity](DERIVATIVE-KERNELS.md#the-local-order-identity).
+
+**K46. A largest positive increase repeats.**
+- Under the local descent hypotheses, at a maximal even index of positive
+  order exponent any one-prime increase by $d$ contributes $p^{2d}$ to the
+  current kernel order. A largest strict increase repeats outside any
+  finite set. A starting increase is still required.
+- Status on this branch is `[Lean, branch]` 1.395.
+  [One increase](DERIVATIVE-KERNELS.md#one-increase-and-its-repetitions).
+
+**K47. A global derivative exchange.**
+- Comparing a positive even maximum with any target at the next odd
+  size gives a child matching or exceeding its order, or a two-way
+  swap. The best child order cannot decrease along a detected swap.
+- Status on this branch is `[Lean, branch]` 1.396.
+  [Comparing unrelated supports](GLOBAL-EXCHANGE.md#2-comparing-unrelated-supports).
+
+**K48. Two Selmer tests for a missed maximum.**
+- Missing the next even peak forces order-p negative classes Selmer
+  away from the old primes. At a strict rise, missing is equivalent
+  to joint detection on every bounded family of scaled fixed classes.
+- Status on this branch is `[Lean, branch]` 1.397.
+  [The tests](GLOBAL-EXCHANGE.md#3-tests-for-reaching-the-next-even-maximum).
+
+**K49. Primitive derivatives propagate indefinitely at fixed depth.**
+- Given an initial primitive point, each stage adds a fresh prime with
+  full local order. Starting from the empty support before primitivity
+  requires additional arithmetic.
+- Status on this branch is `[Lean, branch]` 1.398.
+  [Propagation](GLOBAL-EXCHANGE.md#4-propagation-through-the-tower).
+
+**K50. The two intermediate kernels have the same size.**
+- On a sharp maximizing walk each size is the geometric mean of the
+  two even kernel sizes. The odd derivative peak equals the upper even peak.
+- Status on this branch is `[Lean, branch]` 1.399.
+  [Midpoint laws](GLOBAL-EXCHANGE.md#1-two-different-midpoint-laws).
+
+**K51. A jump can be transported to an earlier subset.**
+- An odd jump cannot exceed the singleton gain. On a maximizing walk,
+  the gains are nonincreasing. At positive depth m a primitive support
+  of size 2m−1 suffices under the walk hypotheses.
+- Status on this branch is `[Lean, branch]` 1.400.
+  [The gain sequence](DERIVATIVE-RECORDS.md#2-the-shape-of-a-maximizing-walk).
+
+**K52. A square divisor on either sign.**
+- A strict record with a nonzero smaller derivative of opposite sign
+  gives two crossed witnesses. At trace valuation one, a primitive
+  derivative gives the exact rational count or a negative obstruction.
+- Status on this branch is `[Lean, branch]` 1.401.
+  [The signed comparison](DERIVATIVE-RECORDS.md#3-two-witnesses-from-one-record).
+
+**K53. Log-convexity and the arithmetic–harmonic iteration.**
+- On a sharp maximizing walk the even kernel sizes are log-convex.
+  Iteration from the endpoints of one pair converges to the intermediate size.
+- Status on this branch is `[Lean, branch]` 1.402.
+  [The mean iteration](DERIVATIVE-RECORDS.md#4-the-arithmeticharmonic-iteration).
+
+**K54. Singletons determine the rational primary exponent.**
+- At exact trace depth m, a singleton order bound of p^(k+1) for every
+  auxiliary prime is equivalent to annihilation of rational primary Ш
+  by p^k under the family hypotheses. At positive m one primary element
+  of order p^m suffices for the full paired count.
+- Status on this branch is `[Lean, branch]` 1.404.
+  [The rational exponent](SILENT-DERIVATIVES.md#1-the-rational-exponent).
+
+**K55. Where an exceptional even derivative can occur.**
+- At valuation one under the negative bound, a primitive witness with
+  trivial rational primary Ш contains at least two primes where every
+  K-point has zero local Kummer class modulo p². Detecting a K-point
+  at all but at most one witness prime forces the paired count.
+- Status on this branch is `[Lean, branch]` 1.405.
+  [Local test](SILENT-DERIVATIVES.md#4-a-finite-local-test-at-valuation-one).
+
+**K56. The next gain measures a strict Selmer exponent.**
+- At any nonzero maximizing support, the largest one-prime gain equals
+  the order exponent of the opposite strict Selmer group. The same
+  gain occurs outside every finite list.
+- Status on this branch is `[Lean, branch]` 1.406.
+  [Strict gain](NEGATIVE-SELMER.md#2-repetition-at-every-maximizing-support).
+
+**K57. The negative layer has size p or p³ at trace valuation one.**
+- Under the local and source hypotheses, given a primitive pair with
+  one prime detecting the bottom, the two singleton orders decide
+  which case occurs and give the rational primary count.
+- Status on this branch is `[Lean, branch]` 1.407.
+  [The pair decision](NEGATIVE-SELMER.md#1-the-decision-on-one-pair).
+
+**K58. A maximum gives two coordinates of the full strict exponent.**
+- At either sign, two fresh primes can remove exactly two cyclic
+  factors of order p^d from the opposite strict group. The enlarged
+  strict group is the remaining summand.
+- Status on this branch is `[Lean, branch]` 1.409.
+  [Two coordinates](WALK-SIZE.md#why-there-are-two-coordinates).
+
+**K59. A finite maximizing walk measures even a shortfall.**
+- At exact trace depth m under the source and local hypotheses,
+  given m maximizing pair steps from the empty support, the rational
+  primary order is p^(2(a_m−1)). Equality with p^(2m) is equivalent
+  to primitivity at the endpoint. Producing the walk remains open.
+- Status on this branch is `[Lean, branch]` 1.410.
+  [Finite walk formula](WALK-SIZE.md).
+
+**K60. One maximizing walk controls every branch at earlier sizes.**
+- At fixed modulus and exact trace depth, success for N pairs from
+  the empty support forces the same gains for every maximizing even
+  support of size below 2N. Each failing size costs at least two
+  powers of p in the rational count.
+- Status on this branch is `[Lean, branch]` 1.412–1.413.
+  [Propagation and counting](PEAK-PROPAGATION.md).
+
+**K61. The first pair decides the tower under a quadratic lower bound.**
+- With a trace witness at depth m+1 and the quadratic lower bound
+  in (K), every maximizer extends to the adjacent peak. The pair
+  condition at all sizes is then equivalent to equality of the first
+  two peaks, the negative residual line and the predicted rational count.
+- Status on this branch is `[Lean, branch]` 1.414–1.415.
+  [Quadratic test](PEAK-PROPAGATION.md#1-what-the-first-two-sizes-decide).
+
+**K62. Adjacent attainment counts both signs.**
+- At exact trace depth m and even size 2n at least 2m, the quadratic
+  Ш layer order equals p raised to twice the peak gain from the
+  bottom exactly when every earlier maximizer reaches the next peak.
+  Even one unit of slack in this lower bound forces equality.
+- Status on this branch is `[Lean, branch]` 1.416.
+  [Quadratic count](QUADRATIC-LOWER.md#1-the-sharp-count).
+
+**K63. A primitive pair and one local test suffice over K.**
+- At any depth a nonzero localization of a singleton at either site
+  suffices. A nonzero rational residual class with the two conditions
+  relaxed also works. The negative residual test is separate.
+- Status on this branch is `[Lean, branch]` 1.417–1.418.
+  [Visibility](QUADRATIC-LOWER.md#3-a-test-requiring-no-global-maximum).
+
+**K64. The residual Tate plane has two null directions.**
+- At an admissible prime of good reduction the self-pairing is 2ab
+  in coordinates with Kummer axis b = 0. If ordinary rational
+  Selmer vanishes, the relaxed image is zero or the entire other
+  axis. The one-site comparison holds at infinitely many primes in
+  each of the four twist families for every odd p.
+- Status on this branch is `[Lean, branch]` 1.419–1.420.
+  [The two axes](RESIDUAL-DUALITY.md#1-the-plane-and-its-two-axes).
+
+**K65. Witnessed auxiliary primes contribute an exact factor.**
+- With trivial ordinary Selmer, removing n individually witnessed
+  local conditions multiplies the count by pⁿ. For a primitive pair
+  at exact depth m, more than pⁿ classes after also relaxing the
+  pair force the quadratic count p²ᵐ. The latter implication has no
+  hypothesis on ordinary Selmer.
+- Status on this branch is `[Lean, branch]` 1.421.
+  [Return to the pair](RESIDUAL-DUALITY.md#4-returning-to-the-derivative-pair).
+
+**K66. Two auxiliary primes cancel in the ray class group.**
+- With the source and nondivisibility hypotheses of the
+  [ray construction](RAY-PAIR.md), every prescribed admissible prime
+  has a degree-one lift w. Two fresh primes r, s above individually
+  witnessed rational sites satisfy [r][s] = [w]² in the chosen ray
+  group. The divisor 2w − r − s gives a relaxed elliptic class over
+  the auxiliary field with exactly those three local exceptions.
+  For the transfer to the rational group see K68.
+- Status on this branch is `[Lean, branch]` 1.422–1.423.
+
+**K67. The two null directions form a tetrahedral edge at three.**
+- The rotation swapping those endpoints lifts to J with J² = −I.
+  For a rational class with three possible exceptions the quadratic
+  readings are all equal or all distinct. This gives a
+  [sufficient test at two auxiliary places](RAY-PAIR.md#4-four-directions-at-three).
+- Status on this branch is `[Lean, branch]` 1.424.
+
+**K68. One lift survives corestriction.**
+- A compatible local degree-one lift preserves and reflects the
+  point condition if all other lifts satisfy it. Applied to K66
+  this gives a nonzero rational relaxed class at every admissible
+  prime of the source. K63 now needs only the primitive pair.
+- Status on this branch is `[Lean, branch]` 1.425–1.426.
+  [One fixed term](RAY-TRANSFER.md#1-one-fixed-term).
+
+**K69. A rise anywhere repeats at size two.**
+- At exact depth a rise above exponent one implies p² divides
+  the quadratic Ш count. It repeats through every maximizing
+  singleton outside any finite list. At depth one this converts
+  any primitive derivative into a primitive pair.
+- Status on this branch is `[Lean, branch]` 1.427.
+  [From any rise to a pair](RAY-TRANSFER.md#3-from-any-rise-to-a-pair).
+
+**K70. A missing pair divisor forces equal odd jumps (now excluded by K76).**
+- Write Pⱼ for the peak through size j. Failure of the quadratic
+  divisor p raised to 2(P₂−1) requires 1 < P₁ < P₂ and
+  P₃−P₂ = P₁−1. This needs trace depth at least three.
+- Status on this branch is `[Lean, branch]` 1.428.
+  [The first possible exception](RAY-TRANSFER.md#the-first-possible-exception).
+
+**K71. One parameter recovers every higher derivative.**
+- At a support of size r the deformed norm on the Heegner point
+  vanishes below degree r modulo the working modulus. After the
+  transversal sum, coefficient r is the derivative point times (−1)ʳ.
+  The arithmetic derivative of the conductor acts on the class
+  as r times conjugation in the doubled system.
+- Status on this branch is `[Lean, branch]` 1.429–1.430.
+  [Why one parameter works](DEFORMED-NORM.md#2-why-one-parameter-works).
+
+**K72. A return time reads a global order.**
+- At odd p, on a nonempty support, coefficient r+1 returns after
+  exactly the order of the class. For a maximizing parent of positive
+  exponent with gap g > 0, a full-period child exists precisely when
+  the opposite strict group is a product of two cyclic groups of
+  order pᵍ.
+- Status on this branch is `[Lean, branch]` 1.431.
+  [When one child determines the group](DEFORMED-NORM.md#when-one-child-determines-the-group).
+
+**K73. A depth-three obstruction, now excluded by K76.**
+- If the pair divisor failed at depth three, no maximizing pair could
+  contain a maximizing singleton.
+  Every maximizing pair has a fixed strict plane and admits triples
+  of full period outside any finite list.
+- Status on this branch is `[Lean, branch]` 1.432.
+  [The first possible pair shortfall](DEFORMED-NORM.md#5-the-first-possible-pair-shortfall).
+
+**K74. The ray construction can keep both detectors.**
+- Both auxiliary primes see the bottom class. When the corresponding
+  fixed lifts vanish at the prescribed prime, two corrections remove
+  the exceptions while preserving the nonzero reading there.
+- Status on this branch is `[Lean, branch]` 1.433.
+  [Preserving one reading](PAIR-EXCHANGE.md#3-preserving-one-local-reading).
+
+**K75. A finite descent forces replacement.**
+- A collection of such lifts at every remaining detector would
+  allow the same cancellation to be repeated. Each step removes
+  an element of a finite strict Selmer group. This contradiction
+  forces a replacement that preserves or increases the order.
+- Status on this branch is `[Lean, branch]` 1.434–1.435.
+  [Why the argument repeats](PAIR-EXCHANGE.md#4-removing-readings-in-a-finite-group).
+
+**K76. Every maximizing singleton reaches the pair peak.**
+- At every exact trace depth the new prime can avoid any finite set.
+  The quadratic layer is divisible by p raised to 2(P₂−1). The
+  difference P₂−P₁ gives the order exponent of the largest element
+  in the negative strict group at every maximizing singleton.
+  It is zero exactly when the negative residual group is a line.
+- Status on this branch is `[Lean, branch]` 1.436.
+  [The two consequences](PAIR-EXCHANGE.md#1-two-consequences).
+
+**K77. The first even jump bounds every even jump.**
+- For j ≥ 1, P₂ⱼ − P₂ⱼ₋₁ ≤ P₂ − P₁. If the first jump from a
+  singleton to a pair is zero, all rises occur at odd sizes.
+  In the four-family test this leaves the initial equality,
+  reaching the ceiling by size 2m−1 at positive depth m, and
+  extending all maximizing even supports at the strictly rising
+  odd steps. The trace inputs are still required.
+- Status on this branch is `[Lean, branch]` 1.436–1.437.
+  [The remaining odd steps](PAIR-EXCHANGE.md#6-the-remaining-odd-steps).
+
+**K78. Every maximizing pair reaches the triple peak.**
+- At every exact depth the new prime may avoid an arbitrary finite
+  set. The positive strict exponent at any maximizing pair is p
+  raised to P₃−P₂. The quadratic layer is divisible by p raised
+  to 2(P₃−1), independently of an initial plateau.
+- Status on this branch is `[Lean, branch]` 1.438–1.440.
+  [From a maximizing pair to a maximizing triple](TRIPLE-EXCHANGE.md).
+
+**K79. The first and third gains occur twice each.**
+- Write d = P₁−1, e = P₂−P₁ and g = P₃−P₂. The first four positive
+  invariant exponents are d, d, g, g. If the third peak reaches
+  m+1, the rational primary order is p raised to 2(m−e). A full
+  quartic period on one triple suffices.
+- Status on this branch is `[Lean, branch]` 1.441–1.442.
+  [Two pairs and the rational count](TRIPLE-EXCHANGE.md#5-two-pairs-and-the-rational-count).
+
+**K80. The first remaining extension test is from four sites to five.**
+- Given the first plateau and endpoint, compare each later odd
+  gain with the next unused positive invariant exponent. Through
+  depth two there are no further comparisons.
+- Status on this branch is `[Lean, branch]` 1.443.
+  [What remains for BSD](TRIPLE-EXCHANGE.md#6-what-remains-for-bsd).
+
+**K81. The average gain after size one is bounded.**
+- For j ≥ 1, P₂ⱼ₊₁ ≤ P₁ + j(P₃−P₁). Under the initial plateau
+  this is exact while c₂ⱼ = c₂. In particular, repeating the third
+  factor at the fifth position forces every maximizing four-site
+  support to reach the fifth peak through size six.
+- Status on this branch is `[Lean, branch]` 1.444–1.447.
+  [The odd tower](FIFTH-PEAK.md).
+
+**K82. A strict decrease has a local test.**
+- If P₂ = P₁ but P₅ > P₄+c₄, a triple with a large reading on an
+  old site must have all singleton readings between its retained
+  sites below the first peak. There are at least two retained sites.
+- Status on this branch is `[Lean, branch]` 1.448–1.449.
+  [The local test](FIFTH-PEAK.md#5-a-local-test-at-the-first-decrease).
+
+**K83. A common defect controls all definite minima.**
+- Assuming the bipartite local data, two fresh readings remove one
+  full row of paired factors. A normalized system of visible root
+  depth m has a unit somewhere exactly when it has one at size 2m.
+  A single arithmetic layer measures the entire rational primary group.
+- Status on this branch is `[Lean, conditional]` 1.450–1.453.
+  [The first definite unit](DEFINITE-TOWER.md).
+
+**K84. Three values project the Gross simplex.**
+- In the four families a hexagonal corner contributes 3. Ordinary
+  corners contribute ±1. Except at discriminant −3, divisibility
+  of B by three is exactly balance of the two ordinary counts mod 3.
+  The twist isomorphism now respects all Selmer conditions.
+- Status on this branch is `[Lean]` 1.454–1.456.
+  [Arithmetic realizations](ARITHMETIC-LAYERS.md) in 1.457 remain conditional.
+
 ## The chain from the configurations to BSD, link by link
 
 | Link | From | To | Status |

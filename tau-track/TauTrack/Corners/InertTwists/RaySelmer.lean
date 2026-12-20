@@ -1,0 +1,92 @@
+/-
+Copyright (c) 2026 The TauTrack contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import TauTrack.Corners.InertTwists.RayGood
+import TauTrack.Corners.InertTwists.RaySeed
+
+/-!
+# A relaxed Selmer class over the auxiliary field
+-/
+
+open WeierstrassCurve TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
+open TauCeti.GlobalNumberFields.NumberFieldOrder TauTrack.HeegnerBridge TauTrack.Kolyvagin
+open NumberField IsDedekindDomain
+open scoped NumberField Classical
+
+noncomputable section
+
+namespace TauTrack.Corners.InertTwists
+
+open TauCeti.ContCohomology TauTrack.LocalTamagawa TauTrack.KolyvaginDeep
+open scoped AdicCompletionExtension
+
+variable {N q : ℕ} [Fact N.Prime] [NeZero N] [Fact q.Prime]
+    {E W : WeierstrassCurve ℚ} [E.IsElliptic] [W.IsElliptic] {A : ℤ}
+    {p : ℕ} [hp : Fact p.Prime] {n m : ℕ}
+
+variable {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [IsTotallyComplex K]
+    {hK : Module.finrank ℚ K = 2} {hd : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3}
+    (D : ReadySource hK hd N q E W) (hc : D.Complete)
+    (σ : K →ₐ[ℚ] SeparableClosure ℚ) (h2 : p ≠ 2) (hρ : RhoBarSurjective W p)
+
+local notation "T" => D.doubled hc σ p (Set.Subset.refl _)
+local notation "P" => KolyvaginPlacePowAway K W p (m+1) D.excluded
+local notation "κ" => ringClassKappa (m := m) T h2 hρ
+
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 5000
+set_option synthInstance.maxHeartbeats 80000
+
+
+
+include hc h2 in
+/-- The elliptic class fails the local point condition at exactly
+the three specified places of F. Both auxiliary rational primes
+already have their own witnesses over ℚ. -/
+theorem ReadySource.ray_selmer (h : LocalFamily q W A)
+    (hu : ¬ (q : ℤ) ∣ NumberField.discr K)
+    (ht : ∀ Q, p^(m+1) • Q ≠ D.basePoint) (i : P) :
+    ∃ (F : IntermediateField ℚ (SeparableClosure ℚ)) (_ : NumberField F)
+      (w : HeightOneSpectrum (𝓞 F)) (g : AbsoluteGaloisGroup F) (d : RaySplit (W⁄F) p),
+      RayChart σ W i.1 F F.val w g ∧
+      ∀ C : Set (HeightOneSpectrum (𝓞 ℚ)), C.Finite →
+        ∃ (M : Modulus F) (r s : HeightOneSpectrum (𝓞 F)) (a : Fˣ),
+        r.under (𝓞 ℚ) ∉ C ∧ s.under (𝓞 ℚ) ∉ C ∧ SupportedRay W p w M r s a ∧
+        (∀ v : HeightOneSpectrum (𝓞 F), v ≠ w →
+          v.under (𝓞 ℚ) ∈ insert i.1.v (insert (rayAt p) (D.excluded ∪ C)) →
+          (W⁄F).torsionRes (localization v) p (d.seed a) = 0) ∧
+        IsSelmerAway (W⁄F) p ↑({w,r,s} : Finset _) (d.seed a) ∧
+        (∀ v ∈ ({w,r,s} : Finset _), siteLoc (W⁄F) p v (d.seed a) ∉
+          siteKummer (W⁄F) p v) := by
+  obtain ⟨F,hF,w,g,d,chart,make⟩ := D.ray_seed hc σ h2 h hu ht i
+  refine ⟨F,hF,w,g,d,chart,fun C hC => ?_⟩
+  let U := insert (rayAt p) (D.excluded ∪ C)
+  have fin : U.Finite := (D.finite_excluded.union hC).insert _
+  obtain ⟨M,r,s,a,hr,hs,ray,kill,unr⟩ := make U fin
+  have hw : w.under (𝓞 ℚ) ≠ rayAt p := by
+    rw [chart.place.1]
+    exact place_ne_rayAt i.1
+  simp only [U,Set.mem_insert_iff,Set.mem_union,not_or] at hr hs
+  refine ⟨M,r,s,a,hr.2.2,hs.2.2,ray,?_,?_,?_⟩
+  · intro v hv he
+    apply kill v hv
+    simp only [Set.mem_insert_iff, Set.mem_union] at he ⊢
+    exact he.imp_right (fun t => t.imp_right fun t' => t'.imp_right fun c =>
+      show v.under (𝓞 ℚ) ∈ U from .inr (.inr c))
+  · apply ray_relaxed h2 (D.goodAt D.subset_excluded) _ _ _ (fun v hv => (unr v).mpr hv)
+    intro v hv he
+    apply kill v (fun h => hv (by simp [h]))
+    simp only [Set.mem_insert_iff, Set.mem_union] at he ⊢
+    exact .inr (he.imp_right Or.inl)
+  intro v hv
+  have ok : v.under (𝓞 ℚ) ≠ rayAt p ∧ v.under (𝓞 ℚ) ∉ D.excluded := by
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hv
+    rcases hv with rfl|rfl|rfl
+    · exact ⟨hw,by rw [chart.place.1]; exact i.2⟩
+    · exact ⟨hr.1,hr.2.1⟩
+    exact ⟨hs.1,hs.2.1⟩
+  rw [ray_good_iff v (D.goodAt D.subset_excluded _ ok.2) ok.1,unr]
+  exact not_not.mpr hv
+
+end TauTrack.Corners.InertTwists

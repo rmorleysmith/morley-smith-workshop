@@ -34,6 +34,10 @@ the same test. This leaves the order evaluation open.
 conditions for the order evaluation. It also explains why using a single
 derivative at each prime places an extra constraint on the exponent.
 
+[Higher derivatives](DERIVATIVE-KERNELS.md) allow the lower bound
+to come from several shorter pairs. The final index of a suitable chain
+both carries a primitive point and detects the rational Selmer group.
+
 ## 1. The two remaining tests
 
 [PrimitivePlace](../tau-track/TauTrack/Corners/InertTwists/PrimitivePlace.lean)
@@ -51,9 +55,15 @@ conditions together.
 
 The list of primes is finite. The fields and places may vary. Existence
 of a suitable field is still a mathematical condition, with no effective
-search bound here. The local quotient is a quotient of points over the
-completion. Replacing it with a finite residue-field computation requires
-a reduction argument.
+search bound here. [residue_miss_iff](../tau-track/TauTrack/Corners/InertTwists/ResidueMiss.lean) now
+replaces the local nondivisibility test at a good admissible place
+by the same test on the finite residue curve. Apply it to $P$ at
+depth one.
+
+There is also a [direct residue test](RESIDUAL-DUALITY.md#3-where-witnesses-come-from)
+for the trace relation alone. [TraceResult.residue_test](../tau-track/TauTrack/Corners/InertTwists/FreshComparison.lean)
+tests the doubled trace at depth $m+1$ without first dividing it or
+assuming condition 1.
 
 **Why divide first?** The first condition alone implies $B^2\mid\#S$
 by the odd Kummer comparison. For every nonzero coordinate $a$ the

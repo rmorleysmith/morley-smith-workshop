@@ -333,9 +333,17 @@ The physics column is an analogy unless it says otherwise.
 
 ### A20. Kolyvagin's derivative is a Green's function with the zero mode removed (Euler-system direction, 27 Nov 2026)
 
-- **Mathematics** (`[hand]`; checked at `m = 7` in a side session). In the group ring `ℤ[C_m]` with generator `σ`,
-  `D = Σ_{i<m} iσ^i` satisfies `(σ − 1)D = m − N`, `N = Σ_{i<m} σ^i`. So `D` inverts `σ − 1` off the invariants: on a
-  character `ω ≠ 1` it acts by `m/(ω − 1)`, and `N` projects onto the invariants.
+- **Mathematics.** In the group ring of a cycle of order m with generator σ,
+  D = Σᵢ iσⁱ (0 ≤ i < m) satisfies (σ − 1)D = m − N, where N = Σᵢ σⁱ.
+  Over ℂ the projector is N/m and D/m inverts σ − 1 off the invariants.
+  The integral identity survives at a Kolyvagin modulus where division by m can fail.
+  [NormDerivative](../tau-track/TauTrack/Corners/InertTwists/NormDerivative.lean)
+  checks the Euler derivative interpretation.
+- **[Lean]** [PairingCharge](../tau-track/TauTrack/Corners/InertTwists/PairingCharge.lean)
+  proves the infinitesimal Noether identity for opposite dilations of the two inputs.
+  Global reciprocity gives the zero value of the total charge. A fresh term has to
+  balance the sum on the old support. See [the two readings](WALK-SIZE.md)
+  for how this forces a second independent coordinate.
 - **Physics** (`[memory]`). On a compact space the Laplacian has no inverse; the Green's function solves
   `ΔG = δ − 1/Vol`, with the zero mode subtracted. `(σ − 1)D = m − N` is the discrete form on the cycle `C_m`, with
   `m·1` as the delta and `N` as the constant mode. Poitou–Tate duality plays the residue theorem: the derived class
@@ -466,11 +474,16 @@ do meet: the spinor of ten dimensions has 16 real components, and in four dimens
 
 ### A26. Theta is the free Schrödinger propagator on a circle; Gauss sums are quantum revivals (review, 30 Nov 2026)
 
-- **Mathematics** (`[Lean]` in part). `θ(z, τ) = Σ e^{πin²τ + 2πinz}` solves the heat equation
-  `4πi ∂_τθ = ∂_z²θ` (Mathlib `jacobiTheta₂_heat`). With `τ` real it is the free Schrödinger equation on a
-  circle with `τ` as time. At rational time `τ = a/q` the propagator is a finite sum of shifted deltas whose
-  weights are Gauss sums. Our closed forms of the Gauss sums (`S65/GenusVeronese.lean`) and the Siegel sums
-  `S_T(p)` are these weights.
+- **[Lean]** [ThetaHeat](../tau-track/TauTrack/Laplace/ThetaHeat.lean) proves
+  `4πi ∂_τθ = ∂_z²θ` on the upper half-plane. Set ψ(t,x) = θ(x,−t+iε) with ε > 0.
+  [ThetaWave](../tau-track/TauTrack/Corners/InertTwists/ThetaWave.lean) proves
+  `i ∂ₜψ = −∂ₓ²ψ/(4π)` with real derivatives, space period 1 and time period 2.
+  Translating by (s,y) multiplies mode n by exp(2πiny − πin²s).
+  Its magnitude stays exp(−πn²ε). The sign of the time parameter fixes the sign
+  of the Hamiltonian.
+- **Boundary question.** Passing to ε = 0 requires a separate argument.
+  The rational-time distributional revival formula and its comparison with the
+  Gauss sums of S65 remain targets here.
 - **Physics.** The Talbot effect and fractional revivals of a wave packet in a box or ring (Berry and Klein,
   *J. Mod. Opt.* 43, 1996). Genus two is a particle on a 2-torus with a matrix of times `Z ∈ ℍ₂`.
 - **Toy model, target [L, small to medium].** The revival formula at `τ = a/q` from `jacobiTheta₂_heat`, and at
@@ -1070,6 +1083,108 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   - The `p`-adic trees are the spaces of `p`-adic AdS/CFT (Gubser–Knaute–Parikh–Samberg–Witt 2017;
     Heydeman–Marcolli–Saberi–Stoica 2018 `[memory]`).
 - **Check later.** The `p`-adic AdS/CFT literature, for whether the Brandt module has been used as a boundary theory.
+
+### C6. Walk entropy and Mahler measures
+
+[Structures §1.490](STRUCTURES.md) · [S68 and Beilinson–Bloch](S68-BEILINSON-BLOCH.md) · [Numerical check](../scripts/numerics/rank_ladder/walk_entropy.py)
+
+Use normalized Haar measure $d\mu=dx\,dy/(2\pi)^2$ on the two-torus.
+Write $X=e^{ix}$, $Y=e^{iy}$, $G$ for Catalan's constant and
+$m(f)=\int\log|f(X,Y)|\,d\mu$. Two unit-mean densities give relative
+entropies in nats, with $0\log 0=0$.
+
+$$
+\begin{aligned}
+P_h&=|1+X+Y|^2/3,&
+I_{\rm hex}&=\int P_h\log P_h\,d\mu
+=2L'(-1,\chi_{-3})+\tfrac43-\tfrac{\sqrt3}{\pi}-\log 3,\\
+P_s&=1+(\cos x+\cos y)/2,&
+I_{\rm square}&=\int P_s\log P_s\,d\mu
+=\tfrac{4G}{\pi}+1-\tfrac2\pi-\log 4 .
+\end{aligned}
+$$
+
+| Quantity | Honeycomb | Square |
+|---|---|---|
+| Dimer entropy per matched pair | $m(1+X+Y)=L'(-1,\chi_{-3})$ | $2G/\pi=L'(-1,\chi_{-4})$ |
+| $\int \log P\,d\mu$ | Twice the above less $\log 3$ | Twice the above less $\log 4$ |
+| $\int(P-1)\log P\,d\mu$ | $4/3-\sqrt3/\pi$ | $1-2/\pi$ |
+| $\int P\log P\,d\mu$ | $0.32952404368233$ | $0.14332948263580$ |
+
+**Dimer units.** The honeycomb characteristic polynomial with one
+black and one white vertex per cell is $1+X+Y$. The periodic dimer
+free energy is its logarithmic Mahler measure by
+[Kenyon–Okounkov–Sheffield, Theorem 3.5](https://arxiv.org/pdf/math-ph/0311005#page=13).
+At unit weights this counts entropy per cell. The square lattice
+constant of Kasteleyn and Temperley–Fisher is per domino, twice the
+entropy $G/\pi$ per square, as explained by
+[Cohn–Kenyon–Propp, §1.1](https://arxiv.org/pdf/math/0008220).
+For Smyth's formula and the square polynomial
+$m(4+X+X^{-1}+Y+Y^{-1})=4G/\pi$ see
+[Lalín, p. 1](https://dms.umontreal.ca/~mlalin/ubc.pdf#page=1).
+Her equation (4) uses constant term $-4$, equivalent by changing both
+signs and multiplying the polynomial by $-1$.
+[OddDerivative](../tau-track/TauTrack/Zeros/OddDerivative.lean) and
+[CatalanDerivative](../tau-track/TauTrack/Zeros/CatalanDerivative.lean) give the
+Dirichlet derivative normalizations in Lean. The entropy identities
+here are classical calculations outside Lean.
+
+**Three steps.** Rotating the first step to 1 identifies
+$Z(s)=\int P_h^s\,d\mu=W_3(2s)/3^s$ with the moment of a planar
+three-step uniform walk. Write $\mathrm{Cl}_2$ for the Clausen
+function. [Borwein–Straub–Wan–Zudilin, Example 6 and (59)](https://arxiv.org/pdf/1103.2995#page=19)
+give
+
+$$
+W_3'(0)=\mathrm{Cl}_2(\pi/3)/\pi,\qquad
+W_3'(2)=2+3W_3'(0)-3\sqrt3/(2\pi).
+$$
+
+The first is $m(1+X+Y)$. Since $W_3(2)=3$ the second gives
+$I_{\rm hex}=Z'(1)=2W_3'(2)/3-\log 3$. The moment relation in this
+normalization is a recurrence,
+
+$$
+3(s+2)^2Z(s+2)-(10s^2+30s+23)Z(s+1)+3(s+1)^2Z(s)=0 .
+$$
+
+For integer $k\ge0$, constant term extraction counts closed
+honeycomb walks of length $2k$ starting at a fixed vertex,
+
+$$
+3^k Z(k)=W_3(2k)=\sum_{j=0}^k\binom{k}{j}^2\binom{2j}{j}.
+$$
+
+Thus $Z(0)=Z(1)=1$ and $Z(2)=5/3$.
+
+**One angular integral.** For $A\ge |B|$ and $A>0$ set
+$d=\sqrt{A^2-B^2}$. The mean of $(A+B\cos y)\log(A+B\cos y)$ is
+$A\log((A+d)/2)+A-d$. Factor $A+B\cos y$ as
+$(A+d)|1+B e^{iy}/(A+d)|^2/2$ and keep the constant and first
+Fourier terms of the logarithm, using continuity at equality.
+For the square density use $A=1+\cos x/2$, $B=1/2$. Symmetry of the
+two cosines gives $\int(P_s-1)\log P_s\,d\mu=2\langle A-d\rangle_x$.
+Substituting $u=\sin(x/2)$ gives
+$\langle d\rangle_x=(2/\pi)\int_0^1\sqrt{2-u^2}\,du=1/2+1/\pi$.
+Run `python3 scripts/numerics/rank_ladder/walk_entropy.py` for the
+two quadratures and the exact recurrence check at $s=0,\ldots,20$.
+Only rational identities are asserted.
+
+**Scope.** The $L$-derivative enters through the Mahler measure.
+The other terms are elementary. For certain elliptic polynomials
+the corresponding value is a rational multiple of $L'(E,0)$,
+equivalently a scaled $L(E,2)$ by the functional equation. See
+[Lalín on Boyd, Deninger and Rodriguez-Villegas](https://dms.umontreal.ca/~mlalin/ubc.pdf)
+and [Rogers–Zudilin, equation (1)](https://arxiv.org/pdf/1102.1153)
+for the proved conductor-15 example with constant term 1 in place
+of 4. This connects with the Beilinson regulator at S68. The
+[amplitude and module question](THETA-MODULE.md) concerns the
+central point $s=1$.
+
+At `4ee1a497` a search for `Mahler` in the workshop guides found
+three references to Billing–Mahler and the Smyth note in
+[Proof Outlines](PROOF-OUTLINES.md). Searching the guides and
+TauTrack for `domino` and `Kasteleyn` found no dimer entry.
 
 ## Where these go
 

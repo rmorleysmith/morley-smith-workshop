@@ -11246,6 +11246,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
 ### 1.349 Ranks four and five in the twist families; depth corrected; Kolyvagin's derived amplitudes mod 3 separate the rungs (17 Dec 2026, probe `probe/rank-beyond-three`)
 
+See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the distinction between conductor derivatives and raised periods.
+
 - **Status.**
   - `[script]`: `docs/RANK-BEYOND-THREE.md`; `scripts/numerics/rank_ladder/{twist_rank_search, twist_rank_targeted,
     certify_examples, amplitude_statistics, second_rung, cm_points, odd_part_projection}.py`.
@@ -11835,3 +11837,1169 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `FirstDerivatives.exponent_eq`.
   **Classical links.** Gross, Kolyvagin.
   **Interactions.** 1.382, 1.384, 1.387.
+
+### 1.389 Reciprocity with a shared even index (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Shared support](DERIVATIVE-KERNELS.md#2-why-the-old-primes-disappear).
+- **Statement.** At a Kolyvagin place, local classes at depth b+1 killed
+  by p^b are divisible by p. Lower two odd derivatives to depth b+1.
+  If p^(k+1) kills their localizations on the old support and k < b,
+  scaling one class by p^k removes the old terms from reciprocity.
+- **Lean.** `small_local_divisible`, `shared_reciprocity`, `second_order`.
+  **Classical links.** Local Euler characteristics, Tate duality.
+  **Interactions.** 1.386, 1.387.
+
+### 1.390 A pair of length b−k inside a localization kernel (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Step hypotheses](DERIVATIVE-KERNELS.md#1-the-recursion).
+- **Statement.** Under the two order tests and the support bounds,
+  descend both scaled derivatives. The earlier kernel order is divisible
+  by the next kernel order times p^(2(b−k)). Equality gives a splitting
+  with the actual inclusion of the next kernel on the second factor.
+- **Lean.** `kernel_pair`, `kernel_split`, `derivative_pair`.
+  **Classical links.** Kummer descent, finite abelian groups.
+  **Interactions.** 1.387, 1.389.
+
+### 1.391 A sufficient rule for extending maximal derivatives (18 Dec 2026)
+
+- **Status.** [Lean, branch] [The rule](DERIVATIVE-KERNELS.md#3-what-is-still-required).
+- **Statement.** Assume an exact bottom depth, a primitive point at
+  some index, maximizing odd extensions through the following even size
+  and the local order bounds (now proved in 1.394). Chebotarev gives each second prime and
+  the finite–singular inequality propagates maximality. Existence of
+  the arithmetic inputs remains open.
+- **Lean.** `new_prime`, `grow_singular`, `chain_from_max`, `ReadySource.chain_of_rule`.
+  **Classical links.** Chebotarev, Kolyvagin's order invariants.
+  **Interactions.** 1.386, 1.390.
+
+### 1.392 Exact primary order from successive kernel splittings (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Closing the count](DERIVATIVE-KERNELS.md#4-closing-the-count).
+- **Statement.** A chain starting at the empty index gives the trace
+  witness and the square lower divisibility. The last kernel vanishes,
+  and the successive positive jumps split off pairs. At each Gross
+  prime the singleton or chain test suffices. Excess primes still
+  require ordinary trace witnesses.
+- **Lean.** `ChainInput.exact_primary`, `ReadySource.detect_terminal`,
+  `ReadySource.split_path`, `TraceResult.strong_of_derivatives`.
+  **Classical links.** Kolyvagin, Gross, Tate BSD.
+  **Interactions.** 1.384, 1.388, 1.390, 1.391.
+
+### 1.393 The first inertia moment controls the division point (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Local proof](DERIVATIVE-KERNELS.md#the-local-order-identity).
+- **Statement.** Divide the partial derivative by the working modulus
+  before summing its inertia orbit. Reduction of the weighted sum, even
+  after translation, depends only on the partial derivative. The factor
+  is the triangular number divided by the modulus.
+- **Lean.** `red_moment_eq`, `kill_local_of_red_Q`, `frob_kills_divisible`.
+  **Classical links.** Kolyvagin's derivative, good reduction, Frobenius.
+  **Interactions.** 1.389–1.391.
+
+### 1.394 Equality of three local orders (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Local proof](DERIVATIVE-KERNELS.md#the-local-order-identity).
+- **Statement.** At every support prime the full local order equals
+  the singular order and the local order after deleting that prime.
+  This removes the local clause of the maximal extension rule. For a
+  singleton, divisibility of the bottom point by $p^m$ suffices for the
+  extra local test at depth $m+1$.
+- **Lean.** `deep_local_kill`, `edge_order`, `extension_iff`, `ReadySource.singleton_of_exact`.
+  **Classical links.** Ring class fields and the finite–singular comparison.
+  **Interactions.** 1.391, 1.393.
+
+### 1.395 One increase and its repetitions (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Order increases](DERIVATIVE-KERNELS.md#one-increase-and-its-repetitions).
+- **Statement.** From a positive even maximum, any increase by $d$
+  at one child gives a divisor $p^{2d}$ of the current rational kernel
+  order under the local descent hypotheses. A largest positive increase
+  repeats outside any finite set. At exact positive bottom depth,
+  one primitive singleton propagates to primitive singletons and pairs.
+  The first primitive derivative is still an input.
+- **Lean.** `jump_lower`, `ReadySource.partial_lower`, `repeat_jump`, `repeat_primitive`.
+  **Classical links.** Chebotarev and local Tate duality.
+  **Interactions.** 1.390–1.394.
+
+### 1.396 Comparing different derivative supports (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Global exchange](GLOBAL-EXCHANGE.md#2-comparing-unrelated-supports).
+- **Statement.** For a positive even maximum and any target of the next
+  odd size, simultaneous detection either matches or exceeds the target
+  on a child or gives a two-way exchange at the old size. Attainable
+  thresholds propagate along directed swaps. Missed targets also repeat.
+- **Lean.** `global_exchange`, `path_transfer`, `repeat_failure`, `peak_local`.
+  **Classical links.** Global reciprocity and Chebotarev.
+  **Interactions.** 1.394–1.395.
+
+### 1.397 A missed maximum and the two signs (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Selmer tests](GLOBAL-EXCHANGE.md#3-tests-for-reaching-the-next-even-maximum).
+- **Statement.** Failure at a positive even maximum is equivalent to
+  every closest maximum two sizes up giving an order-p negative class
+  Selmer away from the old support. At a strict rise it is also equivalent
+  to joint detection on the scaled positive classes for every common
+  exceptional set with the prescribed local bounds.
+- **Lean.** `exterior_iff`, `missed_iff_away`, `even_excess`, `miss_iff_detect`,
+  `exterior_iff_collision`, `obstruction_of_no_chain`.
+  **Classical links.** Selmer conditions and conjugation.
+  **Interactions.** 1.394, 1.396.
+
+### 1.398 Nested maxima at fixed depth (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Propagation](GLOBAL-EXCHANGE.md#4-propagation-through-the-tower).
+- **Statement.** One primitive derivative yields an infinite nested
+  sequence of primitive derivatives. For a walk from the empty support,
+  a primitive witness and the directed exchange criterion below its
+  size suffice at positive bottom order. At exact trace depth the
+  resulting finite prefix supplies the lower bound in the twist families.
+  Existence of the initial witness and the path condition stays open.
+- **Lean.** `primitive_tower`, `max_walk`, `walk_to_chain`, `ReadySource.exact_of_exchange`.
+  **Classical links.** Kolyvagin derivatives.
+  **Interactions.** 1.391–1.392, 1.396–1.397.
+
+### 1.399 Geometric mean of the intermediate kernel sizes (18 Dec 2026)
+
+- **Status.** [Lean, branch] [The two laws](GLOBAL-EXCHANGE.md#1-two-different-midpoint-laws).
+- **Statement.** The odd derivative peak in a maximizing pair equals
+  the next even peak. On a sharp walk a rise by d gives two successive
+  kernel indices p^d in either order. The intermediate kernel sizes
+  coincide and their square is the product of the two endpoint sizes.
+- **Lean.** `pair_peaks`, `derivative_midpoint`, `walk_midpoints`,
+  `ReadySource.midpoints_of_exchange`.
+  **Classical links.** Subgroup indices and the geometric mean.
+  **Interactions.** 1.389–1.390, 1.398.
+
+### 1.400 Transport of derivative gains (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Gain bounds](DERIVATIVE-RECORDS.md#1-transporting-a-gain).
+- **Statement.** A record's excess above a local bound transfers to
+  a nonzero opposite-sign subset whose order respects that bound.
+  Every odd jump is bounded by the singleton gain at positive bottom
+  order. Gains on a maximizing walk are nonincreasing. With a primitive
+  witness and the exchange criterion at positive depth m there is an
+  indivisible derivative at size 2m−1.
+- **Lean.** `compress_rise`, `odd_le_first`, `walk_antitone`, `early_primitive`.
+  **Classical links.** Local Tate duality, global reciprocity.
+  **Interactions.** 1.396–1.399.
+
+### 1.401 A record on either sign (18 Dec 2026)
+
+- **Status.** [Lean, branch] [The two signs](DERIVATIVE-RECORDS.md#3-two-witnesses-from-one-record).
+- **Statement.** A surviving opposite-sign subset gives two records
+  with full cross localizations. Odd records give square divisors in
+  rational kernels. Even records with surviving odd subsets give square
+  divisors in negative Selmer. At trace valuation one, a primitive witness
+  gives the exact rational count or one of two negative obstructions.
+- **Lean.** `record_pair`, `odd_record_lower`, `even_record_lower`,
+  `silent_record`, `first_rise`, `ReadySource.exact_or_negative`.
+  **Classical links.** Kolyvagin derivatives and eigenspaces.
+  **Interactions.** 1.397, 1.400.
+
+### 1.402 The arithmetic–harmonic iteration (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Kernel sizes](DERIVATIVE-RECORDS.md#4-the-arithmeticharmonic-iteration).
+- **Statement.** The drop in consecutive gains gives the exact
+  log-convexity ratio of three even kernel sizes. The arithmetic and
+  harmonic iterates from one sharp pair converge to its one-prime size.
+  The normalized error squares at each update.
+- **Lean.** `kernel_means`, `kernel_log_convex`, `kernel_iteration`.
+  **Classical links.** Means of two positive numbers.
+  **Interactions.** 1.399–1.400.
+
+### 1.403 From reduced forms to Gross squares (18 Dec 2026)
+
+- **Status.** [script] [Coefficient comparison](DERIVATIVE-RECORDS.md#5-from-class-numbers-to-gross-squares).
+- **Statement.** Exact reduced-form counts divided by the unit order
+  recover the divisor sums in Gross's prime-discriminant formula.
+  Four rank-one projections agree with the ternary amplitude squares
+  on 441 eligible pairs through q = 3000. This comparison loses the sign.
+- **Script.** `scripts/check-class-projections.py`.
+  **Classical links.** Gauss reduction, Dirichlet's class number formula,
+  Gross (1987) Proposition 6.4.
+  **Interactions.** 1.353, 1.397.
+
+### 1.404 The rational exponent from singletons (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Exponent comparison](SILENT-DERIVATIVES.md#1-the-rational-exponent).
+- **Statement.** At exact trace valuation m, the singleton orders at
+  modulus p^(m+1) are all at most p^(k+1) precisely when p^k kills
+  rational primary Ш, under the complete source and local hypotheses.
+  For m positive one primary element of order p^m forces the paired
+  count p^(2m). No negative bound is required.
+- **Lean.** `singleton_above_fixed`, `singleton_exponent`,
+  `ReadySource.primary_criterion`, `ReadySource.exact_of_order`.
+  **Classical links.** Kolyvagin derivatives, local Tate duality.
+  **Interactions.** 1.398–1.401.
+
+### 1.405 Minimal even support and Kummer comparison (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Exceptional support](SILENT-DERIVATIVES.md#2-inside-the-actual-witness).
+- **Statement.** Under flat singletons and small negative p-torsion,
+  a minimal rise to b+1 forces each of its primes to kill p^(m-b)
+  times every K-point's Kummer class at modulus p^(m+1). On any set
+  of primes killing the divided trace all derivatives lie on its line.
+  Odd derivatives vanish. At m = 1, local detection at all but at most
+  one prime of a primitive witness suffices for the paired count under
+  the negative bound, without assuming flatness.
+- **Lean.** `trace_support`, `silent_tower`, `derivative_kummer_iff`,
+  `exceptional_support`, `ReadySource.exact_of_visible`.
+  **Classical links.** Kummer descent and the finite–singular relation.
+  **Interactions.** 1.401, 1.404.
+
+### 1.406 Strict Selmer exponents and extension gains (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Strict gain](NEGATIVE-SELMER.md#2-repetition-at-every-maximizing-support).
+- **Statement.** At a nonzero maximizing support of either sign,
+  an annihilator p^d of the opposite strict Selmer group is equivalent
+  to a bound d on all one-prime gains, even outside a finite list.
+- **Lean.** `strict_rise`, `child_strict`, `strict_gain`.
+  **Classical links.** Local Tate duality and Kolyvagin derivatives.
+  **Interactions.** 1.399–1.401, 1.404.
+
+### 1.407 The negative layer and the pair test (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Negative Selmer](NEGATIVE-SELMER.md#1-the-decision-on-one-pair).
+- **Statement.** Under the family and exact trace hypotheses at
+  valuation one the negative subgroup killed by p over K has size p
+  or p³. A primitive pair with one prime detecting the bottom decides
+  the rational primary size by the two singleton orders. At any depth
+  the negative size bound fails exactly when a detecting pair rises
+  above both parents.
+- **Lean.** `large_iff_pair`, `negative_cube`, `ReadySource.negative_cases`,
+  `ReadySource.visible_pair`.
+  **Classical links.** Kummer descent and Selmer bounds over K.
+  **Interactions.** 1.404–1.406.
+
+### 1.408 Euler derivative and the shear phase (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Cyclic moments](NEGATIVE-SELMER.md#4-what-differentiation-does-to-a-cycle).
+- **Statement.** Evaluating the Euler derivative of the geometric
+  sum gives the group ring derivative. For the η² shear the nontrivial
+  opposite moments sum to −12. At auxiliary level 3^N with N ≥ 2,
+  good reduction and two rational points force phase ±1.
+- **Lean.** `normMoment_generator`, `shear_returns`,
+  `shear_moment_reversal`, `even_trace_at`, `auxiliary_shear_three`.
+  **Classical links.** Cyclic norms and the eta character.
+  **Interactions.** 1.406–1.407, with no Selmer sign identification.
+
+### 1.409 Two full strict coordinates (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Two coordinates](WALK-SIZE.md#why-there-are-two-coordinates).
+- **Statement.** At a positive maximizing support of either sign, a
+  nonzero opposite strict group of exponent p^d splits off two copies
+  of ℤ/p^d. Two fresh primes can avoid any finite list. The enlarged
+  strict group is the complement. The uniform entropy drops by 2d log p.
+- **Lean.** `strict_reverse`, `strict_readings`, `strict_split`,
+  `strict_information`. **Interactions.** 1.406, 1.410.
+
+### 1.410 Finite walk formula for primary Ш (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Finite walk](WALK-SIZE.md).
+- **Statement.** With the local and source hypotheses, exact trace
+  depth m and m maximizing pair steps from the empty support, the
+  rational primary size is p^(2(a_m−1)). Equality with p^(2m) is
+  equivalent to primitivity at the final support. The walk is an input.
+- **Lean.** `max_pair_split`, `walk_count`, `walk_terminal`,
+  `ReadySource.primary_of_walk`, `walk_information`.
+  **Interactions.** 1.404, 1.409. No terminal witness assumed.
+
+### 1.411 Dilation, the eta moment and regularized theta evolution (18 Dec 2026)
+
+- **Status.** [Lean, branch] [Charge](WALK-SIZE.md#what-a-conservation-law-supplies)
+  and [physics notes](PHYSICS-LINKS.md) A20 and A26.
+- **Statement.** The doubled pairing has a dilation symmetry and
+  an infinitesimal Noether identity. Reciprocity fixes the arithmetic
+  charge at zero. The normalized logarithmic derivative of η² is
+  −ζ(−1)E₂. The Jacobi theta wave at −t+iε solves the free circle
+  Schrödinger equation for ε positive.
+- **Lean.** `pairingCharge_noether`, `reciprocity_charge`, `charge_balance`,
+  `hasSum_etaSqEuler`, `thetaWave_schrodinger`, `norm_thetaWaveMode`.
+  **Interactions.** 1.408, 1.409. No identification of the evolutions.
+
+### 1.412 Propagation between disjoint maximizing supports (18 Dec 2026)
+
+- **Statement.** Under the ring-class and local descent hypotheses,
+  a maximizing walk of N pairs from the empty support at exact trace
+  depth forces every maximizing even support of size below 2N to
+  admit a child reaching through the next even size. A finite list
+  of primes may be excluded. The reverse implication constructs a walk.
+- **Lean.** `strict_interlace`, `extension_peak`, `max_pair_factors`,
+  `prefix_universal`, `universal_iff_walk`. **Interactions.** 1.406,
+  1.409–1.410. [Proof](PEAK-PROPAGATION.md).
+
+### 1.413 Accounting for missed global peaks (18 Dec 2026)
+
+- **Statement.** Write c for the descending positive invariant exponents
+  and D(n) = P(2n+2) − P(2n) − c(2n). This bounds the extension
+  shortfall and is exact at the end of any successful prefix.
+  Every distinct failing size costs at least two units of length.
+  A rational Selmer lower bound of 2m−1 with a trace witness forces
+  universal pair attainment and a primitive chain.
+- **Lean.** `prefix_shortfall`, `universal_iff_defect`, `selmer_account`,
+  `failure_budget`, `ReadySource.tower_from_trace`, `chain_iff_trace_lower`.
+  **Interactions.** 1.410, 1.412.
+
+### 1.414 Two signs and the first pair (18 Dec 2026)
+
+- **Statement.** Under (K) in [Peak propagation](PEAK-PROPAGATION.md)
+  and the source and local hypotheses, each maximizing support extends
+  to the adjacent maximum. The gains alternate between the even-indexed
+  positive and odd-indexed negative invariant exponents. The first
+  negative gain decides whether all even maxima admit a child reaching
+  through the next even size.
+- **Lean.** `negative_le_defect`, `joint_steps`, `signed_size`,
+  `first_pair_decides`, `ReadySource.quadratic_peaks`.
+  **Interactions.** 1.407, 1.412–1.413.
+
+### 1.415 A quadratic criterion for the Gross primes (18 Dec 2026)
+
+- **Statement.** In the four families, a derivative chain is equivalent
+  to a complete trace witness with the quadratic lower bound at that
+  field and a negative residual line. Given the trace lattice relation,
+  these primewise tests characterize matching for a supplied datum.
+  The arithmetic tests remain open in general.
+- **Lean.** `ReadySource.depth_of_quadratic`, `chain_iff_quadratic`,
+  `LocalFamily.strong_iff_chains`, `LocalFamily.matches_iff_quadratic`.
+  **Interactions.** 1.413–1.414.
+
+### 1.416 Two successive readings of each gain (18 Dec 2026)
+
+- **Statement.** At exact trace depth m, if each maximizing support
+  before size t has a maximizing child, the quadratic Ш layer order
+  is divisible by p raised to twice the peak gain through size t.
+  For even t at least 2m the corresponding equality is equivalent
+  to this extension property. A primitive point on any support sets
+  the depth needed for the full quadratic test.
+- **Lean.** `adjacent_readings`, `adjacent_tail`, `signed_peak_steps`,
+  `ReadySource.quadratic_walk`, `ReadySource.quadratic_sharp`,
+  `ReadySource.blocked_before`. **Interactions.** 1.412–1.415.
+
+### 1.417 Detecting a primitive pair (18 Dec 2026)
+
+- **Statement.** Failure of the full quadratic count in the presence
+  of a primitive pair forces every singleton to vanish locally at
+  both sites. The fixed group with both local conditions relaxed
+  vanishes too. A rational witness with coefficients in W[p] suffices
+  at every working depth where the primes remain admissible.
+- **Lean.** `shortfall_line`, `primitive_children`, `relaxed_zero`,
+  `silent_singletons`, `visible_of_residual`,
+  `ReadySource.quadratic_of_probe`. **Interactions.** 1.414–1.416.
+
+### 1.418 The first quadratic square (18 Dec 2026)
+
+- **Statement.** At exact depth a nontrivial quadratic layer has
+  order divisible by p². A pair rising above order p through any
+  prescribed maximizing singleton detects nontriviality outside
+  any finite exclusion list. At depth one the possible triples
+  (quadratic layer, rational primary, negative residual) are
+  (1,1,p), (p²,p²,p) and (p²,1,p³).
+- **Lean.** `ReadySource.quadratic_gap`, `ReadySource.quadratic_iff_pair`,
+  `ReadySource.quadratic_iff_visible`, `ReadySource.quadratic_cases`.
+  **Interactions.** 1.414, 1.417. See [Quadratic lower bound](QUADRATIC-LOWER.md).
+
+### 1.419 The two axes of local duality (18 Dec 2026)
+
+- **Statement.** At a good admissible rational prime and odd p,
+  residual cohomology has order p² and p+1 projective directions.
+  The two sign reversals in the Tate pairing give a symmetric form.
+  In linear coordinates the self-pairing is 2ab. The Kummer line is
+  b = 0. If ordinary Selmer vanishes, the global relaxed image is
+  zero or a = 0. One nonzero reading forces equality with the
+  orthogonal complement.
+- **Lean.** `rational_site_plane`, `tate_symmetric`, `SitePlane.axes`,
+  `SitePlane.duality_iff`, `SitePlane.global_axis`.
+  **Interactions.** 1.417. See [Residual duality](RESIDUAL-DUALITY.md).
+
+### 1.420 Comparison at fresh primes (18 Dec 2026)
+
+- **Statement.** In the four twist families every odd p admits
+  infinitely many comparison sites. Any finite number can be chosen
+  outside a finite exclusion list at a common arbitrarily deep
+  admissibility level. The comparison remains mod p. A finite
+  residue test at each excess prime is equivalent to the trace
+  relation when the sources and places can be supplied.
+- **Lean.** `residual_of_singleton`, `TraceWitness.with_duality`,
+  `TraceResult.infinitely_many_comparisons`, `TraceResult.supported_sets`,
+  `TraceResult.residue_test`. **Interactions.** 1.419,
+  [Odd traces](ODD-TRACES.md).
+
+### 1.421 Removing auxiliary local exceptions (18 Dec 2026)
+
+- **Statement.** With zero ordinary rational Selmer and n separately
+  witnessed auxiliary sites, the relaxed count including one further
+  admissible site times its single-site orthogonal count equals
+  p^(n+2). Without any vanishing hypothesis, a class singular at a
+  prescribed site survives removal of auxiliary exceptions in the
+  sense that a nonzero relaxed class remains. For a primitive pair at
+  exact trace depth m this suffices for the quadratic count p^(2m).
+- **Lean.** `SupportedSites.orthogonal_balance`, `SupportedSites.singular`,
+  `ReadySource.shortfall_count`, `ReadySource.quadratic_of_repair`,
+  `ReadySource.chain_of_gain`. **Interactions.** 1.415, 1.417,
+  1.419–1.420. See [Return to the pair](RESIDUAL-DUALITY.md#4-returning-to-the-derivative-pair).
+
+### 1.422 Two opposite shifts and a principal ray (18 Dec 2026)
+
+- **Statement.** For a complete source and a nonzero bottom class at
+  odd p, fix an admissible prime v. The preimage of its two residual
+  Frobenius actions defines F and a lift w with F_w ≃ ℚ_v. For any
+  modulus avoiding w, choose two fresh degree-one primes r, s above
+  distinct individually witnessed rational sites. Their ray classes
+  multiply to [w]². The two shifts in the torsion kernel cancel
+  after passage to the ray group.
+- **Lean.** `opposite_readings`, `exists_ray_chart`, `ray_pair`,
+  `ray_generator`, `ReadySource.prescribed_ray`. **Interactions.**
+  1.420–1.421. See [Why two primes work](RAY-PAIR.md#1-why-two-primes-work).
+
+### 1.423 Exact point conditions over the auxiliary field (18 Dec 2026)
+
+- **Statement.** Pairing against a fixed vector identifies the
+  negative line with μₚ. The image of the Kummer class of the
+  generator of 2w − r − s is ramified at exactly w, r, s and fails
+  the local point condition precisely there. Vanishing can be
+  imposed at all other lifts of v and over any additional finite
+  avoidance set. For corestriction back to ℚ see 1.425–1.426.
+- **Lean.** `RayChart.split`, `RaySplit.local_maps`,
+  `RaySplit.unramified`, `ReadySource.ray_seed`,
+  `ReadySource.ray_selmer`, `ReadySource.quadratic_of_ray`.
+  **Interactions.** 1.419, 1.421–1.422.
+  See [From rays to points](RAY-PAIR.md#2-from-the-ray-relation-to-a-class-on-the-curve).
+
+### 1.424 One edge of the local tetrahedron (18 Dec 2026)
+
+- **Statement.** At p = 3 the Kummer line and the quadratic reading
+  distinguish four vertices. The nonidentity rotation stabilizing
+  the null edge lifts to J with J² = −I and Q(Jx) = −Q(x).
+  For three exceptional rational primes the readings are all equal
+  or all distinct. Equal nonzero auxiliary readings or a unique zero
+  among the two auxiliaries force a singular target.
+- **Lean.** `tetraPoint_action`, `tetraEdge`,
+  `SitePlane.unique_tetrahedron`, `TateVertices.quarter_comparison`,
+  `tetraReading_triple`, `SupportedRay.tetra`. **Interactions.**
+  1.419–1.421, 1.423. See [Four directions](RAY-PAIR.md#4-four-directions-at-three).
+
+### 1.425 One fixed term of corestriction (18 Dec 2026)
+
+- **Statement.** For an elliptic curve over a number field, local
+  point coboundaries on stabilizers assemble into a coboundary on
+  a full orbit of embeddings. A single compatible degree-one lift
+  therefore controls local solubility below if all other lifts are
+  soluble. This works even when p divides the extension degree.
+- **Lean.** `orbit_origins`, `transfer_single`, `local_stabilizer`,
+  `origin_iff_point`, `curveCor_single`, `curveCor_away`.
+  **Interactions.** 1.419, 1.423.
+  See [One fixed term](RAY-TRANSFER.md#1-one-fixed-term).
+
+### 1.426 The prescribed rational witness (18 Dec 2026)
+
+- **Statement.** Under the hypotheses of 1.423, corestriction
+  preserves the obstruction at the chosen site. Removing the
+  auxiliary conditions supplies a nonzero relaxed class at every
+  admissible prime. When ordinary Selmer vanishes, the image is
+  self-orthogonal and n distinct admissible sites give pⁿ classes.
+- **Lean.** `SupportedRay.descend`, `SupportedRay.prescribed`,
+  `ReadySource.every_site`, `ReadySource.site_comparison`,
+  `ReadySource.supported_admissible`, `SupportedSites.total`.
+  **Interactions.** 1.419–1.421, 1.423, 1.425.
+  See [Three places to one](RAY-TRANSFER.md#2-from-three-exceptional-places-to-one).
+
+### 1.427 The first square at every depth (18 Dec 2026)
+
+- **Statement.** At exact depth m a rise anywhere above exponent
+  one gives a quadratic divisor p² and repeats on a pair through
+  each maximizing singleton outside any finite list. A primitive
+  pair gives quadratic size p²ᵐ and adjacent attainment throughout
+  the tower. At m = 1 any primitive derivative suffices.
+- **Lean.** `ReadySource.every_visible`, `ReadySource.first_square`,
+  `ReadySource.rise_repeats`, `ReadySource.quadratic_of_primitive_pair`,
+  `ReadySource.adjacent_of_primitive_pair`, `ReadySource.primitive_repeats`.
+  **Interactions.** 1.414, 1.417–1.418, 1.426.
+  See [From any rise to a pair](RAY-TRANSFER.md#3-from-any-rise-to-a-pair).
+
+### 1.428 A missing divisor forces repetition (18 Dec 2026)
+
+- **Statement.** Take an even maximum b+1 with all earlier peaks
+  bounded by the singleton peak d+1. If the quadratic count lacks
+  the divisor p raised to 2b, then 0 < d < b and the next odd jump
+  is exactly d through this maximum, with arbitrary finite avoidance.
+  At pair size this failure requires m ≥ 3.
+- **Lean.** `early_shadow`, `early_jump`, `ReadySource.early_repeat`,
+  `ReadySource.pair_jump`, `ReadySource.pair_divisor`.
+  **Interactions.** 1.416–1.418, 1.426–1.427.
+  See [When the first jump must repeat](RAY-TRANSFER.md#4-when-the-first-jump-must-repeat).
+
+### 1.429 The arithmetic derivative of a conductor (18 Dec 2026)
+
+- **Statement.** The prime weight 1/q defines a Dirichlet derivation
+  over the rationals via the normalized arithmetic derivative D(n)/n.
+  For r auxiliary prime factors with multiplicity it reduces to −r.
+  In the doubled deep system D of the conductor acts on the class
+  as r times conjugation. At r = pʲ this lowers the order exponent
+  by j, stopping at zero.
+- **Lean.** `primeLogWeight_additive`, `arithmeticDerivative_mul`,
+  `auxiliary_log`, `conductor_derivative_conj`, `conductor_derivative_order`.
+  **Interactions.** [Dictionary §14](DICTIONARY.md#14-key-fact-the-derivations-of-the-dirichlet-algebra-30-nov-2026),
+  [Arithmetic weights](DEFORMED-NORM.md#1-what-the-arithmetic-derivative-measures).
+
+### 1.430 A single deformation of the cyclic norms (18 Dec 2026)
+
+- **Statement.** In each norm replace the generator σ by (1−T)σ.
+  Acting on the Heegner point and summing over the transversal gives
+  zero below degree r modulo the working modulus, then the signed
+  derivative point at r. Ordinary differentiation multiplies it by r!.
+  At precision pᴺ the geometric sum recurrence first admits a correction
+  at r+p−1. The correction is a binomial multiple of a partial point
+  at the same conductor and is killed by p.
+- **Lean.** `normPoint_low`, `normPoint_leading`, `normPoint_factorial`,
+  `normPoint_step`, `normPoint_boundary`, `normPoint_boundary_killed`.
+  **Interactions.** 1.429, [the cyclic moment](NEGATIVE-SELMER.md#4-what-differentiation-does-to-a-cycle),
+  [the first correction](DEFORMED-NORM.md#the-first-possible-correction).
+
+### 1.431 Period and localization (18 Dec 2026)
+
+- **Statement.** For odd p each inverse generator translates coefficient
+  r+1 by minus coefficient r. The period is the order of the derivative
+  class. At a maximizing parent of positive exponent, bounds for the
+  opposite strict kernel exponent are equivalent to return tests on
+  all fresh children. With gap g > 0, a full-period child exists exactly
+  when the opposite strict group is a product of two cyclic groups of
+  order pᵍ. The prescribed child and a fresh partner give coordinates.
+- **Lean.** `ring_norm_depth`, `ring_norm_period`, `strict_norm_test`,
+  `strict_period_test`, `full_period_split`, `full_period_iff`,
+  `full_coefficient_iff`. **Interactions.** 1.408–1.409, 1.430.
+  See [Reading the localization kernel](DEFORMED-NORM.md#4-reading-the-localization-kernel).
+
+### 1.432 A cubic criterion and a depth-three obstruction (18 Dec 2026)
+
+- **Statement.** With exact trace depth m, a pair whose cubic coefficient
+  has full period gives quadratic size p²ᵐ. At m = 3, failure of the
+  pair divisor in 1.428 forces disjoint maximizing singleton and pair
+  supports. Every maximizing pair has fixed strict group of dimension
+  two over the residue field and admits full-period triples outside
+  any finite list.
+- **Lean.** `ReadySource.quadratic_of_cubic`, `ReadySource.chain_of_cubic`,
+  `ReadySource.small_of_missing_square`, `ReadySource.depth_three_kernel`.
+  **Interactions.** 1.427–1.428, 1.431.
+  See [The first possible pair shortfall](DEFORMED-NORM.md#5-the-first-possible-pair-shortfall).
+
+### 1.433 Repairing a ray class without changing the target (18 Dec 2026)
+
+- **Statement.** The two auxiliary primes in the ray construction
+  both detect the bottom class. The singular reading at the target
+  survives coefficient inclusion and restriction to K. Given fixed
+  lifts singular at the auxiliary primes and zero at the target,
+  one subtraction at each auxiliary prime produces a fixed class
+  satisfying the Selmer conditions away from the target. The
+  retained local class has order p, even if the global order grew.
+- **Lean.** `detecting_ray`, `ReadySource.detector_probe`,
+  `probe_restriction`, `repair_scalar`, `probe_repair`.
+  **Interactions.** [The ray construction](RAY-PAIR.md),
+  [preserving one local reading](PAIR-EXCHANGE.md#3-preserving-one-local-reading).
+
+### 1.434 Descent in the fixed strict group (18 Dec 2026)
+
+- **Statement.** Keep one fixed class with the residual reading
+  from 1.433. Suppose every fresh detector supplies a fixed lift
+  singular there, zero at the target, with p times the lift in
+  the strict group. Simultaneous detection and reciprocity find
+  one or two coordinates that clear the selected sites while
+  preserving the target. On repetition an unramified correction
+  can enter the singular reading. The correction pairs to zero
+  against an unramified reading. Each step strictly decreases the
+  order of a finite group, giving a contradiction.
+- **Lean.** `lift_above`, `lift_term_zero`, `lift_sum`, `lift_cross`,
+  `lift_choice`, `LiftPair.clear`, `LiftPair.probe`, `LiftPair.next`,
+  `LiftPair.shrinks`, `no_lift_family`. **Interactions.** 1.433,
+  [the induction](PAIR-EXCHANGE.md#4-removing-readings-in-a-finite-group).
+
+### 1.435 Replacing a prime on an even support (18 Dec 2026)
+
+- **Statement.** Take a new even record. If a prescribed maximizing
+  singleton cannot match its gain over the preceding peak, the
+  last nonzero multiple of the record lies on the bottom line.
+  Replacing any old prime by a bottom detector must then lower
+  the record. The resulting derivatives supply the forbidden family
+  in 1.434. Hence every maximizing singleton can match or exceed
+  the gain with arbitrary finite avoidance.
+- **Lean.** `blocked_shadow`, `blocked_replacements`, `shadow_lift`,
+  `ReadySource.detector_exchange`, `ReadySource.even_exchange`.
+  **Interactions.** 1.433–1.434,
+  [what a blocked singleton would imply](PAIR-EXCHANGE.md#2-what-a-blocked-singleton-would-imply).
+
+### 1.436 The global pair divisor and the negative line (18 Dec 2026)
+
+- **Statement.** In the four families at exact source depth m, every
+  maximizing singleton extends to a maximizing pair. Thus p raised
+  to 2(P₂−1) divides the order of the quadratic Ш layer at precision
+  m+1. This excludes the failure considered in 1.428 and 1.432.
+  At any maximizing singleton the strict negative exponent is p
+  raised to P₂−P₁. The negative residual group is a line if and
+  only if P₂ = P₁. Every gain at an even size is at most P₂−P₁.
+- **Lean.** `ReadySource.pair_exchange`, `ReadySource.pair_lower`,
+  `ReadySource.pair_exponent`, `ReadySource.negative_iff_pair_plateau`,
+  `ReadySource.even_gain`. **Interactions.** 1.435,
+  [two consequences](PAIR-EXCHANGE.md#1-two-consequences),
+  [the full quadratic test](QUADRATIC-LOWER.md#1-the-sharp-count).
+
+### 1.437 Only the odd rises remain after a first plateau (18 Dec 2026)
+
+- **Statement.** Under P₂ = P₁ all even gains vanish. At exact
+  depth m > 0 the full quadratic test with its negative condition
+  reduces to that plateau, reaching m+1 by size 2m−1, and extending
+  every maximizing nonempty even support at each strictly rising
+  odd step up to 2m−1. At the predicted depths and given the trace
+  lattice relation this gives a criterion for strong BSD and matching
+  of a supplied Siegel–metaplectic datum in the four families.
+- **Lean.** `ReadySource.odd_peaks_iff`, `chain_iff_odd_peaks`,
+  `LocalFamily.strong_iff_odd_peaks`, `LocalFamily.matches_iff_odd_peaks`.
+  **Interactions.** 1.436,
+  [the remaining odd steps](PAIR-EXCHANGE.md#6-the-remaining-odd-steps).
+
+### 1.438 An even bound from the preceding odd readings (18 Dec 2026)
+
+- **Statement.** Suppose every derivative at the preceding size
+  has local order exponent at most H ≥ 1 on a nonempty even support.
+  Its global order exponent is at most H + P₂ − P₁. If only a
+  bottom detector remains uncontrolled, reciprocity with the divided
+  trace bounds its reading too. This handles the replacement from
+  1.435 without requiring a global bound on the smaller derivatives.
+- **Lean.** `last_detector`, `negative_detected`,
+  `ReadySource.even_site_bound`. **Interactions.** 1.435–1.436,
+  [the trace at a detector](TRIPLE-EXCHANGE.md#2-how-the-trace-controls-an-even-support).
+
+### 1.439 A common parent for two odd records (18 Dec 2026)
+
+- **Statement.** Maximize the parent exponent among all even proper
+  subsets of all records at the chosen odd size. A replacement
+  yields two records with a common parent and independent crossed
+  readings. Both records satisfy the same local bound because the
+  parent was chosen across the whole level. Two cyclic measurements
+  make one of any three classes a combination of the other two
+  modulo the common kernel.
+- **Lean.** `odd_parents`, `two_coordinates`, `third_reading`,
+  `odd_readings`. **Interactions.** [Choosing a common parent](TRIPLE-EXCHANGE.md#3-choosing-a-common-parent),
+  [two coordinates](TRIPLE-EXCHANGE.md#4-why-two-coordinates-suffice).
+
+### 1.440 The global third peak (18 Dec 2026)
+
+- **Statement.** If two prescribed sites have positive strict group
+  killed by pʰ, a jump above h at odd n ≥ 3 forces
+  Pₙ + 1 ≤ Pₙ₋₃ + P₂ + h. At n = 3 this excludes a jump above h.
+  Every maximizing pair therefore extends to the third peak outside
+  any finite exclusion set. The gain is the third positive invariant
+  exponent. The quadratic layer is divisible by p raised to 2(P₃−1).
+- **Lean.** `ReadySource.odd_window`, `ReadySource.third_bound`,
+  `ReadySource.triple_order`, `ReadySource.triple_exchange`,
+  `ReadySource.adjacent_three`, `ReadySource.triple_lower`,
+  `ReadySource.third_factor`. **Interactions.** 1.438–1.439,
+  [what the peaks measure](TRIPLE-EXCHANGE.md#1-what-the-peaks-measure).
+
+### 1.441 Two positive pairs at unequal consecutive peaks (18 Dec 2026)
+
+- **Statement.** The second site only needs to detect the maximizing
+  child. A separate auxiliary site supplies the reverse coordinate.
+  The first four positive invariant exponents are d, d, g, g for
+  d = P₁−1 and g = P₃−P₂. The rational primary order is p raised to
+  2(d+g) times the order of a strict group on four sites. This group
+  has the entire tail of the invariant list and is killed by pᵍ.
+- **Lean.** `triangular_split`, `detected_split`,
+  `ReadySource.first_positive_block`, `ReadySource.second_positive_block`,
+  `ReadySource.triple_count`, `ReadySource.four_positive_factors`.
+  **Interactions.** 1.440,
+  [two pairs and the rational count](TRIPLE-EXCHANGE.md#5-two-pairs-and-the-rational-count).
+
+### 1.442 The quartic coefficient decides both counts at full period (18 Dec 2026)
+
+- **Statement.** A full third peak gives quadratic size p²ᵐ and
+  rational primary size p raised to 2(m−(P₂−P₁)). Failure to return
+  after pᵐ translations of the quartic coefficient on one triple
+  suffices. With the initial plateau it supplies the primewise chain.
+- **Lean.** `ReadySource.counts_of_third`, `ReadySource.counts_of_quartic`,
+  `ReadySource.chain_of_quartic`. **Interactions.** 1.431, 1.441,
+  [a full quartic period](DEFORMED-NORM.md#a-full-quartic-period).
+
+### 1.443 The first remaining odd comparison (18 Dec 2026)
+
+- **Statement.** For an exact source of depth m ≤ 2 the odd peak test
+  is equivalent to P₂ = P₁ and P₃ = m+1. In general, given the
+  plateau and endpoint, the remaining tests compare each odd gain
+  from size five through 2m−1 to the next unused positive invariant
+  exponent. At size five the needed inequality is P₅ ≤ P₄ + c₄.
+- **Lean.** `ReadySource.odd_peaks_after_three`,
+  `ReadySource.shallow_odd_peaks`, `ReadySource.odd_factor_test`.
+  **Interactions.** 1.437, 1.440,
+  [what remains for BSD](TRIPLE-EXCHANGE.md#6-what-remains-for-bsd).
+
+### 1.444 Elimination in every smaller strict kernel (18 Dec 2026)
+
+- **Statement.** At an odd rise take the common parent s of two
+  record children. Let u be the record exponent minus the parent
+  exponent. For t ⊆ s the two crossed classes belong to the
+  positive strict group J_t. On its subgroup killed by p^u every
+  reading at a site of s is killed by the third invariant factor
+  of J_t. The same s and u work for all t.
+- **Lean.** `leading_coordinates`, `strict_third_reading`,
+  `ReadySource.interior_parent`. **Interactions.** 1.439–1.440,
+  [the projections](FIFTH-PEAK.md#2-two-coordinates-inside-a-strict-kernel).
+
+### 1.445 One outside detector suffices (18 Dec 2026)
+
+- **Statement.** Subsets of the parent with at most one extra bottom
+  detector are closed under deletion. The divided trace handles the
+  extra detector when present. Starting at P₁−u the even bound
+  iterates on this collection. At the intermediate odd support v
+  one may use any t ⊆ s ∩ v for the third-factor bound.
+- **Lean.** `ReadySource.near_even_bound`, `ReadySource.interior_step`,
+  `ReadySource.interior_iteration`. **Interactions.** 1.438, 1.444,
+  [keeping the subtraction](FIFTH-PEAK.md#3-keeping-the-same-subtraction).
+
+### 1.446 A bound on average growth (18 Dec 2026)
+
+- **Statement.** P₂ⱼ₊₁ ≤ P₁ + j(P₃−P₁) at every exact depth,
+  even when P₂ > P₁. Under the first plateau the fifth jump lies
+  between the fifth and third positive invariant exponents.
+- **Lean.** `ReadySource.interior_obstruction`,
+  `ReadySource.odd_envelope`, `ReadySource.fifth_bound`.
+  **Interactions.** 1.440, 1.445, [the fifth jump](FIFTH-PEAK.md#1-what-the-fifth-jump-measures).
+
+### 1.447 Exact propagation through equal factors (18 Dec 2026)
+
+- **Statement.** For j ≥ 1 with P₂ = P₁ and c₂ⱼ = c₂ we have
+  P₂ⱼ₊₁ = P₁ + j c₂. Every earlier maximizer extends. The
+  quadratic divisor exponent is 2(P₁−1+j c₂). At the ceiling both
+  primary counts are p^(2m) and the primewise chain follows.
+- **Lean.** `ReadySource.run_factor`, `ReadySource.fifth_exchange`,
+  `ReadySource.run_peak`, `ReadySource.run_adjacent`,
+  `ReadySource.run_lower`, `ReadySource.run_complete`,
+  `ReadySource.counts_of_sextic`. **Interactions.** 1.442, 1.446,
+  [the sextic coefficient](DEFORMED-NORM.md#a-full-sextic-period).
+
+### 1.448 Testing the strict decreases (18 Dec 2026)
+
+- **Statement.** Under the first plateau, an odd jump above the
+  predicted factor forces a strict decrease c₂ᵢ₊₂ < c₂ᵢ for
+  some i ≥ 1. A parent of an odd maximizer has a 2i-site subset
+  v on which every t ⊆ v leaves c₂(J_t) > c₂ᵢ₊₂. Excluding this
+  alternative and supplying the endpoint suffices for the odd test.
+- **Lean.** `ReadySource.tail_drop`, `ReadySource.odd_peaks_of_drops`.
+  **Interactions.** 1.443, 1.445, [strict decreases](FIFTH-PEAK.md#4-where-the-sharp-induction-needs-help).
+
+### 1.449 A triple with weak singleton readings (18 Dec 2026)
+
+- **Statement.** Under the plateau a fifth jump above c₄ forces
+  a near triple with an old-site reading above P₃−u+c₄. No retained
+  site reads any retained singleton at full first-peak order. The
+  remaining issue is whether this combination can occur.
+- **Lean.** `ReadySource.fifth_obstruction`, `ReadySource.full_singleton_shift`,
+  `ReadySource.fifth_weak_triple`, `ReadySource.fifth_of_readings`.
+  **Interactions.** 1.441, 1.448, [the local test](FIFTH-PEAK.md#5-a-local-test-at-the-first-decrease).
+
+### 1.450 Two sites remove one row (18 Dec 2026)
+
+- **Statement.** Under the finite local hypotheses, a single even
+  reading of maximal order and one full odd reading suffice to reduce
+  every positive column by one. Repeating from the smaller diagram
+  handles strict decreases. The column inequalities follow from a
+  common strict kernel, complementary image lengths and multiplication
+  by p on successive torsion layers.
+- **Lean.** `LocalEdge.columns`, `LocalEdge.generator_loss`,
+  `System.ofLocal`, `System.step`, `System.extend` in the
+  `InertTwists.Bipartite` namespace.
+- **Interactions.** 1.447–1.449, [local proof](DEFINITE-TOWER.md#2-why-a-single-detector-handles-strict-decreases).
+  The modified Selmer groups here differ from the auxiliary strict kernels.
+
+### 1.451 A single defect at every support (18 Dec 2026)
+
+- **Statement.** Local residual exchange propagates equality of core
+  depths by decreasing the symmetric difference. The depth elsewhere
+  is the core depth plus the paired half-length, clipped at precision.
+  For a visible root of depth m the successive even minima differ by
+  the row lengths. A definite unit anywhere is equivalent to one at
+  exactly 2m sites. Common rescaling preserves these differences while
+  the root remains visible and can destroy every unit.
+- **Lean.** `Residual.closer`, `core_const`, `System.rigidity`,
+  `System.minimum`, `System.successive`, `System.unit_through`,
+  `System.bounded_unit`, `System.scale_profile`, `System.no_unit_scale`.
+- **Interactions.** 1.450, [the finite form of Howard and Kim](DEFINITE-TOWER.md#3-why-the-defect-is-common).
+
+### 1.452 A normalized definite layer and the rational primary group (18 Dec 2026)
+
+- **Statement.** All four base curves have zero rational odd Selmer
+  group. A sign-reversing twist equivalence on quadratic Selmer groups
+  identifies the quadratic base group with the rational twist layer.
+  A normalized definite layer at p then gives primary order p^(2m−2δ).
+  At that prime the old odd peak criterion is equivalent to the unit
+  test together with the auxiliary trace witness. With layers at all
+  odd primes, strong BSD and matching of a supplied datum are each
+  equivalent to unit tests at divisors of the half-amplitude.
+- **Lean.** `oddBase17`, `oddBase73`, `oddBase89`, `oddBase113`,
+  `SelmerTwist.shaLayer`, `Layer.ofQuadratic`, `Layer.primary`,
+  `Layer.count`, `Layer.peaks_iff`, `FamilyData.definite`,
+  `FamilyData.matches_iff_definite`, `definite_of_arithmetic`.
+- **Interactions.** 1.451, [arithmetic inputs and open constructions](DEFINITE-TOWER.md#6-return-to-the-four-families).
+
+### 1.453 The signed lines at three (18 Dec 2026)
+
+- **Statement.** The usual admissibility exclusion of both signs
+  leaves no primes at three. The workshop's auxiliary places admit
+  both signed Frobenius bases at odd prime power depth. At |B| = 3,
+  given the definite 3-layer, a nonzero rational 3-Selmer class
+  suffices for the 3-part. This applies to the two amplitude −6 tests.
+- **Lean.** `no_standard_residue_three`, `auxiliary_signed_basis`,
+  `three_test_73_m31`, `three_test_89_m23`, `pair_iff_nine`,
+  `residual_iff_nine`.
+- **Interactions.** 1.452, [admissibility at three](DEFINITE-TOWER.md#5-what-happens-at-three).
+  The signed basis does not supply level raising or reciprocity.
+
+### 1.454 What the bare layer assumes (18 Dec 2026)
+
+- **Statement.** For nonzero B, existence of a layer is equivalent to
+  a paired group of half-length at most the valuation of B. For zero B
+  it requests only paired shape. An explicit synthetic system proves
+  the converse on natural-number sites.
+- **Lean.** `layer_nonempty_iff`, `layer_zero`, `Bipartite.Model.system`.
+- **Interactions.** 1.452, [the review test](ARITHMETIC-LAYERS.md#1-a-test-of-the-old-interface).
+
+### 1.455 The integral projection of the simplex (18 Dec 2026)
+
+- **Statement.** The weighted eigenfunction on the four positive CM
+  orbits takes values in {3, 1, −1}. With multiplicities x, y, z the
+  integral sum is 3x+y−z = uB. At q=3 the quadratic unit index u is 3.
+  The primitive finite eigenlines are certified at odd prime powers.
+- **Lean.** `orbitSum_units`, `period_eq`, `finite_period_eq`, `simplex`,
+  `ordinary_balance`, `three_digits`, `corner_three`, `period17_m227`.
+- **Interactions.** [Gross points](CONVEX-HULLS.md#2-gross-points-in-the-simplex),
+  [the mod-three test](ARITHMETIC-LAYERS.md#2-what-the-convex-hull-measures-at-three).
+
+### 1.456 Quadratic transport and residual characters (18 Dec 2026)
+
+- **Statement.** The twist coordinates preserve all local Kummer conditions
+  and negate conjugation. On the base curves two shears over every
+  quadratic field exclude a stable residual covector line at odd primes.
+- **Lean.** `SelmerTwist.ofDegreeOne`, `SelmerTwist.ofRoot`, `exists_moving`,
+  `Model.transport`, `Root.no_character`, `definite_inertia`.
+- **Interactions.** 1.452–1.453, [source hypotheses](DEFINITE-SOURCES.md).
+
+### 1.457 Arithmetic supports and first nonzero depth (18 Dec 2026)
+
+- **Statement.** With actual signed sites, modified groups, normalized
+  periods and compatible arithmetic data, root jump parity suffices
+  for the finite count. At a prime half-amplitude this gives the raised
+  pair test. At a clipped root with r full rows and a visible remaining
+  profile the first nonzero even reading occurs at size 2r.
+- **Lean.** `Realization.exact_count`, `Model.definite`, `Model.matches_iff`,
+  `Model.prime_pair`, `System.clipped_minimum`, `System.first_nonzero`.
+- **Interactions.** 1.454–1.456, [remaining inputs](ARITHMETIC-LAYERS.md#4-what-an-arithmetic-realization-must-supply).
+
+### 1.458 Two primes on the original class list (19 Dec 2026)
+
+- **Statement.** Two coprime neighbour walks give product-conductor
+  intersections. Both Hecke margins hold over the integers. Tracing
+  the mixed moment is independent of origins and changes by a unit
+  under a common generator change. At three every adjacent square
+  of the compressed table reads the mixed moment.
+- **Lean.** `conductor_pair`, `apply_row`, `Pair.generators`, `Pair.every_square`.
+- **Interactions.** 1.114, 1.253, 1.316, 1.349, 1.455.
+  [Construction and exact computations](CONDUCTOR-PAIRS.md).
+
+### 1.459 A conditional conductor-to-Selmer implication (19 Dec 2026)
+
+- **Statement.** Reflection kills the singleton derivatives at odd primes.
+  With zero root and a relaxed witness, finite reciprocity on the four
+  conductors at a detecting signed site converts a unit mixed moment
+  into a nonzero residual Selmer class. At valuation one a realization
+  with even root jumps then has a unit at a raised pair.
+- **Lean.** `single_zero`, `Square.residual`, `Model.residual_of_patch`,
+  `Pair.raised_of_unit`. Constructing `Patch` remains open.
+- **Interactions.** 1.349, 1.456–1.458.
+  [Two different prime indices](CONDUCTOR-PAIRS.md#3-how-a-unit-would-force-a-lower-bound).
+
+### 1.460 Signed detection, precision and multiplicity (19 Dec 2026)
+
+- **Statement.** One signed family detects every modified class at
+  arbitrarily large sites. For a visible root, one digit beyond the
+  valuation suffices under realization and parity. Residual multiplicity
+  one and a primitive lift fix the depth on aligned raised data.
+- **Lean.** `detect_modified`, `Model.definite_visible`, `Raised.cyclic_iff`,
+  `Raised.free_line`, `Raised.depth_unique`.
+- **Interactions.** 1.454–1.459, [raised inputs](CONDUCTOR-PAIRS.md#5-what-can-be-reused-at-raised-levels).
+
+### 1.461 Checking the stored Siegel witness (19 Dec 2026)
+
+- **Statement.** The original 11a1 and 37b1 data match Tate and the
+  specified quaternary towers. At level 11 the signed period at −15
+  factors through the Gross coordinate. Every constant reweighting
+  of the three lattices with zero boundary kills this period.
+- **Lean.** `QuaternarySum.matches_iff`, `datum11a1_matches`,
+  `datum37b1_matches`, `grossTheta11_eq_genus_neg15`.
+- **Interactions.** 1.253, 1.372, [genus test](CONDUCTOR-PAIRS.md#6-reading-tates-quotient-from-a-tower).
+
+### 1.462 Coefficients in separate directions (19 Dec 2026)
+
+- **Statement.** The multi-index coefficient uses the product of binomial
+  weights. The all-ones term gives the Kolyvagin operator in the group
+  ring and the definite conductor moment in the other specialization.
+- **Lean.** `Jet.coeff_series`, `Jet.coeff_generators`, `Jet.diagonal`,
+  `Pair.coeff_polynomial`.
+- **Interactions.** 1.349, 1.430, 1.458. [Which field?](SECONDARY-DESCENT.md#1-one-coefficient-calculation-two-settings)
+
+### 1.463 Mixed shifts through the first correction (19 Dec 2026)
+
+- **Statement.** For $j<p-2$ any set of distinct inverse differences
+  takes $C_{r+j+|I|}$ to $C_{r+j}$ mod $p^N$. The raw divisibility
+  implication cannot be reversed by the cyclic algebra alone.
+- **Lean.** `reducedNorm_step`, `mixed_norm`, `mixedPoint_step`,
+  `mixedPoint_order`, `mixed_converse_obstruction`.
+- **Interactions.** 1.462. [The degree count](SECONDARY-DESCENT.md#2-any-subset-of-directions-including-at-three)
+
+### 1.464 A second trace and its local corrections (19 Dec 2026)
+
+- **Statement.** Leading divisibility gives conductor invariance of
+  the next coefficient. A second transversal sum gives a class
+  independent of both representative sets for nonempty support.
+  Under the deep hypotheses it is nonzero in Selmer exactly when the
+  twice-traced point survives and the unique corrections reduce to zero
+  on the support. The corrections agree modulo $p^{N-d}$.
+- **Lean.** `SecondTrace.invariant_iff`, `class_independent`,
+  `compare_direct`, `correction`, `ring_away`, `ring_at`, `nonzero_selmer_iff`.
+- **Interactions.** 1.462–1.463. [Point test](SECONDARY-DESCENT.md#4-a-test-entirely-at-the-original-level)
+
+### 1.465 The denominator of the rational derivative (19 Dec 2026)
+
+- **Statement.** Each prime failing $q\mid v_q(x)$ occurs exactly once
+  in the reduced denominator of $L(x)$. Integral levels count signed
+  powers of $q^q$. Equal weights give equal normalized trajectories.
+- **Lean.** `RationalWeight.denominator`, `level_iff`, `kernel_scale`, `normalized`.
+- **Interactions.** 1.429, 1.462. [Prime weights](SECONDARY-DESCENT.md#5-separate-check-on-the-rational-arithmetic-derivative)
+
+### 1.466 The two-prime grid on the four original lists (19 Dec 2026)
+
+- **Statement.** Distinct eligible conductor primes give actual uniform
+  neighbour walks. All permitted choices give associated moments.
+  Simultaneous reflection on the integral grid forces singleton
+  vanishing at odd primes in all four families.
+- **Lean.** `pair_nonempty`, `Pair.unit_iff`, `Positive.central`,
+  `Positive.singles`, `Pair.raised_of_positive`.
+- **Interactions.** 1.458–1.459. [The symmetry](TWO-PASSES.md#1-the-walks-and-the-symmetry-are-now-theorems)
+
+### 1.467 All origins and all primes (19 Dec 2026)
+
+- **Statement.** For an array with zero coordinate sums, $p-2$
+  differences in each direction give the mixed moment at every
+  residue origin, in any finite dimension.
+- **Lean.** `Cube.Balanced.affine`, `Cube.every_prime`, `Pair.difference`.
+- **Interactions.** 1.458, 1.462. [From three to five](TWO-PASSES.md#2-every-origin-every-prime)
+
+### 1.468 Detect the first survivor again (19 Dec 2026)
+
+- **Statement.** A relaxed class and the specified response family
+  at a unit pair give two independent residual Selmer classes.
+  At squarefree $|B|$ these divisors cover the predicted lower bound.
+  The finite responses and the upper tests are still arithmetic inputs.
+- **Lean.** `Seed.relaxed`, `Square.kernel`, `Model.square_lower`,
+  `Model.signed_lower`, `Pair.lower_of_second`, `FamilyData.squarefree_strong`.
+- **Interactions.** 1.452–1.459, 1.466. [Two passes](TWO-PASSES.md)
+
+### 1.469 The ideal of cubic coefficients (19 Dec 2026)
+
+- **Statement.** As first origins vary over the CM fibres with fixed
+  generators, the attainable $X^2Y$ coefficients form exactly the ideal
+  of individual mixed moments. This ideal can retain information lost
+  by summing over the fibres.
+- **Lean.** `Jet.reflected_cubic`, `Pair.cubic_trace`, `Pair.rebase_coeff`,
+  `Pair.cubic_range`, `Pair.cubic_dichotomy`.
+- **Interactions.** 1.462, 1.464, 1.466–1.467. [The −199 example](CUBIC-ORIGINS.md)
+
+### 1.470 What is left when local maps are forgotten (19 Dec 2026)
+
+- With both homomorphisms free, an edge exists precisely when a zero
+  predecessor forces the outgoing Kummer condition. At a unit the
+  abstract seed is equivalent to a nonzero relaxed class. Any unit can
+  replace another in the abstract square and its response predicate.
+- [DefiniteForget](../tau-track/TauTrack/Corners/InertTwists/DefiniteForget.lean) proves `comparison_iff`,
+  `seed_iff`, `Square.reunit` and `Responds.reunit`.
+- See [the two passes](TWO-PASSES.md) and §§1.454, 1.468, 1.471.
+
+### 1.471 Fixed local readings for the two pairs (19 Dec 2026)
+
+- A fixed tame character and inverse Frobenius give both parallel
+  comparisons at a conductor prime. At the raising prime a fixed
+  signed vector in the singular quotient reads all four classes.
+  The seed uses the same local equations. Constructing compatible
+  arithmetic sheets remains open, including at nonordinary three.
+- `Axis.closed_iff`, `Frame.read_eq`, `Model.realizes_unique`,
+  `Model.signed_lower` and `Pair.signed_lower`.
+- See [the finite first law and its sources](FIRST-RECIPROCITY.md)
+  and §§1.316, 1.349, 1.468, 1.470.
+
+### 1.472 Two Artin directions above the class group (19 Dec 2026)
+
+- Outside the exceptional unit discriminants the relative ring class
+  group at two distinct inert primes is the product of their two
+  cyclic directions. Each choice of origins is a section of sets.
+  Multiplication and inversion give translations and reflected charts.
+- `PicGrid.forget_surjective`, `Pair.picAxes`, `Pair.onPic_moment`,
+  `Pair.onPic_mul_moment`, `Pair.onPic_div_moment`.
+- See [the chart](RING-CLASS-COEFFICIENTS.md) and §§1.114, 1.253,
+  1.349, 1.466, 1.469.
+
+### 1.473 Two augmentation ideals (19 Dec 2026)
+
+- In the relative square modulo the cube the mixed term retains
+  each class coefficient, at every permitted precision. The ideal of
+  attainable cubics is the content of this vector. In the base class
+  group ring, reflection forces a zero-sum vector into the augmentation
+  square at odd modulus. At −199 the projected vector at 197·593 is
+  nonzero in degree two modulo three, by finite calculation.
+- `Pair.picTheta_actual`, `Pair.picTheta_project`, `Pair.picTheta_dvd_cubics`,
+  `Pair.classTheta_content` and `Pair.classTheta_square`.
+- See [the 16 pairs](RING-CLASS-COEFFICIENTS.md) and §§1.462, 1.469, 1.472.
+
+### 1.474 The class number in the second trace (19 Dec 2026)
+
+- The leading derivative is primitive modulo $p$ or the secondary
+  class exists. If $p\nmid h_K$, one powered transversal detects the
+  secondary class and its multiple by $h_K$ recovers the double trace.
+- `SecondTrace.card_deep`, `SecondTrace.primitive_or_secondary`,
+  `ReadySource.secondary_doubled`.
+- See [the split auxiliary examples](TRACE-STAGES.md) and §§1.464, 1.475.
+
+### 1.475 A residue test for the entire order (19 Dec 2026)
+
+- A fresh prime beyond any finite exclusion detects every annihilating
+  power of $p$ on the secondary class simultaneously. A nonzero
+  obstruction at the support instead rules out the Selmer condition.
+- `SecondTrace.fresh`, `SecondTrace.twice_nonzero_iff_fresh` and
+  `SecondTrace.detect_at`.
+- See [the local tests](SECONDARY-DESCENT.md) and §§1.464, 1.474.
+
+### 1.476 One trace per shift (19 Dec 2026)
+
+- With $b$ spare digits the shift to offset $n$ is valid through
+  $n=p^{b+1}-2$. Within range, vanishing at the previous stage allows
+  one more trace and Kummer descent. After all prior vanishings the
+  class is independent of each transversal separately. This controls
+  existence and choices, leaving nonvanishing and later local tests open.
+- `normPoint_precision`, `SecondTrace.stage_iff`, `afterZero_zero`,
+  `third_at_three_zero`, `afterZero_independent`.
+- See [the precision rule](TRACE-STAGES.md) and §§1.462–1.464, 1.474–1.475.
+
+### 1.477 The primitive eigenline as a group (19 Dec 2026)
+
+- For $B=A/2$, `CornerIndex A` is the integral line modulo $B$.
+  `FamilyData.LatticeShape` asks for an additive isomorphism from Ш to
+  two copies. Its `order` and `strong` theorems imply the cardinality
+  statement and strong BSD. This stronger conjecture depends on the
+  amplitude. It supplies no tower witness.
+- [The proposed group](CLASS-FIELD-POINTS.md#5-which-lattice-quotient)
+  and [LatticeShape](../tau-track/TauTrack/Corners/InertTwists/LatticeShape.lean).
+
+### 1.478 A cyclic lattice computes first cohomology (19 Dec 2026)
+
+- For a prime-order generator $s$ with no fixed vectors on a finite
+  free integral lattice $M$, the quotient by $1-s$ is elementary
+  abelian of dimension $\operatorname{rank}(M)/(p-1)$. The proof uses
+  the primitive-root product and the determinant of $1-s$.
+- `Capitulation.quotient_structure` and `Capitulation.cyclicHOne`.
+  [The cyclic calculation](CLASS-FIELD-POINTS.md#2-where-the-group-comes-from).
+
+### 1.479 From geometric points to locally trivial cocycles (19 Dec 2026)
+
+- A continuous cyclic character and a torsion multiplier define the
+  actual lattice $dE(H)$. Partial sums inflate to point cohomology
+  with kernel $(1-s)M$. At split places or good unramified places
+  the restriction vanishes. For imaginary quadratic $K$, the odd
+  base certificate and twist map transport the divisor to Ш of the twist.
+- `Cover.chart`, `Chart.kernel`, `Chart.intoSha_injective`,
+  `Chart.twist_dvd` and `Chart.rank_lower`.
+  [The local proof](../tau-track/TauTrack/Corners/InertTwists/ClassLocal.lean) builds on §1.288 at 17.
+
+### 1.480 Two cubic readings at −139 (19 Dec 2026)
+
+- Lean checks the level-17 amplitude $-6$ and four point equations.
+  At three the identity $(1-s)^2=-3s$ makes two residue differences
+  into maps on the quotient. The field, local conditions and readings
+  are hypotheses of `At139.lower_of_cover`. The separate arithmetic
+  checks use reductions at 41 and 283.
+- [Point and quotient witnesses](CLASS-FIELD-POINTS.md#3-two-checkable-witnesses-at-139)
+  and [Class139](../tau-track/TauTrack/Corners/InertTwists/Class139.lean).
+
+### 1.481 A depth-one distinction at −643 (19 Dec 2026)
+
+- Outside Lean, two independent cubic points and a certified octic
+  class group give 3-Selmer dimension two by Schaefer–Stoll descent.
+  The Hilbert source has order nine. Four elementary factors are
+  excluded. The predicted order 81 remains open.
+- [The two bounds](CLASS-FIELD-POINTS.md#4-why-643-separates-the-predictions)
+  and [the ramified control](CLASS-FIELD-TABLES.md#the-ramified-control).
+
+### 1.482 Character kernels separate rank and index (19 Dec 2026)
+
+- Among 200 orbits, 38 have nonempty character zero set. All 39
+  vanishing orbits were tested over their fixed fields. At level 73
+  and −751 a degree-15 component adds rank with determinant one.
+  The minimal-rank prediction for the Hilbert source differs from
+  $B^2$ in 50 rows. These are computations outside Lean.
+- [The character calculation](CHARACTER-KERNELS.md) and
+  [point tables](CLASS-FIELD-TABLES.md).
+
+### 1.483 Theta coinvariants and Selmer control (19 Dec 2026)
+
+- [ThetaControl](../tau-track/TauTrack/Corners/InertTwists/ThetaControl.lean) computes the integral
+  coinvariants and transfers a finite dual comparison to primary
+  shape and order. [The three conjectural forms](THETA-MODULE.md)
+  explain the separate control, finiteness and reflection issues.
+  The tables include 200 integer Smith forms and odd-local parts.
+
+### 1.484 A common cyclic splitting field (19 Dec 2026)
+
+- [Divisor and local computation](CYCLIC-PAIRING.md) outside Lean.
+  The 241 and 631 terms cancel at −643. Together with §1.481 this
+  yields two independent lifts to order nine. The three control
+  pairings are nonzero. The order-27 exclusion remains open.
+
+### 1.485 The saved point lattices (19 Dec 2026)
+
+- [Orbit reductions and relations](CYCLIC-PAIRING.md#what-the-saved-points-generate)
+  give two generating orbits locally at primes dividing the class
+  number in the 37 matched spans. At level 73 and −751 the saved
+  span has rank 12 over the Hilbert field against 20 predicted.
+
+### 1.486 The mass outside the trivial character (19 Dec 2026)
+
+- [ThetaMass](../tau-track/TauTrack/Corners/InertTwists/ThetaMass.lean) proves finite Parseval, the
+  two-corner mass and its endpoints. The [Eisenstein comparison](THETA-MODULE.md#the-eisenstein-vector-and-the-missing-mass)
+  ties §§1.327, 1.334 and 1.355 to the new support test. Equality
+  occurs in 14 of the 39 nonconstant level-17 rows.
+
+### 1.487 The odd transverse moments of A₂ (20 Dec 2026)
+
+- [A2Angular](../tau-track/TauTrack/Corners/InertTwists/A2Angular.lean) pairs the conjugate binomial terms for
+  every odd order. [A2Coset](../tau-track/TauTrack/Corners/InertTwists/A2Coset.lean) supplies the shell
+  hypotheses and recovers the cubic rung from S56. Three rotations of
+  the primary fibre and its two-term trace explain the [normalization](A2-TRANSVERSE.md#the-two-and-the-three).
+
+### 1.488 Contact everywhere on the diagonal (20 Dec 2026)
+
+- [A2Radial](../tau-track/TauTrack/Corners/InertTwists/A2Radial.lean), [A2Transverse](../tau-track/TauTrack/Corners/InertTwists/A2Transverse.lean)
+  and [A2Contact](../tau-track/TauTrack/Corners/InertTwists/A2Contact.lean) justify termwise differentiation
+  of the full series in Eisenstein coordinates. The cubic derivative
+  is nowhere zero and the fifth inserts one radial derivative on
+  each side. [Rungs nine, fifteen and twenty-one](A2-TRANSVERSE.md#higher-rungs-and-a-separate-occurrence-of-δ)
+  have exact coefficient checks outside Lean.
+
+### 1.489 The fourth moment and character support (20 Dec 2026)
+
+- [ThetaFourth](../tau-track/TauTrack/Corners/InertTwists/ThetaFourth.lean) applies §1.486 to the correlation,
+  proves the support inequality and expresses the fourth moment via
+  additive energy at 17. [Orbit rounding](THETA-SUPPORT.md) recovers
+  116 of the original 158 nonconstant supports by size. The larger
+  sample has 102 level-17 vectors with class number at least fifteen.
+
+### 1.490 Entropy and the two odd Dirichlet derivatives (20 Dec 2026)
+
+- [Physics Links C6](PHYSICS-LINKS.md#c6-walk-entropy-and-mahler-measures)
+  relates the square and honeycomb integrals to dimer counts and the
+  [S68 regulator discussion](S68-BEILINSON-BLOCH.md). The
+  [script](../scripts/numerics/rank_ladder/walk_entropy.py) checks the scaled three-step recurrence
+  exactly and prints the two quadratures.
