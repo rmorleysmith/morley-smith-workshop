@@ -4,6 +4,24 @@ public import TauTrack.Braiding.HurwitzTheta
 public import TauTrack.Braiding.ShimuraRayJoint
 public import TauTrack.Braiding.Condensation
 public import TauCeti.NumberTheory.Modular.FareySymbol.Generators
+import all TauCeti.Algebra.Module.ZLattice.Dual
+import all TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Quotient
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.Modular.FareySymbol.Basic
+import all TauCeti.NumberTheory.Modular.Generators
+import all TauCeti.Topology.Circle.Degree
+import all TauCeti.Topology.PathComponent
+import all TauTrack.Braiding.HarmonicTheta
+import all TauTrack.Braiding.HurwitzTheta
+import all TauTrack.Braiding.LatticeTheta
+import all TauTrack.Braiding.Metaplectic
+import all TauTrack.Braiding.ShimuraRay
+import all TauTrack.Braiding.WeilOwn
+import all TauTrack.S54.Gauss32
+import all TauTrack.S73.RotationAverage
 
 /-!
 # The Hurwitz theta series is a cusp form on `Γ₀(2)` (S76)

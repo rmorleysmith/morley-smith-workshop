@@ -645,6 +645,7 @@ import TauCeti.Topology.Order.Interval.Basic
 import TauCeti.Topology.Separation.InvFunOn
 import TauCeti.Topology.VectorBundle.Smul
 import TauCeti.Topology.VectorBundle.Trivialization
+import all TauTrack.FontaineLaffaille.WildGalois
 
 /-!
 # Fontaine–Laffaille in rank two: `T*(M)` does not split on inertia

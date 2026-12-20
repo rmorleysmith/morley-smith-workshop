@@ -1195,10 +1195,10 @@ private theorem G8_PS_eq_X_mul_shift : G8_PS = PowerSeries.X * G8_shift_PS := by
   | zero => simp [G8_PS_coeff_zero]
   | succ m => simp [G8_shift_PS, PowerSeries.coeff_succ_X_mul]
 
-private noncomputable def XSeries : LaurentSeries R30 :=
+noncomputable def XSeries : LaurentSeries R30 :=
   (F4_PS : LaurentSeries R30) * gSeriesInv ^ 2
 
-private noncomputable def YSeries : LaurentSeries R30 :=
+noncomputable def YSeries : LaurentSeries R30 :=
   (15 * inv30) • ((G8_PS : LaurentSeries R30) * gSeriesInv ^ 4 - 1)
 
 private theorem XSeries_eq :
@@ -1307,13 +1307,13 @@ private theorem Y_eq_div :
         (2 : ℍ → ℂ) := by
   funext τ; rfl
 
-private theorem meromorphicAt_cuspFunction_X : MeromorphicAt (cuspFunction 1 X0Eleven.X) 0 := by
+theorem meromorphicAt_cuspFunction_X : MeromorphicAt (cuspFunction 1 X0Eleven.X) 0 := by
   have hF := (analyticAt_cuspFunction_mf X0Eleven.F4).meromorphicAt
   have hg := (analyticAt_cuspFunction_mf gF).meromorphicAt
   rw [X_eq_div]
   exact meromorphicAt_cuspFunction_div hF (meromorphicAt_cuspFunction_pow hg 2)
 
-private theorem meromorphicAt_cuspFunction_Y : MeromorphicAt (cuspFunction 1 X0Eleven.Y) 0 := by
+theorem meromorphicAt_cuspFunction_Y : MeromorphicAt (cuspFunction 1 X0Eleven.Y) 0 := by
   have hG := (analyticAt_cuspFunction_mf X0Eleven.G8).meromorphicAt
   have hg := (analyticAt_cuspFunction_mf gF).meromorphicAt
   rw [Y_eq_div]
@@ -1334,7 +1334,7 @@ private theorem map_gSeriesInv :
     rw [← map_gSeries, ← map_mul, gSeries_mul_gSeriesInv, map_one]
   exact eq_inv_of_mul_eq_one_right hmul
 
-private theorem map_XSeries :
+theorem map_XSeries :
     HahnSeries.mapRingHom ringHomToComplex XSeries = laurentQExpansion 1 X0Eleven.X := by
   have hF := (analyticAt_cuspFunction_mf X0Eleven.F4).meromorphicAt
   have hg := (analyticAt_cuspFunction_mf gF).meromorphicAt
@@ -1344,7 +1344,7 @@ private theorem map_XSeries :
     ← map_F4_PS, ← HahnSeries.map_ofPowerSeries, ← HahnSeries.mapRingHom_apply,
     XSeries, map_mul, map_pow]
 
-private theorem map_YSeries :
+theorem map_YSeries :
     HahnSeries.mapRingHom ringHomToComplex YSeries = laurentQExpansion 1 X0Eleven.Y := by
   have hG := (analyticAt_cuspFunction_mf X0Eleven.G8).meromorphicAt
   have hg := (analyticAt_cuspFunction_mf gF).meromorphicAt
@@ -1378,25 +1378,25 @@ private theorem map_YSeries :
 
 /-! ## Section 3: Level-11 Hecke polynomial, `Γ₀(11)`-invariance, and cusp-0 boundedness -/
 
-private theorem X_smul {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) (τ : ℍ) :
+theorem X_smul {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) (τ : ℍ) :
     X0Eleven.X (γ • τ) = X0Eleven.X τ := by
   have h := X0Eleven.P_smul hγ τ
   simp only [X0Eleven.P, X0Eleven.X] at h ⊢
   linear_combination h
 
-private theorem Y_smul {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) (τ : ℍ) :
+theorem Y_smul {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) (τ : ℍ) :
     X0Eleven.Y (γ • τ) = X0Eleven.Y τ := by
   have h := X0Eleven.Q_smul hγ τ
   simp only [X0Eleven.Q, X0Eleven.Y] at h ⊢
   rw [h]
 
-private theorem mdiff_X : MDiff X0Eleven.X := by
+theorem mdiff_X : MDiff X0Eleven.X := by
   have hX : X0Eleven.X = fun τ ↦ X0Eleven.P τ + 1 / 3 := by
     funext τ; simp only [X0Eleven.P, X0Eleven.X]; ring
   rw [hX]
   exact X0Eleven.mdiff_P.add mdifferentiable_const
 
-private theorem mdiff_Y : MDiff X0Eleven.Y := by
+theorem mdiff_Y : MDiff X0Eleven.Y := by
   have hY : X0Eleven.Y = fun τ ↦ (X0Eleven.Q τ - 1) * (2 : ℂ)⁻¹ := by
     funext τ; simp only [X0Eleven.Q, X0Eleven.Y, div_eq_mul_inv]
   rw [hY]
@@ -1413,7 +1413,7 @@ private theorem periodic_of_Gamma0_inv {f : ℍ → ℂ}
     rw [← modular_T_smul]
     exact hinv ModularGroup.T (T_mem_Gamma0 11) τ
 
-private theorem isBoundedAtImInfty_Y_fricke :
+theorem isBoundedAtImInfty_Y_fricke :
     IsBoundedAtImInfty (fun z ↦ X0Eleven.Y (frickeGL ℝ 11 • z)) := by
   have hX := X0Eleven.isBoundedAtImInfty_X_fricke
   have hpoly : IsBoundedAtImInfty (fun z ↦

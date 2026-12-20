@@ -640,6 +640,7 @@ import Mathlib.GroupTheory.Nilpotent
 import Mathlib.RingTheory.Etale.Basic
 import Mathlib.RingTheory.Smooth.Basic
 import TauCeti.GroupTheory.Finiteness
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Metabolic
 
 /-!
 # Codes and MacWilliams: the Weil representation of `n` semions (S76)

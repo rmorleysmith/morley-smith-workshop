@@ -1,6 +1,20 @@
 module
 
 public import TauTrack.S69.Eta26Form
+import all Mathlib.Data.ZMod.Defs
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
+import TauCeti.Analysis.Fourier.ZMod
+import TauCeti.Analysis.SpecialFunctions.Gaussian.PoissonSummation
+import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent
+import TauCeti.Data.Matrix.ZMod
+import TauCeti.Data.ZMod.BinaryQuadraticForm
+import TauCeti.Data.ZMod.Divisibility
+import TauCeti.Data.ZMod.GCD
+import TauCeti.Data.ZMod.MulCastHom
+import TauCeti.Data.ZMod.ReductionFiber
+import TauCeti.Data.ZMod.Two
+import TauCeti.NumberTheory.LegendreSymbol.QuadraticCongruence
+import TauCeti.NumberTheory.LegendreSymbol.ZModChar
 
 /-!
 # The character of an eta quotient is multiplicative in the exponents

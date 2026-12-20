@@ -78,7 +78,7 @@ abbrev Λ37 : ℂ → ℂ := CuspForm.frickeCompletedL newform37.toCuspForm N37
 /-- `ψ(t) = f(it/√37)`, extended by `0` for `t ≤ 0`. -/
 def psi (t : ℝ) : ℂ := resToImagAxis (⇑newform37.toCuspForm) (t / Real.sqrt (37 : ℕ))
 
-theorem Λ37_eq_mellin : Λ37 = mellin psi := rfl
+theorem Λ37_eq_mellin : Λ37 = mellin psi := by rfl
 
 theorem sqrt37_pos : 0 < Real.sqrt (37 : ℕ) := Real.sqrt_pos.2 (by norm_num)
 

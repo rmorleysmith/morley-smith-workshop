@@ -3,6 +3,21 @@ module
 public import TauTrack.S69.F1Lattice
 public import TauTrack.S69.Eta26Form
 public import TauTrack.S56.HalfPlaneLifts
+import all Mathlib.NumberTheory.Divisors
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
+import all TauCeti.NumberTheory.ModularForms.Fricke.Normalized
+import all TauCeti.NumberTheory.ModularForms.LFunction.FunctionalEquation
+import all TauCeti.NumberTheory.ModularForms.ThetaSeries.Nebentypus
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import all TauCeti.RingTheory.LaurentSeries.Ramified
+import all TauTrack.S54.Gauss32
+import all TauTrack.S56.HalfPlaneLifts
+import all TauTrack.S56.Ladder32Eta
+import all TauTrack.S69.ThetaCoeffs
 
 /-!
 # `f₁` as a cusp form of weight 2 on `Γ₁(144)`

@@ -383,9 +383,9 @@ theorem f389χ_mem_cuspFormsNew :
     rw [EigenformAwayFromLevel.ofForallPrime_toCuspForm]
     exact coeff_f389χ_one
 
-theorem coe_newform389 : ⇑newform389.toCuspForm = ⇑cusp389 := rfl
+theorem coe_newform389 : ⇑newform389.toCuspForm = ⇑cusp389 := by rfl
 
-theorem newform389_χ : newform389.χ = 1 := rfl
+theorem newform389_χ : newform389.χ = 1 := by rfl
 
 theorem qExpansion_newform389_coeff (m : ℕ) :
     (qExpansion 1 newform389.toCuspForm).coeff m = (1 / 2 : ℂ) * (R m : ℂ) :=
