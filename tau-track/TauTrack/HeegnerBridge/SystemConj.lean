@@ -2,6 +2,47 @@ module
 
 public import TauTrack.HeegnerBridge.System
 public import TauTrack.HeegnerBridge.CMConj
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.CategoryTheory.Exact.Equivalence
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RingClass.Field
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
+import all TauCeti.RingTheory.Spectrum.Prime.Point
+import all TauCeti.Topology.PathComponent
+import all TauTrack.BSDLadder.NewformHalfDiff
+import all TauTrack.Heegner.CMPoints
+import all TauTrack.Heegner.MainTheoremCM
+import all TauTrack.HeegnerBridge.Bridge
+import all TauTrack.HeegnerBridge.CMConj
+import all TauTrack.HeegnerBridge.CMValues
+import all TauTrack.HeegnerBridge.Heegner
+import all TauTrack.HeegnerBridge.Points
+import all TauTrack.HeegnerBridge.System
+import all TauTrack.HeegnerBridge.Trace
+import all TauTrack.HeegnerBridge.Transport
+import all TauTrack.Kolyvagin.Conjugation
+import all TauTrack.Kolyvagin.DescentConj
+import all TauTrack.Kolyvagin.KolyvaginSystem
+import all TauTrack.Kolyvagin.Main
+import all TauTrack.Kolyvagin.RingClassDihedral
+import all TauTrack.Kolyvagin.RingClassTower
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.S51.ProductEndomorphisms
+import all TauTrack.S54.Gauss32
+import TauCeti.Algebra.Star.PartialIsometry
+import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic
+import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.On
 
 /-!
 # Condition (S4) of the Heegner system of a modular bridge

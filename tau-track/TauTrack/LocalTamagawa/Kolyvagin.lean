@@ -2,6 +2,65 @@ module
 
 public import Batteries.Tactic.OpenPrivate
 public import TauTrack.LocalTamagawa.DescentVanishing
+import all Mathlib.Algebra.Algebra.Subalgebra.Basic
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Field.Subfield.Basic
+import all Mathlib.Algebra.Group.Equiv.Defs
+import all Mathlib.Algebra.Group.Units.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Data.Set.Defs
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.FieldTheory.Galois.Basic
+import all Mathlib.FieldTheory.IntermediateField.Basic
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.FieldTheory.Normal.Defs
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all Mathlib.SetTheory.Cardinal.Finite
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Galois
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.GaloisCohomology.Kummer
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauCeti.RingTheory.Spectrum.Prime.Point
+import all TauTrack.Kolyvagin.Conjugation
+import all TauTrack.Kolyvagin.KolyvaginPrime
+import all TauTrack.Kolyvagin.KolyvaginSystem
+import all TauTrack.Kolyvagin.Main
+import all TauTrack.Kolyvagin.RhoBar
+import all TauTrack.Kolyvagin.RingClassDihedral
+import all TauTrack.Kolyvagin.RingClassTower
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Kolyvagin.SelmerSystem
+import all TauTrack.Kolyvagin.UnramifiedEvaluation
+import all TauTrack.S54.Gauss32
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Complex
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Node
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Real
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Translation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Unimodular
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Cover
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.PotentialGoodReduction
+import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
+import TauCeti.FieldTheory.FunctionField.Elliptic.Weierstrass.Equation
+import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import TauCeti.NumberTheory.NumberField.Global.Places.Height
+import TauCeti.NumberTheory.NumberField.Global.Places.Rat
 
 /-!
 # Kolyvagin's theorem with the local condition at every place

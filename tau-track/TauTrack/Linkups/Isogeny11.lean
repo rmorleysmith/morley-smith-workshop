@@ -3,6 +3,7 @@ module
 public import TauTrack.BSDBridge.Main
 public import TauTrack.Szpiro.SelmerBound11
 public import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Isogeny
+public import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Isogeny
 
 /-!
 # Weak BSD along isogenies, and `Ш(11a3) = 0`

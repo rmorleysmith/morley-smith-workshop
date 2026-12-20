@@ -9,6 +9,65 @@ public import TauTrack.BSDLadder.BSD37LeadingCoeff
 public import TauTrack.BSDLadder.ShaTwoCremona
 public import TauTrack.BSDLadder.Rank389Factor
 public import TauTrack.SiegelNoether.NoetherUnification
+import all Mathlib.Basic.Finite.Defs
+import all Mathlib.NumberTheory.ModularForms.QExpansion
+import all Mathlib.RingTheory.PowerSeries.Basic
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.Algebra.Polynomial.Laurent.Derivative
+import all TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
+import all TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
+import all TauCeti.Analysis.Complex.UpperHalfPlane.ResToImagAxis
+import all TauCeti.Analysis.InnerProductSpace.HilbertBasis.Diagonal
+import all TauCeti.FieldTheory.FunctionField.Divisor.Principal
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.LSeries.Continuation
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.MatrixModule
+import all TauCeti.RingTheory.FormalGroup.Height.Basic
+import all TauTrack.BSDLadder.Level11BSDConsolidation
+import all TauTrack.GrossZagier.BochererBridge
+import all TauTrack.GrossZagier.KleinOrbitalBocherer
+import all TauTrack.GrossZagier.OrbitalBocherer37
+import all TauTrack.GrossZagier.QuaternionBrandtSystem
+import all TauTrack.GrossZagier.RankinSelbergOne
+import all TauTrack.GrossZagier.TunnellCongruentNumber
+import all TauTrack.GrossZagier.TunnellQuaternions
+import all TauTrack.GrossZagier.YoshidaGenusTwo
+import all TauTrack.Hub.ConductorTower
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Kolyvagin.UnramifiedEvaluation
+import all TauTrack.LevelEleven.CuspForm
+import all TauTrack.Manin.LevelN
+import all TauTrack.S48.BSD11
+import all TauTrack.S52.Cusp37
+import all TauTrack.S54.Eta32Form
+import all TauTrack.S54.Gauss32
+import all TauTrack.S56.EulerCoeff
+import all TauTrack.S73.RibetWalk
+import all TauTrack.S73.ThreeSquaresMod8
+import all TauTrack.Siegel.Basic
+import all TauTrack.Siegel.DegreeOne
+import all TauTrack.Siegel.LatticeCholesky
+import all TauTrack.Siegel.Theta
+import all TauTrack.Szpiro.SelmerDual11
+import all TauTrack.Szpiro.ShaThree11
+import TauCeti.Algebra.Module.Projective.LinearMap
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Analysis.Contour.PolarPart.Decomposition
+import TauCeti.Data.ENat.ENNReal
+import TauCeti.Data.Set.Finite
+import TauCeti.Geometry.Manifold.Complex.Chart
+import TauCeti.LinearAlgebra.Dual.Lemmas
+import TauCeti.Order.Interval.Finite
+import TauCeti.RingTheory.AdicCompletion.Finite
+import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import TauCeti.RingTheory.MvPolynomial.Basic
+import TauCeti.RingTheory.TensorProduct.Finite
+import TauCeti.RingTheory.TensorProduct.MvPolynomial
+import TauCeti.SetTheory.Cardinal.Finite
 
 /-!
 # Flagship Capstone: Siegel–Metaplectic–Böcherer BSD Packages & The Tate Equivalence Conjecture
@@ -858,7 +917,7 @@ theorem deriv_L_cusp37a_one_eq_re :
     Complex.ofReal_re]
 
 /-- **Unconditional `SiegelMetaplecticBSDDatum` for `37a1` (`curve37a1.baseChange ℚ`)**. -/
-noncomputable def datum37a1 : SiegelMetaplecticBSDDatum (curve37a1.baseChange ℚ) where
+@[no_expose] noncomputable def datum37a1 : SiegelMetaplecticBSDDatum (curve37a1.baseChange ℚ) where
   N := 37
   neZero_N := inferInstance
   f := cusp37a
