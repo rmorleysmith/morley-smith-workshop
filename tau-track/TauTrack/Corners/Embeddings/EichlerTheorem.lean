@@ -2,6 +2,24 @@ module
 
 public import TauTrack.Corners.Embeddings.EichlerTransitivity
 public import TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
+import all Mathlib.Algebra.Group.Even
+import all Mathlib.Algebra.QuadraticAlgebra.Defs
+import all Mathlib.Basic.Logic.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Field
+import all TauTrack.Corners.Embeddings.Saturation
+import all TauTrack.MassFormula.ClassList
+import Aesop.Search.Queue
+import TauCeti.Algebra.QuadraticAlgebra.Discriminant
+import TauCeti.Algebra.QuadraticAlgebra.Square
+import TauCeti.Algebra.TensorProduct.BaseChange
+import TauCeti.FieldTheory.RealClosure.Complexification
+import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
+import TauCeti.LinearAlgebra.End.Centralizer
+import TauCeti.RingTheory.DedekindDomain.Overring
+import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import TauCeti.RingTheory.Semisimple.DoubleCentralizer
+import TauCeti.RingTheory.TensorProduct.Maps
+import TauCeti.Topology.Algebra.Algebra.Subalgebra
 
 /-!
 # Eichler's optimal-embedding theorem

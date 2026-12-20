@@ -6,6 +6,27 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Unramifie
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.EulerCharacteristic.Theorem
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.Duality.Cardinality
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.FinitePadicExtension
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Unramified
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosure
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.Transgression
+import all TauCeti.RingTheory.Spectrum.Prime.Point
+import all TauTrack.FontaineLaffaille.OmegaTwo
+import all TauTrack.Kolyvagin.DescentClass
+import all TauTrack.Kolyvagin.HeegnerSystem
+import all TauTrack.Kolyvagin.LocalAtKolyvaginPrime
+import all TauTrack.Kolyvagin.SelmerSystem
+import all TauTrack.S54.Gauss32
+import all TauTrack.Siegel.Hodge
+import all TauTrack.Szpiro.ShaThree11
 
 /-!
 # Local Selmer conditions for Kolyvagin descent classes (B6)
