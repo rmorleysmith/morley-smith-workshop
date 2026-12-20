@@ -11,17 +11,23 @@ Let `E` be one of `17a1`, `73a1`, `89b1`, `113a1`, of prime level `N`, let `q �
 prime with `N` inert in `ℚ(√−q)`, and let `W` be the twist of `E` by `−q`. Write `A` for the
 amplitude of the family and `B = A / 2`, an odd integer.
 
+In the Lean statements the inertness of `N` is the hypothesis `¬ IsSquare (N : ZMod q)`, which
+is the same condition by quadratic reciprocity since `q ≡ 3 (mod 4)`, and `W` is
+`E.quadraticTwistOf t n` for integers `t`, `n` with `t² − 4n = −q`.
+
 This file separates what is proved in the workshop from what is taken from outside it.
 
 * **Proved here, for every member** (`order_test`): `Ш(W)` is finite of odd order, and strong BSD
   for `W` is the family of equations `v_p(#Ш(W)) = 2 v_p(B)`, one for each odd prime `p`.
 * **The hypotheses** (`PrimaryParts`): three statements about the odd primary parts of `Ш(W)`.
-  Each is the conclusion of a cited theorem for `W`; the theorems and the check of their
-  hypotheses are the subject of the other files of this folder (see `README.md`).
-* **The conclusions** from those hypotheses: `#Ш(W)` divides `B²` (`PrimaryParts.card_dvd`),
-  the quotient `B² / #Ш(W)` is a power of `N` (`PrimaryParts.level_power`), strong BSD is the
-  single equation at `N` (`PrimaryParts.strong_iff_level`), and if `N ∤ B` then `#Ш(W) = B²` and
-  strong BSD holds (`PrimaryParts.strong`).
+  Each is what a cited theorem gives for `W`. The cited theorems and their status are listed in
+  `README.md`. They are not stated in Lean in this file, and their hypotheses are not checked
+  for `W` here; both are to follow in further files of this folder.
+* **The conclusions** from those hypotheses (`Conclusions`, proved in `order_of_parts`):
+  `#Ш(W)` divides `B²` (`PrimaryParts.card_dvd`), the quotient `B² / #Ш(W)` is a power of `N`
+  (`PrimaryParts.level_power`), strong BSD is the single equation at `N`
+  (`PrimaryParts.strong_iff_level`), and if `N ∤ B` then `#Ш(W) = B²` and strong BSD holds
+  (`PrimaryParts.card_eq`, `PrimaryParts.strong`).
 
 Nothing outside this folder imports it.
 -/
@@ -36,6 +42,8 @@ noncomputable section
 namespace TauTrack.External
 
 open TauTrack.Corners.InertTwists TauTrack.BSDBridge
+
+section General
 
 variable {N q : ℕ} {E W : WeierstrassCurve ℚ} [E.IsElliptic] [W.IsElliptic] {A : ℤ}
 
@@ -204,22 +212,33 @@ theorem level_power (F : FamilyData W A) (hf : Finite W.sha) :
 
 end PrimaryParts
 
-/-! ## The four families -/
+/-- The conclusions drawn from `PrimaryParts`, with `B = A / 2`: `#Ш ∣ B²`; the quotient is a
+power of `N`; strong BSD is the equation `v_N(#Ш) = 2 v_N(B)`; and if `N ∤ B` then `#Ш = B²` and
+strong BSD holds. -/
+def Conclusions (N : ℕ) (W : WeierstrassCurve ℚ) [W.IsElliptic] (A : ℤ) : Prop :=
+  Nat.card W.sha ∣ predicted A ∧
+    (∃ δ : ℕ, predicted A = Nat.card W.sha * N ^ δ) ∧
+    (FormalConjectures.StrongBSD W.toAffine ↔
+      (Nat.card W.sha).factorization N = 2 * (A / 2).natAbs.factorization N) ∧
+    (¬ N ∣ (A / 2).natAbs →
+      Nat.card W.sha = predicted A ∧ FormalConjectures.StrongBSD W.toAffine)
 
-/-- **The strongest statement.** For a member `W` of one of the four families, the hypotheses
-`PrimaryParts` give `#Ш(W) ∣ (A / 2)²` with quotient a power of `N`, and if `N ∤ A / 2` they
-give `#Ш(W) = (A / 2)²` and strong BSD. -/
+/-- **The statement under `PrimaryParts`.** For a curve `W` carrying a `TraceResult`, the
+hypotheses `PrimaryParts` give `Conclusions`. -/
 theorem order_of_parts [Fact N.Prime] [NeZero N] [Fact q.Prime]
-    (H : TraceResult N q E W A) (P : PrimaryParts N q W A) :
-    Nat.card W.sha ∣ predicted A ∧
-      (∃ δ : ℕ, predicted A = Nat.card W.sha * N ^ δ) ∧
-      (FormalConjectures.StrongBSD W.toAffine ↔
-        (Nat.card W.sha).factorization N = 2 * (A / 2).natAbs.factorization N) ∧
-      (¬ N ∣ (A / 2).natAbs →
-        Nat.card W.sha = predicted A ∧ FormalConjectures.StrongBSD W.toAffine) :=
+    (H : TraceResult N q E W A) (P : PrimaryParts N q W A) : Conclusions N W A :=
   ⟨P.card_dvd H.toFamilyData H.finite, P.level_power H.toFamilyData H.finite,
     P.strong_iff_level H.toFamilyData H.finite,
     fun h => ⟨P.card_eq H.toFamilyData H.finite h, P.strong H.toFamilyData H.finite h⟩⟩
+
+end General
+
+/-! ## The four families
+
+For every member `W` of a family: `Ш(W)` is finite of odd order, with no hypotheses, and
+`PrimaryParts` gives `Conclusions`. -/
+
+section Families
 
 open TauTrack.BSDLadder.Level17 TauTrack.Level73 TauTrack.Level89 TauTrack.Level113
 local instance : Fact (Nat.Prime 73) := ⟨prime_73⟩
@@ -233,12 +252,10 @@ theorem order17 (h4 : q % 4 = 3) (hi : ¬ IsSquare (17 : ZMod q))
     letI := twist_elliptic E17Q (q := q) (t := t) (n := n) (by exact_mod_cast ht)
     let W := E17Q.quadraticTwistOf (t : ℚ) (n : ℚ)
     let A := amp17 (-(q : ℤ))
-    (Finite W.sha ∧ Odd (Nat.card W.sha)) ∧
-      (PrimaryParts 17 q W A → ¬ 17 ∣ (A / 2).natAbs →
-        Nat.card W.sha = predicted A ∧ FormalConjectures.StrongBSD W.toAffine) := by
+    (Finite W.sha ∧ Odd (Nat.card W.sha)) ∧ (PrimaryParts 17 q W A → Conclusions 17 W A) := by
   have := twist_elliptic E17Q (q := q) (t := t) (n := n) (by exact_mod_cast ht)
   have H := nonvanishing17 h4 hi ht
-  exact ⟨⟨H.finite, H.odd_of_finite H.finite⟩, fun P h => (order_of_parts H P).2.2.2 h⟩
+  exact ⟨⟨H.finite, H.odd_of_finite H.finite⟩, fun P => order_of_parts H P⟩
 
 open TauTrack.Corners.ShaAmplitude.Level73 in
 /-- The statement for the twists of `73a1`. -/
@@ -247,12 +264,10 @@ theorem order73 (h4 : q % 4 = 3) (hi : ¬ IsSquare (73 : ZMod q))
     letI := twist_elliptic E73Q (q := q) (t := t) (n := n) (by exact_mod_cast ht)
     let W := E73Q.quadraticTwistOf (t : ℚ) (n : ℚ)
     let A := amp73 (-(q : ℤ))
-    (Finite W.sha ∧ Odd (Nat.card W.sha)) ∧
-      (PrimaryParts 73 q W A → ¬ 73 ∣ (A / 2).natAbs →
-        Nat.card W.sha = predicted A ∧ FormalConjectures.StrongBSD W.toAffine) := by
+    (Finite W.sha ∧ Odd (Nat.card W.sha)) ∧ (PrimaryParts 73 q W A → Conclusions 73 W A) := by
   have := twist_elliptic E73Q (q := q) (t := t) (n := n) (by exact_mod_cast ht)
   have H := nonvanishing73 h4 hi ht
-  exact ⟨⟨H.finite, H.odd_of_finite H.finite⟩, fun P h => (order_of_parts H P).2.2.2 h⟩
+  exact ⟨⟨H.finite, H.odd_of_finite H.finite⟩, fun P => order_of_parts H P⟩
 
 open TauTrack.Corners.ShaAmplitude.Level89 in
 /-- The statement for the twists of `89b1`. -/
@@ -261,12 +276,10 @@ theorem order89 (h4 : q % 4 = 3) (hi : ¬ IsSquare (89 : ZMod q))
     letI := twist_elliptic E89Q (q := q) (t := t) (n := n) (by exact_mod_cast ht)
     let W := E89Q.quadraticTwistOf (t : ℚ) (n : ℚ)
     let A := amp89 (-(q : ℤ))
-    (Finite W.sha ∧ Odd (Nat.card W.sha)) ∧
-      (PrimaryParts 89 q W A → ¬ 89 ∣ (A / 2).natAbs →
-        Nat.card W.sha = predicted A ∧ FormalConjectures.StrongBSD W.toAffine) := by
+    (Finite W.sha ∧ Odd (Nat.card W.sha)) ∧ (PrimaryParts 89 q W A → Conclusions 89 W A) := by
   have := twist_elliptic E89Q (q := q) (t := t) (n := n) (by exact_mod_cast ht)
   have H := nonvanishing89 h4 hi ht
-  exact ⟨⟨H.finite, H.odd_of_finite H.finite⟩, fun P h => (order_of_parts H P).2.2.2 h⟩
+  exact ⟨⟨H.finite, H.odd_of_finite H.finite⟩, fun P => order_of_parts H P⟩
 
 open TauTrack.Corners.ShaAmplitude.Level113 in
 /-- The statement for the twists of `113a1`. -/
@@ -275,11 +288,11 @@ theorem order113 (h4 : q % 4 = 3) (hi : ¬ IsSquare (113 : ZMod q))
     letI := twist_elliptic E113Q (q := q) (t := t) (n := n) (by exact_mod_cast ht)
     let W := E113Q.quadraticTwistOf (t : ℚ) (n : ℚ)
     let A := amp113 (-(q : ℤ))
-    (Finite W.sha ∧ Odd (Nat.card W.sha)) ∧
-      (PrimaryParts 113 q W A → ¬ 113 ∣ (A / 2).natAbs →
-        Nat.card W.sha = predicted A ∧ FormalConjectures.StrongBSD W.toAffine) := by
+    (Finite W.sha ∧ Odd (Nat.card W.sha)) ∧ (PrimaryParts 113 q W A → Conclusions 113 W A) := by
   have := twist_elliptic E113Q (q := q) (t := t) (n := n) (by exact_mod_cast ht)
   have H := nonvanishing113 h4 hi ht
-  exact ⟨⟨H.finite, H.odd_of_finite H.finite⟩, fun P h => (order_of_parts H P).2.2.2 h⟩
+  exact ⟨⟨H.finite, H.odd_of_finite H.finite⟩, fun P => order_of_parts H P⟩
+
+end Families
 
 end TauTrack.External
