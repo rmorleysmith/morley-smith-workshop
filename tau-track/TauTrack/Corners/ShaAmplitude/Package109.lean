@@ -7,6 +7,10 @@ module
 public import TauTrack.Corners.ShaAmplitude.Petersson109
 public import TauTrack.Corners.ShaAmplitude.Package1719
 public import TauTrack.GrossPrime.Q109GrossPrimeD
+import TauCeti.Analysis.Complex.Fuchsian.TriangleOrder.Basic
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
+import TauCeti.LinearAlgebra.RootSystem.DynkinType
+import all TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
 
 /-!
 # The squared-amplitude identity at `109a1`

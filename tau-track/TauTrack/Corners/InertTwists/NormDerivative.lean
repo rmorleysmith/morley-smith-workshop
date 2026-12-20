@@ -6,6 +6,7 @@ module
 
 public import TauTrack.Corners.InertTwists.EtaShear
 public import TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
+import all TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
 
 /-!
 # The Euler derivative before evaluation in the group ring

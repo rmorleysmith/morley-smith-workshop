@@ -5,6 +5,26 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.ShaAmplitude.TwoAdic11
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Quotient
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
+import all TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
+import all TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Reduced
+import all TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.WorkedExamples
+import all TauCeti.FieldTheory.FunctionField.Divisor.Principal
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.Padics.RingHoms
+import all TauTrack.BSDBridge.Statements
+import all TauTrack.Corners.ShaAmplitude.Package
+import all TauTrack.GrossZagier.GrossPoints11
+import all TauTrack.GrossZagier.RankinSelbergOne
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.LevelEleven.CuspForm
+import all TauTrack.S62.WeilFrobenius
+import all TauTrack.S73.RibetWalk
+import all TauTrack.Siegel.Form
+import all TauTrack.Szpiro.SelmerDual11
 
 /-!
 # The 2-adic rule `|u_D| = 2 ⟺ 8 ∣ D` at `11a1`

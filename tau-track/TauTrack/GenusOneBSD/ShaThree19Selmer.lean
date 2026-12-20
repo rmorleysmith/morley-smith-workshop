@@ -10,6 +10,78 @@ public import TauTrack.S56.Sha27ThreeStrictZero
 public import TauCeti.NumberTheory.NumberField.SUnits.Rat.Structure
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Comparison
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+import all Mathlib.Algebra.Group.TypeTags.Basic
+import all Mathlib.CategoryTheory.Sites.Hypercover.ZeroFamily
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.Geometry.Manifold.StructureGroupoid
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all Mathlib.RingTheory.DedekindDomain.SelmerGroup
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Unramified
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.FieldTheory.GaloisCohomology.Coefficients
+import all TauCeti.FieldTheory.GaloisCohomology.Kummer
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Cyclic
+import all TauCeti.NumberTheory.DedekindDomain.Kummer.SelmerGroup
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosure
+import all TauCeti.NumberTheory.NumberField.Global.Places.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Comparison
+import all TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Basic
+import all TauTrack.BSDLadder.Curve19a1
+import all TauTrack.GenusOneBSD.Selmer19a3
+import all TauTrack.GenusOneBSD.ShaThree19Kummer
+import all TauTrack.GenusOneBSD.ShaThree19Local
+import all TauTrack.GenusOneBSD.Velu19
+import all TauTrack.Hub.ConductorTower
+import all TauTrack.Kolyvagin.LocalAtKolyvaginPrime
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.S54.Gauss32
+import all TauTrack.S56.Sha27ThreeAdic
+import all TauTrack.S56.Sha27ThreeKummerGroup
+import all TauTrack.S56.Sha27ThreeRelaxed
+import all TauTrack.S56.Sha27ThreeStrict
+import all TauTrack.S56.Sha27ThreeStrictChar
+import all TauTrack.S73.ThreeSquaresMod8
+import all TauTrack.Szpiro.SelmerDual11
+import all TauTrack.Szpiro.ShaThree11
+import TauCeti.Analysis.Complex.RiemannSurface.Degree
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.On
+import TauCeti.Analysis.Contour.PwC1ImmersionOn
+import TauCeti.Analysis.Contour.Winding.Number.Reverse
+import TauCeti.FieldTheory.FunctionField.Different.Basic
+import TauCeti.FieldTheory.FunctionField.Different.Complementary
+import TauCeti.FieldTheory.FunctionField.Different.Divisor
+import TauCeti.FieldTheory.FunctionField.Different.Localization
+import TauCeti.FieldTheory.FunctionField.Elliptic.NormalForm
+import TauCeti.FieldTheory.FunctionField.Elliptic.Weierstrass.Equation
+import TauCeti.FieldTheory.FunctionField.Place.Completion.Basic
+import TauCeti.FieldTheory.FunctionField.Place.Extension.Decomposition
+import TauCeti.FieldTheory.FunctionField.Place.Extension.Inertia
+import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import TauCeti.NumberTheory.NumberField.Frobenius.FiberCount
+import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Transfer
+import TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Radical
+import TauCeti.Topology.Circle.Degree
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.BaseChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Restriction
+import all TauTrack.S56.Sha27ThreeMuEquiv
+import all Mathlib.Topology.Algebra.ContinuousMonoidHom
 
 /-!
 # Global Selmer computations for `φ : 19a3 → 19a1` and `φ̂ : 19a1 → 19a3`
@@ -391,7 +463,7 @@ noncomputable def weilDualInv19 :
 theorem h1WeilDual19_symm_apply
     (y : H1 (AbsoluteGaloisGroup ℚ) (KummerCoeff ℚ isogeny19.degree)) :
     h1WeilDual19.symm y = explicitCoeff1 _ _ weilDualInv19 continuous_of_discreteTopology y :=
-  rfl
+  by rfl
 
 /-- **`x_{ij} = ε_*⁻¹ κ(3^i 19^j)`.** -/
 noncomputable def classOf (k : Fin 3 × Fin 3) :

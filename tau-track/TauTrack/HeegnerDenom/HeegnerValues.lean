@@ -7,6 +7,30 @@ module
 public import TauTrack.HeegnerDenom.Bridge
 public import TauTrack.HeegnerBridge.Transport
 public import TauTrack.HeegnerBridge.Instances.GenusOneBridge
+import all Mathlib.Algebra.Group.Subgroup.Map
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.NumberTheory.ModularForms.Basic
+import all Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Operators
+import all TauTrack.PeriodBridge.EichlerFricke
+import Aesop.Search.Queue
+import TauCeti.Algebra.Prime.Basic
+import TauCeti.Data.Nat.Squarefree
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.NumberTheory.LcmUpto
+import TauCeti.NumberTheory.ModularForms.FiniteDimensional
+import TauCeti.NumberTheory.ModularForms.LevelOne.PeriodPolynomial.LValue
+import TauCeti.NumberTheory.ModularForms.Petersson.Conjugate
+import TauCeti.NumberTheory.ModularForms.Twist.Hecke
+import TauCeti.NumberTheory.PrimeCounting
+import TauCeti.RingTheory.LocalRing.Basic
+import TauCeti.RingTheory.Multiplicity
+import all TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
+import all Mathlib.Data.Fin.Tuple.Basic
+import all Mathlib.Algebra.GroupWithZero.Units.Basic
+import all TauTrack.HeegnerBridge.Roots
 
 /-!
 # Heegner points and norm relations for a `DenomBridge`

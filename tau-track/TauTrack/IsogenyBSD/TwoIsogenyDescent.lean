@@ -11,6 +11,109 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Real
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.RealPeriod
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Real
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Group.Defs
+import all Mathlib.Algebra.Group.Invertible.Basic
+import all Mathlib.Algebra.Group.Invertible.Defs
+import all Mathlib.Algebra.Group.Monoid
+import all Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+import all Mathlib.Algebra.Group.TypeTags.Basic
+import all Mathlib.Algebra.Group.Units.Defs
+import all Mathlib.Algebra.Group.Units.Hom
+import all Mathlib.Algebra.GroupWithZero.Units.Basic
+import all Mathlib.Algebra.Squarefree.Basic
+import all Mathlib.Computability.TuringMachine.Config
+import all Mathlib.Data.Fintype.Defs
+import all Mathlib.Data.Fintype.EquivFin
+import all Mathlib.GroupTheory.QuotientGroup.Basic
+import all Mathlib.ModelTheory.Syntax
+import all Mathlib.SetTheory.Cardinal.Finite
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Tactic.ITauto
+import all Mathlib.Tactic.TermCongr
+import all TauCeti.Algebra.Category.ModuleCat.Topology.RestrictScalars
+import all TauCeti.Algebra.Group.PowerClassGroup.Basic
+import all TauCeti.Algebra.GroupAction.TypeTags
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.BaseChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Map.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.InvariantDifferential
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Isogeny.Ratio
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Map
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Restriction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Torsion
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.TwoDescent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Differential
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FunctionField
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Differential
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Coordinates
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Equation
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
+import all TauCeti.CategoryTheory.Exact.Equivalence
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.FieldTheory.FunctionField.Place.Completion.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.FieldTheory.GaloisCohomology.Coefficients
+import all TauCeti.FieldTheory.GaloisCohomology.Kummer
+import all TauCeti.FieldTheory.GaloisCohomology.MuTwo.Basic
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Places.Completion
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Basic
+import all TauCeti.NumberTheory.Padics.RingHoms
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauCeti.RingTheory.FormalGroup.Logarithm.Basic
+import all TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ZHat.Component
+import all TauCeti.Topology.PathComponent
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.S54.Gauss32
+import all TauTrack.Szpiro.SelmerDual11
+import Aesop.Search.Queue
+import TauCeti.Algebra.Group.Even
+import TauCeti.Algebra.Group.Primary.Basic
+import TauCeti.Algebra.Group.Primary.Card
+import TauCeti.Algebra.Module.LocalizedModule.BaseChange
+import TauCeti.Algebra.Polynomial.Homogenize.Basic
+import TauCeti.Algebra.Ring.Divisibility
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Fixed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Line
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Real
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.UnramifiedTorsion
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Translation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Unimodular
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Cover
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Points
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Analysis.Normed.Lp.Basic
+import TauCeti.Data.Fintype.BigOperators
+import TauCeti.FieldTheory.FunctionField.Elliptic.Weierstrass.Equation
+import TauCeti.GroupTheory.FiniteAbelian.PrimePowerRank
+import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Cyclic.SecondCohomology
+import TauCeti.RingTheory.PicardGroup.Quotient
+import TauCeti.RingTheory.Polynomial.Localization
+import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import TauCeti.SetTheory.Cardinal.Finite
 
 /-!
 # General 2-isogeny descent over `ℚ`
@@ -219,7 +322,7 @@ variable {K : Type*} [Field K]
   [W₁'.IsElliptic] [W₂'.IsElliptic]
   {ι : Type*} {L : ι → Type*} [∀ i, Field (L i)] [∀ i, Algebra K (L i)]
 
-private theorem variableChangeIsogeny_comp_inv {A B : WeierstrassCurve.Affine K}
+theorem variableChangeIsogeny_comp_inv {A B : WeierstrassCurve.Affine K}
     (C : VariableChange K) (h : C • A = B) (h' : C⁻¹ • B = A) :
     (variableChangeIsogeny C h).comp (variableChangeIsogeny C⁻¹ h') = Isogeny.id B := by
   rw [variableChangeIsogeny_comp C⁻¹ C h' h]
@@ -228,7 +331,7 @@ private theorem variableChangeIsogeny_comp_inv {A B : WeierstrassCurve.Affine K}
 
 /-- **Isomorphism of isogeny Selmer groups under variable changes on source and target**:
 if `C₁ • W₁ = W₁'`, `C₂ • W₂ = W₂'`, and `ψ ∘ C₁ = C₂ ∘ φ`, then `φ.selmerGroup τ ≃+ ψ.selmerGroup τ`. -/
-noncomputable def selmerGroupEquivOfVariableChange
+@[no_expose] noncomputable def selmerGroupEquivOfVariableChange
     (φ : Isogeny W₁.toAffine W₂.toAffine) (ψ : Isogeny W₁'.toAffine W₂'.toAffine)
     (C₁ C₂ : VariableChange K) (h₁ : C₁ • W₁.toAffine = W₁'.toAffine)
     (h₂ : C₂ • W₂.toAffine = W₂'.toAffine)
@@ -401,12 +504,12 @@ end ShortTwoTorsionModel
 
 section VeluTwoIsogeny
 
-private theorem nonsingular_T0Base (a b : ℤ) (hb : b ≠ 0) :
+theorem nonsingular_T0Base (a b : ℤ) (hb : b ≠ 0) :
     ((twoTorsionCurveQ a b).toAffine ⁄ ℚ).toAffine.Nonsingular 0 0 :=
   nonsingular_T0 a b hb
 
 /-- `T0 = (0, 0)` typed on `((twoTorsionCurveQ a b).toAffine ⁄ ℚ).toAffine.Point` for Vélu's API. -/
-private noncomputable abbrev T0Base (a b : ℤ) (hb : b ≠ 0) :
+noncomputable abbrev T0Base (a b : ℤ) (hb : b ≠ 0) :
     ((twoTorsionCurveQ a b).toAffine ⁄ ℚ).toAffine.Point :=
   .some 0 0 (nonsingular_T0Base a b hb)
 
@@ -1060,7 +1163,7 @@ end RealKummerTwoIsogeny
 section KummerEquiv
 
 /-- The map on additive square classes `Kˣ/(Kˣ)² → Lˣ/(Lˣ)²` induced by a field homomorphism. -/
-noncomputable def mapModSq {K L : Type*} [Field K] [Field L] (f : K →+* L) :
+@[no_expose] noncomputable def mapModSq {K L : Type*} [Field K] [Field L] (f : K →+* L) :
     Additive (Kˣ ⧸ (powMonoidHom 2 : Kˣ →* Kˣ).range) →+
       Additive (Lˣ ⧸ (powMonoidHom 2 : Lˣ →* Lˣ).range) :=
   (powerClassMap 2 (Units.map f.toMonoidHom)).toAdditive
@@ -1083,7 +1186,7 @@ theorem mapModSq_mk {K L : Type*} [Field K] [Field L] (f : K →+* L) (u : Kˣ) 
   rw [powerClassMap_mk]
   rfl
 
-private theorem exists_unique_ne_zero_of_natCard_eq_two {M : Type*} [AddCommGroup M]
+theorem exists_unique_ne_zero_of_natCard_eq_two {M : Type*} [AddCommGroup M]
     (hM : Nat.card M = 2) : ∃ m₀ : M, m₀ ≠ 0 ∧ ∀ x : M, x = 0 ∨ x = m₀ := by
   classical
   have hfin : Finite M := Nat.finite_of_card_ne_zero (by omega)
@@ -1410,12 +1513,12 @@ private theorem degTwoKummerEquiv_kummerMap_of_eq {K : Type*} [Field K] [Decidab
   subst heq
   rfl
 
-private theorem isUnit_two_of_ratAlgebra (L : Type*) [Field L] [Algebra ℚ L] :
+theorem isUnit_two_of_ratAlgebra (L : Type*) [Field L] [Algebra ℚ L] :
     IsUnit ((2 : ℕ) : L) := by
   have h2Q : IsUnit ((2 : ℕ) : ℚ) := isUnit_iff_ne_zero.mpr (by norm_num)
   simpa only [map_natCast] using h2Q.map (algebraMap ℚ L)
 
-private theorem intCast_ne_zero_of_ratAlgebra {L : Type*} [Field L] [Algebra ℚ L] {n : ℤ}
+theorem intCast_ne_zero_of_ratAlgebra {L : Type*} [Field L] [Algebra ℚ L] {n : ℤ}
     (hn : n ≠ 0) : (n : L) ≠ 0 := by
   have : (n : L) = algebraMap ℚ L (n : ℚ) := by simp
   rw [this]
@@ -1433,7 +1536,7 @@ noncomputable def twoIsogenyKummerEquivQ (a b : ℤ) (hb : b ≠ 0) (hd : a ^ 2 
   degTwoKummerEquiv (isUnit_iff_ne_zero.mpr (by norm_num)) (twoIsogeny a b hb hd).dual
     (by rw [Isogeny.degree_dual, degree_twoIsogeny])
 
-private theorem degree_twoIsogeny_dual_baseChange (a b : ℤ) (hb : b ≠ 0) (hd : a ^ 2 - 4 * b ≠ 0)
+theorem degree_twoIsogeny_dual_baseChange (a b : ℤ) (hb : b ≠ 0) (hd : a ^ 2 - 4 * b ≠ 0)
     (L : Type*) [Field L] [Algebra ℚ L] [DecidableEq L] :
     letI := isElliptic_twoTorsionCurveQ hb hd
     letI := isElliptic_twoIsogenyTarget hb hd
@@ -1932,7 +2035,7 @@ private theorem nat_exists_squarefree_mul_sq : ∀ n : ℕ, n ≠ 0 →
       obtain ⟨s, k, hs, hmk⟩ := ih m hmlt hm0
       exact ⟨s, p * k, hs, by rw [hmk]; ring⟩
 
-private theorem exists_squarefree_rep (x : ℚˣ ⧸ (powMonoidHom 2 : ℚˣ →* ℚˣ).range) :
+theorem exists_squarefree_rep (x : ℚˣ ⧸ (powMonoidHom 2 : ℚˣ →* ℚˣ).range) :
     ∃ (d : ℤ) (hd : d ≠ 0), Squarefree d ∧
       QuotientGroup.mk (Units.mk0 (d : ℚ) (Int.cast_ne_zero.mpr hd)) = x := by
   induction x using QuotientGroup.induction_on with
