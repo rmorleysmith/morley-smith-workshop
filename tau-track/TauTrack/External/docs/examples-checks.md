@@ -34,9 +34,7 @@ the sole prime dividing |B|. Ad is used at q even when q does not divide B.
 ## Scope and checks
 
 All ten targets and all four general unit theorems compiled. No target exceeded
-the cap and no existing file needed a change. The [README](../README.md) still
-describes the earlier state without named orders. Its file list and final
-“What is not done” bullet can now point here. The cited propositions remain
+the cap and no existing file needed a change. The cited propositions remain
 explicit hypotheses. The lower bound when N divides B is discussed separately
 in the [level-prime note](level-prime-note.md).
 
