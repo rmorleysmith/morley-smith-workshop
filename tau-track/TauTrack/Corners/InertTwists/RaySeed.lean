@@ -6,6 +6,7 @@ module
 
 public import TauTrack.Corners.InertTwists.RayConductor
 public import TauTrack.Corners.InertTwists.RaySource
+import all TauCeti.RingTheory.DedekindDomain.PrimesAbove
 
 /-!
 # One ramified lift per rational prime, with both auxiliaries witnessed
