@@ -27,10 +27,7 @@ open scoped AdicCompletionExtension
 
 open IntermediateField ValuativeRel IsLocalRing MonoidAlgebra TauCeti.Isogeny
 
-open TauTrack.KolyvaginDeep (isIntegral_valExt_fs isElliptic_integralModel_valExt_fs)
-  isElliptic_integralModel_eq_fs integralModel_map_residue_valExt_fs
-  integralModel_map_residue_congr_fs integralModel_map_residue_baseChange_tower_fs
-  cast_reductionHom_mapAlong_fs map_P0_F_eq_fs from TauTrack.KolyvaginDeep.FiniteSingularDeep
+open TauTrack.KolyvaginDeep (isIntegral_valExt_fs isElliptic_integralModel_valExt_fs isElliptic_integralModel_eq_fs integralModel_map_residue_valExt_fs integralModel_map_residue_congr_fs integralModel_map_residue_baseChange_tower_fs cast_reductionHom_mapAlong_fs map_P0_F_eq_fs)
 
 /-- Cayley–Hamilton on the quadratic residue extension, applied at Fr(Z). -/
 theorem frob_kills_divisible {F F₂ : Type*} [Field F] [Fintype F] [Field F₂] [Fintype F₂]

@@ -29,8 +29,7 @@ open TauCeti.ContCohomology TauTrack.LocalTamagawa TauTrack.KolyvaginDeep
 open scoped AdicCompletionExtension
 
 open TauCeti.Multiquadratic MonoidAlgebra IsLocalRing ValuativeRel
-open TauTrack.KolyvaginDeep (eq_of_ringClassRedAt_eq_ringClassFrobRedAt_deep)
-  deepHeegnerSystem_red_partialDerivative from TauTrack.KolyvaginDeep.Main
+open TauTrack.KolyvaginDeep (eq_of_ringClassRedAt_eq_ringClassFrobRedAt_deep deepHeegnerSystem_red_partialDerivative)
 
 variable {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [IsTotallyComplex K]
 

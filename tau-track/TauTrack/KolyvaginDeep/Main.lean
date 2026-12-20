@@ -610,7 +610,7 @@ private theorem hom_partialDerivative_eq_of_smul {ι : Type*} [DecidableEq ι]
   rw [map_sum, map_sum, ← hR_img, Finset.sum_image (fun x hx y hy hxy ↦ hR_inj hx hy hxy)]
   exact Finset.sum_congr rfl fun r _ ↦ hterm r
 
-private theorem deepHeegnerSystem_red_partialDerivative (hK : Module.finrank ℚ K = 2)
+theorem deepHeegnerSystem_red_partialDerivative (hK : Module.finrank ℚ K = 2)
     (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
     {σ₀ : K →ₐ[ℚ] SeparableClosure ℚ} {W : WeierstrassCurve ℚ} [W.IsElliptic]
     {p N : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) (hN : 1 ≤ N)

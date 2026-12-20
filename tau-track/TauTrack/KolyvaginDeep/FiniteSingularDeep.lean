@@ -767,7 +767,7 @@ theorem integralModel_map_residue_baseChange_tower_fs {L M : Type*} [Field L] [V
   rw [integralModel_map_residue_valExt_fs (M := M) E]
   exact congrArg (·⁄𝓀[M]) hD
 
-private theorem cast_reductionHom_mapAlong_fs {L M : Type*} [Field L] [ValuativeRel L]
+theorem cast_reductionHom_mapAlong_fs {L M : Type*} [Field L] [ValuativeRel L]
     [Field M] [ValuativeRel M] [Algebra L M] [ValuativeExtension L M]
     [DecidableEq L] [DecidableEq M] [DecidableEq 𝓀[L]] [DecidableEq 𝓀[M]]
     (E : WeierstrassCurve L) [IsIntegral 𝒪[L] E] [(integralModel 𝒪[L] E).IsElliptic]
@@ -824,7 +824,7 @@ private theorem cast_reductionHom_mapAlong_fs {L M : Type*} [Field L] [Valuative
         Affine.Point.reductionHom_some_of_one_lt _ _ hx1, map_zero, map_zero]
       rfl
 
-private theorem map_P0_F_eq_fs {Kw : Type*} [Field Kw] [DecidableEq Kw]
+theorem map_P0_F_eq_fs {Kw : Type*} [Field Kw] [DecidableEq Kw]
     (E : WeierstrassCurve Kw)
     (F : IntermediateField Kw (AlgebraicClosure Kw))
     [DecidableEq F]
