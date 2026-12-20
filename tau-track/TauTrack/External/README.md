@@ -66,10 +66,9 @@ dependencies of the five modules of local facts.
 
 The facts about W that the four statements are applied to, all proved in the workshop:
 
-* L(W, 1)/Ω_W = B² ≠ 0, with Ω_W Tau Ceti's `minimalRealPeriod`
-  ([`GrossCentral.lean`](../Corners/InertTwists/GrossCentral.lean)). A different normalisation
-  of the real period changes the ratio by a power of 2, and every statement is used at an odd
-  prime;
+* L(W, 1)/Ω_W = B² ≠ 0, with Ω_W Tau Ceti's `minimalRealPeriod`, the integral of |ω| over
+  W(ℝ) for a global minimal equation
+  ([`GrossCentral.lean`](../Corners/InertTwists/GrossCentral.lean));
 * ∏ c_v(W) = 4 and #W(ℚ)_tors = 2
   ([`FamilyFactors.lean`](../Corners/InertTwists/FamilyFactors.lean));
 * the mod p representation of W is surjective for every odd p
@@ -91,11 +90,14 @@ Notes.
 * `AdditiveTwistFormula` is the only source for the bound at q. Its conditions are the
   conditions q ≥ 5 and "E ordinary at q" of the theorem. The clause for twists of Theorem
   9.21(c) is proved in its source by indicating the changes to the argument of Skinner–Urban.
-* **p = N.** There is no lower bound at N. Skinner's Theorem C, the multiplicative case of
-  Banwait–Huang's Proposition 2.9, asks for a prime other than p of multiplicative reduction at
-  which the mod p representation is ramified, and W has multiplicative reduction at N only.
-  The sources read for this on 20 December 2026 are the ones listed below. This is why the
-  theorem gives the order of Ш(W) only when N ∤ B.
+* **p = N.** None of the sources listed below gives a lower bound at N for W. Skinner's
+  Theorem C, the multiplicative case of Banwait–Huang's Proposition 2.9, asks for a prime
+  other than p of multiplicative reduction at which the mod p representation is ramified, and
+  W has multiplicative reduction at N only. These are the sources read for this on 20 December
+  2026. This is why the theorem gives the order of Ш(W) only when N ∤ B.
+* The last sentence of Corollary 10.2 is read as the corollary for the twisted form, with the
+  hypothesis on the order of vanishing taken for the twist, as in case (4) of Banwait–Huang's
+  Proposition 2.9. The base curves of the four families also have L(E, 1) ≠ 0.
 
 ## Sources
 

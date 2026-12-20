@@ -16,8 +16,10 @@ mentions the twist families or their amplitudes.
 ## Conventions
 
 * `CentralValue E r` says that `L(E, 1) / Ω_E = r` for a rational number `r`, where `Ω_E` is
-  Tau Ceti's `minimalRealPeriod`. The sources use the Néron period. The two differ at most by
-  a factor `2`, and every statement below is about the valuation at an odd prime.
+  Tau Ceti's `minimalRealPeriod`: the integral of `|ω|` over `E(ℝ)` for the invariant
+  differential of a global minimal equation, positive by `minimalRealPeriod_pos`. This is the
+  Néron period of the sources. Every statement below is about the valuation at an odd prime,
+  which a factor `2` in the period would not change.
 * The order of `Ш(E)[p^∞]` is read as the `p`-part of `Nat.card E.sha`, so each formula carries
   `Finite E.sha` as a hypothesis where its source proves the finiteness of `Ш(E)[p^∞]`.
 * `c_v` is the Tamagawa number at `v`, and their product is Tau Ceti's `tamagawaProduct`.
@@ -37,8 +39,22 @@ A stronger hypothesis gives a weaker statement, which the source still implies.
   on `E` and the condition here is on the twist `W`: the two representations differ by a
   quadratic character, so one is irreducible exactly when the other is.
 * **Twists.** `TwistBy E W D` presents the quadratic twist by an integral equation
-  `x² − t x + n` of discriminant `D`. `AdditiveTwistFormula` asks for good reduction of `E` at
-  every prime dividing `D`; its source asks this of the squarefree part of `D`.
+  `x² − t x + n` of discriminant `D`, through Tau Ceti's `quadraticTwistOf`, the twist of a
+  Weierstrass curve by the quadratic algebra with that equation. The sources ask that the
+  twist be prime to the conductor `N` of `E`: `(d, N) = 1` for the twist by `ℚ(√d)` in [BH],
+  and discriminant prime to `N p` in [BSTW]. Here every prime dividing `D` is a prime of good
+  reduction for `E`, which is `(D, N) = 1`.
+
+## How two clauses of the sources are read
+
+* Corollary 10.2 of [BSTW] is stated for any abelian variety associated with the newform, so
+  for an elliptic curve it applies to the curve itself and not only to a chosen curve of its
+  isogeny class.
+* The last sentence of that corollary, "the same holds for `g ⊗ χ_K`", is read as the
+  corollary for the twisted form, with its hypothesis on the order of vanishing taken for the
+  twist. This is how case (4) of Proposition 2.9 of [BH] applies it: the only hypothesis there
+  on a central value is `L(E_d, 1) ≠ 0`. In the four families of this folder the base curves
+  also have `L(E, 1) ≠ 0`.
 
 ## Sources
 
@@ -145,7 +161,7 @@ proof there applies Theorem 9.21(c) of [BSTW] to the field of the twist and then
 in rank zero. Let `E` be semistable of conductor `N`, let `p ≥ 5` be a prime of good ordinary
 reduction for `E` with an irreducible mod `p` representation, and let `W` be the twist of `E`
 by a quadratic field whose discriminant is prime to `N` and divisible by `p`. If
-`L(W, 1) ≠ 0` then the formula holds at `p` for `W`. -/
+`L(W, 1) ≠ 0` then the formula holds at `p` for `W`. Case (1) has no further hypothesis. -/
 def AdditiveTwistFormula : Prop :=
   ∀ (E W : WeierstrassCurve ℚ) [E.IsElliptic] [W.IsElliptic] (D : ℤ)
     (p : ℕ) [Fact p.Prime] (r : ℚ),
