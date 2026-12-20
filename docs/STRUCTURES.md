@@ -13077,6 +13077,7 @@ See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the 
   is a separate check run by a script, since upstream and Tau Ceti both declare
   `WeierstrassCurve.realPeriod`.
 - **Checks outside Lean's own kernel.** The fourteen theorems of `Headline.lean` were exported
-  with lean4export and checked by con-leche and nanoda; `leanchecker-paranoid` replayed the
-  module.
+  with lean4export; con-leche accepted the export (199,339 declarations), nanoda checked it with
+  no typechecker errors, and `leanchecker-paranoid` replayed the module without error. con-ron
+  was not run on it.
 - **Open.** As in §1.493.

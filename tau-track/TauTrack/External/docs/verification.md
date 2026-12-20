@@ -95,10 +95,10 @@ under a memory cap.
 |---|---|---|
 | `lake build TauTrack.External.Headline` | Lean elaborates the file and its kernel checks every declaration | built, 32,840 jobs, no errors |
 | `#print axioms` on the fourteen theorems of `Headline.lean` | lists every axiom a proof depends on | `propext`, `Classical.choice`, `Quot.sound` for each |
-| `leanchecker-paranoid TauTrack.External.Headline` | replays the declarations of the compiled module through the kernel | @@PARANOID@@ |
+| `leanchecker-paranoid TauTrack.External.Headline` | replays the declarations of the compiled module through the kernel | exit status 0, no errors |
 | `leanexport` (lean4export 3.1.0) of the fourteen theorems with everything they depend on | writes the proof terms in a format that other checkers read | 3,117,326,732 bytes; three axiom records, the three above |
 | `con-leche` on that export, in its default `--verified` mode | a checker for export files; its help text describes this mode as the one its soundness theorem covers | accepted 199,339 declarations |
-| `nanoda` 0.4.31 on that export, with the three axioms as the only ones permitted | an implementation of the Lean kernel in Rust | @@NANODA@@ |
+| `nanoda` 0.4.31 on that export, with the three axioms as the only ones permitted | an implementation of the Lean kernel in Rust | exit status 0; its report: “Checked 203338 declarations with no typechecker errors, 1 pretty printer errors” |
 | `upstream-check/check.sh` | compiles upstream's `BSD.lean`, with two of the files it imports replaced, and proves the statements of section 5 | all checks passed |
 
 A fourth checker in the same directory, `con-ron`, was not run on this export. On an
@@ -110,7 +110,7 @@ Other exports checked on the same day, with the same tools:
 | Export | Theorems | SHA-256 of the export | Result |
 |---|---|---|---|
 | 2,631,605,252 bytes | `TauTrack.Level73.strongBSD_curve73a1`: strong BSD for 73a1, no hypotheses | `34c1aba2da2443109f625b7e90c44c5679e43edcb27da8d9872185fbb337d88e` | con-leche accepted 177,777 declarations; nanoda exit 0; `leanchecker-paranoid` exit 0 |
-@@OTHER@@
+| 3,113,841,774 bytes | the twenty theorems of `Examples.lean` | `5c00bf867eb7aca9cc1dda082f1ccd7f81663121ac02e6d067008a6cdd31964d` | con-leche accepted 199,454 declarations; the other checkers were not run on this export |
 
 ## 5. The statement of the conjecture
 
@@ -149,7 +149,7 @@ b99c4d00d927b674473f11f6d19b8c961df2b64e082bac0b8490b5a811b6c53d  TauTrack/Exter
 c4f704539cba588ef66cc85401af225b0e9a19581f9a267117501a3a2af14c10  TauTrack/External/Vocabulary.lean
 f4f56235cf05a748f93074a9d1e5c3c722961037c436371125d57b2f0fcdaf10  TauTrack/BSDBridge/Statements.lean
 9622b48263717c024afe5c04ce19645be179c9703d596f77a57fd2666088da94  upstream-check/Bridge.lean
-2f0a209cccfa149bc53c4260a1e03949a9e964078fc3a4714616b61f293ebb5a  upstream-check/check.sh
+23359c3ae96dbe0fa9ff8f1bdbaabf31c6304457fb52899b3b3e925bcc56d733  upstream-check/check.sh
 ```
 
 SHA-256 of the compiled `.olean` files produced by `lake build`, under
