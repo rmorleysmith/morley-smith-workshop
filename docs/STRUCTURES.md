@@ -13007,3 +13007,15 @@ See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the 
 - **Open.** The leading-term identity outside the twenty-five curves listed in
   [BSD-COMBINED.md](BSD-COMBINED.md) §3.2; the conversion of an entire Euler-product continuation to
   `LSeries.IsContinuationOn` for every curve.
+
+### 1.492 The June thread: a function on a lattice, tensor, twist, torsion (20 Dec 2026)
+
+- [JUNE-THREAD.md](JUNE-THREAD.md) traces four moves from the files of 29 May to 4 June 2026
+  ([hsln-archive](https://github.com/rmorleysmith/hsln-archive)) into the present work: an
+  arithmetic function as coefficient data, the function placed on a lattice (`240 σ₃` on `E₈`),
+  composition by product (`E₈ × E₈`, `E ⊠ E'`), and a twisted pair with its torsion (the
+  commutator of two operators, `SpectralTorsion.lean`). The June file `HSLNBSD.lean` states the
+  Birch–Swinnerton-Dyer conjecture on an abstract package of L-data, with ranks as fields, and
+  carries the rank statement through the product; five of its statements are left as `sorry`. The note of 3 December (`E𝒱 − 𝒱E = −2i·𝒱·Im E`), §1.334 and
+  the inert twist families (§1.353–1.354, §1.491) are the later forms. The commutator and
+  torsion in a group are two senses of the word; no theorem identifies them.

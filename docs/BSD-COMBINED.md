@@ -12,6 +12,11 @@ the value of the leading coefficient, is the one this workshop has worked on: it
 in Lean for twenty-five curves and reduced, in four infinite families of quadratic twists, to
 the order of one finite group.
 
+The method behind the families began in the files of June 2026, which place an arithmetic
+function on a lattice, compose forms by multiplying them, and state the conjecture on an
+abstract package of L-data; [`JUNE-THREAD.md`](JUNE-THREAD.md) gives that thread with its
+dated evidence.
+
 This document sets the two bodies of work side by side: the exact statements on each side, what
 is proved on each side, which gap of one is addressed by the other, and the statements that
 follow when the two are put together. Section 7 records the verification status of both sides.

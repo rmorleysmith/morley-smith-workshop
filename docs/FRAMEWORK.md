@@ -17,6 +17,9 @@ Lean names.
   - the same coefficient data carries two products, the Cauchy product of power series and the Dirichlet
     convolution of arithmetic functions, and the multiplicative functions are closed under the second, which is
     therefore the setting in which Euler products compose.
+  The same files compose two forms by multiplying them, picture one factor of `E₈ × E₈` twisted against the
+  other, name the commutator of two operators their torsion, and state the Birch–Swinnerton-Dyer conjecture on
+  an abstract package of L-data; [`JUNE-THREAD.md`](JUNE-THREAD.md) follows these into the present work.
 - **November 2026: L-functions.** The notes in
   [l-functions-and-physics](https://github.com/rmorleysmith/l-functions-and-physics). On the critical line the
   four L-functions of `ℚ(ζ₁₂)` wind as a bundle of curves along the `t`-axis, and their product is the Dedekind
