@@ -2,6 +2,21 @@ module
 
 public import TauTrack.Braiding.RankOnePlus
 public import TauTrack.Braiding.HurwitzGammaZero
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauTrack.Braiding.HarmonicTheta
+import Aesop.Search.Queue
+import TauCeti.Algebra.Module.Torsion.Basic
+import TauCeti.Analysis.Distribution.TemperateGrowth
+import TauCeti.Analysis.Normed.Order.OrderUnit
+import TauCeti.GroupTheory.PGroup.Basic
+import TauCeti.LinearAlgebra.BilinearForm.Characteristic
+import TauCeti.LinearAlgebra.Exact
+import TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum.AffineLagrangian
+import TauCeti.LinearAlgebra.Orientation.Prod
+import TauCeti.MeasureTheory.Group.Action
+import TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic
+import TauCeti.Topology.Algebra.Group.OpenNormalSubgroup
 
 /-!
 # The Jacobi pairing as a condensation (S76)

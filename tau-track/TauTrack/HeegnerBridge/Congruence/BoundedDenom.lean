@@ -7,6 +7,38 @@ module
 public import TauCeti.Analysis.Complex.Fuchsian.LevelOne.Sphere
 public import TauTrack.HeegnerBridge.Bridge
 public import TauTrack.HeegnerBridge.Congruence.AwayInt
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Laurent
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import all TauCeti.NumberTheory.Supernatural
+import all TauCeti.RingTheory.HahnSeries.Map
+import all TauCeti.RingTheory.LaurentSeries.Ramified
+import all TauCeti.Topology.PathComponent
+import all TauTrack.Heegner.CMPoints
+import all TauTrack.Heegner.MainTheoremCM
+import all TauTrack.HeegnerBridge.Bridge
+import all TauTrack.HeegnerBridge.CMValues
+import all TauTrack.HeegnerBridge.Congruence.AwayInt
+import all TauTrack.HeegnerBridge.Roots
+import all TauTrack.HeegnerBridge.Trace
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.CategoryTheory.Limits.Shapes.Reflexive
+import Mathlib.CategoryTheory.Sites.Sieves.Presheaf
+import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.RingTheory.Polynomial.IsIntegral
+import Mathlib.Tactic.Basify.Attr
+import Mathlib.Tactic.Determinant.Bird.Cert
+import Mathlib.Tactic.Determinant.Bird.Meta
+import Mathlib.Tactic.Echelon.Cert
+import Mathlib.Tactic.Echelon.Core
+import Mathlib.Tactic.Echelon.Reflection
+import Mathlib.Tactic.NormNum.LegendreSymbol
 
 /-!
 # Bounded denominators for rational functions on `X₀(N)`

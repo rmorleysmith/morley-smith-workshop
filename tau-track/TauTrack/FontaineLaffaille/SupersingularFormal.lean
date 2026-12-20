@@ -587,7 +587,7 @@ noncomputable def tParam {F : Type*} [Field F] {C : WeierstrassCurve F} (P : C.t
   simp [tParam]
 
 theorem tParam_some {F : Type*} [Field F] {C : WeierstrassCurve F} {x y : F}
-    (h : C.toAffine.Nonsingular x y) : tParam (Affine.Point.some x y h) = -x / y := rfl
+    (h : C.toAffine.Nonsingular x y) : tParam (Affine.Point.some x y h) = -x / y := by rfl
 
 variable (W : WeierstrassCurve ℤ) {ϖ : 𝓞_ℂ_[p]}
 

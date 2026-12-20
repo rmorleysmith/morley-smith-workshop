@@ -7,6 +7,23 @@ module
 public import TauTrack.HeegnerBridge.Roots
 public import TauTrack.HeegnerBridge.NonDegenerate
 public import TauCeti.NumberTheory.NumberField.Quadratic.ResidueUnits
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.Tactic.Linarith.Frontend
+import all TauTrack.HeegnerBridge.Roots
+import Aesop.Search.Queue
+import Mathlib.Data.Nat.Choose.Dvd
+import Mathlib.NumberTheory.Primorial
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.RingTheory.Prime
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Topology.ShrinkingLemma
+import TauCeti.Algebra.Prime.Basic
+import TauCeti.Data.Nat.Prime.Basic
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.RingTheory.LocalRing.Basic
+import TauCeti.RingTheory.QuotSMulTop
 
 /-!
 # General-prime Hecke orbits and upper-triangular Hecke commutation
@@ -42,7 +59,7 @@ namespace TauTrack.HeegnerDenom
 
 section HeckeCommutation
 
-private def transSL (k : ℤ) : SL(2, ℤ) :=
+def transSL (k : ℤ) : SL(2, ℤ) :=
   ⟨!![1, k; 0, 1], by simp [Matrix.det_fin_two]⟩
 
 private theorem transSL_mem_Gamma0 (N : ℕ) (k : ℤ) : transSL k ∈ Gamma0 N := by

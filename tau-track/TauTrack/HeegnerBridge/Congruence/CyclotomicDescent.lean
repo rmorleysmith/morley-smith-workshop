@@ -10,6 +10,9 @@ public import TauCeti.RingTheory.LaurentSeries.Ramified
 public import TauCeti.RingTheory.LaurentSeries.Rescale
 public import TauTrack.HeegnerBridge.Heegner
 public import TauTrack.HeegnerBridge.Congruence.AwayInt
+import all Mathlib.Basic.Real.Basic
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial
 
 /-!
 # Generic cyclotomic descent and Laurent-series Kronecker congruence

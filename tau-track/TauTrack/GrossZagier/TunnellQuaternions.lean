@@ -803,6 +803,25 @@ import all Mathlib.Basic.Real.Basic
 import all Mathlib.Data.Int.Cast.Lemmas
 import all Mathlib.Analysis.Complex.Exponential
 import all Mathlib.Topology.Algebra.InfiniteSum.Defs
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
+import all TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Basic
+import all TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Independence
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.ModularForms.ThetaSeries.Nebentypus
+import all TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+import all TauTrack.GrossZagier.Embeddings
+import all TauTrack.S54.Eta32Form
+import all TauTrack.S54.Gauss32
+import all TauTrack.S73.HurwitzClassOne
+import all TauTrack.Siegel.LatticeCholesky
+import all TauTrack.Siegel.TunnellSeries
 
 /-!
 # Pizer orders of discriminant 32, Brandt theta series, and Tunnell's weight-3/2 coefficients

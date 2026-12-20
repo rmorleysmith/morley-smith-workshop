@@ -1172,7 +1172,7 @@ def eta88Form : ModularForm Γ₂ 8 :=
     (etaTwoForm 2 8 8 (by norm_num) (by norm_num) ⟨4, by norm_num⟩ ⟨4, by norm_num⟩
       ⟨4, by norm_num⟩ ⟨1, by norm_num⟩ ⟨1, by norm_num⟩)
 
-private theorem Γ₂_le_SL : Γ₂ ≤ (mapGL ℝ : SL(2, ℤ) →* GL (Fin 2) ℝ).range :=
+theorem Γ₂_le_SL : Γ₂ ≤ (mapGL ℝ : SL(2, ℤ) →* GL (Fin 2) ℝ).range :=
   fun _ ⟨γ, _, hγ⟩ ↦ ⟨γ, hγ⟩
 
 def deltaForm2 : ModularForm Γ₂ 12 :=

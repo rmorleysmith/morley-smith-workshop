@@ -1070,7 +1070,7 @@ noncomputable def evalPsi (P : Polynomial (MvPolynomial (Fin 2) R30))
 noncomputable def gF_PS : PowerSeries R30 :=
   PowerSeries.mk fun n ↦ (newform11 n : R30)
 
-private noncomputable def g0_PS : PowerSeries R30 :=
+noncomputable def g0_PS : PowerSeries R30 :=
   PowerSeries.mk fun n ↦ (newform11 (n + 1) : R30)
 
 private theorem g0_PS_coeff_zero : g0_PS.coeff 0 = 1 := by

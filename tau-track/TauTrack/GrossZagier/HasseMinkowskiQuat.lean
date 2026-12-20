@@ -7,6 +7,19 @@ public import TauCeti.NumberTheory.QuadraticForm.Global.Quaternary
 public import TauCeti.NumberTheory.QuadraticForm.Global.Ternary.Basic
 public import TauCeti.NumberTheory.QuadraticForm.Global.Localization
 public import Mathlib.NumberTheory.Padics.Hensel
+public import TauCeti.NumberTheory.Padics.HeightOneSpectrum
+public import TauCeti.NumberTheory.QuadraticForm.Global.HilbertSymbol
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
+import Aesop.Search.Queue
+import TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Basic
+import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
+import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic
+import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.On
+import TauCeti.Analysis.Contour.PwC1ImmersionOn
+import TauCeti.Analysis.Contour.Winding.Number.Reverse
+import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import TauCeti.RepresentationTheory.Rep.ChangeOfGroup
 
 /-!
 # Hasse–Minkowski embeddings of `ℚ(√D)` into `B₁₁` and `B₃₇`
