@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.DetectingRay
+import all TauCeti.RingTheory.DedekindDomain.PrimesAbove
 
 /-!
 # A prescribed singularity supported by two detecting primes
