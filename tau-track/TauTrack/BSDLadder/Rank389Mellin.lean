@@ -3,6 +3,28 @@ module
 public import TauTrack.BSDLadder.Rank389Factor
 public import TauTrack.BSDLadder.Rank389Integrals
 public import TauTrack.S52.Analytic389
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import all Mathlib.Analysis.BoxIntegral.Basic
+import all Mathlib.Analysis.MellinTransform
+import all Mathlib.FieldTheory.Galois.Basic
+import all Mathlib.MeasureTheory.Integral.Bochner.Basic
+import all Mathlib.MeasureTheory.Integral.Bochner.L1
+import all Mathlib.MeasureTheory.VectorMeasure.Integral
+import all Mathlib.NumberTheory.Chebyshev
+import all Mathlib.NumberTheory.Cyclotomic.Basic
+import all Mathlib.Probability.Kernel.Disintegration.CDFToKernel
+import all TauCeti.Analysis.Complex.UpperHalfPlane.ResToImagAxis
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.NumberTheory.ModularForms.Fricke.Matrix
+import all TauCeti.NumberTheory.ModularForms.LFunction.FunctionalEquation
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.ModularForms.ThetaSeries.Nebentypus
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.BSDLadder.Rank37Derivative
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 
 /-!
 # `Λ″(1) = 2 Σ aₙ K(n x)` for a newform of level 389 with root number `+1`

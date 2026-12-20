@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.FontaineLaffaille.RankTwoInertia
+public import Mathlib.NumberTheory.Basic
 
 /-!
 # The supersingular rank-two object: Serre's fundamental character of level two

@@ -2,6 +2,35 @@ module
 
 public import TauTrack.BSDLadder.GenusOneTheta
 public import TauTrack.S51.AnalyticHalf37
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.NumberTheory.ModularForms.QExpansion
+import all Mathlib.RingTheory.PowerSeries.Basic
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.AtkinLehner
+import all TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.PrimePower
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
+import all TauCeti.NumberTheory.ModularForms.Fricke.Matrix
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Action
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Operators
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.Siegel.EvenQuatGram
+import all TauTrack.Siegel.EvenQuatGramCusp
+import TauCeti.Analysis.Contour.PolarPart.Decomposition
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 
 /-!
 # The newform of a prime level of genus one as a half-difference of two theta series
@@ -379,7 +408,7 @@ theorem fχ_mem_cuspFormsNew :
 /-! ### The newform -/
 
 /-- **`f = (θ_a − θ_b)/2` as a TauCeti newform of level `N`, weight 2, trivial nebentypus.** -/
-def newform : Newform N 2 where
+@[no_expose] def newform : Newform N 2 where
   toEigenformAwayFromLevel := EigenformAwayFromLevel.ofForallPrime D.fχ.property D.fχ_ne_zero
     fun p _ _ ↦ D.heckeGen_fχ_eq_smul p
   isNew := D.fχ_mem_cuspFormsNew

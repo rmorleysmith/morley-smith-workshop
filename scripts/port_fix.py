@@ -106,8 +106,11 @@ for b in blocks:
     mod = f[:-5].replace('/', '.')
     u = re.match(r'Unknown (?:identifier|constant) `([^`]+)`', msg)
     if u:
-        x = re.sub(r'\.(mp|mpr|1|2)$', '', u.group(1)).split('.')[-1]
+        xs = re.sub(r'\.(mp|mpr|1|2)$', '', u.group(1)).split('.')
         src = open(os.path.join(ROOT, f)).read()
+        x = xs[-1]
+        if len(xs) > 1 and re.search(r'^private .*\b' + re.escape(xs[0]) + r'\b', src, re.M):
+            x = xs[0]
         pat = re.compile(r'^((?:@\[[^\]]*\]\s*)*)private ((?:noncomputable )?(?:def|abbrev|theorem|lemma|instance|structure|inductive) ' + re.escape(x) + r'\b)', re.M)
         if pat.search(src):
             if '--dry' not in sys.argv:
@@ -170,6 +173,13 @@ for b in blocks:
             continue
     if re.search(r'definitional|tactic failed|Type mismatch', msg) and re.search(r'√|ℝ|Real', msg):
         need[f][1].add('Mathlib.Basic.Real.Basic')
+    rw1 = re.search(r'Invalid rewrite argument: .* but\s+`([^` ]+)` is a value', msg, re.S)
+    if rw1:
+        ms = {m for m in (set(ddecls.get(rw1.group(1), ())) | set(dsuffix.get(rw1.group(1), ()))) & full_of(f)
+              if m.startswith(('Mathlib', 'TauCeti', 'TauTrack')) and m != mod}
+        if 0 < len(ms) <= 3:
+            need[f][1] |= ms
+            continue
     nx = re.search(r'not exposed:\n((?:\s+\S+ ↦ \d+\n?)+)', msg)
     if nx:
         for nm in re.findall(r'^\s+(\S+) ↦', nx.group(1), re.M):

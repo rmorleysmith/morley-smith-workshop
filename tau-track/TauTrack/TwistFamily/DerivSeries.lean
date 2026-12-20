@@ -6,6 +6,32 @@ module
 
 public import TauTrack.TwistFamily.JBounds
 public import TauTrack.BSDLadder.Rank389Factor
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import all Mathlib.Analysis.BoxIntegral.Basic
+import all Mathlib.Analysis.MellinTransform
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.FieldTheory.Galois.Basic
+import all Mathlib.MeasureTheory.Integral.Bochner.Basic
+import all Mathlib.MeasureTheory.Integral.Bochner.L1
+import all Mathlib.MeasureTheory.VectorMeasure.Integral
+import all Mathlib.ModelTheory.Syntax
+import all Mathlib.NumberTheory.Chebyshev
+import all Mathlib.NumberTheory.Cyclotomic.Basic
+import all Mathlib.Probability.Kernel.Disintegration.CDFToKernel
+import all TauCeti.Analysis.Complex.UpperHalfPlane.ResToImagAxis
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.NumberTheory.ModularForms.Fricke.Matrix
+import all TauCeti.NumberTheory.ModularForms.Fricke.Normalized
+import all TauCeti.NumberTheory.ModularForms.LFunction.FunctionalEquation
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.BSDLadder.Rank37Derivative
+import all TauTrack.BSDLadder.Rank37Integrals
+import all TauTrack.Manin.LevelN
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 
 /-!
 # `L′(F, 1) = 2x Σ aₘ J(m x)` for any weight-2 cusp form of root number `−1`, and a certificate

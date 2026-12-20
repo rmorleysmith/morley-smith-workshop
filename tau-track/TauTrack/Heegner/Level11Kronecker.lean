@@ -937,6 +937,9 @@ import all Mathlib.Data.Finsupp.Defs
 import all Mathlib.Data.Int.Cast.Lemmas
 import all Mathlib.RingTheory.OreLocalization.Basic
 import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Analysis.Complex.Periodic
+import all Mathlib.Analysis.Meromorphic.Basic
+import all Mathlib.NumberTheory.ModularForms.QExpansion
 
 /-!
 # Level-11 Hecke Kronecker Congruence `Ψ_ℓ, Ψ_ℓ^Y ∈ ℤ[1/30][X, Y][T]`
@@ -969,7 +972,7 @@ open TauTrack TauTrack.ElevenFive TauTrack.S73.ElevenFour TauTrack.Szpiro
 /-- The base ring `ℤ[1/30] = Localization.Away (30 : ℤ)`. -/
 abbrev R30 : Type := Localization.Away (30 : ℤ)
 
-private noncomputable def inv30 : R30 := IsLocalization.Away.invSelf (30 : ℤ)
+noncomputable def inv30 : R30 := IsLocalization.Away.invSelf (30 : ℤ)
 
 private theorem thirty_mul_inv30 : (30 : R30) * inv30 = 1 := by
   simpa [inv30] using IsLocalization.Away.mul_invSelf (S := R30) (30 : ℤ)
@@ -1104,7 +1107,7 @@ private theorem map_gF_PS : PowerSeries.map ringHomToComplex gF_PS = qExpansion 
 
 private noncomputable def gSeries : LaurentSeries R30 := (gF_PS : LaurentSeries R30)
 
-private noncomputable def gSeriesInv : LaurentSeries R30 :=
+noncomputable def gSeriesInv : LaurentSeries R30 :=
   HahnSeries.single (-1) 1 * (g0Inv_PS : LaurentSeries R30)
 
 private theorem powerSeries_X_coe :
@@ -1132,7 +1135,7 @@ private theorem map_thetaPS (f : PowerSeries R30) :
   ext n
   simp [thetaPS, TauTrack.coeff_theta]
 
-private noncomputable def F4_PS : PowerSeries R30 :=
+noncomputable def F4_PS : PowerSeries R30 :=
   (-225 * inv30 ^ 3) • (PowerSeries.mk fun n ↦ (X0Eleven.e4T n : R30)) +
     (-299 * 216 * inv30 ^ 3) • (PowerSeries.mk fun n ↦ (G2 n : R30)) +
     (121 * 108 * inv30 ^ 3) • (PowerSeries.mk fun n ↦ (GE n : R30)) +
@@ -1162,7 +1165,7 @@ private theorem F4_PS_coeff_zero : F4_PS.coeff 0 = 1 := by
   rw [PowerSeries.coeff_map, X0Eleven.coeff_F4_le 0 (by norm_num)] at h
   simpa [X0Eleven.F4T] using h
 
-private noncomputable def G8_PS : PowerSeries R30 :=
+noncomputable def G8_PS : PowerSeries R30 :=
   gF_PS * thetaPS F4_PS - 2 * (F4_PS * thetaPS gF_PS)
 
 private theorem map_G8_PS : PowerSeries.map ringHomToComplex G8_PS = qExpansion 1 X0Eleven.G8 := by

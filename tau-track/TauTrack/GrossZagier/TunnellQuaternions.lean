@@ -8,6 +8,10 @@ public import TauCeti.NumberTheory.ModularForms.ThetaSeries.GeneralLevel
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Independence
 public import TauCeti.NumberTheory.ModularForms.SturmBound
 public import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient
+import all TauTrack.Siegel.EvenQuatGram
+import Aesop.Search.Queue
+import TauCeti.Analysis.Contour.PolarPart.Decomposition
 
 /-!
 # Pizer orders of discriminant 32, Brandt theta series, and Tunnell's weight-3/2 coefficients
@@ -140,7 +144,7 @@ private theorem ofCoord_R1_injective : Function.Injective (ofCoord basisR1) := b
   funext i
   fin_cases i <;> assumption
 
-private theorem ofCoord_hurB_injective : Function.Injective (ofCoord hurB) := by
+theorem ofCoord_hurB_injective : Function.Injective (ofCoord hurB) := by
   intro x y h
   have h0 := congrArg QuaternionAlgebra.re h
   have h1 := congrArg QuaternionAlgebra.imI h
@@ -1136,9 +1140,9 @@ theorem two_mul_nrd_I12 (x : Fin 4 → ℤ) :
 
 /-! ### Shell counts for `m ≤ 8` -/
 
-private def shellsR1 : List ℕ := [1, 6, 0, 6, 6, 0, 0, 12, 0]
-private def shellsR2 : List ℕ := [1, 2, 0, 6, 6, 8, 0, 12, 0]
-private def shellsI12 : List ℕ := [1, 0, 0, 6, 6, 12, 0, 12, 0]
+def shellsR1 : List ℕ := [1, 6, 0, 6, 6, 0, 0, 12, 0]
+def shellsR2 : List ℕ := [1, 2, 0, 6, 6, 8, 0, 12, 0]
+def shellsI12 : List ℕ := [1, 0, 0, 6, 6, 12, 0, 12, 0]
 
 private theorem shellCount_gramR1 : ∀ m : ℕ, m < 9 →
     shellCount gramR1.G 3 3 1 1 (2 * (m : ℤ)) = shellsR1.getD m 0 := by decide +kernel
@@ -1175,7 +1179,7 @@ theorem shells_gramI12 (m : ℕ) (hm : m < 9) :
 
 /-! ### Lifting `η(4z)²η(8z)²` from `Γ₁(32)` to `Γ₀(32)` -/
 
-private theorem eta32Form_mem_cuspFormCharSpace_one :
+theorem eta32Form_mem_cuspFormCharSpace_one :
     eta32Form ∈ cuspFormCharSpace (N := 32) 2 (1 : (ZMod 32)ˣ →* ℂˣ) := by
   rw [mem_cuspFormCharSpace_one_iff]
   rintro - ⟨γ, hγ, rfl⟩

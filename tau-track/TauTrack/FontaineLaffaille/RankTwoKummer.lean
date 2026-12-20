@@ -2,6 +2,50 @@ module
 
 public import TauTrack.FontaineLaffaille.RankTwoInertia
 public import TauTrack.FontaineLaffaille.SerreOmega
+public import Mathlib.Data.Nat.Choose.Dvd
+import all Mathlib.Algebra.Algebra.Defs
+import all Mathlib.Algebra.Algebra.Pi
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.NumberTheory.Padics.Complex
+import all Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+import all Mathlib.Tactic.Linter.Style
+import all Mathlib.Tactic.Module
+import all Mathlib.Tactic.Monotonicity.Attr
+import all Mathlib.Topology.UniformSpace.UniformConvergenceTopology
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Basic
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Concentrated
+import all TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import all TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import all TauCeti.NumberTheory.Padics.MultiplicativeCompletion.LayerTateModule.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauCeti.Topology.Algebra.Valued.Integer
+import all TauCeti.Topology.PathComponent
+import all TauTrack.FontaineLaffaille.PeriodCris
+import all TauTrack.FontaineLaffaille.RankTwo
+import all TauTrack.FontaineLaffaille.WildGalois
+import all TauTrack.FontaineLaffaille.WildPeriod
+import all TauTrack.GaloisSelmer.FLRankOne
+import all TauTrack.GaloisSelmer.FLSplit
+import Mathlib.Algebra.Homology.ShortComplex.Homology
+import Mathlib.CategoryTheory.ComposableArrows.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.Tactic.CategoryTheory.BicategoricalComp
+import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
+import Mathlib.Tactic.CategoryTheory.Bicategory.Normalize
+import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
+import Mathlib.Tactic.CategoryTheory.MonoidalComp
+import Mathlib.Tactic.Change
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basic
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Majorized
+import Mathlib.Tactic.Echelon.Bareiss
+import Mathlib.Tactic.Have
+import Mathlib.Tactic.Hessenberg.CoeffList
+import Mathlib.Tactic.Matrix.Parsing
+import Mathlib.Tactic.PNatToNat
+import Mathlib.Tactic.Primality.Lucas
+import Mathlib.Topology.Homotopy.Path
 
 /-!
 # The peu ramifié line: `T*(M)` for `j = 1` is the Kummer module of a unit

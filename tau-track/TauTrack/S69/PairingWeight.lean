@@ -1,6 +1,23 @@
 module
 
 public import TauTrack.S69.EtaCharMul
+import all Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.FieldTheory.RatFunc.Basic
+import all Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
+import TauCeti.Analysis.Fourier.ZMod
+import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
+import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent
+import TauCeti.Data.Matrix.ZMod
+import TauCeti.Data.ZMod.BinaryQuadraticForm
+import TauCeti.Data.ZMod.LocalRing
+import TauCeti.Data.ZMod.MulCastHom
+import TauCeti.Data.ZMod.MulCastHom.Sum
+import TauCeti.Data.ZMod.Nilpotent
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.Data.ZMod.Torsion
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Basis
 
 /-!
 # The Shimura integrand: weights differing by one, characters multiplying

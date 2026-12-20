@@ -2450,6 +2450,7 @@ private lemma isField_and_card_quotient_ell (hK : Module.finrank ℚ K = 2) (f :
   · exact (Ideal.Quotient.maximal_ideal_iff_isField_quotient _).mpr hF
   · rw [Nat.card_congr e₂.toEquiv, RingOfIntegers.natCard_quotient_span_natCast ℓ, hK]
 
+set_option maxHeartbeats 1000000 in
 /-- If `M ≤ N` are invertible fractional `O_f`-ideals with `[N : M] = ℓ²` for an inert prime
 `ℓ ∤ f`, then `M = ℓ · N`. -/
 private lemma eq_mul_ell_of_le_and_relIndex_sq (hK : Module.finrank ℚ K = 2) (ι : K →+* ℂ)

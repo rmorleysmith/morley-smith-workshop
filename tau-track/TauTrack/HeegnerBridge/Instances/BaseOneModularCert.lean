@@ -10,6 +10,8 @@ public import TauTrack.LevelEleven.EtaSq
 public import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 public import TauCeti.NumberTheory.ModularForms.Degeneracy
 public import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient
 
 /-!
 # Modular-form and Kronecker-certificate helpers for class-number-one CM evaluations
@@ -158,7 +160,7 @@ private theorem etaTwoExp_self {N : ℕ} (h1N : 1 ≠ N) (a b : ℕ) :
     etaTwoExp N a b N = (b : ℤ) := by
   simp [etaTwoExp, h1N.symm]
 
-private def etaTwo_cusp_aux (N a b : ℕ) [hp : Fact N.Prime]
+def etaTwo_cusp_aux (N a b : ℕ) [hp : Fact N.Prime]
     (ha_pos : 0 < a) (hb_pos : 0 < b) (ha_even : Even a) (hb_even : Even b)
     (h24a : 24 ∣ a + N * b) (h24b : 24 ∣ N * a + b) :
     haveI : NeZero N := ⟨hp.out.ne_zero⟩
@@ -202,7 +204,7 @@ private def etaTwo_cusp_aux (N a b : ℕ) [hp : Fact N.Prime]
     · simp only [Nat.gcd_one_left, Nat.gcd_self, Nat.cast_one, one_pow, one_mul, mul_one]
       positivity)
 
-private theorem etaTwo_mem_charSpace_one (N a b : ℕ) [hp : Fact N.Prime]
+theorem etaTwo_mem_charSpace_one (N a b : ℕ) [hp : Fact N.Prime]
     (ha_pos : 0 < a) (hb_pos : 0 < b) (ha_even : Even a) (hb_even : Even b)
     (hk_even : Even ((a + b) / 2)) (h24a : 24 ∣ a + N * b) (h24b : 24 ∣ N * a + b) :
     haveI : NeZero N := ⟨hp.out.ne_zero⟩

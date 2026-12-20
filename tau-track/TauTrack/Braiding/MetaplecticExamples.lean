@@ -3,6 +3,10 @@ module
 public import TauTrack.Braiding.Metaplectic
 public import TauTrack.Braiding.CodeMacWilliams
 public import TauCeti.NumberTheory.ModularForms.DedekindEta.Transformation
+public import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
+import Aesop.Search.Queue
+import Mathlib.Tactic.ITauto
+import all TauCeti.NumberTheory.Modular.Generators
 
 /-!
 # Odd rank in examples: semions, `ℤ³`, and `η` (S76)

@@ -2,6 +2,7 @@ module
 
 public import TauTrack.FontaineLaffaille.RankTwoInertia
 public import TauTrack.S73.RibetWalk
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Basic
 
 /-!
 # From `T*(E)` to S74's `ResSplit`: the Fontaine–Laffaille input reduced to the comparison

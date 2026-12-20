@@ -2,6 +2,28 @@ module
 
 public import TauTrack.BSDLadder.Newform389
 public import TauTrack.S51.AnalyticHalf37
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.AtkinLehner
+import all TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.PrimePower
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Action
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Operators
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.Basic
+import all TauCeti.NumberTheory.ModularForms.Newforms.EigenFromPrimes
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 
 /-!
 # A newform of prime level and weight 2 from a table of coefficients
@@ -333,7 +355,7 @@ theorem fχ_mem_cuspFormsNew :
 /-! ### The newform -/
 
 /-- **`f` as a TauCeti newform of level `N`, weight 2, trivial nebentypus.** -/
-def newform : Newform N 2 where
+@[no_expose] def newform : Newform N 2 where
   toEigenformAwayFromLevel := EigenformAwayFromLevel.ofForallPrime D.fχ.property D.fχ_ne_zero
     fun p _ _ ↦ D.heckeGen_fχ_eq_smul p
   isNew := D.fχ_mem_cuspFormsNew
