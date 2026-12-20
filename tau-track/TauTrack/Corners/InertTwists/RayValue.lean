@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.Chebotarev.Density.ResidueDegree
 public import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.InertiaDegree
 public import TauTrack.Corners.InertTwists.PrescribedSites
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
 
 /-!
 # Ray classes and local Frobenius over a second field
