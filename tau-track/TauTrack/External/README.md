@@ -158,9 +158,9 @@ meet the conditions, with |B| = 1, 3, 1, 3.
 
 ## Checks
 
-On 20 December 2026 each Lean file of this folder was compiled with the workshop's Lean
-toolchain, in dependency order and under an 8 GB memory cap, against compiled outputs of the
-unchanged modules it imports. `#print axioms` reports `propext`, `Classical.choice` and
-`Quot.sound` only, for the eighteen theorems of `Statement.lean`, the thirty-nine public
-theorems of the five modules of local facts, and the nine public theorems of `Sources.lean` and
-`Criterion.lean`. The folder has not been built with `lake build`.
+On 20 December 2026 the eight Lean modules of this folder were built with `lake build`, one
+module at a time under an 8 GB memory cap, in a separate checkout of this revision that reused
+compiled outputs of the unchanged modules they import. In the same checkout `#print axioms`
+reports `propext`, `Classical.choice` and `Quot.sound` only, for each of the sixty-six public
+theorems of the folder: eighteen in `Statement.lean`, thirty-nine in the five modules of local
+facts, and nine in `Sources.lean` and `Criterion.lean`.

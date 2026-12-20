@@ -262,6 +262,18 @@ number of ideal classes whose optimal embeddings land in the maximal order with 
 the order of Ш would be (4x − h)². This consequence rests on a manuscript with no Lean
 counterpart and is not a theorem here.
 
+A second route to the same equation uses theorems on the Iwasawa main conjecture in place of
+the manuscript, and is carried out in
+[`tau-track/TauTrack/External`](../tau-track/TauTrack/External/README.md). Four statements from
+the literature are written there as Lean propositions about every elliptic curve over ℚ that
+meets their hypotheses: Kato's bound, the formula at a good ordinary prime (Skinner–Urban), at
+a supersingular prime for a twist and at a prime dividing the twist
+(Burungale–Skinner–Tian–Wan, a preprint; Banwait–Huang). With these four as hypotheses, and for
+every member W with q ≥ 5 at which E is ordinary, #Ш(W) divides (A/2)², the quotient is a power
+of N, and #Ш(W) = (A/2)² with strong BSD for W when N ∤ A/2 (`criterion17`, `criterion73`,
+`criterion89`, `criterion113`). The hypotheses of the four statements are checked for W in
+Lean. No lower bound at the prime N is among the sources read, so the case N ∣ A/2 stays open.
+
 **5.4 Congruent numbers.**
 
 | Theorem | Statement |

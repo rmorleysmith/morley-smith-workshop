@@ -13019,3 +13019,30 @@ See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the 
   carries the rank statement through the product; five of its statements are left as `sorry`. The note of 3 December (`E𝒱 − 𝒱E = −2i·𝒱·Im E`), §1.334 and
   the inert twist families (§1.353–1.354, §1.491) are the later forms. The commutator and
   torsion in a group are two senses of the word; no theorem identifies them.
+
+### 1.493 The order of Ш in the inert twist families from four cited statements (20 Dec 2026)
+
+- **Status.** Proved in Lean (standard axioms only) with four statements from the literature as
+  hypotheses, [External](../tau-track/TauTrack/External/README.md): `Statement`, `Sources`,
+  `Criterion`, and the local facts `Vocabulary`, `BaseCurves`, `Reduction`, `Ordinary`,
+  `Progression`. The four statements are not proved here and are not axioms.
+- **Statement.** Let W be the twist by −q of E ∈ {17a1, 73a1, 89b1, 113a1} in the families of
+  §1.353–1.354, with B = A/2. Without hypotheses, Ш(W) is finite of odd order. Assume `Cited`:
+  Kato's bound, and the p-part of the formula in analytic rank zero at a good ordinary prime, at
+  a supersingular prime for a twist, and at a prime dividing the twist. If q ≥ 5 and E is
+  ordinary at q (every q ≥ 5 at levels 73, 89, 113; q ≡ 7 (mod 8) at level 17), then #Ш(W)
+  divides B², the quotient is a power of N, and #Ш(W) = B² with strong BSD for W when N ∤ B.
+  For every prime q ≡ 431 (mod 99,845,896) this holds for all four curves at once.
+- **Local facts proved for the hypotheses.** W has good reduction away from N and q, non-split
+  multiplicative reduction at N with v_N(Δ_min) = 4, 2, 2, 2, additive reduction at q, and
+  a_p(W) = χ_{−q}(p) a_p(E) at every prime; E is semistable; with L(W, 1)/Ω_W = B²,
+  ∏ c_v(W) = 4, #W(ℚ)_tors = 2 and surjective mod p representations (§1.353–1.354).
+- **Classical link.** Kato (Astérisque 295, 2004), in the form of Stein–Wuthrich, Theorem 8.1
+  (Math. Comp. 82, 2013); Skinner–Urban, Theorem 2(a) (Invent. Math. 195, 2014);
+  Burungale–Skinner–Tian–Wan, Corollary 10.2 and Theorem 9.21(c) (arXiv:2409.01350, a
+  preprint); Banwait–Huang, Proposition 2.9 (arXiv:2601.16044), which assembles these by
+  reduction type for twists of semistable curves.
+- **Open.** A lower bound at p = N, needed when N ∣ B: Skinner's Theorem C (Pacific J. Math.
+  283, 2016) asks for a second prime of multiplicative reduction, and W has one. The four cited
+  statements in Lean. The members of level 17 with q ≡ 3 (mod 8) at which 17a1 is
+  supersingular.
