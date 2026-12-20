@@ -801,6 +801,8 @@ import TauCeti.Topology.VectorBundle.Trivialization
 import all Mathlib.Basic.Complex.Basic
 import all Mathlib.Basic.Real.Basic
 import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Analysis.Complex.Exponential
+import all Mathlib.Topology.Algebra.InfiniteSum.Defs
 
 /-!
 # Pizer orders of discriminant 32, Brandt theta series, and Tunnell's weight-3/2 coefficients

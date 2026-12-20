@@ -2,6 +2,25 @@ module
 
 public import TauTrack.S69.PsiPrimes
 public import TauTrack.S69.RankinTate
+public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
+public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Regroup
+import all Mathlib.RingTheory.FractionalIdeal.Norm
+import all Mathlib.RingTheory.Ideal.Defs
+import all Mathlib.RingTheory.Ideal.Norm.AbsNorm
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.NormCoeff
+import all TauTrack.S69.PsiIdeal
+import TauCeti.RingTheory.Catenary
+import TauCeti.RingTheory.DedekindDomain.Ideal.UnitsAway
+import TauCeti.RingTheory.DedekindDomain.SInteger.Quotient
+import TauCeti.RingTheory.Ideal.AssociatedPrime.Basic
+import TauCeti.RingTheory.Ideal.MinimalPrime.Localization
+import TauCeti.RingTheory.Ideal.PrimeAvoidance
+import TauCeti.RingTheory.Ideal.Quotient.Coprime
+import TauCeti.RingTheory.Ideal.Quotient.Totient
+import TauCeti.RingTheory.Jacobson.Basic
+import TauCeti.RingTheory.KrullDimension.Quotient
+import TauCeti.RingTheory.QuotSMulTop
+import TauCeti.RingTheory.RamificationInertia.Bijective
 
 /-!
 # `L(ψ, s)` over the ideals of `ℤ[ζ₁₂]` is `L_RS`

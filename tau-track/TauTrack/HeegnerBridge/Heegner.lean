@@ -1,6 +1,51 @@
 module
 
 public import TauTrack.HeegnerBridge.Roots
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.QuaternionBasis
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.AlgebraicTopology.RelativeCellComplex.Basic
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.LinearAlgebra.Matrix.Transvection
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Topology.Category.TopPair
+import all TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
+import all TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.BinaryQuadraticForm.HilbertClassPolynomial
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Class
+import all TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RingClass.Field
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial
+import all TauCeti.NumberTheory.NumberField.Global.Orders.AwayConductor.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Functoriality
+import all TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
+import all TauCeti.NumberTheory.NumberField.Global.Orders.RayClass
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import all TauCeti.Topology.PathComponent
+import all TauTrack.Heegner.MainTheoremCM
+import all TauTrack.Heegner.ModularPolynomialKronecker
+import all TauTrack.HeegnerBridge.CMValues
+import all TauTrack.HeegnerBridge.Roots
+import all TauTrack.HeegnerBridge.Trace
+import all TauTrack.Kolyvagin.RingClassTower
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.CategoryTheory.Limits.Shapes.Reflexive
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.RingTheory.Flat.Rank
+import Mathlib.Tactic.Determinant.Echelon.Reflection
+import Mathlib.Tactic.Echelon.Bareiss
+import Mathlib.Tactic.Echelon.Cert
+import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
+import TauCeti.NumberTheory.NumberField.Discriminant.RamifiedSupport.Tower
+import TauCeti.NumberTheory.NumberField.Global.Adeles.LocallyCompact
+import TauCeti.NumberTheory.NumberField.Index.Discriminant
 
 /-!
 # Heegner points on `X₀(N)` through the pair `(j, j(N·))`

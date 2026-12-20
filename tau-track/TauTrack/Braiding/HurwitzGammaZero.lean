@@ -637,6 +637,7 @@ import TauCeti.Topology.Separation.InvFunOn
 import TauCeti.Topology.UniformSpace.HeineCantor
 import TauCeti.Topology.VectorBundle.Smul
 import TauCeti.Topology.VectorBundle.Trivialization
+import all TauCeti.NumberTheory.Modular.FareySymbol.Generators
 
 /-!
 # The Hurwitz theta series is a cusp form on `Γ₀(2)` (S76)

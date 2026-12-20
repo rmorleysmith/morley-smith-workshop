@@ -11,6 +11,51 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ZSMul
 public import TauCeti.NumberTheory.Padics.Complex.Basic
 public import TauCeti.RingTheory.Huber.Normed
 public import TauCeti.Topology.Algebra.Valued.NormedValued
+public import TauCeti.RingTheory.PowerSeries.Evaluation
+import all Mathlib.Algebra.Polynomial.Eval.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.RingTheory.Ideal.Span
+import all Mathlib.RingTheory.PowerSeries.Basic
+import all Mathlib.Tactic.ITauto
+import all Mathlib.Tactic.Inclusion.Core.ToSet
+import all Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.AdicPoint
+import all TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Hom
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Supersingular
+import all TauCeti.NumberTheory.Padics.MultiplicativeCompletion.LayerTateModule.Basic
+import all TauCeti.RingTheory.FormalGroup.Height.Basic
+import all TauCeti.RingTheory.FormalGroup.NSMul.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.FontaineLaffaille.OmegaTwo
+import Mathlib.Algebra.Homology.ShortComplex.Homology
+import Mathlib.Algebra.Polynomial.Sequence
+import Mathlib.CategoryTheory.Category.Pairwise
+import Mathlib.CategoryTheory.ComposableArrows.Basic
+import Mathlib.CategoryTheory.Limits.Bicones
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.LinearAlgebra.Semisimple
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Tactic.CategoryTheory.BicategoricalComp
+import Mathlib.Tactic.CategoryTheory.MonoidalComp
+import Mathlib.Topology.Semicontinuity.Hemicontinuity
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.CoordinateRing.LaurentExpansion
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Line
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.DivisionPolynomialSeparable
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.CoordinateRing
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Cover
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ProjModel
+import TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Data.ZMod.OrderOf
 
 /-!
 # Supersingular reduction: `E[p] = Ê[p]` on the circle `‖t‖^{p²−1} = ‖p‖`

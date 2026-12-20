@@ -4,6 +4,8 @@ public import TauTrack.Siegel.SiegelPhiTower
 public import TauTrack.Siegel.ThetaInversionLattice
 public import TauTrack.Siegel.ThetaOrthogonal
 public import TauTrack.Braiding.MetaplecticHoweBridge
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
 
 /-!
 # S87 Bridge 3a: All-Genera Vector-Valued Siegel–Metaplectic Tower & Howe Dual Pairs

@@ -1076,7 +1076,7 @@ private noncomputable def g0_PS : PowerSeries R30 :=
 private theorem g0_PS_coeff_zero : g0_PS.coeff 0 = 1 := by
   simp [g0_PS, newform11_one]
 
-private theorem isUnit_g0_PS : IsUnit g0_PS := by
+theorem isUnit_g0_PS : IsUnit g0_PS := by
   rw [PowerSeries.isUnit_iff_constantCoeff, ← PowerSeries.coeff_zero_eq_constantCoeff_apply,
     g0_PS_coeff_zero]
   exact isUnit_one
@@ -1552,7 +1552,7 @@ end PrimeReps
 
 /-! ### `Γ₀(11)`-invariance, holomorphy, and cusp-0 boundedness of `heckePoly` -/
 
-private noncomputable def heckePoly (ℓ : ℕ) (hℓ : ℓ.Prime) (f : ℍ → ℂ) (τ : ℍ) :
+noncomputable def heckePoly (ℓ : ℕ) (hℓ : ℓ.Prime) (f : ℍ → ℂ) (τ : ℍ) :
     Polynomial ℂ :=
   ∏ A ∈ FixedDetMatrices.primitiveReps (ℓ : ℤ),
     (Polynomial.X - Polynomial.C
