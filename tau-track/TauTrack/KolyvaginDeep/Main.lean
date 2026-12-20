@@ -475,12 +475,12 @@ theorem deepHeegnerSystem_isSelmerAway (hK : Module.finrank ℚ K = 2)
       have h0 : z'.1 1 = 0 := add_right_cancel (by rw [zero_add]; exact h1.symm)
       exact h0
 
-private theorem isIntegral_valExt_main {L M : Type*} [Field L] [ValuativeRel L]
+theorem isIntegral_valExt_main {L M : Type*} [Field L] [ValuativeRel L]
     [Field M] [ValuativeRel M] [Algebra L M] [ValuativeExtension L M]
     (E : WeierstrassCurve L) [IsIntegral 𝒪[L] E] : IsIntegral 𝒪[M] (E⁄M) :=
   isIntegral_valuationSubring_baseChange E
 
-private theorem isElliptic_integralModel_valExt_main {L M : Type*} [Field L] [ValuativeRel L]
+theorem isElliptic_integralModel_valExt_main {L M : Type*} [Field L] [ValuativeRel L]
     [Field M] [ValuativeRel M] [Algebra L M] [ValuativeExtension L M]
     (E : WeierstrassCurve L) [IsIntegral 𝒪[L] E] [(integralModel 𝒪[L] E).IsElliptic] :
     (integralModel (valuation M).valuationSubring (E⁄M).toAffine).IsElliptic := by
@@ -491,13 +491,13 @@ private theorem isElliptic_integralModel_valExt_main {L M : Type*} [Field L] [Va
   have : (integralModel 𝒪[M] (E⁄M)).IsElliptic := by rw [h]; infer_instance
   exact inferInstanceAs ((integralModel 𝒪[M] (E⁄M)).IsElliptic)
 
-private theorem isElliptic_integralModel_eq_main {L : Type*} [Field L] [ValuativeRel L]
+theorem isElliptic_integralModel_eq_main {L : Type*} [Field L] [ValuativeRel L]
     {E₁ E₂ : WeierstrassCurve L} (h : E₁ = E₂) [IsIntegral 𝒪[L] E₁] [IsIntegral 𝒪[L] E₂]
     (hE₁ : (integralModel 𝒪[L] E₁).IsElliptic) :
     (integralModel 𝒪[L] E₂).IsElliptic := by
   subst h; exact hE₁
 
-private theorem integralModel_map_residue_valExt_main {L M : Type*} [Field L] [ValuativeRel L]
+theorem integralModel_map_residue_valExt_main {L M : Type*} [Field L] [ValuativeRel L]
     [Field M] [ValuativeRel M] [Algebra L M] [ValuativeExtension L M]
     (E : WeierstrassCurve L) [IsIntegral 𝒪[L] E] :
     (integralModel (valuation M).valuationSubring (E⁄M).toAffine).map
@@ -511,7 +511,7 @@ private theorem integralModel_map_residue_valExt_main {L M : Type*} [Field L] [V
   rw [h, WeierstrassCurve.baseChange, WeierstrassCurve.map_map, WeierstrassCurve.map_map]
   exact congrArg _ (RingHom.ext fun x ↦ (ResidueField.algebraMap_residue x).symm)
 
-private theorem integralModel_map_residue_congr_main {L : Type*} [Field L] [ValuativeRel L]
+theorem integralModel_map_residue_congr_main {L : Type*} [Field L] [ValuativeRel L]
     {E₁ E₂ : WeierstrassCurve L} (h : E₁ = E₂) [IsIntegral 𝒪[L] E₁] [IsIntegral 𝒪[L] E₂] :
     (integralModel (valuation L).valuationSubring E₁.toAffine).map
         (residue (valuation L).valuationSubring) =
