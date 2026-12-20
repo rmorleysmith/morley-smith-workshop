@@ -9,6 +9,23 @@ public import TauTrack.Level89.X089
 public import TauTrack.Level89.EtaCert89
 public import TauTrack.Level89.BaseCert89_Raw
 public import TauTrack.HeegnerDenom.CmIdealFourteen
+import all Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.FieldTheory.RatFunc.Basic
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauTrack.BSDLadder.KroneckerTheta
+import all TauTrack.BSDLadder.X0ThirtySevenCurve
+import all TauTrack.BSDLadder.X0ThreeEightyNineShells
+import all TauTrack.HeegnerBridge.Instances.BaseOneModularCert
+import all TauTrack.HeegnerDenom.DeltaFormN
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Level89.BaseCert89_Raw
+import all TauTrack.Level89.EtaCert89_Raw
+import all TauTrack.Level89.X089
+import all TauTrack.Szpiro.CartierHasse
+import Aesop.Search.Queue
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Basis
 
 /-!
 # Weight-14 CM ideal evaluations of `F, G, φ, h` for `89b1` (Sturm 105)
@@ -97,9 +114,9 @@ private def E4E6Z_89 : ℤ⟦X⟧ := e4Z * e6Z
 private def E42E6Z_89 : ℤ⟦X⟧ := E4_2Z_89 * e6Z
 private def ZDelZ_89 : ℤ⟦X⟧ := E4_3Z_89 - C 8000 * deltaZ
 
-private def E4_2MF_89 : ModularForm (Γ 89) 8 := ModularForm.mcast (by norm_num) ((e4Form 89).mul (e4Form 89))
-private def E4_3MF_89 : ModularForm (Γ 89) 12 := ModularForm.mcast (by norm_num) (E4_2MF_89.mul (e4Form 89))
-private def E4E6MF_89 : ModularForm (Γ 89) 10 := ModularForm.mcast (by norm_num) ((e4Form 89).mul (e6Form 89))
+def E4_2MF_89 : ModularForm (Γ 89) 8 := ModularForm.mcast (by norm_num) ((e4Form 89).mul (e4Form 89))
+def E4_3MF_89 : ModularForm (Γ 89) 12 := ModularForm.mcast (by norm_num) (E4_2MF_89.mul (e4Form 89))
+def E4E6MF_89 : ModularForm (Γ 89) 10 := ModularForm.mcast (by norm_num) ((e4Form 89).mul (e6Form 89))
 private def E42E6MF_89 : ModularForm (Γ 89) 14 := ModularForm.mcast (by norm_num) (E4_2MF_89.mul (e6Form 89))
 private def ZDelMF_89 : ModularForm (Γ 89) 12 := E4_3MF_89 - (8000 : ℂ) • deltaFormN 89
 
@@ -253,22 +270,22 @@ private theorem cert_Phic_89 : Cert BBc_89 105 phi89 ePhic_89 mPhic_89 := cert_m
 private theorem cert_Hc_89 : Cert BBc_89 105 h89 eHc_89 mHc_89 := cert_mod_eq ((cert_mul_modP cert_Fc_89 cert_dGc_89).sub (cert_mul_modP cert_Gc_89 cert_dFc_89))
 
 private def targZ_89_F : ℤ⟦X⟧ := F89 * E4E6Z_89
-private def targMF_89_F : ModularForm (Γ 89) 14 := ModularForm.mcast (by norm_num) (F89MF.mul E4E6MF_89)
+def targMF_89_F : ModularForm (Γ 89) 14 := ModularForm.mcast (by norm_num) (F89MF.mul E4E6MF_89)
 private theorem cert_targ_89_F : Cert BBc_89 105 targZ_89_F eTarg_89_F mTarg_89_F := cert_mul_modP cert_Fc_89 cert_E4E6C_89
 private theorem map_targ_89_F : PowerSeries.map (Int.castRingHom ℂ) targZ_89_F = qExpansion 1 targMF_89_F := by
   rw [targZ_89_F, map_mul, map_F89, map_E4E6Z_89, targMF_89_F, ModularForm.qExpansion_mcast, qExpansion_mul']
 private def targZ_89_G : ℤ⟦X⟧ := G89 * E4E6Z_89
-private def targMF_89_G : ModularForm (Γ 89) 14 := ModularForm.mcast (by norm_num) (G89MF.mul E4E6MF_89)
+def targMF_89_G : ModularForm (Γ 89) 14 := ModularForm.mcast (by norm_num) (G89MF.mul E4E6MF_89)
 private theorem cert_targ_89_G : Cert BBc_89 105 targZ_89_G eTarg_89_G mTarg_89_G := cert_mul_modP cert_Gc_89 cert_E4E6C_89
 private theorem map_targ_89_G : PowerSeries.map (Int.castRingHom ℂ) targZ_89_G = qExpansion 1 targMF_89_G := by
   rw [targZ_89_G, map_mul, map_G89, map_E4E6Z_89, targMF_89_G, ModularForm.qExpansion_mcast, qExpansion_mul']
 private def targZ_89_phi : ℤ⟦X⟧ := phi89 * E4_3Z_89
-private def targMF_89_phi : ModularForm (Γ 89) 14 := ModularForm.mcast (by norm_num) (phi89MF.mul E4_3MF_89)
+def targMF_89_phi : ModularForm (Γ 89) 14 := ModularForm.mcast (by norm_num) (phi89MF.mul E4_3MF_89)
 private theorem cert_targ_89_phi : Cert BBc_89 105 targZ_89_phi eTarg_89_phi mTarg_89_phi := cert_mul_modP cert_Phic_89 cert_E4_3C_89
 private theorem map_targ_89_phi : PowerSeries.map (Int.castRingHom ℂ) targZ_89_phi = qExpansion 1 targMF_89_phi := by
   rw [targZ_89_phi, map_mul, map_phi89, map_E4_3Z_89, targMF_89_phi, ModularForm.qExpansion_mcast, qExpansion_mul']
 private def targZ_89_H : ℤ⟦X⟧ := h89 * e4Z
-private def targMF_89_H : ModularForm (Γ 89) 14 := ModularForm.mcast (by norm_num) (h89MF.mul (e4Form 89))
+def targMF_89_H : ModularForm (Γ 89) 14 := ModularForm.mcast (by norm_num) (h89MF.mul (e4Form 89))
 private theorem cert_targ_89_H : Cert BBc_89 105 targZ_89_H eTarg_89_H mTarg_89_H := cert_mul_modP cert_Hc_89 cert_e4C_89
 private theorem map_targ_89_H : PowerSeries.map (Int.castRingHom ℂ) targZ_89_H = qExpansion 1 targMF_89_H := by
   rw [targZ_89_H, map_mul, map_h89, map_e4Z 89, targMF_89_H, ModularForm.qExpansion_mcast, qExpansion_mul']

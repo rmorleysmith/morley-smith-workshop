@@ -9,6 +9,24 @@ public import TauTrack.Level113.X0113
 public import TauTrack.Level113.EtaCert113
 public import TauTrack.Level113.BaseCert113_Raw
 public import TauTrack.HeegnerDenom.CmIdealFourteen
+import all Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.FieldTheory.RatFunc.Basic
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauTrack.BSDLadder.KroneckerTheta
+import all TauTrack.BSDLadder.X0ThirtySevenCurve
+import all TauTrack.BSDLadder.X0ThreeEightyNineShells
+import all TauTrack.HeegnerBridge.Instances.BaseOneModularCert
+import all TauTrack.HeegnerDenom.DeltaFormN
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Level113.BaseCert113_Raw
+import all TauTrack.Level113.EtaCert113_Raw
+import all TauTrack.Level113.Lattices113
+import all TauTrack.Level113.X0113
+import all TauTrack.Szpiro.CartierHasse
+import Aesop.Search.Queue
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Basis
 
 /-!
 # Weight-14 CM ideal evaluations of `F, G, φ, h` for `113a1` (Sturm 133)
@@ -97,9 +115,9 @@ private def E4E6Z_113 : ℤ⟦X⟧ := e4Z * e6Z
 private def E42E6Z_113 : ℤ⟦X⟧ := E4_2Z_113 * e6Z
 private def ZDelZ_113 : ℤ⟦X⟧ := E4_3Z_113 - C (-3375) * deltaZ
 
-private def E4_2MF_113 : ModularForm (Γ 113) 8 := ModularForm.mcast (by norm_num) ((e4Form 113).mul (e4Form 113))
-private def E4_3MF_113 : ModularForm (Γ 113) 12 := ModularForm.mcast (by norm_num) (E4_2MF_113.mul (e4Form 113))
-private def E4E6MF_113 : ModularForm (Γ 113) 10 := ModularForm.mcast (by norm_num) ((e4Form 113).mul (e6Form 113))
+def E4_2MF_113 : ModularForm (Γ 113) 8 := ModularForm.mcast (by norm_num) ((e4Form 113).mul (e4Form 113))
+def E4_3MF_113 : ModularForm (Γ 113) 12 := ModularForm.mcast (by norm_num) (E4_2MF_113.mul (e4Form 113))
+def E4E6MF_113 : ModularForm (Γ 113) 10 := ModularForm.mcast (by norm_num) ((e4Form 113).mul (e6Form 113))
 private def E42E6MF_113 : ModularForm (Γ 113) 14 := ModularForm.mcast (by norm_num) (E4_2MF_113.mul (e6Form 113))
 private def ZDelMF_113 : ModularForm (Γ 113) 12 := E4_3MF_113 - ((-3375) : ℂ) • deltaFormN 113
 
@@ -277,22 +295,22 @@ private theorem cert_Phic_113 : Cert BBc_113 133 phi113 ePhic_113 mPhic_113 := c
 private theorem cert_Hc_113 : Cert BBc_113 133 h113 eHc_113 mHc_113 := cert_mod_eq ((cert_mul_modP cert_Fc_113 cert_dGc_113).sub (cert_mul_modP cert_Gc_113 cert_dFc_113))
 
 private def targZ_113_F : ℤ⟦X⟧ := F113 * E4E6Z_113
-private def targMF_113_F : ModularForm (Γ 113) 14 := ModularForm.mcast (by norm_num) (F113MF.mul E4E6MF_113)
+def targMF_113_F : ModularForm (Γ 113) 14 := ModularForm.mcast (by norm_num) (F113MF.mul E4E6MF_113)
 private theorem cert_targ_113_F : Cert BBc_113 133 targZ_113_F eTarg_113_F mTarg_113_F := cert_mul_modP cert_Fc_113 cert_E4E6C_113
 private theorem map_targ_113_F : PowerSeries.map (Int.castRingHom ℂ) targZ_113_F = qExpansion 1 targMF_113_F := by
   rw [targZ_113_F, map_mul, map_F113, map_E4E6Z_113, targMF_113_F, ModularForm.qExpansion_mcast, qExpansion_mul']
 private def targZ_113_G : ℤ⟦X⟧ := G113 * E4E6Z_113
-private def targMF_113_G : ModularForm (Γ 113) 14 := ModularForm.mcast (by norm_num) (G113MF.mul E4E6MF_113)
+def targMF_113_G : ModularForm (Γ 113) 14 := ModularForm.mcast (by norm_num) (G113MF.mul E4E6MF_113)
 private theorem cert_targ_113_G : Cert BBc_113 133 targZ_113_G eTarg_113_G mTarg_113_G := cert_mul_modP cert_Gc_113 cert_E4E6C_113
 private theorem map_targ_113_G : PowerSeries.map (Int.castRingHom ℂ) targZ_113_G = qExpansion 1 targMF_113_G := by
   rw [targZ_113_G, map_mul, map_G113, map_E4E6Z_113, targMF_113_G, ModularForm.qExpansion_mcast, qExpansion_mul']
 private def targZ_113_phi : ℤ⟦X⟧ := phi113 * E4_3Z_113
-private def targMF_113_phi : ModularForm (Γ 113) 14 := ModularForm.mcast (by norm_num) (phi113MF.mul E4_3MF_113)
+def targMF_113_phi : ModularForm (Γ 113) 14 := ModularForm.mcast (by norm_num) (phi113MF.mul E4_3MF_113)
 private theorem cert_targ_113_phi : Cert BBc_113 133 targZ_113_phi eTarg_113_phi mTarg_113_phi := cert_mul_modP cert_Phic_113 cert_E4_3C_113
 private theorem map_targ_113_phi : PowerSeries.map (Int.castRingHom ℂ) targZ_113_phi = qExpansion 1 targMF_113_phi := by
   rw [targZ_113_phi, map_mul, map_phi113, map_E4_3Z_113, targMF_113_phi, ModularForm.qExpansion_mcast, qExpansion_mul']
 private def targZ_113_H : ℤ⟦X⟧ := h113 * e4Z
-private def targMF_113_H : ModularForm (Γ 113) 14 := ModularForm.mcast (by norm_num) (h113MF.mul (e4Form 113))
+def targMF_113_H : ModularForm (Γ 113) 14 := ModularForm.mcast (by norm_num) (h113MF.mul (e4Form 113))
 private theorem cert_targ_113_H : Cert BBc_113 133 targZ_113_H eTarg_113_H mTarg_113_H := cert_mul_modP cert_Hc_113 cert_e4C_113
 private theorem map_targ_113_H : PowerSeries.map (Int.castRingHom ℂ) targZ_113_H = qExpansion 1 targMF_113_H := by
   rw [targZ_113_H, map_mul, map_h113, map_e4Z 113, targMF_113_H, ModularForm.qExpansion_mcast, qExpansion_mul']
