@@ -173,6 +173,27 @@ for b in blocks:
             continue
     if re.search(r'definitional|tactic failed|Type mismatch', msg) and re.search(r'√|ℝ|Real', msg):
         need[f][1].add('Mathlib.Basic.Real.Basic')
+    if re.search(r'\(deterministic\) timeout at `(whnf|isDefEq|elaborator)`', msg):
+        ln = int(re.match(r'error: (?:\./)*TauTrack/\S+?\.lean:(\d+):', b).group(1))
+        P = os.path.join(ROOT, f); src = open(P).read().split('\n')
+        for i in range(ln - 1, max(ln - 400, -1), -1):
+            if re.match(r'^(@\[[^\]]*\]\s*)?(private\s+|protected\s+)?(noncomputable\s+)?(theorem|lemma|def|abbrev|instance)\b', src[i]):
+                j = i
+                while j > 0 and src[j - 1].startswith('@['):
+                    j -= 1
+                if j > 0 and src[j - 1].rstrip().endswith('-/'):
+                    k = j - 1
+                    while k > 0 and not src[k].startswith('/-'):
+                        k -= 1
+                    j = k
+                if j > 0 and src[j - 1].startswith('set_option maxHeartbeats'):
+                    break
+                src.insert(j, 'set_option maxHeartbeats 1000000 in')
+                if not dry0:
+                    open(P, 'w').write('\n'.join(src))
+                print(f, 'maxHeartbeats before line', j + 1)
+                break
+        continue
     rw1 = re.search(r'Invalid rewrite argument: .* but\s+`([^` ]+)` is a value', msg, re.S)
     if rw1:
         ms = {m for m in (set(ddecls.get(rw1.group(1), ())) | set(dsuffix.get(rw1.group(1), ()))) & full_of(f)

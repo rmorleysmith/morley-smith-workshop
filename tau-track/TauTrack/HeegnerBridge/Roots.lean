@@ -2,6 +2,20 @@ module
 
 public import TauTrack.HeegnerBridge.CMValues
 public import TauTrack.Kolyvagin.RingClassTower
+import all TauCeti.Algebra.Module.Primitive.Basic
+import all TauCeti.FieldTheory.FunctionField.Different.Divisor
+import all TauCeti.Geometry.Hodge.Morphism
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Character
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Functoriality
+import all TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
+import all TauTrack.Heegner.MainTheoremCM
+import all TauTrack.Heegner.ModularPolynomialKronecker
+import all TauTrack.HeegnerBridge.Trace
 
 /-!
 # The roots of the modular polynomial at a CM point

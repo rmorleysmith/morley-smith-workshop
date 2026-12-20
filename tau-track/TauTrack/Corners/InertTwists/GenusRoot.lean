@@ -7,6 +7,46 @@ module
 public import TauTrack.Heegner.MainTheoremCM
 public import TauCeti.NumberTheory.NumberField.TotallyPositive
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import all Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.NumberTheory.Chebotarev.FrobeniusPrimeSet
+import all TauCeti.NumberTheory.Chebotarev.RamifiedPrimes
+import all TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RingClass.Field
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import all TauCeti.NumberTheory.NumberField.ResidueDegree
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauTrack.Kolyvagin.RingClassTower
+import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
+import Mathlib.CategoryTheory.Sites.Sieves.Presheaf
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import Mathlib.SetTheory.ZFC.PSet
+import Mathlib.Tactic.Determinant.Bird.Cert
+import Mathlib.Tactic.Matrix.MulExpand
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Basic
+import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.DedekindZeta.Basic
+import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.ThreeFourOne
+import TauCeti.NumberTheory.Chebotarev.Density.Cyclotomic
+import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Cyclotomic.Basic
+import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.NormLeOneLipschitz
+import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
+import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import TauCeti.NumberTheory.NumberField.Frobenius.FiberCount
+import TauCeti.NumberTheory.NumberField.Global.Places.UnitPowerClasses
+import TauCeti.NumberTheory.NumberField.Index.Exponent
+import TauCeti.NumberTheory.NumberField.Index.PowerBasis
+import TauCeti.NumberTheory.NumberField.InfinitePlace.Mult
+import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.InfiniteGaloisAction
+import TauCeti.NumberTheory.Padics.HeightOneSpectrum
+import TauCeti.RingTheory.DedekindDomain.Countable
+import TauCeti.RingTheory.DedekindDomain.Overring
+import TauCeti.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # The genus field needed for twisting
@@ -120,7 +160,7 @@ end Residue
 
 variable (K : Type) [Field K] [NumberField K] (q : ℕ) [hq : Fact q.Prime]
 
-private abbrev genusPoly : K[X] := X ^ 2 - C (-(q : K))
+abbrev genusPoly : K[X] := X ^ 2 - C (-(q : K))
 
 private theorem separable_genusPoly : (genusPoly K q).Separable :=
   separable_X_pow_sub_C (-(q : K)) (by norm_num)
@@ -130,7 +170,7 @@ private theorem splits_genusPoly :
     ((genusPoly K q).map (algebraMap K (SeparableClosure K))).Splits :=
   IsSepClosed.splits_codomain _ (separable_genusPoly K q)
 
-private def genusField : IntermediateField K (SeparableClosure K) :=
+def genusField : IntermediateField K (SeparableClosure K) :=
   IntermediateField.adjoin K ((genusPoly K q).rootSet (SeparableClosure K))
 
 local instance isSplittingField_genusField :

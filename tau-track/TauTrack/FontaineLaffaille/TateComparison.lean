@@ -3,6 +3,20 @@ module
 public import TauTrack.FontaineLaffaille.RankTwoKummerClass
 public import TauTrack.FontaineLaffaille.RankTwoDevissage
 public import TauTrack.FontaineLaffaille.RankTwoBridge
+import all Mathlib.Tactic.ITauto
+import all Mathlib.Tactic.Inclusion.Core.ToSet
+import all Mathlib.Tactic.Linter.Style
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Basic
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Concentrated
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
+import all TauCeti.NumberTheory.Padics.MultiplicativeCompletion.LayerTateModule.Basic
+import all TauCeti.RepresentationTheory.Subrepresentation
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.FontaineLaffaille.PeriodCris
+import all TauTrack.FontaineLaffaille.RankTwo
+import all TauTrack.FontaineLaffaille.WildPeriod
+import all TauTrack.S73.RibetWalk
+import Mathlib.Topology.Homotopy.Path
 
 /-!
 # The comparison for the Tate curve: `T*(M) ≅ E_q[p]` as `G_{ℚ_p}`-modules

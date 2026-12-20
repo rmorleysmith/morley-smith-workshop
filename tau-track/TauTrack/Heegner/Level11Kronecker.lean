@@ -1067,7 +1067,7 @@ noncomputable def evalPsi (P : Polynomial (MvPolynomial (Fin 2) R30))
 
 /-! ## Section 2: `q`-expansions of `X` and `Y` in `R30⸨q⸩` -/
 
-private noncomputable def gF_PS : PowerSeries R30 :=
+noncomputable def gF_PS : PowerSeries R30 :=
   PowerSeries.mk fun n ↦ (newform11 n : R30)
 
 private noncomputable def g0_PS : PowerSeries R30 :=
@@ -1081,7 +1081,7 @@ private theorem isUnit_g0_PS : IsUnit g0_PS := by
     g0_PS_coeff_zero]
   exact isUnit_one
 
-private noncomputable def g0Inv_PS : PowerSeries R30 :=
+noncomputable def g0Inv_PS : PowerSeries R30 :=
   (isUnit_g0_PS.unit⁻¹ : (PowerSeries R30)ˣ)
 
 private theorem g0_PS_mul_g0Inv_PS : g0_PS * g0Inv_PS = 1 :=
@@ -1126,7 +1126,7 @@ private theorem gSeries_mul_gSeriesInv : gSeries * gSeriesInv = 1 := by
           rw [HahnSeries.single_mul_single, add_neg_cancel, one_mul, g0_PS_mul_g0Inv_PS,
             PowerSeries.coe_one, mul_one, HahnSeries.single_zero_one]
 
-private noncomputable def thetaPS (f : PowerSeries R30) : PowerSeries R30 :=
+noncomputable def thetaPS (f : PowerSeries R30) : PowerSeries R30 :=
   PowerSeries.mk fun n ↦ (n : R30) * f.coeff n
 
 private theorem map_thetaPS (f : PowerSeries R30) :
@@ -1232,6 +1232,7 @@ private theorem XSeries_coeff_neg_two : XSeries.coeff (-2) = 1 := by
     ← PowerSeries.coeff_zero_eq_constantCoeff_apply, F4_PS_coeff_zero, g0Inv_PS_coeff_zero]
   ring
 
+set_option maxHeartbeats 1000000 in
 private theorem YSeries_eq :
     YSeries = HahnSeries.single (-3) 1 *
       (((15 * inv30) • (G8_shift_PS * g0Inv_PS ^ 4 - PowerSeries.X ^ 3) :

@@ -416,9 +416,9 @@ theorem fχ_mem_cuspFormsNew :
     rw [EigenformAwayFromLevel.ofForallPrime_toCuspForm]
     exact D.coeff_fχ_one
 
-theorem coe_newform : ⇑D.newform.toCuspForm = ⇑D.cusp := rfl
+theorem coe_newform : ⇑D.newform.toCuspForm = ⇑D.cusp := by rfl
 
-theorem newform_χ : D.newform.χ = 1 := rfl
+theorem newform_χ : D.newform.χ = 1 := by rfl
 
 /-- **The coefficients `a₀, …, a_K` of the newform.** -/
 theorem qExpansion_newform_coeff_eq (m : ℕ) (hm : m ≤ D.K) :

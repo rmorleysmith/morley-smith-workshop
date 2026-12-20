@@ -3,6 +3,33 @@ module
 public import TauTrack.FontaineLaffaille.RankTwoBridge
 public import Mathlib.RingTheory.PowerSeries.Inverse
 public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.NumberTheory.Padics.Complex
+import all Mathlib.Tactic.ITauto
+import all Mathlib.Tactic.Inclusion.Core.ToSet
+import all Mathlib.Tactic.Monotonicity.Attr
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Basic
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Concentrated
+import all TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import all TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import all TauCeti.NumberTheory.Padics.MultiplicativeCompletion.LayerTateModule.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.FontaineLaffaille.PeriodCris
+import all TauTrack.FontaineLaffaille.RankTwo
+import all TauTrack.FontaineLaffaille.WildGalois
+import all TauTrack.S73.RibetWalk
+import Mathlib.Algebra.Homology.ShortComplex.Homology
+import Mathlib.CategoryTheory.ComposableArrows.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.Tactic.CategoryTheory.BicategoricalComp
+import Mathlib.Tactic.CategoryTheory.Bicategory.PureCoherence
+import Mathlib.Tactic.CategoryTheory.MonoidalComp
+import Mathlib.Tactic.Hessenberg.Reduce
+import Mathlib.Tactic.Matrix.MulExpand
+import Mathlib.Tactic.NormNum.LegendreSymbol
+import Mathlib.Tactic.Polyrith
+import Mathlib.Tactic.Simproc.VecPerm
 
 /-!
 # Witnesses for the comparison input of the bridge

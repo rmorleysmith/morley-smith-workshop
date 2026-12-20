@@ -94,7 +94,7 @@ theorem xN_pos : 0 < xN N := div_pos (by positivity) (sqrtN_pos N)
 def psi (t : ℝ) : ℂ := resToImagAxis (⇑F) (t / Real.sqrt N)
 
 theorem frickeCompletedL_eq_mellin : CuspForm.frickeCompletedL F (lvl N) = mellin (psi F N) :=
-  rfl
+  by rfl
 
 theorem coe_frickeGL_smul' (z : ℍ) : ((frickeGL ℝ N • z : ℍ) : ℂ) = -1 / ((N : ℂ) * z) := by
   rw [UpperHalfPlane.coe_smul_of_det_pos (by rw [val_det_frickeGL]; exact_mod_cast NeZero.pos N)]

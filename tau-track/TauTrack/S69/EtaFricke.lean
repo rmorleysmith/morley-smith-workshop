@@ -2,6 +2,18 @@ module
 
 public import TauTrack.S69.F1Form
 public import TauTrack.S69.EisensteinDual
+public import TauCeti.Analysis.Complex.Sqrt
+import all Mathlib.Basic.Real.Basic
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient
+import all TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
+import all TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import all TauTrack.S54.Gauss32
+import all TauTrack.S69.EisensteinDual
+import all TauTrack.S69.Eta26Form
+import all TauTrack.S69.F1Form
+import all TauTrack.S69.ShimuraLink
 
 /-!
 # The Fricke involution on the eta quotients of `f₁` and `f₂`

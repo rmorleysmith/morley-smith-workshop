@@ -84,7 +84,7 @@ variable (f : Newform 389 2)
 def psi (t : ℝ) : ℂ := resToImagAxis (⇑f.toCuspForm) (t / Real.sqrt (389 : ℕ))
 
 theorem frickeCompletedL_eq_mellin :
-    CuspForm.frickeCompletedL f.toCuspForm N389 = mellin (psi f) := rfl
+    CuspForm.frickeCompletedL f.toCuspForm N389 = mellin (psi f) := by rfl
 
 /-! ### The Fricke sign and the functional equation on the axis -/
 

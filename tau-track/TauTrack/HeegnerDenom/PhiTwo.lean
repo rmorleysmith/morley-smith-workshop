@@ -6,6 +6,22 @@ module
 
 public import TauTrack.Heegner.ModularPolynomialKronecker
 public import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.Geometry.Hodge.Morphism
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.ModularForms.Degeneracy
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.BSDLadder.KroneckerCert
+import all TauTrack.BSDLadder.X0ThirtySevenShells
+import all TauTrack.BSDLadder.X0ThreeEightyNineShells
+import all TauTrack.Heegner.ModularPolynomialKronecker
+import all TauTrack.HeegnerBridge.Instances.BaseOneModularCert
+import all TauTrack.LevelEleven.Integral
+import all TauTrack.Siegel.Form
 
 /-!
 # Explicit formula for the level-2 modular polynomial `Φ₂(X, Y)`
@@ -147,10 +163,10 @@ private def delta2Form2 : ModularForm Γ₂ 12 :=
   TauCeti.ModularForm.levelRaise 2 (Γ0_le_conjAct_scaleGL_SL 2)
     (CuspForm.toModularFormₗ CuspForm.discriminant)
 
-private def lhs12 : ModularForm Γ₂ 12 :=
+def lhs12 : ModularForm Γ₂ 12 :=
   ModularForm.mcast (by norm_num) (eta88Form.mul (e4Form 2))
 
-private def rhs12 : ModularForm Γ₂ 12 :=
+def rhs12 : ModularForm Γ₂ 12 :=
   deltaForm2 + (256 : ℂ) • delta2Form2
 
 private theorem discriminant_eq_eta_pow24 (τ : ℍ) :
@@ -402,9 +418,10 @@ theorem eval_phiTwo_j_two (τ : ℍ) :
   field_simp [ht]
   ring
 
-private def shiftMat2 (b : Fin 2) : FixedDetMatrix (Fin 2) ℤ 2 :=
+def shiftMat2 (b : Fin 2) : FixedDetMatrix (Fin 2) ℤ 2 :=
   ⟨!![1, (b : ℤ); 0, 2], by simp⟩
 
+set_option maxHeartbeats 1000000 in
 private theorem j_shift2_two_smul (b : Fin 2) (τ : ℍ) :
     j (scaleGL 2 • (toGLReal (by norm_num : (2 : ℤ) ≠ 0) (shiftMat2 b) • τ)) = j τ := by
   set τ' : ℍ := toGLReal (by norm_num : (2 : ℤ) ≠ 0) (shiftMat2 b) • τ

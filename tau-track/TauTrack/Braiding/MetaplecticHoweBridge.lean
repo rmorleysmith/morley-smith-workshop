@@ -6,6 +6,54 @@ public import TauTrack.Siegel.LatticeCholesky
 public import TauTrack.Siegel.TunnellSeries
 public import TauTrack.GrossZagier.GrossPoints11
 public import TauTrack.GrossZagier.GrossPoints37
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Sqrt
+import all Mathlib.Algebra.Module.Submodule.Defs
+import all Mathlib.Algebra.Module.ZLattice.Basic
+import all Mathlib.Analysis.InnerProductSpace.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import all Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Topology.Order
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.Algebra.Module.ZLattice.Determinant
+import all TauCeti.Algebra.Module.ZLattice.Dual
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.Analysis.InnerProductSpace.HilbertBasis.Diagonal
+import all TauCeti.Analysis.InnerProductSpace.HilbertBasis.Projection
+import all TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Group
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.LegendreSymbol.KroneckerSymbol
+import all TauCeti.NumberTheory.ModularForms.JacobiTheta.Multiplier
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.MatrixModule
+import all TauCeti.Topology.PathComponent
+import all TauTrack.Braiding.LatticeTheta
+import all TauTrack.Braiding.Metaplectic
+import all TauTrack.Braiding.Parity
+import all TauTrack.Braiding.WeilOwn
+import all TauTrack.GrossZagier.GrossPoints11
+import all TauTrack.GrossZagier.GrossPoints37
+import all TauTrack.S54.Gauss32
+import all TauTrack.Siegel.HalfIntegralLaw
+import all TauTrack.Siegel.LatticeCholesky
+import all TauTrack.Siegel.TunnellSeries
+import TauCeti.Algebra.Algebra.Tower
+import TauCeti.Algebra.Module.SpanRank
+import TauCeti.Algebra.Module.Torsion.PrimaryComponent
+import TauCeti.Analysis.InnerProductSpace.Projection.Basic
+import TauCeti.LinearAlgebra.LinearEquiv.Basic
+import TauCeti.LinearAlgebra.LinearIndependent.Fin
+import TauCeti.LinearAlgebra.Submodule.Compl
+import TauCeti.LinearAlgebra.Submodule.Prod.Index
+import TauCeti.NumberTheory.IntegralLattice.Dyadic.Unimodular
+import TauCeti.NumberTheory.IntegralLattice.Localization.Ideals
+import TauCeti.RingTheory.Ideal.Colon
+import TauCeti.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # S86 Bridge 2: Metaplectic-to-Shimura Factorization, Howe Dual Pairs, and Ternary Realizations
@@ -197,7 +245,7 @@ theorem thetaAutomorphy_mul_mAut_eq {g : Mp2Z} (hg : toSL g ∈ Gamma0 4) (τ τ
 /-- The metaplectic preimage `toSL⁻¹(Γ₀(4)) ≤ Mp₂(ℤ)`. -/
 abbrev MpGamma0Four : Subgroup Mp2Z := (Gamma0 4).comap toSL
 
-private theorem thetaAutomorphy_mul_mAut_ne_zero {g : Mp2Z} (hg : toSL g ∈ Gamma0 4) (τ : ℍ) :
+theorem thetaAutomorphy_mul_mAut_ne_zero {g : Mp2Z} (hg : toSL g ∈ Gamma0 4) (τ : ℍ) :
     thetaAutomorphy (toSL g) τ * mAut 1 g τ ≠ 0 := by
   intro h
   have h8 := thetaAutomorphy_mul_mAut_pow_eight hg τ
@@ -332,7 +380,7 @@ theorem shimuraPhase_inv_pow_smul_weilRep_s_pow_four (hEven : IsEven L) :
     one_pow, one_smul]
 
 /-- Central scalar embedding `ℂˣ →* (Module.End ℂ V)ˣ`. -/
-private noncomputable def scalarEndUnits (V : Type*) [AddCommGroup V] [Module ℂ V] :
+noncomputable def scalarEndUnits (V : Type*) [AddCommGroup V] [Module ℂ V] :
     ℂˣ →* (Module.End ℂ V)ˣ :=
   Units.map (algebraMap ℂ (Module.End ℂ V)).toMonoidHom
 
@@ -393,7 +441,7 @@ theorem rhoShimuraLift_eq_of_toSL_eq (hEven : IsEven L)
       Subtype.ext (eq_mul_of_inv_mul_eq hs4)
     rw [hg, map_mul, rhoShimuraLift_s_pow_four, mul_one]
 
-private noncomputable def chooseMpLift (γ : Gamma0 4) : (Gamma0 4).comap toSL :=
+noncomputable def chooseMpLift (γ : Gamma0 4) : (Gamma0 4).comap toSL :=
   ⟨Classical.choose (toSL_surjective γ.1), by
     rw [Subgroup.mem_comap, Classical.choose_spec (toSL_surjective γ.1)]
     exact γ.2⟩
