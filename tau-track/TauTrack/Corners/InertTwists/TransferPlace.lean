@@ -7,6 +7,44 @@ module
 public import TauTrack.Corners.InertTwists.TransferTrace
 public import TauTrack.Corners.InertTwists.TransferClass
 public import TauTrack.Corners.InertTwists.TransferSquare
+import all Mathlib.Algebra.Algebra.Defs
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.CategoryTheory.Monoidal.CommGrp_
+import all Mathlib.CategoryTheory.Monoidal.Grp
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.GroupTheory.Abelianization.Transfer
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Basic
+import all TauTrack.Corners.InertTwists.TransferClass
+import all TauTrack.Corners.InertTwists.TransferPoints
+import all TauTrack.Corners.InertTwists.TransferTrace
+import all TauTrack.GrossZagier.TunnellClassesOrders
+import all TauTrack.Kolyvagin.DescentConj
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Kolyvagin.SelmerSystem
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.Roots
+import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Finiteness
+import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.FixingSubgroup
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Points
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.NumberTheory.NumberField.ClassNumber.RingEquiv
+import TauCeti.NumberTheory.NumberField.Global.Places.Height
+import TauCeti.NumberTheory.NumberField.Global.Places.Rat
+import TauCeti.NumberTheory.NumberField.InfinitePlace.Mult
+import TauCeti.NumberTheory.NumberField.SUnits.Rat.Basic
+import TauCeti.RingTheory.Semisimple.DoubleCentralizer
+import TauCeti.RingTheory.Unramified.Section.Idempotent
 
 /-!
 # Point conditions are the stabilizer conditions in the transfer sum
