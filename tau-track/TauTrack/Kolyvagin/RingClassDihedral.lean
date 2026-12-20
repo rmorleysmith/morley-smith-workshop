@@ -9,6 +9,82 @@ public import TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Norm.Basic
 public import TauCeti.NumberTheory.NumberField.SplitsCompletely.GaloisClosure
 public import TauCeti.NumberTheory.Padics.HeightOneSpectrum
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+public import TauCeti.RingTheory.Unramified.AlgEquiv
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.FieldTheory.Normal.Defs
+import all Mathlib.Logic.Function.Basic
+import all Mathlib.ModelTheory.Syntax
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.Analysis.InnerProductSpace.HilbertBasis.Projection
+import all TauCeti.CategoryTheory.Exact.Abelian
+import all TauCeti.CategoryTheory.Exact.Projective
+import all TauCeti.FieldTheory.FunctionField.Divisor.Principal
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.FieldTheory.Galois.Restriction
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
+import all TauCeti.Geometry.Symplectic.AlmostComplex
+import all TauCeti.GroupTheory.Abelianization.Transfer
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Cyclic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RingClass.Field
+import all TauCeti.NumberTheory.ClassFieldTheory.Formation.Conjugation
+import all TauCeti.NumberTheory.ClassFieldTheory.Formation.CoprimeNorm
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.NumberTheory.LocalField.InertiaDegree
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosure
+import all TauCeti.NumberTheory.NumberField.Global.Orders.AwayConductor.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
+import all TauCeti.NumberTheory.NumberField.Global.Orders.RayClass
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import all TauCeti.NumberTheory.NumberField.Quadratic.Conjugation.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Basic
+import all TauCeti.RepresentationTheory.RestrictScalars
+import all TauCeti.RepresentationTheory.Subrepresentation
+import all TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import all TauCeti.Topology.PathComponent
+import all TauTrack.FontaineLaffaille.OmegaTwo
+import all TauTrack.Kolyvagin.ChebotarevStep
+import all TauTrack.Kolyvagin.Conjugation
+import all TauTrack.Kolyvagin.DescentConj
+import all TauTrack.Kolyvagin.FiniteSingular
+import all TauTrack.Kolyvagin.LocalAtKolyvaginPrime
+import all TauTrack.Kolyvagin.RingClassTower
+import all TauTrack.S54.Gauss32
+import all TauTrack.S73.RibetWalk
+import all TauTrack.Siegel.Hodge
+import all TauTrack.Szpiro.ShaThree11
+import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic
+import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.On
+import TauCeti.Analysis.Contour.PwC1ImmersionOn
+import TauCeti.Analysis.Contour.Winding.Number.Reverse
+import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.Basic
+import TauCeti.NumberTheory.ArithmeticDirichletSeries.NaturalDensity
+import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Contraction
+import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.Basic
+import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
+import TauCeti.NumberTheory.NumberField.Discriminant.RamifiedSupport.Tower
+import TauCeti.NumberTheory.NumberField.Frobenius.Tower
+import TauCeti.NumberTheory.NumberField.Kummer.SUnitRadical
+import TauCeti.NumberTheory.NumberField.SUnits.Rat.Basic
+import TauCeti.NumberTheory.NumberField.Units.Basic
+import TauCeti.NumberTheory.NumberField.Units.Candidates
 
 /-!
 # Dihedrality, compatible tower generators, transversals, and automatic divisibility
@@ -857,7 +933,7 @@ private theorem finrank_mul_finrank_intermediate {F L : Type*} [Field F] [Field 
 
 omit [NumberField K] in
 /-- Equal intermediate fields `L₁ = L₂` have equal relative degree over any subfield `L₀ ≤ L₁`. -/
-private theorem finrank_comap_of_eq {L₀ L₁ L₂ : IntermediateField K (SeparableClosure K)}
+theorem finrank_comap_of_eq {L₀ L₁ L₂ : IntermediateField K (SeparableClosure K)}
     [FiniteDimensional K L₀] [FiniteDimensional K L₁] [FiniteDimensional K L₂]
     (h : L₁ = L₂) (hle : L₀ ≤ L₁) :
     Module.finrank (L₀.comap L₂.val) L₂ = Module.finrank (L₀.comap L₁.val) L₁ := by
@@ -880,7 +956,7 @@ private theorem finrank_comap_of_eq {L₀ L₁ L₂ : IntermediateField K (Separ
   exact Nat.eq_of_mul_eq_mul_left Module.finrank_pos h2
 
 /-- Helper: `ringClassFieldOf K f₁ = ringClassFieldOf K f₂` when `f₁ = f₂`. -/
-private theorem ringClassFieldOf_congr {f₁ f₂ : ℕ} [NeZero f₁] [NeZero f₂] (h : f₁ = f₂) :
+theorem ringClassFieldOf_congr {f₁ f₂ : ℕ} [NeZero f₁] [NeZero f₂] (h : f₁ = f₂) :
     ringClassFieldOf K f₁ = ringClassFieldOf K f₂ := by
   subst h; rfl
 
@@ -1479,7 +1555,7 @@ section RingClassTransversal
 
 variable {K : Type} [Field K] [NumberField K]
 
-private theorem restrictNormalHom_base_surjective (K : Type) [Field K] [NumberField K] :
+theorem restrictNormalHom_base_surjective (K : Type) [Field K] [NumberField K] :
     Function.Surjective (fun g : AbsoluteGaloisGroup K =>
       (AbelianGal.mulEquiv K (ringClassFieldOf K 1)).symm
         (AlgEquiv.restrictNormalHom (ringClassFieldOf K 1) g)) :=

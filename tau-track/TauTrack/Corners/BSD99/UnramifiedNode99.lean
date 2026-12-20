@@ -8,6 +8,10 @@ public import TauTrack.Corners.BSD99.NodeLang
 public import TauTrack.Corners.BSD99.CuspLang
 public import TauTrack.Unramified.CohomologySplitNode
 public import TauTrack.Kolyvagin.UnramifiedSplitNode
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.SingularReduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 
 /-!
 # Unramified descent classes at a singular reduction

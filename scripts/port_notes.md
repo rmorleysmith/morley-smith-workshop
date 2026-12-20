@@ -30,7 +30,7 @@ Tooling
 ## Rounds
 - Round 1: 35 failing files. Round 2: 24. Round 3: 635 listed (41 build cycles, fixed). Round 4: 22.
   Round 5: 20. Round 6: 13. Round 7: 11. Round 8: 11. Round 9: 13. Round 10: 11. Round 11: 16.
-  Round 12: 16. Round 13: 10. Round 14: 13 (764 of 1857 compiled, rest blocked). Round 15: 5 (777). Round 16: 15 (828). Round 17: 10 (840). Round 18: 10 (862). Round 19: 10 (889). Round 20: 4 (909; LocalInvolution compiled after the other agent's fix). Round 21: 6 (919). Round 22: 7 (931). Round 23: 8 (946). Round 24: 7 (962; LargeImage/Minkowski needed the full closure gap: instance `Module.IsTorsionFree ℚ_[p] (AlgebraicClosure ℚ_[p])` timed out without it, and raising synthInstance heartbeats ran out of 8 GB). Round 25: 7 (984). Lesson: a `@[no_expose]` def (e.g. S56/Sha27ThreeMuEquiv `h1WeilDualAt`) needs `import all` of its module in every file that unfolds it, even through a local wrapper (Szpiro/KummerDual11). Round 26: 9 (1233). Round 27: 3 (1261). Round 28: 5 (1272; Corners/Embeddings/MatrixLift needed the full closure gap for `Matrix.adjugate` simp lemmas).amp; Round 29: 2 (1280). Round 30: 2 (1285). Round 31: 3 (1288; Kolyvagin/FiniteSingular: a TauCeti import brought a public `isElliptic_integralModel_baseChange` that shadowed the file's private one of the same short name — dropped `private`; plus the full closure gap). Round 32: 3 (1291).
+  Round 12: 16. Round 13: 10. Round 14: 13 (764 of 1857 compiled, rest blocked). Round 15: 5 (777). Round 16: 15 (828). Round 17: 10 (840). Round 18: 10 (862). Round 19: 10 (889). Round 20: 4 (909; LocalInvolution compiled after the other agent's fix). Round 21: 6 (919). Round 22: 7 (931). Round 23: 8 (946). Round 24: 7 (962; LargeImage/Minkowski needed the full closure gap: instance `Module.IsTorsionFree ℚ_[p] (AlgebraicClosure ℚ_[p])` timed out without it, and raising synthInstance heartbeats ran out of 8 GB). Round 25: 7 (984). Lesson: a `@[no_expose]` def (e.g. S56/Sha27ThreeMuEquiv `h1WeilDualAt`) needs `import all` of its module in every file that unfolds it, even through a local wrapper (Szpiro/KummerDual11). Round 26: 9 (1233). Round 27: 3 (1261). Round 28: 5 (1272; Corners/Embeddings/MatrixLift needed the full closure gap for `Matrix.adjugate` simp lemmas).amp; Round 29: 2 (1280). Round 30: 2 (1285). Round 31: 3 (1288; Kolyvagin/FiniteSingular: a TauCeti import brought a public `isElliptic_integralModel_baseChange` that shadowed the file's private one of the same short name — dropped `private`; plus the full closure gap). Round 32: 3 (1291). Round 33: 3 (1295).
 - Count script: `/tmp/.../count.py failN.txt` = closure modules neither failing nor importing a failing one.
 
 ## Files left unfixed
@@ -66,6 +66,9 @@ Tooling
 - Corners/Embeddings/GrossLink `optEmbEquivTernSet` (lines 528, 539): `(by rw [x.2.1])` as the argument of
   `.trans` got stuck on a metavariable right-hand side; now `(show <lhs> = <rhs> by rw [x.2.1])` with the
   types written out (same proof).
+- Corners/Embeddings/GrossProp64Trace line 835: `not_isSquare_rat_of_neg` became ambiguous once
+  GrossZagier/GrossGenus's copy lost `private` (class c); qualified as `QuadFieldConj.not_isSquare_rat_of_neg`
+  (the one it resolved to before).
 - `0 • x` reducing to `0` by defeq after `fin_cases` needed `import all` of the module defining the
   cohomology class's ingredients (S56/Sha27ThreeRelaxedReal: ContCohomology.ShortExact).
 - `:= rfl` → `:= by rfl` (class d), 24 proofs, e.g. Braiding/LatticeTheta, BSDLadder/{Newform11,

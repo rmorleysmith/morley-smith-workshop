@@ -832,7 +832,7 @@ theorem grossPoint_heightCoeff_eq_grossTraceRHS {D : ℤ} [NeZero D.natAbs]
       (((ternSet (C.glue j j).S₁ (-D)).ncard : ℚ) / (2 * (C.w j : ℚ))) *
       (r2 (C.glue i j).L m : ℚ) / 2 : ℚ) : ℂ) =
     grossTraceRHS p hD_fund m := by
-  let : Fact (¬ IsSquare (D : ℚ)) := ⟨not_isSquare_rat_of_neg hD_neg⟩
+  let : Fact (¬ IsSquare (D : ℚ)) := ⟨QuadFieldConj.not_isSquare_rat_of_neg hD_neg⟩
   let K := QuadraticAlgebra ℚ (D : ℚ) 0
   have hjac := jacobiSym_eq_neg_one_of_chiD C hD_fund hχp
   let eX := clK_equiv_EmbClassPos C hD_neg hD_fund hjac
