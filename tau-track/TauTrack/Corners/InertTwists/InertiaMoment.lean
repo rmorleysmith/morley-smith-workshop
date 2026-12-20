@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.ReductionKernel
+import all TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
 
 /-!
 # The first moment of an inertia orbit
