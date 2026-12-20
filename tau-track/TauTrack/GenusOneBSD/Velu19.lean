@@ -6,6 +6,10 @@ public import TauTrack.BSDLadder.ShaTwoCremona
 public import TauTrack.BSDBridge.AnalyticCurves
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Isogeny
+import all Mathlib.ModelTheory.Syntax
+import all Mathlib.Tactic.ITauto
+import all Mathlib.Tactic.TermCongr
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Coordinates
 
 /-!
 # Vélu's 3-isogeny `19a3 → 19a1`, rank 0, `Ш(19a1)[2] = 0`, and unconditional `WeakBSD`

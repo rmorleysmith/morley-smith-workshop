@@ -297,7 +297,7 @@ instance isIntegralClosure_factorQuad17 :
       K17 := integralClosure.isIntegralClosure _ _
   exact TauCeti.IsIntegralClosure.tower_bot (A := 𝓞 ℚ)
 
-private theorem isIntegral_algebraMap_factorQuad17
+theorem isIntegral_algebraMap_factorQuad17
     (b : curve17a1Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) factorQuad17) :
     IsIntegral ℤ (algebraMap _ K17 b) :=
   (IsIntegralClosure.isIntegral_iff (R := ℤ)
@@ -2018,7 +2018,7 @@ theorem uI17_notMem_localCondition :
 end OverL
 
 /-- The place `2` of `ℚ` (private to avoid clashing with `Selmer19a3.placeTwo`). -/
-private noncomputable def placeTwo17 : HeightOneSpectrum (𝓞 ℚ) :=
+noncomputable def placeTwo17 : HeightOneSpectrum (𝓞 ℚ) :=
   (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).symm ⟨2, Nat.prime_two⟩
 
 /-- Reduction modulo 16 on the integers of the completion of `ℚ` at 2: `ℤ₂ → ℤ/16`. -/

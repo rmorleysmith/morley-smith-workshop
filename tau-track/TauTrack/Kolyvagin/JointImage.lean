@@ -4,6 +4,23 @@ public import TauTrack.Kolyvagin.RhoBar
 public import TauTrack.Kolyvagin.LocalAtKolyvaginPrime
 public import TauTrack.Kolyvagin.ConjugationAction
 public import TauTrack.LargeImage.SahRestriction
+import all Mathlib.CategoryTheory.Conj
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.Geometry.Symplectic.AlmostComplex
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.Transgression
+import all TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import all TauCeti.Topology.Algebra.Group.TopologicalAbelianization
+import all TauTrack.Cohomology.Parabolic
+import all TauTrack.FontaineLaffaille.OmegaTwo
+import all TauTrack.Kolyvagin.ConjugationAction
+import all TauTrack.Kolyvagin.RhoBar
+import all TauTrack.S54.Gauss32
+import all TauTrack.S56.Sha27ThreeMuLocal
+import all TauTrack.Siegel.Hodge
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
 
 /-!
 # The joint image of two independent classes

@@ -4,6 +4,12 @@ public import TauTrack.Corners.Embeddings.RamifiedPrime
 public import TauTrack.Corners.Trace.ClassGroup
 public import TauTrack.GrossZagier.QuadFieldConj
 public import Mathlib.GroupTheory.GroupAction.Quotient
+import all Mathlib.Algebra.Algebra.Subalgebra.Basic
+import all Mathlib.Algebra.Star.Subalgebra
+import all Mathlib.FieldTheory.IntermediateField.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Field
 
 /-!
 # The unit-conjugation quotient, Atkin–Lehner involution, and free `Pic(O_d)` action
@@ -489,7 +495,7 @@ noncomputable def alEmb (i : Fin h) (φ : OptEmb (C.O i) d hd) :
   ⟨conjAlgHom (alElem C i) (qnrd_alElem_ne_zero C i) φ.1,
     isOptimalEmb_conjAlgHom (qnrd_alElem_ne_zero C i) (conj_alElem_mem_iff C i) φ.2⟩
 
-private theorem alAct_wellDef (i : Fin h) (φ₁ φ₂ : OptEmb (C.O i) d hd)
+theorem alAct_wellDef (i : Fin h) (φ₁ φ₂ : OptEmb (C.O i) d hd)
     (hrel : (embOrbitSetoid C hd i).r φ₁ φ₂) :
     mkEmbClass C hd (alPerm C i) (alEmb C hd i φ₁) =
       mkEmbClass C hd (alPerm C i) (alEmb C hd i φ₂) := by
