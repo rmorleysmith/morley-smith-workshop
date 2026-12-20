@@ -78,16 +78,16 @@ def points389 (i : Fin 2) : (curve389a1.baseChange ℚ).toAffine.Point :=
 
 /-! ### Torsion: the counts modulo 2 and 7 -/
 
-private instance prime_seven : Fact (Nat.Prime 7) := ⟨by norm_num⟩
+instance prime_seven : Fact (Nat.Prime 7) := ⟨by norm_num⟩
 
-private instance prime_seventeen : Fact (Nat.Prime 17) := ⟨by norm_num⟩
+instance prime_seventeen : Fact (Nat.Prime 17) := ⟨by norm_num⟩
 
-private instance elliptic389_zmod_two :
+instance elliptic389_zmod_two :
     (curve389a1.map (Int.castRingHom (ZMod 2))).IsElliptic := by
   rw [isElliptic_iff]
   decide
 
-private instance elliptic389_zmod_seven :
+instance elliptic389_zmod_seven :
     (curve389a1.map (Int.castRingHom (ZMod 7))).IsElliptic := by
   rw [isElliptic_iff]
   decide

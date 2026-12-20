@@ -68,7 +68,7 @@ theorem twist_curve99 : varId • curve11a3.quadraticTwistOf 1 1 = curve99 := by
   ext <;> simp [varId, quadraticTwistOf, variableChange_a₁, variableChange_a₂, variableChange_a₃,
     variableChange_a₄, variableChange_a₆]
 
-private instance prime_two : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+instance prime_two : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
 /-- The traces modulo 2: `a₂(E₉₉) = 2 = χ₋₃(2) a₂(11a3)`. -/
 theorem frobeniusTrace_two :

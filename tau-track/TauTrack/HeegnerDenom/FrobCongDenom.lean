@@ -383,7 +383,7 @@ def DenomBaseOne.ofEtaUnit {N : ℕ} [Fact N.Prime] [NeZero N] {W : WeierstrassC
 
 private def W_triv : WeierstrassCurve ℚ := ⟨0, 0, 1, 0, 0⟩
 
-private instance : W_triv.IsElliptic := by
+instance : W_triv.IsElliptic := by
   rw [WeierstrassCurve.isElliptic_iff]
   have hΔ : W_triv.Δ = -27 := by
     simp [W_triv, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,

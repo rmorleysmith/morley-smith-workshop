@@ -57,7 +57,7 @@ theorem not_dvd_Δ_curve11a2 (p : ℕ) (hp : p.Prime) (h11 : p ≠ 11) : ¬ (p :
   intro h
   exact h11 ((Nat.prime_dvd_prime_iff_eq hp (by norm_num)).mp (hp.dvd_of_dvd_pow h))
 
-private instance fact_prime_two : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+instance fact_prime_two : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
 theorem frobeniusTrace_two_twist11_zero :
     ((curve11a2.quadraticTwistOf 1 0).map (Int.castRingHom (ZMod 2))).frobeniusTrace =

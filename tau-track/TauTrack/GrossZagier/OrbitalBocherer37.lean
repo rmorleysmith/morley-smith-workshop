@@ -304,7 +304,7 @@ theorem embC_heegner_eq_zero :
 
 /-! ### Inert vs Split Heegner Discriminants at Level `37` & `L(cusp37b ⊗ χ_D, 1) ≠ 0` -/
 
-private instance instFactPrime37 : Fact (Nat.Prime 37) := ⟨by decide⟩
+instance instFactPrime37 : Fact (Nat.Prime 37) := ⟨by decide⟩
 
 private theorem chiD_37_eq_neg_one_of_not_isSquare {D : ℤ} (hD : Int.IsFundamentalDiscr D)
     (hnsq : ¬IsSquare (D : ZMod 37)) :

@@ -603,7 +603,7 @@ private lemma ne_one_of_odd {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q}
   rw [h1] at hodd
   exact DirichletCharacter.Odd.not_even 1 hodd DirichletCharacter.even_one
 
-private instance neZero_div_of_mem_divisors {N : ℕ} [NeZero N] (t : {x // x ∈ N.divisors}) :
+instance neZero_div_of_mem_divisors {N : ℕ} [NeZero N] (t : {x // x ∈ N.divisors}) :
     NeZero (N / (t : ℕ)) :=
   ⟨(Nat.div_pos (Nat.le_of_dvd (NeZero.pos N) (Nat.dvd_of_mem_divisors t.2))
     (Nat.pos_of_mem_divisors t.2)).ne'⟩
@@ -2416,7 +2416,7 @@ section RankinSelbergContinuation
 
 /-! ### Cosets of `Γ̄₀(M)` for general level `M` -/
 
-private instance finiteIndex_Gamma0bar (M : ℕ) [NeZero M] : (Gamma0bar M).FiniteIndex := by
+instance finiteIndex_Gamma0bar (M : ℕ) [NeZero M] : (Gamma0bar M).FiniteIndex := by
   refine ⟨fun h ↦ ?_⟩
   have hd := Subgroup.index_map_dvd (Gamma0 M) (QuotientGroup.mk'_surjective
     (Subgroup.center SL(2, ℤ)))

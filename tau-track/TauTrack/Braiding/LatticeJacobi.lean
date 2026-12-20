@@ -4,6 +4,34 @@ public import TauTrack.Braiding.RankOneCondense
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.E8
 public import TauTrack.Siegel.ThetaCoupled
 public import TauTrack.Siegel.JacobiIndexOne
+import all TauCeti.Algebra.DirectSum.Internal
+import all TauCeti.Algebra.Module.ZLattice.Determinant
+import all TauCeti.Algebra.Module.ZLattice.Dual
+import all TauCeti.Algebra.Module.ZLattice.Integral
+import all TauCeti.Algebra.Module.ZLattice.Shell
+import all TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
+import all TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
+import all TauCeti.Geometry.Manifold.ExtChartAt
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Group
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeE.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Unimodular
+import all TauCeti.NumberTheory.ModularForms.ThetaSeries.Basic
+import all TauCeti.NumberTheory.ModularForms.ThetaSeries.DiscriminantGroup
+import all TauTrack.Braiding.LatticeTheta
+import all TauTrack.Braiding.Metaplectic
+import all TauTrack.Braiding.RankOneCondense
+import all TauTrack.S54.Gauss32
+import all TauTrack.S73.LatticeShells
+import all TauTrack.Siegel.JacobiForm
+import all TauTrack.Siegel.JacobiIndexOne
+import all TauTrack.Siegel.MaassLift
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import all TauTrack.Siegel.ThetaCoupled
 
 /-!
 # Jacobi theta functions of lattice index (S76)

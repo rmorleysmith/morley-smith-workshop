@@ -2,6 +2,57 @@ module
 
 public import TauTrack.FontaineLaffaille.SupersingularCurve
 public import TauTrack.FontaineLaffaille.PeriodFrob
+import all Mathlib.Algebra.Group.Hom.Defs
+import all Mathlib.Algebra.Group.Subgroup.Defs
+import all Mathlib.Algebra.Polynomial.Eval.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.NumberTheory.Padics.Complex
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Basic
+import all TauCeti.Algebra.Category.FilteredFrobeniusModule.Concentrated
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.AdicPoint
+import all TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Hom
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Supersingular
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
+import all TauCeti.NumberTheory.Padics.MultiplicativeCompletion.LayerTateModule.Basic
+import all TauCeti.NumberTheory.Padics.RingHoms
+import all TauCeti.RingTheory.FormalGroup.Height.Basic
+import all TauCeti.RingTheory.FormalGroup.NSMul.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauCeti.Topology.PathComponent
+import all TauTrack.FontaineLaffaille.OmegaTwo
+import all TauTrack.FontaineLaffaille.SupersingularFormal
+import all TauTrack.FontaineLaffaille.TateModel
+import all TauTrack.FontaineLaffaille.WildGalois
+import all TauTrack.FontaineLaffaille.WildPeriod
+import all TauTrack.GaloisSelmer.FLRankOne
+import Mathlib.Algebra.Homology.ShortComplex.Homology
+import Mathlib.CategoryTheory.Category.Pairwise
+import Mathlib.CategoryTheory.ComposableArrows.Basic
+import Mathlib.CategoryTheory.Limits.Bicones
+import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Tactic.CategoryTheory.BicategoricalComp
+import Mathlib.Tactic.CategoryTheory.MonoidalComp
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basic
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Majorized
+import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Predicates
+import Mathlib.Tactic.Echelon.Core
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Place
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapEquiv
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TwoTorsion
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Unimodular
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Data.ZMod.OrderOf
 
 /-!
 # Good ordinary reduction: the connected part `Ê[p] ↪ T*(M_1(−ā⁻¹))`

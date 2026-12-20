@@ -57,7 +57,7 @@ section DeepArgumentAssembly
 
 variable {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K]
 
-private instance finite_selmerSpacePow_inst {W : WeierstrassCurve ℚ} [W.IsElliptic]
+instance finite_selmerSpacePow_inst {W : WeierstrassCurve ℚ} [W.IsElliptic]
     {p : ℕ} [hp : Fact p.Prime] (M : ℕ) : Finite (selmerSpacePow (K := K) W p M) := by
   have : NeZero (p ^ M) := ⟨pow_ne_zero M hp.out.ne_zero⟩
   have : Finite ((W⁄K).selmerGroup (placeEmb (K := K)) (p ^ M)) :=

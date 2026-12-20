@@ -161,8 +161,8 @@ theorem finrank_pos_of_not_isOfFinAddOrder {E : WeierstrassCurve ℚ} [E.IsEllip
 
 /-! ### The four points -/
 
-private instance : Fact (Nat.Prime 5) := ⟨by norm_num⟩
-private instance : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+instance : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+instance : Fact (Nat.Prime 13) := ⟨by norm_num⟩
 
 /-- The discriminant of the twist is prime to `p` when `p` is prime to `2·11·D`. -/
 private theorem isCoprime_Δ {p : ℕ} {D : ℤ} (h : Nat.Coprime p (2 * 11 * D.natAbs)) :

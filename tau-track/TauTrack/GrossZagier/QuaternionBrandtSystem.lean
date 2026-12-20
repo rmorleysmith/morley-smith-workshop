@@ -850,8 +850,8 @@ end Level37Realization
 
 section BrandtSystem11
 
-private instance : Finite O1ˣ := Nat.finite_of_card_ne_zero (by rw [card_units_O1]; norm_num)
-private instance : Finite O2ˣ := Nat.finite_of_card_ne_zero (by rw [card_units_O2]; norm_num)
+instance : Finite O1ˣ := Nat.finite_of_card_ne_zero (by rw [card_units_O1]; norm_num)
+instance : Finite O2ˣ := Nat.finite_of_card_ne_zero (by rw [card_units_O2]; norm_num)
 
 private theorem nrd_unit_O1 (u : O1ˣ) : nrd ((u : O1) : B11) = 1 :=
   (unitsEquivNrdOne O1 (fun _ h ↦ star_mem_O1 h) (fun _ h ↦ nrd_mem_nat_O1 h) u).2
@@ -1082,10 +1082,10 @@ open _root_.TauTrack.GrossZagier.TunnellQuaternions (gramR1 gramR2 gramI12 eis32
   representationNumber_relation32 brandt32M eta32FormGamma0 qExpansion_eta32FormGamma0_coeff
   card_units_R1 card_units_R2 isUnit_R1_iff isUnit_R2_iff I12_mul_R1_mem)
 
-private instance : Finite TunnellQuaternions.R1ˣ :=
+instance : Finite TunnellQuaternions.R1ˣ :=
   Nat.finite_of_card_ne_zero (by rw [card_units_R1]; norm_num)
 
-private instance : Finite TunnellQuaternions.R2ˣ :=
+instance : Finite TunnellQuaternions.R2ˣ :=
   Nat.finite_of_card_ne_zero (by rw [card_units_R2]; norm_num)
 
 private theorem nrd_unit_R1_32 (u : TunnellQuaternions.R1.toSubringˣ) :
@@ -1120,10 +1120,10 @@ private def unitsToSubringEquiv32_R2 :
   left_inv _ := rfl
   right_inv _ := rfl
 
-private instance : Finite TunnellQuaternions.R1.toSubringˣ :=
+instance : Finite TunnellQuaternions.R1.toSubringˣ :=
   Finite.of_equiv _ unitsToSubringEquiv32_R1
 
-private instance : Finite TunnellQuaternions.R2.toSubringˣ :=
+instance : Finite TunnellQuaternions.R2.toSubringˣ :=
   Finite.of_equiv _ unitsToSubringEquiv32_R2
 
 /-- **`6 ∣ r_{R₁}(2m)`** for every `m ≥ 1` at level `32`, from `#R₁ˣ = 6` acting freely on

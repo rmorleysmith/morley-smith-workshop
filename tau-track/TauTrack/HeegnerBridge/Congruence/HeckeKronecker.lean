@@ -6,6 +6,13 @@ module
 
 public import TauTrack.HeegnerBridge.Congruence.BoundedDenom
 public import TauTrack.HeegnerBridge.Congruence.CyclotomicDescent
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Tactic.IntervalCases
+import all Mathlib.Tactic.Ring.Common
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.MatrixModule
+import all TauTrack.HeegnerBridge.CMValues
 
 /-!
 # Level-free Kronecker quotient and universal integrality at Heegner points

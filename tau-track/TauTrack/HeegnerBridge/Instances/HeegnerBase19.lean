@@ -49,7 +49,7 @@ namespace TauTrack.HeegnerBridge.Instances
 attribute [local instance] TauTrack.Index11.fact_neg2
 attribute [local instance] TauTrack.Kolyvagin.isGalois_Kneg2 TauTrack.Kolyvagin.isTotallyComplex_Kneg2
 
-private instance fact_prime_19 : Fact (Nat.Prime 19) := ⟨Level19.prime_19⟩
+instance fact_prime_19 : Fact (Nat.Prime 19) := ⟨Level19.prime_19⟩
 
 /-! ## Explicit `Kneg2`-rational point `yK19 = (−1 − ω, −3 − 2ω)` on `19a1` -/
 

@@ -411,7 +411,7 @@ open TauTrack.BSDLadder.Kronecker (Cert)
 
 abbrev Γ0N (N : ℕ) : Subgroup (GL (Fin 2) ℝ) := (Gamma0 N).map (mapGL ℝ)
 
-private instance instHasDetOneΓ0N (N : ℕ) : (Γ0N N).HasDetOne where
+instance instHasDetOneΓ0N (N : ℕ) : (Γ0N N).HasDetOne where
   det_eq := by rintro _ ⟨γ, _, rfl⟩; simp
 
 /-! ## 2. The symmetric weight-12 eta form `E₀(τ) = η(τ)¹² η(Nτ)¹²` -/

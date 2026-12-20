@@ -110,7 +110,7 @@ theorem isGlobalMinimal_twist17 {t n : ℤ} [(E17Q.quadraticTwistOf (t : ℚ) (n
   convert h using 1
   rw [one_smul, baseChange_twist17]
 
-private instance fact_prime_two : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+instance fact_prime_two : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
 theorem frobeniusTrace_two_twist17_zero :
     ((curve17a1.quadraticTwistOf 1 0).map (Int.castRingHom (ZMod 2))).frobeniusTrace =
@@ -633,7 +633,7 @@ theorem isGlobalMinimal_twist19 {t n : ℤ} [(E19Q.quadraticTwistOf (t : ℚ) (n
   convert h using 1
   rw [one_smul, baseChange_twist19]
 
-private instance fact_prime_two : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+instance fact_prime_two : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
 theorem frobeniusTrace_two_twist19_zero :
     ((curve19a1.quadraticTwistOf 1 0).map (Int.castRingHom (ZMod 2))).frobeniusTrace =

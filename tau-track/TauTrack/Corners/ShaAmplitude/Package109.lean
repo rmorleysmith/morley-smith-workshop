@@ -83,7 +83,7 @@ theorem isGlobalMinimal_twist109 {t n : ℤ} [(E109Q.quadraticTwistOf (t : ℚ) 
   convert h using 1
   rw [one_smul, baseChange_twist109]
 
-private instance fact_prime_two : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+instance fact_prime_two : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
 theorem frobeniusTrace_two_twist109_zero :
     ((curve109a1.quadraticTwistOf 1 0).map (Int.castRingHom (ZMod 2))).frobeniusTrace =

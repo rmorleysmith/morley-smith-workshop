@@ -77,18 +77,18 @@ def points5077 (i : Fin 3) : (curve5077a1.baseChange ℚ).toAffine.Point :=
 
 /-! ### Torsion: the counts modulo 2 and 3 -/
 
-private instance prime_five' : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+instance prime_five' : Fact (Nat.Prime 5) := ⟨by norm_num⟩
 
-private instance prime_eleven : Fact (Nat.Prime 11) := ⟨by norm_num⟩
+instance prime_eleven : Fact (Nat.Prime 11) := ⟨by norm_num⟩
 
-private instance prime_thirteen : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+instance prime_thirteen : Fact (Nat.Prime 13) := ⟨by norm_num⟩
 
-private instance elliptic5077_zmod_two :
+instance elliptic5077_zmod_two :
     (curve5077a1.map (Int.castRingHom (ZMod 2))).IsElliptic := by
   rw [isElliptic_iff]
   decide
 
-private instance elliptic5077_zmod_three :
+instance elliptic5077_zmod_three :
     (curve5077a1.map (Int.castRingHom (ZMod 3))).IsElliptic := by
   rw [isElliptic_iff]
   decide
@@ -245,12 +245,12 @@ theorem three_le_finrank_point_curve5077a1 :
 
 /-! ### The curve 37a1 -/
 
-private instance elliptic37_zmod_two :
+instance elliptic37_zmod_two :
     (curve37a1.map (Int.castRingHom (ZMod 2))).IsElliptic := by
   rw [isElliptic_iff]
   decide
 
-private instance elliptic37_zmod_three :
+instance elliptic37_zmod_three :
     (curve37a1.map (Int.castRingHom (ZMod 3))).IsElliptic := by
   rw [isElliptic_iff]
   decide

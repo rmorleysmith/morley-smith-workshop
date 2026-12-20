@@ -353,7 +353,7 @@ theorem twistSum_four (ψ : DirichletCharacter ℂ 4) (hψ : ∀ k : ℕ, k < 4 
 
 section Seven
 
-private instance fact_prime_seven : Fact (Nat.Prime 7) := ⟨by norm_num⟩
+instance fact_prime_seven : Fact (Nat.Prime 7) := ⟨by norm_num⟩
 
 variable (ψ : DirichletCharacter ℂ 7) (h3 : ψ 3 = -1)
 

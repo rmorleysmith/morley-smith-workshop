@@ -166,7 +166,7 @@ section DummyBaseOne
 
 private def W_triv_h : WeierstrassCurve ℚ := ⟨0, 0, 1, 0, 0⟩
 
-private instance : W_triv_h.IsElliptic := by
+instance : W_triv_h.IsElliptic := by
   refine ⟨⟨(-27 : ℚ), (-27 : ℚ)⁻¹, by norm_num, by norm_num⟩, ?_⟩
   show ((-27 : ℚ) : ℚ) = W_triv_h.Δ
   norm_num [W_triv_h, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
