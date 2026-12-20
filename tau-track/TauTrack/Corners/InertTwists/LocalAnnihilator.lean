@@ -5,6 +5,37 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Corners.InertTwists.FrobMoment
+import all Mathlib.Algebra.Group.Subgroup.Ker
+import all Mathlib.Algebra.Group.Subgroup.Map
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import all TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosure
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.LocalGlobal.FinitePadicExtension
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauTrack.Corners.InertTwists.ReductionKernel
+import all TauTrack.GrossZagier.TunnellClassesOrders
+import all TauTrack.Heegner.MainTheoremCM
+import all TauTrack.Kolyvagin.DerivativeInvariance
+import all TauTrack.Kolyvagin.FiniteSingular
+import all TauTrack.Kolyvagin.HeegnerSystem
+import all TauTrack.Kolyvagin.KolyvaginPrime
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.KolyvaginDeep.KolyvaginPlacePow
+import all TauTrack.S54.Gauss32
+import all TauTrack.Szpiro.SelmerDual11
 
 /-!
 # Annihilators across a Kolyvagin edge
@@ -198,7 +229,9 @@ theorem kill_child_of_kill_parent {M N : ℕ}
       Nat.prime_two).mp h))).pow_left M
   apply kill_local_of_red_Q H (localization ℓ.w) hA hm hpM_res hodd hq hgI hgres (hcyc g hgres)
   refine ⟨F, hFfin, d • Q_F, ?_, ?_⟩
-  · change Affine.Point.reductionHom (valuation F) (d • Q_F) = 0
+  · suffices key : Affine.Point.reductionHom (valuation F) (d • Q_F) = 0 by
+      convert (AddMonoidHom.mem_ker (f := Affine.Point.reductionHom (valuation F))).mpr key using 2
+      first | (simp only [SetLike.mem_coe]; done) | (simp only [SetLike.mem_coe]; exact iff_of_eq (by congr; all_goals exact Subsingleton.elim _ _)) | (simp only [SetLike.mem_coe]; exact iff_of_eq (by congr 1 <;> congr 1 <;> congr 1 <;> exact Subsingleton.elim _ _))
     apply red_zero_of_quadFrob_combo ((W⁄K)⁄Kw) C hKw_red F D'_F P₀ (m' : ℤ) a' hDF_red
     let red := (AddEquiv.cast (M := fun V : WeierstrassCurve 𝓀[Kw] ↦ V.toAffine.Point)
       hKw_red).toAddMonoidHom.comp (Affine.Point.reductionHom (valuation Kw))
