@@ -91,20 +91,22 @@ six files of definitions. Two are replaced.
 * **`FormalConjecturesForMathlib/RepresentationTheory/Homological/ContCohomology/Sha.lean`.**
   This is upstream's copy of a Mathlib file that its own Mathlib does not have yet. This
   package's Mathlib has the file, and Lean does not import two declarations of one name. The
-  script verifies that the two files have the same code from `namespace ContinuousCohomology` to
-  the end, and replaces upstream's copy by an import of Mathlib's file.
+  script verifies that the two files have the same code once comments, docstrings, blank lines
+  and import lines are removed, and replaces upstream's copy by an import of Mathlib's file.
 * **`FormalConjecturesUtil.lean`.** Upstream's file imports all of Mathlib, all of
   `FormalConjecturesForMathlib` and eleven linters. The script replaces it by a file that imports
   all of Mathlib, the six elliptic-curve files of `FormalConjecturesForMathlib` and upstream's
   attribute file `FormalConjecturesUtil/Attributes/Basic.lean`. The rest of
-  `FormalConjecturesForMathlib` is not compiled.
+  `FormalConjecturesForMathlib` and the linters are not compiled, so the upstream constants in
+  the comparison are those of this reduced build.
 
 ## Why the bridge is a separate check
 
 `lake build` does not compile `Bridge.lean`, and the modules that prove this package's theorems
 do not import upstream's files. Upstream's `GlobalPeriod.lean` and Tau Ceti each declare a
 constant named `WeierstrassCurve.realPeriod`, so the two cannot be imported together.
-`Statements.lean` imports neither, and upstream's files can be imported next to it. The check
+`Statements.lean` imports nothing from upstream, and from Tau Ceti only its Mordell–Weil module,
+which does not declare that constant; so upstream's files can be imported next to it. The check
 therefore has two parts about one compiled file: the library proves
 `FormalConjectures.StrongBSD W` for a curve `W`, and the bridge proves
 `FormalConjectures.StrongBSD E ↔ NumberField.StrongBSD E` for every `E`.

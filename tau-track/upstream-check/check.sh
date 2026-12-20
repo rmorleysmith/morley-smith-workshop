@@ -8,7 +8,7 @@
 #   0. build TauTrack.BSDBridge.Statements with lake;
 #   1. fetch thirteen upstream files at the commit;
 #   2. make the two substitutions described below;
-#   3. compile the other eleven upstream files, unchanged, with this repository's Lean and
+#   3. compile the thirteen files, eleven of them unchanged, with this repository's Lean and
 #      Mathlib, ending with FormalConjectures/Millennium/BSD.lean;
 #   4. compile Bridge.lean against them and against the compiled Statements.lean.
 #
@@ -16,14 +16,15 @@
 #   a. Upstream's FormalConjecturesForMathlib/RepresentationTheory/Homological/ContCohomology/
 #      Sha.lean is a copy of a Mathlib file that upstream's older Mathlib lacks. This repository's
 #      Mathlib has that file, and Lean does not import the same declaration twice. The script
-#      verifies that the two files have the same code and replaces upstream's copy by an import
-#      of Mathlib's file.
+#      verifies that the two files have the same code once comments, docstrings, blank lines
+#      and import lines are removed, and replaces upstream's copy by an import of Mathlib's
+#      file.
 #   b. Upstream's FormalConjecturesUtil.lean imports all of Mathlib, all of
 #      FormalConjecturesForMathlib and eleven linters. The script replaces it by a file importing
 #      all of Mathlib, the six elliptic-curve definition files of FormalConjecturesForMathlib and
 #      upstream's attribute file, which is what the three statement files use.
 #
-# Needs curl and a few GB of memory for each Lean process; run it under a memory cap on a
+# Needs curl, python3 and a few GB of memory for each Lean process; run it under a memory cap on a
 # small machine.
 set -euo pipefail
 
@@ -63,10 +64,23 @@ done
 
 echo "2a. upstream's copy of ContCohomology/Sha.lean against Mathlib's"
 MATHLIB_SHA="$ROOT/.lake/packages/mathlib/Mathlib/RepresentationTheory/Homological/ContCohomology/Sha.lean"
-body() { sed -n '/^namespace ContinuousCohomology/,$p' "$1"; }
-diff <(body "$WORK/src/$SHA.lean") <(body "$MATHLIB_SHA") > /dev/null \
-  || { echo "   FAIL: the two files differ after 'namespace ContinuousCohomology'"; exit 1; }
-echo "   identical from 'namespace ContinuousCohomology' to the end ($(body "$MATHLIB_SHA" | wc -l) lines)"
+code() {  # the file without comments, docstrings, blank lines and import lines
+  python3 -c '
+import re, sys
+s = re.sub(r"/-.*?-/", "", open(sys.argv[1]).read(), flags=re.S)
+for line in s.splitlines():
+    t = line.strip()
+    if t and not t.startswith("--") and not re.match(r"(public\s+)?(meta\s+)?import\s", t):
+        print(line.rstrip())
+' "$1"
+}
+code "$WORK/src/$SHA.lean" > "$WORK/sha.upstream"
+code "$MATHLIB_SHA" > "$WORK/sha.mathlib"
+[ "$(grep -c "tateShafarevich" "$WORK/sha.mathlib")" -ge 1 ] && [ "$(wc -l < "$WORK/sha.mathlib")" -ge 10 ] \
+  || { echo "   FAIL: nothing to compare"; exit 1; }
+diff "$WORK/sha.upstream" "$WORK/sha.mathlib" > "$WORK/sha.diff" \
+  || { cat "$WORK/sha.diff"; echo "   FAIL: the two files differ in code"; exit 1; }
+echo "   same code: $(wc -l < "$WORK/sha.mathlib") lines after removing comments, docstrings and import lines"
 printf 'module\n\npublic import Mathlib.RepresentationTheory.Homological.ContCohomology.Sha\n' > "$WORK/src/$SHA.lean"
 
 echo "2b. a reduced FormalConjecturesUtil.lean"

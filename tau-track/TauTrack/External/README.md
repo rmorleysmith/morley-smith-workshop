@@ -158,7 +158,7 @@ Notes.
 
 ## The members with q < 3000
 
-The conditions are q ≥ 5, q ∤ a_q(E) and N ∤ B.
+The conditions are q ≥ 5, q ∤ a_q(E) and N ∤ B. No member with q < 3000 has N ∣ B.
 [`scripts/criterion_table.py`](scripts/criterion_table.py) counts points to obtain a_q(E) and
 reads B from the workshop's amplitude table.
 

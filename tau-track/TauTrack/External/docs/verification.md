@@ -50,10 +50,10 @@ section 4 records that the proofs use no axiom beyond Lean's three standard ones
 
 | Proposition | Content, in analytic rank zero | Source |
 |---|---|---|
-| `KatoBound` | Ш(E) is finite, and v_p(#Ш · ∏c_v) ≤ v_p(L(E,1)/Ω_E · #E(ℚ)_tors²) at an odd prime p of non-additive reduction with surjective mod p representation | K. Kato, Astérisque 295 (2004); in the form of Theorem 8.1 of Stein–Wuthrich, Math. Comp. 82 (2013) |
-| `OrdinaryFormula` | equality of the two valuations at an odd prime p of good ordinary reduction, with surjective mod p representation and a prime ℓ ≠ p of multiplicative reduction with p ∤ v_ℓ(Δ_min) | Skinner–Urban, Invent. Math. 195 (2014), Theorem 2 (a) |
-| `SupersingularFormula` | equality at an odd prime p of good reduction with a_p = 0, for a quadratic twist, prime to the conductor and to p, of a semistable curve | Burungale–Skinner–Tian–Wan, arXiv:2409.01350v2, Corollary 10.2; a preprint |
-| `AdditiveTwistFormula` | equality at a prime p ≥ 5 dividing the discriminant of the twist, for a quadratic twist, prime to the conductor, of a semistable curve ordinary at p, with surjective mod p representation | Banwait–Huang, arXiv:2601.16044v3, Proposition 2.9; a preprint |
+| `KatoBound` | Ш(E) is finite, and v_p(#Ш · ∏c_v) ≤ v_p(L(E,1)/Ω_E · #E(ℚ)_tors²) at an odd prime p of non-additive reduction at which the mod p representation of E is surjective | K. Kato, Astérisque 295 (2004); in the form of Theorem 8.1 of Stein–Wuthrich, Math. Comp. 82 (2013) |
+| `OrdinaryFormula` | v_p(L(E,1)/Ω_E) = v_p(#Ш · ∏c_v), with no torsion term, at an odd prime p of good ordinary reduction at which the mod p representation of E is surjective, when E has a prime ℓ ≠ p of multiplicative reduction with p ∤ v_ℓ(Δ_min); Ш(E) finite is a hypothesis | Skinner–Urban, Invent. Math. 195 (2014), Theorem 2 (a) |
+| `SupersingularFormula` | the same equality for W at an odd prime p, where W is the twist of a semistable curve E by a fundamental discriminant D ≠ 1 all of whose prime divisors are primes of good reduction of E, p is a prime of good reduction of E with a_p(E) = 0, and p ∤ D; Ш(W) finite is a hypothesis | Burungale–Skinner–Tian–Wan, arXiv:2409.01350v2, Corollary 10.2; a preprint |
+| `AdditiveTwistFormula` | v_p(L(W,1)/Ω_W · #W(ℚ)_tors²) = v_p(#Ш · ∏c_v), with the torsion term, at a prime p ≥ 5 dividing D, for W the twist of a semistable curve E as in the row above, with E ordinary at p and the mod p representation of the twist W surjective; Ш(W) finite is a hypothesis | Banwait–Huang, arXiv:2601.16044v3, Proposition 2.9; a preprint |
 
 The docstrings of `Sources.lean` record the conventions, the places where a Lean hypothesis is
 stronger than its source's, and how two clauses of Corollary 10.2 are read. The
@@ -86,8 +86,10 @@ not timed for this record: the build of section 4 reused compiled files of the m
 
 Lean `v4.37.0-rc1` (commit `0b77e12952ad39077d80d8bd6b66d601f225c321`), Mathlib
 `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`, Tau Ceti `0ebf08ec8a2f791cb80fa2005a6d3d923eb5a571`,
-on x86-64 Linux. The checkers are the binaries shipped with that Lean toolchain. Every process
-ran under a memory cap.
+on x86-64 Linux. `leanchecker-paranoid`, `leanexport`, `con-leche`, `con-ron` and `nanoda_bin`
+are the binaries in the `bin` directory of the installed toolchain
+`leanprover/lean4:v4.37.0-rc1`; the versions given are those the tools report. Every process ran
+under a memory cap.
 
 | Check | What it does | Result |
 |---|---|---|
@@ -95,11 +97,11 @@ ran under a memory cap.
 | `#print axioms` on the fourteen theorems of `Headline.lean` | lists every axiom a proof depends on | `propext`, `Classical.choice`, `Quot.sound` for each |
 | `leanchecker-paranoid TauTrack.External.Headline` | replays the declarations of the compiled module through the kernel | @@PARANOID@@ |
 | `leanexport` (lean4export 3.1.0) of the fourteen theorems with everything they depend on | writes the proof terms in a format that other checkers read | 3,117,326,732 bytes; three axiom records, the three above |
-| `con-leche` on that export, in its default `--verified` mode | a checker for export files; its help text describes this mode as the one its soundness theorem covers | @@CONLECHE@@ |
+| `con-leche` on that export, in its default `--verified` mode | a checker for export files; its help text describes this mode as the one its soundness theorem covers | accepted 199,339 declarations |
 | `nanoda` 0.4.31 on that export, with the three axioms as the only ones permitted | an implementation of the Lean kernel in Rust | @@NANODA@@ |
-| `upstream-check/check.sh` | compiles upstream's `BSD.lean` and proves the statements of section 5 | all checks passed |
+| `upstream-check/check.sh` | compiles upstream's `BSD.lean`, with two of the files it imports replaced, and proves the statements of section 5 | all checks passed |
 
-A fourth checker shipped with the toolchain, `con-ron`, was not run on this export. On an
+A fourth checker in the same directory, `con-ron`, was not run on this export. On an
 export of the same kind and 2.6 GB it was stopped by the memory cap at 16 GB and again at 28 GB;
 it reported no error before being stopped.
 
@@ -116,8 +118,8 @@ Other exports checked on the same day, with the same tools:
 [`BSDBridge/Statements.lean`](../../BSDBridge/Statements.lean), which restates the definitions
 of [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
 The folder [`upstream-check`](../../../upstream-check/README.md) compiles upstream's
-`FormalConjectures/Millennium/BSD.lean`, unchanged, with this package's Lean and Mathlib, and
-proves in Lean that
+`FormalConjectures/Millennium/BSD.lean`, itself unchanged and with two of the files it imports
+replaced, with this package's Lean and Mathlib, and proves in Lean that
 
     FormalConjectures.StrongBSD E  ↔  WeierstrassCurve.Affine.NumberField.StrongBSD E
 
@@ -188,9 +190,12 @@ tested.
 * The members with q = 3, and the members of level 17 with q ≡ 3 (mod 8) at which 17a1 is
   supersingular, are covered by the statements with no hypotheses only. Among the 444 members
   with q < 3000 these are nine.
-* A checker verifies proofs. What the definitions in a statement mean, the amplitude and the
-  model of the twist among them, is settled by reading the definitions:
-  `amp17`, `amp73`, `amp89`, `amp113` in `Corners/ShaAmplitude`, and `quadraticTwistOf` in Tau
-  Ceti.
+* A checker verifies proofs. What the definitions in a statement mean is settled by reading the
+  definitions. The check of section 5 covers `WeakBSD`, `StrongBSD` and the definitions behind
+  them, the Tate–Shafarevich group included. It does not cover the amplitudes `amp17`, `amp73`,
+  `amp89`, `amp113` (`Corners/ShaAmplitude`); Tau Ceti's `quadraticTwistOf`, `LFunction` and
+  `minimalRealPeriod`, which the field `central` of `Unconditional` uses; or the notions in which
+  the four cited propositions are stated: Tau Ceti's `sha` and `tamagawaProduct`,
+  `RhoBarSurjective`, and the reduction types and trace of `Vocabulary.lean`.
 * The amplitude is evaluated in Lean for the ten members of `Examples.lean`. The table of the
   members with q < 3000 in the README is computed by a script outside Lean.

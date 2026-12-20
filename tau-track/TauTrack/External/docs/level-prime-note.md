@@ -2,8 +2,14 @@
 
 Write $p=N$, $m=v_p(B)>0$, $W=E^{(-q)}$ and $N_W$ for its conductor.
 The [family results](../README.md) give
-$L(W,1)/\Omega_W=B^2$, finite Ш, surjective residual image and Tamagawa product 4.
+$L(W,1)/\Omega_W=B^2$, finite Ш, surjective residual image at every odd prime, $p$ included
+(`ArithmeticFactors.image`), and Tamagawa product 4.
 The missing inequality is $v_p(\#\text{Ш})\ge 2m$. This review adds no Lean input.
+
+The note is by ChatGPT (20 December 2026). The summaries of the three sources and the deduction
+in the second section are the note's reading of them and were not checked against the sources a
+second time. The integer computations of the last section were repeated independently on the
+same day in exact integer arithmetic, with the same values.
 
 ## Candidate results
 
@@ -29,11 +35,12 @@ The missing inequality is $v_p(\#\text{Ш})\ge 2m$. This review adds no Lean inp
 
 Kim’s §§1.2.2, 1.4 give $\tilde\delta_1=L(W,1)/\Omega_W=B^2\ne0$, so the collection has order zero.
 Let $d_i$ be the minimum valuation at support size $i$, and $d_* = \min_i d_i$.
+The following deduction is this note's and is not stated in Kim's paper.
 By (6), $v_p(\#\text{Ш})=2m-d_*$. By (1) and (3) the dual of the $p$-primary
 Selmer group is finite of length at most $2m$,
 so at most $2m$ generators suffice. Its $2m$-th Fitting ideal is the unit ideal.
 Part (2) identifies that ideal with $p^{d_{2m}-d_*}\mathbb Z_p$, hence $d_{2m}=d_*$.
-Thus the bound is **equivalent to the existence of a unit**
+On this reading the bound is **equivalent to the existence of a unit**
 $\tilde\delta_n\bmod p$ with $n$ a product of exactly $2m$ distinct primes
 $\ell\nmid pN_W$, $\ell\equiv1\pmod p$, $a_\ell(W)\equiv2\pmod p$.
 Kim’s Conjecture 1.9 would give $d_*=v_p(4)=0$. It remains a conjecture.

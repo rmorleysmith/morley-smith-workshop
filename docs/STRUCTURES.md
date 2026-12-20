@@ -13043,7 +13043,7 @@ See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the 
   preprint); Banwait–Huang, Proposition 2.9 (arXiv:2601.16044), which assembles these by
   reduction type for twists of semistable curves.
 - **Open.** A lower bound at p = N, needed when N ∣ B: Skinner's Theorem C (Pacific J. Math.
-  283, 2016) asks for a second prime of multiplicative reduction, and W has one. His proof uses
+  283, 2016) asks for a second prime of multiplicative reduction, and W has only one, N. His proof uses
   that prime only to quote the main conjecture for forms of higher weight and level prime to p,
   which R. Xu (arXiv:2609.38558, a preprint) proves without it; whether the two combine is not
   checked (External README). The four cited statements in Lean. The members of level 17 with q ≡ 3 (mod 8) at which 17a1 is
@@ -13070,7 +13070,8 @@ See [§§1.458–1.460](CONDUCTOR-PAIRS.md) for the version concordance and the 
   |B| = 1 and |B| prime.
 - **The statement of the conjecture.** `Bridge.lean` imports
   `FormalConjectures/Millennium/BSD.lean` of `google-deepmind/formal-conjectures`, compiled
-  unchanged with this package's Lean and Mathlib, and proves
+  with this package's Lean and Mathlib after two of the files it imports are replaced (the
+  folder's README), and proves
   `FormalConjectures.StrongBSD E ↔ WeierstrassCurve.Affine.NumberField.StrongBSD E` by
   reflexivity, with the same for `WeakBSD`, the BSD quotient and the definitions behind them. It
   is a separate check run by a script, since upstream and Tau Ceti both declare
