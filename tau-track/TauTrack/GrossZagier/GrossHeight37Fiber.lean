@@ -2,6 +2,29 @@ module
 
 public import TauTrack.GrossZagier.GrossHeight37ClK
 public import TauTrack.GrossZagier.GrossGenusTheory
+import all Mathlib.LinearAlgebra.StdBasis
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.LinearAlgebra.IntegralLattice.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
+import all TauCeti.NumberTheory.ClassFieldTheory.Formation.Basic
+import all TauCeti.NumberTheory.DirichletCharacter.GeneralizedBernoulli
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import all TauTrack.GrossZagier.Brandt37
+import all TauTrack.GrossZagier.Embeddings
+import all TauTrack.GrossZagier.GrossGenus
+import all TauTrack.GrossZagier.GrossHeight37ClK
+import all TauTrack.GrossZagier.GrossHeight37Orders
+import all TauTrack.GrossZagier.GrossTraceLocal
+import all TauTrack.GrossZagier.Orders37
+import all TauTrack.GrossZagier.QuadFieldConj
+import all TauTrack.GrossZagier.RankinSelbergOne
+import all TauTrack.S52.Theta37
+import all TauTrack.S54.Gauss32
+import all TauTrack.S75.TwistFricke
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import TauCeti.NumberTheory.ClassFieldTheory.Formation.Basic
 
 /-!
 # Intertwining Bijection, `CW37`, Boundary Sums, and Level-37 Genus Theory

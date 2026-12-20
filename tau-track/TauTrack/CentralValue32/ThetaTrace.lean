@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.GrossZagier.GrossTraceAllD
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
 
 /-!
 # The trace of `Θ_K · E₁^{(N, D)}` when the level and the discriminant share their primes

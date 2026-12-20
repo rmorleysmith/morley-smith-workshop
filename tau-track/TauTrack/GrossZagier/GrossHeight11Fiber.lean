@@ -2,6 +2,44 @@ module
 
 public import TauTrack.GrossZagier.GrossHeight11ClK
 public import TauTrack.GrossZagier.GrossGenusTheory
+import all Mathlib.LinearAlgebra.StdBasis
+import all TauCeti.Algebra.DirectSum.Internal
+import all TauCeti.Algebra.Module.ZLattice.Shell
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.Geometry.Hodge.Decomposition
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.IntegralLattice.Norm
+import all TauCeti.LinearAlgebra.IntegralLattice.PosDef.RepresentationNumber
+import all TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
+import all TauCeti.NumberTheory.ClassFieldTheory.Formation.Basic
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.Multiquadratic.Prime.Discriminant.Basic
+import all TauCeti.NumberTheory.Padics.RingHoms
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import all TauCeti.Topology.Algebra.GroupAction.InternalHom.Basic
+import all TauTrack.Cohomology.Presentation
+import all TauTrack.GrossZagier.Brandt11
+import all TauTrack.GrossZagier.Embeddings
+import all TauTrack.GrossZagier.GramPrime
+import all TauTrack.GrossZagier.GrossGenus
+import all TauTrack.GrossZagier.GrossHeight11ClK
+import all TauTrack.GrossZagier.GrossHeight11Orders
+import all TauTrack.GrossZagier.GrossPoints11
+import all TauTrack.GrossZagier.GrossTraceLocal
+import all TauTrack.GrossZagier.Orders11
+import all TauTrack.GrossZagier.QuadFieldConj
+import all TauTrack.GrossZagier.RankinSelbergOne
+import all TauTrack.LevelEleven.Hecke
+import all TauTrack.S54.Gauss32
+import all TauTrack.S75.TwistFricke
+import all TauTrack.Siegel.Hecke
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import TauCeti.NumberTheory.ClassFieldTheory.Formation.Basic
 
 /-!
 # Bimodules, Orthogonal Splitting, Boundary Sums, and Genus Theory at Level 11

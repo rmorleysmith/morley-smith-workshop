@@ -30,10 +30,18 @@ Tooling
 ## Rounds
 - Round 1: 35 failing files. Round 2: 24. Round 3: 635 listed (41 build cycles, fixed). Round 4: 22.
   Round 5: 20. Round 6: 13. Round 7: 11. Round 8: 11. Round 9: 13. Round 10: 11. Round 11: 16.
-  Round 12: 16. Round 13: 10. Round 14: 13 (764 of 1857 compiled, rest blocked). Round 15: 5 (777). Round 16: 15 (828). Round 17: 10 (840). Round 18: 10 (862). Round 19: 10 (889). Round 20: 4 (909; LocalInvolution compiled after the other agent's fix). Round 21: 6 (919). Round 22: 7 (931). Round 23: 8 (946). Round 24: 7 (962; LargeImage/Minkowski needed the full closure gap: instance `Module.IsTorsionFree ℚ_[p] (AlgebraicClosure ℚ_[p])` timed out without it, and raising synthInstance heartbeats ran out of 8 GB).
+  Round 12: 16. Round 13: 10. Round 14: 13 (764 of 1857 compiled, rest blocked). Round 15: 5 (777). Round 16: 15 (828). Round 17: 10 (840). Round 18: 10 (862). Round 19: 10 (889). Round 20: 4 (909; LocalInvolution compiled after the other agent's fix). Round 21: 6 (919). Round 22: 7 (931). Round 23: 8 (946). Round 24: 7 (962; LargeImage/Minkowski needed the full closure gap: instance `Module.IsTorsionFree ℚ_[p] (AlgebraicClosure ℚ_[p])` timed out without it, and raising synthInstance heartbeats ran out of 8 GB). Round 25: 7 (984).
 - Count script: `/tmp/.../count.py failN.txt` = closure modules neither failing nor importing a failing one.
 
 ## Files left unfixed
+- `TauTrack/Szpiro/KummerDual11.lean` (round 25), theorem `h1LocalWeilDual_kerRes` (line ~173):
+  `exact explicitMap1_explicitMap1_of_comp_eq …` type mismatch. The goal mentions `h1LocalWeilDual`
+  (= `explicitCoeff1Equiv … (localWeilDual τ)` → `explicitMap1Equiv … (ContinuousMulEquiv.refl _)`)
+  and `kerRes`, the term gives `explicitMap1 … (ContinuousMonoidHom.id _) …`. Still not defeq after
+  `import all` of ExplicitFunctoriality, Isogeny.Restriction, Mathlib ContinuousMonoidHom and the
+  Isogeny/Hom modules (all kept). `rw [kerRes_eq_explicitMap1]` fixes the `kerRes` side; `convert … using 1`
+  leaves `h1LocalWeilDual τ x = explicitMap1 … id … x` and the same for `h1WeilDual`. A repair needs
+  `explicitCoeff1Equiv`/`explicitMap1Equiv` apply-lemmas (or a `@[no_expose]`-free route) — left.
 - `TauTrack/Kolyvagin/LocalInvolution.lean` (blocks 577 closure modules): line ~890, theorem
   `exists_mem_unramified_evalH1_eq`: `failed to synthesize ContinuousSMul (AbsoluteGaloisGroup ?F ⧸
   separableClosureInertiaSubgroup ?F) ↥(FixedPoints.addSubgroup …)` (typeclass timeout, metavariable

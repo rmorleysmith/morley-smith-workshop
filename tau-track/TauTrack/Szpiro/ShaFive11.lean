@@ -5,6 +5,23 @@ public import TauTrack.Szpiro.EichlerShimura11
 public import TauTrack.Szpiro.ManinLattice11
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Finite
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
+import all Mathlib.Algebra.Group.Units.Defs
+import all Mathlib.Algebra.Module.Torsion.Basic
+import all Mathlib.SetTheory.Cardinal.Finite
+import Aesop.Search.Queue
+import Mathlib.Algebra.Algebra.StrictPositivity
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+import Mathlib.Data.Fin.Tuple.Sort
+import Mathlib.Data.Nat.Factorial.NatCast
+import Mathlib.Data.Set.PowersetCard
+import Mathlib.Data.Sym.Card
+import Mathlib.GroupTheory.MonoidLocalization.GrothendieckGroup
+import Mathlib.GroupTheory.Submonoid.Inverses
+import TauCeti.Algebra.Ring.Divisibility
+import TauCeti.LinearAlgebra.Matrix.Block
+import TauCeti.RepresentationTheory.TorsionBy
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Basic
 
 /-!
 # `Ш(11a1)[5]` through the 5-isogenies: the descent sequences

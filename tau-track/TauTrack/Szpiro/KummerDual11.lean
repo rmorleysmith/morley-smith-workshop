@@ -3,6 +3,21 @@ module
 public import TauTrack.Szpiro.KernelPoint11
 public import TauTrack.S56.Sha27ThreeRelaxedClass
 public import TauCeti.FieldTheory.GaloisCohomology.Kummer
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Restriction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauCeti.FieldTheory.GaloisCohomology.Kummer
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Descent
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.BaseChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Restriction
+import all Mathlib.Topology.Algebra.ContinuousMonoidHom
 
 /-!
 # `H¹(ℚ, E₁[φ̂]) ≅ ℚˣ/ℚˣ⁵`, compatibly with restriction

@@ -9,6 +9,40 @@ public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.QExpansion
 public import TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
 public import TauCeti.Analysis.Complex.UpperHalfPlane.FixedDetMatrices
 public import Mathlib.RingTheory.Valuation.Basic
+import all Mathlib.Algebra.Polynomial.Degree.Defs
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.PointPlace
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.WorkedExamples
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Coordinate
+import all TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
+import all TauCeti.Analysis.Meromorphic.Germ
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.GroupTheory.GroupExtension.Of.FactorSet
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.HeckeRing.GL2.CosetDecomposition
+import all TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.Coset
+import all TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.PrimePower
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauCeti.NumberTheory.ModularForms.DiamondOperators
+import all TauCeti.NumberTheory.ModularForms.Fricke.Matrix
+import all TauCeti.NumberTheory.ModularForms.GeodesicIntegral.BetweenCusps
+import all TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Action
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.MatrixModule
+import all TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+import all TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import all TauTrack.BSDLadder.ShaTwoCremona
+import all TauTrack.ElevenFive.Torsion
+import all TauTrack.LevelEleven.Basic
+import all TauTrack.LevelEleven.CuspForm
+import all TauTrack.LevelEleven.Hecke
+import all TauTrack.S54.Gauss32
+import Aesop.Search.Queue
+import Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.Algebra.Module.Primitive.Basic
 
 /-!
 # The modular invariant `J₁, J₂` on `11a1`, degree-12 fiber bound, integrality, Fricke & Hecke
@@ -56,7 +90,7 @@ local notation "𝟎" => ((0 : ℚ) : OnePoint ℚ)
 
 /-! ## Helper: explicit polynomials from coefficient lists -/
 
-private noncomputable def polyOfList : List ℤ → ℤ[X]
+noncomputable def polyOfList : List ℤ → ℤ[X]
   | [] => 0
   | a :: l => Polynomial.C a + Polynomial.X * polyOfList l
 
@@ -986,14 +1020,14 @@ theorem eich_w11_add_eich (τ : ℍ) :
 
 /-- The change of variables carrying `Lf.weierstrassCurve` to `curve11a2⁄ℂ`:
 `(x, y) ↦ (x − 1/3, y + 1/2)`. -/
-private noncomputable def varChange11 : WeierstrassCurve.VariableChange ℂ :=
+noncomputable def varChange11 : WeierstrassCurve.VariableChange ℂ :=
   ⟨1, -1 / 3, 0, 1 / 2⟩
 
 private lemma g₂_g₃_Lf_val : Lf.g₂ = 124 / 3 ∧ Lf.g₃ = 2501 / 27 := by
   obtain ⟨Λ, -, h₂, h₃⟩ := exists_periodPair_E11C
   exact g₂_g₃_Lf h₂ h₃
 
-private lemma varChange11_smul_Lf : varChange11 • Lf.weierstrassCurve = curve11a2⁄ℂ := by
+lemma varChange11_smul_Lf : varChange11 • Lf.weierstrassCurve = curve11a2⁄ℂ := by
   obtain ⟨hg₂, hg₃⟩ := g₂_g₃_Lf_val
   ext <;>
     simp [varChange11, WeierstrassCurve.variableChange_a₁, WeierstrassCurve.variableChange_a₂,
