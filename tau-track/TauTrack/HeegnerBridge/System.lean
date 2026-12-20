@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.HeegnerBridge.Transport
+import all TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
 
 /-!
 # The Heegner system of a modular bridge over the ring class tower

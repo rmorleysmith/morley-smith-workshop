@@ -6,6 +6,7 @@ module
 
 public import TauTrack.Kolyvagin.Main
 public import TauTrack.HeegnerBridge.Congruence.AwayInt
+public import TauCeti.RingTheory.Valuation.RootMonic
 
 /-!
 # Level-free local reduction and residue-field Frobenius for ring class fields
@@ -60,7 +61,7 @@ theorem valuation_le_one_of_isIntegral_int {F Γ₀ : Type*} [Field F]
   · rw [Polynomial.eval_map]
     simpa [Polynomial.aeval_def] using hp0
 
-private theorem isIntegral_int_map {A B : Type*} [CommRing A] [CommRing B]
+theorem isIntegral_int_map {A B : Type*} [CommRing A] [CommRing B]
     (f : A →+* B) {x : A} (hx : IsIntegral ℤ x) : IsIntegral ℤ (f x) :=
   hx.map (f.toIntAlgHom)
 
@@ -351,7 +352,7 @@ end ResidueField
 
 /-! ## Coordinatewise congruence implies elliptic-curve Frobenius congruence -/
 
-private theorem isElliptic_integralModel_valExt {L M : Type*} [Field L] [ValuativeRel L]
+theorem isElliptic_integralModel_valExt {L M : Type*} [Field L] [ValuativeRel L]
     [Field M] [ValuativeRel M] [Algebra L M] [ValuativeExtension L M]
     (E : WeierstrassCurve L) [IsIntegral 𝒪[L] E] [(integralModel 𝒪[L] E).IsElliptic] :
     haveI : IsIntegral 𝒪[M] (E⁄M) := isIntegral_valuationSubring_baseChange E

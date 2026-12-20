@@ -6,6 +6,89 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.KolyvaginDeep.KolyvaginPlacePow
+import all Mathlib.Algebra.Algebra.Defs
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Group.Units.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.CategoryTheory.Conj
+import all Mathlib.CategoryTheory.Sites.NonabelianCohomology.H1
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.FieldTheory.Normal.Defs
+import all Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
+import all Mathlib.RingTheory.Valuation.ValuationSubring
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.Algebra.Algebra.Hom
+import all TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Unramified
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Archimedean
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Local
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Galois
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Extension
+import all TauCeti.CategoryTheory.Exact.Abelian
+import all TauCeti.CategoryTheory.Exact.Projective
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Isometry.Group
+import all TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosure
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Basic
+import all TauCeti.NumberTheory.NumberField.LocalGlobal.FinitePadicExtension
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauCeti.Topology.Algebra.Group.TopologicalAbelianization
+import all TauTrack.FontaineLaffaille.OmegaTwo
+import all TauTrack.Kolyvagin.Conjugation
+import all TauTrack.Kolyvagin.ConjugationAction
+import all TauTrack.Kolyvagin.DerivativeInvariance
+import all TauTrack.Kolyvagin.DescentClass
+import all TauTrack.Kolyvagin.FiniteSingular
+import all TauTrack.Kolyvagin.HeegnerSystem
+import all TauTrack.Kolyvagin.KolyvaginPrime
+import all TauTrack.Kolyvagin.LocalAtKolyvaginPrime
+import all TauTrack.Kolyvagin.SelmerSystem
+import all TauTrack.KolyvaginDeep.KolyvaginPlacePow
+import all TauTrack.KolyvaginDeep.ModuleOrder
+import all TauTrack.S54.Gauss32
+import all TauTrack.S56.Sha27ThreeMuLocal
+import all TauTrack.Siegel.Hodge
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Descent
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.InfinityPlace.BaseChange
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Collinear
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Complex
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.LocalField
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Unramified
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Line
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Real
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Residue.Cubic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Singular
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.AlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.Roots
+import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Assoc
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Translation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.XRatFunc
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.AdditionLaw.Equation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Chart.Basic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Points
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Invariance
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.PotentialGoodReduction
+import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import TauCeti.RingTheory.Norm.Henselian
+import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import TauCeti.RingTheory.TensorProduct.Free
+import TauCeti.RingTheory.TensorProduct.LiftEquiv
 
 /-!
 # Depth-`n` level inclusions, global reciprocity, and the finite–singular inequality
@@ -559,7 +642,7 @@ variable {K : Type*} [Field K] {W : WeierstrassCurve K} {ι : Type*} [DecidableE
 
 /-- Lower the modulus of a `HeegnerSystem` from `m₂` to any divisor `m₁ ∣ m₂`, keeping the
 exact same Galois levels, generators, transversals, and Heegner points. -/
-def heegnerSystemOfDvd {m₁ m₂ : ℕ} (hdvd : m₁ ∣ m₂) (H : HeegnerSystem W m₂ ι Γ A) :
+noncomputable def heegnerSystemOfDvd {m₁ m₂ : ℕ} (hdvd : m₁ ∣ m₂) (H : HeegnerSystem W m₂ ι Γ A) :
     HeegnerSystem W m₁ ι Γ A where
   level := H.level
   N_le := H.N_le
@@ -628,12 +711,12 @@ section FiniteSingularPow
 variable {k K : Type} [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K]
   [IsGalois k K] {W : WeierstrassCurve k} [W.IsElliptic] {p : ℕ} [hp : Fact p.Prime]
 
-private theorem isIntegral_valExt_fs {L M : Type*} [Field L] [ValuativeRel L]
+theorem isIntegral_valExt_fs {L M : Type*} [Field L] [ValuativeRel L]
     [Field M] [ValuativeRel M] [Algebra L M] [ValuativeExtension L M]
     (E : WeierstrassCurve L) [IsIntegral 𝒪[L] E] : IsIntegral 𝒪[M] (E⁄M) :=
   isIntegral_valuationSubring_baseChange E
 
-private theorem isElliptic_integralModel_valExt_fs {L M : Type*} [Field L] [ValuativeRel L]
+theorem isElliptic_integralModel_valExt_fs {L M : Type*} [Field L] [ValuativeRel L]
     [Field M] [ValuativeRel M] [Algebra L M] [ValuativeExtension L M]
     (E : WeierstrassCurve L) [IsIntegral 𝒪[L] E] [(integralModel 𝒪[L] E).IsElliptic] :
     (integralModel (valuation M).valuationSubring (E⁄M).toAffine).IsElliptic := by
@@ -644,14 +727,14 @@ private theorem isElliptic_integralModel_valExt_fs {L M : Type*} [Field L] [Valu
   have : (integralModel 𝒪[M] (E⁄M)).IsElliptic := by rw [h]; infer_instance
   exact inferInstanceAs ((integralModel 𝒪[M] (E⁄M)).IsElliptic)
 
-private theorem isElliptic_integralModel_eq_fs {L : Type*} [Field L] [ValuativeRel L]
+theorem isElliptic_integralModel_eq_fs {L : Type*} [Field L] [ValuativeRel L]
     {E₁ E₂ : WeierstrassCurve L} (h : E₁ = E₂)
     [IsIntegral 𝒪[L] E₁] [IsIntegral 𝒪[L] E₂]
     (hE₁ : (integralModel 𝒪[L] E₁).IsElliptic) :
     (integralModel 𝒪[L] E₂).IsElliptic := by
   subst h; exact hE₁
 
-private theorem integralModel_map_residue_valExt_fs {L M : Type*} [Field L] [ValuativeRel L]
+theorem integralModel_map_residue_valExt_fs {L M : Type*} [Field L] [ValuativeRel L]
     [Field M] [ValuativeRel M] [Algebra L M] [ValuativeExtension L M]
     (E : WeierstrassCurve L) [IsIntegral 𝒪[L] E] :
     (integralModel (valuation M).valuationSubring (E⁄M).toAffine).map
@@ -665,7 +748,7 @@ private theorem integralModel_map_residue_valExt_fs {L M : Type*} [Field L] [Val
   rw [h, WeierstrassCurve.baseChange, WeierstrassCurve.map_map, WeierstrassCurve.map_map]
   exact congrArg _ (RingHom.ext fun x ↦ (ResidueField.algebraMap_residue x).symm)
 
-private theorem integralModel_map_residue_congr_fs {L : Type*} [Field L] [ValuativeRel L]
+theorem integralModel_map_residue_congr_fs {L : Type*} [Field L] [ValuativeRel L]
     {E₁ E₂ : WeierstrassCurve L} (h : E₁ = E₂)
     [IsIntegral 𝒪[L] E₁] [IsIntegral 𝒪[L] E₂] :
     (integralModel (valuation L).valuationSubring E₁.toAffine).map
@@ -674,7 +757,7 @@ private theorem integralModel_map_residue_congr_fs {L : Type*} [Field L] [Valuat
         (residue (valuation L).valuationSubring) := by
   subst h; rfl
 
-private theorem integralModel_map_residue_baseChange_tower_fs {L M : Type*} [Field L] [ValuativeRel L]
+theorem integralModel_map_residue_baseChange_tower_fs {L M : Type*} [Field L] [ValuativeRel L]
     [Field M] [ValuativeRel M] [Algebra L M] [ValuativeExtension L M]
     (E : WeierstrassCurve L) [IsIntegral 𝒪[L] E] {D : WeierstrassCurve 𝓀[L]}
     (hD : (integralModel (valuation L).valuationSubring E.toAffine).map

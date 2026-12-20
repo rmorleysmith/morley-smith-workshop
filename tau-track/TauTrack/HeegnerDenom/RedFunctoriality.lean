@@ -5,6 +5,52 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.Kolyvagin.Main
+import all Mathlib.Algebra.Algebra.Defs
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Group.Action.Defs
+import all Mathlib.Algebra.Group.Equiv.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.FieldTheory.Galois.Basic
+import all Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import all Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
+import all Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
+import all Mathlib.RingTheory.Valuation.ValuationSubring
+import all Mathlib.RingTheory.Valuation.ValuativeRel.Basic
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic
+import all TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauTrack.Kolyvagin.ChebotarevStep
+import all TauTrack.Kolyvagin.FiniteSingular
+import all TauTrack.Kolyvagin.KolyvaginPrime
+import all TauTrack.Kolyvagin.Main
+import all TauTrack.Kolyvagin.RingClassTower
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.S54.Gauss32
+import all TauTrack.S62.WeilFrobenius
+import all TauTrack.Szpiro.Places11
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Collinear
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Complex
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.LocalField
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Unramified
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Real
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Singular
+import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.AlgClosed
+import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Points
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.PotentialGoodReduction
+import TauCeti.FieldTheory.IntermediateField.Adjoin.Basic
+import TauCeti.NumberTheory.Height.NumberField
 
 /-!
 # Functoriality of `ringClassRedAt` and `ringClassFrobRedAt` along field extensions

@@ -10,6 +10,143 @@ public import TauTrack.Szpiro.EichlerShimura11
 public import TauCeti.NumberTheory.ClassNumberOne.HeegnerNumbers
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Basic
 public import TauCeti.FieldTheory.IsAlgClosed.Automorphism
+public import TauCeti.RingTheory.Valuation.RootMonic
+import all Mathlib.Algebra.Algebra.Hom
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Group.Equiv.Defs
+import all Mathlib.Algebra.Group.Subgroup.Defs
+import all Mathlib.Algebra.Group.Subgroup.Map
+import all Mathlib.Algebra.GroupWithZero.Units.Basic
+import all Mathlib.Algebra.Module.Submodule.RestrictScalars
+import all Mathlib.Algebra.Star.Basic
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import all Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Basic.Real.Basic
+import all Mathlib.Combinatorics.SimpleGraph.Maps
+import all Mathlib.Data.Finset.Defs
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.Data.Set.Operations
+import all Mathlib.FieldTheory.Galois.Basic
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.GroupTheory.Index
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.ModelTheory.Syntax
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+import all Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import all Mathlib.RingTheory.ClassGroup.Basic
+import all Mathlib.RingTheory.FractionalIdeal.Basic
+import all Mathlib.RingTheory.FractionalIdeal.Operations
+import all Mathlib.RingTheory.Ideal.Maps
+import all Mathlib.RingTheory.Ideal.Span
+import all Mathlib.RingTheory.PicardGroup
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Reduction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.ComplexMultiplication
+import all TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+import all TauCeti.AlgebraicGeometry.EllipticCurve.WorkedExamples
+import all TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
+import all TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
+import all TauCeti.FieldTheory.FunctionField.Place.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.FieldTheory.Galois.Restriction
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Overlattice.Index
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.Class
+import all TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RingClass.Field
+import all TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import all TauCeti.NumberTheory.LocalField.AlgebraicExtension.Basic
+import all TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauCeti.NumberTheory.NumberField.Global.Orders.AwayConductor.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Basic
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Functoriality
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Hom
+import all TauCeti.NumberTheory.NumberField.Global.Orders.IntAddMulOrder
+import all TauCeti.NumberTheory.NumberField.Global.Orders.Picard
+import all TauCeti.NumberTheory.NumberField.Global.Orders.ProperIdeal
+import all TauCeti.NumberTheory.NumberField.Global.Orders.RayClass
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Basic
+import all TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauCeti.RepresentationTheory.RestrictScalars
+import all TauCeti.RingTheory.PowerSeries.Coordinate.Basic
+import all TauCeti.RingTheory.Spectrum.Prime.Point
+import all TauCeti.Topology.PathComponent
+import all TauTrack.ElevenFive.Torsion
+import all TauTrack.Heegner.Level11JMap
+import all TauTrack.Heegner.Level11Kronecker
+import all TauTrack.Heegner.Level11Neg8
+import all TauTrack.Heegner.MainTheoremCM
+import all TauTrack.Index11.Saturation
+import all TauTrack.Kolyvagin.ChebotarevStep
+import all TauTrack.Kolyvagin.Conjugation
+import all TauTrack.Kolyvagin.DerivativeInvariance
+import all TauTrack.Kolyvagin.DescentConj
+import all TauTrack.Kolyvagin.FiniteSingular
+import all TauTrack.Kolyvagin.KolyvaginPrime
+import all TauTrack.Kolyvagin.KolyvaginSystem
+import all TauTrack.Kolyvagin.Main
+import all TauTrack.Kolyvagin.RingClassDihedral
+import all TauTrack.Kolyvagin.RingClassTower
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.LevelEleven.Basic
+import all TauTrack.S54.Gauss32
+import all TauTrack.Siegel.EvenQuatGram
+import all TauTrack.Szpiro.ShaThree11
+import TauCeti.Algebra.BigOperators.Group.Finset.Attach
+import TauCeti.Algebra.Group.Subgroup.Pi
+import TauCeti.Algebra.Module.Injective.SelfInjective
+import TauCeti.Algebra.Order.BigOperators.Ring.Finset
+import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.Basic
+import TauCeti.Analysis.Contour.Cauchy.PrincipalValue.On
+import TauCeti.Analysis.Contour.PwC1ImmersionOn
+import TauCeti.Analysis.Contour.Winding.Number.Reverse
+import TauCeti.Data.Finset.Image
+import TauCeti.Data.Finset.Sort
+import TauCeti.Data.Fintype.Fiber
+import TauCeti.Data.Nat.Pow
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic
+import TauCeti.Logic.Function.Basic
+import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import TauCeti.NumberTheory.Chebotarev.Density.Abelian
+import TauCeti.NumberTheory.Chebotarev.GaloisCharacter.Weight
+import TauCeti.NumberTheory.Height.FiniteOrder
+import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import TauCeti.NumberTheory.NumberField.FractionalIdeal
+import TauCeti.NumberTheory.NumberField.Frobenius.Tower
+import TauCeti.NumberTheory.NumberField.Global.Places.Height
+import TauCeti.NumberTheory.NumberField.Ideal.DegreeOne
+import TauCeti.NumberTheory.NumberField.Ideal.KummerDedekind
+import TauCeti.NumberTheory.NumberField.NarrowClassGroup.ElementaryTwoQuotient
+import TauCeti.NumberTheory.NumberField.SUnits.Lattice
+import TauCeti.NumberTheory.NumberField.SUnits.Rat.Basic
+import TauCeti.NumberTheory.NumberField.Units.Log.Embedding
+import TauCeti.NumberTheory.NumberField.Units.Regulator.Basic
+import TauCeti.Order.SupIndep
+import TauCeti.RingTheory.FractionalIdeal.CoprimeRepresentative
+import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import TauCeti.RingTheory.Valuation.Continuous.Basic
 
 /-!
 # Unconditional Level-11 Heegner Point System and `Ш(11a1/ℚ)[p] = 0`
@@ -94,7 +231,7 @@ private theorem kolyvaginPrime_ne_eleven {K : Type} [Field K] [NumberField K]
   have := kolyvaginPrime_ge_thirteen q
   omega
 
-private theorem not_eleven_dvd_kolyvaginConductor {K : Type} [Field K] [NumberField K]
+theorem not_eleven_dvd_kolyvaginConductor {K : Type} [Field K] [NumberField K]
     {p : ℕ} [Fact p.Prime]
     (s : Finset (KolyvaginPlaceAway K (curve11a2⁄ℚ) p badPrimes11)) :
     ¬ 11 ∣ kolyvaginConductor s := by
@@ -112,7 +249,7 @@ private theorem not_eleven_dvd_kolyvaginConductor {K : Type} [Field K] [NumberFi
         ((Nat.prime_dvd_prime_iff_eq h11 (kolyvaginPrime_prime q)).mp hq').symm
     · exact ih hs'
 
-private theorem thirteen_le_kolyvaginConductor_of_nonempty {K : Type} [Field K] [NumberField K]
+theorem thirteen_le_kolyvaginConductor_of_nonempty {K : Type} [Field K] [NumberField K]
     {p : ℕ} [Fact p.Prime]
     {s : Finset (KolyvaginPlaceAway K (curve11a2⁄ℚ) p badPrimes11)} (hs : s.Nonempty) :
     13 ≤ kolyvaginConductor s := by
@@ -195,7 +332,7 @@ section ComplexEmbedding
 
 variable {K : Type} [Field K] [NumberField K] [IsTotallyComplex K]
 
-private theorem exists_embQ_comp_sigma0 (hK : Module.finrank ℚ K = 2)
+theorem exists_embQ_comp_sigma0 (hK : Module.finrank ℚ K = 2)
     (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (ιK : K →+* ℂ) :
     ∃ ψQ : SeparableClosure ℚ →+* ℂ, ∀ x : K, ψQ (σ₀ x) = ιK x := by
   classical
@@ -228,7 +365,7 @@ private theorem exists_embQ_comp_sigma0 (hK : Module.finrank ℚ K = 2)
 
 /-- Lift `ιK : K →+* ℂ` along `σ₀ : K →ₐ[ℚ] SeparableClosure ℚ` to an embedding
 `SeparableClosure ℚ →+* ℂ`. -/
-private def embQ (hK : Module.finrank ℚ K = 2) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+def embQ (hK : Module.finrank ℚ K = 2) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (ιK : K →+* ℂ) : SeparableClosure ℚ →+* ℂ :=
   (exists_embQ_comp_sigma0 hK σ₀ ιK).choose
 
@@ -253,7 +390,7 @@ private theorem embK_comp_algebraMap (hK : Module.finrank ℚ K = 2)
     (embK hK σ₀ ιK).comp (algebraMap K (SeparableClosure K)) = ιK :=
   RingHom.ext (embK_algebraMap hK σ₀ ιK)
 
-private theorem exists_preimage_conj_embQ (hK : Module.finrank ℚ K = 2)
+theorem exists_preimage_conj_embQ (hK : Module.finrank ℚ K = 2)
     (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (ιK : K →+* ℂ) (z : SeparableClosure ℚ) :
     ∃ w : SeparableClosure ℚ, embQ hK σ₀ ιK w = starRingEnd ℂ (embQ hK σ₀ ιK z) := by
   set P : ℚ[X] := minpoly ℚ z
@@ -322,7 +459,7 @@ private theorem embQ_complexConjQ (hK : Module.finrank ℚ K = 2)
     embQ hK σ₀ ιK (complexConjQ hK σ₀ ιK z) = starRingEnd ℂ (embQ hK σ₀ ιK z) :=
   (exists_preimage_conj_embQ hK σ₀ ιK z).choose_spec
 
-private theorem complexConjQ_not_mem_fixingSubgroup (hK : Module.finrank ℚ K = 2)
+theorem complexConjQ_not_mem_fixingSubgroup (hK : Module.finrank ℚ K = 2)
     (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (ιK : K →+* ℂ) :
     complexConjQ hK σ₀ ιK ∉ σ₀.fieldRange.fixingSubgroup := by
   intro hmem
@@ -343,14 +480,14 @@ lemma curve11a2_baseChange_K (K : Type*) [Field K] [Algebra ℚ K] :
   simp only [WeierstrassCurve.baseChange, WeierstrassCurve.map_map]
   exact congrArg curve11a2.map (RingHom.ext_int _ _)
 
-private lemma curve11a2_baseChange_KL (K L : Type*) [Field K] [Algebra ℚ K]
+lemma curve11a2_baseChange_KL (K L : Type*) [Field K] [Algebra ℚ K]
     [Field L] [Algebra K L] :
     ((curve11a2⁄ℚ)⁄K)⁄L = curve11a2⁄L := by
   simp only [WeierstrassCurve.baseChange, WeierstrassCurve.map_map]
   exact congrArg curve11a2.map (RingHom.ext_int _ _)
 
 /-- Identify `(((curve11a2⁄ℚ)⁄K)⁄L)(L)` with `(curve11a2⁄L)(L)`. -/
-private def toCurve11 (K L : Type*) [Field K] [Algebra ℚ K]
+def toCurve11 (K L : Type*) [Field K] [Algebra ℚ K]
     [Field L] [DecidableEq L] [Algebra K L] :
     (((curve11a2⁄ℚ)⁄K)⁄L).toAffine.Point ≃+ (curve11a2⁄L).toAffine.Point :=
   AddEquiv.cast (M := fun V : WeierstrassCurve L => V.toAffine.Point)
@@ -540,7 +677,7 @@ variable {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] [IsTotallyComplex
 
 /-! ### 3.1 The split prime ideals `N11`, `N11_bar` and Picard class `cN11` -/
 
-private def N11 (B : HeegnerBase11 K hK) : Ideal (𝓞 K) := Ideal.span {B.π11}
+def N11 (B : HeegnerBase11 K hK) : Ideal (𝓞 K) := Ideal.span {B.π11}
 private def N11_bar (B : HeegnerBase11 K hK) : Ideal (𝓞 K) := Ideal.span {B.π11_bar}
 
 private theorem galConj_invol (B : HeegnerBase11 K hK) (x : K) :
@@ -744,7 +881,7 @@ private theorem isMaximal_N11 (B : HeegnerBase11 K hK) : (N11 B).IsMaximal :=
 private theorem isMaximal_N11_bar (B : HeegnerBase11 K hK) : (N11_bar B).IsMaximal :=
   isMaximal_of_absNorm_prime ((absNorm_N11 B).2 ▸ (by norm_num : Nat.Prime 11))
 
-private theorem N11_mem_primeTo (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f] (hf11 : ¬ 11 ∣ f) :
+theorem N11_mem_primeTo (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f] (hf11 : ¬ 11 ∣ f) :
     N11 B ∈ integralIdealsPrimeTo (intAddMulOrder K f).conductorModulus := by
   rw [(intAddMulOrder K f).mem_integralIdealsPrimeTo_conductorModulus_iff,
     conductor_intAddMulOrder hK f]
@@ -779,7 +916,7 @@ private theorem N11_bar_mem_primeTo (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f
   exact Submodule.add_mem_sup (Ideal.mul_mem_left _ _ h11_mem)
     (Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _))
 
-private def N11PrimeTo (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f] (hf11 : ¬ 11 ∣ f) :
+def N11PrimeTo (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f] (hf11 : ¬ 11 ∣ f) :
     integralIdealsPrimeTo (intAddMulOrder K f).conductorModulus :=
   ⟨N11 B, N11_mem_primeTo B f hf11⟩
 
@@ -788,13 +925,13 @@ private def N11BarPrimeTo (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f] (hf11 : 
   ⟨N11_bar B, N11_bar_mem_primeTo B f hf11⟩
 
 /-- The invertible `O_f`-ideal `𝔫_f = N11 ∩ O_f`. -/
-private def idealN11 (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f] (hf11 : ¬ 11 ∣ f) :
+def idealN11 (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f] (hf11 : ¬ 11 ∣ f) :
     (intAddMulOrder K f).invertibleProperFractionalIdeals :=
   (intAddMulOrder K f).integralIdealsAwayConductorToInvertible
     ((intAddMulOrder K f).integralIdealsAwayConductorEquiv.symm (N11PrimeTo B f hf11))
 
 /-- The Picard class `cN11 f = [N11 ∩ O_f] ∈ Pic O_f`. -/
-private def cN11 (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f] (hf11 : ¬ 11 ∣ f) :
+def cN11 (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f] (hf11 : ¬ 11 ∣ f) :
     Pic (intAddMulOrder K f) :=
   (intAddMulOrder K f).picClass (N11PrimeTo B f hf11)
 
@@ -2771,7 +2908,7 @@ private theorem heegnerTau_one_spec (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f
     have heq : L_bot = L_mid := le_antisymm hbot_le_mid (AddSubgroup.relIndex_eq_one.mp h1)
     exact congrArg SetLike.coe heq
 
-private theorem exists_heegnerTau (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f] (hf11 : ¬ 11 ∣ f)
+theorem exists_heegnerTau (B : HeegnerBase11 K hK) (f : ℕ) [NeZero f] (hf11 : ¬ 11 ∣ f)
     (c : Pic (intAddMulOrder K f)) :
     ∃ (τ : ℍ) (I : (intAddMulOrder K f).invertibleProperFractionalIdeals) (u₁ u₂ : ℂˣ),
       (intAddMulOrder K f).mkPic I = c ∧
@@ -3040,7 +3177,7 @@ private theorem j_eleven_heegnerTau (B : HeegnerBase11 K hK)
   obtain ⟨I, -, u₂, rfl, -, h2⟩ := heegnerTau_spec B f hf11 c
   exact j_eq_jPic_of_homothetic B ψ hψ f I (scaleGL 11 • heegnerTau B f hf11 _) u₂ h2
 
-private theorem exists_yHeegner (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+theorem exists_yHeegner (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (f : ℕ) [NeZero f] (hf13 : 13 ≤ f) (hf11 : ¬ 11 ∣ f)
     (c : Pic (intAddMulOrder K f)) :
     let L := ringClassFieldOf K f
@@ -4570,6 +4707,7 @@ private theorem frob_cong_global_psi (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[
     rw [map_zero, evalPsi_map, hγ_R30, hγ_incl, hγ_incl] at h
     exact h
 
+set_option maxHeartbeats 1000000 in
 private theorem frob_cong_coords_eq (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (p : ℕ) [Fact p.Prime] [DecidableEq (KolyvaginPlaceAway K (curve11a2⁄ℚ) p badPrimes11)]
     (s : Finset (KolyvaginPlaceAway K (curve11a2⁄ℚ) p badPrimes11))
@@ -5267,7 +5405,7 @@ noncomputable def tAtLevel (p : ℕ) [Fact p.Prime]
 
 omit [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K] in
 open scoped Classical in
-private theorem isOfFinAddOrder_tAtLevel (p : ℕ) [Fact p.Prime]
+theorem isOfFinAddOrder_tAtLevel (p : ℕ) [Fact p.Prime]
     (s : Finset (KolyvaginPlaceAway K (curve11a2⁄ℚ) p badPrimes11)) :
     IsOfFinAddOrder (tAtLevel (K := K) p s) := by
   refine isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨5, by norm_num, ?_⟩
@@ -5350,7 +5488,7 @@ private theorem natCard_abelianGal_one_of_eq (n : ℕ) [NeZero n] (hn : n = 1)
 
 open scoped Classical in
 /-- **(S5) Base-level trace relation** for `yAtLevel` on `11a1` when `h(K) = 1`. -/
-private theorem trace_y_empty_yAtLevel (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
+theorem trace_y_empty_yAtLevel (B : HeegnerBase11 K hK) (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ)
     (p : ℕ) [Fact p.Prime] :
     letI : Finite (AbelianGal K (ringClassFieldOf K
       (kolyvaginConductor (∅ : Finset (KolyvaginPlaceAway K (curve11a2⁄ℚ) p badPrimes11))))) :=
@@ -5420,7 +5558,7 @@ attribute [local instance] isGalois_Kneg2 isTotallyComplex_Kneg2
 
 /-! ### 7.1 Concrete Heegner base for `Kneg7 = ℚ(√−7)` -/
 
-private noncomputable def ιKneg7 : Kneg7 →+* ℂ where
+noncomputable def ιKneg7 : Kneg7 →+* ℂ where
   toFun z := (z.re : ℂ) + (z.im : ℂ) * ((1 - s7) / 2)
   map_one' := by
     change ((1 : ℚ) : ℂ) + ((0 : ℚ) : ℂ) * ((1 - s7) / 2) = 1
@@ -5436,7 +5574,7 @@ private noncomputable def ιKneg7 : Kneg7 →+* ℂ where
     change ((z.re + w.re : ℚ) : ℂ) + ((z.im + w.im : ℚ) : ℂ) * ((1 - s7) / 2) = _
     push_cast; ring
 
-private def galConjKneg7 : Kneg7 ≃ₐ[ℚ] Kneg7 where
+def galConjKneg7 : Kneg7 ≃ₐ[ℚ] Kneg7 where
   toFun z := ⟨z.re + z.im, -z.im⟩
   invFun z := ⟨z.re + z.im, -z.im⟩
   left_inv z := by ext <;> dsimp <;> ring
@@ -5452,7 +5590,7 @@ private def galConjKneg7 : Kneg7 ≃ₐ[ℚ] Kneg7 where
   map_add' z w := by ext <;> dsimp <;> ring
   commutes' r := by ext <;> simp
 
-private theorem ιKneg7_galConj (z : Kneg7) :
+theorem ιKneg7_galConj (z : Kneg7) :
     ιKneg7 (galConjKneg7 z) = starRingEnd ℂ (ιKneg7 z) := by
   have hs7_conj : starRingEnd ℂ s7 = -s7 := by simp [s7]
   simp only [ιKneg7, galConjKneg7, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk,
@@ -5460,7 +5598,7 @@ private theorem ιKneg7_galConj (z : Kneg7) :
     map_sub, map_one, map_ofNat, map_ratCast, hs7_conj]
   ring
 
-private theorem isIntegral_omega_Kneg7 : _root_.IsIntegral ℤ (QuadraticAlgebra.omega : Kneg7) := by
+theorem isIntegral_omega_Kneg7 : _root_.IsIntegral ℤ (QuadraticAlgebra.omega : Kneg7) := by
   refine ⟨Polynomial.X ^ 2 - Polynomial.X + Polynomial.C 2, ?_, ?_⟩
   · have h1 : (Polynomial.X - Polynomial.C 2 : ℤ[X]).natDegree ≤ 1 :=
       (Polynomial.natDegree_sub_le _ _).trans (max_le Polynomial.natDegree_X_le (by simp))
@@ -5477,7 +5615,7 @@ private theorem isIntegral_omega_Kneg7 : _root_.IsIntegral ℤ (QuadraticAlgebra
     change (QuadraticAlgebra.omega : Kneg7) ^ 2 - QuadraticAlgebra.omega + 2 = 0
     linear_combination hω
 
-private theorem isIntegral_mk_int_Kneg7 (m n : ℤ) :
+theorem isIntegral_mk_int_Kneg7 (m n : ℤ) :
     _root_.IsIntegral ℤ (⟨(m : ℚ), (n : ℚ)⟩ : Kneg7) := by
   have heq : (⟨(m : ℚ), (n : ℚ)⟩ : Kneg7) = (m : Kneg7) + (n : Kneg7) * QuadraticAlgebra.omega := by
     ext <;> simp
@@ -5579,7 +5717,7 @@ private theorem exists_int_coords_Kneg7 (z : 𝓞 Kneg7) :
     linarith
   · exact hs_eq
 
-private noncomputable def heegnerBase_Kneg7 : HeegnerBase11 Kneg7 finrank_Kneg7 where
+noncomputable def heegnerBase_Kneg7 : HeegnerBase11 Kneg7 finrank_Kneg7 where
   hdiscr := by rw [discr_Kneg7]; norm_num
   hCl := by
     rw [card_pic_intAddMulOrder_one, Nat.card_eq_fintype_card]
@@ -5750,14 +5888,14 @@ private noncomputable def heegnerBase_Kneg7 : HeegnerBase11 Kneg7 finrank_Kneg7 
 
 /-! ### 7.2 Concrete Heegner base for `Kneg2 = ℚ(√−2)` -/
 
-private noncomputable def s2C : ℂ := Complex.I * (Real.sqrt 2 : ℂ)
+noncomputable def s2C : ℂ := Complex.I * (Real.sqrt 2 : ℂ)
 
 private theorem s2C_sq : s2C ^ 2 = -2 := by
   simp only [s2C, mul_pow, Complex.I_sq, ← Complex.ofReal_pow,
     Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   norm_num
 
-private noncomputable def ιKneg2 : Kneg2 →+* ℂ where
+noncomputable def ιKneg2 : Kneg2 →+* ℂ where
   toFun z := (z.re : ℂ) + (z.im : ℂ) * s2C
   map_one' := by
     change ((1 : ℚ) : ℂ) + ((0 : ℚ) : ℂ) * s2C = 1
@@ -5773,7 +5911,7 @@ private noncomputable def ιKneg2 : Kneg2 →+* ℂ where
     change ((z.re + w.re : ℚ) : ℂ) + ((z.im + w.im : ℚ) : ℂ) * s2C = _
     push_cast; ring
 
-private def galConjKneg2 : Kneg2 ≃ₐ[ℚ] Kneg2 where
+def galConjKneg2 : Kneg2 ≃ₐ[ℚ] Kneg2 where
   toFun z := ⟨z.re, -z.im⟩
   invFun z := ⟨z.re, -z.im⟩
   left_inv z := by ext <;> simp
@@ -5786,7 +5924,7 @@ private def galConjKneg2 : Kneg2 ≃ₐ[ℚ] Kneg2 where
   map_add' z w := by ext <;> simp; ring
   commutes' r := by ext <;> simp
 
-private theorem ιKneg2_galConj (z : Kneg2) :
+theorem ιKneg2_galConj (z : Kneg2) :
     ιKneg2 (galConjKneg2 z) = starRingEnd ℂ (ιKneg2 z) := by
   have hs2_conj : starRingEnd ℂ s2C = -s2C := by simp [s2C]
   simp only [ιKneg2, galConjKneg2, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk,
@@ -5804,7 +5942,7 @@ private theorem isIntegral_omega_Kneg2 : _root_.IsIntegral ℤ (QuadraticAlgebra
     change (QuadraticAlgebra.omega : Kneg2) ^ 2 + 2 = 0
     linear_combination hω
 
-private theorem isIntegral_mk_int_Kneg2 (m n : ℤ) :
+theorem isIntegral_mk_int_Kneg2 (m n : ℤ) :
     _root_.IsIntegral ℤ (⟨(m : ℚ), (n : ℚ)⟩ : Kneg2) := by
   have heq : (⟨(m : ℚ), (n : ℚ)⟩ : Kneg2) = (m : Kneg2) + (n : Kneg2) * QuadraticAlgebra.omega := by
     ext <;> simp
@@ -5898,7 +6036,7 @@ private theorem exists_int_coords_Kneg2 (z : 𝓞 Kneg2) :
     have : (2 : ℚ) * (z : Kneg2).im = ((2 * n : ℤ) : ℚ) := by rw [hv_eq, hn]
     push_cast at this; linarith
 
-private noncomputable def heegnerBase_Kneg2 : HeegnerBase11 Kneg2 finrank_Kneg2 where
+noncomputable def heegnerBase_Kneg2 : HeegnerBase11 Kneg2 finrank_Kneg2 where
   hdiscr := by rw [discr_Kneg2]; norm_num
   hCl := by
     rw [card_pic_intAddMulOrder_one, Nat.card_eq_fintype_card]

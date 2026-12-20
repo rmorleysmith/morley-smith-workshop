@@ -3,6 +3,67 @@ module
 public import TauTrack.KolyvaginDeep.KolyvaginPlacePow
 public import TauTrack.KolyvaginDeep.ModuleOrder
 public import TauTrack.Kolyvagin.ChebotarevStep
+import all Mathlib.Algebra.Algebra.Defs
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Group.Subgroup.Defs
+import all Mathlib.Algebra.Group.Units.Defs
+import all Mathlib.Algebra.Module.ZMod
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Data.ZMod.Basic
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.FieldTheory.Galois.Basic
+import all Mathlib.FieldTheory.IsSepClosed
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Restriction
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Galois
+import all TauCeti.Analysis.InnerProductSpace.HilbertBasis.Projection
+import all TauCeti.FieldTheory.FunctionField.Place.Extension.Unramified
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.Geometry.Hodge.Substructure
+import all TauCeti.GroupTheory.Abelianization.Transfer
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.NumberTheory.ClassFieldTheory.Formation.Conjugation
+import all TauCeti.NumberTheory.LocalField.RamificationIndex
+import all TauCeti.NumberTheory.LocalField.Unramified.Basic
+import all TauCeti.NumberTheory.LocalField.Unramified.Inertia.SeparableClosure
+import all TauCeti.NumberTheory.NumberField.Discriminant.RamifiedSupport.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
+import all TauCeti.RepresentationTheory.Homological.GroupHomology.Transfer.Basic
+import all TauCeti.RingTheory.DedekindDomain.PrimesAbove
+import all TauCeti.Topology.Algebra.Group.TopologicalAbelianization
+import all TauTrack.Cohomology.Parabolic
+import all TauTrack.FontaineLaffaille.OmegaTwo
+import all TauTrack.Kolyvagin.Conjugation
+import all TauTrack.Kolyvagin.ConjugationAction
+import all TauTrack.Kolyvagin.JointImage
+import all TauTrack.Kolyvagin.KolyvaginPrime
+import all TauTrack.Kolyvagin.LocalAtKolyvaginPrime
+import all TauTrack.Kolyvagin.LocalInvolution
+import all TauTrack.Kolyvagin.RhoBar
+import all TauTrack.KolyvaginDeep.KolyvaginPlacePow
+import all TauTrack.KolyvaginDeep.ModuleOrder
+import all TauTrack.S54.Gauss32
+import all TauTrack.S56.Sha27ThreeMuLocal
+import all TauTrack.Siegel.Hodge
+import all TauTrack.Szpiro.ShaThree11
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Descent
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.InfinityPlace.BaseChange
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.LocalField
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Singular
+import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.AdditionLaw.Equation
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+import TauCeti.Data.Matrix.ZMod
+import TauCeti.Data.Nat.Pow
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import TauCeti.RingTheory.TensorProduct.Free
 
 /-!
 # Depth-`N` Chebotarev choice of auxiliary Kolyvagin places
