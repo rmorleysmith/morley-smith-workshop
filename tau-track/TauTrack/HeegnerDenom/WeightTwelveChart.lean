@@ -8,6 +8,43 @@ public import TauTrack.HeegnerDenom.BridgeOfAFricke
 public import TauTrack.HeegnerDenom.HeckeBezout
 public import TauTrack.HeegnerDenom.DeltaFormN
 public import TauTrack.Siegel.EvenQuatGram
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.ModelTheory.Syntax
+import all TauCeti.Algebra.Module.ZLattice.Dual
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
+import all TauCeti.Geometry.Hodge.Conjugation
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.Geometry.Hodge.Morphism
+import all TauCeti.Geometry.Symplectic.AlmostComplex
+import all TauCeti.LinearAlgebra.IntegralLattice.Dual.Basic
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Boundary
+import all TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
+import all TauCeti.Topology.PathComponent
+import all TauTrack.BSDLadder.X0ThreeEightyNineShells
+import all TauTrack.Heegner.CMPoints
+import all TauTrack.HeegnerBridge.Instances.BaseOneModularCert
+import all TauTrack.HeegnerBridge.Instances.GenusOneFricke
+import all TauTrack.HeegnerBridge.Trace
+import all TauTrack.HeegnerDenom.BoxSlicePure
+import all TauTrack.HeegnerDenom.Bridge
+import all TauTrack.HeegnerDenom.BridgeOfA
+import all TauTrack.HeegnerDenom.BridgeOfAFricke
+import all TauTrack.HeegnerDenom.DeltaFormN
+import all TauTrack.HeegnerDenom.HeckeBezout
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.PeriodBridge.Basic
+import all TauTrack.PeriodBridge.EichlerFricke
+import all TauTrack.S42.WeightTwoPlucker
+import all TauTrack.S54.Gauss32
+import all TauTrack.S73.RayEuler
+import all TauTrack.Siegel.EvenQuatGram
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
+import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
 
 /-!
 # Universal weight-12 `F`-charts and Fricke / Hecke `ℓ = 2` Bézout constructors
@@ -62,7 +99,7 @@ section EvenQuatDual
 
 variable {N : ℕ} [NeZero N]
 
-private theorem mul_comm_diag_of_evenQuat (c : EvenQuatGram N) :
+theorem mul_comm_diag_of_evenQuat (c : EvenQuatGram N) :
     c.A * c.G = Matrix.diagonal fun _ ↦ (N : ℤ) := by
   have hN0 : (N : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne N
   have h1 : c.G.adjugate * (c.G * c.A) = c.G.adjugate * Matrix.diagonal fun _ ↦ (N : ℤ) :=
@@ -85,7 +122,7 @@ private theorem mul_comm_diag_of_evenQuat (c : EvenQuatGram N) :
   simp only [Matrix.smul_apply, smul_eq_mul] at hij
   exact mul_left_cancel₀ hN0 hij
 
-private theorem isSymm_A_of_evenQuat (c : EvenQuatGram N) : c.A.IsSymm := by
+theorem isSymm_A_of_evenQuat (c : EvenQuatGram N) : c.A.IsSymm := by
   have hN0 : (N : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne N
   have ht : c.Aᵀ * c.G = Matrix.diagonal fun _ ↦ (N : ℤ) := by
     have h := congrArg Matrix.transpose c.mul
@@ -98,7 +135,7 @@ private theorem isSymm_A_of_evenQuat (c : EvenQuatGram N) : c.A.IsSymm := by
   simp only [Matrix.mul_diagonal, Matrix.diagonal_mul] at hij
   exact mul_right_cancel₀ hN0 (by simpa [mul_comm] using hij)
 
-private theorem det_A_of_evenQuat (c : EvenQuatGram N) : c.A.det = (N : ℤ) ^ 2 := by
+theorem det_A_of_evenQuat (c : EvenQuatGram N) : c.A.det = (N : ℤ) ^ 2 := by
   have hN2 : (N : ℤ) ^ 2 ≠ 0 := pow_ne_zero 2 (by exact_mod_cast NeZero.ne N)
   have h := congrArg Matrix.det c.mul
   rw [Matrix.det_mul, c.det, Matrix.det_diagonal] at h
@@ -107,7 +144,7 @@ private theorem det_A_of_evenQuat (c : EvenQuatGram N) : c.A.det = (N : ℤ) ^ 2
   rw [h4] at h
   exact mul_left_cancel₀ hN2 h
 
-private theorem pos_A_of_evenQuat (c : EvenQuatGram N) :
+theorem pos_A_of_evenQuat (c : EvenQuatGram N) :
     ∀ x : Fin 4 → ℚ, x ≠ 0 → 0 < ∑ i, x i * ∑ j, ((c.A i j : ℤ) : ℚ) * x j := by
   intro x hx
   have hNpos : (0 : ℚ) < (N : ℚ) := Nat.cast_pos.mpr (NeZero.pos N)
@@ -418,13 +455,13 @@ instance instHasDetOneΓ0N (N : ℕ) : (Γ0N N).HasDetOne where
 
 section EtaSym
 
-private theorem dvd_24_twelve_add_mul {N : ℕ} (hN : N.Prime) (hN2 : N ≠ 2) :
+theorem dvd_24_twelve_add_mul {N : ℕ} (hN : N.Prime) (hN2 : N ≠ 2) :
     24 ∣ 12 + N * 12 := by
   have hodd : N % 2 = 1 := Nat.odd_iff.mp (hN.odd_of_ne_two hN2)
   refine ⟨(N + 1) / 2, ?_⟩
   omega
 
-private theorem dvd_24_mul_twelve_add {N : ℕ} (hN : N.Prime) (hN2 : N ≠ 2) :
+theorem dvd_24_mul_twelve_add {N : ℕ} (hN : N.Prime) (hN2 : N ≠ 2) :
     24 ∣ N * 12 + 12 := by
   rw [add_comm]; exact dvd_24_twelve_add_mul hN hN2
 
@@ -561,7 +598,7 @@ def smul {k : ℕ} (c : ℚ) (A : FrickeDualMF N k) : FrickeDualMF N k where
     change (c : ℂ) * A.form (fricke N τ) = (τ : ℂ) ^ k * ((c : ℂ) * A.dual τ)
     rw [A.fricke_eq]; ring
 
-def zero (k : ℕ) : FrickeDualMF N k where
+@[no_expose] def zero (k : ℕ) : FrickeDualMF N k where
   form := 0
   dual := 0
   mer := (mer_and_coeff_rat_const 0).1
@@ -583,7 +620,7 @@ def mul {k₁ k₂ : ℕ} (A : FrickeDualMF N k₁) (B : FrickeDualMF N k₂) :
       (τ : ℂ) ^ (k₁ + k₂) * (A.dual τ * B.dual τ)
     rw [A.fricke_eq, B.fricke_eq, pow_add]; ring
 
-def one : FrickeDualMF N 0 where
+@[no_expose] def one : FrickeDualMF N 0 where
   form := ModularForm.const (1 : ℂ)
   dual := ModularForm.const (1 : ℂ)
   mer := (mer_and_coeff_rat_const 1).1
@@ -592,7 +629,7 @@ def one : FrickeDualMF N 0 where
   qRatDual := (mer_and_coeff_rat_const 1).2
   fricke_eq _ := by simp
 
-private theorem mer_and_coeff_rat_pow {F : ℍ → ℂ}
+theorem mer_and_coeff_rat_pow {F : ℍ → ℂ}
     (hF : MeromorphicAt (cuspFunction 1 F) 0 ∧
       TauCeti.UpperHalfPlane.laurentQExpansion 1 F ∈ coeffSeries ℚ) :
     ∀ n : ℕ, MeromorphicAt (cuspFunction 1 (fun τ ↦ F τ ^ n)) 0 ∧
@@ -832,10 +869,10 @@ def E6N (N : ℕ) [NeZero N] : FrickeDualMF N 6 :=
       change e6NForm N (fricke N τ) = (τ : ℂ) ^ 6 * e6Form N τ
       rw [e6NForm_apply, hsc, E₆_smul, ModularGroup.denom_S, e6Form_apply] }
 
-private noncomputable def quatThetaZ (c : EvenQuatGram N) : ℤ⟦X⟧ :=
+noncomputable def quatThetaZ (c : EvenQuatGram N) : ℤ⟦X⟧ :=
   PowerSeries.mk fun m ↦ (c.lattice.representationNumber (2 * m) : ℤ)
 
-private theorem map_quatThetaZ (c : EvenQuatGram N) :
+theorem map_quatThetaZ (c : EvenQuatGram N) :
     PowerSeries.map (Int.castRingHom ℂ) (quatThetaZ c) = qExpansion 1 c.thetaForm := by
   ext m
   rw [PowerSeries.coeff_map, quatThetaZ, PowerSeries.coeff_mk, c.qExpansion_thetaForm_coeff]
@@ -1928,31 +1965,31 @@ private theorem isGamma0Fn_binom_sum {N : ℕ} [NeZero N] {α β : ℍ → ℂ}
     rw [heq]
     exact (((IsGamma0Fn.const (N := N) (f k : ℚ)).mul (hα.pow (m - k))).mul (hβ.pow k)).add ih
 
-private def wt4D {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+def wt4D {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 4) (τ : ℍ) : ℂ :=
   F.form τ ^ 6 / etaSymFormN N hN2 τ ^ 2
 
-private def wt4A {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+def wt4A {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F G : FrickeDualMF N 4) (τ : ℍ) : ℂ :=
   G.form τ * F.form τ ^ 11 / etaSymFormN N hN2 τ ^ 4
 
-private theorem wt4_hd_g0 {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt4_hd_g0 {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 4) : IsGamma0Fn N ℚ (wt4D hN2 F) :=
   FrickeDualMF.pow_div_pow_isGamma0Fn F (FrickeDualMF.etaSym N hN2) 6 2
     (by norm_num) (etaSymFormN_ne_zero N hN2)
 
-private theorem wt4_hA_g0 {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt4_hA_g0 {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F G : FrickeDualMF N 4) : IsGamma0Fn N ℚ (wt4A hN2 F G) :=
   FrickeDualMF.mul_pow_div_pow_isGamma0Fn G F (FrickeDualMF.etaSym N hN2) 11 4
     (by norm_num) (etaSymFormN_ne_zero N hN2)
 
-private theorem wt4_hd_ev {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt4_hd_ev {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 4) (hF_ne : ∀ᶠ τ : ℍ in atImInfty, F.form τ ≠ 0) :
     ∀ᶠ τ : ℍ in atImInfty, wt4D hN2 F τ ≠ 0 := by
   filter_upwards [hF_ne] with τ hτ
   exact div_ne_zero (pow_ne_zero 6 hτ) (pow_ne_zero 2 (etaSymFormN_ne_zero N hN2 τ))
 
-private theorem wt4_hdf_ev {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt4_hdf_ev {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 4) (hFd_ne : ∀ᶠ τ : ℍ in atImInfty, F.dual τ ≠ 0) :
     ∀ᶠ τ : ℍ in atImInfty, wt4D hN2 F (fricke N τ) ≠ 0 := by
   have hN0 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
@@ -1963,7 +2000,7 @@ private theorem wt4_hdf_ev {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠
     (pow_ne_zero 2 (mul_ne_zero (mul_ne_zero (pow_ne_zero 6 hN0) (pow_ne_zero 12 τ.ne_zero))
       (etaSymFormN_ne_zero N hN2 τ)))
 
-private theorem wt4_hx_ne {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt4_hx_ne {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     {W : WeierstrassCurve ℚ} [W.IsElliptic] {base : PeriodBridge N W}
     (fr : base.FrickeRelation (-1)) (F G : FrickeDualMF N 4)
     (hF_ne : ∀ᶠ τ : ℍ in atImInfty, F.form τ ≠ 0)
@@ -1985,7 +2022,7 @@ private theorem wt4_hx_ne {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 
   have h2 : (G.form τ - (x₀ : ℂ) * F.form τ) * F.form τ ^ 11 = 0 := by linear_combination h1
   exact sub_eq_zero.mp ((mul_eq_zero.mp h2).resolve_right hF11)
 
-private theorem wt4_hA_U {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt4_hA_U {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     {W : WeierstrassCurve ℚ} [W.IsElliptic] (base : PeriodBridge N W)
     (F G : FrickeDualMF N 4) (U_dom : Set ℂ)
     (hFG_U : ∀ z ∈ U_dom,
@@ -2050,7 +2087,7 @@ def ofWeightFourFrickeBridge
     (base : PeriodBridge N W) (fr : base.FrickeRelation (-1)) (F G : FrickeDualMF N 4)
     (hF_ne hFd_ne hx_ne U_dom hU_closure hFG_U C₀ hC₀_mer hC₀_ev) :
     (ofWeightFourFrickeBridge hN2 base fr F G hF_ne hFd_ne hx_ne U_dom hU_closure hFG_U
-      C₀ hC₀_mer hC₀_ev).base = base := rfl
+      C₀ hC₀_mer hC₀_ev).base = base := by rfl
 
 @[simp] theorem ofWeightFourFrickeBridge_d
     {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
@@ -2058,7 +2095,7 @@ def ofWeightFourFrickeBridge
     (base : PeriodBridge N W) (fr : base.FrickeRelation (-1)) (F G : FrickeDualMF N 4)
     (hF_ne hFd_ne hx_ne U_dom hU_closure hFG_U C₀ hC₀_mer hC₀_ev) (τ : ℍ) :
     (ofWeightFourFrickeBridge hN2 base fr F G hF_ne hFd_ne hx_ne U_dom hU_closure hFG_U
-      C₀ hC₀_mer hC₀_ev).d τ = F.form τ ^ 6 / etaSymFormN N hN2 τ ^ 2 := rfl
+      C₀ hC₀_mer hC₀_ev).d τ = F.form τ ^ 6 / etaSymFormN N hN2 τ ^ 2 := by rfl
 
 @[simp] theorem ofWeightFourFrickeBridge_A
     {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
@@ -2066,7 +2103,7 @@ def ofWeightFourFrickeBridge
     (base : PeriodBridge N W) (fr : base.FrickeRelation (-1)) (F G : FrickeDualMF N 4)
     (hF_ne hFd_ne hx_ne U_dom hU_closure hFG_U C₀ hC₀_mer hC₀_ev) (τ : ℍ) :
     (ofWeightFourFrickeBridge hN2 base fr F G hF_ne hFd_ne hx_ne U_dom hU_closure hFG_U
-      C₀ hC₀_mer hC₀_ev).A τ = G.form τ * F.form τ ^ 11 / etaSymFormN N hN2 τ ^ 4 := rfl
+      C₀ hC₀_mer hC₀_ev).A τ = G.form τ * F.form τ ^ 11 / etaSymFormN N hN2 τ ^ 4 := by rfl
 
 private def wt4F' {N : ℕ} [NeZero N] (F : FrickeDualMF N 4) : FrickeDualMF N 4 :=
   FrickeDualMF.smul ((N : ℚ)⁻¹ ^ 2) (FrickeDualMF.frickeDualEven (by decide) F)
@@ -2077,11 +2114,11 @@ private theorem wt4F'_form_apply {N : ℕ} [NeZero N] (F : FrickeDualMF N 4) (τ
   push_cast
   rw [_root_.zpow_neg, _root_.zpow_ofNat, inv_pow]
 
-private def wt4Alpha {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+def wt4Alpha {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 4) (U : FrickeDualMF N 8) (τ : ℍ) : ℂ :=
   U.form τ * F.form τ / etaSymFormN N hN2 τ
 
-private def wt4Beta {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+def wt4Beta {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 4) (V : FrickeDualMF N 8) (τ : ℍ) : ℂ :=
   V.form τ * ((N : ℂ) ^ (-2 : ℤ) * F.dual τ) / etaSymFormN N hN2 τ
 
@@ -2106,19 +2143,19 @@ private theorem wt4Beta_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     rfl
   rwa [heq] at h
 
-private def wt4UFun {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+def wt4UFun {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 4) (U V : FrickeDualMF N 8) : ℍ → ℂ :=
   (fun τ ↦ U.form τ ^ 6 / etaSymFormN N hN2 τ ^ 4) *
     (fun τ ↦ ∑ k ∈ Finset.range 6,
       (((11).choose k : ℕ) : ℂ) * wt4Alpha hN2 F U τ ^ (5 - k) * wt4Beta hN2 F V τ ^ k)
 
-private def wt4VFun {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+def wt4VFun {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 4) (U V : FrickeDualMF N 8) : ℍ → ℂ :=
   (fun τ ↦ V.form τ ^ 6 / etaSymFormN N hN2 τ ^ 4) *
     (fun τ ↦ ∑ k ∈ Finset.range 6,
       (((11).choose (k + 6) : ℕ) : ℂ) * wt4Alpha hN2 F U τ ^ (5 - k) * wt4Beta hN2 F V τ ^ k)
 
-private theorem wt4UFun_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt4UFun_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 4) (U V : FrickeDualMF N 8) :
     IsGamma0Fn N ℚ (wt4UFun hN2 F U V) := by
   have hU := FrickeDualMF.pow_div_pow_isGamma0Fn U (FrickeDualMF.etaSym N hN2) 6 4
@@ -2134,7 +2171,7 @@ private theorem wt4UFun_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     simp only [wt4UFun, Pi.mul_apply, FrickeDualMF.etaSym_form]
   rwa [heq] at hM
 
-private theorem wt4VFun_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt4VFun_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 4) (U V : FrickeDualMF N 8) :
     IsGamma0Fn N ℚ (wt4VFun hN2 F U V) := by
   have hV := FrickeDualMF.pow_div_pow_isGamma0Fn V (FrickeDualMF.etaSym N hN2) 6 4
@@ -2150,7 +2187,7 @@ private theorem wt4VFun_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     simp only [wt4VFun, Pi.mul_apply, FrickeDualMF.etaSym_form]
   rwa [heq] at hM
 
-private theorem wt4_bezout_eq {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt4_bezout_eq {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     {W : WeierstrassCurve ℚ} [W.IsElliptic] {D : DenomBridge N W}
     (F : FrickeDualMF N 4) (U V : FrickeDualMF N 8)
     (hd : ∀ τ : ℍ, D.d τ = F.form τ ^ 6 / etaSymFormN N hN2 τ ^ 2)
@@ -2201,31 +2238,31 @@ def ofWeightFourFrickeBezout
   hm := one_ne_zero
   bezout := wt4_bezout_eq hN2 F U V hd hbez
 
-private def wt2D {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+def wt2D {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 2) (τ : ℍ) : ℂ :=
   F.form τ ^ 12 / etaSymFormN N hN2 τ ^ 2
 
-private def wt2A {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+def wt2A {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F G : FrickeDualMF N 2) (τ : ℍ) : ℂ :=
   G.form τ * F.form τ ^ 23 / etaSymFormN N hN2 τ ^ 4
 
-private theorem wt2_hd_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt2_hd_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 2) : IsGamma0Fn N ℚ (wt2D hN2 F) :=
   FrickeDualMF.pow_div_pow_isGamma0Fn F (FrickeDualMF.etaSym N hN2) 12 2
     (by norm_num) (etaSymFormN_ne_zero N hN2)
 
-private theorem wt2_hA_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt2_hA_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F G : FrickeDualMF N 2) : IsGamma0Fn N ℚ (wt2A hN2 F G) :=
   FrickeDualMF.mul_pow_div_pow_isGamma0Fn G F (FrickeDualMF.etaSym N hN2) 23 4
     (by norm_num) (etaSymFormN_ne_zero N hN2)
 
-private theorem wt2_hd_ev {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt2_hd_ev {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 2) (hF_ne : ∀ᶠ τ : ℍ in atImInfty, F.form τ ≠ 0) :
     ∀ᶠ τ : ℍ in atImInfty, wt2D hN2 F τ ≠ 0 := by
   filter_upwards [hF_ne] with τ hτ
   exact div_ne_zero (pow_ne_zero 12 hτ) (pow_ne_zero 2 (etaSymFormN_ne_zero N hN2 τ))
 
-private theorem wt2_hdf_ev {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt2_hdf_ev {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 2) (hFd_ne : ∀ᶠ τ : ℍ in atImInfty, F.dual τ ≠ 0) :
     ∀ᶠ τ : ℍ in atImInfty, wt2D hN2 F (fricke N τ) ≠ 0 := by
   have hN0 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
@@ -2236,7 +2273,7 @@ private theorem wt2_hdf_ev {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (pow_ne_zero 2 (mul_ne_zero (mul_ne_zero (pow_ne_zero 6 hN0) (pow_ne_zero 12 τ.ne_zero))
       (etaSymFormN_ne_zero N hN2 τ)))
 
-private theorem wt2_hA_U {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt2_hA_U {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     {W : WeierstrassCurve ℚ} [W.IsElliptic] (base : PeriodBridge N W)
     (F G : FrickeDualMF N 2) (U_dom : Set ℂ)
     (hFG_U : ∀ z ∈ U_dom,
@@ -2299,7 +2336,7 @@ def ofWeightTwoHeckeTwoBridge
     (F G : FrickeDualMF N 2)
     (hF_ne hFd_ne U_dom hU_closure hFG_U C₀ hC₀_mer hC₀_ev) :
     (ofWeightTwoHeckeTwoBridge hN2 base fr hT₀ F G hF_ne hFd_ne U_dom hU_closure hFG_U
-      C₀ hC₀_mer hC₀_ev).base = base := rfl
+      C₀ hC₀_mer hC₀_ev).base = base := by rfl
 
 @[simp] theorem ofWeightTwoHeckeTwoBridge_d
     {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
@@ -2308,7 +2345,7 @@ def ofWeightTwoHeckeTwoBridge
     (F G : FrickeDualMF N 2)
     (hF_ne hFd_ne U_dom hU_closure hFG_U C₀ hC₀_mer hC₀_ev) (τ : ℍ) :
     (ofWeightTwoHeckeTwoBridge hN2 base fr hT₀ F G hF_ne hFd_ne U_dom hU_closure hFG_U
-      C₀ hC₀_mer hC₀_ev).d τ = F.form τ ^ 12 / etaSymFormN N hN2 τ ^ 2 := rfl
+      C₀ hC₀_mer hC₀_ev).d τ = F.form τ ^ 12 / etaSymFormN N hN2 τ ^ 2 := by rfl
 
 @[simp] theorem ofWeightTwoHeckeTwoBridge_A
     {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
@@ -2317,13 +2354,13 @@ def ofWeightTwoHeckeTwoBridge
     (F G : FrickeDualMF N 2)
     (hF_ne hFd_ne U_dom hU_closure hFG_U C₀ hC₀_mer hC₀_ev) (τ : ℍ) :
     (ofWeightTwoHeckeTwoBridge hN2 base fr hT₀ F G hF_ne hFd_ne U_dom hU_closure hFG_U
-      C₀ hC₀_mer hC₀_ev).A τ = G.form τ * F.form τ ^ 23 / etaSymFormN N hN2 τ ^ 4 := rfl
+      C₀ hC₀_mer hC₀_ev).A τ = G.form τ * F.form τ ^ 23 / etaSymFormN N hN2 τ ^ 4 := by rfl
 
-private def wt2Alpha {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+def wt2Alpha {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 2) (U : FrickeDualMF N 10) (τ : ℍ) : ℂ :=
   U.form τ * F.form τ / etaSymFormN N hN2 τ
 
-private def wt2Beta {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+def wt2Beta {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (FT2 V : FrickeDualMF N 6) (τ : ℍ) : ℂ :=
   V.form τ * FT2.form τ / etaSymFormN N hN2 τ
 
@@ -2345,21 +2382,21 @@ private theorem wt2Beta_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
       wt2Beta hN2 FT2 V := funext fun τ ↦ by simp only [pow_one, FrickeDualMF.etaSym_form, wt2Beta]
   rwa [heq] at h
 
-private def wt2UFun {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+def wt2UFun {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 2) (FT2 : FrickeDualMF N 6) (U : FrickeDualMF N 10)
     (V : FrickeDualMF N 6) : ℍ → ℂ :=
   (fun τ ↦ U.form τ ^ 12 / etaSymFormN N hN2 τ ^ 10) *
     (fun τ ↦ ∑ k ∈ Finset.range 12,
       (((23).choose k : ℕ) : ℂ) * wt2Alpha hN2 F U τ ^ (11 - k) * wt2Beta hN2 FT2 V τ ^ k)
 
-private def wt2VFun {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+def wt2VFun {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 2) (FT2 : FrickeDualMF N 6) (U : FrickeDualMF N 10)
     (V : FrickeDualMF N 6) : ℍ → ℂ :=
   (fun τ ↦ V.form τ ^ 12 / etaSymFormN N hN2 τ ^ 6) *
     (fun τ ↦ ∑ k ∈ Finset.range 12,
       (((23).choose (k + 12) : ℕ) : ℂ) * wt2Alpha hN2 F U τ ^ (11 - k) * wt2Beta hN2 FT2 V τ ^ k)
 
-private theorem wt2UFun_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt2UFun_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 2) (FT2 : FrickeDualMF N 6) (U : FrickeDualMF N 10)
     (V : FrickeDualMF N 6) :
     IsGamma0Fn N ℚ (wt2UFun hN2 F FT2 U V) := by
@@ -2376,7 +2413,7 @@ private theorem wt2UFun_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     simp only [wt2UFun, Pi.mul_apply, FrickeDualMF.etaSym_form]
   rwa [heq] at hM
 
-private theorem wt2VFun_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt2VFun_g0 {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     (F : FrickeDualMF N 2) (FT2 : FrickeDualMF N 6) (U : FrickeDualMF N 10)
     (V : FrickeDualMF N 6) :
     IsGamma0Fn N ℚ (wt2VFun hN2 F FT2 U V) := by
@@ -2413,7 +2450,7 @@ private theorem wt2_hprod_d {N : ℕ} [hp : Fact N.Prime] [NeZero N] (hN2 : N �
   simp_rw [hd]
   rw [Finset.prod_div_distrib, hnum, hden]
 
-private theorem wt2_bezout_eq {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
+theorem wt2_bezout_eq {N : ℕ} [Fact N.Prime] [NeZero N] (hN2 : N ≠ 2)
     {W : WeierstrassCurve ℚ} [W.IsElliptic] {D : DenomBridge N W}
     (F : FrickeDualMF N 2) (FT2 : FrickeDualMF N 6)
     (hFT2 : ∀ τ : ℍ, FT2.form τ = heckeProdTwoFun F.form τ)

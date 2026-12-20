@@ -7,6 +7,21 @@ module
 public import TauTrack.Corners.InertTwists.TateSquare
 public import TauTrack.Corners.InertTwists.TwistModels
 public import TauTrack.BSDBridge.Main
+import all Mathlib.Algebra.Module.Torsion.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauTrack.BSDBridge.Statements
+import all TauTrack.BSDLadder.Curve17a1
+import all TauTrack.Corners.InertTwists.SharpDescent
+import all TauTrack.Corners.InertTwists.TateSquare
+import all TauTrack.Corners.ShaAmplitude.Package
+import all TauTrack.Corners.ShaAmplitude.Package113
+import all TauTrack.Corners.Twists.RankZero
+import all TauTrack.GrossZagier.TunnellClassesOrders
+import all TauTrack.Kolyvagin.SelmerAwayClass
+import all TauTrack.Level113.Newform113
+import all TauTrack.Level73.Newform73
+import all TauTrack.Level89.Newform89
+import all TauTrack.Szpiro.SelmerDual11
 
 /-!
 # Weak BSD and the remaining strong BSD equality for four prime-twist families

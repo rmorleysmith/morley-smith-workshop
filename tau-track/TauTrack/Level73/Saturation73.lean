@@ -135,7 +135,7 @@ theorem G73_add_T2 :
       Affine.negAddY, map_a₁, map_a₂, map_a₃]
     norm_num
 
-private theorem nonsingular_equivM73_Pmin :
+theorem nonsingular_equivM73_Pmin :
     ((quadTwist curve73a1 (-2))⁄ℚ).toAffine.Nonsingular (19 / 9 : ℚ) (-1241 / 27 : ℚ) := by
   rw [nonsingular_iff, equation_iff]
   simp only [WeierstrassCurve.baseChange, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆,
@@ -165,7 +165,7 @@ private theorem galConjKneg2_ne_one_73 : galConjKneg2 ≠ 1 := by
   simp at him
   norm_num at him
 
-private theorem omega_sq_neg2_int_73 : (QuadraticAlgebra.omega : Kneg2) ^ 2 = ((-2 : ℤ) : Kneg2) := by
+theorem omega_sq_neg2_int_73 : (QuadraticAlgebra.omega : Kneg2) ^ 2 = ((-2 : ℤ) : Kneg2) := by
   push_cast
   exact omega_sq_neg2
 

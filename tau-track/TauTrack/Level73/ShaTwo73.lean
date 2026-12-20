@@ -8,6 +8,10 @@ public import TauTrack.Level73.Modularity73
 public import TauTrack.IsogenyBSD.Class17a
 public import TauTrack.CongruentDescent.ShaDescent
 public import TauTrack.S56.ShaTransfer
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Coefficients
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
 
 /-!
 # `Ш(73a1)[2] = 0` and the 2-isogeny `73a1 → 73a2`
