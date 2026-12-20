@@ -3,6 +3,10 @@ module
 public import TauTrack.Unramified.Approximation
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Filtration
 public import TauCeti.RingTheory.MvPowerSeries.Evaluation.Basic
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.PairEval
+import all TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Filtration
 
 /-!
 # A cyclic action on the elliptic formal group: elements of norm zero

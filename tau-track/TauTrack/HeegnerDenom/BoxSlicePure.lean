@@ -51,7 +51,7 @@ def boxPowSliceP (B N : Nat) (f : Int → Int → Int → Int → Int) (b0 b1 b2
   sumZKSliceP b0 (fun a ↦ sumZKP b1 fun b ↦ sumZKP b2 fun c ↦ sumZKP b3 fun d ↦
     gpowP B N (f a b c d)) lo len
 
-private def sumZKSlicesP (b : Nat) (p : Int → Nat) : Nat → List Nat → Nat
+def sumZKSlicesP (b : Nat) (p : Int → Nat) : Nat → List Nat → Nat
   | _, [] => 0
   | lo, len :: rest => sumZKSliceP b p lo len + sumZKSlicesP b p (lo + len) rest
 

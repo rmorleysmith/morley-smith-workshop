@@ -3,6 +3,27 @@ module
 public import TauCeti.NumberTheory.GeometryOfNumbers.LatticePointCount
 public import TauCeti.NumberTheory.GeometryOfNumbers.BoundaryCount
 public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import TauCeti.Topology.Algebra.ConstMulAction
+import all Mathlib.Algebra.Module.Submodule.Defs
+import all Mathlib.Algebra.Module.ZLattice.Basic
+import all Mathlib.Algebra.Module.ZLattice.Covolume
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Module.Basic
+import all Mathlib.Basic.Finite.Defs
+import all Mathlib.Basic.NNReal.Defs
+import all Mathlib.Data.Set.Card
+import all Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import all Mathlib.LinearAlgebra.FreeModule.Basic
+import all Mathlib.LinearAlgebra.Span.Defs
+import all Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+import all Mathlib.MeasureTheory.Group.Measure
+import all Mathlib.MeasureTheory.MeasurableSpace.Defs
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Topology.Connected.Basic
+import all Mathlib.Topology.Defs.Basic
+import all Mathlib.Topology.EMetricSpace.Lipschitz
+import all Mathlib.Topology.Order
+import all TauCeti.Topology.MetricSpace.Lipschitz.Parametrizable
 
 /-!
 # Weighted lattice-point counts: `Σ_{v ∈ cD ∩ (ξ + L)} P(v) = c^{n+d} ∫_D P / covol + O(c^{n+d−1})`

@@ -5,6 +5,9 @@ public import TauTrack.Zeros.CatalanDerivative
 public import TauTrack.Dedekind.Twelve
 public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+import all Mathlib.Data.ZMod.Basic
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.Order.Defs.Unbundled
 
 /-!
 # The theta function of the weight-one Eisenstein series, and its inversion

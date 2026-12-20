@@ -12,6 +12,32 @@ public import TauCeti.FieldTheory.IsAlgClosed.Automorphism
 public import TauCeti.NumberTheory.BinaryQuadraticForm.ComplexMultiplication
 public import TauCeti.NumberTheory.ModularForms.LevelOne.SingularModuli
 public import Mathlib.LinearAlgebra.FreeModule.PID
+import all Mathlib.Algebra.Group.Subgroup.Defs
+import all Mathlib.Algebra.Group.Subgroup.Map
+import all Mathlib.Algebra.Module.Submodule.Defs
+import all Mathlib.Algebra.Module.Submodule.Lattice
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+import all Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+import all Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+import all Mathlib.Basic.Finite.Defs
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.FieldTheory.Separable
+import all Mathlib.NumberTheory.FunctionField
+import all Mathlib.SetTheory.Cardinal.Finite
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.BaseChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.BaseChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Coordinates
+import all TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
+import all TauCeti.Analysis.SpecialFunctions.Elliptic.AdditionTheorem
+import all TauCeti.Analysis.SpecialFunctions.Elliptic.Uniformization
+import all TauCeti.NumberTheory.BinaryQuadraticForm.HilbertClassPolynomial
+import all TauTrack.S73.PrincipalPolarisation
 
 /-!
 # Algebraic endomorphisms of complex elliptic curves and integrality of `H_D`
@@ -556,7 +582,7 @@ private lemma pointMap_variableChangeIsogeny_scaling {L M : PeriodPair} {c : ℂ
 
 /-- Every multiplier `α ∈ L.lattice.leftOrder` is realized by an algebraic endomorphism
 of `E_L`. -/
-private theorem exists_hom_pointMap_eq_endRingHom (L : PeriodPair) (α : L.lattice.leftOrder) :
+theorem exists_hom_pointMap_eq_endRingHom (L : PeriodPair) (α : L.lattice.leftOrder) :
     ∃ f : Hom L.weierstrassCurve.toAffine L.weierstrassCurve.toAffine,
       ∀ P, f.pointMap P = L.endRingHom α P := by
   by_cases hα : (α : ℂ) = 0

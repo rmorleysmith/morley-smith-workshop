@@ -1,6 +1,8 @@
 module
 
 public import TauTrack.FontaineLaffaille.RankOneWild
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.Topology.Algebra.Valued.Integer
 
 /-!
 # `G_{ℚ_p}` on the wild period and on `T*(M_j(u))`

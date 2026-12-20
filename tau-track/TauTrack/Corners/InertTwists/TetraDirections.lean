@@ -34,7 +34,7 @@ local notation "P₃" => ℙ (ZMod 3) (Fin 2 → ZMod 3)
 /-- The ordered directions are ∞, 0, −1, 1. -/
 def tetraVector : Fin 4 → (V₃) := ![![1,0], ![0,1], ![-1,1], ![1,1]]
 
-private theorem tetra_ne : ∀ i, tetraVector i ≠ 0 := by decide
+theorem tetra_ne : ∀ i, tetraVector i ≠ 0 := by decide
 
 def tetraPoint (i : Fin 4) : P₃ := Projectivization.mk (ZMod 3) (tetraVector i) (tetra_ne i)
 

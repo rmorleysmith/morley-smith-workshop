@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.S52.ManinSystem
+import all Mathlib.Data.Nat.Prime.Defs
 
 /-!
 # Level 37: the integral from `0` to `i∞` vanishes for the eigenvalue `−2`

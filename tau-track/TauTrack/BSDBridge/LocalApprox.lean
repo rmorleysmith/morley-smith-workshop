@@ -14,6 +14,11 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChang
 public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Point.Depth
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RealPlace
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
+public import TauCeti.FieldTheory.SquareClassGroup.Real
+public import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
+import all Mathlib.Algebra.Group.Equiv.Defs
+import all Mathlib.Order.Defs.Unbundled
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
 
 /-!
 # Local algebraic approximation for elliptic curves over completions of number fields

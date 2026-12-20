@@ -7,6 +7,16 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairi
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Invariant
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Restriction
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.GroupTheory.GroupAction.FixingSubgroup
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Topology.Algebra.ContinuousMonoidHom
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import all TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
+import all TauCeti.FieldTheory.GaloisCohomology.Coefficients
+import all TauCeti.FieldTheory.GaloisCohomology.Kummer
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import all TauTrack.S73.PrincipalPolarisation
 
 /-!
 # The action of `Gal(F/k)` on `H¹(F, E[p])`

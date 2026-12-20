@@ -27,6 +27,8 @@ public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import Mathlib.RingTheory.Norm.Defs
 public import Mathlib.SetTheory.Cardinal.NatCard
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
+public import Mathlib.Analysis.Complex.HalfPlane
+import all Mathlib.Basic.Real.Basic
 
 /-!
 # Faithful restatement of the BSD statements from `google-deepmind/formal-conjectures`

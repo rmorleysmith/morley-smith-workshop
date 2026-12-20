@@ -7,6 +7,7 @@ module
 public import Mathlib.Data.Finset.SymmDiff
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Data.Finset.Basic
 
 /-!
 # Shortest paths between bipartite core vertices

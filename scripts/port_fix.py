@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Bulk import fixer for the module port (see scripts/port_notes.md).
+
+usage: port_fix.py DECLS_TSV LOGFILE [--dry]
+
+Reads a `lake build` log, and for every failing TauTrack file:
+  * `Unknown identifier/constant `X``           -> `public import <module of X>`
+  * `Expected a definition with an exposed body`, `Invalid rewrite argument ... but `F ..``,
+    `The expected type `F ..` is not an inductive type`, `Not a definitional equality`,
+    `Type mismatch`, `change` / `rfl` / `decide` failures
+                                                 -> `import all <module of each constant named
+                                                     in the message>`
+DECLS_TSV is `name<TAB>module` for Mathlib / Tau Ceti (dumped by Lean); TauTrack names are
+indexed here by a namespace-aware regex scan.
+"""
+import re, sys, os, collections
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tau-track')
+decls = collections.defaultdict(set)
+suffix = collections.defaultdict(set)
+
+
+def add(n, m):
+    decls[n].add(m)
+    parts = n.split('.')
+    for k in range(1, min(len(parts), 4)):
+        suffix['.'.join(parts[-k:])].add(m)
+
+
+for line in open(sys.argv[1]):
+    n, _, m = line.rstrip('\n').partition('\t')
+    add(n, m)
+
+DECL = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|public|noncomputable|nonrec|partial|unsafe)\s+)*'
+                  r'(?:def|abbrev|theorem|lemma|structure|class|instance|inductive|opaque)\s+([^\s:({\[]+)')
+for dp, _, fs in os.walk(os.path.join(ROOT, 'TauTrack')):
+    for f in fs:
+        if not f.endswith('.lean'):
+            continue
+        p = os.path.join(dp, f)
+        mod = os.path.relpath(p, ROOT)[:-5].replace('/', '.')
+        ns = []
+        for l in open(p, errors='ignore'):
+            mm = re.match(r'^\s*namespace\s+(\S+)', l)
+            if mm:
+                ns.append(mm.group(1)); continue
+            mm = re.match(r'^\s*end\s+(\S+)\s*$', l)
+            if mm and ns and ns[-1] == mm.group(1):
+                ns.pop(); continue
+            mm = DECL.match(l)
+            if mm:
+                nm = mm.group(1).removeprefix('_root_.')
+                add('.'.join(ns + [nm]) if ns else nm, mod)
+
+
+def resolve(x, uniq=True):
+    x = re.sub(r'\.(mp|mpr|1|2|symm|le|ge|trans|elim|out)$', '', x)
+    for cand in (x, x.split('.', 1)[-1] if '.' in x else None):
+        if cand and cand in decls:
+            return decls[cand]
+    if x in suffix and (len(suffix[x]) == 1 or not uniq):
+        return suffix[x]
+    return set()
+
+
+log = open(sys.argv[2], errors='ignore').read()
+blocks = re.split(r'\n(?=error: |warning: |✖ |⚠ |info: )', log)
+need = collections.defaultdict(lambda: [set(), set()])  # file -> [public imports, import all]
+unres = collections.defaultdict(list)
+for b in blocks:
+    mm = re.match(r'error: (?:\./)*(TauTrack/\S+?\.lean):\d+:\d+: (.*)', b, re.S)
+    if not mm:
+        continue
+    f, msg = mm.group(1), mm.group(2)
+    mod = f[:-5].replace('/', '.')
+    u = re.match(r'Unknown (?:identifier|constant) `([^`]+)`', msg)
+    if u:
+        x = re.sub(r'\.(mp|mpr|1|2)$', '', u.group(1)).split('.')[-1]
+        src = open(os.path.join(ROOT, f)).read()
+        pat = re.compile(r'^((?:@\[[^\]]*\]\s*)*)private ((?:noncomputable )?(?:def|abbrev|theorem|lemma|instance|structure|inductive) ' + re.escape(x) + r'\b)', re.M)
+        if pat.search(src):
+            if '--dry' not in sys.argv:
+                open(os.path.join(ROOT, f), 'w').write(pat.sub(r'\1\2', src))
+            print(f, 'unprivate', x)
+            continue
+        ms = resolve(u.group(1)) - {mod}
+        if ms:
+            need[f][0].add(sorted(ms)[0])
+        else:
+            unres[f].append(msg.split('\n')[0][:160])
+        continue
+    fld = re.search(r'does not contain `([^`]+)`', msg)
+    if fld:
+        ms = resolve(fld.group(1)) - {mod}
+        if ms:
+            need[f][0].add(sorted(ms)[0]); continue
+    if re.search(r'exposed body|Invalid rewrite argument|not an inductive type|definitional equality|'
+                 r'Type mismatch|tactic failed|failed|unsolved goals|Invalid simp|made no progress|'
+                 r'not a structure|unfold', msg):
+        toks = set(re.findall(r"[A-Za-z_][A-Za-z0-9_'.₀-₉]*[A-Za-z0-9_'₀-₉]", msg))
+        got = False
+        for t in toks:
+            if '.' not in t and len(t) < 4:
+                continue
+            ms = resolve(t) - {mod}
+            for m in ms:
+                if m.startswith(('Init', 'Lean', 'Std')):
+                    continue
+                need[f][1].add(m); got = True
+        if not got:
+            unres[f].append(msg.split('\n')[0][:160])
+        continue
+    unres[f].append(msg.split('\n')[0][:160])
+
+dry = '--dry' in sys.argv
+for f, (pub, al) in sorted(need.items()):
+    p = os.path.join(ROOT, f)
+    lines = open(p).read().split('\n')
+    have = set()
+    last = None
+    for i, l in enumerate(lines):
+        mm = re.match(r'\s*(public\s+)?(meta\s+)?import\s+(all\s+)?(\S+)', l)
+        if mm:
+            have.add((bool(mm.group(3)), mm.group(4))); last = i
+    new = [f'public import {m}' for m in sorted(pub) if (False, m) not in have and (True, m) not in have]
+    new += [f'import all {m}' for m in sorted(al) if (True, m) not in have]
+    if not new:
+        unres[f].append('(no new imports; previous fix insufficient)')
+        continue
+    print(f, '+', new)
+    if not dry and last is not None:
+        lines[last + 1:last + 1] = new
+        open(p, 'w').write('\n'.join(lines))
+print('\nUNRESOLVED:')
+for f, ms in sorted(unres.items()):
+    for m in ms[:3]:
+        print(' ', f, '|', m)

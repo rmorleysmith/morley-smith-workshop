@@ -11,6 +11,17 @@ public import TauCeti.RingTheory.Polynomial.Monic.Irreducible
 public import Mathlib.RingTheory.Polynomial.GaussLemma
 public import Mathlib.Algebra.Polynomial.SpecificDegree
 public import Mathlib.Tactic
+public import TauCeti.Algebra.Group.PowMonoidHom
+public import TauCeti.RingTheory.IntegralClosure.Transfer
+public import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
+import all Mathlib.Algebra.Group.Even
+import all Mathlib.Algebra.Group.Units.Hom
+import all Mathlib.RingTheory.AdjoinRoot
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all Mathlib.RingTheory.Norm.Defs
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.RingTheory.AdjoinRoot.Factors
+import all TauCeti.RingTheory.DedekindDomain.PrimesAbove
 
 /-!
 # The curve 37a1 has rank exactly 1, and `E(ℚ) ≅ ℤ`

@@ -5,6 +5,7 @@ public import Mathlib.Algebra.Polynomial.Eval.Coeff
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Order.Ring.Abs
 
 /-!
 # Jacobi's triple product, the finite form

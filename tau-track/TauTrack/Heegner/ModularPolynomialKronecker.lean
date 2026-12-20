@@ -11,6 +11,13 @@ public import TauCeti.RingTheory.HahnSeries.Map
 public import TauCeti.RingTheory.LaurentSeries.Basic
 public import TauCeti.RingTheory.LaurentSeries.Ramified
 public import TauCeti.RingTheory.LaurentSeries.Rescale
+public import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
+import all Mathlib.Analysis.Meromorphic.Basic
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.LinearAlgebra.Matrix.FixedDetMatrices
+import all TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial
 
 /-!
 # The Modular Polynomial `Φ_p ∈ ℤ[X, Y]` and the Kronecker Congruence
@@ -864,7 +871,7 @@ private lemma exists_int_poly_coeff_cyclicIsogenyPolynomial
 /-! ### Construction of `modularPoly p : (ℤ[X])[X]` -/
 
 /-- The `k`-th coefficient in `ℤ[X]` of `modularPoly p` (for prime `p`). -/
-private noncomputable def modularPolyCoeff {p : ℕ} (hp : p.Prime) (k : ℕ) : ℤ[X] :=
+noncomputable def modularPolyCoeff {p : ℕ} (hp : p.Prime) (k : ℕ) : ℤ[X] :=
   letI : NeZero p := ⟨hp.ne_zero⟩
   (exists_int_poly_coeff_cyclicIsogenyPolynomial hp k).choose
 

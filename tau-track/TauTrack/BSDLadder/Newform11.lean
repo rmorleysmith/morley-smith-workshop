@@ -10,6 +10,15 @@ public import TauCeti.NumberTheory.ModularForms.LFunction.Parity
 public import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.AtkinLehner
 public import TauCeti.NumberTheory.ModularForms.AtkinLehner.Sign
 public import TauTrack.RankinSelberg.SymSquare11
+import all Mathlib.Algebra.Group.Subgroup.Map
+import all Mathlib.Analysis.MellinTransform
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import all Mathlib.NumberTheory.ModularForms.Basic
+import all Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauTrack.LevelEleven.CuspForm
 
 /-!
 # `η(z)²η(11z)²` as a TauCeti `Newform 11 2`, of analytic rank 0

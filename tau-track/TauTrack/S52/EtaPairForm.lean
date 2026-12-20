@@ -2,6 +2,10 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
 public import TauTrack.S52.TauEtaCongruence
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+import all TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient
 
 /-!
 # `η(z)ᵃη(pz)ᵃ` is a cusp form of weight `a` and level `p` when `a(p + 1) = 24`

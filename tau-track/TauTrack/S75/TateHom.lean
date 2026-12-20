@@ -2,6 +2,17 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Group.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.Algebra.Module.Torsion.TateModule
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.BaseChange
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
 
 /-!
 # `T_ℓ` of a morphism of elliptic curves

@@ -5,6 +5,8 @@ public import TauTrack.Siegel.ThetaInversionLattice
 public import TauTrack.Siegel.ThetaOrthogonal
 public import TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
 public import TauCeti.LinearAlgebra.IntegralLattice.Signature
+import all Mathlib.Tactic.Widget.StringDiagram
+import all TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
 
 /-!
 # Explicit Cholesky Embeddings for Positive-Definite Ternary and Even Quaternary Lattices
@@ -534,11 +536,11 @@ theorem PosDefEvenQuaternary.ofPosDef {G : Matrix (Fin 4) (Fin 4) ℤ}
 
 section QuaternaryEngine
 
-private noncomputable def choleskyD (G : Matrix (Fin 4) (Fin 4) ℤ)
+noncomputable def choleskyD (G : Matrix (Fin 4) (Fin 4) ℤ)
     [h : PosDefEvenQuaternary G] : Fin 4 → ℚ :=
   h.exists_cholesky.choose
 
-private noncomputable def choleskyU (G : Matrix (Fin 4) (Fin 4) ℤ)
+noncomputable def choleskyU (G : Matrix (Fin 4) (Fin 4) ℤ)
     [h : PosDefEvenQuaternary G] : Matrix (Fin 4) (Fin 4) ℚ :=
   h.exists_cholesky.choose_spec.choose
 
@@ -653,7 +655,7 @@ noncomputable def quatLatticeLinearMap (G : Matrix (Fin 4) (Fin 4) ℤ) [PosDefE
   map_smul' m x := by
     simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_smul, Finset.smul_sum]
 
-private theorem quatLatticeLinearMap_injective (G : Matrix (Fin 4) (Fin 4) ℤ)
+theorem quatLatticeLinearMap_injective (G : Matrix (Fin 4) (Fin 4) ℤ)
     [PosDefEvenQuaternary G] :
     Function.Injective (quatLatticeLinearMap G) := by
   intro x y hxy
@@ -668,7 +670,7 @@ private theorem quatLatticeLinearMap_injective (G : Matrix (Fin 4) (Fin 4) ℤ)
   have hj : (x j - y j : ℤ) = 0 := by exact_mod_cast hlin j
   exact sub_eq_zero.mp hj
 
-private theorem range_quatLatticeLinearMap (G : Matrix (Fin 4) (Fin 4) ℤ)
+theorem range_quatLatticeLinearMap (G : Matrix (Fin 4) (Fin 4) ℤ)
     [PosDefEvenQuaternary G] :
     LinearMap.range (quatLatticeLinearMap G) = evenQuaternaryLattice G := by
   ext v

@@ -6,6 +6,20 @@ module
 
 public import TauTrack.Unramified.Node
 public import TauCeti.FieldTheory.Finite.FrobeniusFixed
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
+import all Mathlib.Algebra.Algebra.Defs
+import all Mathlib.Algebra.Algebra.Hom
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Group.TypeTags.Basic
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.Basic.Finite.Defs
+import all Mathlib.Data.Fintype.Defs
+import all Mathlib.FieldTheory.Finite.Basic
+import all Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Singular
+import all TauTrack.Unramified.Approximation
 
 /-!
 # Norm-zero points of a nodal cubic over a finite field, split or not

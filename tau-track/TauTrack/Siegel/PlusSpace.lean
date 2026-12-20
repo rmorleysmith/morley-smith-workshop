@@ -4,6 +4,8 @@ public import TauTrack.Siegel.JacobiBound
 public import TauTrack.Siegel.LevelOneSeries
 public import TauTrack.Siegel.PhiTenForm
 public import TauCeti.NumberTheory.ModularForms.JacobiTheta.Multiplier
+public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
+public import TauCeti.NumberTheory.ModularForms.JacobiTheta.Product
 
 /-!
 # From Jacobi forms of index one to Kohnen's plus space: the weight `k − ½` law

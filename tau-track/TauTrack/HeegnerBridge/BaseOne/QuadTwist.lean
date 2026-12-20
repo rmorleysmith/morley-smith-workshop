@@ -8,6 +8,13 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
 public import Mathlib.Algebra.QuadraticAlgebra.IsQuadraticExtension
 public import Mathlib.Tactic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
+import all Mathlib.Algebra.Algebra.Defs
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import all Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import all Mathlib.SetTheory.ZFC.PSet
 
 /-!
 # Quadratic twists of arbitrary integral Weierstrass curves and minus-part descent

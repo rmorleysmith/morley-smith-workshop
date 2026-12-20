@@ -4,6 +4,7 @@ public import TauTrack.Hub.RelativePencil
 public import TauTrack.Dedekind.LocalFactor
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor
 public import TauCeti.NumberTheory.NumberField.Quadratic.Units
+public import TauCeti.NumberTheory.NumberField.Units.Torsion
 
 /-!
 # Hub: the conductor tower in genus one, by orders and by Bell series

@@ -3,6 +3,18 @@ module
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.AbsoluteGaloisGroup
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.RamificationIndex
 public import TauCeti.NumberTheory.LocalField.Unramified.Existence
+public import TauCeti.NumberTheory.LocalField.Unramified.BaseChange
+public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal
+import all Mathlib.Algebra.Algebra.Defs
+import all Mathlib.Algebra.Algebra.Hom
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Group.Action.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all Mathlib.RingTheory.TensorProduct.Maps
+import all Mathlib.SetTheory.ZFC.PSet
 
 /-!
 # Local inertia fixing a number field forces an unramified place

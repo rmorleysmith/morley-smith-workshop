@@ -2,6 +2,10 @@ module
 
 public import TauTrack.RamanujanTau.Basic
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.EichlerSelberg
+public import TauCeti.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import all Mathlib.NumberTheory.ModularForms.Basic
 
 /-!
 # Hub: `τ(n)` from class numbers, the genus-one count weighted by `P₁₂`

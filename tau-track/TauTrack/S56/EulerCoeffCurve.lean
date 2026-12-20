@@ -7,6 +7,7 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial
 public import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Basic
 public import TauTrack.S56.EulerCoeffLocal
+public import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
 
 /-!
 # The coefficients of the `L`-function of a Weierstrass curve over `ℚ` at prime powers

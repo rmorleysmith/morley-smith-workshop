@@ -9,6 +9,10 @@ public import TauCeti.RingTheory.FormalGroup.TopNilpotentPoint.Basic
 public import TauCeti.RingTheory.FormalGroup.FunctionalEquation
 public import TauCeti.RingTheory.PowerSeries.SubstInv
 public import Mathlib.NumberTheory.Padics.RingHoms
+import all Mathlib.RingTheory.PowerSeries.Basic
+import all Mathlib.RingTheory.PowerSeries.Substitution
+import all Mathlib.SetTheory.ZFC.PSet
+import all TauCeti.RingTheory.FormalGroup.BaseChange
 
 /-!
 # Eichler–Shimura from a formal logarithm
