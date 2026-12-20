@@ -5,6 +5,7 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TorsionReduct
 public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ZSMul
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.AdicCompletion
+public import TauCeti.Data.Nat.Prime.Basic
 import all Mathlib.Data.ZMod.Defs
 import all Mathlib.SetTheory.ZFC.PSet
 import Mathlib.NumberTheory.Padics.RingHoms

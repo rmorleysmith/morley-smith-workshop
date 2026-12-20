@@ -5,6 +5,7 @@ public import TauTrack.S56.Sha27ThreeTamagawa
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Isogeny.Tamagawa
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Cardinality
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Separability
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Degree
 
 /-!
 # The local Kummer ratio of `φ : 27a3 → 27a1` at 3

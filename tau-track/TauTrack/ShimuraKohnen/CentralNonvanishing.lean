@@ -2,6 +2,17 @@ module
 
 public import TauTrack.ShimuraKohnen.PeterssonNorms
 public import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
+import all Mathlib.Util.AtomM.Recurse
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Convolution.Basic
+import all TauCeti.NumberTheory.ArithmeticFunction.Sigma.Series
+import all TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
+import all TauTrack.S54.Gauss32
+import all TauTrack.ShimuraKohnen.PeterssonNorms
+import all TauTrack.ShimuraKohnen.ThetaKernel
+import all TauTrack.ShimuraKohnen.TwistCentral
+import all TauTrack.Siegel.PlusSpaceLevelFour
+import Aesop.Search.Queue
+import TauCeti.Analysis.Contour.PolarPart.Decomposition
 
 /-!
 # `L(ΔE₆ ⊗ χ₋₄, 9) ≠ 0`: exact coefficients to `q⁷⁵` and an explicit tail

@@ -5,6 +5,23 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.BSDLadder.Curve17a1
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FinitePoint
+import all Mathlib.Basic.Finite.Defs
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.Data.ZMod.Defs
+import all Mathlib.SetTheory.ZFC.PSet
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Derivation
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Singular
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.UnramifiedTorsion
+import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.PotentialGoodReduction
+import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
+import TauCeti.Data.ENat.ENNReal
+import TauCeti.Data.ZMod.GCD
+import TauCeti.Data.ZMod.LocalRing
+import TauCeti.LinearAlgebra.Dual.Lemmas
+import TauCeti.NumberTheory.LegendreSymbol.ZModChar
+import TauCeti.Order.Interval.Finite
+import TauCeti.RingTheory.TensorProduct.MvPolynomial
 
 /-!
 # Exact 2-part of the point count on 17a1

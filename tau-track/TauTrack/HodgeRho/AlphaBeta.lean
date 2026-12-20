@@ -2,6 +2,30 @@ module
 
 public import TauTrack.HodgeRho.PsiCrossCone
 public import TauTrack.HodgeRho.PairWeight
+import all Mathlib.Tactic.Linter.Style
+import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.PointPlace
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.Geometry.Symplectic.AlmostComplex
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Data
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.NormCoeff
+import all TauCeti.NumberTheory.ArithmeticDirichletSeries.Weight
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.ModularForms.ModularSymbols.Basic
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import all TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
+import all TauTrack.HodgeRho.PairWeight
+import all TauTrack.HodgeRho.PsiCross
+import all TauTrack.HodgeRho.PsiCrossCone
+import all TauTrack.S54.Gauss32
+import all TauTrack.S56.LadderGauss
+import all TauTrack.S56.RungMultiplicativeRho
+import all TauTrack.S69.F1Form
+import all TauTrack.S69.HeckeSplit
+import all TauTrack.S69.PsiIdeal
+import all TauTrack.Siegel.Hodge
 
 /-!
 # The squares `α²`, `β²` of the CM characters of `ℚ(ζ₁₂)` as ideal weights

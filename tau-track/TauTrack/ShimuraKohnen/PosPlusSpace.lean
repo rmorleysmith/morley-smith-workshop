@@ -3,6 +3,38 @@ module
 public import TauTrack.Braiding.RankOneCondense
 public import TauTrack.Braiding.SemionMonodromy
 public import TauTrack.ShimuraKohnen.PeterssonNorms
+import all Mathlib.Basic.Complex.Basic
+import all Mathlib.Computability.TuringMachine.Config
+import all Mathlib.Topology.Algebra.InfiniteSum.Defs
+import all TauCeti.Analysis.Complex.Fuchsian.Cusp.Datum
+import all TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
+import all TauCeti.Geometry.Hodge.Dimension
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Basic
+import all TauCeti.LinearAlgebra.FiniteBilinearModule.Quadratic.Basic
+import all TauCeti.LinearAlgebra.IntegralLattice.Gram
+import all TauCeti.NumberTheory.ArithmeticFunction.Sigma.Series
+import all TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
+import all TauCeti.NumberTheory.Padics.RingHoms
+import all TauCeti.NumberTheory.QuadraticOrder.Basic
+import all TauTrack.Braiding.HeatTenTwelve
+import all TauTrack.Braiding.LatticeTheta
+import all TauTrack.Braiding.Metaplectic
+import all TauTrack.Braiding.RankOneCondense
+import all TauTrack.Braiding.RankOnePlus
+import all TauTrack.Braiding.SerreHeat
+import all TauTrack.S54.Gauss32
+import all TauTrack.S56.RamanujanSigma
+import all TauTrack.ShimuraKohnen.PeterssonNorms
+import all TauTrack.ShimuraKohnen.PlusCuspBound
+import all TauTrack.ShimuraKohnen.TwistCentral
+import all TauTrack.Siegel.LevelOneSeries
+import all TauTrack.Siegel.PhiFourteen
+import all TauTrack.Siegel.PhiTenForm
+import all TauTrack.Siegel.PhiTwelveForm
+import all TauTrack.Siegel.PlusSpaceComponents
+import all TauTrack.Siegel.PlusSpaceLevelImage
+import all TauTrack.Siegel.PlusSpaceLevelRank
+import TauCeti.Analysis.Contour.PolarPart.Decomposition
 
 /-!
 # Even-`λ` Kohnen plus spaces `S⁺_{λ + 1/2}` (`posRep 1`) and the 1D spaces `λ = 6, 8, 10`
@@ -1321,10 +1353,10 @@ private theorem coeff_deltaE4E6Form_one : (qExpansion 1 deltaE4E6Form).coeff 1 =
 
 /-! ## Section 4: Theta vector `θ`, Serre derivative `θ'`, and generators `hSix, hEight, hTenPos` -/
 
-private def convZ (a b : ℕ → ℤ) (m : ℕ) : ℤ :=
+def convZ (a b : ℕ → ℤ) (m : ℕ) : ℤ :=
   ∑ i ∈ Finset.range (m + 1), a i * b (m - i)
 
-private def convC (a b : ℕ → ℂ) (m : ℕ) : ℂ :=
+def convC (a b : ℕ → ℂ) (m : ℕ) : ℂ :=
   ∑ i ∈ Finset.range (m + 1), a i * b (m - i)
 
 private theorem convZ_cast (a b : ℕ → ℤ) (m : ℕ) :
@@ -1418,15 +1450,15 @@ private theorem hasDerivAt_qNat {b : ℕ → ℂ} {f : ℂ → ℂ} {α : ℝ} (
 
 /-! ### Integer coefficients of `E₂`, `E₄`, `E₆`, and `θ = thetaVec 1 0` -/
 
-private def e2Z (m : ℕ) : ℤ := if m = 0 then 1 else -24 * (σ 1 m : ℤ)
+def e2Z (m : ℕ) : ℤ := if m = 0 then 1 else -24 * (σ 1 m : ℤ)
 
-private def e4Z (m : ℕ) : ℤ := if m = 0 then 1 else 240 * (σ 3 m : ℤ)
+def e4Z (m : ℕ) : ℤ := if m = 0 then 1 else 240 * (σ 3 m : ℤ)
 
-private def e6Z (m : ℕ) : ℤ := if m = 0 then 1 else -504 * (σ 5 m : ℤ)
+def e6Z (m : ℕ) : ℤ := if m = 0 then 1 else -504 * (σ 5 m : ℤ)
 
-private def theta0Z (m : ℕ) : ℤ := if m = 0 then 1 else if m.sqrt ^ 2 = m then 2 else 0
+def theta0Z (m : ℕ) : ℤ := if m = 0 then 1 else if m.sqrt ^ 2 = m then 2 else 0
 
-private def theta1Z (m : ℕ) : ℤ := if (4 * m + 1).sqrt ^ 2 = 4 * m + 1 then 2 else 0
+def theta1Z (m : ℕ) : ℤ := if (4 * m + 1).sqrt ^ 2 = 4 * m + 1 then 2 else 0
 
 private theorem e2Z_cast (m : ℕ) : (e2Z m : ℂ) = S56.cE2 m := by
   unfold e2Z S56.cE2
@@ -1686,10 +1718,10 @@ private theorem ofReal_quarter : ((1 / 4 : ℝ) : ℂ) = 1 / 4 := by push_cast; 
 noncomputable def thetaDeriv (μ : ZMod 2) (τ : ℂ) : ℂ :=
   24 * serreC (1 / 2) (thetaC μ) τ
 
-private def thetaDeriv0Z (m : ℕ) : ℤ :=
+def thetaDeriv0Z (m : ℕ) : ℤ :=
   24 * (m : ℤ) * theta0Z m - convZ e2Z theta0Z m
 
-private def thetaDeriv1Z (m : ℕ) : ℤ :=
+def thetaDeriv1Z (m : ℕ) : ℤ :=
   6 * (4 * (m : ℤ) + 1) * theta1Z m - convZ e2Z theta1Z m
 
 private theorem differentiableAt_thetaC (μ : ZMod 2) {τ : ℂ} (hτ : 0 < τ.im) :
@@ -1773,7 +1805,7 @@ private theorem hasSum_thetaDeriv_one {τ : ℂ} (hτ : 0 < τ.im) :
 
 /-! ### Generic builder `posPlusOfHasSum` and multiplication by `E₄` -/
 
-private noncomputable def posPlusOfHasSum (lam : ℕ) (c : ℕ → ℂ) (hc0 : c 0 = 0)
+noncomputable def posPlusOfHasSum (lam : ℕ) (c : ℕ → ℂ) (hc0 : c 0 = 0)
     (hcplus : ∀ N : ℕ, c N ≠ 0 → N % 4 = 0 ∨ N % 4 = 1) (f : ZMod 2 → ℂ → ℂ)
     (hf0 : ∀ τ : ℂ, 0 < τ.im →
       HasSum (fun m : ℕ ↦ c (4 * m) * cexp (2 * π * I * m * τ)) (f 0 τ))
@@ -1931,14 +1963,14 @@ private theorem dvd_twelve_sub_of_isOneMod12 {a b : ℕ → ℤ} (ha : isOneMod1
 private theorem two_dvd_theta1Z (m : ℕ) : (2 : ℤ) ∣ theta1Z m := by
   unfold theta1Z; split_ifs <;> norm_num
 
-private def hSixNum0Z (m : ℕ) : ℤ := convZ e6Z theta0Z m + convZ e4Z thetaDeriv0Z m
+def hSixNum0Z (m : ℕ) : ℤ := convZ e6Z theta0Z m + convZ e4Z thetaDeriv0Z m
 
-private def hSixNum1Z (m : ℕ) : ℤ := convZ e6Z theta1Z m + convZ e4Z thetaDeriv1Z m
+def hSixNum1Z (m : ℕ) : ℤ := convZ e6Z theta1Z m + convZ e4Z thetaDeriv1Z m
 
-private def hEightNum0Z (m : ℕ) : ℤ :=
+def hEightNum0Z (m : ℕ) : ℤ :=
   convZ (convZ e4Z e4Z) theta0Z m + convZ e6Z thetaDeriv0Z m
 
-private def hEightNum1Z (m : ℕ) : ℤ :=
+def hEightNum1Z (m : ℕ) : ℤ :=
   convZ (convZ e4Z e4Z) theta1Z m + convZ e6Z thetaDeriv1Z m
 
 private theorem dvd_twelve_num0 {a b : ℕ → ℤ} (ha : isOneMod12 a) (hb : isOneMod12 b) (m : ℕ) :
@@ -1980,12 +2012,12 @@ private theorem dvd_twelve_num1 {a b : ℕ → ℤ} (ha : isOneMod12 a) (hb : is
     obtain ⟨t, ht⟩ := two_dvd_theta1Z (m - i)
     exact ⟨b i * ((4 * ((m - i : ℕ) : ℤ) + 1) * t), by dsimp only; rw [ht]; ring⟩
 
-private def hSixZ (N : ℕ) : ℤ :=
+def hSixZ (N : ℕ) : ℤ :=
   if N % 4 = 0 then hSixNum0Z (N / 4) / 12
   else if N % 4 = 1 then hSixNum1Z (N / 4) / 12
   else 0
 
-private def hEightZ (N : ℕ) : ℤ :=
+def hEightZ (N : ℕ) : ℤ :=
   if N % 4 = 0 then hEightNum0Z (N / 4) / 12
   else if N % 4 = 1 then hEightNum1Z (N / 4) / 12
   else 0
@@ -2368,12 +2400,12 @@ private noncomputable def pairFun {lam : ℕ} (F : PosPlusCuspForm lam) (G : Com
     (τ : ℂ) : ℂ :=
   F.hMu0 τ * G.comp 0 τ + F.hMu1 τ * G.comp 1 τ
 
-private noncomputable def rawPairCoeff {lam : ℕ} (F : PosPlusCuspForm lam) (G : CompData 1)
+noncomputable def rawPairCoeff {lam : ℕ} (F : PosPlusCuspForm lam) (G : CompData 1)
     (m : ℤ) : ℂ :=
   (∑ i ∈ Finset.range (m.toNat + 1), posRes F.coeff 0 i * G.b 0 (m - ((1 : ℕ) : ℤ) * i)) +
     ∑ i ∈ Finset.range (m.toNat + 1), posRes F.coeff 1 i * G.b 1 (m - ((1 : ℕ) : ℤ) * i)
 
-private noncomputable def pairCoeff {lam : ℕ} (F : PosPlusCuspForm lam) (G : CompData 1)
+noncomputable def pairCoeff {lam : ℕ} (F : PosPlusCuspForm lam) (G : CompData 1)
     (n : ℤ) : ℂ :=
   rawPairCoeff F G (4 * n)
 
@@ -2403,7 +2435,7 @@ private theorem rawPairCoeff_eq_zero_of_not_dvd {lam : ℕ} (F : PosPlusCuspForm
       rw [hG, mul_zero]
   rw [h0, h1, add_zero]
 
-private theorem pairCoeff_nonpos {lam : ℕ} (F : PosPlusCuspForm lam) (G : CompData 1) :
+theorem pairCoeff_nonpos {lam : ℕ} (F : PosPlusCuspForm lam) (G : CompData 1) :
     ∀ n ≤ 0, pairCoeff F G n = 0 := by
   intro n hn
   unfold pairCoeff rawPairCoeff
@@ -2471,7 +2503,7 @@ private theorem pairFun_S {lam : ℕ} (F : PosPlusCuspForm lam) {G : CompData 1}
   rw [hpow] at hτ'
   exact (inv_mul_eq_iff_eq_mul₀ hne).mp hτ'
 
-private theorem qsummable_pairCoeff {lam : ℕ} (F : PosPlusCuspForm lam) (G : CompData 1) :
+theorem qsummable_pairCoeff {lam : ℕ} (F : PosPlusCuspForm lam) (G : CompData 1) :
     QSummable (pairCoeff F G) := by
   intro y hy
   have h := summable_norm_iff.mpr (hasSum_pairFun F G (τ := y * I) (by simp [hy])).summable

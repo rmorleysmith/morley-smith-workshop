@@ -6,6 +6,23 @@ module
 
 public import TauTrack.Level73.X0SeventyThree
 public import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
+import all Mathlib.Basic.Logic.Basic
+import all Mathlib.Combinatorics.Enumerative.Pentagonal.Basic
+import all Mathlib.Data.Nat.Prime.Defs
+import all Mathlib.Order.Interval.Finset.Defs
+import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
+import TauCeti.Data.Nat.Prime.IntCast
+import TauCeti.Data.ZMod.OrderOf
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
+import TauCeti.LinearAlgebra.RootSystem.DynkinType
+import TauCeti.MeasureTheory.Measure.Mod0MeasureIso
+import TauCeti.NumberTheory.BinaryQuadraticForm.Basic
+import TauCeti.NumberTheory.LocalField.Unramified.Basic
+import TauCeti.NumberTheory.Supernatural
+import TauCeti.RingTheory.LocalRing.Basic
+import TauCeti.RingTheory.Multiplicity
+import TauCeti.RingTheory.QuotSMulTop
+import TauCeti.RingTheory.Valuation.ValuativeRel.Extension
 
 /-!
 # Certified level-73 modular-form identities for the denominator bridge and CM base point
@@ -98,7 +115,7 @@ theorem agreeTo_takeZ {M N : ℕ} {A : ℤ⟦X⟧} {l : List ℤ} (h : AgreeTo N
 /-! ## Level-73 eta products `η_{24 − 2r, 2r}` (`1 ≤ r ≤ 11`) and pentagonal series up to `q^222` -/
 
 /-- `η(z)^{24 − 2r} η(73z)^{2r} ∈ M₁₂(Γ₀(73))` for `1 ≤ r ≤ 11`. -/
-noncomputable def eta73 (r : ℕ) (hr : 1 ≤ r ∧ r ≤ 11) : ModularForm (Γ 73) 12 :=
+@[no_expose] noncomputable def eta73 (r : ℕ) (hr : 1 ≤ r ∧ r ≤ 11) : ModularForm (Γ 73) 12 :=
   ModularForm.mcast (by omega)
     (etaTwoForm 73 (24 - 2 * r) (2 * r) (by omega) (by omega)
       ⟨12 - r, by omega⟩ ⟨r, by omega⟩ ⟨6, by omega⟩
@@ -116,6 +133,7 @@ theorem eta73_ne_zero (r : ℕ) (hr : 1 ≤ r ∧ r ≤ 11) (τ : ℍ) : eta73 r
 /-- Integral `q`-expansion of `eta73 r`: `q^{1 + 6r} P(q)^{24 − 2r} P(q^{73})^{2r}`. -/
 noncomputable def eta73Z (r : ℕ) : ℤ⟦X⟧ := etaTwoZ 73 (24 - 2 * r) (2 * r) (1 + 6 * r)
 
+set_option maxHeartbeats 1000000 in
 theorem map_eta73Z (r : ℕ) (hr : 1 ≤ r ∧ r ≤ 11) :
     PowerSeries.map (Int.castRingHom ℂ) (eta73Z r) = qExpansion 1 (eta73 r hr) := by
   have hv : (24 - 2 * r + 73 * (2 * r)) / 24 = 1 + 6 * r := by omega

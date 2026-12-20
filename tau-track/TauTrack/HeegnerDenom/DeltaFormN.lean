@@ -7,6 +7,20 @@ module
 public import TauTrack.HeegnerDenom.BoxSliceBridge
 public import TauTrack.HeegnerBridge.Instances.BaseOneModularCert
 public import TauTrack.BSDLadder.ThetaParam
+import all Mathlib.NumberTheory.ModularForms.Basic
+import all Mathlib.NumberTheory.ModularForms.QExpansion
+import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.PositiveOdd.Slash
+import TauCeti.NumberTheory.ModularForms.CuspFormSubmodule
+import TauCeti.NumberTheory.ModularForms.FiniteDimensional
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.ArcPairing
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.CuspCircle
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Decomposition
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.OnCurveCapture
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.PieceLog
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.Basic
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.NonCorner.Basic
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.Rho.AddOne.Geometry
+import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.Rho.Value
 
 /-!
 # Generic `Δ(z)`, `Δ(Nz)`, modular-form power/linearity helpers, and pure-Kronecker certificates
@@ -40,9 +54,9 @@ open TauTrack.BSDLadder.X0ThreeEightyNine (AgreeTo)
 open TauTrack.HeegnerBridge.Instances
 open TauTrack.HeegnerDenom.BoxSlicePure TauTrack.HeegnerDenom.BoxSliceBridge
 
-private abbrev Γ0N (N : ℕ) : Subgroup (GL (Fin 2) ℝ) := (Gamma0 N).map (mapGL ℝ)
+abbrev Γ0N (N : ℕ) : Subgroup (GL (Fin 2) ℝ) := (Gamma0 N).map (mapGL ℝ)
 
-private theorem Γ0N_le_SL (N : ℕ) :
+theorem Γ0N_le_SL (N : ℕ) :
     Γ0N N ≤ (mapGL ℝ : SL(2, ℤ) →* GL (Fin 2) ℝ).range :=
   fun _ ⟨γ, _, hγ⟩ ↦ ⟨γ, hγ⟩
 

@@ -6,6 +6,13 @@ module
 
 public import TauTrack.Level67.Newform67
 public import TauTrack.BSDLadder.ThetaParam
+import all Mathlib.Data.Int.Cast.Lemmas
+import all Mathlib.NumberTheory.ModularForms.QExpansion
+import all Mathlib.RingTheory.PowerSeries.Basic
+import all TauTrack.BSDLadder.KroneckerTheta
+import all TauTrack.BSDLadder.X0ThirtySevenCurve
+import all TauTrack.Level67.Lattices67
+import Aesop.Search.Queue
 
 /-!
 # `X₀(67)` covers 67a1: weight-4 theta parametrization and weight-20 Weierstrass identity
@@ -257,9 +264,9 @@ theorem coeffs67 : ∀ n ≤ 113,
 
 noncomputable section Forms
 
-private abbrev θ67MF (k : ℕ) : ModularForm (Γ 67) 2 := (lat67 k).thetaForm
+abbrev θ67MF (k : ℕ) : ModularForm (Γ 67) 2 := (lat67 k).thetaForm
 
-private abbrev p67MF (i j : ℕ) : ModularForm (Γ 67) 4 :=
+abbrev p67MF (i j : ℕ) : ModularForm (Γ 67) 4 :=
   ModularForm.mcast (by norm_num) ((θ67MF i).mul (θ67MF j))
 
 /-- `F₆₇` as a weight-4 modular form on `Γ₀(67)`. -/
