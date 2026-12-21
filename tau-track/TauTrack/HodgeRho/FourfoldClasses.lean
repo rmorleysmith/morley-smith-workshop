@@ -5,6 +5,8 @@ public import Mathlib.RepresentationTheory.Invariants
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Algebra.Module.Submodule.Bilinear
 import all Mathlib.RepresentationTheory.Basic
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Level73.Theta73
 
 /-!
 # The Tate classes of `E_i² × E_ρ²`: a Galois model on the eigenlines

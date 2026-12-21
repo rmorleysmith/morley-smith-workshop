@@ -40,6 +40,8 @@ import all TauTrack.S75.TwistFricke
 import all TauTrack.Siegel.Hecke
 import all TauTrack.Siegel.PlusSpaceLevelFour
 import TauCeti.NumberTheory.ClassFieldTheory.Formation.Basic
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.GrossZagier.GrossHeight37Orders
 
 /-!
 # Bimodules, Orthogonal Splitting, Boundary Sums, and Genus Theory at Level 11

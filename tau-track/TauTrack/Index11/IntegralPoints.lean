@@ -2,6 +2,8 @@ module
 
 public import TauTrack.S48.HeegnerInfiniteOrder
 public import Mathlib.Tactic
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.LevelEleven.EtaSq
 
 /-!
 # Integral points of bounded height on the twists `E^{(−7)}`, `E^{(−8)}` of 11a1

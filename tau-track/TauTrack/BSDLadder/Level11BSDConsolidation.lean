@@ -2,6 +2,8 @@ module
 
 public import TauTrack.Szpiro.SelmerBound11
 public import TauTrack.Heegner.Level11HeegnerSystem
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.HeegnerBridge.Instances.GenusOneBridge
 
 /-!
 # Level-11 Birch–Swinnerton-Dyer Consolidation (`11a1` / `curve11a2`)

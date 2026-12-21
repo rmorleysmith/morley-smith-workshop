@@ -147,6 +147,8 @@ import TauCeti.Order.SupIndep
 import TauCeti.RingTheory.FractionalIdeal.CoprimeRepresentative
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import TauCeti.RingTheory.Valuation.Continuous.Basic
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.KolyvaginDeep.Main
 
 /-!
 # Unconditional Level-11 Heegner Point System and `Ш(11a1/ℚ)[p] = 0`

@@ -2,6 +2,8 @@ module
 
 public import TauTrack.GrossPrime.Q73Gross
 public import TauTrack.GrossPrime.PrimeD
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.HeegnerDenom.WeightTwelveChart
 
 /-!
 # Gross's formula at level 73 for prime discriminants, unconditionally

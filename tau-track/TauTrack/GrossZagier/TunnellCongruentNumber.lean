@@ -51,6 +51,8 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TwoTorsion
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Translation
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Frobenius
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Inertia
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.GrossZagier.TunnellClassesCentral
 
 /-!
 # Tunnell's (1983) Congruent-Number Equivalence (`n ≡ 3 (mod 8)`) and Fermat's Rank-0 Descent

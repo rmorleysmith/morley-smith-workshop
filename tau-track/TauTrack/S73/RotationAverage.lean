@@ -2,6 +2,8 @@ module
 
 public import Mathlib
 public import TauTrack.S73.PallCount
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Index11.IntegralPoints
 
 /-!
 # The rotation average for every odd prime (S73 §12, round 8)

@@ -397,6 +397,8 @@ import TauCeti.Topology.UniformSpace.HeineCantor
 import all Init.Data.Int.Basic
 import all Mathlib.Data.ZMod.Defs
 import all Mathlib.Basic.Real.Basic
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Level113.Theta113_Facts_Raw
 
 /-!
 # Local Weil-representation intertwining at odd primes and at `2`

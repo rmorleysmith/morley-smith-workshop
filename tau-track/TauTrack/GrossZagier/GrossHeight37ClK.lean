@@ -26,6 +26,8 @@ import all TauTrack.S75.TwistFricke
 import all TauTrack.Siegel.EvenQuatGram
 import all TauTrack.Siegel.PlusSpaceLevelFour
 import TauCeti.NumberTheory.ClassFieldTheory.Formation.Basic
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.GrossZagier.GrossHeight11ClK
 
 /-!
 # Optimal Embeddings, Free `Cl(K)`-Action, Eichler Count, and `coeff37` Sum

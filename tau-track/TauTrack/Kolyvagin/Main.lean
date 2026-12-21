@@ -163,6 +163,8 @@ import TauCeti.RingTheory.Multiplicity
 import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.BaseChange
 import all Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import all TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.NonsingularReduction
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Corners.Embeddings.LocalGluing
 
 /-!
 # Kolyvagin's Theorem K1 over the ring class tower, descent to `ℚ`, and `11a1` / `37a1`

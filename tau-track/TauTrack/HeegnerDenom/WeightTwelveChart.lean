@@ -45,6 +45,8 @@ import all TauTrack.S73.RayEuler
 import all TauTrack.Siegel.EvenQuatGram
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.HeegnerDenom.BaseOneCoord
 
 /-!
 # Universal weight-12 `F`-charts and Fricke / Hecke `ℓ = 2` Bézout constructors

@@ -1,6 +1,8 @@
 module
 
 public import TauTrack.BSDLadder.Newform389Data
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.S73.QuaternionNeighbours
 
 /-!
 # The shells `Q = 778` of the lattices of level 389

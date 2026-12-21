@@ -8,6 +8,8 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 import all TauTrack.GrossZagier.Embeddings
 import all TauTrack.GrossZagier.Orders11
 import Aesop.Search.Queue
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.GrossZagier.GrossHeightTunnell
 
 /-!
 # Maximal Orders, Mod-`p` Matrix Representations, and `h(B₁₁) = 2`

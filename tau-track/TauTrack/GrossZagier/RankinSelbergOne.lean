@@ -116,6 +116,8 @@ import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.LogD
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.NonCorner.Basic
 import TauCeti.NumberTheory.ModularForms.Twist.Hecke
 import TauCeti.NumberTheory.RamificationInertia.Galois
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.GrossZagier.TunnellQuaternions
 
 /-!
 # Uniform analytic Rankin–Selberg theorem at `s = 1` (Gross 1987, §§7–8)

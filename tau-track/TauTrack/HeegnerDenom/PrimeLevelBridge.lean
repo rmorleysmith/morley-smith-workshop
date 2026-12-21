@@ -85,6 +85,8 @@ import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Wind
 import TauCeti.NumberTheory.ModularForms.LevelOne.PeriodPolynomial.LValue
 import TauCeti.NumberTheory.ModularForms.Twist.Hecke
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.HeegnerBridge.BaseOne.FrobCongOne
 
 /-!
 # Universal Prime-Level Period Bridge, `L(f, 1)` Fricke Bounds, and Real Period Bounds

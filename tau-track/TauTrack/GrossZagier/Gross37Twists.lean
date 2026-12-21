@@ -3,6 +3,8 @@ module
 public import TauTrack.Heegner.Level37Twist
 public import TauTrack.Heegner.TableChar
 public import TauTrack.GrossZagier.GrossPoints37
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.GrossZagier.GrossPoints11
 
 /-!
 # Gross's formula for 37b1, discriminant by discriminant (G0(b), route 2)

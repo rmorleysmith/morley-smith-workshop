@@ -6,6 +6,8 @@ module
 
 public import TauTrack.BSDLadder.KroneckerTheta
 public import TauTrack.Level73.Lattices
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.GrossZagier.RankinSelbergOne
 
 /-!
 # Theta series of the five level-73 quaternion lattices up to `q^222`

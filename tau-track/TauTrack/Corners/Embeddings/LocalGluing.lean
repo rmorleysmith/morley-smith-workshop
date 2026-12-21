@@ -1,6 +1,8 @@
 module
 
 public import TauTrack.Corners.Embeddings.BimoduleSplit
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.BSDLadder.Theta53
 
 /-!
 # Coordinate-free local gluing and ramified-prime sign-flip for Gross's Proposition 6.4

@@ -24,6 +24,8 @@ import all TauTrack.S54.Gauss32
 import all TauTrack.S73.HurwitzClassOne
 import all TauTrack.S73.LatticeShells
 import all TauTrack.Siegel.PlusSpaceLevelFour
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Level73.Modularity73
 
 /-!
 # Level-32 Pizer orders, bimodules, oriented embeddings, and `coeff32` expansion

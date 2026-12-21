@@ -2,6 +2,8 @@ module
 
 public import TauTrack.BSDLadder.KroneckerTheta
 public import TauTrack.GrossZagier.PrimeLevelDuality.Level61
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.GrossZagier.TunnellCongruentNumber
 
 /-!
 # The theta series of the lattices `I_1⁻¹ I_j` of level 61 up to `q¹⁰³`

@@ -53,6 +53,8 @@ import TauCeti.RingTheory.Polynomial.FactorDegrees
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import TauCeti.RingTheory.Polynomial.RootEnumeration
 import TauCeti.RingTheory.PowerSeries.GaussNorm
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.BSDLadder.Level11BSDConsolidation
 
 /-!
 # Level-free Frobenius congruence (S3) for class-number-one base data

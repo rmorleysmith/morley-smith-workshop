@@ -43,6 +43,8 @@ import all TauTrack.Siegel.Form
 import all TauTrack.Szpiro.CartierHasse
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.Polygon.Convex
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.HeegnerDenom.PrimeLevelBridge
 
 /-!
 # The period bridge `X₀(73) → 73a1`, its Fricke relation, and `L(73a1, 1) = Ω / 2`

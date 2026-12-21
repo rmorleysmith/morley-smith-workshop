@@ -1,6 +1,8 @@
 module
 
 public import TauTrack.HodgeRho.InertiaInvariants
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.GrossZagier.GrossHeight37
 
 /-!
 # The `χ_ℓ²`-isotypic part of `⋀⁴ V` is the Tate span: one split Frobenius

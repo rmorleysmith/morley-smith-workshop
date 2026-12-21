@@ -69,6 +69,8 @@ import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import TauCeti.RingTheory.Polynomial.RootEnumeration
 import TauCeti.RingTheory.Polynomial.Roots
 import TauCeti.RingTheory.PowerSeries.GaussNorm
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Level73.Bridge73
 
 /-!
 # General Frobenius congruence `(S3)` for modular parametrisations with denominators

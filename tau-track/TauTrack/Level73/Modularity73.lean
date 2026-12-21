@@ -6,6 +6,8 @@ module
 
 public import TauTrack.Level73.X0SeventyThree
 public import TauTrack.BSDLadder.PrimeLevelCurve
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.BSDLadder.X0ThirtySevenBShells
 
 /-!
 # Eichler–Shimura and modularity for `73a1 = [1, −1, 0, 4, −3]`

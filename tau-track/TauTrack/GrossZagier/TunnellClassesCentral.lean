@@ -2,6 +2,8 @@ module
 
 public import TauTrack.GrossZagier.TunnellClassesOrders
 public import TauTrack.GrossZagier.TunnellWaldspurger
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.HodgeRho.IsotypicFrobenius
 
 /-!
 # Central values for Tunnell's classes `n ≡ 1 (mod 8)` and `n = 2m` from the trace identity
