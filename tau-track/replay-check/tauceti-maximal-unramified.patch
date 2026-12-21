@@ -1,0 +1,30 @@
+--- a/TauCeti/NumberTheory/ClassFieldTheory/Brauer/MaximalUnramified.lean	2026-12-21 03:07:01.883377038 +0000
++++ b/TauCeti/NumberTheory/ClassFieldTheory/Brauer/MaximalUnramified.lean	2026-12-21 03:07:01.894336983 +0000
+@@ -75,6 +75,18 @@
+ 
+ namespace TauCeti.ClassFieldTheory
+ 
++/-- For intermediate fields `S ≤ T` of `L / K`, with `T` an `S`-algebra by the inclusion, the
++inclusion followed by the embedding of `T` in `L` is the embedding of `S`. It is stated for
++arbitrary intermediate fields, so that the `rfl` is checked on variables: applied directly to two
++unramified extensions, the same `rfl` is expensive for a kernel that can unfold
++`TauCeti.unramifiedExtension`, as in a replay of an export. -/
++private theorem val_comp_toAlgHom_of_le {K L : Type*} [Field K] [Field L] [Algebra K L]
++    {S T : IntermediateField K L} (h : S ≤ T) :
++    letI : Algebra S T := (IntermediateField.inclusion h).toAlgebra
++    haveI : IsScalarTower K S T := IsScalarTower.of_algebraMap_eq fun _ => rfl
++    T.val.comp (IsScalarTower.toAlgHom K S T) = S.val :=
++  AlgHom.ext fun _ => rfl
++
+ variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
+   [IsNonarchimedeanLocalField K]
+ 
+@@ -124,7 +136,7 @@
+   refine ⟨groupCohomology.map (AlgEquiv.restrictNormalHom (𝓤 f))
+     (unitsInflationHom K (𝓤 f) (𝓤 g)) 2 y, ?_, ?_⟩
+   · have hσ : (𝓤 g).val.comp (IsScalarTower.toAlgHom K (𝓤 f) (𝓤 g)) = (𝓤 f).val :=
+-      AlgHom.ext fun _ => rfl
++      val_comp_toAlgHom_of_le (unramifiedExtension_le_of_dvd g.ne_zero hfg)
+     rw [relBrInfl_map, hσ]
+   · let _ := algebraicExtensionValuativeRel K (𝓤 f)
+     let _ := algebraicExtensionNormedFieldTopology K (𝓤 f)
