@@ -1,19 +1,20 @@
 # Central values and a BSD criterion for four families of quadratic twists
 
-**Draft Palomar entry.** [Challenge.lean](Challenge.lean) states the twelve comparison targets in
+**Palomar entry.** [Challenge.lean](Challenge.lean) states the twelve comparison targets in
 Mathlib vocabulary. [Solution.lean](Solution.lean) proves each from its namesake
 in [Headline](../External/Headline.lean). The [bridges](bridges.md) identify the
 two vocabularies for arbitrary elliptic curves over ℚ before specializing to the
-four families. The [local verification record](checks.md) explains the temporary
-plain-file check required by the workshop's current module layout.
+four families. The [local verification record](checks.md) gives the checks made
+before the port to the module system and the clean comparator run made after it.
 
 **Local declaration comparison passed.** All twelve target types and all
 169 shared declarations match after making the four Galois action helpers
 public. See the [declaration check](checks.md#declaration-comparison).
-The full module build and Lake Comparator run are pending on the integration branch.
+The module build and a Lake Comparator run from a clean checkout passed on
+21 December 2026 ([clean comparison](checks.md#clean-comparison)).
 
 Relative links leaving this directory, including all links to `../External/`,
-resolve within the workshop repository. The entry has not been submitted.
+resolve within the repository. The entry has not been submitted.
 
 ## The families
 
@@ -226,12 +227,15 @@ against the formalization.yaml v0.4 schema.
 The [inventory](inventory.md) counts 3,421 transitive Mathlib sources for the
 Challenge and no project imports. The statement file fits the hard limits and
 exceeds the [Palomar §2.2 advisory thresholds](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md#22-challenge-and-solution-modules).
-[Repository-wide module conformance](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md#lean-source-requirements),
-the rendered page and the registry's own checks still need verification.
+[Repository-wide module conformance](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md#lean-source-requirements)
+holds in the entry's own repository, where `scripts/entry_repo.py check` verifies it.
+The rendered page and the registry's own checks still need verification.
 The [submission guide](https://github.com/PalomarRegistry/PalomarServer/blob/main/public/llms.txt)
 describes preflight.
 
 Richard Morley-Smith directed the workshop. ChatGPT (Codex) drafted the entry and its
-proofs using the workshop's earlier work with Claude and Gemini. The documents
+proofs using the workshop's earlier work with Claude and Gemini. Claude also
+carried out the port to the module system, the build order and the change to one
+Tau Ceti proof. The documents
 incorporate an independent review of the draft. Review of the completed proof
 files is pending. The repository uses [Apache-2.0](../../../LICENSE).

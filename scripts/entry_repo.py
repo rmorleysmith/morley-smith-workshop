@@ -36,6 +36,7 @@ ENTRIES = {
             "tau-track/TauTrack/BSDFamilies",
             "tau-track/TauTrack/External/README.md",
             "tau-track/TauTrack/External/docs",
+            "tau-track/TauTrack/External/scripts",
             "tau-track/replay-check",
             "scripts/build_lanes.py",
             "scripts/build_lanes.tsv",

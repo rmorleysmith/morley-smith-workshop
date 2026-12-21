@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Order the memory-heavy modules of `tau-track` into build lanes.
 
-Lake starts as many module builds at once as there are cores. Several dozen modules of this
+Lake starts as many module builds at once as there are cores. About a hundred modules of this
 project hold one to nine gigabytes each while the kernel evaluates their `decide +kernel`
 certificates, and most of them do not import one another, so on a 16-core machine with 32 GB
 they are started together and exhaust the memory.

@@ -90,6 +90,10 @@ related_formalizations:
       Pinned proof dependency for Mordell–Weil, twists, continuation, arithmetic
       invariants, cohomology and the workshop's proof infrastructure. The
       statement file uses Mathlib alone and restates the local conventions.
+      The pin is https://github.com/rmorleysmith/TauCeti at
+      d3235ade0743031933b884809083266a5ee3f81f, one commit on top of the tag
+      main-2026-12-01 that changes one proof and no statement
+      (tau-track/replay-check/README.md).
   - id: "https://github.com/rmorleysmith/morley-smith-formal"
     relationship: other
     note: "The TunnellBochererBSD entry was the model for the independent Challenge and Solution layout only."
@@ -104,7 +108,10 @@ automation:
       tool_setup: "Lean, local source inspection, Python import-graph and integer representation checks."
     - method: agent
       models: ["Claude", "Gemini"]
-      prompting_notes: "Earlier workshop development also used these assistants under human direction."
+      prompting_notes: >-
+        Earlier workshop development also used these assistants under human direction.
+        Claude also carried out the port to the module system, the build order under
+        TauTrack/BuildOrder and the change to one Tau Ceti proof carried by the pinned fork.
   notes: >-
     This entry is an AI-assisted draft for maintainer review. The workshop
     verification record concerns the original Lean statements.
@@ -113,8 +120,9 @@ status:
   scope: >-
     Twelve targets in Solution.lean apply their namesakes in TauTrack.External.Headline.
     The deliberate comparison holes are confined to Challenge.lean. The four arithmetic
-    propositions are explicit hypotheses. The module port and full registry verification
-    remain pending. No claim of a complete level-prime valuation is made.
+    propositions are explicit hypotheses. The module port is complete and Lake's
+    comparator accepts the entry from a clean checkout. Registry verification remains
+    pending. No claim of a complete level-prime valuation is made.
   axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 fidelity:
@@ -138,7 +146,8 @@ review:
     Proof review and review of the source interpretations remain pending.
     The local declaration comparison matched all twelve target types and all
     169 shared declarations after the four helpers became public. The full
-    module build and Comparator run are pending. See checks.md for scope.
+    module build and a Comparator run from a clean checkout passed on
+    21 December 2026. See checks.md for scope.
 
 alignment:
   challenge: "tau-track/TauTrack/BSDFamilies/Challenge.lean"

@@ -31,10 +31,14 @@ with swap disabled. The Solution export has 3,115,824,195 bytes and 204,215 cons
 | `con-ron --jobs=2` on the same export | killed at the 30 GB limit after 106 s |
 
 The comparator compares the twelve statements and checks the axioms before it starts the kernel,
-and stops if either fails, so both had passed in the first run as well. The comparator runs were
-made on an existing build, not from a clean checkout. The export of the Solution against the
+and stops if either fails, so both had passed in the first run as well. The comparator runs in
+this table were made on an existing build; runs from a clean checkout are in
+[Clean checkouts](#clean-checkouts). The export of the Solution against the
 patched Tau Ceti has 3,115,833,771 bytes and SHA-256
 `1b3141fa3cc16c67b4fa11e0e3abc224c3145e371e739daae34e98eb13890c1f`.
+
+The totals in the table are counted differently by each tool: constants in the export, and
+declarations in the reports of `ReplayTrace.lean` and of `con-ron`.
 
 ## The declaration
 
@@ -67,11 +71,12 @@ have hσ : (𝓤 g).val.comp (IsScalarTower.toAlgHom K (𝓤 f) (𝓤 g)) = (�
 ```
 
 Here `𝓤 f` is `TauCeti.unramifiedExtension K (SeparableClosure K) f`. That definition sits in a
-`public section` without `@[expose]`, so a module that imports it cannot unfold it, and the kernel
-checks the `rfl` at once when the file is compiled (the copy in `Original.lean` compiles in two
-seconds). An export carries every body, so a replay can unfold `unramifiedExtension` at `f` and
-at `g`. That the replay's cost comes from that unfolding is an inference from the two facts above
-and from the fix below; the kernel's steps were not traced.
+`public section` without `@[expose]`, so its body is not available in a module that imports it.
+When such a module is compiled the kernel settles the `rfl` without that body, and at once: the
+copy of the theorem in `Original.lean` compiles in two seconds. An export carries every body, so
+a replay can unfold `unramifiedExtension` at `f` and at `g`. That the replay's cost comes from
+that unfolding is an inference from these two facts and from the fix below; the kernel's steps
+were not traced.
 
 ## The fix
 
@@ -101,6 +106,32 @@ that of the tag.
 On 21 December 2026 the file on Tau Ceti's `main` was identical to the file at the tag, and the
 definition of `unramifiedExtension` was unchanged, so the same patch applies there. A replay
 against `main` was not run.
+
+## Clean checkouts
+
+Three runs of `lake comparator` started from a checkout with no build products of Tau Ceti or of
+the project, on a 16-core machine under a `systemd` memory limit of 31 GB with swap disabled. The
+limit was chosen for the Palomar registry's default verification worker, which has 16 cores and
+32 GB (profile `palomar-namespace-16x32-v1` in the `execution-profiles.json` of its submission
+repository). Mathlib's compiled files were in place beforehand, as a cache download supplies
+them. All three were made on 21 December 2026.
+
+| Run | Jobs | Result | Time | Peak |
+|---|---|---|---|---|
+| 1. The port without a build order; patched Tau Ceti from a local copy | 16, 16, then 6 | killed at the limit during the build after 31 and after 8 minutes; with 6 jobs "Your solution is okay!", exit 0 | 31 + 8 + 70 minutes | 30.0 GB |
+| 2. Two build lanes for 79 modules; Tau Ceti fetched from the fork by Lake | 16 | "Your solution is okay!", exit 0 | 7,191 s; the build ended near 4,880 s | 26.9 GB |
+| 3. Four build lanes for 112 modules; run in the entry's own repository; Tau Ceti fetched from the fork by Lake | 16 | "Your solution is okay!", exit 0 | 6,989 s; the build ended near 4,720 s | 25.7 GB |
+
+The peak is the control group's and counts file cache. In run 3 the private memory of all
+processes together, sampled every 2 s, stayed below 13.8 GB. The builds compiled 5,417 modules
+of Tau Ceti and, in run 3, 1,965 of the project.
+
+The kills in run 1 came from the project's own modules: about a hundred hold between one and
+nine gigabytes each while their certificates are evaluated, and sixteen jobs started many of
+them together. Run 2 passed with a first list of those modules; sampling every 2 s during it
+found 33 more, three of them above 7 GB, so its pass depended on the order in which Lake happened
+to start them. `scripts/build_lanes.py` now orders all 112 (see its header and
+`scripts/build_lanes.tsv`).
 
 ## The second kernel
 
@@ -133,10 +164,9 @@ Run `leanchecker --from-export out/original.ndjson` only under a memory limit.
 `lean --run ReplayTrace.lean out/original.ndjson 63000` announces each declaration from the
 63,000th on, and the last line printed is the declaration that does not finish.
 
-A checkout made before the pin moved to the fork holds a build of the upstream tag in
-`.lake/packages/TauCeti`. To reuse that build, copy `.lake/packages/TauCeti` to
-`.lake/packages-patched/TauCeti`, apply the patch there with `patch -p1`, and put this in
-`.lake/package-overrides.json`:
+To try the patch on an existing build of Tau Ceti at the tag, without fetching the fork, copy
+that package directory to `.lake/packages-patched/TauCeti`, apply the patch there with
+`patch -p1`, and put this in `.lake/package-overrides.json`:
 
 ```json
 {"schemaVersion": "1.3.0",
@@ -157,4 +187,6 @@ run only on a machine with more memory than the replay of that proof needs (more
 amount was not found).
 
 `con-ron` with two workers was not seen to finish on this export. Whether it does within 32 GB
-depends on which declarations the two workers hold at once; that was not measured.
+depends on which declarations the two workers hold at once; that was not measured. The `con-ron`
+runs used the export from the existing build. An export made afterwards from the clean build of
+run 3 has the same size and SHA-256, so the acceptance with one worker applies to it.

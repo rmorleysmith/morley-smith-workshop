@@ -3,6 +3,17 @@
 20 December 2026. This document records what [`Headline.lean`](../Headline.lean) states, what
 it assumes, how to check it, and which checks were run on that date.
 
+Later note, 21 December 2026. The checks below were run before the port to the module system,
+against Tau Ceti at its tag `main-2026-12-01`. The checks of the ported files, against a fork of
+Tau Ceti with one proof changed, are in
+[`replay-check/README.md`](../../../replay-check/README.md). The two records concern different
+checkers. Those used here replay the compiled module (`leanchecker-paranoid`) or are `con-leche`
+and `nanoda` on an export; the proof that record is about is costly only for Lean's own kernel
+replaying an export (`leanchecker --from-export`, which `lake comparator` runs). `con-ron`, not
+run here, has since accepted an export of the same theorems against the fork. The counts of
+modules here are those of the closure of `Headline.lean`; the entry in `TauTrack/BSDFamilies`
+adds its own files and the modules that fix a build order.
+
 ## 1. The statements
 
 Let E be one of 17a1, 73a1, 89b1, 113a1, of prime conductor N. Let q ≡ 3 (mod 4) be a prime

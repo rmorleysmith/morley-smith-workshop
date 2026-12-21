@@ -11,13 +11,18 @@ individual identifications. See the [lemma index](bridges.md).
 
 ## What was built
 
-The workshop still contains ordinary Lean files. This compiler rejects an
+This section and the three after it record checks of 20 December 2026, made
+before the workshop's port to the module system. The
+[clean comparison](#clean-comparison) at the end was made after the port and
+replaces the arrangement with temporary files described here.
+
+The workshop still contained ordinary Lean files. This compiler rejects an
 import of a plain file such as `TauTrack.BSDBridge.Statements` from a module.
 The first four rows compiled directly. For the other four, temporary files
 under `.lake` change only the module, import and section directives. All
 statements, proofs and declaration names are unchanged. The committed files
-use `module` throughout. Checking those four files directly after the module
-port remains necessary, in particular for visibility and transparency.
+use `module` throughout. After the port all eight files compile directly as
+modules, in the clean comparison.
 
 Times and peak resident set sizes were checked locally by the drafter with
 warm dependency artifacts, for one file per invocation. They exclude building
@@ -214,8 +219,17 @@ After the module port, the clean check from
 lake comparator --config=TauTrack/BSDFamilies/comparator.json
 ```
 
-The export-based run verifies no connection to a fresh build. A successful
-clean run and the registry's preflight are still required.
+The export-based run verifies no connection to a fresh build.
+
+**Clean run, 21 December 2026.** After the port, that command was run in the
+entry's own repository from a checkout with no build products of Tau Ceti or
+of the project (Mathlib's compiled files in place, Tau Ceti fetched by Lake
+from the pinned fork), with 16 jobs under a 31 GB memory limit. It ended with
+"Lean default kernel accepts the solution" and "Your solution is okay!",
+exit 0, after 6,989 s, at a peak of 25.7 GB. The record of this and the two
+earlier clean runs is in
+[`replay-check/README.md`](../../replay-check/README.md#clean-checkouts).
+The registry's own verification is still required.
 
 ## Metadata and vocabulary
 
