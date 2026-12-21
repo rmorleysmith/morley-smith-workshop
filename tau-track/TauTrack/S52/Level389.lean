@@ -10,6 +10,8 @@ import Mathlib.Tactic.NormNum.Prime
 import TauCeti.Data.Nat.Prime.Basic
 import TauCeti.Data.ZMod.OrderOf
 import TauCeti.RingTheory.LocalRing.Basic
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.S51.CodimTwo
 
 /-!
 # Level 389: the integral from `0` to `i∞` vanishes for the eigenvalue `−2`

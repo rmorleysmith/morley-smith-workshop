@@ -2,6 +2,8 @@ module
 
 public import Mathlib
 public import TauTrack.Zeta12.RootNumberLocal
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Index11.IntegralPoints
 
 /-!
 # The Jacobi sums of `y¹² = x(1 − x)²` are the Hecke character `χ_f · (2, 0, 3, 1)`

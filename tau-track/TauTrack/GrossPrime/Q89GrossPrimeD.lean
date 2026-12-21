@@ -2,8 +2,6 @@ module
 
 public import TauTrack.GrossPrime.Q89Gross
 public import TauTrack.GrossPrime.PrimeD
--- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.Corners.ShaAmplitude.Gross17m643
 
 /-!
 # Gross's formula at level 89 for prime discriminants, unconditionally

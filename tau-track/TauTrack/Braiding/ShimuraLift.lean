@@ -3,6 +3,8 @@ module
 public import Mathlib
 public import TauTrack.Braiding.HopfCount
 public import TauTrack.CauchyDirichlet.IsogenyCycles
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Zeta12.JacobiHecke
 
 /-!
 # The Shimura lift as a quaternionic theta series

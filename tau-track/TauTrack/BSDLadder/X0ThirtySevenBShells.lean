@@ -4,7 +4,7 @@ public import TauTrack.BSDLadder.KroneckerCert
 public import TauTrack.BSDLadder.X0ThirtySevenCurve
 public import TauTrack.Heegner.Level37Forms
 -- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.GrossZagier.Gross37Twists
+import TauTrack.BuildOrder.After.BSDLadder.Theta19
 
 /-!
 # `X₀(37)` and 37b1: the integral series of the parametrization, and the identity to `q⁶³`

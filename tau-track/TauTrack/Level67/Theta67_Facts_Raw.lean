@@ -10,6 +10,8 @@ public import TauTrack.Level67.Theta67_2_Raw
 public import TauTrack.Level67.Theta67_3_Raw
 public import TauTrack.Level67.Theta67_4_Raw
 public import TauTrack.Level67.Theta67_5_Raw
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Level89.Theta89_6_Raw
 
 /-!
 # Zero-import length, bound, and newform-combination checks for `sh67_0..5`

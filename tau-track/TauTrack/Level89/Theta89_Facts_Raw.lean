@@ -15,6 +15,8 @@ public import TauTrack.Level89.Theta89_6_Raw
 public import TauTrack.Level89.Theta89_7_Raw
 public import TauTrack.Level89.Theta89_8_Raw
 public import TauTrack.Level89.Theta89_9_Raw
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Level109.Theta109_Facts_Raw
 
 /-!
 # Zero-import length, bound, and newform-combination checks for `sh89_0..9`

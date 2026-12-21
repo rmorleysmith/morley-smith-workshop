@@ -5,6 +5,8 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.Tactic
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Level113.Theta113_Facts_Raw
 
 /-!
 # Codimension 2 on `Eⁿ` for `n ≤ 3`: the Hodge classes are spanned by products of divisors

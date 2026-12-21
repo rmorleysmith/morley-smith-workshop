@@ -2,7 +2,7 @@ module
 
 public import TauTrack.GrossZagier.Orders11
 -- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.S73.RotationAverage
+import TauTrack.BuildOrder.After.BSDLadder.Newform389Blocks5
 
 /-!
 # Gross points at 11: optimal embeddings, ternary forms, and the height-pairing form

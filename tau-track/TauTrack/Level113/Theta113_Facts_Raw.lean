@@ -22,7 +22,7 @@ public import TauTrack.Level113.Theta113_13_Raw
 public import TauTrack.Level113.Theta113_14_Raw
 public import TauTrack.Level113.Theta113_15_Raw
 -- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.Level109.Theta109_Facts_Raw
+import TauTrack.BuildOrder.After.Level67.Theta67_5_Raw
 
 /-!
 # Zero-import length, bound, and newform-combination checks for `sh113_0..15`

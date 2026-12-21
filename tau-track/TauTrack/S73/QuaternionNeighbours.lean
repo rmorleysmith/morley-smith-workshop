@@ -2,6 +2,8 @@ module
 
 public import Mathlib
 public import TauTrack.S73.RayEuler
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Zeta12.TateGlobal
 
 /-!
 # Quaternion neighbours of a shell: `T(p²)` as `p + 1` rotation-dilations (S73 §11, H2–H3)

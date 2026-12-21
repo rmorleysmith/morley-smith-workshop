@@ -1,6 +1,8 @@
 module
 
 public import TauTrack.BSDLadder.KroneckerTheta
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.BSDLadder.Theta17
 
 /-!
 # Two quaternary lattices of level 19 and their theta series up to `q^46`

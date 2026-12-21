@@ -3,7 +3,7 @@ module
 public import TauTrack.S73.LatticeHeat
 public import TauCeti.NumberTheory.HurwitzClassNumber
 -- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.ShimuraKohnen.TwistLocal
+import TauTrack.BuildOrder.After.Level89.Theta89_7_Raw
 
 /-!
 # Shells of `ℤ³`: `θ³ = ∑ r₃(n) qⁿ` and the Hurwitz class numbers (S73 §10, L2)

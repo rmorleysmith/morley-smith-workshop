@@ -823,7 +823,7 @@ import all TauTrack.S73.HurwitzClassOne
 import all TauTrack.Siegel.LatticeCholesky
 import all TauTrack.Siegel.TunnellSeries
 -- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.BSDLadder.Newform389Shell778
+import TauTrack.BuildOrder.After.GrossZagier.GrossPoints37
 
 /-!
 # Pizer orders of discriminant 32, Brandt theta series, and Tunnell's weight-3/2 coefficients

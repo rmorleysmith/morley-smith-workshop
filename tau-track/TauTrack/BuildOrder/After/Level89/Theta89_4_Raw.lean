@@ -5,13 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
-import TauTrack.GrossZagier.GrossHeight37
+import TauTrack.Level89.Theta89_4_Raw
 
 /-!
-# Build order: after `TauTrack.GrossZagier.GrossHeight37`
+# Build order: after `TauTrack.Level89.Theta89_4_Raw`
 
 This module declares nothing. A module that imports it is compiled after
-`TauTrack.GrossZagier.GrossHeight37`
+`TauTrack.Level89.Theta89_4_Raw`
 and sees none of its declarations, because the import above is not public. It keeps two
 memory-heavy modules from being compiled at the same time. `scripts/build_lanes.py` writes these
 files from `scripts/build_lanes.tsv`.

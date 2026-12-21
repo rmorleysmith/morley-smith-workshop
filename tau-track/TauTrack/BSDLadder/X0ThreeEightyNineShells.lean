@@ -3,6 +3,8 @@ module
 public import TauTrack.BSDLadder.Newform389
 public import TauTrack.BSDLadder.X0ThirtySevenShells
 public import TauTrack.Szpiro.CartierHasse
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.GrossZagier.RankinSelbergOne
 
 /-!
 # `X₀(389)` and 389a1: the integral series of the parametrization, and the identity to `q²⁰`

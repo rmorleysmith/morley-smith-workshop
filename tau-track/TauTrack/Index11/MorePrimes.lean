@@ -2,7 +2,7 @@ module
 
 public import TauTrack.Index11.Saturation
 -- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.BSDLadder.Theta61
+import TauTrack.BuildOrder.After.Level73.Theta73
 
 /-!
 # (h5) for 11a1 over `ℚ(√−7)` at `p = 13, 17, 19`

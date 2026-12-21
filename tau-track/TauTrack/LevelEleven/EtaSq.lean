@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import Mathlib.NumberTheory.ModularForms.Identities
 public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 -- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.Level67.Theta67_5_Raw
+import TauTrack.BuildOrder.After.Level89.Theta89_5_Raw
 
 /-!
 # The multiplier of `η²` on `SL(2, ℤ)`

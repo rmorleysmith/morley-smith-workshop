@@ -7,7 +7,7 @@ module
 public import TauTrack.Corners.ShaAmplitude.EveryD11
 public import TauCeti.NumberTheory.BinaryQuadraticForm.PrimitiveReduced
 -- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.GrossPrime.Q73GrossPrimeD
+import TauTrack.BuildOrder.After.Corners.ShaAmplitude.Gross17m643
 
 /-!
 # The corner factor: `s_D = ψ_c w_c h(D) / u_D` when Gross's point sits on one class

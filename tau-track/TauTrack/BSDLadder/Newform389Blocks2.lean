@@ -1,6 +1,8 @@
 module
 
 public import TauTrack.BSDLadder.Newform389Brandt
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.BSDLadder.Newform37Shells
 
 /-!
 # Brandt certificates of level 389 at p = 17, 19, 23, 29, 31

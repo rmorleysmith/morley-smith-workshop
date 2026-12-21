@@ -25,6 +25,8 @@ import all TauTrack.HeegnerBridge.Roots
 import all TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import all Mathlib.Data.Fin.Tuple.Basic
 import all Mathlib.Algebra.GroupWithZero.Units.Basic
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.KolyvaginDeep.Main
 
 /-!
 # Generic `ModularBridge`, Fricke relation, and Eichler–Shimura for genus-one theta curves

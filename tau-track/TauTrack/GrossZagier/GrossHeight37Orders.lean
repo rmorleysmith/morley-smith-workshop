@@ -6,7 +6,7 @@ public import TauTrack.GrossZagier.QuadFieldConj
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Mathlib.Algebra.Module.ZLattice.Basic
 -- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.HodgeRho.FourfoldClasses
+import TauTrack.BuildOrder.After.GrossZagier.GrossHeight11Orders
 
 /-!
 # Maximal Orders, Mod-`p` Matrix Representations, and `h(B₃₇) = 3`

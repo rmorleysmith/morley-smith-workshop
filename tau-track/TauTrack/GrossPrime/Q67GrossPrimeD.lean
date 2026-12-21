@@ -3,7 +3,7 @@ module
 public import TauTrack.GrossPrime.Q67Gross
 public import TauTrack.GrossPrime.PrimeD
 -- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.GrossPrime.Q89GrossPrimeD
+import TauTrack.BuildOrder.After.GrossPrime.Q73GrossPrimeD
 
 /-!
 # Gross's formula at level 67 for prime discriminants, unconditionally

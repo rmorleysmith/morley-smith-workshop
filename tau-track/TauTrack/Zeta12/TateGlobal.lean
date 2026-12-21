@@ -2,6 +2,8 @@ module
 
 public import Mathlib
 public import TauTrack.Zeta12.JacobiHecke
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.S52.Level389
 
 /-!
 # Tate's global formula for the root number of `P`

@@ -6,8 +6,6 @@ module
 
 public import TauTrack.GrossPrime.Q17Gross
 public import TauTrack.GrossPrime.PrimeD
--- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.HeegnerDenom.FrobCongDenom
 
 /-!
 # Gross's formula at level 17 for `D = −643`, unconditionally

@@ -2,13 +2,15 @@
 """Order the memory-heavy modules of `tau-track` into build lanes.
 
 Lake starts as many module builds at once as there are cores. Several dozen modules of this
-project hold one to six gigabytes each while the kernel evaluates their `decide +kernel`
+project hold one to nine gigabytes each while the kernel evaluates their `decide +kernel`
 certificates, and most of them do not import one another, so on a 16-core machine with 32 GB
 they are started together and exhaust the memory.
 
 This script reads a table of those modules (`scripts/build_lanes.tsv`: module, peak private
 memory in MB, build time in seconds, number of modules imported transitively), splits them into
-lanes, and makes Lake build each lane one module at a time. For consecutive modules `A`, `B` of a lane it writes a gate module
+lanes, and makes Lake build each lane one module at a time. Lanes are formed by peak memory
+(`TIERS` below), so the largest modules share a lane and never compile side by side. For
+consecutive modules `A`, `B` of a lane it writes a gate module
 
     TauTrack/BuildOrder/After/<A>.lean      -- `module`, then `import TauTrack.<A>`, no declaration
 
@@ -17,9 +19,9 @@ is not public, so `B` is compiled after `A` and sees none of `A`'s declarations:
 load `A` when it compiles `B`. No declaration of the project changes.
 
     build_lanes.py rank                  recompute the table's last column (needs `.lake/packages`)
-    build_lanes.py plan   [--lanes N]    print the lanes and their bounds
-    build_lanes.py apply  [--lanes N]    write the gates and the ordering imports (idempotent)
-    build_lanes.py check  [--lanes N]    verify that the files carry exactly the planned ordering
+    build_lanes.py plan                  print the lanes and their bounds
+    build_lanes.py apply                 write the gates and the ordering imports (idempotent)
+    build_lanes.py check                 verify that the files carry exactly the planned ordering
     build_lanes.py clear                 remove every gate and ordering import
 
 Order within and across lanes follows one ranking: the number of modules a module imports
@@ -44,7 +46,10 @@ MARKER = ("-- Build order only (scripts/build_lanes.py): "
 IMPORT_RE = re.compile(
     r"^(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)\s*$"
 )
-DEFAULT_LANES = 2
+# (least peak memory in MB, number of lanes). A module goes to the first tier whose bound it
+# reaches; within a tier the lanes are balanced by build time. With one module per lane compiling
+# at a time, the listed modules together hold at most the sum, over lanes, of the lane's largest.
+TIERS = [(4000, 1), (2000, 2), (0, 1)]
 
 
 def path_of(module: str) -> Path:
@@ -204,7 +209,7 @@ def closure(module: str, cache: dict[str, list[str]], memo: dict[str, frozenset[
     return memo[module]
 
 
-def plan(lanes: int):
+def plan():
     rows = read_table()
     cache: dict[str, list[str]] = {}
     memo: dict[str, frozenset[str]] = {}
@@ -212,12 +217,19 @@ def plan(lanes: int):
     if missing:
         sys.exit(f"no source file for: {', '.join(missing)}")
     ranked = sorted(rows, key=lambda row: (row[3], row[0]))
-    lane_rows: list[list[tuple[str, int, int, int]]] = [[] for _ in range(lanes)]
-    lane_seconds = [0] * lanes
-    for row in ranked:
-        index = min(range(lanes), key=lambda i: (lane_seconds[i], i))
-        lane_rows[index].append(row)
-        lane_seconds[index] += row[2]
+    lane_rows: list[list[tuple[str, int, int, int]]] = []
+    lane_seconds: list[int] = []
+    upper = None
+    for least, lanes in TIERS:
+        first = len(lane_rows)
+        lane_rows.extend([] for _ in range(lanes))
+        lane_seconds.extend(0 for _ in range(lanes))
+        for row in ranked:
+            if row[1] >= least and (upper is None or row[1] < upper):
+                index = min(range(first, first + lanes), key=lambda i: (lane_seconds[i], i))
+                lane_rows[index].append(row)
+                lane_seconds[index] += row[2]
+        upper = least
     edges: dict[str, str] = {}
     for members in lane_rows:
         for before, after in zip(members, members[1:]):
@@ -249,8 +261,8 @@ def plan(lanes: int):
     return lane_rows, lane_seconds, edges
 
 
-def cmd_plan(lanes: int) -> None:
-    lane_rows, lane_seconds, edges = plan(lanes)
+def cmd_plan() -> None:
+    lane_rows, lane_seconds, edges = plan()
     for index, members in enumerate(lane_rows):
         peak = max((row[1] for row in members), default=0)
         print(f"lane {index + 1}: {len(members)} modules, {lane_seconds[index]} s in sequence, "
@@ -317,8 +329,8 @@ def write_ordering(edges: dict[str, str], modules: list[str]) -> int:
     return changed
 
 
-def cmd_apply(lanes: int) -> None:
-    _, _, edges = plan(lanes)
+def cmd_apply() -> None:
+    _, _, edges = plan()
     modules = sorted(set(marked_files()) | {row[0] for row in read_table()})
     changed = write_ordering(edges, modules)
     print(f"{changed} files written or removed; {len(edges)} ordering imports, "
@@ -329,8 +341,8 @@ def cmd_clear() -> None:
     print(f"{write_ordering({}, marked_files())} files written or removed")
 
 
-def cmd_check(lanes: int) -> None:
-    _, _, edges = plan(lanes)
+def cmd_check() -> None:
+    _, _, edges = plan()
     problems = []
     for module in sorted(set(marked_files()) | set(edges)):
         lines = path_of(module).read_text(encoding="utf-8").split("\n")
@@ -356,18 +368,15 @@ def cmd_check(lanes: int) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("command", choices=["rank", "plan", "apply", "check", "clear"])
-    parser.add_argument("--lanes", type=int, default=DEFAULT_LANES)
     args = parser.parse_args()
-    if args.lanes < 1:
-        sys.exit("--lanes must be at least 1")
     if args.command == "rank":
         cmd_rank()
     elif args.command == "plan":
-        cmd_plan(args.lanes)
+        cmd_plan()
     elif args.command == "apply":
-        cmd_apply(args.lanes)
+        cmd_apply()
     elif args.command == "check":
-        cmd_check(args.lanes)
+        cmd_check()
     else:
         cmd_clear()
 

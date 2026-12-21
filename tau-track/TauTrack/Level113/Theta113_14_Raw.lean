@@ -7,7 +7,7 @@ module
 
 public import TauTrack.HeegnerDenom.BoxSlicePure
 -- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.Level109.Theta109_8_Raw
+import TauTrack.BuildOrder.After.Level113.Theta113_12_Raw
 
 /-!
 # Zero-import even-halved packed histogram for level-113 lattice `g113_14` up to `q^190`

@@ -1,6 +1,8 @@
 module
 
 public import TauTrack.BSDLadder.Newform37Shells
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.BSDLadder.Newform389Blocks4
 
 /-!
 # The shells of the four lattices of level 37 up to `Q = 100`, and product tables to `q⁵⁰`

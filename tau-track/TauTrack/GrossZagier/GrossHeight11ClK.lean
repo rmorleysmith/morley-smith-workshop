@@ -6,6 +6,8 @@ public import TauTrack.GrossZagier.GrossPoints11
 public import TauTrack.GrossZagier.GrossTraceLocal
 import all TauTrack.GrossZagier.QuadFieldConj
 import Aesop.Search.Queue
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.GrossZagier.GrossHeight37Orders
 
 /-!
 # Optimal Embeddings, `Cl(K)`-Action, Eichler Embedding Count, and `m = 0` at Level 11

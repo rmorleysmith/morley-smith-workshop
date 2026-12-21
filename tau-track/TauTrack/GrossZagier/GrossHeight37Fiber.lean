@@ -25,6 +25,8 @@ import all TauTrack.S54.Gauss32
 import all TauTrack.S75.TwistFricke
 import all TauTrack.Siegel.PlusSpaceLevelFour
 import TauCeti.NumberTheory.ClassFieldTheory.Formation.Basic
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.GrossZagier.GrossHeight11Fiber
 
 /-!
 # Intertwining Bijection, `CW37`, Boundary Sums, and Level-37 Genus Theory

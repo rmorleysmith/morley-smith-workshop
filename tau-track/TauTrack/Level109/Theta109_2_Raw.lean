@@ -5,8 +5,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import TauTrack.HeegnerDenom.BoxSlicePure
--- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.Level109.Theta109_0_Raw
 
 /-!
 # Zero-import even-halved packed histogram for level-109 lattice `g109_2` up to `q^348`

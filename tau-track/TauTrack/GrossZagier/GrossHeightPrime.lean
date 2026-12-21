@@ -1,6 +1,8 @@
 module
 
 public import TauTrack.GrossZagier.GrossHeight11Fiber
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.GrossZagier.GrossHeight37Fiber
 
 /-!
 # Gross's Height-Pairing Identity for Level 11 (`GrossHeightPrime`)

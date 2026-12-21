@@ -1,6 +1,8 @@
 module
 
 public import TauTrack.GrossZagier.GrossHeight37Fiber
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.HodgeRho.FourfoldClasses
 
 /-!
 # Gross Proposition 6.4 for Level 37 (`B₃₇`)

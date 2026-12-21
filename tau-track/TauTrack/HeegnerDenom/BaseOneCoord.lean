@@ -64,8 +64,6 @@ import TauCeti.RingTheory.Polynomial.FactorDegrees
 import TauCeti.RingTheory.Polynomial.RootEnumeration
 import TauCeti.RingTheory.Polynomial.Roots
 import TauCeti.RingTheory.PowerSeries.GaussNorm
--- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
-import TauTrack.BuildOrder.After.Heegner.Level11HeegnerSystem
 
 /-!
 # Class-number-one base data and conductor-1 Frobenius congruence for Hecke charts

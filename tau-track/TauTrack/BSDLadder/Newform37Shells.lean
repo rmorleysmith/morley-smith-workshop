@@ -1,6 +1,8 @@
 module
 
 public import TauTrack.S52.Hecke37
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.S73.LatticeShells
 
 /-!
 # The coefficients of `cusp37a` up to `q⁴⁰`, and a bound for all of them

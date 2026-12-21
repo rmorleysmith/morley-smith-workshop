@@ -2,6 +2,8 @@ module
 
 public import TauTrack.S51.CodimTwo
 public import TauTrack.S52.FockDerivation
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Level89.Theta89_Facts_Raw
 
 /-!
 # The bitmask model is Mathlib's exterior power: `derMat` is the matrix of `exteriorPower.lieMap`

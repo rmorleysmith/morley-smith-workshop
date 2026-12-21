@@ -1,6 +1,8 @@
 module
 
 public import TauTrack.GrossZagier.GrossHeightTunnellOrders
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Level73.Modularity73
 
 /-!
 # Free and transitive `Cl(K)`-action on level-32 oriented optimal embeddings

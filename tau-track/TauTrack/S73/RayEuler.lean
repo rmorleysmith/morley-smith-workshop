@@ -3,6 +3,8 @@ module
 public import Mathlib
 public import TauTrack.CauchyDirichlet.Bell
 public import TauTrack.S73.LatticeShells
+-- Build order only (scripts/build_lanes.py): compiled after the gated module; imports nothing.
+import TauTrack.BuildOrder.After.Braiding.ShimuraLift
 
 /-!
 # Rays of `ℤ³`: Hurwitz's recursion gives the Euler factor `ζ(s)ζ(s − 1)/L(s, χ)` (S73 §11, H1)
