@@ -12,10 +12,15 @@ relaxedAutoImplicit = false
 
 # TauCeti tracks Mathlib master, so this track lives in its own package with TauCeti pinned.
 # Mathlib comes through TauCeti at the commit in TauCeti's manifest.
+#
+# The pin is one commit on top of TauCeti's tag `main-2026-12-01`
+# (0ebf08ec8a2f791cb80fa2005a6d3d923eb5a571), kept in a fork. The commit changes one proof in
+# `TauCeti/NumberTheory/ClassFieldTheory/Brauer/MaximalUnramified.lean` and no statement; without
+# it the kernel replay of an export of our results does not finish. See `replay-check/README.md`.
 [[require]]
 name = "TauCeti"
-git = "https://github.com/TauCetiProject/TauCeti"
-rev = "main-2026-12-01"
+git = "https://github.com/rmorleysmith/TauCeti"
+rev = "d3235ade0743031933b884809083266a5ee3f81f"
 
 [[lean_lib]]
 name = "TauTrack"

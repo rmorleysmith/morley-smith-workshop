@@ -3,8 +3,14 @@
 `lake comparator` ends by replaying the Solution's export through Lean's kernel
 (`leanchecker --from-export`). For the entry in
 [`TauTrack/BSDFamilies`](../TauTrack/BSDFamilies/README.md) that stage does not fit in 34 GB of
-memory with Tau Ceti at the pinned tag `main-2026-12-01`. One declaration of Tau Ceti is
-responsible. With one line of its proof replaced, the comparator accepts all twelve theorems.
+memory with Tau Ceti at its tag `main-2026-12-01`. One declaration of Tau Ceti is responsible.
+With one line of its proof replaced, the comparator accepts all twelve theorems. The project
+therefore pins a fork of Tau Ceti that carries that one change
+([Where the fix is carried](#where-the-fix-is-carried)).
+
+In the table below, "upstream Tau Ceti" is the tag `main-2026-12-01`
+(`0ebf08ec8a2f791cb80fa2005a6d3d923eb5a571`) and "patched Tau Ceti" is the same commit with the
+patch applied.
 
 ## What was measured
 
@@ -13,8 +19,8 @@ with swap disabled. The Solution export has 3,115,824,195 bytes and 204,215 cons
 
 | Run | Result |
 |---|---|
-| `lake comparator`, pinned Tau Ceti | killed at the 30 GB limit in "Running Lean default kernel on solution" |
-| `leanchecker --silent --from-export` on the Solution export, pinned Tau Ceti | killed at the 34 GB limit after 36 minutes |
+| `lake comparator`, upstream Tau Ceti | killed at the 30 GB limit in "Running Lean default kernel on solution" |
+| `leanchecker --silent --from-export` on the Solution export, upstream Tau Ceti | killed at the 34 GB limit after 36 minutes |
 | [`ReplayTrace.lean`](ReplayTrace.lean) on the same export | 4 to 5 GB up to one declaration, which does not finish |
 | the same, with that declaration added as an axiom | 200,203 declarations replayed, peak 7.6 GB |
 | `leanchecker --from-export`, the declaration alone, original proof ([`Original.lean`](Original.lean)) | killed at the 8 GB limit after 8.6 minutes |
@@ -70,13 +76,31 @@ and from the fix below; the kernel's steps were not traced.
 ## The fix
 
 [`tauceti-maximal-unramified.patch`](tauceti-maximal-unramified.patch) applies to the file at the
-pinned tag. It adds a private lemma for arbitrary intermediate fields `S ≤ T` of an extension,
+tag. It adds a private lemma for arbitrary intermediate fields `S ≤ T` of an extension,
 proved by the same `rfl`, now on variables, and uses it for `hσ`. No statement of Tau Ceti changes.
 Two other changes did not help: rewriting the goal with `unramifiedInv_eq_layerInv` before the
 last step of the proof, and proving `hσ` from `IntermediateField.coe_inclusion`.
 
 The file's public declarations are unchanged by the patch, so Lake rebuilds that one module and
 nothing that imports it.
+
+## Where the fix is carried
+
+`lakefile.toml` and `lake-manifest.json` name Tau Ceti at
+
+```text
+https://github.com/rmorleysmith/TauCeti
+d3235ade0743031933b884809083266a5ee3f81f   (branch fix/maximal-unramified-replay)
+```
+
+which is one commit on top of the tag's commit `0ebf08ec8a2f791cb80fa2005a6d3d923eb5a571` (branch
+`base/main-2026-12-01` of the fork). The commit is the patch above: one file, 13 lines added and
+one removed. Everything else, including Tau Ceti's own manifest and so the Mathlib revision, is
+that of the tag.
+
+On 21 December 2026 the file on Tau Ceti's `main` was identical to the file at the tag, and the
+definition of `unramifiedExtension` was unchanged, so the same patch applies there. A replay
+against `main` was not run.
 
 ## The second kernel
 
@@ -109,9 +133,10 @@ Run `leanchecker --from-export out/original.ndjson` only under a memory limit.
 `lean --run ReplayTrace.lean out/original.ndjson 63000` announces each declaration from the
 63,000th on, and the last line printed is the declaration that does not finish.
 
-To build the project against a patched Tau Ceti without changing the manifest, copy
-`.lake/packages/TauCeti` to `.lake/packages-patched/TauCeti`, apply the patch there with
-`patch -p1`, and put this in `.lake/package-overrides.json`:
+A checkout made before the pin moved to the fork holds a build of the upstream tag in
+`.lake/packages/TauCeti`. To reuse that build, copy `.lake/packages/TauCeti` to
+`.lake/packages-patched/TauCeti`, apply the patch there with `patch -p1`, and put this in
+`.lake/package-overrides.json`:
 
 ```json
 {"schemaVersion": "1.3.0",
@@ -122,15 +147,14 @@ To build the project against a patched Tau Ceti without changing the manifest, c
 ```
 
 Then `lake build TauTrack.BSDFamilies.Challenge TauTrack.BSDFamilies.Solution` and
-`lake comparator --config=TauTrack/BSDFamilies/comparator.json`. Delete the file to return to the
-pinned Tau Ceti.
+`lake comparator --config=TauTrack/BSDFamilies/comparator.json`. Without the file Lake uses the
+manifest, and so the fork.
 
 ## What this does not settle
 
-The override is local. A registry builds from the manifest, which names Tau Ceti at the pinned
-tag, where the proof is unpatched. The entry passes a comparator run only on a machine with more
-memory than the replay of that proof needs (more than 34 GB; the amount was not found), or once
-the manifest names a Tau Ceti that carries the fix.
+The fix is in a fork, not in Tau Ceti. With Tau Ceti at the tag, the entry passes a comparator
+run only on a machine with more memory than the replay of that proof needs (more than 34 GB; the
+amount was not found).
 
 `con-ron` with two workers was not seen to finish on this export. Whether it does within 32 GB
 depends on which declarations the two workers hold at once; that was not measured.
