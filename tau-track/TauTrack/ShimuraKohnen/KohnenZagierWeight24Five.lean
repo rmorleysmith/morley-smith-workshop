@@ -31,10 +31,7 @@ open TauTrack.S75.TwistFricke (chiD)
 open TauTrack.ShimuraKohnen.PosPlusSpace TauTrack.ShimuraKohnen.PoincarePos
 open TauTrack.ShimuraKohnen.TwistPosAllD TauTrack.ShimuraKohnen.AdjointPosAllD
 open TauTrack.ShimuraKohnen.Averaged
-
-open private hEightZ hSixZ hEightNum0Z hSixNum0Z convZ convC e2Z e4Z e6Z theta0Z thetaDeriv0Z
-  e2Z_low e4Z_low e6Z_low theta0Z_low nat_sqrt_eq_of_bounds
-  from TauTrack.ShimuraKohnen.PosPlusSpace
+open TauTrack.ShimuraKohnen.PosPlusSpace.Opened
 
 /-! ### More coefficients of `h₈` and `h₆` -/
 

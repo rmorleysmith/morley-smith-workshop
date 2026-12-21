@@ -1,4 +1,5 @@
 import TauTrack.ShimuraKohnen.KohnenZagierWeight24
+import TauTrack.ShimuraKohnen.Opened
 
 /-!
 # The fourth Fourier coefficient of the adjoint Shimura lift `Φ₁*`
@@ -38,10 +39,7 @@ open TauTrack.Haberland (toC toC_apply planeIntegrand setIntegral_upperHalfPlane
   integrableOn_upperHalfPlane_iff)
 open TauTrack.ShimuraKohnen TauTrack.ShimuraKohnen.TwistPosAllD
 open TauTrack.ShimuraKohnen.AdjointPosAllD
-
-open private norm_twKerDPos_le_kerCv continuous_kerTermPos continuous_twKerVDPos_ptUV
-  continuous_kerTermPos_ptUV wPosAllD_smul orbitAllD_injective_pos tsum_discrim_sq_eq_pos
-  tsum_orbitAllD_le_pos exists_rayFD_bound_pos from TauTrack.ShimuraKohnen.AdjointPosAllD
+open TauTrack.ShimuraKohnen.AdjointPosAllD.Opened
 
 /-- The kernel datum of `D = 1`. -/
 noncomputable abbrev T1 : KDatumPos := kdDPos 1 Int.isFundamentalDiscr_one zero_lt_one
@@ -155,7 +153,7 @@ theorem adjFourierFour_eq {lam : ℕ} {k : ℤ} (hk : 0 ≤ k) (f : CuspForm �
   have hFb : ∀ u : ℝ, ∀ z ∈ ModularGroup.fdo, ‖F u z‖ ≤ Real.sqrt v * K₁ := by
     intro u z hz
     obtain ⟨hx, hy⟩ := mem_fdo_bounds hz
-    have hK := norm_twKerDPos_le_kerCv T1 lam 0 hvt (hτt u) hx hy
+    have hK := KDatumPos.Opened.norm_twKerDPos_le_kerCv T1 lam 0 hvt (hτt u) hx hy
     have hb := kerCv_mul_norm_le f lam hvt hCf0 hCf hy
     have hy0 := z.im_pos
     simp only [hF]
@@ -356,7 +354,7 @@ theorem tsum_norm_termFour_le (lam : ℕ) {v : ℝ} (hv : 0 < v) {z : ℍ} (hx :
 
 theorem continuous_termFour (lam : ℕ) {v : ℝ} (hv : 0 < v) (Q : BQF) :
     Continuous fun z : ℍ ↦ termFour lam v Q z := by
-  have h := (continuous_kerTermPos T1 lam 0 Q).comp
+  have h := (KDatumPos.Opened.continuous_kerTermPos T1 lam 0 Q).comp
     ((continuous_const (y := ptUV 0 hv)).prodMk (continuous_id (X := ℍ)))
   convert h using 1
   funext z

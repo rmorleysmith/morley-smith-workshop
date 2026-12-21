@@ -120,16 +120,16 @@ theorem omega_map (j : V →ₗ[k] W) (e : Basis (Fin 2) k V) (hB : ∀ x, B x x
 variable (j₁ j₂ : V →ₗ[k] W)
 
 theorem theta_add (x y : V) (φ ψ : V →ₗ[k] V) :
-    theta j₁ j₂ B x y (φ + ψ) = theta j₁ j₂ B x y φ + theta j₁ j₂ B x y ψ := by
-  simp only [theta, graphF, LinearMap.add_apply, map_add, mul_add]
+    WeilGraph.theta j₁ j₂ B x y (φ + ψ) = WeilGraph.theta j₁ j₂ B x y φ + WeilGraph.theta j₁ j₂ B x y ψ := by
+  simp only [WeilGraph.theta, graphF, LinearMap.add_apply, map_add, mul_add]
   module
 
 theorem theta_smul (x y : V) (r : k) (φ : V →ₗ[k] V) :
-    theta j₁ j₂ B x y (r • φ) = r • theta j₁ j₂ B x y φ := by
-  simp only [theta, graphF, LinearMap.smul_apply, map_smul, mul_smul_comm]
+    WeilGraph.theta j₁ j₂ B x y (r • φ) = r • WeilGraph.theta j₁ j₂ B x y φ := by
+  simp only [WeilGraph.theta, graphF, LinearMap.smul_apply, map_smul, mul_smul_comm]
   module
 
-theorem theta_zero (x y : V) : theta j₁ j₂ B x y 0 = 0 := by
+theorem theta_zero (x y : V) : WeilGraph.theta j₁ j₂ B x y 0 = 0 := by
   simpa using theta_smul j₁ j₂ (B := B) x y 0 0
 
 end Plane
@@ -162,7 +162,7 @@ noncomputable def clI (x : StandardWeightOne.Lattice (Fin 3)) : ExteriorAlgebra 
       (sq_iota hξ) x).1 • omega (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1) +
     algebraMap ℤ_[ℓ] k (S75.cycleClass (CurveX3SubX.curve ℚ) (CurveX3SubX.curve_a₆ ℚ) ℓ
       (sq_iota hξ) x).2.1 • omega (j1 ℓ k) (BI ℓ k) (ei 0) (ei 1) +
-    theta (j1 ℓ k) (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1)
+    WeilGraph.theta (j1 ℓ k) (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1)
       ((S75.cycleClass (CurveX3SubX.curve ℚ) (CurveX3SubX.curve_a₆ ℚ) ℓ (sq_iota hξ)
         x).2.2.baseChange k)
 
@@ -173,7 +173,7 @@ noncomputable def clR (x : StandardWeightOne.Lattice (Fin 3)) : ExteriorAlgebra 
       omega (j4 ℓ k) (BR ℓ k) (er 0) (er 1) +
     algebraMap ℤ_[ℓ] k (cycleClassRho (TauTrack.S54.curve27 ℚ) ℓ (sq_zeta hξ) x).2.1 •
       omega (j3 ℓ k) (BR ℓ k) (er 0) (er 1) +
-    theta (j3 ℓ k) (j4 ℓ k) (BR ℓ k) (er 0) (er 1)
+    WeilGraph.theta (j3 ℓ k) (j4 ℓ k) (BR ℓ k) (er 0) (er 1)
       ((cycleClassRho (TauTrack.S54.curve27 ℚ) ℓ (sq_zeta hξ) x).2.2.baseChange k)
 
 theorem vals_I : classEx0 (inl 1) = 1 ∧ classEx0 (inr 1) = 0 ∧ classGauss classEx0 = 0 ∧
@@ -195,18 +195,18 @@ theorem clI_0xE : clI ℓ k hξ ei class0xE = omega (j1 ℓ k) (BI ℓ k) (ei 0)
   simp [clI, S75.cycleClass, h1, h2, h3, theta_zero]
 
 theorem clI_Diag : clI ℓ k hξ ei classDiag = omega (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1) +
-    omega (j1 ℓ k) (BI ℓ k) (ei 0) (ei 1) + theta (j1 ℓ k) (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1) 1 := by
+    omega (j1 ℓ k) (BI ℓ k) (ei 0) (ei 1) + WeilGraph.theta (j1 ℓ k) (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1) 1 := by
   obtain ⟨-, -, -, -, -, -, h1, h2, h3, -⟩ := vals_I
   simp [clI, S75.cycleClass, h1, h2, h3]
 
 theorem clI_GraphI : clI ℓ k hξ ei classGraphI = omega (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1) +
     omega (j1 ℓ k) (BI ℓ k) (ei 0) (ei 1) +
-      theta (j1 ℓ k) (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1) (cmI ℓ hξ k) := by
+      WeilGraph.theta (j1 ℓ k) (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1) (cmI ℓ hξ k) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, h1, h2, h3⟩ := vals_I
   simp [clI, S75.cycleClass, h1, h2, h3, cmI]
 
 theorem clI_D4 : clI ℓ k hξ ei GraphDivisors.classD4 =
-    theta (j1 ℓ k) (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1) (cmI ℓ hξ k) := by
+    WeilGraph.theta (j1 ℓ k) (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1) (cmI ℓ hξ k) := by
   obtain ⟨h1, h2, h3⟩ := GraphDivisors.classD4_apply
   simp [clI, S75.cycleClass, h1, h2, h3, cmI]
 
@@ -221,19 +221,19 @@ theorem clR_0xE : clR ℓ k hξ er class0xE = omega (j3 ℓ k) (BR ℓ k) (er 0)
   simp [clR, cycleClassRho, h1, h2, h3, theta_zero]
 
 theorem clR_Diag : clR ℓ k hξ er classDiag = omega (j4 ℓ k) (BR ℓ k) (er 0) (er 1) +
-    omega (j3 ℓ k) (BR ℓ k) (er 0) (er 1) + theta (j3 ℓ k) (j4 ℓ k) (BR ℓ k) (er 0) (er 1) 1 := by
+    omega (j3 ℓ k) (BR ℓ k) (er 0) (er 1) + WeilGraph.theta (j3 ℓ k) (j4 ℓ k) (BR ℓ k) (er 0) (er 1) 1 := by
   obtain ⟨-, -, -, -, -, -, h1, h2, -⟩ := vals_I
   obtain ⟨-, -, h3, -⟩ := vals_R
   simp [clR, cycleClassRho, h1, h2, h3]
 
 theorem clR_GraphRho : clR ℓ k hξ er classGraphRho = omega (j4 ℓ k) (BR ℓ k) (er 0) (er 1) +
     omega (j3 ℓ k) (BR ℓ k) (er 0) (er 1) +
-      theta (j3 ℓ k) (j4 ℓ k) (BR ℓ k) (er 0) (er 1) (cmR ℓ hξ k) := by
+      WeilGraph.theta (j3 ℓ k) (j4 ℓ k) (BR ℓ k) (er 0) (er 1) (cmR ℓ hξ k) := by
   obtain ⟨-, -, -, h1, h2, h3⟩ := vals_R
   simp [clR, cycleClassRho, h1, h2, h3, tateEis_apply, cmR]
 
 theorem clR_D3 : clR ℓ k hξ er GraphDivisors.classD3 =
-    theta (j3 ℓ k) (j4 ℓ k) (BR ℓ k) (er 0) (er 1) ((2 : k) • cmR ℓ hξ k + 1) := by
+    WeilGraph.theta (j3 ℓ k) (j4 ℓ k) (BR ℓ k) (er 0) (er 1) ((2 : k) • cmR ℓ hξ k + 1) := by
   rw [clR, GraphDivisors.cycleClassRho_classD3, baseChange_D3 (hξ := hξ)]
   simp
 
@@ -281,15 +281,15 @@ variable (ℓ k hξ ei) in
 /-- **The eigenbasis of the classes on `E_i²`**: `[pt₁]`, `[pt₂]`, `θ(1)`, `θ([i])`. -/
 noncomputable def uI : Fin 4 → ExteriorAlgebra k (VA ℓ k) :=
   ![omega (j1 ℓ k) (BI ℓ k) (ei 0) (ei 1), omega (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1),
-    theta (j1 ℓ k) (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1) 1,
-    theta (j1 ℓ k) (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1) (cmI ℓ hξ k)]
+    WeilGraph.theta (j1 ℓ k) (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1) 1,
+    WeilGraph.theta (j1 ℓ k) (j2 ℓ k) (BI ℓ k) (ei 0) (ei 1) (cmI ℓ hξ k)]
 
 variable (ℓ k hξ er) in
 /-- **The eigenbasis of the classes on `E_ρ²`**: `[pt₁]`, `[pt₂]`, `θ(1)`, `θ([ρ] − [ρ̄])`. -/
 noncomputable def wR : Fin 4 → ExteriorAlgebra k (VA ℓ k) :=
   ![omega (j3 ℓ k) (BR ℓ k) (er 0) (er 1), omega (j4 ℓ k) (BR ℓ k) (er 0) (er 1),
-    theta (j3 ℓ k) (j4 ℓ k) (BR ℓ k) (er 0) (er 1) 1,
-    theta (j3 ℓ k) (j4 ℓ k) (BR ℓ k) (er 0) (er 1) ((2 : k) • cmR ℓ hξ k + 1)]
+    WeilGraph.theta (j3 ℓ k) (j4 ℓ k) (BR ℓ k) (er 0) (er 1) 1,
+    WeilGraph.theta (j3 ℓ k) (j4 ℓ k) (BR ℓ k) (er 0) (er 1) ((2 : k) • cmR ℓ hξ k + 1)]
 
 theorem uI_mono (hei : IsEigenbasis (cmI ℓ hξ k) li (-li) ei) :
     uI ℓ k hξ ei 0 = (BI ℓ k (ei 0) (ei 1))⁻¹ • mono (basis8 ei er) {0, 1} ∧
@@ -302,7 +302,7 @@ theorem uI_mono (hei : IsEigenbasis (cmI ℓ hξ k) li (-li) ei) :
   refine ⟨?_, ?_, ?_, ?_⟩
   · simp [uI, omega, p1]
   · simp [uI, omega, p2]
-  · simp [uI, theta, (graphF_one (ei := ei) (er := er)).1]
+  · simp [uI, WeilGraph.theta, (graphF_one (ei := ei) (er := er)).1]
   · exact theta_cmI (er := er) hei _
 
 theorem wR_mono (her : IsEigenbasis (cmR ℓ hξ k) lr (-1 - lr) er) :
@@ -316,7 +316,7 @@ theorem wR_mono (her : IsEigenbasis (cmR ℓ hξ k) lr (-1 - lr) er) :
   refine ⟨?_, ?_, ?_, ?_⟩
   · simp [wR, omega, p3]
   · simp [wR, omega, p4]
-  · simp [wR, theta, (graphF_one (ei := ei) (er := er)).2]
+  · simp [wR, WeilGraph.theta, (graphF_one (ei := ei) (er := er)).2]
   · exact theta_cmR (ei := ei) her _
 
 /-- The pairs of `E_i²`: `{0,1}`, `{2,3}`, `{0,3}`, `{1,2}`. -/
@@ -949,9 +949,9 @@ theorem clR_eq : clR ℓ k hξ er classEx0 = wR ℓ k hξ er 1 ∧
     clR ℓ k hξ er GraphDivisors.classD3 = wR ℓ k hξ er 3 := by
   refine ⟨clR_Ex0 ℓ k hξ er, clR_0xE ℓ k hξ er, clR_Diag ℓ k hξ er, ?_, clR_D3 ℓ k hξ er⟩
   rw [clR_GraphRho]
-  have e : wR ℓ k hξ er 3 = (2 : k) • theta (j3 ℓ k) (j4 ℓ k) (BR ℓ k) (er 0) (er 1)
+  have e : wR ℓ k hξ er 3 = (2 : k) • WeilGraph.theta (j3 ℓ k) (j4 ℓ k) (BR ℓ k) (er 0) (er 1)
       (cmR ℓ hξ k) + wR ℓ k hξ er 2 := by
-    show theta _ _ _ _ _ _ = _
+    show WeilGraph.theta _ _ _ _ _ _ = _
     rw [theta_add, theta_smul]
     rfl
   rw [e]
