@@ -90,9 +90,10 @@ related_formalizations:
       Pinned proof dependency for Mordell–Weil, twists, continuation, arithmetic
       invariants, cohomology and the workshop's proof infrastructure. The
       statement file uses Mathlib alone and restates the local conventions.
-      The pin is https://github.com/rmorleysmith/TauCeti at
-      d3235ade0743031933b884809083266a5ee3f81f, one commit on top of the tag
-      main-2026-12-01 that changes one proof and no statement
+      The project pins https://github.com/rmorleysmith/TauCeti at
+      d3235ade0743031933b884809083266a5ee3f81f, one commit beyond the tag
+      main-2026-12-01. That commit adds a private helper and revises one proof
+      for kernel replay. All existing statements are unchanged
       (tau-track/replay-check/README.md).
   - id: "https://github.com/rmorleysmith/morley-smith-formal"
     relationship: other
@@ -110,11 +111,12 @@ automation:
       models: ["Claude", "Gemini"]
       prompting_notes: >-
         Earlier workshop development also used these assistants under human direction.
-        Claude also carried out the port to the module system, the build order under
-        TauTrack/BuildOrder and the change to one Tau Ceti proof carried by the pinned fork.
+        Claude ported the library to the module system, arranged the build order
+        under TauTrack/BuildOrder and revised one Tau Ceti proof in the pinned fork.
   notes: >-
-    This entry is an AI-assisted draft for maintainer review. The workshop
-    verification record concerns the original Lean statements.
+    This AI-assisted entry awaits maintainer review. The workshop verification
+    record covers the original Lean statements. The entry’s checks.md records
+    the clean Lake Comparator run.
 
 status:
   scope: >-

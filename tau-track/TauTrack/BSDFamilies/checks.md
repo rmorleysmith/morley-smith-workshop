@@ -27,7 +27,8 @@ modules, in the clean comparison.
 Times and peak resident set sizes were checked locally by the drafter with
 warm dependency artifacts, for one file per invocation. They exclude building
 dependencies, export and comparison. The three source counts include each
-root and use the [inventory traversal](inventory.md) on the committed files.
+root and describe the import graph before the module port. The
+[inventory](inventory.md) gives the current counts, including build-order imports.
 The first two rows reflect the rebuild after making the four helpers public.
 The remaining rows and the axiom audit record the preceding compatibility run.
 
@@ -43,7 +44,8 @@ The remaining rows and the axiom audit record the preceding compatibility run.
 | Solution | plain | 2.16 | 6,035,260 | 5,417 | 1,864 | 8,729 |
 
 For imports alone subtract one TauTrack file from the corresponding row.
-To repeat the counts, append the following to the Python block in the inventory.
+To see the corresponding counts on the current checkout, append the following
+to the Python block in the inventory. The last four rows have changed.
 
 ```python
 for stem in ["Challenge", "Definitions", "Discriminants", "LocalBridges", "Bridges", "Inputs", "Results", "Solution"]:
@@ -219,15 +221,13 @@ After the module port, the clean check from
 lake comparator --config=TauTrack/BSDFamilies/comparator.json
 ```
 
-The export-based run verifies no connection to a fresh build.
-
 **Clean run, 21 December 2026.** After the port, that command was run in the
 entry's own repository from a checkout with no build products of Tau Ceti or
 of the project (Mathlib's compiled files in place, Tau Ceti fetched by Lake
 from the pinned fork), with 16 jobs under a 31 GB memory limit. It ended with
 "Lean default kernel accepts the solution" and "Your solution is okay!",
-exit 0, after 6,989 s, at a peak of 25.7 GB. The record of this and the two
-earlier clean runs is in
+exit 0, after 6,989 s. Peak memory for the control group was 25.7 GB, including
+the file cache. The record of this and the two earlier clean runs is in
 [`replay-check/README.md`](../../replay-check/README.md#clean-checkouts).
 The registry's own verification is still required.
 

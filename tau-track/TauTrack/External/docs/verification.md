@@ -11,8 +11,10 @@ checkers. Those used here replay the compiled module (`leanchecker-paranoid`) or
 and `nanoda` on an export; the proof that record is about is costly only for Lean's own kernel
 replaying an export (`leanchecker --from-export`, which `lake comparator` runs). `con-ron`, not
 run here, has since accepted an export of the same theorems against the fork. The counts of
-modules here are those of the closure of `Headline.lean`; the entry in `TauTrack/BSDFamilies`
-adds its own files and the modules that fix a build order.
+modules here are those of the closure of `Headline.lean` before the port, 1,857 of this package.
+The 100 modules that fix a build order bring that closure to 1,957, and the entry in
+`TauTrack/BSDFamilies` adds its own eight files, 1,965 in all
+([inventory](../../BSDFamilies/inventory.md)).
 
 ## 1. The statements
 

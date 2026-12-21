@@ -2,8 +2,10 @@
 
 [Solution](Solution.lean) applies all twelve results of
 [Headline](../External/Headline.lean). This page indexes the Lean proofs of the
-comparisons, including those that require more than unfolding. For the exact
-scope of the build against the plain library see [checks.md](checks.md).
+comparisons, including those that require more than unfolding. The
+[clean comparison](checks.md#clean-comparison) covers all eight modules and
+all twelve targets. The [earlier checks](checks.md#what-was-built) document
+the temporary setup used before the module port.
 
 [Definitions](Definitions.lean) repeats the independent vocabulary in
 [Challenge](Challenge.lean), ending with `UnderCited`. The Solution has no import
